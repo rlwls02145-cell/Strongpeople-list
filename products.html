@@ -230,11 +230,13 @@
   .pkg-items li:last-child{border-bottom:0;padding-bottom:0}
   .pkg-items strong{font-weight:650;color:var(--ink)}
   .pkg-items span{color:var(--ink-2)}
-  .pkg-meta{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+  .pkg-meta{display:grid;grid-template-columns:1fr;gap:18px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
   .pkg-meta h4{font-size:11px;letter-spacing:.12em;color:var(--ink-3);font-family:var(--serif);font-weight:400;margin-bottom:9px;text-transform:uppercase}
+  .pkg-for ul{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px}
   .pkg-for li,.pkg-steps li{position:relative;padding-left:11px;font-size:12.5px;line-height:1.55;color:var(--ink-2);margin-bottom:6px}
   .pkg-for li::before{content:"";position:absolute;left:0;top:8px;width:3px;height:3px;border-radius:50%;background:var(--ink-3)}
   .pkg-steps{counter-reset:s}
+  .pkg-steps ol{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px}
   .pkg-steps li{counter-increment:s;padding-left:19px}
   .pkg-steps li::before{content:counter(s) ".";position:absolute;left:0;top:0;font-family:var(--serif);font-size:11px;color:var(--accent)}
   .pkg-note{margin-top:20px;font-size:12px;line-height:1.6;color:var(--ink-3);border-top:1px dashed var(--line);padding-top:14px}
@@ -270,6 +272,7 @@
   .search-field input::placeholder{color:var(--ink-3)}
   .search-field input::-webkit-search-cancel-button{display:none}
   .q-clear{flex:none;width:24px;height:24px;border-radius:50%;background:var(--paper-3);color:var(--ink-2);font-size:11px;display:grid;place-items:center}
+  .q-clear[hidden]{display:none}
   .search-count{font-size:12.5px;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
   .search-count b{color:var(--ink);font-weight:700}
 
@@ -470,6 +473,7 @@
     .pkg h3{font-size:19px}
     .pkg-items li{grid-template-columns:1fr;gap:2px;padding:10px 0}
     .pkg-meta{grid-template-columns:1fr;gap:16px}
+    .pkg-for ul,.pkg-steps ol{grid-template-columns:1fr}
     .pkg-purpose{font-size:13px}
     .searchwrap{margin-top:40px;padding:10px 0;gap:10px}
     .search-field{height:42px}
