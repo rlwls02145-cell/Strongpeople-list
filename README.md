@@ -5,12 +5,14 @@
 | `index.html` | 핫딜·커뮤니티 채널 단가표 | 카페리스트 총정리 → `핫딜,커뮤니티단가는 해당탭만 적용됩니다` |
 | `press.html` | 언론사 매체 단가표 (업종 11종 · 261건) | `SPA_언론사 매체 리스트2` → `*총 가격 리스트*` |
 | `cafe.html` | 카페 총정리 (3,076곳 · 단가 169건) | `강한사람들_카페리스트(총정리)` 전체 공개 탭 |
+| `products.html` | 마케팅 상품 소개서 (5개 분야 23개 상품 · 목적별 추천) | 노션 「강한사람들 마케팅 진행상품」 |
 
 주소
 
 - https://rlwls02145-cell.github.io/Strongpeople-list/
 - https://rlwls02145-cell.github.io/Strongpeople-list/press.html
 - https://rlwls02145-cell.github.io/Strongpeople-list/cafe.html
+- https://rlwls02145-cell.github.io/Strongpeople-list/products.html
 
 ## 공통 기능
 
@@ -19,6 +21,8 @@
 - `[- 1 +]` 인라인 수량 조절 견적 장바구니 (모바일 하단 바 / PC 우측 고정)
 - 캡처용 영수증 견적표 · 텍스트 복사 (VAT 별도 / 포함 자동 계산)
 - 다크 모드 자동 대응
+
+`products.html`은 단가표가 아니라 상품 소개서(디지털 브로셔)입니다. 장바구니·견적 계산 없이 목적별 추천, 분야별 상품 카드, 상세 패널, 키워드 검색만 제공합니다.
 
 ## 데이터 갱신
 

@@ -1,1584 +1,1644 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>강한사람들 전체상품 안내 · 마케팅 카탈로그</title>
-<meta name="description" content="(주)강한사람들 5개 분야 23개 마케팅 상품 단가·조건 한눈에 보기. 카페·블로그·지식인·상위노출·SNS·언론홍보.">
+<title>마케팅 상품 안내 | (주)강한사람들</title>
+<meta name="description" content="네이버 카페·블로그·지식인, 검색 상위노출, 당근·스레드·인스타그램, 언론 홍보까지 — (주)강한사람들 5개 분야 23개 마케팅 상품을 목적별로 안내합니다.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="마케팅 상품 안내 | (주)강한사람들">
+<meta property="og:description" content="5개 분야 23개 마케팅 상품. 목적을 고르면 필요한 구성과 상품을 바로 보여 드립니다.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-  :root {
-    --bg: #f1f5f9;
-    --surface: #ffffff;
-    --surface-sub: #f8fafc;
-    --ink: #0f172a;
-    --ink-2: #475569;
-    --ink-3: #64748b;
-    --line: #e2e8f0;
-    --accent: #1d4ed8;
-    --accent-soft: #eff6ff;
-    --accent-ink: #1e40af;
-    --warn-bg: #fffbeb;
-    --warn-line: #fde68a;
-    --warn-ink: #92400e;
-    --c-nc: #1d4ed8;  --c-nc-bg: #eff6ff;
-    --c-blog: #7c3aed; --c-blog-bg: #f5f3ff;
-    --c-rank: #b45309; --c-rank-bg: #fef3c7;
-    --c-sns: #be123c;  --c-sns-bg: #fff1f2;
-    --c-etc: #0f766e;  --c-etc-bg: #ecfdf5;
-    --shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+  :root{
+    --paper:#F7F4EE;
+    --paper-2:#EFEAE1;
+    --paper-3:#E8E2D7;
+    --card:#FFFDF9;
+    --ink:#0C1A2B;
+    --ink-2:#41546B;
+    --ink-3:#7B8899;
+    --line:#E1DACE;
+    --line-2:#EDE8DF;
+    --accent:#1E4FD8;
+    --accent-ink:#163EA8;
+    --accent-soft:#EBF0FC;
+    --navy:#07172A;
+    --navy-2:#0E2A4A;
+    --hero-ink:#F3F6FB;
+    --hero-dim:rgba(243,246,251,.66);
+    --hero-line:rgba(255,255,255,.14);
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    --r:18px;
+    --topbar:68px;
+    --shadow:0 1px 2px rgba(12,26,43,.04),0 12px 28px -18px rgba(12,26,43,.28);
+    --wrap:1240px;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --surface-sub: #1a243d;
-      --ink: #f8fafc;
-      --ink-2: #cbd5e1;
-      --ink-3: #94a3b8;
-      --line: #24304d;
-      --accent: #3b82f6;
-      --accent-soft: rgba(59, 130, 246, 0.16);
-      --accent-ink: #93c5fd;
-      --warn-bg: rgba(245, 158, 11, 0.12);
-      --warn-line: rgba(245, 158, 11, 0.3);
-      --warn-ink: #fcd34d;
-      --c-nc: #93c5fd;  --c-nc-bg: rgba(59, 130, 246, 0.18);
-      --c-blog: #c4b5fd; --c-blog-bg: rgba(139, 92, 246, 0.18);
-      --c-rank: #fcd34d; --c-rank-bg: rgba(245, 158, 11, 0.18);
-      --c-sns: #fda4af;  --c-sns-bg: rgba(244, 63, 94, 0.18);
-      --c-etc: #5eead4;  --c-etc-bg: rgba(20, 184, 166, 0.18);
-      --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0A1119;
+      --paper-2:#0F1925;
+      --paper-3:#16222F;
+      --card:#111C29;
+      --ink:#F1F4F8;
+      --ink-2:#B9C5D3;
+      --ink-3:#8593A5;
+      --line:#233342;
+      --line-2:#1B2937;
+      --accent:#8AA9FF;
+      --accent-ink:#AFC4FF;
+      --accent-soft:rgba(138,169,255,.12);
+      --navy:#050C15;
+      --navy-2:#0B1C2E;
+      --hero-ink:#F2F6FC;
+      --shadow:0 1px 2px rgba(0,0,0,.35),0 16px 32px -20px rgba(0,0,0,.8);
     }
   }
 
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body {
-    margin: 0; padding: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
-    line-height: 1.45;
-    overflow-x: hidden;
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.66;
+    letter-spacing:-.011em;overflow-x:hidden;
+    word-break:keep-all;overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
   }
-  .wrap {
-    max-width: 100%;
-    margin: 0 auto;
-    padding: 12px 14px calc(110px + env(safe-area-inset-bottom));
-  }
+  body.locked{overflow:hidden}
+  h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
+  ul,ol{padding:0;list-style:none}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  img,svg{display:block}
+  ::selection{background:var(--accent);color:#fff}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 
-  /* Hero (compact) */
-  .hero {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-    color: #fff;
-    border-radius: 10px;
-    padding: 7px 12px;
-    margin-bottom: 6px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    box-shadow: var(--shadow);
-  }
-  .hero-left { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; min-width: 0; }
-  .brand-tag {
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 700;
-    background: rgba(255,255,255,0.16);
-    padding: 1px 7px;
-    border-radius: 999px;
-    margin-bottom: 0;
-  }
-  .hero h1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
-  .hero-sub { margin: 0; font-size: 11px; color: rgba(255,255,255,0.82); }
-  .hero-links { display: flex; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; margin-left: auto; }
-  .hero-links::-webkit-scrollbar { display: none; }
-  .hero-links a {
-    font-size: 11px;
-    font-weight: 600;
-    color: #fff;
-    text-decoration: none;
-    background: rgba(255,255,255,0.16);
-    border: 1px solid rgba(255,255,255,0.24);
-    padding: 4px 8px;
-    border-radius: 7px;
-    white-space: nowrap;
-  }
-  .hero-links a.on { background: #fff; color: #1e3a8a; border-color: #fff; }
-  .hero-links a.kakao { background: #fee500; color: #191919; border-color: #fee500; font-weight: 800; }
-  @media (max-width: 719px) {
-    .hero { padding: 6px 10px; gap: 5px; }
-    .brand-tag { display: none; }
-    .hero-left { flex: 1 1 100%; justify-content: space-between; }
-    .hero h1 { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-    .hero-sub { display: none; }
-    .hero-links { flex: 1 1 100%; }
-  }
+  .skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:0 0 10px 0}
+  .skip:focus{left:0}
 
-  /* Notice (thin) */
-  .notice-box {
-    background: var(--warn-bg);
-    border: 1px solid var(--warn-line);
-    color: var(--warn-ink);
-    border-radius: 8px;
-    margin-bottom: 6px;
-    overflow: hidden;
+  /* ── top bar ─────────────────────────────────────── */
+  .topbar{
+    position:sticky;top:0;z-index:80;height:var(--topbar);
+    background:color-mix(in srgb,var(--paper) 88%,transparent);
+    -webkit-backdrop-filter:saturate(1.4) blur(14px);
+    backdrop-filter:saturate(1.4) blur(14px);
+    border-bottom:1px solid var(--line);
   }
-  .notice-btn {
-    width: 100%;
-    background: none;
-    border: none;
-    color: inherit;
-    font: inherit;
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 4px 11px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: pointer;
-    text-align: left;
+  .topbar-in{
+    max-width:var(--wrap);margin:0 auto;height:100%;padding:0 40px;
+    display:flex;align-items:center;gap:28px;
   }
-  .notice-body {
-    display: none;
-    padding: 0 12px 10px;
-    font-size: 12px;
-    line-height: 1.6;
-    border-top: 1px solid var(--warn-line);
+  .brand{display:flex;flex-direction:column;justify-content:center;line-height:1.15;flex:none}
+  .brand b{font-size:16.5px;font-weight:800;letter-spacing:-.045em}
+  .brand span{font-family:var(--serif);font-size:10px;letter-spacing:.18em;color:var(--ink-3);margin-top:3px}
+  .topnav{display:flex;align-items:center;gap:2px;margin-left:auto}
+  .topnav a{
+    font-size:13.5px;font-weight:500;color:var(--ink-2);padding:9px 13px;border-radius:999px;
+    transition:background .18s,color .18s;white-space:nowrap;
   }
-  .notice-box.open .notice-body { display: block; }
-  .notice-body h4 { margin: 8px 0 3px; font-size: 12px; }
-  .notice-body ul { margin: 0 0 4px; padding-left: 16px; }
+  .topnav a:hover{color:var(--ink);background:var(--paper-2)}
+  .topnav a.on{color:var(--ink);font-weight:700;background:var(--paper-2)}
+  .topnav a.kakao{color:var(--paper);background:var(--ink);font-weight:600;padding:9px 16px;margin-left:8px}
+  .topnav a.kakao:hover{background:var(--accent);color:var(--paper)}
+  .chapbar{display:none}
+  .progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:90;transition:width .1s linear}
 
-  /* Controls */
-  .controls { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 4px 0 8px; }
-  .tabs {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding-bottom: 7px;
-    min-width: 0;
+  /* ── hero ────────────────────────────────────────── */
+  .hero{
+    position:relative;overflow:hidden;color:var(--hero-ink);
+    background:
+      radial-gradient(120% 130% at 88% 4%, #17406C 0%, #0B2138 42%, #06121F 100%);
+    padding:clamp(52px,7vw,104px) 0 0;
   }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab-btn {
-    flex: 0 0 auto;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--ink-2);
-    font: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    padding: 8px 12px;
-    border-radius: 9px;
-    cursor: pointer;
-    white-space: nowrap;
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:100% 96px;opacity:.5;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),transparent 85%);
+    -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),transparent 85%);
   }
-  .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .tab-btn .cnt { font-size: 11px; font-weight: 600; opacity: 0.8; }
+  .hero-in{position:relative;z-index:1;max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(300px,.78fr);gap:clamp(32px,5vw,72px);align-items:end}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:600;
+    letter-spacing:.02em;color:#A9C0E0;margin-bottom:26px;
+  }
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:#7FA8FF;display:inline-block;box-shadow:0 0 0 4px rgba(127,168,255,.16)}
+  .hero h1{
+    font-size:clamp(32px,4.35vw,58px);line-height:1.16;font-weight:800;
+    letter-spacing:-.05em;color:#fff;max-width:16em;
+  }
+  .hero h1 .hl{color:#9DBCFF}
+  .hero-lede{
+    margin-top:26px;max-width:37em;font-size:clamp(14.5px,1.15vw,16.5px);line-height:1.78;
+    color:var(--hero-dim);letter-spacing:-.005em;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 24px;border-radius:999px;font-size:14.5px;font-weight:650;
+    letter-spacing:-.02em;transition:transform .16s,background .18s,color .18s,border-color .18s,box-shadow .18s;
+    white-space:nowrap;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:#fff;color:#0B1B2E}
+  .btn-primary:hover{background:#DCE7FF;box-shadow:0 10px 24px -14px rgba(220,231,255,.8)}
+  .btn-ghost{border:1px solid rgba(255,255,255,.26);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.5)}
+  .hero-tables{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:30px;font-size:13px}
+  .hero-tables .lbl{color:rgba(255,255,255,.42);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;margin-right:2px}
+  .hero-tables a{color:rgba(255,255,255,.82);border-bottom:1px solid rgba(255,255,255,.22);padding-bottom:2px;transition:color .16s,border-color .16s}
+  .hero-tables a:hover{color:#fff;border-color:#fff}
+  .hero-tables a i{font-style:normal;font-size:11px;opacity:.7;margin-left:2px}
 
-  .search-row { display: flex; gap: 6px; align-items: center; }
-  .search-box { flex: 1; min-width: 0; position: relative; }
-  .search-box input {
-    width: 100%;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--ink);
-    font: inherit;
-    font-size: 14px;
-    padding: 9px 32px 9px 11px;
-    border-radius: 9px;
-    outline: none;
-  }
-  .search-box input:focus { border-color: var(--accent); }
-  .clear-btn {
-    position: absolute;
-    right: 8px; top: 50%;
-    transform: translateY(-50%);
-    border: none; background: none;
-    color: var(--ink-3);
-    font-size: 15px;
-    cursor: pointer;
-    display: none;
-    padding: 4px;
-  }
-  .sort-sel, .view-toggle {
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--ink);
-    font: inherit;
-    font-size: 12.5px;
-    font-weight: 600;
-    padding: 9px;
-    border-radius: 9px;
-    cursor: pointer;
-    white-space: nowrap;
-  }
+  .hero-facts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--hero-line);border-left:1px solid var(--hero-line)}
+  .fact{padding:20px 18px 18px;border-right:1px solid var(--hero-line);border-bottom:1px solid var(--hero-line)}
+  .fact b{display:block;font-family:var(--serif);font-size:clamp(26px,2.6vw,34px);font-weight:400;line-height:1;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}
+  .fact b em{font-style:normal;font-size:.55em;opacity:.65;margin-left:1px}
+  .fact span{display:block;margin-top:8px;font-size:12px;color:rgba(255,255,255,.55);letter-spacing:.01em}
 
-  .summary-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    font-size: 11.5px;
-    color: var(--ink-2);
-    margin: 0 2px 6px;
-    flex-wrap: wrap;
+  .hero-foot{
+    margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--hero-line);
+    padding:18px 0 22px;display:flex;flex-wrap:wrap;gap:8px 0;align-items:center;
+    font-size:12.5px;color:rgba(255,255,255,.5);
   }
+  .hero-foot span + span::before{content:"·";margin:0 18px;color:rgba(255,255,255,.26);font-weight:700}
+  .hero-foot b{color:rgba(255,255,255,.82);font-weight:600}
 
-  /* 분야별 한눈에 보기 */
-  .cat-overview {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 5px;
-    margin: 0 0 6px;
+  /* ── shell / toc ─────────────────────────────────── */
+  .shell{max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,4vw,40px);display:grid;grid-template-columns:206px minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+  .toc{position:sticky;top:calc(var(--topbar) + 28px);align-self:start;padding-top:clamp(48px,6vw,84px);max-height:calc(100vh - var(--topbar) - 48px);overflow:auto;scrollbar-width:none}
+  .toc::-webkit-scrollbar{display:none}
+  .toc-t{font-family:var(--serif);font-size:10px;letter-spacing:.22em;color:var(--ink-3);padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .toc nav{display:flex;flex-direction:column;margin-top:10px}
+  .toc-link{
+    display:flex;gap:10px;align-items:baseline;padding:9px 0 9px 12px;position:relative;
+    font-size:13.5px;color:var(--ink-3);line-height:1.4;transition:color .18s;
   }
-  .cat-overview::-webkit-scrollbar { display: none; }
-  .cat-card {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    border-radius: 9px;
-    padding: 6px 9px;
-    cursor: pointer;
-    text-align: left;
-    font: inherit;
-    color: var(--ink);
-    box-shadow: var(--shadow);
-    min-width: 0;
-  }
-  .cat-card:hover { border-color: var(--accent); }
-  .cat-card.on { border-color: var(--accent); background: var(--accent-soft); }
-  .cat-card .cc-top {
-    display: flex; align-items: center; gap: 4px;
-    font-size: 11.5px; font-weight: 800;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .cat-card .cc-meta { font-size: 10px; color: var(--ink-3); white-space: nowrap; }
-  .cat-card .cc-mini { display: none; }
-  .cat-card .cc-price {
-    font-size: 10.5px; font-weight: 700; color: var(--accent-ink);
-    font-family: 'JetBrains Mono', 'Pretendard', monospace; white-space: nowrap;
-  }
-  @media (max-width: 719px) {
-    .cat-card { padding: 6px 3px; gap: 1px; align-items: center; text-align: center; }
-    .cat-card .cc-top { font-size: 9.5px; gap: 1px; flex-direction: column; line-height: 1.2; white-space: nowrap; }
-    .cat-card .cc-short { display: none; }
-    .cat-card .cc-mini { display: inline; }
-    .cat-card .cc-meta { font-size: 9px; }
-    .cat-card .cc-price { display: none; }
-  }
+  .toc-link::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:1.5px;background:transparent;border-radius:2px;transition:background .2s}
+  .toc-link b{font-family:var(--serif);font-size:10.5px;font-weight:400;color:var(--ink-3);min-width:16px;font-variant-numeric:tabular-nums}
+  .toc-link:hover{color:var(--ink)}
+  .toc-link.on{color:var(--ink);font-weight:650}
+  .toc-link.on::before{background:var(--accent)}
+  .toc-link.on b{color:var(--accent)}
+  .toc-cta{margin-top:26px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  .toc-cta p{font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+  .toc-cta a{display:block;margin-top:12px;text-align:center;background:var(--ink);color:var(--paper);border-radius:999px;padding:9px 12px;font-size:12.5px;font-weight:650;transition:background .18s}
+  .toc-cta a:hover{background:var(--accent)}
+  .content{min-width:0;padding-bottom:100px}
 
-  /* Main layout */
-  .main-layout { display: block; }
-  .side-cart { display: none; }
+  /* ── sections ────────────────────────────────────── */
+  .sec{padding-top:clamp(56px,7vw,96px);scroll-margin-top:calc(var(--topbar) + 24px)}
+  .sec-head{max-width:760px}
+  .kicker{
+    display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:11px;
+    letter-spacing:.18em;color:var(--ink-3);margin-bottom:18px;text-transform:uppercase;
+  }
+  .kicker b{font-weight:400;color:var(--accent);letter-spacing:.1em}
+  .kicker i{flex:1;height:1px;background:var(--line);display:block;max-width:64px}
+  .sec h2{font-size:clamp(25px,2.6vw,34px);line-height:1.3;font-weight:800;letter-spacing:-.045em}
+  .sec-lede{margin-top:14px;font-size:15.5px;line-height:1.72;color:var(--ink-2);max-width:56ch}
 
-  /* Cards */
-  .grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 11px 13px;
-    box-shadow: var(--shadow);
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    min-width: 0;
-    cursor: pointer;
+  /* ── goal selector ───────────────────────────────── */
+  .goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:34px}
+  .goal{
+    text-align:left;padding:18px 18px 16px;border:1px solid var(--line);border-radius:14px;
+    background:var(--card);position:relative;transition:border-color .18s,background .18s,box-shadow .18s,transform .18s;
+    display:flex;flex-direction:column;gap:6px;min-height:112px;
   }
-  .card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
-  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .card-main { min-width: 0; flex: 1; }
-  .badges { display: flex; align-items: center; gap: 5px; margin-bottom: 5px; flex-wrap: wrap; }
-  .cat-badge { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px; white-space: nowrap; }
-  .cat-nc { background: var(--c-nc-bg); color: var(--c-nc); }
-  .cat-blog { background: var(--c-blog-bg); color: var(--c-blog); }
-  .cat-rank { background: var(--c-rank-bg); color: var(--c-rank); }
-  .cat-sns { background: var(--c-sns-bg); color: var(--c-sns); }
-  .cat-etc { background: var(--c-etc-bg); color: var(--c-etc); }
-  .no-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-3); font-weight: 700; }
-  .card-name { margin: 0; font-size: 16.5px; font-weight: 800; color: var(--ink); word-break: keep-all; }
-  .card-sum { margin: 3px 0 0; font-size: 12.5px; color: var(--ink-2); word-break: keep-all; }
-  .price-col { text-align: right; flex-shrink: 0; }
-  .price {
-    font-family: 'JetBrains Mono', 'Pretendard', monospace;
-    font-variant-numeric: tabular-nums;
-    font-size: 16.5px;
-    font-weight: 800;
-    color: var(--accent-ink);
-    white-space: nowrap;
-  }
-  .unit-note { font-size: 10.5px; color: var(--ink-3); white-space: nowrap; }
-  .tag-row { display: flex; gap: 4px; flex-wrap: wrap; }
-  .tag {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--ink-2);
-    background: var(--surface-sub);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 2px 8px;
-    white-space: nowrap;
-  }
-  .card-foot {
-    margin-top: auto;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    flex-wrap: wrap;
-  }
-  .card-foot .meta { margin-right: auto; }
+  .goal:hover{border-color:var(--ink-3);transform:translateY(-1px)}
+  .goal .g-no{font-family:var(--serif);font-size:11px;color:var(--ink-3);letter-spacing:.08em}
+  .goal .g-t{font-size:14.5px;font-weight:700;line-height:1.42;letter-spacing:-.03em}
+  .goal .g-s{font-size:12px;color:var(--ink-3);line-height:1.4}
+  .goal[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);box-shadow:0 16px 30px -22px rgba(12,26,43,.7)}
+  .goal[aria-selected="true"] .g-no,.goal[aria-selected="true"] .g-s{color:color-mix(in srgb,var(--paper) 62%,transparent)}
 
-  /* 분야 그룹 헤더 */
-  .group-head {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: baseline;
-    gap: 7px;
-    margin: 6px 2px -2px;
-    padding-bottom: 4px;
-    border-bottom: 1px solid var(--line);
-    font-size: 12.5px;
-    font-weight: 800;
+  .goal-panel{margin-top:22px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+  .goal-panel.swap{animation:fadeUp .34s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .pkg{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,3vw,32px)}
+  .pkg-badge{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--accent);background:var(--accent-soft);padding:4px 9px;border-radius:5px;margin-bottom:14px}
+  .pkg h3{font-size:21px;font-weight:800;letter-spacing:-.045em;line-height:1.35}
+  .pkg-tag{margin-top:6px;font-size:13.5px;color:var(--ink-2)}
+  .pkg-purpose{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-2);line-height:1.6}
+  .pkg-purpose span{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--ink-3);margin-right:8px;vertical-align:1px}
+  .pkg-items{margin-top:14px;display:flex;flex-direction:column}
+  .pkg-items li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--line-2);font-size:13.5px;line-height:1.55}
+  .pkg-items li:last-child{border-bottom:0;padding-bottom:0}
+  .pkg-items strong{font-weight:650;color:var(--ink)}
+  .pkg-items span{color:var(--ink-2)}
+  .pkg-meta{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+  .pkg-meta h4{font-size:11px;letter-spacing:.12em;color:var(--ink-3);font-family:var(--serif);font-weight:400;margin-bottom:9px;text-transform:uppercase}
+  .pkg-for li,.pkg-steps li{position:relative;padding-left:11px;font-size:12.5px;line-height:1.55;color:var(--ink-2);margin-bottom:6px}
+  .pkg-for li::before{content:"";position:absolute;left:0;top:8px;width:3px;height:3px;border-radius:50%;background:var(--ink-3)}
+  .pkg-steps{counter-reset:s}
+  .pkg-steps li{counter-increment:s;padding-left:19px}
+  .pkg-steps li::before{content:counter(s) ".";position:absolute;left:0;top:0;font-family:var(--serif);font-size:11px;color:var(--accent)}
+  .pkg-note{margin-top:20px;font-size:12px;line-height:1.6;color:var(--ink-3);border-top:1px dashed var(--line);padding-top:14px}
+  .pkg-note a{color:var(--accent);font-weight:600;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+
+  .recs{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,2.6vw,28px)}
+  .recs h4{font-size:12px;letter-spacing:.1em;color:var(--ink-3);font-weight:650;margin-bottom:12px}
+  .rec-list li{border-bottom:1px solid var(--line-2)}
+  .rec-list li:last-child{border-bottom:0}
+  .rec-item{
+    width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;
+    padding:13px 2px;text-align:left;align-items:baseline;transition:padding .18s,color .18s;
   }
-  .group-head .gh-cnt { font-size: 11px; font-weight: 600; color: var(--ink-3); }
-  .group-head .gh-range { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--accent-ink); }
-  .meta { color: var(--ink-2); font-weight: 600; font-size: 11.5px; }
-  .card-actions { display: flex; gap: 5px; align-items: center; flex-shrink: 0; flex-wrap: wrap; }
-  .link-btn {
-    text-decoration: none;
-    color: var(--ink-2);
-    background: var(--surface-sub);
-    border: 1px solid var(--line);
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 5px 8px;
-    border-radius: 7px;
-    white-space: nowrap;
-    cursor: pointer;
+  .rec-item:hover{padding-left:8px;color:var(--accent)}
+  .rec-name{font-size:14px;font-weight:650;letter-spacing:-.03em}
+  .rec-price{font-size:13px;font-weight:650;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rec-why{grid-column:1/-1;font-size:12px;color:var(--ink-3);line-height:1.45}
+  .rec-cta{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:16px;padding:12px;border-radius:10px;background:var(--paper-2);font-size:13px;font-weight:650;transition:background .18s,color .18s}
+  .rec-cta:hover{background:var(--accent);color:var(--paper)}
+
+  /* ── search ──────────────────────────────────────── */
+  .searchwrap{
+    position:sticky;top:var(--topbar);z-index:40;margin-top:clamp(48px,6vw,84px);
+    padding:14px 0;background:color-mix(in srgb,var(--paper) 92%,transparent);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;
   }
-  .pick-btn {
-    border: 1px solid var(--line);
-    background: var(--surface-sub);
-    color: var(--ink);
-    font: inherit;
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 5px 9px;
-    border-radius: 7px;
-    cursor: pointer;
-    white-space: nowrap;
+  .search-field{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 14px 0 16px;height:44px;transition:border-color .18s,box-shadow .18s}
+  .search-field:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .search-field svg{flex:none;opacity:.45}
+  .search-field input{flex:1;min-width:0;border:0;background:none;outline:none;font:inherit;font-size:14px;color:var(--ink);height:100%}
+  .search-field input::placeholder{color:var(--ink-3)}
+  .search-field input::-webkit-search-cancel-button{display:none}
+  .q-clear{flex:none;width:24px;height:24px;border-radius:50%;background:var(--paper-3);color:var(--ink-2);font-size:11px;display:grid;place-items:center}
+  .search-count{font-size:12.5px;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .search-count b{color:var(--ink);font-weight:700}
+
+  /* ── category / cards ────────────────────────────── */
+  .cat-sec{padding-top:clamp(48px,6vw,76px);scroll-margin-top:calc(var(--topbar) + 70px)}
+  .cat-head{padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:26px}
+  .cat-line{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+  .cat-no{font-family:var(--serif);font-size:12px;color:var(--accent);letter-spacing:.1em}
+  .cat-en{font-family:var(--serif);font-size:10.5px;letter-spacing:.2em;color:var(--ink-3)}
+  .cat-count{margin-left:auto;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .cat-head h2{font-size:clamp(22px,2.2vw,27px);font-weight:800;letter-spacing:-.045em;line-height:1.35}
+  .cat-desc{margin-top:8px;font-size:14px;color:var(--ink-2);line-height:1.65;max-width:54ch}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .card{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:22px 20px 18px;cursor:pointer;overflow:hidden;
+    transition:border-color .2s,transform .2s,box-shadow .2s;
   }
-  .card.selected .pick-btn, .pc-table tr.selected .pick-btn { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-  /* Table */
-  .table-area { display: none; }
-  .table-panel {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-    overflow: hidden;
+  .card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .28s ease}
+  .card:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line));transform:translateY(-3px);box-shadow:var(--shadow)}
+  .card:hover::after{transform:scaleX(1)}
+  .card-top{display:flex;align-items:baseline;gap:10px;justify-content:space-between}
+  .card-name{font-size:16px;font-weight:700;letter-spacing:-.035em;line-height:1.4}
+  .card-price{font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .card-tag{margin-top:9px;font-size:13.5px;font-weight:500;line-height:1.55;color:var(--ink-2);letter-spacing:-.02em}
+  .card-lead{margin-top:7px;font-size:12.5px;line-height:1.6;color:var(--ink-3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card-more{display:flex;align-items:center;gap:5px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line-2);font-size:11.5px;font-weight:650;letter-spacing:.02em;color:var(--ink-3);transition:color .18s}
+  .card:hover .card-more{color:var(--accent)}
+  .card-more i{font-style:normal;transition:transform .2s}
+  .card:hover .card-more i{transform:translateX(3px)}
+  mark{background:var(--accent-soft);color:var(--accent-ink);border-radius:3px;padding:0 2px}
+  .card-consult{
+    display:flex;flex-direction:column;gap:8px;padding:22px 20px 18px;border-radius:16px;
+    border:1px dashed var(--line);background:linear-gradient(180deg,var(--paper-2),var(--paper-2));
   }
-  .panel-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 9px 12px;
-    background: var(--surface-sub);
-    border-bottom: 1px solid var(--line);
-    font-size: 13px;
-    font-weight: 800;
+  .cc-k{font-family:var(--serif);font-size:10px;letter-spacing:.18em;color:var(--ink-3);text-transform:uppercase}
+  .cc-t{margin-top:2px;font-size:16px;font-weight:750;letter-spacing:-.035em;line-height:1.4}
+  .cc-d{margin-top:2px;font-size:12.5px;line-height:1.6;color:var(--ink-3)}
+  .cc-a{margin-top:auto;padding-top:14px;font-size:12.5px;font-weight:700;color:var(--accent)}
+  .cc-a:hover{text-decoration:underline;text-underline-offset:3px}
+  .is-hidden{display:none !important}
+  .empty{padding:60px 20px;text-align:center;border:1px dashed var(--line);border-radius:16px;margin-top:20px}
+  .empty b{display:block;font-size:16px;font-weight:700;margin-bottom:6px}
+  .empty span{font-size:13.5px;color:var(--ink-3)}
+
+  /* ── process ─────────────────────────────────────── */
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:36px;border-top:1px solid var(--line-2)}
+  .steps li{position:relative;padding:30px 26px 0 0}
+  .steps li::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--paper)}
+  .step-no{font-family:var(--serif);font-size:11px;letter-spacing:.16em;color:var(--ink-3)}
+  .steps h3{margin-top:9px;font-size:16px;font-weight:750;letter-spacing:-.035em}
+  .steps p{margin-top:8px;font-size:13px;line-height:1.65;color:var(--ink-2)}
+
+  /* ── policy ──────────────────────────────────────── */
+  .policy-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+  .policy{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .policy h3{display:flex;align-items:baseline;gap:10px;font-size:15px;font-weight:750;letter-spacing:-.03em}
+  .policy h3 span{font-family:var(--serif);font-size:10.5px;color:var(--accent);letter-spacing:.1em}
+  .policy p{margin-top:10px;font-size:13.5px;line-height:1.7;color:var(--ink-2)}
+  .policy ul{margin-top:10px}
+  .policy li{position:relative;padding-left:12px;font-size:13px;line-height:1.62;color:var(--ink-2);margin-top:5px}
+  .policy li::before{content:"";position:absolute;left:0;top:9px;width:3px;height:3px;border-radius:50%;background:var(--ink-3)}
+  .meeting{
+    margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;
+    padding:18px 22px;border:1px solid var(--line);border-radius:14px;background:var(--paper-2);font-size:12.5px;color:var(--ink-2)
   }
-  .table-scroll { overflow: auto; max-height: calc(100vh - 210px); }
-  table.pc-table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
-  .pc-table thead th {
-    position: sticky; top: 0; z-index: 2;
-    background: var(--surface-sub);
-    color: var(--ink-2);
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 7px 8px;
-    border-bottom: 1px solid var(--line);
-    white-space: nowrap;
+  .meeting b{font-size:11px;letter-spacing:.1em;color:var(--ink-3);font-weight:650;text-transform:uppercase;margin-right:6px}
+  .meeting span{white-space:nowrap}
+
+  /* ── cta / footer ────────────────────────────────── */
+  .cta{
+    margin-top:clamp(64px,8vw,110px);border-radius:24px;overflow:hidden;position:relative;
+    background:radial-gradient(130% 140% at 88% 0%, #17406C 0%, #0A2038 45%, #06121F 100%);
+    color:#fff;padding:clamp(34px,5vw,58px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px;align-items:center;
   }
-  .pc-table tbody tr { border-bottom: 1px solid var(--line); cursor: pointer; }
-  .pc-table tbody tr:last-child { border-bottom: none; }
-  .pc-table tbody tr:hover { background: var(--surface-sub); }
-  .pc-table tbody tr.selected { background: var(--accent-soft); }
-  .pc-table td { padding: 6px 8px; vertical-align: middle; }
-  .pc-table .td-no { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-3); width: 32px; text-align: center; }
-  .pc-table .td-name { font-weight: 700; color: var(--ink); white-space: nowrap; }
-  .pc-table .td-sum { color: var(--ink-2); font-size: 11.5px; max-width: 300px; }
-  .pc-table .td-meta { color: var(--ink-2); font-size: 11.5px; white-space: nowrap; }
-  .pc-table .td-price { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; font-weight: 800; color: var(--accent-ink); text-align: right; white-space: nowrap; }
-  .pc-table .td-act { text-align: right; white-space: nowrap; }
-  .pc-table .link-btn, .pc-table .pick-btn { padding: 3px 6px; font-size: 11px; border-radius: 5px; }
+  .cta .kicker{color:rgba(255,255,255,.42);margin-bottom:14px}
+  .cta .kicker b{color:#9DBCFF}
+  .cta .kicker i{background:rgba(255,255,255,.16)}
+  .cta h2{font-size:clamp(23px,2.5vw,31px);line-height:1.35;letter-spacing:-.045em;font-weight:800}
+  .cta p{margin-top:12px;font-size:14px;line-height:1.7;color:rgba(255,255,255,.66);max-width:40ch}
+  .cta-actions{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+  .cta-actions .btn{width:100%}
+  .cta-actions .btn-primary{background:#fff;color:#0B1B2E}
+  .cta-actions .btn-ghost{border-color:rgba(255,255,255,.24);color:#fff}
+  .cta-actions small{display:block;text-align:center;font-size:11.5px;color:rgba(255,255,255,.4);margin-top:2px}
 
-  .pc-table tr.group-row td {
-    background: var(--surface-sub);
-    font-weight: 800;
-    font-size: 12px;
-    color: var(--ink-2);
-    padding: 6px 8px;
-    border-top: 1px solid var(--line);
+  .foot{margin-top:clamp(56px,7vw,88px);padding-top:30px;border-top:1px solid var(--line)}
+  .foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
+  .foot b{font-size:13.5px;font-weight:750;letter-spacing:-.03em}
+  .foot p{margin-top:8px;font-size:12px;line-height:1.75;color:var(--ink-3);max-width:36ch}
+  .foot h4{font-size:10.5px;letter-spacing:.14em;color:var(--ink-3);font-family:var(--serif);font-weight:400;margin-bottom:10px}
+  .foot ul li{margin-bottom:6px}
+  .foot ul a{font-size:12.5px;color:var(--ink-2);transition:color .16s}
+  .foot ul a:hover{color:var(--accent)}
+  .foot-legal{margin-top:32px;padding-top:18px;border-top:1px solid var(--line-2);font-size:11px;line-height:1.8;color:var(--ink-3)}
+  .mob-cta{display:none}
+
+  /* ── detail sheet ────────────────────────────────── */
+  .sheet-root{position:fixed;inset:0;z-index:120;visibility:hidden}
+  .sheet-root.open{visibility:visible}
+  .sheet-bg{position:absolute;inset:0;background:rgba(6,15,26,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .28s}
+  .sheet-root.open .sheet-bg{opacity:1}
+  .sheet{
+    position:absolute;top:0;right:0;height:100%;width:min(560px,100%);
+    background:var(--paper);border-left:1px solid var(--line);
+    display:flex;flex-direction:column;
+    transform:translateX(100%);transition:transform .34s cubic-bezier(.32,.72,0,1);
+    box-shadow:-30px 0 60px -30px rgba(0,0,0,.4);
   }
-  .pc-table tr.group-row .gh-range { float: right; font-weight: 600; color: var(--accent-ink); }
+  .sheet-root.open .sheet{transform:none}
+  .sheet-top{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line);flex:none}
+  .sheet-cat{font-size:11px;font-weight:650;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase}
+  .sheet-close{margin-left:auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--paper-2);color:var(--ink-2);font-size:14px;transition:background .18s,color .18s}
+  .sheet-close:hover{background:var(--ink);color:var(--paper)}
+  .sheet-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:clamp(22px,4vw,34px) clamp(20px,4vw,34px) 28px}
+  .sheet-scroll h3{font-size:clamp(22px,3.4vw,27px);font-weight:800;letter-spacing:-.045em;line-height:1.3}
+  .sheet-tag{margin-top:8px;font-size:14px;line-height:1.6;color:var(--ink-2)}
+  .sheet-price{display:flex;align-items:baseline;gap:9px;margin-top:20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .sheet-price span{font-size:10.5px;letter-spacing:.12em;color:var(--ink-3);font-weight:650}
+  .sheet-price strong{font-size:26px;font-weight:800;letter-spacing:-.04em;color:var(--accent);font-variant-numeric:tabular-nums}
+  .sheet-price em{font-style:normal;font-size:11.5px;color:var(--ink-3)}
+  .sheet-lead{margin-top:18px;font-size:14px;line-height:1.75;color:var(--ink-2)}
+  .sheet-block{margin-top:26px}
+  .sheet-block h4{font-family:var(--serif);font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);font-weight:400;margin-bottom:10px;text-transform:uppercase}
+  .ptable{width:100%;border-collapse:collapse;font-size:13.5px}
+  .ptable th{text-align:left;font-size:10.5px;letter-spacing:.1em;color:var(--ink-3);font-weight:650;padding:0 0 9px;border-bottom:1px solid var(--line)}
+  .ptable th:last-child,.ptable td:last-child{text-align:right}
+  .ptable td{padding:11px 0;border-bottom:1px solid var(--line-2);color:var(--ink-2);line-height:1.5}
+  .ptable td:first-child{color:var(--ink);font-weight:600;padding-right:12px}
+  .ptable td:last-child{font-variant-numeric:tabular-nums;font-weight:650;color:var(--ink);white-space:nowrap;padding-left:12px}
+  .specs{display:flex;flex-direction:column}
+  .specs>div{display:grid;grid-template-columns:5.8em minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line-2)}
+  .specs>div:last-child{border-bottom:0}
+  .specs dt{font-size:12.5px;color:var(--ink-3);font-weight:600;line-height:1.6}
+  .specs dd{font-size:13.5px;color:var(--ink-2);line-height:1.6}
+  .notes li{position:relative;padding-left:13px;font-size:13px;line-height:1.65;color:var(--ink-2);margin-bottom:7px}
+  .notes li::before{content:"–";position:absolute;left:0;top:0;color:var(--ink-3)}
+  .sheet-foot{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;padding:14px clamp(16px,3vw,22px);padding-bottom:calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:color-mix(in srgb,var(--paper) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .sheet-foot .btn{padding:13px 18px;font-size:13.5px;border-radius:12px}
+  .sheet-foot .btn-ghost{border:1px solid var(--line);color:var(--ink-2)}
+  .sheet-foot .btn-ghost:hover{background:var(--paper-2);border-color:var(--ink-3)}
+  .sheet-foot .btn-primary{background:var(--ink);color:var(--paper)}
+  .sheet-foot .btn-primary:hover{background:var(--accent)}
 
-  body.mode-table .grid { display: none; }
-  body.mode-table .table-area { display: block; }
-  body.mode-card .grid { display: grid; }
-  body.mode-card .table-area { display: none; }
-
-  /* Side cart */
-  .side-cart h3 { margin: 0 0 8px; font-size: 14px; font-weight: 800; }
-  .side-list { max-height: 380px; overflow-y: auto; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 8px 0; }
-  .side-item { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px dashed var(--line); font-size: 12px; }
-  .side-item:last-child { border-bottom: none; }
-  .side-item-name { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .side-item-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-  .qty-ctrl { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--surface-sub); }
-  .qty-ctrl button { border: none; background: none; color: var(--ink); font-size: 12px; font-weight: 700; width: 20px; height: 20px; cursor: pointer; padding: 0; }
-  .qty-ctrl span { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; padding: 0 4px; }
-  .side-total { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 800; margin-bottom: 4px; }
-  .side-vat { font-size: 11.5px; color: var(--ink-2); margin-bottom: 10px; }
-  .side-btns { display: flex; gap: 6px; }
-  .side-btns button, .side-btns a { flex: 1; text-align: center; font-size: 11.5px; }
-  .empty { grid-column: 1 / -1; text-align: center; padding: 36px 16px; color: var(--ink-3); font-size: 13.5px; background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; }
-
-  /* Mobile bottom bar */
-  .cart-bar {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-    background: var(--surface);
-    border-top: 1px solid var(--line);
-    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.1);
-    display: none;
+  /* ── responsive ──────────────────────────────────── */
+  @media (max-width:1180px){
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .shell{grid-template-columns:184px minmax(0,1fr);gap:36px}
   }
-  .cart-bar.show { display: block; }
-  .cart-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .cart-info { min-width: 0; }
-  .cart-count { font-size: 12px; color: var(--ink-2); font-weight: 600; }
-  .cart-total { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 800; color: var(--ink); }
-  .cart-btns { display: flex; gap: 6px; flex-shrink: 0; }
-  .btn-reset { border: 1px solid var(--line); background: var(--surface-sub); color: var(--ink-2); font: inherit; font-size: 12px; font-weight: 700; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
-  .btn-copy { border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-ink); font: inherit; font-size: 12px; font-weight: 700; padding: 8px 11px; border-radius: 8px; cursor: pointer; }
-  .btn-kakao { text-decoration: none; background: #fee500; color: #191919; font-size: 12px; font-weight: 800; padding: 8px 12px; border-radius: 8px; white-space: nowrap; }
-
-  /* Modals */
-  .modal-bg {
-    position: fixed; inset: 0; z-index: 50;
-    background: rgba(15, 23, 42, 0.55);
-    display: none; align-items: flex-end; justify-content: center;
-    padding: 14px;
+  @media (max-width:1023px){
+    .chapbar{display:block;position:sticky;top:var(--topbar);z-index:60;background:color-mix(in srgb,var(--paper) 97%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .chapbar-in{display:flex;overflow-x:auto;padding:0 8px;scrollbar-width:none}
+    .chapbar-in::-webkit-scrollbar{display:none}
+    .chapbar a{flex:none;position:relative;padding:12px 11px 11px;font-size:12.5px;color:var(--ink-3);white-space:nowrap;letter-spacing:-.02em;transition:color .18s}
+    .chapbar a b{font-family:var(--serif);font-size:9.5px;font-weight:400;opacity:.55;margin-right:4px}
+    .chapbar a.on{color:var(--ink);font-weight:700}
+    .chapbar a.on::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:2px;background:var(--accent)}
+    .searchwrap{position:static}
+    .sec,.cat-sec{scroll-margin-top:calc(var(--topbar) + 62px)}
+    .shell{display:block;padding:0}
+    .toc{display:none}
+    .content{padding:0 clamp(18px,4vw,32px) 90px}
+    .hero-in{padding:0 clamp(18px,4vw,32px)}
+    .topnav a:not(.kakao){display:none}
+    .topbar-in{padding:0 clamp(16px,4vw,28px)}
+    .goal-panel{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr;row-gap:26px}
+    .cta{grid-template-columns:1fr}
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .hero-facts{max-width:420px}
   }
-  .modal-bg.open { display: flex; }
-  .modal {
-    width: 100%; max-width: 520px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 16px;
-    margin-bottom: env(safe-area-inset-bottom);
-    box-shadow: var(--shadow);
-    max-height: 88vh;
-    overflow-y: auto;
-  }
-  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
-  .modal-head h3 { margin: 0; font-size: 15.5px; font-weight: 800; }
-  .modal-close { border: none; background: none; color: var(--ink-2); font-size: 18px; cursor: pointer; padding: 4px; }
-  .modal-hint { margin: 0 0 8px; font-size: 12px; color: var(--ink-2); }
-  .modal-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
-  .modal-tab { flex: 1; border: 1px solid var(--line); background: var(--surface-sub); color: var(--ink-2); font: inherit; font-size: 12px; font-weight: 700; padding: 7px; border-radius: 8px; cursor: pointer; }
-  .modal-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-  .detail-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
-  .detail-price { text-align: right; flex-shrink: 0; }
-  .detail-facts { margin: 0; padding: 0; list-style: none; }
-  .detail-facts li { position: relative; padding: 5px 0 5px 14px; font-size: 12.5px; color: var(--ink-2); border-bottom: 1px dashed var(--line); }
-  .detail-facts li:last-child { border-bottom: none; }
-  .detail-facts li::before { content: "·"; position: absolute; left: 2px; color: var(--accent); font-weight: 800; }
-  .detail-facts li b { color: var(--ink); font-weight: 700; }
-  .detail-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-  .detail-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-  .detail-tag { font-size: 10.5px; font-weight: 600; color: var(--ink-2); background: var(--surface-sub); border: 1px solid var(--line); border-radius: 999px; padding: 1px 7px; }
-  .detail-actions > * { flex: 1 1 120px; text-align: center; padding: 8px 6px; border-radius: 8px; font-size: 12px; }
-
-  .receipt-box { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; font-size: 12.5px; }
-  .receipt-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 10px; }
-  .receipt-head h4 { margin: 0; font-size: 15px; font-weight: 800; }
-  .receipt-meta { font-size: 11px; color: #475569; text-align: right; }
-  .receipt-client { width: 100%; border: 1px dashed #cbd5e1; border-radius: 6px; padding: 5px 8px; font: inherit; font-size: 12px; margin-bottom: 10px; color: #0f172a; background: #f8fafc; }
-  .receipt-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 10px; }
-  .receipt-table th { text-align: left; border-bottom: 1px solid #cbd5e1; padding: 5px 4px; color: #475569; font-size: 11px; }
-  .receipt-table td { padding: 6px 4px; border-bottom: 1px solid #f1f5f9; }
-  .receipt-table .qty-ctrl { background: #f8fafc; border-color: #cbd5e1; }
-  .receipt-table .qty-ctrl button { color: #0f172a; }
-  .receipt-sum { border-top: 2px solid #0f172a; padding-top: 8px; display: flex; justify-content: space-between; font-weight: 800; font-size: 14px; }
-  .receipt-vat { display: flex; justify-content: space-between; font-size: 11.5px; color: #475569; margin-top: 2px; }
-  .quote-text {
-    width: 100%; min-height: 150px;
-    background: var(--surface-sub); color: var(--ink);
-    border: 1px solid var(--line); border-radius: 10px;
-    padding: 11px; font-family: 'Pretendard', sans-serif;
-    font-size: 13px; line-height: 1.55;
-    white-space: pre-wrap; user-select: text; -webkit-user-select: text;
-  }
-
-  .pkg-area { margin-top: 16px; display: grid; grid-template-columns: 1fr; gap: 10px; }
-  .pkg-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; box-shadow: var(--shadow); }
-  .pkg-card h3 { margin: 0 0 4px; font-size: 14px; font-weight: 800; }
-  .pkg-card p { margin: 0 0 8px; font-size: 12px; color: var(--ink-2); }
-  .pkg-card ul { margin: 0; padding-left: 16px; font-size: 12px; color: var(--ink-2); }
-  .pkg-card ul li { margin-bottom: 2px; }
-  .pkg-card .pkg-note { margin-top: 8px; font-size: 11.5px; color: var(--ink-3); }
-
-  .footer-legal { margin-top: 18px; font-size: 11.5px; color: var(--ink-3); line-height: 1.55; text-align: center; }
-  .footer-links a { color: var(--ink-3); text-decoration: underline; margin: 0 5px; }
-
-  /* Mobile */
-  @media (max-width: 599px) {
-    .search-row { flex-wrap: nowrap; }
-    .search-box { flex: 1 1 90px; }
-    .sort-sel { padding: 8px 6px; font-size: 12px; }
-    .view-toggle { padding: 8px 6px; }
-    .summary-bar > span:last-child { display: none; }
-  }
-
-  /* Desktop */
-  @media (min-width: 720px) and (max-width: 1023px) {
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (min-width: 1024px) {
-    .wrap { padding: 10px 18px 28px; max-width: 1560px; }
-    .hero { padding: 7px 12px; margin-bottom: 6px; border-radius: 10px; flex-wrap: nowrap; }
-    .hero-left { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-    .brand-tag { margin-bottom: 0; font-size: 10px; }
-    .hero h1 { font-size: 15px; }
-    .hero-sub { margin: 0; font-size: 11px; }
-    .hero-links { width: auto; justify-content: flex-end; flex-wrap: nowrap; }
-    .notice-box { margin-bottom: 4px; }
-    .notice-btn { padding: 4px 11px; font-size: 11.5px; }
-
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 3px 0 6px; }
-    .tabs { padding-bottom: 0; }
-    .tab-btn { padding: 5px 10px; font-size: 12px; }
-    .search-row { flex: 1; min-width: 320px; }
-    .search-box input { padding: 6px 28px 6px 10px; font-size: 13px; }
-    .sort-sel, .view-toggle { padding: 6px 9px; font-size: 12px; }
-
-    .main-layout.has-cart { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 14px; align-items: start; }
-    .main-layout.has-cart .side-cart {
-      display: block;
-      position: sticky;
-      top: 95px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 13px;
-      box-shadow: var(--shadow);
+  @media (max-width:767px){
+    :root{--topbar:56px}
+    body{font-size:15px}
+    .topbar-in{gap:12px}
+    .brand b{font-size:15px}
+    .brand span{font-size:9px}
+    .topnav a.kakao{padding:8px 14px;font-size:12.5px}
+    .hero{padding-top:44px}
+    .hero h1{font-size:31px;line-height:1.22}
+    .hero-lede{font-size:14px;margin-top:18px}
+    .hero-actions{margin-top:24px;gap:8px}
+    .hero-actions .btn{flex:1;padding:13px 10px;font-size:13.5px}
+    .hero-tables{margin-top:22px;font-size:12.5px;gap:8px 14px}
+    .hero-tables .lbl{width:100%;margin-bottom:2px}
+    .fact{padding:16px 14px}
+    .fact b{font-size:26px}
+    .fact span{font-size:11px;margin-top:6px}
+    .hero-foot{margin-top:34px;font-size:11.5px;gap:5px 14px}
+    .hero-foot span + span::before{content:none}
+    .sec-head h2{letter-spacing:-.04em}
+    .goals{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:24px -18px 0;padding:2px 18px 10px;scrollbar-width:none}
+    .goals::-webkit-scrollbar{display:none}
+    .goal{flex:0 0 68%;scroll-snap-align:start;min-height:104px;padding:15px}
+    .goal .g-t{font-size:13.5px}
+    .goal-panel{margin-top:16px;gap:12px}
+    .pkg{padding:20px 18px;border-radius:16px}
+    .pkg h3{font-size:19px}
+    .pkg-items li{grid-template-columns:1fr;gap:2px;padding:10px 0}
+    .pkg-meta{grid-template-columns:1fr;gap:16px}
+    .pkg-purpose{font-size:13px}
+    .searchwrap{margin-top:40px;padding:10px 0;gap:10px}
+    .search-field{height:42px}
+    .search-count{display:none}
+    .cards{grid-template-columns:1fr;gap:10px}
+    .card{padding:18px 16px 15px;border-radius:14px}
+    .card-consult{padding:18px 16px;border-radius:14px}
+    .card-name{font-size:15.5px}
+    .card-tag{font-size:13px}
+    .card-lead{-webkit-line-clamp:2;font-size:12px}
+    .cat-head{padding-bottom:18px;margin-bottom:18px}
+    .steps{grid-template-columns:1fr;gap:22px;margin-top:26px}
+    .steps li{padding:20px 0 0}
+    .policy-grid{grid-template-columns:1fr;gap:10px;margin-top:24px}
+    .policy{padding:18px}
+    .meeting{padding:16px;gap:4px 18px}
+    .cta{padding:30px 22px;border-radius:20px;margin-top:56px}
+    .cta-actions{margin-top:4px}
+    .foot-grid{grid-template-columns:1fr;gap:24px}
+    .content{padding-bottom:112px}
+    .mob-cta{
+      display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:70;
+      padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+      background:color-mix(in srgb,var(--paper) 92%,transparent);
+      -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+      border-top:1px solid var(--line);
     }
-    body.mode-table .cart-bar { display: none !important; }
-    .cart-bar { display: none !important; }
-
-    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .modal-bg { align-items: center; }
-    .pkg-area { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .card-name { font-size: 15.5px; }
-    .price { font-size: 15px; }
+    .mob-cta-txt{flex:1;min-width:0;line-height:1.3}
+    .mob-cta-txt b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.03em}
+    .mob-cta-txt span{font-size:11px;color:var(--ink-3)}
+    .mob-cta a{flex:none;background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:999px;font-size:13px;font-weight:650}
+    .sheet{top:auto;bottom:0;height:auto;max-height:92vh;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:20px 20px 0 0;transform:translateY(100%)}
+    .sheet::before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:38px;height:4px;border-radius:99px;background:var(--line);z-index:2}
+    .sheet-top{padding:18px 18px 12px;border-bottom:0}
+    .sheet-scroll{padding:0 18px 20px}
+    .sheet-foot{padding:12px 14px calc(12px + env(safe-area-inset-bottom));grid-template-columns:1fr 1.35fr}
+    .sheet-foot .btn{font-size:12.5px;padding:12px 10px}
+  }
+  @media (prefers-color-scheme: dark){
+    .goal[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#08131F;box-shadow:0 16px 30px -22px rgba(0,0,0,.9)}
+    .goal[aria-selected="true"] .g-no,.goal[aria-selected="true"] .g-s{color:rgba(8,19,31,.62)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+  @media print{
+    .topbar,.toc,.mob-cta,.searchwrap,.sheet-root{display:none !important}
+    .shell{display:block}
+    body{background:#fff}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="hero">
-    <div class="hero-left">
-      <span class="brand-tag">(주)강한사람들 공식 상품 안내</span>
-      <h1>전체상품 안내 · 마케팅 카탈로그</h1>
-      <p class="hero-sub">5개 분야 23개 상품 · 단가는 상시 변동 · VAT 별도</p>
-    </div>
-    <div class="hero-links">
-      <a class="on" href="./products.html">전체상품 안내</a>
+<a class="skip" href="#catalog">본문으로 바로가기</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./products.html" aria-label="강한사람들 마케팅 상품 안내">
+      <b>강한사람들</b>
+      <span>MARKETING CATALOGUE</span>
+    </a>
+    <nav class="topnav" aria-label="페이지 이동">
       <a href="./index.html">핫딜·커뮤니티</a>
       <a href="./press.html">언론사</a>
       <a href="./cafe.html">카페 총정리</a>
-      <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 문의</a>
-    </div>
+      <a href="./products.html" class="on" aria-current="page">전체상품 안내</a>
+      <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
+    </nav>
   </div>
+</header>
 
-  <div class="notice-box" id="noticeBox">
-    <button class="notice-btn" id="noticeToggle" type="button">
-      <span>📌 공통 진행 조건 · 환불·A/S 기준 보기</span>
-      <span id="noticeArrow">▾</span>
-    </button>
-    <div class="notice-body">
-      <h4>공통 안내</h4>
-      <ul>
-        <li>모든 단가는 VAT 별도이며, 상품별 최소 진행 수량이 있습니다.</li>
-        <li>선결제 원칙 · 전 상품 세금계산서 발행 가능.</li>
-        <li>업종(병의원·금융·보험·주식·코인·창업 등)에 따라 심의 및 별도 단가가 적용될 수 있습니다.</li>
-        <li>도박·성인·불법 대출 등 불법 업종은 진행하지 않습니다.</li>
-      </ul>
-      <h4>추가금이 붙는 경우</h4>
-      <ul>
-        <li>카페·당근 바이럴: 오후 6~7시 이후 야간 발행 또는 주말 발행 시 건당 10,000원 추가.</li>
-        <li>카페 바이럴 댓글 증량: 추가 계정 1개당 3,000원.</li>
-        <li>원고 작성 대행: 상품별 별도(카페 옵션 5,000원~, 지식인·상위노출 10,000원, 언론 20,000원).</li>
-        <li>카페 리스트 외 희망 카페: 내부 기준 미충족 시 계정당 10,000원.</li>
-      </ul>
-      <h4>A/S 기준</h4>
-      <ul>
-        <li>카페·당근 바이럴: 24시간 이내 삭제 시 1회 무상 A/S(기존 원고, 동일 카페 재발행 불가).</li>
-        <li>카페 핫딜: 2시간 이내 삭제 시 하위 등급으로 A/S.</li>
-        <li>커뮤니티 핫딜: 루리웹·에펨코리아·인스티즈·아카라이브는 1시간 이후 A/S 없음, 더쿠·뽐뿌는 A/S 불가.</li>
-        <li>댓글 작업: 삭제·차단 시 재작업 및 A/S 불가.</li>
-      </ul>
-      <h4>환불</h4>
-      <ul>
-        <li>진행 시작 후 환불은 잔여 건 기준 50% 한도(카페·당근).</li>
-        <li>원고 작성 후 취소 시 원고비 차감. 언론 송출 후에는 수정·삭제·환불 불가.</li>
-      </ul>
-    </div>
+<nav class="chapbar" id="chapbar" aria-label="챕터 이동">
+  <div class="chapbar-in">
+    <a href="#goals" class="on"><b>01</b>목적별 추천</a>
+    <a href="#cat-nc"><b>02</b>네이버·커뮤니티</a>
+    <a href="#cat-blog"><b>03</b>블로그·지식인</a>
+    <a href="#cat-rank"><b>04</b>상위노출</a>
+    <a href="#cat-sns"><b>05</b>SNS</a>
+    <a href="#cat-etc"><b>06</b>언론·평판</a>
+    <a href="#process"><b>07</b>프로세스</a>
+    <a href="#policy"><b>08</b>공통 기준</a>
   </div>
+</nav>
 
-  <div class="controls">
-    <div class="tabs" id="tabs"></div>
-    <div class="search-row">
-      <div class="search-box">
-        <input id="searchInput" type="search" placeholder="상품명, 키워드, 조건 검색 (예: 최소 10건, 25일, 인플루언서)" autocomplete="off">
-        <button class="clear-btn" id="clearSearch" type="button" aria-label="검색어 지우기">✕</button>
+<main id="main">
+  <!-- ── COVER ───────────────────────────────────── -->
+  <section class="hero" id="top">
+    <div class="hero-in">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><i></i>(주)강한사람들 · 마케팅 상품 안내</p>
+          <h1>온라인에서 고객이<br class="pc"> 실제로 반응하는<br class="pc"> <span class="hl">자리</span>를 만듭니다.</h1>
+          <p class="hero-lede">
+            네이버 카페·블로그·지식인, 검색 상위노출, 당근·스레드·인스타그램, 언론 홍보까지 —
+            강한사람들은 광고주와 고객이 만나는 접점을 직접 기획하고 집행하는 마케팅 실행사입니다.
+            5개 분야 23개 상품을 목적에 맞게 조합해 제안합니다.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
+            <a class="btn btn-ghost" href="#goals">목적별 추천 보기</a>
+          </div>
+          <div class="hero-tables">
+            <span class="lbl">단가표</span>
+            <a href="./index.html">핫딜·커뮤니티 <i>↗</i></a>
+            <a href="./press.html">언론사 <i>↗</i></a>
+            <a href="./cafe.html">카페 총정리 <i>↗</i></a>
+          </div>
+        </div>
+        <aside class="hero-facts" aria-label="강한사람들 주요 지표">
+          <div class="fact"><b>23</b><span>마케팅 상품</span></div>
+          <div class="fact"><b>5</b><span>핵심 서비스 분야</span></div>
+          <div class="fact"><b>116</b><span>제휴 언론 매체</span></div>
+          <div class="fact"><b>4,418</b><span>크몽 누적 거래</span></div>
+        </aside>
       </div>
-      <select class="sort-sel" id="sortSelect" aria-label="정렬">
-        <option value="no">기본순</option>
-        <option value="price_asc">낮은 단가순</option>
-        <option value="price_desc">높은 단가순</option>
-      </select>
-      <button class="view-toggle" id="viewToggle" type="button">표/카드</button>
+      <div class="hero-foot">
+        <span>크몽 평점 <b>4.8</b> (리뷰 1,070건)</span>
+        <span>고객 만족도 <b>98%</b></span>
+        <span>전 상품 <b>세금계산서 발행</b></span>
+        <span>표기 단가는 <b>VAT 별도</b></span>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="cat-overview" id="catOverview"></div>
-
-  <div class="summary-bar">
-    <span id="resultCount">불러오는 중...</span>
-    <span>카드를 누르면 상세 조건 · 담기로 예상 견적을 계산합니다</span>
-  </div>
-
-  <div class="main-layout" id="mainLayout">
-    <div>
-      <div class="grid" id="cardGrid"></div>
-      <div class="table-area" id="tableArea"></div>
-    </div>
-    <aside class="side-cart" id="sideCart">
-      <h3>관심 상품 견적 <span id="sideCount" style="color:var(--accent-ink)"></span></h3>
-      <div class="side-list" id="sideList"></div>
-      <div class="side-total" id="sideTotal">₩0</div>
-      <div class="side-vat" id="sideVat">VAT 포함 ₩0</div>
-      <div class="side-btns">
-        <button class="btn-reset" id="sideReset" type="button">비우기</button>
-        <button class="btn-copy" id="sideQuoteBtn" type="button">견적서</button>
-        <a class="btn-kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡</a>
+  <div class="shell">
+    <!-- ── TOC ───────────────────────────────────── -->
+    <aside class="toc" aria-label="목차">
+      <p class="toc-t">CONTENTS</p>
+      <nav>
+        <a class="toc-link on" href="#goals"><b>01</b>목적별 추천</a>
+        <a class="toc-link" href="#cat-nc"><b>02</b>네이버 · 커뮤니티</a>
+        <a class="toc-link" href="#cat-blog"><b>03</b>블로그 · 지식인</a>
+        <a class="toc-link" href="#cat-rank"><b>04</b>상위노출 · 검색</a>
+        <a class="toc-link" href="#cat-sns"><b>05</b>SNS · 플랫폼</a>
+        <a class="toc-link" href="#cat-etc"><b>06</b>언론 · 평판</a>
+        <a class="toc-link" href="#process"><b>07</b>진행 프로세스</a>
+        <a class="toc-link" href="#policy"><b>08</b>공통 기준</a>
+      </nav>
+      <div class="toc-cta">
+        <p>어떤 상품이 맞을지<br>고민되신다면</p>
+        <a href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡으로 상담</a>
       </div>
     </aside>
-  </div>
 
-  <div class="pkg-area">
-    <div class="pkg-card">
-      <h3>🏬 오프라인 매장 패키지</h3>
-      <p>지역 기반 노출 → 방문·예약 유입</p>
-      <ul>
-        <li>맘카페·지역카페 바이럴 30건</li>
-        <li>블로그 일반배포 15건</li>
-        <li>지식인 Q&amp;A 세트 5건</li>
-        <li>택1: 당근 일반배포 / 블라인드 배포</li>
-      </ul>
-      <div class="pkg-note">구성 단가표는 상담 시 안내드립니다.</div>
-    </div>
-    <div class="pkg-card">
-      <h3>🚀 브랜드 런칭 패키지</h3>
-      <p>신생 브랜드 인지도 확보 · 풀세팅</p>
-      <ul>
-        <li>카페 바이럴 총 100건</li>
-        <li>블로그 일반배포 10건</li>
-        <li>지식인 Q&amp;A 배포 10건</li>
-        <li>기사 송출 1건</li>
-        <li>택1: 핫딜 1건 / 당근 배포</li>
-      </ul>
-      <div class="pkg-note">구성 단가표는 상담 시 안내드립니다.</div>
-    </div>
-    <div class="pkg-card">
-      <h3>🛍️ 온라인 쇼핑몰 패키지</h3>
-      <p>제품 노출 → 클릭 → 구매 전환</p>
-      <ul>
-        <li>맘카페·지역카페 바이럴 30건(댓글 세트 포함)</li>
-        <li>디럭스 핫딜 게시글 5건</li>
-        <li>지식인 Q&amp;A 세트 5건</li>
-        <li>블로그 일반배포 10건</li>
-      </ul>
-      <div class="pkg-note">구성 단가표는 상담 시 안내드립니다.</div>
-    </div>
-  </div>
-
-  <p class="footer-legal">
-    ※ 본 자료는 (주)강한사람들의 업무 협의 과정에서 제공되는 공식 자산입니다. 협력 업체는 없으며 무단 배포 및 2차 공유 시 법적 책임이 발생할 수 있습니다.<br>
-    ※ 표기 단가는 최저가 기준이며, 키워드·업종·수량에 따라 실제 견적은 달라질 수 있습니다.<br>
-    <span class="footer-links">
-      <a href="https://ripe-syrup-5b9.notion.site/1e5da38a536580f1896be99567804b09" target="_blank" rel="noopener">노션 원문 (전체상품 안내)</a>
-    </span>
-  </p>
-</div>
-
-<div class="cart-bar" id="cartBar">
-  <div class="cart-inner">
-    <div class="cart-info">
-      <div class="cart-count" id="cartCount">선택 0건</div>
-      <div class="cart-total" id="cartTotal">₩0</div>
-    </div>
-    <div class="cart-btns">
-      <button class="btn-reset" id="cartReset" type="button">비우기</button>
-      <button class="btn-copy" id="cartCopy" type="button">견적서</button>
-      <a class="btn-kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡</a>
-    </div>
-  </div>
-</div>
-
-<!-- 상세 모달 -->
-<div class="modal-bg" id="detailModal">
-  <div class="modal">
-    <div class="modal-head">
-      <h3 id="detailTitle">상품 상세</h3>
-      <button class="modal-close" id="detailClose" type="button" aria-label="닫기">✕</button>
-    </div>
-    <div class="detail-top">
-      <div id="detailMeta" style="font-size:12px;color:var(--ink-2)"></div>
-      <div class="detail-price">
-        <div class="price" id="detailPrice">₩0</div>
-        <div class="unit-note" id="detailUnit">VAT 별도</div>
-      </div>
-    </div>
-    <ul class="detail-facts" id="detailFacts"></ul>
-    <div class="detail-actions">
-      <a class="link-btn" id="detailNotion" href="#" target="_blank" rel="noopener">노션 상세보기</a>
-      <button class="pick-btn" id="detailPick" type="button">관심 상품 담기</button>
-      <a class="btn-kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 문의</a>
-    </div>
-  </div>
-</div>
-
-<!-- 견적 모달 -->
-<div class="modal-bg" id="quoteModal">
-  <div class="modal">
-    <div class="modal-head">
-      <h3>관심 상품 견적서</h3>
-      <button class="modal-close" id="quoteClose" type="button" aria-label="닫기">✕</button>
-    </div>
-    <div class="modal-tabs">
-      <button type="button" class="modal-tab active" data-mtab="receipt">🧾 캡처용 견적표</button>
-      <button type="button" class="modal-tab" data-mtab="text">📋 텍스트 복사</button>
-    </div>
-    <div id="receiptPane">
-      <div class="receipt-box">
-        <div class="receipt-head">
-          <h4>(주)강한사람들 견적서</h4>
-          <div class="receipt-meta" id="receiptDate"></div>
+    <div class="content">
+      <!-- ── 01 GOAL ─────────────────────────────── -->
+      <section class="sec" id="goals">
+        <div class="sec-head">
+          <p class="kicker"><b>01</b> Goal <i></i></p>
+          <h2>지금 필요한 마케팅부터<br class="pc"> 골라 보세요.</h2>
+          <p class="sec-lede">상황을 하나 고르면, 그 목적에 맞는 패키지 구성과 추천 상품을 근거와 함께 보여 드립니다. 패키지는 수량과 조합을 조정할 수 있습니다.</p>
         </div>
-        <input class="receipt-client" id="clientInput" type="text" placeholder="고객명 / 브랜드명 입력 (선택)">
-        <table class="receipt-table">
-          <thead>
-            <tr>
-              <th>상품명</th>
-              <th style="text-align:center;width:70px">수량</th>
-              <th style="text-align:right">금액</th>
-            </tr>
-          </thead>
-          <tbody id="receiptBody"></tbody>
-        </table>
-        <div class="receipt-sum"><span>합계 (VAT 별도)</span><span id="receiptSub">₩0</span></div>
-        <div class="receipt-vat"><span>VAT 포함 총액 (10%)</span><span id="receiptTot">₩0</span></div>
+        <div class="goals" role="tablist" aria-label="광고 목적 선택" id="goalTabs"></div>
+        <div class="goal-panel" id="goalPanel" role="tabpanel" aria-live="polite"></div>
+      </section>
+
+      <!-- ── CATALOG ─────────────────────────────── -->
+      <div class="searchwrap" id="catalog">
+        <label class="search-field" for="q">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input id="q" type="search" placeholder="상품명·키워드로 찾기 — 카페, 상위노출, 체험단…" autocomplete="off" aria-label="상품 검색">
+          <button class="q-clear" id="qClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+        </label>
+        <p class="search-count"><b id="qCount">23</b><span id="qLabel">개 상품 · 5개 분야</span></p>
       </div>
+
+      <section class="sec cat-sec" id="cat-nc">
+        <header class="cat-head">
+          <div class="cat-line"><span class="cat-no">02</span><span class="cat-en">NAVER &amp; COMMUNITY</span><span class="cat-count" data-cat-count="nc">6개 상품</span></div>
+          <h2>네이버 · 커뮤니티</h2>
+          <p class="cat-desc">맘카페·지역카페·핫딜 게시판 — 사람들이 실제로 머무는 곳에서 입소문을 시작합니다.</p>
+        </header>
+        <div class="cards" data-cat="nc"></div>
+      </section>
+
+      <section class="sec cat-sec" id="cat-blog">
+        <header class="cat-head">
+          <div class="cat-line"><span class="cat-no">03</span><span class="cat-en">BLOG &amp; Q&amp;A</span><span class="cat-count" data-cat-count="blog">6개 상품</span></div>
+          <h2>블로그 · 지식인</h2>
+          <p class="cat-desc">검색 결과에 쌓이는 글. 리뷰 배포부터 브랜드 블로그 운영까지 단계별로 쌓습니다.</p>
+        </header>
+        <div class="cards" data-cat="blog"></div>
+      </section>
+
+      <section class="sec cat-sec" id="cat-rank">
+        <header class="cat-head">
+          <div class="cat-line"><span class="cat-no">04</span><span class="cat-en">SEARCH RANKING</span><span class="cat-count" data-cat-count="rank">6개 상품</span></div>
+          <h2>상위노출 · 검색 최적화</h2>
+          <p class="cat-desc">같은 콘텐츠도 위치가 다르면 결과가 다릅니다. 키워드로 검색 첫 화면의 자리를 잡습니다.</p>
+        </header>
+        <div class="cards" data-cat="rank"></div>
+      </section>
+
+      <section class="sec cat-sec" id="cat-sns">
+        <header class="cat-head">
+          <div class="cat-line"><span class="cat-no">05</span><span class="cat-en">SNS &amp; PLATFORM</span><span class="cat-count" data-cat-count="sns">3개 상품</span></div>
+          <h2>SNS · 당근 · 스레드 · 인스타</h2>
+          <p class="cat-desc">동네와 관심사 단위로 좁혀서, 짧고 빠르게 퍼뜨립니다.</p>
+        </header>
+        <div class="cards" data-cat="sns"></div>
+      </section>
+
+      <section class="sec cat-sec" id="cat-etc">
+        <header class="cat-head">
+          <div class="cat-line"><span class="cat-no">06</span><span class="cat-en">PRESS &amp; REPUTATION</span><span class="cat-count" data-cat-count="etc">2개 상품</span></div>
+          <h2>언론 홍보 · 평판 관리</h2>
+          <p class="cat-desc">기사와 평판 — 고객이 검색했을 때 남는 인상을 관리합니다.</p>
+        </header>
+        <div class="cards" data-cat="etc"></div>
+      </section>
+
+      <div class="empty is-hidden" id="empty">
+        <b>해당하는 상품이 없습니다.</b>
+        <span>다른 키워드로 검색하시거나, 카카오톡으로 문의해 주세요.</span>
+      </div>
+
+      <!-- ── 07 PROCESS ──────────────────────────── -->
+      <section class="sec" id="process">
+        <div class="sec-head">
+          <p class="kicker"><b>07</b> Process <i></i></p>
+          <h2>상담부터 리포트까지,<br class="pc"> 네 단계로 진행됩니다.</h2>
+          <p class="sec-lede">상품마다 조금씩 다르지만, 모든 진행은 같은 순서를 따릅니다. 결제 후 1:1 카카오톡 방에서 담당자가 함께합니다.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-no">STEP 01</span>
+            <h3>상담 · 목적 파악</h3>
+            <p>업종과 목표, 예산을 확인하고 진행 가능 여부와 견적을 안내합니다. 이때 1:1 전담 카카오톡 방이 열립니다.</p>
+          </li>
+          <li>
+            <span class="step-no">STEP 02</span>
+            <h3>맞춤 채널 · 원고 기획</h3>
+            <p>목적에 맞는 채널 조합과 등급을 제안하고, 원고와 사진 등 소재를 함께 준비합니다.</p>
+          </li>
+          <li>
+            <span class="step-no">STEP 03</span>
+            <h3>순차 발행 · 라이브</h3>
+            <p>컨펌된 원고로 일정에 맞춰 발행하고, 진행 상황을 실시간으로 공유합니다.</p>
+          </li>
+          <li>
+            <span class="step-no">STEP 04</span>
+            <h3>A/S · 리포트</h3>
+            <p>삭제·누락 건을 상품 기준에 따라 처리하고, 결과 보고서를 전달합니다.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ── 08 POLICY ───────────────────────────── -->
+      <section class="sec" id="policy">
+        <div class="sec-head">
+          <p class="kicker"><b>08</b> Policy <i></i></p>
+          <h2>진행 전에 알아 두실 기준.</h2>
+          <p class="sec-lede">상품별 세부 조건이 우선이며, 아래는 모든 상품에 공통으로 적용되는 기준입니다.</p>
+        </div>
+        <div class="policy-grid">
+          <article class="policy">
+            <h3><span>01</span>결제 · 세금계산서</h3>
+            <ul>
+              <li>선결제를 원칙으로 하며, 전 상품 세금계산서를 발행합니다.</li>
+              <li>모든 표기 단가는 <b>VAT 별도</b>입니다.</li>
+              <li>진행 단계에 따라 후불·충전 결제가 가능한 상품도 있습니다.</li>
+            </ul>
+          </article>
+          <article class="policy">
+            <h3><span>02</span>환불 규정</h3>
+            <ul>
+              <li>진행 전 취소는 상품별 기준에 따릅니다.</li>
+              <li>원고 작성이 완료되거나 발행된 뒤에는 환불이 제한됩니다.</li>
+              <li>진행 중 환불은 잔여 건 기준 50% 한도로 적용되는 상품이 많습니다.</li>
+            </ul>
+          </article>
+          <article class="policy">
+            <h3><span>03</span>A/S 기준</h3>
+            <ul>
+              <li>카페 게시글은 24시간 내 삭제 시 기존 원고로 1회 무상 재진행합니다.</li>
+              <li>핫딜은 2시간 이내 삭제 시 하위 등급으로 재진행합니다.</li>
+              <li>댓글 작업과 일부 커뮤니티(더쿠·뽐뿌 등)는 A/S가 불가합니다.</li>
+            </ul>
+          </article>
+          <article class="policy">
+            <h3><span>04</span>진행 제한 업종</h3>
+            <ul>
+              <li>도박·성인·불법 대출 등 불법 업종은 취급하지 않습니다.</li>
+              <li>병의원·금융·보험·주식·코인·창업은 광고 심의 기준과 별도 단가가 적용될 수 있습니다.</li>
+              <li>심의 업종은 사전 확인 후 진행 여부를 안내합니다.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="meeting">
+          <b>미팅</b>
+          <span>본사 방문 · 경기도 김포시 고촌읍 장차로5번길 15, 302-6호</span>
+          <span>서울 지역 방문 미팅 (사전 예약)</span>
+          <span>비대면 · Zoom / Google Meet / 카카오톡</span>
+          <span>월~금 10:00–18:00</span>
+        </div>
+      </section>
+
+      <!-- ── CTA ─────────────────────────────────── -->
+      <section class="cta" aria-label="상담 안내">
+        <div>
+          <p class="kicker"><b>Contact</b> <i></i></p>
+          <h2>어떤 상품이 맞을지<br>고민된다면, 목적만 알려 주세요.</h2>
+          <p>업종과 상황을 듣고 5개 분야 23개 상품 중 가장 효율적인 조합을 골라 제안해 드립니다. 상담은 무료입니다.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡 채널로 상담하기</a>
+          <a class="btn btn-ghost" href="https://ripe-syrup-5b9.notion.site/1e5da38a536580f1896be99567804b09" target="_blank" rel="noopener">노션에서 전체 상품 보기 ↗</a>
+          <small>평일 10:00–18:00 · 1:1 전담 카카오톡 진행</small>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <div class="foot-grid">
+          <div>
+            <b>(주)강한사람들</b>
+            <p>네이버 카페바이럴, 핫딜, 블로그, 언론홍보, 스레드 등을 직접 집행하는 마케팅 실행사입니다.</p>
+            <p style="margin-top:10px">경기도 김포시 고촌읍 장차로5번길 15, 302-6호</p>
+          </div>
+          <div>
+            <h4>단가표</h4>
+            <ul>
+              <li><a href="./index.html">핫딜 · 커뮤니티 단가표</a></li>
+              <li><a href="./press.html">언론사 매체 단가표</a></li>
+              <li><a href="./cafe.html">카페 총정리</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>바로가기</h4>
+            <ul>
+              <li><a href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡 채널</a></li>
+              <li><a href="https://ripe-syrup-5b9.notion.site/1e5da38a536580f1896be99567804b09" target="_blank" rel="noopener">노션 전체 상품 안내</a></li>
+              <li><a href="./products.html">전체상품 안내</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="foot-legal">
+          ※ 본 자료는 (주)강한사람들의 업무 협의 과정에서 제공되는 공식 자산입니다. 협력 업체는 없으며 무단 배포 및 2차 공유 시 법적 책임이 발생할 수 있습니다.<br>
+          ※ 표기 단가는 최저가 기준이며, 키워드·업종·수량에 따라 실제 견적은 달라집니다. 모든 단가는 VAT 별도입니다.
+        </p>
+      </footer>
     </div>
-    <div id="textPane" style="display:none">
-      <p class="modal-hint">아래 내용을 복사해 카톡 문의로 보내실 수 있어요.</p>
-      <div class="quote-text" id="quoteText"></div>
+  </div>
+</main>
+
+<div class="mob-cta">
+  <div class="mob-cta-txt"><b>23개 상품 · 목적별 추천</b><span>어떤 상품이 맞을지 함께 골라 드립니다</span></div>
+  <a href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
+</div>
+
+<!-- ── DETAIL SHEET ───────────────────────────────── -->
+<div class="sheet-root" id="sheetRoot" inert>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-top">
+      <span class="sheet-cat" id="sheetCat"></span>
+      <button class="sheet-close" type="button" data-close aria-label="상세 닫기">✕</button>
+    </div>
+    <div class="sheet-scroll">
+      <h3 id="sheetTitle"></h3>
+      <p class="sheet-tag" id="sheetTag"></p>
+      <div class="sheet-price"><span>시작가</span><strong id="sheetPrice"></strong><em>VAT 별도</em></div>
+      <p class="sheet-lead" id="sheetLead"></p>
+      <div id="sheetTable"></div>
+      <div class="sheet-block" id="sheetSpecBlock"><h4>진행 기준</h4><dl class="specs" id="sheetSpec"></dl></div>
+      <div class="sheet-block is-hidden" id="sheetNoteBlock"><h4>알아두실 점</h4><ul class="notes" id="sheetNotes"></ul></div>
+    </div>
+    <div class="sheet-foot">
+      <a class="btn btn-ghost" id="sheetNotion" href="#" target="_blank" rel="noopener">노션 원문</a>
+      <a class="btn btn-primary" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">이 상품 카톡 문의</a>
     </div>
   </div>
 </div>
 
 <script>
+/* ─────────────────────────────── 데이터 ─────────────────────────────── */
 const KAKAO = 'https://pf.kakao.com/_dMQyG';
+const NOTION_MAIN = 'https://ripe-syrup-5b9.notion.site/1e5da38a536580f1896be99567804b09';
 
 const CATS = [
-  { key: 'nc',   label: '네이버 & 커뮤니티', short: '카페·커뮤니티', mini: '카페', emoji: '☕' },
-  { key: 'blog', label: '네이버 블로그&지식인', short: '블로그·지식인', mini: '블로그', emoji: '📝' },
-  { key: 'rank', label: '네이버 상위노출', short: '상위노출', mini: '상위노출', emoji: '🌍' },
-  { key: 'sns',  label: 'SNS & 플랫폼', short: 'SNS', mini: 'SNS', emoji: '🎀' },
-  { key: 'etc',  label: '기타 마케팅', short: '언론·삭제', mini: '언론', emoji: '📰' }
+  { key:'nc',   no:'02', title:'네이버 · 커뮤니티', en:'NAVER & COMMUNITY' },
+  { key:'blog', no:'03', title:'블로그 · 지식인',   en:'BLOG & Q&A' },
+  { key:'rank', no:'04', title:'상위노출 · 검색 최적화', en:'SEARCH RANKING' },
+  { key:'sns',  no:'05', title:'SNS · 당근 · 스레드 · 인스타', en:'SNS & PLATFORM' },
+  { key:'etc',  no:'06', title:'언론 홍보 · 평판 관리', en:'PRESS & REPUTATION' }
 ];
 
 const PRODUCTS = [
+  /* ── 01 네이버 · 커뮤니티 ── */
   {
-    id: 'cafe', cat: 'nc', name: '네이버 카페 마케팅', price: 13000, priceLabel: '13,000원~',
-    unit: '건', minQty: '최소 10건', period: '원고 컨펌 후 순차 발행',
-    summary: '카페 게시글 + 댓글 1 + 대댓글 1, 365일 게시 유지 기준',
-    tags: ['등급 4종', '24h A/S 1회', '50~300건 할인'],
-    facts: [
-      '<b>등급</b> 스탠다드 13,000원(원고 X) · 디럭스 16,000원(원고 O) · 프리미엄 18,000원(댓2+대댓2) · 로얄 35,000원(댓5+대댓5)',
-      '<b>최소 수량</b> 10건부터, 50~300건 구간별 할인',
-      '<b>구성</b> 원고 작성 → 컨펌 → 발행, 댓글 세트, 24시간 내 댓글 응대·쪽지',
-      '<b>A/S</b> 24시간 이내 삭제 1회 무상(기존 원고, 동일 카페 재발행 불가)',
-      '<b>추가금</b> 야간(18시 이후)·주말 건당 10,000원 / 댓글 증량 계정당 3,000원',
-      '<b>원고 옵션</b> 프리미엄 +5,000원 · 프로페셔널 +10,000원 · 엘리트 +100,000원'
+    id:'cafe', cat:'nc', name:'네이버 카페 마케팅', price:'13,000원~',
+    tagline:'카페 게시글·댓글·대댓글로 만드는 생활 밀착형 입소문',
+    lead:'맘카페·지역카페에 실제 후기처럼 읽히는 글을 올리고, 댓글 세트로 반응을 붙입니다. 원고 컨펌 후 순차 발행하며 365일 게시 유지 기준으로 운영합니다.',
+    table:{ head:['등급','구성','단가'], rows:[
+      ['스탠다드','원고 미포함 · 게시글','13,000원'],
+      ['디럭스','원고 포함 · 게시글','16,000원'],
+      ['프리미엄','게시글 + 댓글 2 + 대댓글 2','18,000원'],
+      ['로얄','게시글 + 댓글 5 + 대댓글 5','35,000원']
+    ]},
+    specs:[
+      ['최소 수량','10건부터 · 50~300건 구간별 할인'],
+      ['진행 기간','원고 컨펌 후 순차 발행'],
+      ['A/S','24시간 이내 삭제 1회 무상 (기존 원고 · 동일 카페 재발행 불가)'],
+      ['추가금','야간(18시 이후)·주말 건당 10,000원 · 댓글 증량 계정당 3,000원']
     ],
-    url: 'https://ripe-syrup-5b9.notion.site/321da38a536580cba09bfeeb28534c50'
+    notes:[
+      '원고 옵션 — 프리미엄 +5,000원 · 프로페셔널 +10,000원 · 엘리트 +100,000원',
+      '링크 삽입이나 상위노출을 보장하는 상품이 아닙니다.',
+      'VAT 별도'
+    ],
+    notion:'https://ripe-syrup-5b9.notion.site/321da38a536580cba09bfeeb28534c50'
   },
   {
-    id: 'cafe_comment', cat: 'nc', name: '네이버 댓글 마케팅', price: 3000, priceLabel: '3,000원~',
-    unit: '건', minQty: '건당', period: '당일 전달 시 당일 작업',
-    summary: '기존 카페·블로그 게시글에 자연스러운 댓글 삽입',
-    tags: ['내부 3,000원', '외부 5,000원', 'A/S 불가'],
-    facts: [
-      '<b>단가</b> 내부 게시글(자체 발행) 3,000원 / 외부 게시글 링크+원고 제공 5,000원 / 링크만 제공 10,000원',
-      '<b>기간제 모니터링</b> 주 200,000원 — 키워드 1개·카페 2개·주 10건 포함, 키워드·카페 추가 각 주 100,000원, 댓글 추가 10,000원',
-      '<b>베스트 댓글</b> 댓글 10개 이상 게시물만 가능, 최소 5건',
-      '<b>진행</b> 원고·카페명·게시물 링크 전달 → 가능 여부 안내 → 작업 → 후불/충전 결제',
-      '<b>주의</b> 댓글 삭제·차단 시 재작업 및 A/S 불가'
+    id:'cafe_comment', cat:'nc', name:'네이버 댓글 마케팅', price:'3,000원~',
+    tagline:'이미 올라온 게시글에 자연스러운 댓글로 브랜드를 심습니다',
+    lead:'자체 발행 게시글은 물론 외부 게시글에도 댓글을 넣어, 대화 흐름 안에서 브랜드가 언급되게 합니다. 링크와 원고만 있으면 당일 작업도 가능합니다.',
+    table:{ head:['구분','조건','단가'], rows:[
+      ['내부 게시글','자체 발행 게시글','3,000원'],
+      ['외부 게시글','링크 + 원고 제공','5,000원'],
+      ['외부 게시글','링크만 제공','10,000원'],
+      ['기간제 모니터링','키워드 1 · 카페 2 · 주 10건','주 200,000원']
+    ]},
+    specs:[
+      ['최소 수량','건당 (베스트 댓글은 최소 5건)'],
+      ['진행 기간','당일 전달 시 당일 작업'],
+      ['A/S','댓글 삭제·차단 시 재작업 및 A/S 불가'],
+      ['추가금','키워드·카페 추가 각 주 100,000원 · 댓글 추가 10,000원']
     ],
-    url: 'https://ripe-syrup-5b9.notion.site/321da38a53658004a50dff44288f5e1f'
+    notes:[
+      '베스트 댓글은 댓글 10개 이상 게시물만 가능합니다.',
+      '원고·카페명·게시물 링크 전달 → 가능 여부 안내 → 작업 → 후불/충전 결제 순서로 진행합니다.'
+    ],
+    notion:'https://ripe-syrup-5b9.notion.site/321da38a53658004a50dff44288f5e1f'
   },
   {
-    id: 'hotdeal', cat: 'nc', name: '핫딜/커뮤니티 마케팅', price: 29000, priceLabel: '29,000원~',
-    unit: '건', minQty: '건당', period: '결제 후 1:1 카톡 진행',
-    summary: '최저가 상품을 카페·커뮤니티 핫딜 게시판에 노출',
-    tags: ['최저가 필수', '조회수 포함', '2h A/S'],
-    facts: [
-      '<b>카페 핫딜 단가</b> 스탠다드 29,000원 / 디럭스 39,000원 / 프리미엄 49,000원 / 골드 59,000원 / 로얄 89,000원',
-      '<b>진행 조건</b> 스마트스토어·쿠팡·자사몰 등 온라인 판매 페이지 보유 + 네이버 쇼핑 최저가 노출',
-      '<b>기본 포함</b> 초기 노출용 소량 조회수 작업',
-      '<b>A/S</b> 카페는 2시간 이내 삭제 시 하위 등급으로 재진행, 커뮤니티는 채널별 기준 상이(더쿠·뽐뿌 A/S 불가)',
-      '<b>추가금</b> 야간(19시 이후)·주말 건당 10,000원',
-      '<b>주의</b> 맘이베베는 스마트스토어 상품 침투 불가'
+    id:'hotdeal', cat:'nc', name:'핫딜 · 커뮤니티 마케팅', price:'29,000원~',
+    tagline:'최저가 상품을 핫딜 게시판 첫 화면에 올려 구매를 당깁니다',
+    lead:'스마트스토어·쿠팡·자사몰 상품을 카페와 커뮤니티 핫딜 게시판에 노출합니다. 초기 반응을 위해 소량 조회수 작업이 기본 포함됩니다.',
+    table:{ head:['등급','단가'], rows:[
+      ['스탠다드','29,000원'],
+      ['디럭스','39,000원'],
+      ['프리미엄','49,000원'],
+      ['골드 (맘스홀릭)','59,000원'],
+      ['로얄 (맘이베베)','89,000원']
+    ]},
+    specs:[
+      ['진행 조건','온라인 판매 페이지 보유 + 네이버 쇼핑 최저가 노출 필수'],
+      ['최소 수량','건당 · 결제 후 1:1 카톡 진행'],
+      ['A/S','카페는 2시간 이내 삭제 시 하위 등급으로 재진행 · 커뮤니티는 채널별 상이(더쿠·뽐뿌 불가)'],
+      ['추가금','야간(19시 이후)·주말 건당 10,000원']
     ],
-    url: 'https://ripe-syrup-5b9.notion.site/215da38a536580beb1a2f1c5bfc38283'
+    notes:[
+      '맘이베베는 스마트스토어 상품 침투가 불가합니다.',
+      '카페별 업로드 가능 여부와 효율은 상품 특성에 따라 다릅니다.'
+    ],
+    notion:'https://ripe-syrup-5b9.notion.site/215da38a536580beb1a2f1c5bfc38283'
   },
   {
-    id: 'traffic', cat: 'nc', name: '트래픽 작업 (조회수)', price: 2000, priceLabel: '2,000원~',
-    unit: '게시물', minQty: '100회부터', period: '분산 유입 · 당일~수일',
-    summary: '카페 게시글 조회수를 자연 유입 방식으로 상승',
-    tags: ['100회 2,000원', '시간·경로 분산', '상위노출 보조'],
-    facts: [
-      '<b>단가(게시물 1건 기준)</b> 100회 2,000원 / 200회 3,000원 / 300회 4,000원 / 300회 이상 문의',
-      '<b>방식</b> 시간대 분산 + 경로 분산 + 체류·스크롤 시뮬레이션',
-      '<b>적용</b> 신규·기존 게시글, 맘카페·지역카페·업종카페 전부',
-      '<b>할인</b> 장기 운영·다수 게시글 진행 시 협의',
-      '<b>참고</b> 글 품질·키워드·카페 성격에 따라 퍼포먼스 차이'
+    id:'traffic', cat:'nc', name:'트래픽 작업 (조회수)', price:'2,000원~',
+    tagline:'조회수를 올려 게시글이 살아 있는 글로 보이게 합니다',
+    lead:'시간대와 유입 경로를 나눠 실제 방문처럼 조회수를 올립니다. 신규·기존 게시글 모두 가능하고, 상위노출 작업의 보조 수단으로도 씁니다.',
+    table:{ head:['수량','단가'], rows:[
+      ['100회','2,000원'],
+      ['200회','3,000원'],
+      ['300회','4,000원'],
+      ['300회 이상','별도 문의']
+    ]},
+    specs:[
+      ['기준','게시물 1건 기준 · 100회부터'],
+      ['진행 기간','분산 유입 · 당일~수일'],
+      ['방식','시간대 분산 + 경로 분산 + 체류·스크롤 시뮬레이션'],
+      ['할인','장기 운영·다수 게시글 진행 시 협의']
     ],
-    url: 'https://ripe-syrup-5b9.notion.site/2a1da38a536580209013cc0e71c17286'
+    notes:[
+      '글 품질·키워드·카페 성격에 따라 퍼포먼스 차이가 있습니다.'
+    ],
+    notion:'https://ripe-syrup-5b9.notion.site/2a1da38a536580209013cc0e71c17286'
   },
   {
-    id: 'daum', cat: 'nc', name: '다음 카페 마케팅', price: 26000, priceLabel: '26,000원~',
-    unit: '건', minQty: '건당', period: '원고 컨펌 후 발행',
-    summary: '다음카페 실사용 계정으로 게시글 등록·바이럴',
-    tags: ['원고 작성 선택', '실사용 계정', '결과 링크 제공'],
-    facts: [
-      '<b>구성</b> 다음카페 게시글 등록, 원고 제공 또는 작성 선택, 실사용 계정, 결과 링크',
-      '<b>진행</b> 가이드 → 원고 → 컨펌·일정 조율 → 등록 → 완료 보고서',
-      '<b>카페 지정</b> 가능(사전 작업 가능 여부 확인)',
-      '<b>주의</b> 카페 정책상 등록 제한 가능, 원고 작성 완료 후 환불 불가, 의료·금융·건기식 사전 검토'
+    id:'daum', cat:'nc', name:'다음 카페 마케팅', price:'26,000원~',
+    tagline:'다음카페 실사용 계정으로 더 넓은 연령대에 닿습니다',
+    lead:'네이버 밖 다음카페까지 범위를 넓혀 게시글을 등록합니다. 카페 지정이 가능하고, 원고 작성도 함께 맡길 수 있습니다.',
+    specs:[
+      ['구성','게시글 등록 · 원고 제공 또는 작성 선택 · 실사용 계정 · 결과 링크'],
+      ['최소 수량','건당'],
+      ['진행 기간','원고 컨펌 후 발행'],
+      ['주의','카페 정책상 등록 제한 가능 · 원고 작성 완료 후 환불 불가']
     ],
-    url: 'https://ripe-syrup-5b9.notion.site/391da38a5365809c8528f1b8df43330b'
+    notes:[
+      '의료·금융·건기식은 사전 검토가 필요합니다.',
+      '카페 지정 시 사전 작업 가능 여부를 먼저 확인합니다.'
+    ],
+    notion:'https://ripe-syrup-5b9.notion.site/391da38a5365809c8528f1b8df43330b'
   },
   {
-    id: 'cafe_active', cat: 'nc', name: '카페 활성화 관리', price: 200000, priceLabel: '200,000원~',
-    unit: '월', minQty: '월 단위', period: '3개월 이상 권장',
-    summary: '카페 등급·검색 노출·활동 지표를 월 단위로 관리',
-    tags: ['실명 계정', '출석·체류 포함', '월 단위'],
-    facts: [
-      '<b>운영</b> 100% 자체 계정, 실명 인증·IP 분산, 30분 이상 체류·출석 체크 포함',
-      '<b>대규모 구성 예시(30일)</b> 게시글 500건(하루 16~17건) · 댓글 1,500건(하루 50건) · 아이디 300개 출석',
-      '<b>효과 확인</b> 보통 3개월 이상 운영 시 체감(카페 등급·노출 빈도·활동량)',
-      '<b>단가</b> 작업 강도·예산에 따라 커스터마이징(월 100만 vs 1,000만 결과 차이)',
-      '<b>준비</b> 카페 주소·등급·목적 사전 공유 시 정확한 견적 가능'
+    id:'cafe_active', cat:'nc', name:'카페 활성화 관리', price:'200,000원~',
+    tagline:'카페 등급과 활동 지표를 월 단위로 끌어올립니다',
+    lead:'실명 인증 계정과 분산 IP로 게시글·댓글·출석·체류를 설계해 카페 자체의 지표를 키웁니다. 보통 3개월 이상 운영할 때 체감됩니다.',
+    table:{ head:['항목','30일 기준 구성 예시'], rows:[
+      ['게시글','500건 (하루 16~17건)'],
+      ['댓글','1,500건 (하루 50건)'],
+      ['출석 아이디','300개']
+    ]},
+    specs:[
+      ['단가','월 200,000원~ · 작업 강도와 예산에 따라 설계'],
+      ['최소 기간','월 단위 · 3개월 이상 권장'],
+      ['운영','100% 자체 계정 · 실명 인증 · IP 분산 · 30분 이상 체류']
     ],
-    url: 'https://ripe-syrup-5b9.notion.site/249da38a53658039830aecdab33191ec'
-  },
-
-  {
-    id: 'blog_general', cat: 'blog', name: '블로그 일반배포', price: 15000, priceLabel: '15,000원~',
-    unit: '건', minQty: '일 5건부터 분할', period: '일 수량에 맞춰 순차 발행',
-    summary: '체험 없이 가이드 기반 배포 — 리뷰 수·지도 노출용',
-    tags: ['원고비 별도', '상위노출 X', '사진 4장·300자'],
-    facts: [
-      '<b>단가</b> 지면 규모별 15,000~60,000원, 원고 추가 시 건당 10,000원',
-      '<b>작성 기준</b> 사진 4장 이상 + 300자 이상, 일 최소 5건씩 분할 발행',
-      '<b>용도</b> 네이버 지도·플레이스 리뷰 수 확보, 맛집·매장·뷰티·숙박 후기형 배포',
-      '<b>정상 처리 기준</b> 제목 검색 시 노출 + 유사 문서 미분류',
-      '<b>주의</b> 상위노출 보장 상품 아님, 이미지 중복 가능, 원고 컨펌 후 수정 불가',
-      '<b>공정위 문구</b> 제거 시 +15,000원'
+    notes:[
+      '카페 주소·등급·목적을 미리 공유하면 정확한 견적이 가능합니다.',
+      '작업 강도와 예산에 따라 결과 차이가 있습니다.'
     ],
-    url: 'https://ripe-syrup-5b9.notion.site/200da38a5365807ca420d1d6d618dc6e'
-  },
-  {
-    id: 'blog_influ', cat: 'blog', name: '블로그 인플루언서 배포', price: 680000, priceLabel: '680,000원~',
-    unit: '건', minQty: '최소 10건', period: '섭외 후 발행',
-    summary: '인플루언서 블로그에 제품 체험형 콘텐츠 배포',
-    tags: ['최소 10건', '비심의 68만', '심의 75만'],
-    facts: [
-      '<b>단가</b> 비심의 680,000원 / 심의 750,000원 (최소 10건)',
-      '<b>진행</b> 정보 전달 → 가이드 → 블로그 섭외 → 원고 작성·검수 → 발행 → 보고서',
-      '<b>주의</b> 의료·건기식·금융 등 심의 업종은 심의 완료 후 진행',
-      '<b>일정</b> 블로그별 일정 차이로 발행일 변동 가능'
-    ],
-    url: 'https://ripe-syrup-5b9.notion.site/200da38a5365807ca420d1d6d618dc6e'
-  },
-  {
-    id: 'blog_exp', cat: 'blog', name: '블로그 체험단', price: 35000, priceLabel: '35,000원~',
-    unit: '건', minQty: '건당', period: '모집 → 배송/방문 → 업로드',
-    summary: '제품 제공 후 실제 사용 후기 콘텐츠 발행',
-    tags: ['35,000원', '리뷰성', '상위노출 X'],
-    facts: [
-      '<b>단가</b> 건당 35,000원',
-      '<b>진행</b> 결제 → 가이드 → 모집 → 제품 배송/방문 → 원고 컨펌 → 업로드',
-      '<b>주의</b> 상위노출용이 아닌 리뷰성 게시글, 제목 검색 노출이 정상 기준',
-      '<b>수정</b> 단순 개인 취향 사유 수정·A/S 불가'
-    ],
-    url: 'https://ripe-syrup-5b9.notion.site/200da38a5365807ca420d1d6d618dc6e'
-  },
-  {
-    id: 'blog_brand', cat: 'blog', name: '브랜드 블로그 대행', price: 400000, priceLabel: '400,000원~',
-    unit: '월', minQty: '최소 3개월', period: '월 10회 포스팅',
-    summary: '브랜드 공식 블로그 기획·포스팅·트래픽 관리',
-    tags: ['월 40~50만', '3개월 계약', '월 10회'],
-    facts: [
-      '<b>단가</b> 월 400,000~500,000원(디자인형/일반형 차이), 최소 3개월',
-      '<b>포스팅</b> 월 10회(주 2~3회), 키워드 기반 상단 노출 최적화',
-      '<b>혜택</b> 홈페이지형 스킨(원가 300,000원) — 4개월 이상 계약 시 무상',
-      '<b>추가</b> 서로이웃·조회수·방문자·전환 등 트래픽 관리',
-      '<b>제공</b> 월별 운영 기획안, 단체 소통방'
-    ],
-    url: 'https://ripe-syrup-5b9.notion.site/200da38a5365807ca420d1d6d618dc6e'
-  },
-  {
-    id: 'blog_comment', cat: 'blog', name: '블로그 댓글 크롤링', price: 2500, priceLabel: '2,500원~',
-    unit: '건', minQty: '최소 100건', period: '당일 자료 시 당일 작업',
-    summary: '타인 블로그 게시글에 자연 침투 댓글 삽입',
-    tags: ['최소 100건', 'A/S 불가', '패키지 가능'],
-    facts: [
-      '<b>단가</b> 건당 2,500원~, 최소 100건',
-      '<b>대상</b> 이미 등록된 타인 게시글에 댓글 작성(브랜드 언급·홍보성 댓글)',
-      '<b>패키지</b> 블로그 일반배포·상위노출 건에 댓글 크롤링 추가 가능',
-      '<b>필수</b> 게시글 링크 + 댓글 내용 전달',
-      '<b>주의</b> 댓글은 삭제·차단 시 복구·재작업 불가'
-    ],
-    url: 'https://ripe-syrup-5b9.notion.site/200da38a5365807ca420d1d6d618dc6e'
-  },
-  {
-    id: 'jisin', cat: 'blog', name: '지식인 배포', price: 25000, priceLabel: '25,000원~',
-    unit: '건', minQty: '건당', period: '당일 전달 시 당일 완료',
-    summary: '키워드 맞춤 Q&A로 지식인 노출·신뢰 확보',
-    tags: ['원고 전달 25,000', '작성 포함 35,000', '답변 1개'],
-    facts: [
-      '<b>단가</b> 원고 전달 시 25,000원 / 원고 작성 포함 35,000원',
-      '<b>진행</b> 입금 → 가이드 → 원고 → 최적화 계정 업로드 → 건수 체크 보고',
-      '<b>계정</b> 지식인 광고 가능 계정 100개 이상 보유, 다중 키워드 동시 진행',
-      '<b>추가</b> 원고 대행 +10,000원, 댓글 추가 7,000~10,000원',
-      '<b>주의</b> 답변은 1개만(2개 이상 시 삭제 확률 상승)'
-    ],
-    url: 'https://ripe-syrup-5b9.notion.site/200da38a5365806d8cedef5a9c2c2539'
+    notion:'https://ripe-syrup-5b9.notion.site/249da38a53658039830aecdab33191ec'
   },
 
+  /* ── 02 블로그 · 지식인 ── */
   {
-    id: 'rank_cafe', cat: 'rank', name: '카페 상위노출', price: 200000, priceLabel: '200,000원~',
-    unit: '키워드', minQty: '키워드별', period: '24시간 / 25일 보장',
-    summary: '지정 키워드로 카페 1페이지 노출 보장',
-    tags: ['보장형', '건바이 24h', '월 25일'],
-    facts: [
-      '<b>단가</b> 키워드 난이도별 상이, 기본 견적 200,000원부터',
-      '<b>보장</b> 건바이 24시간 / 월보장 25일(주말 포함)',
-      '<b>진행</b> 가이드 → 원고·업로드 → 1페이지 확인 → 결제 → 기간 유지 → 리포트',
-      '<b>추가</b> 원고 대행 +10,000원',
-      '<b>주의</b> 댓글(답변)은 1개만, 기간 만료 후 게시글은 삭제하지 않음'
+    id:'blog_general', cat:'blog', name:'블로그 일반배포', price:'15,000원~',
+    tagline:'체험 없이 빠르게, 지도·플레이스 리뷰 수를 채웁니다',
+    lead:'제공한 사진과 가이드만으로 블로거가 글을 작성합니다. 맛집·매장·뷰티·숙박 후기형 배포로 네이버 지도 리뷰 수를 늘리는 데 적합합니다.',
+    specs:[
+      ['단가','지면 규모별 15,000~60,000원 · 원고 추가 건당 10,000원'],
+      ['최소 수량','일 5건부터 분할 발행'],
+      ['작성 기준','사진 4장 이상 · 300자 이상'],
+      ['정상 처리','제목 검색 시 노출 + 유사 문서 미분류']
     ],
-    url: 'https://ripe-syrup-5b9.notion.site/31ada38a5365800e8bc8dc8fbe51e7ce'
+    notes:[
+      '상위노출을 보장하는 상품이 아닙니다.',
+      '이미지는 다른 게시물과 중복될 수 있습니다.',
+      '원고 컨펌 후 수정이 불가합니다.',
+      '공정위 문구 제거 시 +15,000원'
+    ],
+    notion:'https://ripe-syrup-5b9.notion.site/200da38a5365807ca420d1d6d618dc6e'
   },
   {
-    id: 'rank_blog', cat: 'rank', name: '블로그 상위노출', price: 200000, priceLabel: '200,000원~',
-    unit: '키워드', minQty: '키워드별', period: '24시간 / 25일 보장',
-    summary: '지정 키워드 네이버 5위 이내 노출 보장',
-    tags: ['5위 이내', '건별·월 단위', '계정 100+'],
-    facts: [
-      '<b>단가</b> 키워드별 상이, 기본 견적 200,000원부터',
-      '<b>보장</b> 24시간 단위(건별) 또는 25일(월 단위), 검색 5위 이내',
-      '<b>진행</b> 가이드 → 원고·업로드 → 노출 확인 → 입금 → 25일 유지 → 완료 보고',
-      '<b>추가</b> 원고 대행 +10,000원',
-      '<b>주의</b> 당일 요청 시 당일 발행, 답변 1개 제한'
+    id:'blog_influ', cat:'blog', name:'블로그 인플루언서 배포', price:'680,000원~',
+    tagline:'인플루언서 블로그로 제품을 직접 써 본 후기를 만듭니다',
+    lead:'섭외된 인플루언서가 제품을 체험하고 콘텐츠를 작성합니다. 최소 10건부터 진행하며, 심의 업종은 심의 완료 후 시작합니다.',
+    table:{ head:['구분','단가'], rows:[
+      ['비심의','680,000원'],
+      ['심의','750,000원']
+    ]},
+    specs:[
+      ['최소 수량','10건'],
+      ['진행 기간','섭외 후 발행 · 블로그별 일정 차이'],
+      ['진행','정보 전달 → 가이드 → 섭외 → 원고 작성·검수 → 발행 → 보고서']
     ],
-    url: 'https://ripe-syrup-5b9.notion.site/31ada38a5365800e8bc8dc8fbe51e7ce'
+    notes:[
+      '의료·건기식·금융 등 심의 업종은 심의 완료 후 진행합니다.'
+    ],
+    notion:'https://ripe-syrup-5b9.notion.site/200da38a5365807ca420d1d6d618dc6e'
   },
   {
-    id: 'rank_blog_premium', cat: 'rank', name: '프리미엄 블로그 상위노출', price: 120000, priceLabel: '120,000원~',
-    unit: '건', minQty: '건당', period: '25일 노출 유지',
-    summary: '후기·정보성 고품질 원고 기반 상위노출',
-    tags: ['건당 12만', '원고 +30,000', '사진 15~30장'],
-    facts: [
-      '<b>단가</b> 건당 120,000원~ (키워드 난이도별), 맞춤 원고 +30,000원',
-      '<b>콘텐츠</b> 정보성+후기형 구성, 실제 사진 기반, 비교·선택 과정 반영, 작성자 컨셉 설정(직장인·신혼부부 등)',
-      '<b>필요 자료</b> 업체 정보, 강조 서비스, 실제 사진 15~30장, 작성 컨셉, 비교 희망 업체(선택)',
-      '<b>보장</b> 1페이지 노출 확인 후 결제, 25일간 유지',
-      '<b>주의</b> 발행 후 수정 범위 제한, 업종별 진행 가능 여부 사전 확인'
+    id:'blog_exp', cat:'blog', name:'블로그 체험단', price:'35,000원~',
+    tagline:'제품을 써 본 사람의 진짜 후기를 남깁니다',
+    lead:'모집한 체험단이 제품을 받아 쓰거나 매장을 방문해 후기를 올립니다. 리뷰성 콘텐츠가 필요할 때 가장 단순한 방법입니다.',
+    specs:[
+      ['단가','건당 35,000원'],
+      ['진행','결제 → 가이드 → 모집 → 배송·방문 → 원고 컨펌 → 업로드']
     ],
-    url: 'https://ripe-syrup-5b9.notion.site/31ada38a5365800e8bc8dc8fbe51e7ce'
+    notes:[
+      '상위노출용이 아닌 리뷰성 게시글이며, 제목 검색 노출이 정상 기준입니다.',
+      '개인 취향 사유의 수정·A/S는 불가합니다.'
+    ],
+    notion:'https://ripe-syrup-5b9.notion.site/200da38a5365807ca420d1d6d618dc6e'
   },
   {
-    id: 'rank_jisin', cat: 'rank', name: '지식인 상위노출', price: 200000, priceLabel: '200,000원~',
-    unit: '키워드', minQty: '키워드별', period: '24시간 / 25일 보장',
-    summary: '지정 키워드 지식인 상위 노출 보장',
-    tags: ['5위권 24h', '월 25일', '링크 삽입 가능'],
-    facts: [
-      '<b>단가</b> 키워드별 상이, 기본 견적 200,000원부터',
-      '<b>보장</b> 단건 24시간 내 5위권 / 월보장 25일',
-      '<b>진행</b> 가이드 → 원고·업로드 → 노출 확인 → 입금 → 유지 체크 → 리포트',
-      '<b>추가</b> 원고 대행 +10,000원',
-      '<b>기타</b> 링크 삽입 가능, 해시태그는 보유 계정 분야 내에서 작업'
+    id:'blog_brand', cat:'blog', name:'브랜드 블로그 대행', price:'400,000원~',
+    tagline:'브랜드 공식 블로그를 기획부터 운영까지 맡깁니다',
+    lead:'월 10회 포스팅과 키워드 최적화, 트래픽 관리까지 한 팀이 맡습니다. 4개월 이상 계약하면 홈페이지형 스킨을 무상으로 제공합니다.',
+    specs:[
+      ['단가','월 400,000~500,000원 (일반형·디자인형)'],
+      ['최소 기간','3개월 · 월 10회 포스팅(주 2~3회)'],
+      ['혜택','홈페이지형 스킨(원가 300,000원) — 4개월 이상 계약 시 무상'],
+      ['추가','서로이웃·조회수·방문자·전환 트래픽 관리']
     ],
-    url: 'https://ripe-syrup-5b9.notion.site/31ada38a5365800e8bc8dc8fbe51e7ce'
+    notes:[
+      '월별 운영 기획안과 단체 소통방을 제공합니다.'
+    ],
+    notion:'https://ripe-syrup-5b9.notion.site/200da38a5365807ca420d1d6d618dc6e'
   },
   {
-    id: 'rank_place', cat: 'rank', name: '플레이스 상위노출', price: 200000, priceLabel: '200,000원~',
-    unit: '키워드', minQty: '키워드별', period: '개별 견적',
-    summary: '네이버 지도·플레이스 영역 상단 노출 유도',
-    tags: ['지역 매장', '키워드·지역 난이도', '트래픽 연계'],
-    facts: [
-      '<b>대상</b> 지역 기반 매장·지점, 네이버 지도 상단 노출이 중요한 업종',
-      '<b>단가</b> 키워드·지역 난이도에 따라 상이, 개별 문의',
-      '<b>옵션</b> 트래픽 연계형 패키지 가능',
-      '<b>추천</b> 리뷰 수가 적거나 경쟁 업체에 밀리는 브랜드'
+    id:'blog_comment', cat:'blog', name:'블로그 댓글 크롤링', price:'2,500원~',
+    tagline:'타인 블로그의 댓글창에서 브랜드가 자연스럽게 언급됩니다',
+    lead:'이미 상위에 있는 게시글에 댓글로 침투해 브랜드명을 노출합니다. 최소 100건부터, 배포·상위노출 상품과 함께 쓸 때 효과적입니다.',
+    specs:[
+      ['단가','건당 2,500원~ · 최소 100건'],
+      ['진행 기간','당일 자료 전달 시 당일 작업'],
+      ['필수','게시글 링크 + 댓글 내용']
     ],
-    url: 'https://ripe-syrup-5b9.notion.site/218da38a536580689db2d48fac63895b'
+    notes:[
+      '댓글 삭제·차단 시 복구·재작업이 불가합니다.',
+      '블로그 일반배포·상위노출 건에 패키지로 추가할 수 있습니다.'
+    ],
+    notion:'https://ripe-syrup-5b9.notion.site/200da38a5365807ca420d1d6d618dc6e'
   },
   {
-    id: 'rank_web', cat: 'rank', name: '웹 영역 상위노출', price: 200000, priceLabel: '200,000원~',
-    unit: '키워드', minQty: '키워드별', period: '개별 견적',
-    summary: '홈페이지를 네이버·다음 웹 영역 상위로 노출',
-    tags: ['홈페이지 노출', '씨랭크급 가능', '지역·업종 키워드'],
-    facts: [
-      '<b>대상</b> 홈페이지 기반 유입이 중요한 브랜드(문의·예약 유도)',
-      '<b>차별점</b> 블로그·카페가 아닌 홈페이지 직접 노출로 신뢰도 우위, 씨랭크급 키워드도 가능',
-      '<b>단가</b> 키워드 경쟁도·목표에 따라 상이, 개별 문의',
-      '<b>키워드</b> 브랜드·지역·업종·서비스 조합 가능'
+    id:'jisin', cat:'blog', name:'지식인 배포', price:'25,000원~',
+    tagline:'고객이 실제로 검색하는 질문에 답을 남깁니다',
+    lead:'지역·업종 키워드로 질문을 세팅하고 전문가 톤의 답변을 올립니다. 광고 가능 계정 100개 이상으로 여러 키워드를 동시에 진행합니다.',
+    table:{ head:['구분','단가'], rows:[
+      ['원고 전달','25,000원'],
+      ['원고 작성 포함','35,000원']
+    ]},
+    specs:[
+      ['최소 수량','건당'],
+      ['진행 기간','당일 전달 시 당일 완료'],
+      ['추가','원고 대행 +10,000원 · 댓글 추가 7,000~10,000원']
     ],
-    url: 'https://ripe-syrup-5b9.notion.site/211da38a53658035906dc9c485b20175'
-  },
-
-  {
-    id: 'danggeun', cat: 'sns', name: '당근 마케팅', price: 25000, priceLabel: '25,000원~',
-    unit: '건', minQty: '동네생활 최소 5건', period: '결제 후 카톡 진행',
-    summary: '당근 동네생활 바이럴 + 단골·후기 관리',
-    tags: ['최소 5건', '단골 1,000원', '후기 4,000원'],
-    facts: [
-      '<b>동네생활 바이럴</b> 25,000원 — 게시글 + 댓글 1 + 대댓글 1, 최소 5건, 24시간 A/S 1회',
-      '<b>단골·후기</b> 단골 맺기·좋아요 1,000원 / 후기 1건 4,000원 (한국인 실사용자)',
-      '<b>인기게시물</b> 일간 50,000원 / 주간 250,000원 / 월간 500,000원',
-      '<b>추가금</b> 야간(18시 이후)·주말 건당 10,000원, 댓글 추가 3,000원',
-      '<b>환불</b> 원고 작성 후 취소 시 3,000원 차감, 진행 후 잔여 50%'
+    notes:[
+      '답변은 1개만 올립니다(2개 이상은 삭제 확률이 높습니다).'
     ],
-    url: 'https://ripe-syrup-5b9.notion.site/3d5da38a5365807895ccdb03ef39ef04'
-  },
-  {
-    id: 'thread', cat: 'sns', name: '스레드 마케팅', price: 20000, priceLabel: '20,000원~',
-    unit: '건', minQty: '건당', period: '희망일 3일 전 원고 전달',
-    summary: '스레드 게시물 1건 + 댓글 1개 배포',
-    tags: ['원고 제공 20,000', '작성 포함 23,000', '팔로워 추가금 無'],
-    facts: [
-      '<b>단가</b> 원고 직접 제공 20,000원 / 원고 작성 포함 23,000원 (게시 1건 + 댓글 1개)',
-      '<b>특징</b> 팔로워 수에 따른 등급·추가금 없음, 단일 상품',
-      '<b>일정</b> 희망 진행일 기준 최소 3일 전 원고 전달 권장, 일정 차이 1~2일',
-      '<b>보장 없음</b> 조회수·좋아요·댓글·노출 순위·바이럴은 보장하지 않음',
-      '<b>A/S</b> 발행 자체가 안 된 경우만 재진행, 성과 미달은 A/S 대상 아님'
-    ],
-    url: 'https://claude.ai/artifact/CNDECwewjsJ8SFuQbXaGhu#faq'
-  },
-  {
-    id: 'insta', cat: 'sns', name: '인스타그램 마케팅', price: 300000, priceLabel: '300,000원~',
-    unit: '건', minQty: '채널별', period: '업로드 일정 협의',
-    summary: '인스타 파워페이지 업로드 · 체험단 · 계정 운영',
-    tags: ['업로드 20~70만', '체험단 3.5만', '대행 월 65만~'],
-    facts: [
-      '<b>파워페이지 업로드</b> 건당 200,000~700,000원(채널 팔로워·카테고리별), 단순 업로드 기준',
-      '<b>체험단</b> 제품 배송형 35,000원 / 방문형 40,000원 / 기자단 35,000원(원고료 20,000원)',
-      '<b>운영 대행</b> 스탠다드 650,000 / 디럭스 950,000 / 프리미엄 1,250,000원 (월)',
-      '<b>추가 옵션</b> 스토리 50,000원, 댓글·좋아요·공유·저장 늘리기, 메타 타겟 광고(대행수수료 10%)',
-      '<b>상위노출</b> 월보장 25일(12위 내) / 건바이 24시간 — 키워드별 단가 문의',
-      '<b>콘텐츠 제작</b> 카드뉴스·릴스·방문촬영, 스탠다드·디럭스·프리미엄 등급'
-    ],
-    url: 'https://colorful-modem-ed3.notion.site/SNS-152f7e351e3a80ad8aacd8afe982634d'
+    notion:'https://ripe-syrup-5b9.notion.site/200da38a5365806d8cedef5a9c2c2539'
   },
 
+  /* ── 03 상위노출 ── */
   {
-    id: 'press', cat: 'etc', name: '언론 홍보 마케팅', price: 74000, priceLabel: '74,000원~',
-    unit: '건', minQty: '건당', period: '송출 후 링크 전달',
-    summary: '116개 제휴 매체 보도자료 송출 — 포털 기사 노출',
-    tags: ['116개 매체', '74,000~500,000', '크몽 4.9점'],
-    facts: [
-      '<b>단가</b> 11개 업종 카테고리·매체 등급별 건당 74,000~500,000원',
-      '<b>진행</b> 원고 전달 → 가능 여부 확인·매체 추천 → 송출 → 링크 전달 → 결제',
-      '<b>조건</b> 수상·신제품 출시·이벤트 등 기사화 가능한 성과 필요',
-      '<b>추가</b> 원고 작성 요청 시 +20,000원',
-      '<b>주의</b> 송출 후 수정·삭제·환불 불가, 언론사 편집에 따라 문구 변경 가능, 광고성 기사에 "광고 포함" 자동 표기'
+    id:'rank_cafe', cat:'rank', name:'카페 상위노출', price:'200,000원~',
+    tagline:'지정 키워드로 카페 글을 1페이지에 올립니다',
+    lead:'키워드 난이도를 확인한 뒤 노출을 보장하는 방식으로 진행합니다. 건별 24시간 보장과 월 25일 보장 중에서 선택합니다.',
+    specs:[
+      ['단가','키워드 난이도별 상이 · 기본 견적 200,000원부터'],
+      ['보장','건별 24시간 / 월 25일 보장(주말 포함)'],
+      ['진행','가이드 → 원고·업로드 → 1페이지 확인 → 결제 → 기간 유지 → 리포트'],
+      ['추가','원고 대행 +10,000원']
     ],
-    url: 'https://ripe-syrup-5b9.notion.site/200da38a536580b1b442efed09e50449'
+    notes:[
+      '댓글(답변)은 1개만 작업합니다.',
+      '기간 만료 후 게시글은 삭제하지 않습니다.'
+    ],
+    notion:'https://ripe-syrup-5b9.notion.site/31ada38a5365800e8bc8dc8fbe51e7ce'
   },
   {
-    id: 'delete', cat: 'etc', name: '비방글 삭제', price: 150000, priceLabel: '150,000원~',
-    unit: '건', minQty: '건당', period: '건별 협의',
-    summary: '악성·비방 게시글을 공식 절차로 삭제',
-    tags: ['건당 15만', '비밀 보장', '재삭제 불가'],
-    facts: [
-      '<b>단가</b> 건당 150,000원',
-      '<b>대상</b> 블로그·카페 게시글, 뉴스기사, 지식인, 커뮤니티, 유튜브·이미지·동영상, 해외 사이트',
-      '<b>진행</b> 링크·키워드 전달 → 삭제 가능 여부 확인 → 사업자등록증·기간 합의 → 처리 → 결과 보고',
-      '<b>절차</b> 1차 중단 처리 시 30일 블라인드 후 완전 삭제(30일 내 이의신청 시 복구 가능)',
-      '<b>주의</b> 악성·권리침해성 게시물만 가능, 동일 내용 재게시 시 재삭제 불가'
+    id:'rank_blog', cat:'rank', name:'블로그 상위노출', price:'200,000원~',
+    tagline:'지정 키워드에서 블로그 글을 5위 안에 올립니다',
+    lead:'검색 5위 이내 노출을 기준으로 보장합니다. 계정 100개 이상을 운용해 키워드별로 대응합니다.',
+    specs:[
+      ['단가','키워드별 상이 · 기본 견적 200,000원부터'],
+      ['보장','24시간(건별) 또는 25일(월 단위) · 검색 5위 이내'],
+      ['진행','가이드 → 원고·업로드 → 노출 확인 → 입금 → 25일 유지 → 완료 보고'],
+      ['추가','원고 대행 +10,000원']
     ],
-    url: 'https://ripe-syrup-5b9.notion.site/200da38a536580abb9e6e1026e5262eb'
+    notes:[
+      '당일 요청 시 당일 발행합니다.',
+      '답변은 1개로 제한됩니다.'
+    ],
+    notion:'https://ripe-syrup-5b9.notion.site/31ada38a5365800e8bc8dc8fbe51e7ce'
+  },
+  {
+    id:'rank_blog_premium', cat:'rank', name:'프리미엄 블로그 상위노출', price:'120,000원~',
+    tagline:'후기형 고품질 원고로 상위노출을 오래 유지합니다',
+    lead:'정보성과 후기형을 섞은 긴 원고에 실제 사진 15~30장을 넣어 경쟁 글보다 설득력 있게 만듭니다. 1페이지 노출 확인 후 결제합니다.',
+    specs:[
+      ['단가','건당 120,000원~ · 맞춤 원고 +30,000원'],
+      ['보장','1페이지 노출 확인 후 결제 · 25일간 유지'],
+      ['필요 자료','업체 정보 · 강조 서비스 · 실제 사진 15~30장 · 작성 컨셉']
+    ],
+    notes:[
+      '발행 후 수정 범위가 제한됩니다.',
+      '업종별 진행 가능 여부를 사전에 확인합니다.'
+    ],
+    notion:'https://ripe-syrup-5b9.notion.site/31ada38a5365800e8bc8dc8fbe51e7ce'
+  },
+  {
+    id:'rank_jisin', cat:'rank', name:'지식인 상위노출', price:'200,000원~',
+    tagline:'지식인 답변을 상위에 올려 구매 직전 고객을 잡습니다',
+    lead:'키워드별 질문과 답변을 설계해 지식인 상위에 노출합니다. 링크 삽입이 가능해 상세페이지나 스토어로 바로 연결할 수 있습니다.',
+    specs:[
+      ['단가','키워드별 상이 · 기본 견적 200,000원부터'],
+      ['보장','단건 24시간 내 5위권 / 월보장 25일'],
+      ['추가','원고 대행 +10,000원'],
+      ['기타','링크 삽입 가능 · 해시태그는 보유 계정 분야 내에서 작업']
+    ],
+    notes:[],
+    notion:'https://ripe-syrup-5b9.notion.site/31ada38a5365800e8bc8dc8fbe51e7ce'
+  },
+  {
+    id:'rank_place', cat:'rank', name:'플레이스 상위노출', price:'200,000원~',
+    tagline:'동네에서 우리 매장이 먼저 보이게 합니다',
+    lead:'네이버 지도·플레이스 영역 상단 노출을 목표로 키워드와 지역 난이도를 설계합니다. 리뷰가 적거나 경쟁 매장에 밀릴 때 적합합니다.',
+    specs:[
+      ['대상','지역 기반 매장·지점'],
+      ['단가','키워드·지역 난이도에 따라 상이 · 개별 견적'],
+      ['옵션','트래픽 연계형 패키지 가능']
+    ],
+    notes:[],
+    notion:'https://ripe-syrup-5b9.notion.site/218da38a536580689db2d48fac63895b'
+  },
+  {
+    id:'rank_web', cat:'rank', name:'웹 영역 상위노출', price:'200,000원~',
+    tagline:'홈페이지를 검색 첫 화면에 직접 올립니다',
+    lead:'블로그나 카페가 아닌 홈페이지 자체를 네이버·다음 웹 영역 상단에 노출합니다. 문의와 예약을 받는 브랜드에 신뢰도가 높습니다.',
+    specs:[
+      ['대상','홈페이지 기반 유입이 중요한 브랜드'],
+      ['단가','키워드 경쟁도·목표에 따라 상이 · 개별 견적'],
+      ['키워드','브랜드·지역·업종·서비스 조합 가능']
+    ],
+    notes:[
+      '씨랭크급 경쟁 키워드도 상담 가능합니다.'
+    ],
+    notion:'https://ripe-syrup-5b9.notion.site/211da38a53658035906dc9c485b20175'
+  },
+
+  /* ── 04 SNS ── */
+  {
+    id:'danggeun', cat:'sns', name:'당근 마케팅', price:'25,000원~',
+    tagline:'우리 동네 사람들에게만 정확히 말을 겁니다',
+    lead:'당근 동네생활 게시글과 댓글로 지역 주민에게 노출하고, 단골·후기로 재방문까지 이어지게 합니다. 한국인 실사용자 계정으로 진행합니다.',
+    table:{ head:['상품','단가'], rows:[
+      ['동네생활 바이럴 (게시글+댓글1+대댓글1)','25,000원'],
+      ['단골 맺기·좋아요','1,000원'],
+      ['후기 1건','4,000원'],
+      ['인기게시물 · 일간','50,000원'],
+      ['인기게시물 · 주간','250,000원'],
+      ['인기게시물 · 월간','500,000원']
+    ]},
+    specs:[
+      ['최소 수량','동네생활 최소 5건'],
+      ['A/S','24시간 이내 삭제 1회 무상'],
+      ['추가금','야간(18시 이후)·주말 건당 10,000원 · 댓글 추가 3,000원'],
+      ['환불','원고 작성 후 취소 시 3,000원 차감 · 진행 후 잔여 50%']
+    ],
+    notes:[
+      '단골·후기는 한국인 실사용자 계정으로 진행합니다.'
+    ],
+    notion:'https://ripe-syrup-5b9.notion.site/3d5da38a5365807895ccdb03ef39ef04'
+  },
+  {
+    id:'thread', cat:'sns', name:'스레드 마케팅', price:'20,000원~',
+    tagline:'짧은 글로 빠르게 퍼지는 스레드 바이럴',
+    lead:'스레드에 게시물 1건과 댓글 1개를 배포합니다. 팔로워 수에 따른 등급이나 추가금이 없는 단일 상품입니다.',
+    table:{ head:['구분','단가'], rows:[
+      ['원고 직접 제공','20,000원'],
+      ['원고 작성 포함','23,000원']
+    ]},
+    specs:[
+      ['구성','게시 1건 + 댓글 1개'],
+      ['일정','희망일 기준 최소 3일 전 원고 전달'],
+      ['A/S','발행 자체가 안 된 경우만 재진행']
+    ],
+    notes:[
+      '조회수·좋아요·댓글·노출 순위·바이럴은 보장하지 않습니다.',
+      '성과 미달은 A/S 대상이 아닙니다.'
+    ],
+    notion:'https://claude.ai/artifact/CNDECwewjsJ8SFuQbXaGhu#faq'
+  },
+  {
+    id:'insta', cat:'sns', name:'인스타그램 마케팅', price:'300,000원~',
+    tagline:'인스타그램 안에서 브랜드가 계속 보이게 합니다',
+    lead:'파워페이지 업로드, 체험단, 계정 운영 대행, 상위노출까지 한 채널에서 묶어 진행합니다. 콘텐츠 제작과 메타 광고도 붙일 수 있습니다.',
+    table:{ head:['상품','단가'], rows:[
+      ['파워페이지 업로드','건당 200,000~700,000원'],
+      ['체험단 · 배송형','35,000원'],
+      ['체험단 · 방문형','40,000원'],
+      ['기자단','35,000원 (원고료 20,000원)'],
+      ['운영 대행 · 스탠다드','월 650,000원'],
+      ['운영 대행 · 디럭스','월 950,000원'],
+      ['운영 대행 · 프리미엄','월 1,250,000원']
+    ]},
+    specs:[
+      ['추가 옵션','스토리 50,000원 · 댓글·좋아요·공유·저장 늘리기'],
+      ['상위노출','월보장 25일(12위 내) / 건별 24시간 · 키워드별 문의'],
+      ['콘텐츠 제작','카드뉴스·릴스·방문촬영 (스탠다드·디럭스·프리미엄)'],
+      ['광고','메타 타겟 광고 대행수수료 10%']
+    ],
+    notes:[
+      '파워페이지 업로드는 채널 팔로워와 카테고리에 따라 단가가 달라집니다.'
+    ],
+    notion:'https://colorful-modem-ed3.notion.site/SNS-152f7e351e3a80ad8aacd8afe982634d'
+  },
+
+  /* ── 05 언론 · 평판 ── */
+  {
+    id:'press', cat:'etc', name:'언론 홍보 마케팅', price:'74,000원~',
+    tagline:'기사 한 건으로 검색 결과의 신뢰도를 바꿉니다',
+    lead:'116개 제휴 매체에 보도자료를 송출해 포털 기사로 노출합니다. 수상·신제품 출시·이벤트처럼 기사화할 수 있는 성과가 있어야 진행됩니다.',
+    specs:[
+      ['단가','11개 업종 · 116개 매체 등급별 건당 74,000~500,000원'],
+      ['원고','광고주 작성 원고 기준 · 작성 요청 시 +20,000원'],
+      ['진행','원고 전달 → 가능 여부 확인·매체 추천 → 송출 → 링크 전달 → 결제']
+    ],
+    notes:[
+      '송출 후 수정·삭제·환불이 불가합니다.',
+      '언론사 편집에 따라 문구와 제목이 변경될 수 있습니다.',
+      '광고성 기사에는 "광고 포함"이 자동 표기됩니다.',
+      '원고 초안은 사실 확인과 검수를 충분히 거쳐 주세요.'
+    ],
+    notion:'https://ripe-syrup-5b9.notion.site/200da38a536580b1b442efed09e50449'
+  },
+  {
+    id:'delete', cat:'etc', name:'비방글 삭제', price:'150,000원~',
+    tagline:'악성 게시글을 공식 절차로 내립니다',
+    lead:'블로그·카페·뉴스·지식인·커뮤니티·유튜브는 물론 해외 사이트까지, 권리침해성 게시물을 절차에 따라 삭제합니다.',
+    specs:[
+      ['단가','건당 150,000원'],
+      ['진행','링크·키워드 전달 → 삭제 가능 여부 확인 → 사업자등록증·기간 합의 → 처리 → 결과 보고'],
+      ['절차','1차 중단 처리 시 30일 블라인드 후 완전 삭제 (30일 내 이의신청 시 복구 가능)']
+    ],
+    notes:[
+      '악성·권리침해성 게시물만 진행 가능합니다.',
+      '동일 내용이 재게시되면 재삭제가 불가합니다.',
+      '진행 내용은 비밀을 보장합니다.'
+    ],
+    notion:'https://ripe-syrup-5b9.notion.site/200da38a536580abb9e6e1026e5262eb'
   }
 ];
 
-let currentTab = 'all';
-let searchText = '';
-let sortMode = 'no';
-let manualView = null;
-let detailId = null;
+const P = {};
+PRODUCTS.forEach(p => { P[p.id] = p; });
+const catOf = k => CATS.find(c => c.key === k);
 
-function formatWon(n) { return '₩' + Number(n).toLocaleString('ko-KR'); }
-function catOf(key) { return CATS.find(c => c.key === key); }
-function esc(s) {
-  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-}
-function pickKey(id) { return 'pick:product:' + id; }
-
-function loadSelected() {
-  const map = {};
-  for (let i = 0; i < localStorage.length; i++) {
-    const k = localStorage.key(i);
-    if (k && k.startsWith('pick:product:')) map[k.slice(13)] = localStorage.getItem(k);
+/* ─────────────────────────────── 목적별 추천 ─────────────────────────────── */
+const GOALS = [
+  {
+    id:'offline',
+    tab:'오프라인 매장 오픈',
+    sub:'방문 · 예약 유도',
+    badge:'패키지',
+    pkg:{
+      name:'오프라인 매장 패키지',
+      tagline:'신뢰 + 방문 유도 중심 구성',
+      purpose:'지역 기반 노출 → 방문 예약 또는 직접 유입',
+      items:[
+        ['맘카페 / 지역카페 바이럴 30건','실제 방문기 · 단골 추천식 스토리텔링'],
+        ['블로그 일반 배포 15건','매장 위치·지도·상호 노출 + 키워드 삽입'],
+        ['지식인 Q&A 세트 5건','지역 키워드 중심 질문 + 전문가 느낌의 답변'],
+        ['추가 선택 택 1','당근마켓 일반 배포 또는 블라인드 일반 배포']
+      ],
+      forWhom:[
+        '신규 매장을 오픈했는데 빠르게 동네에 소문 내고 싶은 사장님',
+        '지역 기반 후기·추천 콘텐츠가 절실한 소상공인',
+        '블로그·맘카페·지식인을 통한 자연스러운 검색 노출이 필요한 분'
+      ],
+      steps:['매장 정보 전달 및 가이드 작성','지역 키워드와 타겟 고객 설정','콘텐츠 제작 및 플랫폼별 업로드','결과 리포트 제공'],
+      note:'패키지 단가표는 구성과 수량에 따라 달라집니다. 노션에서 확인하시거나 상담으로 안내받으세요.'
+    },
+    recs:[
+      ['cafe','동네 카페 게시글로 방문 후기 흐름 만들기'],
+      ['blog_general','지도·플레이스 리뷰 수 채우기'],
+      ['jisin','지역 키워드 질문에 답 남기기'],
+      ['danggeun','동네 주민에게 직접 노출'],
+      ['rank_place','지도 상단에서 먼저 보이기']
+    ]
+  },
+  {
+    id:'launch',
+    tab:'신규 브랜드 런칭',
+    sub:'인지도 · 확산',
+    badge:'패키지',
+    pkg:{
+      name:'브랜드 런칭 패키지',
+      tagline:'풀세팅 바이럴 구성',
+      purpose:'신생 브랜드의 인지도 확보 → 전반적인 온라인 바이럴 확산',
+      items:[
+        ['카페 바이럴 총 100건','맘카페 + 지역카페 혼합 · 질문형 / 후기형 / 정보성 혼합'],
+        ['블로그 일반 배포 10건','키워드 삽입 + 브랜드 링크 포함 콘텐츠'],
+        ['지식인 Q&A 배포 10건','신뢰도 높은 질문·답변으로 구매 유도'],
+        ['기사 송출 1건','네이버·다음 포털 노출 가능한 보도자료 형태'],
+        ['추가 선택 택 1','핫딜 1건 등록 또는 당근마켓 배포']
+      ],
+      forWhom:[
+        '이제 막 브랜드를 시작했거나 런칭 초기 단계인 분',
+        '단기간에 브랜드명·제품명·서비스명을 알리고 싶은 분',
+        '검색 노출 + 콘텐츠 확산 + 공식 기사까지 풀패키지를 원하시는 분'
+      ],
+      steps:['브랜드 정보 수집 및 가이드 작성','채널별 바이럴 전략 세팅','콘텐츠 제작 후 순차 업로드','완료 리포트 제공'],
+      note:'패키지 단가표는 구성과 수량에 따라 달라집니다. 노션에서 확인하시거나 상담으로 안내받으세요.'
+    },
+    recs:[
+      ['press','런칭 소식을 기사로 남겨 신뢰 확보'],
+      ['cafe','브랜드명·제품명을 카페에서 회자시키기'],
+      ['insta','채널 자체를 키우고 콘텐츠 확산'],
+      ['blog_general','키워드·링크 포함 배포로 검색면 채우기'],
+      ['jisin','구매 전 질문에 신뢰할 답변 남기기']
+    ]
+  },
+  {
+    id:'shop',
+    tab:'온라인 쇼핑몰 매출',
+    sub:'핫딜 · 구매 전환',
+    badge:'패키지',
+    pkg:{
+      name:'온라인 쇼핑몰 패키지',
+      tagline:'노출 + 전환 중심 구성',
+      purpose:'제품 노출 → 클릭 유도 → 구매 전환',
+      items:[
+        ['맘카페 / 지역카페 바이럴 30건','질문형·후기형 게시글, 글당 댓글 1 + 대댓글 1 포함'],
+        ['디럭스 핫딜 게시글 5건','맘카페·여성 중심 커뮤니티 핫딜 게시판 노출'],
+        ['지식인 Q&A 세트 5건','실사용자처럼 보이는 구매 유도형 질문 + 정답형 답변'],
+        ['블로그 일반 배포 10건','제품 키워드 + 쇼핑몰 링크 포함 블로그 노출']
+      ],
+      forWhom:[
+        '온라인 쇼핑몰 초기 유입이 필요한 분',
+        '맘카페·지식인 중심의 구매 전환 흐름이 필요한 분',
+        '다양한 플랫폼에서 제품을 자연스럽게 노출하고 싶은 분'
+      ],
+      steps:['상품 정보 전달 및 가이드 작성','키워드와 타겟 설정','콘텐츠 제작 및 등록','결과 리포트 제공'],
+      note:'패키지 단가표는 구성과 수량에 따라 달라집니다. 노션에서 확인하시거나 상담으로 안내받으세요.'
+    },
+    recs:[
+      ['hotdeal','최저가 상품을 핫딜 게시판에 올려 전환'],
+      ['blog_exp','실사용 후기로 구매 망설임 줄이기'],
+      ['jisin','구매 직전 질문에 답하기'],
+      ['cafe','질문형·후기형 게시글로 제품 언급'],
+      ['traffic','게시글 초기 반응 만들기']
+    ]
+  },
+  {
+    id:'search',
+    tab:'검색 상위노출',
+    sub:'신뢰도 · 키워드',
+    badge:'맞춤 조합',
+    pkg:{
+      name:'검색 점유 조합',
+      tagline:'키워드 · 기사 · 블로그를 함께 세팅',
+      purpose:'검색 결과 첫 화면을 우리 브랜드로 채우기',
+      items:[
+        ['블로그 상위노출','핵심 키워드 1~2개를 5위 이내로 유지'],
+        ['지식인 상위노출','질문·답변 상위 노출 + 링크로 유입 연결'],
+        ['언론 홍보','기사로 검색 결과의 신뢰도 보강'],
+        ['프리미엄 블로그','후기형 고품질 원고로 롱테일 키워드 확보']
+      ],
+      forWhom:[
+        '경쟁사보다 검색에서 먼저 보여야 하는 브랜드',
+        '블로그·지식인 노출이 광고보다 효율적이라고 판단한 분',
+        '검색했을 때 남는 인상까지 관리하고 싶은 분'
+      ],
+      steps:['키워드 후보 정리 및 난이도 확인','채널별 역할 분담 설계','원고 작성 및 순차 업로드','노출 확인 후 유지·리포트'],
+      note:'정해진 패키지가 없는 목적입니다. 키워드와 예산에 맞춰 조합을 설계해 드립니다.'
+    },
+    recs:[
+      ['rank_blog','핵심 키워드 5위 이내 노출'],
+      ['rank_jisin','지식인 상위에서 링크로 유입'],
+      ['rank_web','홈페이지를 검색 첫 화면에'],
+      ['press','기사로 검색 결과 신뢰도 보강'],
+      ['blog_brand','장기적으로 쌓는 브랜드 블로그']
+    ]
   }
-  return map;
-}
+];
 
-function applyViewMode() {
-  const autoMode = window.innerWidth >= 1024 ? 'table' : 'card';
-  const mode = manualView || autoMode;
-  document.body.classList.toggle('mode-table', mode === 'table');
-  document.body.classList.toggle('mode-card', mode === 'card');
-  const btn = document.getElementById('viewToggle');
-  if (btn) btn.textContent = mode === 'table' ? '📱 카드형' : '🖥️ 표형';
-}
+/* ─────────────────────────────── 렌더 ─────────────────────────────── */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function renderTabs() {
-  const wrap = document.getElementById('tabs');
-  wrap.innerHTML = '';
-  const all = document.createElement('button');
-  all.className = 'tab-btn' + (currentTab === 'all' ? ' active' : '');
-  all.type = 'button';
-  all.innerHTML = '🌐 전체 <span class="cnt">(' + PRODUCTS.length + ')</span>';
-  all.onclick = () => setTab('all');
-  wrap.appendChild(all);
-  CATS.forEach(c => {
-    const n = PRODUCTS.filter(p => p.cat === c.key).length;
-    const b = document.createElement('button');
-    b.className = 'tab-btn' + (currentTab === c.key ? ' active' : '');
-    b.type = 'button';
-    b.innerHTML = c.emoji + ' ' + esc(c.label) + ' <span class="cnt">(' + n + ')</span>';
-    b.onclick = () => setTab(c.key);
-    wrap.appendChild(b);
-  });
+/* 카드 */
+function cardHTML(p){
+  return '<article class="card" data-id="' + p.id + '" tabindex="0" role="button" aria-label="' + esc(p.name) + ' 상세 보기">'
+    + '<div class="card-top"><span class="card-name">' + esc(p.name) + '</span><span class="card-price">' + esc(p.price) + '</span></div>'
+    + '<p class="card-tag">' + esc(p.tagline) + '</p>'
+    + '<p class="card-lead">' + esc(p.lead) + '</p>'
+    + '<span class="card-more">상세 보기 <i>→</i></span>'
+    + '</article>';
 }
-
-function setTab(key) {
-  currentTab = key;
-  renderTabs();
-  render();
-}
-
-function filtered() {
-  const q = searchText.trim().toLowerCase();
-  let rows = PRODUCTS.filter(p => {
-    if (currentTab !== 'all' && p.cat !== currentTab) return false;
-    if (!q) return true;
-    const hay = [p.name, p.summary, p.priceLabel, p.minQty, p.period, catOf(p.cat).label, (p.tags || []).join(' ')]
-      .concat((p.facts || []).map(f => f.replace(/<[^>]+>/g, '')))
-      .join(' ').toLowerCase();
-    return hay.indexOf(q) !== -1;
-  });
-  if (sortMode === 'price_asc') rows = rows.slice().sort((a, b) => a.price - b.price);
-  else if (sortMode === 'price_desc') rows = rows.slice().sort((a, b) => b.price - a.price);
-  return rows;
-}
-
-function wonShort(n) {
-  if (n >= 10000) return (Math.round(n / 1000) / 10) + '만';
-  return n.toLocaleString('ko-KR') + '원';
-}
-function priceRange(items) {
-  const ps = items.map(p => Number(p.price)).filter(n => n > 0);
-  if (!ps.length) return '';
-  const min = Math.min.apply(null, ps);
-  const max = Math.max.apply(null, ps);
-  return min === max ? wonShort(min) + '~' : wonShort(min) + '~' + wonShort(max);
-}
-
-function renderCatOverview() {
-  const wrap = document.getElementById('catOverview');
-  if (!wrap) return;
-  const on = currentTab === 'all' && !searchText.trim();
-  wrap.style.display = on ? '' : 'none';
-  if (!on) return;
-  wrap.innerHTML = CATS.map(c => {
-    const items = PRODUCTS.filter(p => p.cat === c.key);
-    return '<button type="button" class="cat-card" data-cat="' + c.key + '" title="' + esc(c.label) + ' 분야만 보기">' +
-      '<span class="cc-top">' + c.emoji + ' <span class="cc-short">' + esc(c.short) + '</span><span class="cc-mini">' + esc(c.mini) + '</span></span>' +
-      '<span class="cc-meta">' + items.length + '개 상품</span>' +
-      '<span class="cc-price">' + priceRange(items) + '</span>' +
-    '</button>';
-  }).join('');
-  wrap.querySelectorAll('.cat-card').forEach(b => {
-    b.onclick = () => setTab(b.dataset.cat);
-  });
-}
-
-function cardHTML(p, sel) {
-  return '<article class="card' + (sel ? ' selected' : '') + '" data-id="' + p.id + '">' +
-    '<div class="card-head">' +
-      '<div class="card-main">' +
-        '<h3 class="card-name">' + esc(p.name) + '</h3>' +
-        '<p class="card-sum">' + esc(p.summary) + '</p>' +
-      '</div>' +
-      '<div class="price-col"><div class="price">' + esc(p.priceLabel) + '</div><div class="unit-note">' + esc(p.unit) + ' 기준 · VAT 별도</div></div>' +
-    '</div>' +
-    '<div class="card-foot">' +
-      '<span class="card-actions">' +
-        '<button type="button" class="link-btn js-detail">상세</button>' +
-        '<button type="button" class="pick-btn js-pick">' + (sel ? '✓ 담김' : '+ 담기') + '</button>' +
-      '</span>' +
-    '</div>' +
-  '</article>';
-}
-
-function rowHTML(p, i, sel) {
-  const c = catOf(p.cat);
-  return '<tr class="' + (sel ? 'selected' : '') + '" data-id="' + p.id + '">' +
-    '<td class="td-no">' + String(i + 1).padStart(2, '0') + '</td>' +
-    '<td class="td-name">' + esc(p.name) + '</td>' +
-    '<td class="td-meta"><span class="cat-badge cat-' + p.cat + '">' + esc(c.short) + '</span></td>' +
-    '<td class="td-sum">' + esc(p.summary) + '</td>' +
-    '<td class="td-meta">' + esc(p.minQty) + '</td>' +
-    '<td class="td-meta">' + esc(p.period) + '</td>' +
-    '<td class="td-price">' + esc(p.priceLabel) + '</td>' +
-    '<td class="td-act">' +
-      '<button type="button" class="link-btn js-detail">상세</button> ' +
-      '<button type="button" class="pick-btn js-pick">' + (sel ? '✓ 담김' : '+ 담기') + '</button>' +
-    '</td>' +
-  '</tr>';
-}
-
-function groupRows(rows) {
-  if (currentTab === 'all' && !searchText.trim()) {
-    const gs = [];
-    CATS.forEach(c => {
-      const items = rows.filter(p => p.cat === c.key);
-      if (items.length) gs.push({ cat: c, items: items });
-    });
-    return gs;
+CATS.forEach(c => {
+  const grid = document.querySelector('.cards[data-cat="' + c.key + '"]');
+  const items = PRODUCTS.filter(p => p.cat === c.key);
+  let html = items.map(cardHTML).join('');
+  if (items.length < 3){
+    html += '<aside class="card-consult">'
+      + '<span class="cc-k">Consult</span>'
+      + '<span class="cc-t">진행 가능 여부가<br>먼저 궁금하다면</span>'
+      + '<span class="cc-d">업종과 매체에 따라 가능한 상품이 다릅니다. 링크나 자료를 보내 주시면 확인 후 안내드립니다.</span>'
+      + '<a class="cc-a" href="' + KAKAO + '" target="_blank" rel="noopener">카톡으로 문의 →</a>'
+      + '</aside>';
   }
-  return [{ cat: null, items: rows }];
-}
-
-function render() {
-  const rows = filtered();
-  const selected = loadSelected();
-  document.getElementById('resultCount').textContent = '상품 ' + rows.length + '개' + (currentTab === 'all' ? ' (5개 분야)' : ' · ' + catOf(currentTab).label);
-  renderCatOverview();
-
-  const groups = groupRows(rows);
-  const grid = document.getElementById('cardGrid');
-  if (!rows.length) {
-    grid.innerHTML = '<div class="empty">조건에 맞는 상품이 없습니다. 검색어나 분야를 바꿔 보세요.</div>';
-  } else {
-    let gh = '';
-    groups.forEach(g => {
-      if (g.cat) {
-        gh += '<div class="group-head">' + g.cat.emoji + ' ' + esc(g.cat.label) +
-          ' <span class="gh-cnt">' + g.items.length + '개</span>' +
-          '<span class="gh-range">' + priceRange(g.items) + '</span></div>';
-      }
-      g.items.forEach(p => { gh += cardHTML(p, !!selected[p.id]); });
-    });
-    grid.innerHTML = gh;
-  }
-
-  const table = document.getElementById('tableArea');
-  let n = 0;
-  let tbody = '';
-  groups.forEach(g => {
-    if (g.cat) {
-      tbody += '<tr class="group-row"><td colspan="8">' + g.cat.emoji + ' ' + esc(g.cat.label) +
-        ' <span style="font-weight:600;color:var(--ink-3);font-size:11px">' + g.items.length + '개</span>' +
-        '<span class="gh-range">' + priceRange(g.items) + '</span></td></tr>';
-    }
-    g.items.forEach(p => { tbody += rowHTML(p, n, !!selected[p.id]); n++; });
-  });
-  table.innerHTML =
-    '<div class="table-panel"><div class="panel-head"><span>상품 목록</span><span class="cnt" style="font-size:11.5px;color:var(--ink-3);font-weight:600">' + rows.length + '개 · 단가 상시 변동</span></div>' +
-    '<div class="table-scroll"><table class="pc-table"><thead><tr>' +
-      '<th>No</th><th>상품</th><th>분야</th><th>핵심 요약</th><th>최소 수량</th><th>진행·기간</th><th style="text-align:right">기본 단가</th><th style="text-align:right">관리</th>' +
-    '</tr></thead><tbody>' +
-    (rows.length ? tbody : '<tr><td colspan="8" style="text-align:center;color:var(--ink-3);padding:26px">조건에 맞는 상품이 없습니다.</td></tr>') +
-    '</tbody></table></div></div>';
-
-  bindRowEvents(grid);
-  bindRowEvents(table);
-  updateCartUI(selected);
-}
-
-function bindRowEvents(root) {
-  root.querySelectorAll('.js-detail').forEach(btn => {
-    btn.onclick = (e) => {
-      e.stopPropagation();
-      const holder = btn.closest('[data-id]');
-      openDetail(holder.dataset.id);
-    };
-  });
-  root.querySelectorAll('.js-pick').forEach(btn => {
-    btn.onclick = (e) => {
-      e.stopPropagation();
-      const holder = btn.closest('[data-id]');
-      togglePick(holder.dataset.id);
-    };
-  });
-  root.querySelectorAll('[data-id]').forEach(node => {
-    node.onclick = () => openDetail(node.dataset.id);
-  });
-}
-
-function togglePick(id) {
-  const key = pickKey(id);
-  if (localStorage.getItem(key)) localStorage.removeItem(key);
-  else {
-    const p = PRODUCTS.find(x => x.id === id);
-    if (!p) return;
-    localStorage.setItem(key, JSON.stringify({ id: p.id, name: p.name, price: p.price, unit: p.unit, qty: 1 }));
-  }
-  render();
-  const m = document.getElementById('detailModal');
-  if (m.classList.contains('open')) syncDetailPick();
-}
-
-function changeQty(id, delta) {
-  const key = pickKey(id);
-  const raw = localStorage.getItem(key);
-  if (!raw) return;
-  try {
-    const obj = JSON.parse(raw);
-    const next = (Number(obj.qty) || 1) + delta;
-    if (next <= 0) localStorage.removeItem(key);
-    else { obj.qty = next; localStorage.setItem(key, JSON.stringify(obj)); }
-    render();
-    if (document.getElementById('quoteModal').classList.contains('open')) openQuote();
-  } catch (e) { /* ignore */ }
-}
-
-function selectedItems(selected) {
-  return Object.keys(selected).map(k => {
-    try {
-      const o = JSON.parse(selected[k]);
-      o._k = k;
-      return o;
-    } catch (e) { return null; }
-  }).filter(Boolean);
-}
-
-function updateCartUI(selected) {
-  const items = selectedItems(selected);
-  const totalQty = items.reduce((a, it) => a + (Number(it.qty) || 1), 0);
-  const sum = items.reduce((a, it) => a + Number(it.price || 0) * (Number(it.qty) || 1), 0);
-  const vatInc = Math.round(sum * 1.1);
-
-  const bar = document.getElementById('cartBar');
-  if (!items.length) bar.classList.remove('show');
-  else {
-    document.getElementById('cartCount').textContent = '선택 ' + items.length + '개 상품 (' + totalQty + '건)';
-    document.getElementById('cartTotal').innerHTML = formatWon(sum) +
-      ' <span style="font-size:11px;font-weight:500;color:var(--ink-2)">(VAT포함 ' + formatWon(vatInc) + ')</span>';
-    bar.classList.add('show');
-  }
-
-  document.getElementById('mainLayout').classList.toggle('has-cart', items.length > 0);
-  document.getElementById('sideCount').textContent = items.length + '종 / ' + totalQty + '건';
-  document.getElementById('sideTotal').textContent = formatWon(sum) + ' (VAT 별도)';
-  document.getElementById('sideVat').textContent = 'VAT 포함 ' + formatWon(vatInc);
-
-  const list = document.getElementById('sideList');
-  list.innerHTML = '';
-  items.forEach(it => {
-    const qty = Number(it.qty) || 1;
-    const row = document.createElement('div');
-    row.className = 'side-item';
-    row.innerHTML =
-      '<span class="side-item-name"></span>' +
-      '<span class="side-item-right">' +
-        '<span class="qty-ctrl"><button type="button" class="q-minus">−</button><span>' + qty + '</span><button type="button" class="q-plus">+</button></span>' +
-        '<span>' + formatWon(it.price * qty) + '</span>' +
-      '</span>';
-    row.querySelector('.side-item-name').textContent = it.name;
-    row.querySelector('.q-minus').onclick = () => changeQty(it.id, -1);
-    row.querySelector('.q-plus').onclick = () => changeQty(it.id, 1);
-    list.appendChild(row);
-  });
-}
-
-function openDetail(id) {
-  const p = PRODUCTS.find(x => x.id === id);
-  if (!p) return;
-  detailId = id;
-  const c = catOf(p.cat);
-  document.getElementById('detailTitle').textContent = p.name;
-  document.getElementById('detailMeta').innerHTML =
-    '<span class="cat-badge cat-' + p.cat + '">' + c.emoji + ' ' + esc(c.label) + '</span>' +
-    '<div style="margin-top:6px">' + esc(p.minQty) + ' · ' + esc(p.period) + '</div>' +
-    ((p.tags || []).length ? '<div class="detail-tags">' + p.tags.map(t => '<span class="detail-tag">' + esc(t) + '</span>').join('') + '</div>' : '');
-  document.getElementById('detailPrice').textContent = p.priceLabel;
-  document.getElementById('detailUnit').textContent = p.unit + ' 기준 · VAT 별도';
-  document.getElementById('detailFacts').innerHTML = (p.facts || []).map(f => '<li>' + f + '</li>').join('');
-  document.getElementById('detailNotion').href = p.url;
-  syncDetailPick();
-  document.getElementById('detailModal').classList.add('open');
-}
-
-function syncDetailPick() {
-  const btn = document.getElementById('detailPick');
-  const on = !!localStorage.getItem(pickKey(detailId));
-  btn.textContent = on ? '✓ 담김 (빼기)' : '+ 관심 상품 담기';
-  btn.onclick = () => { togglePick(detailId); };
-}
-
-function openQuote() {
-  const items = selectedItems(loadSelected());
-  const sum = items.reduce((a, b) => a + Number(b.price || 0) * (Number(b.qty) || 1), 0);
-  const vatInc = Math.round(sum * 1.1);
-  document.getElementById('receiptDate').textContent = new Date().toLocaleDateString('ko-KR');
-  document.getElementById('receiptSub').textContent = formatWon(sum);
-  document.getElementById('receiptTot').textContent = formatWon(vatInc);
-
-  const body = document.getElementById('receiptBody');
-  body.innerHTML = '';
-  items.forEach(it => {
-    const qty = Number(it.qty) || 1;
-    const tr = document.createElement('tr');
-    tr.innerHTML =
-      '<td class="r-name" style="font-weight:600"></td>' +
-      '<td style="text-align:center"><span class="qty-ctrl"><button type="button" class="q-minus">−</button><span>' + qty + '</span><button type="button" class="q-plus">+</button></span></td>' +
-      '<td style="text-align:right;font-weight:700">' + formatWon(it.price * qty) + '</td>';
-    tr.querySelector('.r-name').textContent = it.name;
-    tr.querySelector('.q-minus').onclick = () => changeQty(it.id, -1);
-    tr.querySelector('.q-plus').onclick = () => changeQty(it.id, 1);
-    body.appendChild(tr);
-  });
-
-  const client = document.getElementById('clientInput').value.trim();
-  const lines = items.map(it => {
-    const qty = Number(it.qty) || 1;
-    return '- ' + it.name + ' × ' + qty + (it.unit === '월' ? '개월' : '건') + ' (' + formatWon(it.price * qty) + ')';
-  });
-  const header = client ? '[강한사람들 상품 견적 문의 - ' + client + ']' : '[강한사람들 상품 견적 문의]';
-  document.getElementById('quoteText').textContent =
-    header + '\n' + lines.join('\n') + '\n합계: ' + formatWon(sum) + ' (VAT 별도 / 포함 ' + formatWon(vatInc) + ')';
-  document.getElementById('quoteModal').classList.add('open');
-}
-
-function clearAll() {
-  const keys = [];
-  for (let i = 0; i < localStorage.length; i++) {
-    const k = localStorage.key(i);
-    if (k && k.startsWith('pick:product:')) keys.push(k);
-  }
-  keys.forEach(k => localStorage.removeItem(k));
-  render();
-}
-
-/* events */
-document.getElementById('noticeToggle').onclick = () => {
-  const open = document.getElementById('noticeBox').classList.toggle('open');
-  document.getElementById('noticeArrow').textContent = open ? '▴' : '▾';
-};
-
-const searchInput = document.getElementById('searchInput');
-const clearBtn = document.getElementById('clearSearch');
-if (window.innerWidth < 600) searchInput.placeholder = '상품명 · 조건 검색 (예: 25일, 인플루언서)';
-searchInput.oninput = () => {
-  searchText = searchInput.value;
-  clearBtn.style.display = searchText ? 'block' : 'none';
-  render();
-};
-clearBtn.onclick = () => {
-  searchInput.value = '';
-  searchText = '';
-  clearBtn.style.display = 'none';
-  render();
-};
-
-document.getElementById('sortSelect').onchange = (e) => { sortMode = e.target.value; render(); };
-document.getElementById('viewToggle').onclick = () => {
-  manualView = document.body.classList.contains('mode-table') ? 'card' : 'table';
-  applyViewMode();
-};
-document.getElementById('cartReset').onclick = clearAll;
-document.getElementById('sideReset').onclick = clearAll;
-document.getElementById('cartCopy').onclick = openQuote;
-document.getElementById('sideQuoteBtn').onclick = openQuote;
-
-document.getElementById('detailClose').onclick = () => document.getElementById('detailModal').classList.remove('open');
-document.getElementById('detailModal').onclick = (e) => {
-  if (e.target.id === 'detailModal') document.getElementById('detailModal').classList.remove('open');
-};
-document.getElementById('quoteClose').onclick = () => document.getElementById('quoteModal').classList.remove('open');
-document.getElementById('quoteModal').onclick = (e) => {
-  if (e.target.id === 'quoteModal') document.getElementById('quoteModal').classList.remove('open');
-};
-document.querySelectorAll('.modal-tab').forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll('.modal-tab').forEach(b => b.classList.toggle('active', b === btn));
-    const isRec = btn.dataset.mtab === 'receipt';
-    document.getElementById('receiptPane').style.display = isRec ? 'block' : 'none';
-    document.getElementById('textPane').style.display = isRec ? 'none' : 'block';
-  };
+  grid.innerHTML = html;
 });
-document.getElementById('clientInput').oninput = () => {
-  if (document.getElementById('quoteModal').classList.contains('open')) {
-    const items = selectedItems(loadSelected());
-    const sum = items.reduce((a, b) => a + Number(b.price || 0) * (Number(b.qty) || 1), 0);
-    const vatInc = Math.round(sum * 1.1);
-    const client = document.getElementById('clientInput').value.trim();
-    const lines = items.map(it => {
-      const qty = Number(it.qty) || 1;
-      return '- ' + it.name + ' × ' + qty + (it.unit === '월' ? '개월' : '건') + ' (' + formatWon(it.price * qty) + ')';
-    });
-    const header = client ? '[강한사람들 상품 견적 문의 - ' + client + ']' : '[강한사람들 상품 견적 문의]';
-    document.getElementById('quoteText').textContent =
-      header + '\n' + lines.join('\n') + '\n합계: ' + formatWon(sum) + ' (VAT 별도 / 포함 ' + formatWon(vatInc) + ')';
-  }
-};
 
-applyViewMode();
-renderTabs();
-render();
-window.addEventListener('resize', applyViewMode);
+/* 목적 탭 */
+const tabsEl = $('#goalTabs');
+tabsEl.innerHTML = GOALS.map((g, i) =>
+  '<button class="goal" role="tab" id="tab-' + g.id + '" aria-selected="' + (i === 0) + '" aria-controls="goalPanel" data-goal="' + g.id + '">'
+  + '<span class="g-no">0' + (i + 1) + '</span>'
+  + '<span class="g-t">' + esc(g.tab) + '</span>'
+  + '<span class="g-s">' + esc(g.sub) + '</span>'
+  + '</button>'
+).join('');
+
+const panel = $('#goalPanel');
+function renderGoal(id, animate){
+  const g = GOALS.find(x => x.id === id) || GOALS[0];
+  $$('#goalTabs .goal').forEach(b => b.setAttribute('aria-selected', String(b.dataset.goal === g.id)));
+  panel.innerHTML =
+    '<div class="pkg">'
+      + '<span class="pkg-badge">' + esc(g.badge) + '</span>'
+      + '<h3>' + esc(g.pkg.name) + '</h3>'
+      + '<p class="pkg-tag">' + esc(g.pkg.tagline) + '</p>'
+      + '<p class="pkg-purpose"><span>목적</span>' + esc(g.pkg.purpose) + '</p>'
+      + '<ul class="pkg-items">' + g.pkg.items.map(it => '<li><strong>' + esc(it[0]) + '</strong><span>' + esc(it[1]) + '</span></li>').join('') + '</ul>'
+      + '<div class="pkg-meta">'
+        + '<div class="pkg-for"><h4>이런 분께</h4><ul>' + g.pkg.forWhom.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>'
+        + '<div class="pkg-steps"><h4>진행 절차</h4><ol>' + g.pkg.steps.map(t => '<li>' + esc(t) + '</li>').join('') + '</ol></div>'
+      + '</div>'
+      + '<p class="pkg-note">' + esc(g.pkg.note) + ' <a href="' + NOTION_MAIN + '" target="_blank" rel="noopener">노션에서 보기 ↗</a></p>'
+    + '</div>'
+    + '<div class="recs">'
+      + '<h4>이 목적에 함께 쓰는 상품</h4>'
+      + '<ul class="rec-list">' + g.recs.map(r => {
+          const p = P[r[0]];
+          return '<li><button class="rec-item" type="button" data-id="' + p.id + '">'
+            + '<span class="rec-name">' + esc(p.name) + '</span>'
+            + '<span class="rec-price">' + esc(p.price) + '</span>'
+            + '<span class="rec-why">' + esc(r[1]) + '</span>'
+            + '</button></li>';
+        }).join('') + '</ul>'
+      + '<a class="rec-cta" href="' + KAKAO + '" target="_blank" rel="noopener">이 구성으로 상담하기 →</a>'
+    + '</div>';
+  if (animate){
+    panel.classList.remove('swap');
+    void panel.offsetWidth;
+    panel.classList.add('swap');
+  }
+}
+renderGoal('offline', false);
+
+tabsEl.addEventListener('click', e => {
+  const b = e.target.closest('.goal');
+  if (!b) return;
+  renderGoal(b.dataset.goal, true);
+});
+tabsEl.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const list = $$('#goalTabs .goal');
+  const i = list.indexOf(document.activeElement);
+  if (i < 0) return;
+  e.preventDefault();
+  const next = list[(i + (e.key === 'ArrowRight' ? 1 : list.length - 1)) % list.length];
+  next.focus();
+  renderGoal(next.dataset.goal, true);
+});
+
+/* ─────────────────────────────── 검색 ─────────────────────────────── */
+const qEl = $('#q'), qClear = $('#qClear'), qCount = $('#qCount'), qLabel = $('#qLabel'), emptyEl = $('#empty');
+const TOTAL = PRODUCTS.length;
+
+function markText(text, q){
+  if (!q) return esc(text);
+  const low = text.toLowerCase(), idx = low.indexOf(q);
+  if (idx < 0) return esc(text);
+  return esc(text.slice(0, idx)) + '<mark>' + esc(text.slice(idx, idx + q.length)) + '</mark>' + esc(text.slice(idx + q.length));
+}
+
+function applySearch(){
+  const q = qEl.value.trim().toLowerCase();
+  qClear.hidden = !q;
+  let shown = 0;
+  CATS.forEach(c => {
+    let n = 0;
+    PRODUCTS.filter(p => p.cat === c.key).forEach(p => {
+      const el = document.querySelector('.card[data-id="' + p.id + '"]');
+      const hay = (p.name + ' ' + p.tagline + ' ' + p.lead + ' ' + c.title).toLowerCase();
+      const hit = !q || hay.includes(q);
+      el.classList.toggle('is-hidden', !hit);
+      el.querySelector('.card-name').innerHTML = hit ? markText(p.name, q) : esc(p.name);
+      if (hit) n++;
+    });
+    document.getElementById('cat-' + c.key).classList.toggle('is-hidden', !!q && n === 0);
+    const total = PRODUCTS.filter(p => p.cat === c.key).length;
+    const cnt = document.querySelector('[data-cat-count="' + c.key + '"]');
+    if (cnt) cnt.textContent = q ? n + '개' : total + '개 상품';
+    shown += n;
+  });
+  qCount.textContent = q ? shown : TOTAL;
+  qLabel.textContent = q ? '개 검색 결과' : '개 상품 · 5개 분야';
+  emptyEl.classList.toggle('is-hidden', shown !== 0);
+}
+qEl.addEventListener('input', applySearch);
+qClear.addEventListener('click', () => { qEl.value = ''; applySearch(); qEl.focus(); });
+
+/* ─────────────────────────────── 상세 시트 ─────────────────────────────── */
+const root = $('#sheetRoot');
+let lastFocus = null;
+
+function openSheet(id){
+  const p = P[id];
+  if (!p) return;
+  lastFocus = document.activeElement;
+  $('#sheetCat').textContent = catOf(p.cat).title;
+  $('#sheetTitle').textContent = p.name;
+  $('#sheetTag').textContent = p.tagline;
+  $('#sheetPrice').textContent = p.price;
+  $('#sheetLead').textContent = p.lead;
+
+  if (p.table){
+    $('#sheetTable').innerHTML = '<div class="sheet-block"><h4>단가 안내</h4><table class="ptable"><thead><tr>'
+      + p.table.head.map(h => '<th>' + esc(h) + '</th>').join('')
+      + '</tr></thead><tbody>'
+      + p.table.rows.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('')
+      + '</tbody></table></div>';
+  } else {
+    $('#sheetTable').innerHTML = '';
+  }
+
+  $('#sheetSpec').innerHTML = p.specs.map(s => '<div><dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd></div>').join('');
+  $('#sheetSpecBlock').classList.toggle('is-hidden', !p.specs.length);
+
+  $('#sheetNotes').innerHTML = p.notes.map(n => '<li>' + esc(n) + '</li>').join('');
+  $('#sheetNoteBlock').classList.toggle('is-hidden', !p.notes.length);
+
+  $('#sheetNotion').href = p.notion;
+  root.removeAttribute('inert');
+  root.classList.add('open');
+  document.body.classList.add('locked');
+  $('.sheet-scroll').scrollTop = 0;
+  setTimeout(() => $('.sheet-close').focus(), 60);
+}
+
+function closeSheet(){
+  root.classList.remove('open');
+  root.setAttribute('inert', '');
+  document.body.classList.remove('locked');
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+
+document.addEventListener('click', e => {
+  const closer = e.target.closest('[data-close]');
+  if (closer){ closeSheet(); return; }
+  const card = e.target.closest('.card');
+  if (card){ openSheet(card.dataset.id); return; }
+  const rec = e.target.closest('.rec-item');
+  if (rec){ openSheet(rec.dataset.id); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && root.classList.contains('open')){ closeSheet(); return; }
+  const card = e.target.closest && e.target.closest('.card');
+  if (card && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openSheet(card.dataset.id); }
+});
+
+/* ─────────────────────────────── 스크롤 상태 ─────────────────────────────── */
+const secIds = ['goals','cat-nc','cat-blog','cat-rank','cat-sns','cat-etc','process','policy'];
+const links = $$('.toc-link');
+const chapLinks = $$('.chapbar a');
+const progress = $('#progress');
+
+function setActive(id){
+  links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+  chapLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+  const on = chapLinks.find(a => a.classList.contains('on'));
+  if (on && window.innerWidth < 1024){
+    const box = on.parentElement;
+    const left = on.offsetLeft - box.clientWidth / 2 + on.offsetWidth / 2;
+    if (Math.abs(box.scrollLeft - left) > 40) box.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+  }
+}
+
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) setActive(en.target.id); });
+}, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
+
+secIds.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) spy.observe(el);
+});
+
+let ticking = false;
+function onScroll(){
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + '%';
+    ticking = false;
+  });
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', onScroll);
+onScroll();
 </script>
 </body>
 </html>
