@@ -646,10 +646,8 @@ function flagsHtml(c) {
   if (c[17] === 'O') out.push('<span class="flag">비실명 가능</span>');
   if (c[17] === 'X') out.push('<span class="flag no">비실명 불가</span>');
   if (c[18]) out.push('<span class="flag">링크삽입</span>');
-  if (c[19]) out.push('<span class="flag">일반인 가능</span>');
   if (c[14]) out.push(`<span class="flag no">금지: ${esc(c[14])}</span>`);
   if (c[15]) out.push('<span class="flag no">진입불가</span>');
-  if (c[16]) out.push(`<span class="flag no">계정정지 위험 ${esc(c[16])}</span>`);
   return out.join('');
 }
 
