@@ -455,6 +455,7 @@
     border-collapse: collapse;
     font-size: 12.5px;
     text-align: left;
+    table-layout: fixed;
   }
   .pc-table thead th {
     position: sticky;
@@ -569,12 +570,19 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
     }
+    .multi-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .multi-grid.cols-2 .th-name { width: 150px; }
+    .multi-grid.cols-2 .th-board { width: 150px; }
+    .multi-grid.cols-2 .th-members { width: 70px; }
+    .multi-grid.cols-2 .th-price { width: 84px; }
+    .multi-grid.cols-2 .th-act { width: 78px; }
     .multi-grid.cols-3 .td-board { display: none; }
     .multi-grid.cols-3 th.th-board { display: none; }
-    .multi-grid.cols-3 .th-name { width: 104px; }
-    .multi-grid.cols-3 .th-members { width: 64px; }
-    .multi-grid.cols-3 .th-price { width: 84px; }
-    .multi-grid.cols-3 .th-act { width: 76px; }
+    .multi-grid.cols-3 .th-name { width: 126px; }
+    .multi-grid.cols-3 .th-grade { width: 58px; }
+    .multi-grid.cols-3 .th-members { width: 58px; }
+    .multi-grid.cols-3 .th-price { width: 80px; }
+    .multi-grid.cols-3 .th-act { width: 72px; }
   }
 
   .side-cart h3 { margin: 0 0 8px; font-size: 14px; font-weight: 800; }
@@ -1460,7 +1468,8 @@ function renderList() {
   let allTotal = 0;
 
   const multi = document.createElement('div');
-  multi.className = 'multi-grid' + (secs.length === 3 ? ' cols-3' : '');
+  multi.className = 'multi-grid' + (secs.length === 3 ? ' cols-3' : '') +
+    (secs.length === 1 && window.innerWidth >= 1200 ? ' cols-2' : '');
 
   secs.forEach(sec => {
     const raw = DATA[sec.key];
@@ -1519,13 +1528,17 @@ function renderList() {
       grid.appendChild(card);
     });
 
-    // PC Table panel
+    // PC Table panel (섹션이 하나면 넓은 화면에서 2단으로 나눠 단가를 채널명 가까이 보여준다)
+    const split2 = secs.length === 1 && window.innerWidth >= 1200 && rows.length > 8;
+    const half = split2 ? Math.ceil(rows.length / 2) : rows.length;
+    const chunks = split2 ? [rows.slice(0, half), rows.slice(half)] : [rows];
+    chunks.forEach((chunk, ci) => {
     const panel = document.createElement('div');
     panel.className = 'table-panel';
     panel.innerHTML = `
       <div class="panel-head">
-        <span>${sec.title}</span>
-        <span class="cnt">${rows.length} / ${raw.length}</span>
+        <span>${sec.title}${split2 && ci === 1 ? ' (이어서)' : ''}</span>
+        <span class="cnt">${split2 ? chunk.length + ' / ' : ''}${rows.length} / ${raw.length}</span>
       </div>
       <div class="table-scroll">
         <table class="pc-table">
@@ -1546,10 +1559,10 @@ function renderList() {
       </div>
     `;
     const tbody = panel.querySelector('tbody');
-    if (rows.length === 0) {
+    if (chunk.length === 0) {
       tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--ink-3)">검색 결과 없음</td></tr>';
     } else {
-      rows.forEach(r => {
+      chunk.forEach(r => {
         const [no, grade, price, name, board, url, members] = r;
         const key = itemKey(sec.key, r);
         const selRaw = selected[key];
@@ -1594,6 +1607,7 @@ function renderList() {
       });
     }
     multi.appendChild(panel);
+    });
   });
 
   if (shownTotal === 0) {
