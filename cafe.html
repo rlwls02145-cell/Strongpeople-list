@@ -59,31 +59,41 @@
 
   .hero {
     background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-    color: #fff; border-radius: 14px; padding: 14px 16px; margin-bottom: 10px;
-    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    color: #fff; border-radius: 10px; padding: 7px 12px; margin-bottom: 6px;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
     box-shadow: var(--shadow);
   }
+  .hero-left { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; min-width: 0; }
   .brand-tag {
-    display: inline-block; font-size: 11px; font-weight: 700;
-    background: rgba(255,255,255,0.16); padding: 2px 8px; border-radius: 999px; margin-bottom: 4px;
+    display: inline-block; font-size: 10px; font-weight: 700;
+    background: rgba(255,255,255,0.16); padding: 1px 7px; border-radius: 999px; margin-bottom: 0;
   }
-  .hero h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-  .hero-sub { margin: 2px 0 0; font-size: 12px; color: rgba(255,255,255,0.82); }
-  .hero-links { display: flex; gap: 5px; flex-wrap: wrap; width: 100%; }
+  .hero h1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+  .hero-sub { margin: 0; font-size: 11px; color: rgba(255,255,255,0.82); }
+  .hero-links { display: flex; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; margin-left: auto; }
+  .hero-links::-webkit-scrollbar { display: none; }
   .hero-links a {
-    font-size: 11.5px; font-weight: 600; color: #fff; text-decoration: none;
+    font-size: 11px; font-weight: 600; color: #fff; text-decoration: none;
     background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.24);
-    padding: 6px 8px; border-radius: 8px; white-space: nowrap;
+    padding: 4px 8px; border-radius: 7px; white-space: nowrap;
   }
   .hero-links a.on { background: #fff; color: #1e3a8a; border-color: #fff; }
+  @media (max-width: 719px) {
+    .hero { padding: 6px 10px; gap: 5px; }
+    .brand-tag { display: none; }
+    .hero-left { flex: 1 1 100%; justify-content: space-between; }
+    .hero h1 { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .hero-sub { display: none; }
+    .hero-links { flex: 1 1 100%; }
+  }
 
   .notice-box {
     background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-ink);
-    border-radius: 10px; margin-bottom: 10px; overflow: hidden;
+    border-radius: 8px; margin-bottom: 6px; overflow: hidden;
   }
   .notice-btn {
     width: 100%; background: none; border: none; color: inherit; font: inherit;
-    font-size: 12.5px; font-weight: 700; padding: 8px 12px;
+    font-size: 11.5px; font-weight: 700; padding: 4px 11px;
     display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left;
   }
   .notice-body { display: none; padding: 0 12px 10px; font-size: 12px; line-height: 1.55; border-top: 1px solid var(--warn-line); }
@@ -117,7 +127,10 @@
     font-size: 12.5px; font-weight: 600; padding: 9px 8px; border-radius: 9px; cursor: pointer;
     white-space: nowrap; max-width: 45vw;
   }
-  .filter-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-top: 7px; }
+  @media (max-width: 719px) { #summaryHint { display: none; } }
+
+  .filter-row { display: none; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-top: 7px; }
+  .filter-row.open { display: flex; }
   .filter-row::-webkit-scrollbar { display: none; }
   .chips { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; margin-top: 7px; min-width: 0; }
   .chips::-webkit-scrollbar { display: none; }
@@ -129,8 +142,8 @@
   .chip small { opacity: .65; font-weight: 600; margin-left: 2px; }
 
   .summary-bar {
-    display: flex; justify-content: space-between; align-items: center; font-size: 12px;
-    color: var(--ink-2); margin: 2px 2px 8px; gap: 8px; flex-wrap: wrap;
+    display: flex; justify-content: space-between; align-items: center; font-size: 11.5px;
+    color: var(--ink-2); margin: 0 2px 6px; gap: 8px; flex-wrap: wrap;
   }
   .summary-bar b { color: var(--ink); }
 
@@ -172,6 +185,8 @@
   .flags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 2px; }
   .flag { font-size: 10.5px; color: var(--ink-3); background: var(--surface-sub); border: 1px solid var(--line); padding: 1px 6px; border-radius: 999px; }
   .flag.no { color: var(--ink-3); opacity: .8; }
+  .pub-yes { color: var(--good-ink); font-weight: 700; }
+  .pub-wait { color: var(--ink-3); font-weight: 600; }
 
   .table-area { display: none; }
   .multi-grid { display: grid; grid-template-columns: 1fr; gap: 12px; align-items: start; }
@@ -196,6 +211,14 @@
   .pc-table tbody tr.selected { background: var(--accent-soft); }
   .pc-table td { padding: 5px 8px; vertical-align: middle; }
   .pc-table .td-no { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-3); width: 34px; text-align: center; }
+  .pc-table th.th-no { width: 32px; text-align: center; }
+  .pc-table th.th-grade { width: 62px; }
+  .pc-table th.th-name { width: 210px; }
+  .pc-table th.th-board { width: 230px; }
+  .pc-table th.th-members { width: 84px; }
+  .pc-table th.th-price { width: 92px; text-align: right; }
+  .pc-table th.th-act { width: 84px; text-align: right; }
+  .pc-table th.th-spacer { width: auto; }
   .pc-table .td-name { font-weight: 700; color: var(--ink); white-space: nowrap; max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
   .pc-table .td-dim { color: var(--ink-2); font-size: 11.5px; white-space: nowrap; }
   .pc-table .td-num {
@@ -220,17 +243,17 @@
 
   @media (min-width: 1024px) {
     .wrap { padding: 10px 18px 28px; }
-    .hero { padding: 9px 14px; margin-bottom: 8px; border-radius: 10px; flex-wrap: nowrap; }
+    .hero { padding: 7px 12px; margin-bottom: 6px; border-radius: 10px; flex-wrap: nowrap; }
     .hero-left { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-    .brand-tag { margin-bottom: 0; font-size: 10.5px; }
-    .hero h1 { font-size: 15.5px; }
-    .hero-sub { margin: 0; font-size: 11.5px; }
+    .brand-tag { margin-bottom: 0; font-size: 10px; }
+    .hero h1 { font-size: 15px; }
+    .hero-sub { margin: 0; font-size: 11px; }
     .hero-links { width: auto; justify-content: flex-end; flex-wrap: nowrap; }
-    .notice-box { margin-bottom: 8px; }
-    .notice-btn { padding: 6px 12px; font-size: 12px; }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 4px 0 8px; }
+    .notice-box { margin-bottom: 4px; }
+    .notice-btn { padding: 4px 11px; font-size: 11.5px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 3px 0 6px; }
     .tabs { padding-bottom: 0; }
-    .tab-btn { padding: 6px 11px; font-size: 12.5px; }
+    .tab-btn { padding: 5px 10px; font-size: 12px; }
     .search-row { flex: 1; min-width: 380px; flex-wrap: nowrap; }
     .search-box input { padding: 6px 28px 6px 10px; font-size: 13px; }
     .sel { padding: 6px 8px; font-size: 12px; max-width: none; }
@@ -315,6 +338,7 @@
     white-space: pre-wrap; user-select: text; -webkit-user-select: text;
   }
   .footer-legal { margin-top: 18px; font-size: 11.5px; color: var(--ink-3); line-height: 1.55; text-align: center; }
+  .footer-links a { color: var(--ink-3); text-decoration: underline; margin: 0 5px; }
 </style>
 </head>
 <body>
@@ -327,9 +351,9 @@
     </div>
     <div class="hero-links">
       <a class="on" href="./cafe.html">카페 총정리</a>
-      <a href="./press.html">언론사 단가표</a>
       <a href="./index.html">핫딜·커뮤니티</a>
-      <a href="https://ripe-syrup-5b9.notion.site/1e5da38a536580f1896be99567804b09" target="_blank" rel="noopener">전체상품 안내</a>
+      <a href="./press.html">언론사</a>
+      <a href="./products.html">전체상품 안내</a>
       <a href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 문의</a>
     </div>
   </div>
@@ -362,7 +386,8 @@
         </select>
         <button class="sel" id="viewToggle" type="button">표/카드</button>
       </div>
-      <div class="filter-row">
+      <div class="chips" id="flagChips"></div>
+      <div class="filter-row" id="filterRow">
         <select class="sel" id="catSelect" aria-label="업종"></select>
         <select class="sel" id="tabSelect" aria-label="탭"></select>
         <select class="sel" id="regionSelect" aria-label="지역"></select>
@@ -375,7 +400,6 @@
           <option value="1000000">100만 이상</option>
         </select>
       </div>
-      <div class="chips" id="flagChips"></div>
     </div>
 
     <div id="priceControls" style="display:none">
@@ -423,7 +447,10 @@
   </div>
 
   <p class="footer-legal">
-    ※ 본 자료는 강한사람들의 업무 협의 과정에서 제공되는 공식 자산입니다. 협력 업체는 없으며 무단 배포 및 2차 공유 시 법적 책임이 발생할 수 있습니다.
+    ※ 본 자료는 강한사람들의 업무 협의 과정에서 제공되는 공식 자산입니다. 협력 업체는 없으며 무단 배포 및 2차 공유 시 법적 책임이 발생할 수 있습니다.<br>
+    <span class="footer-links">
+      <a href="https://ripe-syrup-5b9.notion.site/1e5da38a536580f1896be99567804b09" target="_blank" rel="noopener">전체상품 안내 노션</a>
+    </span>
   </p>
 </div>
 
@@ -520,6 +547,7 @@ function applyData(d) {
 
   const nb = document.getElementById('noticeBody');
   nb.innerHTML = '<p>' + esc(d.notice) + '</p>' +
+    '<p><b>※ 표기 안내</b> 「발행 가능」은 지금 바로 발행 가능한 계정이 있다는 뜻이고, 「계정 대기」는 당장 진입 가능한 계정이 없어 별도 문의가 필요하다는 뜻입니다.</p>' +
     '<h4>카페 핫딜 AS</h4><ul>' + d.rules.cafeHotdeal.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' +
     '<h4>커뮤니티 핫딜 AS</h4><ul>' + d.rules.commHotdeal.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' +
     '<h4>커뮤니티 일반배포</h4><ul>' + d.rules.commGeneral.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>';
@@ -568,10 +596,17 @@ function buildChips() {
   const wrap = document.getElementById('flagChips');
   wrap.innerHTML = defs.map(([k, label]) =>
     `<button class="chip${D.flags[k] ? ' active' : ''}" data-f="${k}">${label}<small>${counts[k].toLocaleString('ko-KR')}</small></button>`
-  ).join('') + `<button class="chip" data-f="reset">초기화</button>`;
+  ).join('') +
+    `<button class="chip chip-more${document.getElementById('filterRow').classList.contains('open') ? ' active' : ''}" data-f="more">⚙ 업종·탭·지역·회원수</button>` +
+    `<button class="chip" data-f="reset">초기화</button>`;
   wrap.querySelectorAll('.chip').forEach(b => {
     b.onclick = () => {
       const k = b.dataset.f;
+      if (k === 'more') {
+        document.getElementById('filterRow').classList.toggle('open');
+        b.classList.toggle('active', document.getElementById('filterRow').classList.contains('open'));
+        return;
+      }
       if (k === 'reset') {
         D.flags = { pub: true, act: false, hd: false, sap: false, vip: false, vvip: false };
         D.q = ''; D.cat = -1; D.tab = -1; D.region = ''; D.members = 0;
@@ -705,7 +740,7 @@ function renderList() {
           </div>
         </div>
         <div class="card-foot">
-          <span class="meta">👥 <b>${compact(c[6])}</b>${c[7] >= 0 ? ' · ' + esc(d.ranks[c[7]]) : ''} · ${c[9] === 'O' ? '발행 O' : '발행 X'}${c[8] === 'O' ? ' · 활성' : ''}</span>
+          <span class="meta">👥 <b>${compact(c[6])}</b>${c[7] >= 0 ? ' · ' + esc(d.ranks[c[7]]) : ''} · ${c[9] === 'O' ? '<span class="pub-yes">발행 가능</span>' : '<span class="pub-wait" title="지금 바로 진입할 수 있는 계정이 없어 별도 문의가 필요합니다">계정 대기</span>'}${c[8] === 'O' ? ' · 활성' : ''}</span>
           <div class="card-actions">
             <a class="link-btn" href="${esc(c[1])}" target="_blank" rel="noopener">카페 ↗</a>
           </div>
@@ -730,13 +765,13 @@ function renderList() {
           <thead>
             <tr>
               <th style="width:38px;text-align:center">#</th>
-              <th style="width:150px">업종</th>
-              <th style="width:250px">카페명</th>
-              <th style="width:120px">2차</th>
+              <th style="width:124px">업종</th>
+              <th style="width:236px">카페명</th>
+              <th style="width:104px">2차</th>
               <th style="width:96px">지역</th>
               <th style="width:88px;text-align:right">회원수</th>
               <th style="width:88px">랭킹</th>
-              <th style="width:76px">발행</th>
+              <th style="width:76px">발행 상태</th>
               <th style="width:64px">등급</th>
               <th>게시 조건</th>
               <th style="width:56px;text-align:right">링크</th>
@@ -758,7 +793,7 @@ function renderList() {
         <td class="td-dim"></td>
         <td class="td-num">${compact(c[6])}</td>
         <td class="td-dim">${c[7] >= 0 ? esc(d.ranks[c[7]]) : '-'}</td>
-        <td class="td-dim">${c[9] === 'O' ? 'O' : 'X'}${c[10] ? ' 🔥' : ''}${c[11] ? ' 🌱' : ''}</td>
+        <td class="td-dim">${c[9] === 'O' ? '발행 가능' : '<span title="지금 바로 진입할 수 있는 계정이 없어 별도 문의가 필요합니다">계정 대기</span>'}${c[10] ? ' 🔥' : ''}${c[11] ? ' 🌱' : ''}</td>
         <td class="td-dim">${grade}</td>
         <td class="td-cond">${flagsHtml(c)}</td>
         <td class="td-act"><a class="link-btn" href="${esc(c[1])}" target="_blank" rel="noopener">↗</a></td>`;
@@ -879,13 +914,14 @@ function renderPrice() {
         <table class="pc-table">
           <thead>
             <tr>
-              <th style="width:34px;text-align:center">#</th>
-              <th>등급</th>
-              <th>채널명</th>
-              <th>게시판 / 카테고리</th>
-              <th>회원수</th>
-              <th style="text-align:right">단가</th>
-              <th style="text-align:right">선택</th>
+              <th class="th-no">#</th>
+              <th class="th-grade">등급</th>
+              <th class="th-name">채널명</th>
+              <th class="th-board">게시판 / 카테고리</th>
+              <th class="th-members">회원수</th>
+              <th class="th-price">단가</th>
+              <th class="th-act">선택</th>
+              <th class="th-spacer"></th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -911,7 +947,8 @@ function renderPrice() {
         <td class="td-num td-price">${won(it.price)}</td>
         <td class="td-act"><div class="card-actions" style="justify-content:flex-end">
           ${it.url ? `<a class="link-btn" href="${esc(it.url)}" target="_blank" rel="noopener">↗</a>` : ''}${act}
-        </div></td>`;
+        </div></td>
+        <td></td>`;
       tr.querySelector('.td-name').textContent = it.name;
       tr.querySelectorAll('.td-dim')[1].textContent = it.sub || '-';
       if (isSel) {
@@ -991,8 +1028,9 @@ function updateCart() {
   const qtySum = items.reduce((a, it) => a + (Number(it.qty) || 1), 0);
   const vatInc = Math.round(sum * 1.1);
 
+  const showCart = items.length > 0 && D.view === 'price';
   const bar = document.getElementById('cartBar');
-  if (!items.length) bar.classList.remove('show');
+  if (!showCart) bar.classList.remove('show');
   else {
     document.getElementById('cartCount').textContent = `선택 ${items.length}개 채널 (${qtySum}건)`;
     document.getElementById('cartTotal').innerHTML = `${won(sum)} <span style="font-size:11px;font-weight:500;color:var(--ink-2)">(VAT포함 ${won(vatInc)})</span>`;
@@ -1000,7 +1038,7 @@ function updateCart() {
   }
 
   const layout = document.getElementById('mainLayout');
-  layout.classList.toggle('has-cart', items.length > 0);
+  layout.classList.toggle('has-cart', showCart);
   document.getElementById('sideCount').textContent = `${items.length}종 / ${qtySum}건`;
   document.getElementById('sideTotal').textContent = `${won(sum)} (VAT 별도)`;
   document.getElementById('sideVat').textContent = `VAT 포함 ${won(vatInc)}`;
@@ -1080,6 +1118,7 @@ function bind() {
 
   const search = document.getElementById('searchInput');
   const clearBtn = document.getElementById('clearSearch');
+  if (window.innerWidth < 600) search.placeholder = '카페명 · 업종 검색';
   search.oninput = () => {
     D.q = search.value;
     clearBtn.style.display = D.q ? 'block' : 'none';

@@ -66,65 +66,79 @@
     padding: 12px 14px calc(120px + env(safe-area-inset-bottom));
   }
 
-  /* Hero */
+  /* Hero (compact) */
   .hero {
     background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
     color: #fff;
-    border-radius: 14px;
-    padding: 14px 16px;
-    margin-bottom: 10px;
+    border-radius: 10px;
+    padding: 7px 12px;
+    margin-bottom: 6px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
     box-shadow: var(--shadow);
   }
+  .hero-left { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; min-width: 0; }
   .brand-tag {
     display: inline-block;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     background: rgba(255,255,255,0.16);
-    padding: 2px 8px;
+    padding: 1px 7px;
     border-radius: 999px;
-    margin-bottom: 4px;
+    margin-bottom: 0;
   }
   .hero h1 {
     margin: 0;
-    font-size: 18px;
+    font-size: 15px;
     font-weight: 800;
     letter-spacing: -0.02em;
   }
   .hero-sub {
-    margin: 2px 0 0;
-    font-size: 12px;
+    margin: 0;
+    font-size: 11px;
     color: rgba(255,255,255,0.82);
   }
   .hero-links {
     display: flex;
-    gap: 5px;
-    flex-wrap: wrap;
-    width: 100%;
+    gap: 4px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 100%;
+    margin-left: auto;
   }
+  .hero-links::-webkit-scrollbar { display: none; }
   .hero-links a {
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 600;
     color: #fff;
     text-decoration: none;
     background: rgba(255,255,255,0.16);
     border: 1px solid rgba(255,255,255,0.24);
-    padding: 6px 8px;
-    border-radius: 8px;
+    padding: 4px 8px;
+    border-radius: 7px;
     white-space: nowrap;
   }
+  .hero-links a.on { background: #fff; color: #1e3a8a; border-color: #fff; }
+  @media (max-width: 719px) {
+    .hero { padding: 6px 10px; gap: 5px; }
+    .brand-tag { display: none; }
+    .hero-left { flex: 1 1 100%; justify-content: space-between; }
+    .hero h1 { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .hero-sub { display: none; }
+    .hero-links { flex: 1 1 100%; }
+  }
 
-  /* Notice Accordion */
+  /* Notice Accordion (thin) */
   .notice-box {
     background: var(--warn-bg);
     border: 1px solid var(--warn-line);
     color: var(--warn-ink);
-    border-radius: 10px;
-    margin-bottom: 10px;
+    border-radius: 8px;
+    margin-bottom: 6px;
     overflow: hidden;
   }
   .notice-btn {
@@ -133,9 +147,9 @@
     border: none;
     color: inherit;
     font: inherit;
-    font-size: 12.5px;
+    font-size: 11.5px;
     font-weight: 700;
-    padding: 8px 12px;
+    padding: 4px 11px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -268,10 +282,11 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--ink-2);
-    margin: 2px 2px 8px;
+    margin: 0 2px 6px;
   }
+  @media (max-width: 719px) { .summary-bar > span:last-child { display: none; } }
 
   /* Main Layout (Content + Optional PC Side Cart) */
   .main-layout {
@@ -453,6 +468,14 @@
     border-bottom: 1px solid var(--line);
     white-space: nowrap;
   }
+  .pc-table th.th-no { width: 30px; text-align: center; }
+  .pc-table th.th-grade { width: 66px; }
+  .pc-table th.th-name { width: 200px; }
+  .pc-table th.th-board { width: 178px; }
+  .pc-table th.th-members { width: 86px; }
+  .pc-table th.th-price { width: 96px; text-align: right; }
+  .pc-table th.th-act { width: 92px; text-align: right; }
+  .pc-table th.th-spacer { width: auto; }
   .pc-table tbody tr {
     border-bottom: 1px solid var(--line);
     cursor: pointer;
@@ -471,7 +494,7 @@
     width: 34px;
     text-align: center;
   }
-  .pc-table .td-name { font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .pc-table .td-name { font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pc-table .td-board { color: var(--ink-2); font-size: 11.5px; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pc-table .td-members { color: var(--ink-2); font-size: 11.5px; white-space: nowrap; }
   .pc-table .td-price {
@@ -498,28 +521,28 @@
   @media (min-width: 1024px) {
     .wrap { padding: 10px 18px 28px; }
     .hero {
-      padding: 9px 14px;
-      margin-bottom: 8px;
+      padding: 7px 12px;
+      margin-bottom: 6px;
       border-radius: 10px;
       flex-wrap: nowrap;
     }
     .hero-left { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-    .brand-tag { margin-bottom: 0; font-size: 10.5px; }
-    .hero h1 { font-size: 15.5px; }
-    .hero-sub { margin: 0; font-size: 11.5px; }
+    .brand-tag { margin-bottom: 0; font-size: 10px; }
+    .hero h1 { font-size: 15px; }
+    .hero-sub { margin: 0; font-size: 11px; }
     .hero-links { width: auto; justify-content: flex-end; flex-wrap: nowrap; }
-    .notice-box { margin-bottom: 8px; }
-    .notice-btn { padding: 6px 12px; font-size: 12px; }
+    .notice-box { margin-bottom: 4px; }
+    .notice-btn { padding: 4px 11px; font-size: 11.5px; }
 
     .controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      padding: 4px 0 8px;
+      padding: 3px 0 6px;
     }
     .tabs { padding-bottom: 0; }
-    .tab-btn { padding: 6px 11px; font-size: 12.5px; }
+    .tab-btn { padding: 5px 10px; font-size: 12px; }
     .search-row { flex: 1; min-width: 280px; }
     .search-box input { padding: 6px 28px 6px 10px; font-size: 13px; }
     .sort-sel, .view-toggle { padding: 6px 9px; font-size: 12px; }
@@ -548,6 +571,10 @@
     }
     .multi-grid.cols-3 .td-board { display: none; }
     .multi-grid.cols-3 th.th-board { display: none; }
+    .multi-grid.cols-3 .th-name { width: 104px; }
+    .multi-grid.cols-3 .th-members { width: 64px; }
+    .multi-grid.cols-3 .th-price { width: 84px; }
+    .multi-grid.cols-3 .th-act { width: 76px; }
   }
 
   .side-cart h3 { margin: 0 0 8px; font-size: 14px; font-weight: 800; }
@@ -604,11 +631,27 @@
     padding: 0 2px;
   }
   .preset-bar {
-    display: flex;
+    margin: 0 0 6px;
+  }
+  .preset-bar > summary {
+    list-style: none;
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-2);
+    cursor: pointer;
+    padding: 2px 2px;
+  }
+  .preset-bar > summary::-webkit-details-marker { display: none; }
+  .preset-bar > summary::before { content: '▸'; font-size: 10px; color: var(--ink-3); }
+  .preset-bar[open] > summary::before { content: '▾'; }
+  .preset-list {
+    display: flex;
+    gap: 5px;
     flex-wrap: wrap;
-    margin: 0 0 8px;
+    margin-top: 5px;
   }
   .preset-label {
     font-size: 11.5px;
@@ -856,6 +899,7 @@
     line-height: 1.55;
     text-align: center;
   }
+  .footer-links a { color: var(--ink-3); text-decoration: underline; margin: 0 5px; }
 </style>
 </head>
 <body>
@@ -867,11 +911,10 @@
       <p class="hero-sub">단가는 상시 변동 · VAT 별도</p>
     </div>
     <div class="hero-links">
-      <a href="./press.html">언론사 단가표</a>
+      <a class="on" href="./index.html">핫딜·커뮤니티</a>
+      <a href="./press.html">언론사</a>
       <a href="./cafe.html">카페 총정리</a>
-      <a href="https://ripe-syrup-5b9.notion.site/1e5da38a536580f1896be99567804b09" target="_blank" rel="noopener">전체상품 안내</a>
-      <a href="https://ripe-syrup-5b9.notion.site/215da38a536580beb1a2f1c5bfc38283" target="_blank" rel="noopener">핫딜 안내</a>
-      <a href="https://ripe-syrup-5b9.notion.site/201da38a536580d78e8fc555167702c2" target="_blank" rel="noopener">레퍼런스</a>
+      <a href="./products.html">전체상품 안내</a>
       <a href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 문의</a>
     </div>
   </div>
@@ -923,12 +966,14 @@
     <div class="chips" id="gradeChips"></div>
   </div>
 
-  <div class="preset-bar">
-    <span class="preset-label">⚡ 추천 조합:</span>
-    <button type="button" class="preset-btn" data-preset="starter">입문 패키지 (약 30만)</button>
-    <button type="button" class="preset-btn" data-preset="mom">맘카페 집중 (약 50만)</button>
-    <button type="button" class="preset-btn" data-preset="allout">전채널 확산 (약 100만)</button>
-  </div>
+  <details class="preset-bar">
+    <summary>⚡ 추천 조합 <span style="font-weight:600;color:var(--ink-3)">입문 · 맘카페 · 전채널</span></summary>
+    <div class="preset-list">
+      <button type="button" class="preset-btn" data-preset="starter">입문 패키지 (약 30만)</button>
+      <button type="button" class="preset-btn" data-preset="mom">맘카페 집중 (약 50만)</button>
+      <button type="button" class="preset-btn" data-preset="allout">전채널 확산 (약 100만)</button>
+    </div>
+  </details>
 
   <div class="summary-bar">
     <span id="resultCount">불러오는 중...</span>
@@ -955,7 +1000,12 @@
   </div>
 
   <p class="footer-legal">
-    ※ 본 자료는 강한사람들의 업무 협의 과정에서 제공되는 공식 자산입니다. 협력 업체는 없으며 무단 배포 및 2차 공유 시 법적 책임이 발생할 수 있습니다.
+    ※ 본 자료는 강한사람들의 업무 협의 과정에서 제공되는 공식 자산입니다. 협력 업체는 없으며 무단 배포 및 2차 공유 시 법적 책임이 발생할 수 있습니다.<br>
+    <span class="footer-links">
+      <a href="https://ripe-syrup-5b9.notion.site/1e5da38a536580f1896be99567804b09" target="_blank" rel="noopener">전체상품 안내 노션</a>
+      <a href="https://ripe-syrup-5b9.notion.site/215da38a536580beb1a2f1c5bfc38283" target="_blank" rel="noopener">핫딜 안내 노션</a>
+      <a href="https://ripe-syrup-5b9.notion.site/201da38a536580d78e8fc555167702c2" target="_blank" rel="noopener">레퍼런스</a>
+    </span>
   </p>
 </div>
 
@@ -1481,13 +1531,14 @@ function renderList() {
         <table class="pc-table">
           <thead>
             <tr>
-              <th style="width:34px;text-align:center">#</th>
-              <th>등급</th>
-              <th>채널명</th>
+              <th class="th-no">#</th>
+              <th class="th-grade">등급</th>
+              <th class="th-name">채널명</th>
               <th class="th-board">게시판 / 카테고리</th>
-              <th>회원수</th>
-              <th style="text-align:right">단가</th>
-              <th style="text-align:right">선택</th>
+              <th class="th-members">회원수</th>
+              <th class="th-price">단가</th>
+              <th class="th-act">선택</th>
+              <th class="th-spacer"></th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -1496,7 +1547,7 @@ function renderList() {
     `;
     const tbody = panel.querySelector('tbody');
     if (rows.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--ink-3)">검색 결과 없음</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--ink-3)">검색 결과 없음</td></tr>';
     } else {
       rows.forEach(r => {
         const [no, grade, price, name, board, url, members] = r;
@@ -1525,6 +1576,7 @@ function renderList() {
               ${actHtml}
             </div>
           </td>
+          <td></td>
         `;
         tr.querySelector('.td-name').textContent = name;
         tr.querySelector('.td-board').textContent = (board && board !== '-') ? board : '-';
@@ -1678,6 +1730,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 
 const searchInput = document.getElementById('searchInput');
 const clearBtn = document.getElementById('clearSearch');
+if (window.innerWidth < 600) searchInput.placeholder = '카페 · 게시판 검색';
 searchInput.oninput = () => {
   searchText = searchInput.value;
   clearBtn.style.display = searchText ? 'block' : 'none';

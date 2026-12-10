@@ -66,52 +66,63 @@
     padding: 12px 14px calc(110px + env(safe-area-inset-bottom));
   }
 
-  /* Hero */
+  /* Hero (compact) */
   .hero {
     background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
     color: #fff;
-    border-radius: 14px;
-    padding: 14px 16px;
-    margin-bottom: 10px;
+    border-radius: 10px;
+    padding: 7px 12px;
+    margin-bottom: 6px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
     box-shadow: var(--shadow);
   }
+  .hero-left { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; min-width: 0; }
   .brand-tag {
     display: inline-block;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     background: rgba(255,255,255,0.16);
-    padding: 2px 8px;
+    padding: 1px 7px;
     border-radius: 999px;
-    margin-bottom: 4px;
+    margin-bottom: 0;
   }
-  .hero h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-  .hero-sub { margin: 2px 0 0; font-size: 12px; color: rgba(255,255,255,0.82); }
-  .hero-links { display: flex; gap: 5px; flex-wrap: wrap; width: 100%; }
+  .hero h1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+  .hero-sub { margin: 0; font-size: 11px; color: rgba(255,255,255,0.82); }
+  .hero-links { display: flex; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; margin-left: auto; }
+  .hero-links::-webkit-scrollbar { display: none; }
   .hero-links a {
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 600;
     color: #fff;
     text-decoration: none;
     background: rgba(255,255,255,0.16);
     border: 1px solid rgba(255,255,255,0.24);
-    padding: 6px 8px;
-    border-radius: 8px;
+    padding: 4px 8px;
+    border-radius: 7px;
     white-space: nowrap;
   }
+  .hero-links a.on { background: #fff; color: #1e3a8a; border-color: #fff; }
   .hero-links a.kakao { background: #fee500; color: #191919; border-color: #fee500; font-weight: 800; }
+  @media (max-width: 719px) {
+    .hero { padding: 6px 10px; gap: 5px; }
+    .brand-tag { display: none; }
+    .hero-left { flex: 1 1 100%; justify-content: space-between; }
+    .hero h1 { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .hero-sub { display: none; }
+    .hero-links { flex: 1 1 100%; }
+  }
 
-  /* Notice */
+  /* Notice (thin) */
   .notice-box {
     background: var(--warn-bg);
     border: 1px solid var(--warn-line);
     color: var(--warn-ink);
-    border-radius: 10px;
-    margin-bottom: 10px;
+    border-radius: 8px;
+    margin-bottom: 6px;
     overflow: hidden;
   }
   .notice-btn {
@@ -120,9 +131,9 @@
     border: none;
     color: inherit;
     font: inherit;
-    font-size: 12.5px;
+    font-size: 11.5px;
     font-weight: 700;
-    padding: 8px 12px;
+    padding: 4px 11px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -210,10 +221,55 @@
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--ink-2);
-    margin: 2px 2px 8px;
+    margin: 0 2px 6px;
     flex-wrap: wrap;
+  }
+
+  /* 분야별 한눈에 보기 */
+  .cat-overview {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+    margin: 0 0 6px;
+  }
+  .cat-overview::-webkit-scrollbar { display: none; }
+  .cat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 9px;
+    padding: 6px 9px;
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .cat-card:hover { border-color: var(--accent); }
+  .cat-card.on { border-color: var(--accent); background: var(--accent-soft); }
+  .cat-card .cc-top {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 11.5px; font-weight: 800;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .cat-card .cc-meta { font-size: 10px; color: var(--ink-3); white-space: nowrap; }
+  .cat-card .cc-mini { display: none; }
+  .cat-card .cc-price {
+    font-size: 10.5px; font-weight: 700; color: var(--accent-ink);
+    font-family: 'JetBrains Mono', 'Pretendard', monospace; white-space: nowrap;
+  }
+  @media (max-width: 719px) {
+    .cat-card { padding: 6px 3px; gap: 1px; align-items: center; text-align: center; }
+    .cat-card .cc-top { font-size: 9.5px; gap: 1px; flex-direction: column; line-height: 1.2; white-space: nowrap; }
+    .cat-card .cc-short { display: none; }
+    .cat-card .cc-mini { display: inline; }
+    .cat-card .cc-meta { font-size: 9px; }
+    .cat-card .cc-price { display: none; }
   }
 
   /* Main layout */
@@ -225,13 +281,14 @@
   .card {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 13px;
-    padding: 14px 15px;
+    border-radius: 12px;
+    padding: 11px 13px;
     box-shadow: var(--shadow);
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 7px;
     min-width: 0;
+    cursor: pointer;
   }
   .card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
   .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
@@ -270,14 +327,28 @@
   .card-foot {
     margin-top: auto;
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
     gap: 8px;
-    padding-top: 9px;
-    border-top: 1px solid var(--line);
     font-size: 12px;
     flex-wrap: wrap;
   }
+  .card-foot .meta { margin-right: auto; }
+
+  /* 분야 그룹 헤더 */
+  .group-head {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    margin: 6px 2px -2px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--line);
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .group-head .gh-cnt { font-size: 11px; font-weight: 600; color: var(--ink-3); }
+  .group-head .gh-range { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--accent-ink); }
   .meta { color: var(--ink-2); font-weight: 600; font-size: 11.5px; }
   .card-actions { display: flex; gap: 5px; align-items: center; flex-shrink: 0; flex-wrap: wrap; }
   .link-btn {
@@ -349,6 +420,16 @@
   .pc-table .td-price { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; font-weight: 800; color: var(--accent-ink); text-align: right; white-space: nowrap; }
   .pc-table .td-act { text-align: right; white-space: nowrap; }
   .pc-table .link-btn, .pc-table .pick-btn { padding: 3px 6px; font-size: 11px; border-radius: 5px; }
+
+  .pc-table tr.group-row td {
+    background: var(--surface-sub);
+    font-weight: 800;
+    font-size: 12px;
+    color: var(--ink-2);
+    padding: 6px 8px;
+    border-top: 1px solid var(--line);
+  }
+  .pc-table tr.group-row .gh-range { float: right; font-weight: 600; color: var(--accent-ink); }
 
   body.mode-table .grid { display: none; }
   body.mode-table .table-area { display: block; }
@@ -425,6 +506,8 @@
   .detail-facts li::before { content: "·"; position: absolute; left: 2px; color: var(--accent); font-weight: 800; }
   .detail-facts li b { color: var(--ink); font-weight: 700; }
   .detail-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .detail-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .detail-tag { font-size: 10.5px; font-weight: 600; color: var(--ink-2); background: var(--surface-sub); border: 1px solid var(--line); border-radius: 999px; padding: 1px 7px; }
   .detail-actions > * { flex: 1 1 120px; text-align: center; padding: 8px 6px; border-radius: 8px; font-size: 12px; }
 
   .receipt-box { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; font-size: 12.5px; }
@@ -457,12 +540,14 @@
   .pkg-card .pkg-note { margin-top: 8px; font-size: 11.5px; color: var(--ink-3); }
 
   .footer-legal { margin-top: 18px; font-size: 11.5px; color: var(--ink-3); line-height: 1.55; text-align: center; }
+  .footer-links a { color: var(--ink-3); text-decoration: underline; margin: 0 5px; }
 
   /* Mobile */
   @media (max-width: 599px) {
-    .search-row { flex-wrap: wrap; }
-    .search-box { flex: 1 1 100%; }
-    .sort-sel, .view-toggle { flex: 1 1 0; text-align: center; }
+    .search-row { flex-wrap: nowrap; }
+    .search-box { flex: 1 1 90px; }
+    .sort-sel { padding: 8px 6px; font-size: 12px; }
+    .view-toggle { padding: 8px 6px; }
     .summary-bar > span:last-child { display: none; }
   }
 
@@ -472,18 +557,18 @@
   }
   @media (min-width: 1024px) {
     .wrap { padding: 10px 18px 28px; max-width: 1560px; }
-    .hero { padding: 9px 14px; margin-bottom: 8px; border-radius: 10px; flex-wrap: nowrap; }
+    .hero { padding: 7px 12px; margin-bottom: 6px; border-radius: 10px; flex-wrap: nowrap; }
     .hero-left { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-    .brand-tag { margin-bottom: 0; font-size: 10.5px; }
-    .hero h1 { font-size: 15.5px; }
-    .hero-sub { margin: 0; font-size: 11.5px; }
+    .brand-tag { margin-bottom: 0; font-size: 10px; }
+    .hero h1 { font-size: 15px; }
+    .hero-sub { margin: 0; font-size: 11px; }
     .hero-links { width: auto; justify-content: flex-end; flex-wrap: nowrap; }
-    .notice-box { margin-bottom: 8px; }
-    .notice-btn { padding: 6px 12px; font-size: 12px; }
+    .notice-box { margin-bottom: 4px; }
+    .notice-btn { padding: 4px 11px; font-size: 11.5px; }
 
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 4px 0 8px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 3px 0 6px; }
     .tabs { padding-bottom: 0; }
-    .tab-btn { padding: 6px 11px; font-size: 12.5px; }
+    .tab-btn { padding: 5px 10px; font-size: 12px; }
     .search-row { flex: 1; min-width: 320px; }
     .search-box input { padding: 6px 28px 6px 10px; font-size: 13px; }
     .sort-sel, .view-toggle { padding: 6px 9px; font-size: 12px; }
@@ -520,10 +605,10 @@
       <p class="hero-sub">5개 분야 23개 상품 · 단가는 상시 변동 · VAT 별도</p>
     </div>
     <div class="hero-links">
-      <a href="https://rlwls02145-cell.github.io/Strongpeople-list/" target="_blank" rel="noopener">핫딜·커뮤니티 단가</a>
-      <a href="https://rlwls02145-cell.github.io/Strongpeople-list/press.html" target="_blank" rel="noopener">언론홍보</a>
-      <a href="https://rlwls02145-cell.github.io/Strongpeople-list/cafe.html" target="_blank" rel="noopener">네이버·다음 카페</a>
-      <a href="https://ripe-syrup-5b9.notion.site/1e5da38a536580f1896be99567804b09" target="_blank" rel="noopener">노션 원문</a>
+      <a class="on" href="./products.html">전체상품 안내</a>
+      <a href="./index.html">핫딜·커뮤니티</a>
+      <a href="./press.html">언론사</a>
+      <a href="./cafe.html">카페 총정리</a>
       <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 문의</a>
     </div>
   </div>
@@ -578,6 +663,8 @@
       <button class="view-toggle" id="viewToggle" type="button">표/카드</button>
     </div>
   </div>
+
+  <div class="cat-overview" id="catOverview"></div>
 
   <div class="summary-bar">
     <span id="resultCount">불러오는 중...</span>
@@ -641,7 +728,10 @@
 
   <p class="footer-legal">
     ※ 본 자료는 (주)강한사람들의 업무 협의 과정에서 제공되는 공식 자산입니다. 협력 업체는 없으며 무단 배포 및 2차 공유 시 법적 책임이 발생할 수 있습니다.<br>
-    ※ 표기 단가는 최저가 기준이며, 키워드·업종·수량에 따라 실제 견적은 달라질 수 있습니다.
+    ※ 표기 단가는 최저가 기준이며, 키워드·업종·수량에 따라 실제 견적은 달라질 수 있습니다.<br>
+    <span class="footer-links">
+      <a href="https://ripe-syrup-5b9.notion.site/1e5da38a536580f1896be99567804b09" target="_blank" rel="noopener">노션 원문 (전체상품 안내)</a>
+    </span>
   </p>
 </div>
 
@@ -725,11 +815,11 @@
 const KAKAO = 'https://pf.kakao.com/_dMQyG';
 
 const CATS = [
-  { key: 'nc',   label: '네이버 & 커뮤니티', short: '카페·커뮤니티', emoji: '☕' },
-  { key: 'blog', label: '네이버 블로그&지식인', short: '블로그·지식인', emoji: '📝' },
-  { key: 'rank', label: '네이버 상위노출', short: '상위노출', emoji: '🌍' },
-  { key: 'sns',  label: 'SNS & 플랫폼', short: 'SNS', emoji: '🎀' },
-  { key: 'etc',  label: '기타 마케팅', short: '언론·삭제', emoji: '📰' }
+  { key: 'nc',   label: '네이버 & 커뮤니티', short: '카페·커뮤니티', mini: '카페', emoji: '☕' },
+  { key: 'blog', label: '네이버 블로그&지식인', short: '블로그·지식인', mini: '블로그', emoji: '📝' },
+  { key: 'rank', label: '네이버 상위노출', short: '상위노출', mini: '상위노출', emoji: '🌍' },
+  { key: 'sns',  label: 'SNS & 플랫폼', short: 'SNS', mini: 'SNS', emoji: '🎀' },
+  { key: 'etc',  label: '기타 마케팅', short: '언론·삭제', mini: '언론', emoji: '📰' }
 ];
 
 const PRODUCTS = [
@@ -1132,21 +1222,47 @@ function filtered() {
   return rows;
 }
 
+function wonShort(n) {
+  if (n >= 10000) return (Math.round(n / 1000) / 10) + '만';
+  return n.toLocaleString('ko-KR') + '원';
+}
+function priceRange(items) {
+  const ps = items.map(p => Number(p.price)).filter(n => n > 0);
+  if (!ps.length) return '';
+  const min = Math.min.apply(null, ps);
+  const max = Math.max.apply(null, ps);
+  return min === max ? wonShort(min) + '~' : wonShort(min) + '~' + wonShort(max);
+}
+
+function renderCatOverview() {
+  const wrap = document.getElementById('catOverview');
+  if (!wrap) return;
+  const on = currentTab === 'all' && !searchText.trim();
+  wrap.style.display = on ? '' : 'none';
+  if (!on) return;
+  wrap.innerHTML = CATS.map(c => {
+    const items = PRODUCTS.filter(p => p.cat === c.key);
+    return '<button type="button" class="cat-card" data-cat="' + c.key + '" title="' + esc(c.label) + ' 분야만 보기">' +
+      '<span class="cc-top">' + c.emoji + ' <span class="cc-short">' + esc(c.short) + '</span><span class="cc-mini">' + esc(c.mini) + '</span></span>' +
+      '<span class="cc-meta">' + items.length + '개 상품</span>' +
+      '<span class="cc-price">' + priceRange(items) + '</span>' +
+    '</button>';
+  }).join('');
+  wrap.querySelectorAll('.cat-card').forEach(b => {
+    b.onclick = () => setTab(b.dataset.cat);
+  });
+}
+
 function cardHTML(p, sel) {
-  const c = catOf(p.cat);
-  const tags = (p.tags || []).map(t => '<span class="tag">' + esc(t) + '</span>').join('');
   return '<article class="card' + (sel ? ' selected' : '') + '" data-id="' + p.id + '">' +
     '<div class="card-head">' +
       '<div class="card-main">' +
-        '<div class="badges"><span class="cat-badge cat-' + p.cat + '">' + c.emoji + ' ' + esc(c.short) + '</span></div>' +
         '<h3 class="card-name">' + esc(p.name) + '</h3>' +
         '<p class="card-sum">' + esc(p.summary) + '</p>' +
       '</div>' +
       '<div class="price-col"><div class="price">' + esc(p.priceLabel) + '</div><div class="unit-note">' + esc(p.unit) + ' 기준 · VAT 별도</div></div>' +
     '</div>' +
-    '<div class="tag-row">' + tags + '</div>' +
     '<div class="card-foot">' +
-      '<span class="meta">' + esc(p.minQty) + ' · ' + esc(p.period) + '</span>' +
       '<span class="card-actions">' +
         '<button type="button" class="link-btn js-detail">상세</button>' +
         '<button type="button" class="pick-btn js-pick">' + (sel ? '✓ 담김' : '+ 담기') + '</button>' +
@@ -1172,24 +1288,58 @@ function rowHTML(p, i, sel) {
   '</tr>';
 }
 
+function groupRows(rows) {
+  if (currentTab === 'all' && !searchText.trim()) {
+    const gs = [];
+    CATS.forEach(c => {
+      const items = rows.filter(p => p.cat === c.key);
+      if (items.length) gs.push({ cat: c, items: items });
+    });
+    return gs;
+  }
+  return [{ cat: null, items: rows }];
+}
+
 function render() {
   const rows = filtered();
   const selected = loadSelected();
   document.getElementById('resultCount').textContent = '상품 ' + rows.length + '개' + (currentTab === 'all' ? ' (5개 분야)' : ' · ' + catOf(currentTab).label);
+  renderCatOverview();
 
+  const groups = groupRows(rows);
   const grid = document.getElementById('cardGrid');
-  grid.innerHTML = rows.length
-    ? rows.map(p => cardHTML(p, !!selected[p.id])).join('')
-    : '<div class="empty">조건에 맞는 상품이 없습니다. 검색어나 분야를 바꿔 보세요.</div>';
+  if (!rows.length) {
+    grid.innerHTML = '<div class="empty">조건에 맞는 상품이 없습니다. 검색어나 분야를 바꿔 보세요.</div>';
+  } else {
+    let gh = '';
+    groups.forEach(g => {
+      if (g.cat) {
+        gh += '<div class="group-head">' + g.cat.emoji + ' ' + esc(g.cat.label) +
+          ' <span class="gh-cnt">' + g.items.length + '개</span>' +
+          '<span class="gh-range">' + priceRange(g.items) + '</span></div>';
+      }
+      g.items.forEach(p => { gh += cardHTML(p, !!selected[p.id]); });
+    });
+    grid.innerHTML = gh;
+  }
 
   const table = document.getElementById('tableArea');
+  let n = 0;
+  let tbody = '';
+  groups.forEach(g => {
+    if (g.cat) {
+      tbody += '<tr class="group-row"><td colspan="8">' + g.cat.emoji + ' ' + esc(g.cat.label) +
+        ' <span style="font-weight:600;color:var(--ink-3);font-size:11px">' + g.items.length + '개</span>' +
+        '<span class="gh-range">' + priceRange(g.items) + '</span></td></tr>';
+    }
+    g.items.forEach(p => { tbody += rowHTML(p, n, !!selected[p.id]); n++; });
+  });
   table.innerHTML =
     '<div class="table-panel"><div class="panel-head"><span>상품 목록</span><span class="cnt" style="font-size:11.5px;color:var(--ink-3);font-weight:600">' + rows.length + '개 · 단가 상시 변동</span></div>' +
     '<div class="table-scroll"><table class="pc-table"><thead><tr>' +
       '<th>No</th><th>상품</th><th>분야</th><th>핵심 요약</th><th>최소 수량</th><th>진행·기간</th><th style="text-align:right">기본 단가</th><th style="text-align:right">관리</th>' +
     '</tr></thead><tbody>' +
-    (rows.length ? rows.map((p, i) => rowHTML(p, i, !!selected[p.id])).join('') :
-      '<tr><td colspan="8" style="text-align:center;color:var(--ink-3);padding:26px">조건에 맞는 상품이 없습니다.</td></tr>') +
+    (rows.length ? tbody : '<tr><td colspan="8" style="text-align:center;color:var(--ink-3);padding:26px">조건에 맞는 상품이 없습니다.</td></tr>') +
     '</tbody></table></div></div>';
 
   bindRowEvents(grid);
@@ -1301,7 +1451,8 @@ function openDetail(id) {
   document.getElementById('detailTitle').textContent = p.name;
   document.getElementById('detailMeta').innerHTML =
     '<span class="cat-badge cat-' + p.cat + '">' + c.emoji + ' ' + esc(c.label) + '</span>' +
-    '<div style="margin-top:6px">' + esc(p.minQty) + ' · ' + esc(p.period) + '</div>';
+    '<div style="margin-top:6px">' + esc(p.minQty) + ' · ' + esc(p.period) + '</div>' +
+    ((p.tags || []).length ? '<div class="detail-tags">' + p.tags.map(t => '<span class="detail-tag">' + esc(t) + '</span>').join('') + '</div>' : '');
   document.getElementById('detailPrice').textContent = p.priceLabel;
   document.getElementById('detailUnit').textContent = p.unit + ' 기준 · VAT 별도';
   document.getElementById('detailFacts').innerHTML = (p.facts || []).map(f => '<li>' + f + '</li>').join('');
