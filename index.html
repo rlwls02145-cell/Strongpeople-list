@@ -1736,6 +1736,28 @@ window.addEventListener('resize', applyViewMode);
 applyViewMode();
 renderGrades();
 renderList();
+
+if (location.protocol.startsWith('http') && !location.hostname.includes('localhost')) {
+  fetch('./data.json?t=' + Date.now())
+    .then(r => r.ok ? r.json() : null)
+    .then(remote => {
+      if (!remote || !Array.isArray(remote.cafe_hotdeal)) return;
+      DATA.cafe_hotdeal = remote.cafe_hotdeal;
+      DATA.comm_hotdeal = remote.comm_hotdeal || DATA.comm_hotdeal;
+      DATA.comm_general = remote.comm_general || DATA.comm_general;
+      DATA.comm_hotdeal.forEach(r => {
+        if (!r[5] && COMM_HOTDEAL_LINKS[r[3]]) r[5] = COMM_HOTDEAL_LINKS[r[3]];
+      });
+      const tot = DATA.cafe_hotdeal.length + DATA.comm_hotdeal.length + DATA.comm_general.length;
+      document.getElementById('cnt-all').textContent = `(${tot})`;
+      document.getElementById('cnt-cafe').textContent = `(${DATA.cafe_hotdeal.length})`;
+      document.getElementById('cnt-chot').textContent = `(${DATA.comm_hotdeal.length})`;
+      document.getElementById('cnt-cgen').textContent = `(${DATA.comm_general.length})`;
+      renderGrades();
+      renderList();
+    })
+    .catch(() => {});
+}
 </script>
 </body>
 </html>
