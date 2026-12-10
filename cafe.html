@@ -235,6 +235,12 @@
     .search-box input { padding: 6px 28px 6px 10px; font-size: 13px; }
     .sel { padding: 6px 8px; font-size: 12px; max-width: none; }
     .filter-row, .chips { width: 100%; margin-top: 0; }
+    #listControls, #priceControls {
+      flex: 1 1 100%; width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    }
+    #listControls .search-row, #priceControls .search-row { flex: 1 1 auto; min-width: 340px; flex-wrap: nowrap; }
+    #listControls .filter-row { flex: 0 0 auto; overflow: visible; }
+    #listControls .chips, #priceControls .chips { flex: 1 1 100%; }
     .main-layout.has-cart { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 14px; align-items: start; }
     .main-layout.has-cart .side-cart {
       display: block; position: sticky; top: 95px; background: var(--surface); border: 1px solid var(--line);
