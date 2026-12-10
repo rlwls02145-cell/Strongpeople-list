@@ -56,17 +56,17 @@
     background: var(--bg);
     color: var(--ink);
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-    line-height: 1.5;
+    line-height: 1.45;
     overflow-x: hidden;
   }
 
   .wrap {
-    max-width: 1100px;
+    max-width: 100%;
     margin: 0 auto;
     padding: 12px 14px calc(120px + env(safe-area-inset-bottom));
   }
 
-  /* Compact Hero */
+  /* Hero */
   .hero {
     background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
     color: #fff;
@@ -76,7 +76,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
     box-shadow: var(--shadow);
   }
@@ -123,7 +123,7 @@
     background: var(--warn-bg);
     border: 1px solid var(--warn-line);
     color: var(--warn-ink);
-    border-radius: 12px;
+    border-radius: 10px;
     margin-bottom: 10px;
     overflow: hidden;
   }
@@ -133,9 +133,9 @@
     border: none;
     color: inherit;
     font: inherit;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
-    padding: 10px 14px;
+    padding: 8px 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -144,15 +144,14 @@
   }
   .notice-body {
     display: none;
-    padding: 0 14px 12px;
-    font-size: 12.5px;
-    line-height: 1.6;
+    padding: 0 12px 10px;
+    font-size: 12px;
+    line-height: 1.55;
     border-top: 1px solid var(--warn-line);
   }
   .notice-box.open .notice-body { display: block; }
-  .notice-body h4 { margin: 10px 0 4px; font-size: 12.5px; }
+  .notice-body h4 { margin: 8px 0 3px; font-size: 12px; }
   .notice-body ul { margin: 0; padding-left: 16px; }
-  .notice-body li { margin: 2px 0; }
 
   /* Sticky Controls */
   .controls {
@@ -160,14 +159,14 @@
     top: 0;
     z-index: 20;
     background: var(--bg);
-    padding: 4px 0 10px;
+    padding: 4px 0 8px;
   }
   .tabs {
     display: flex;
     gap: 6px;
     overflow-x: auto;
     scrollbar-width: none;
-    padding-bottom: 8px;
+    padding-bottom: 7px;
     min-width: 0;
   }
   .tabs::-webkit-scrollbar { display: none; }
@@ -177,10 +176,10 @@
     background: var(--surface);
     color: var(--ink-2);
     font: inherit;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 700;
-    padding: 9px 13px;
-    border-radius: 10px;
+    padding: 8px 12px;
+    border-radius: 9px;
     cursor: pointer;
     white-space: nowrap;
   }
@@ -192,7 +191,7 @@
 
   .search-row {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     align-items: center;
   }
   .search-box {
@@ -206,9 +205,9 @@
     background: var(--surface);
     color: var(--ink);
     font: inherit;
-    font-size: 14.5px;
-    padding: 10px 34px 10px 12px;
-    border-radius: 10px;
+    font-size: 14px;
+    padding: 9px 32px 9px 11px;
+    border-radius: 9px;
     outline: none;
   }
   .search-box input:focus { border-color: var(--accent); }
@@ -220,102 +219,30 @@
     border: none;
     background: none;
     color: var(--ink-3);
-    font-size: 16px;
+    font-size: 15px;
     cursor: pointer;
     display: none;
     padding: 4px;
   }
-  .sort-sel {
+  .sort-sel, .view-toggle {
     border: 1px solid var(--line);
     background: var(--surface);
     color: var(--ink);
     font: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 10px 8px;
-    border-radius: 10px;
-  }
-  .view-toggle {
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--ink-2);
-    font: inherit;
     font-size: 12.5px;
-    font-weight: 700;
-    padding: 10px 10px;
-    border-radius: 10px;
+    font-weight: 600;
+    padding: 9px 9px;
+    border-radius: 9px;
     cursor: pointer;
     white-space: nowrap;
   }
-  .view-toggle:hover { border-color: var(--accent); color: var(--accent-ink); }
-
-  /* PC Table View */
-  .table-wrap {
-    display: none;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    box-shadow: var(--shadow);
-    overflow-x: auto;
-  }
-  table.pc-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13.5px;
-    text-align: left;
-  }
-  .pc-table thead th {
-    position: sticky;
-    top: 0;
-    background: var(--surface-sub);
-    color: var(--ink-2);
-    font-size: 12px;
-    font-weight: 700;
-    padding: 11px 12px;
-    border-bottom: 1px solid var(--line);
-    white-space: nowrap;
-  }
-  .pc-table tbody tr {
-    border-bottom: 1px solid var(--line);
-    transition: background 0.12s;
-  }
-  .pc-table tbody tr:last-child { border-bottom: none; }
-  .pc-table tbody tr:hover { background: var(--surface-sub); }
-  .pc-table tbody tr.selected { background: var(--accent-soft); }
-  .pc-table td {
-    padding: 11px 12px;
-    vertical-align: middle;
-  }
-  .pc-table .td-no {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--ink-3);
-    width: 54px;
-  }
-  .pc-table .td-name { font-weight: 700; color: var(--ink); font-size: 14px; }
-  .pc-table .td-board { color: var(--ink-2); font-size: 13px; }
-  .pc-table .td-members { color: var(--ink-2); white-space: nowrap; }
-  .pc-table .td-price {
-    font-family: 'JetBrains Mono', 'Pretendard', monospace;
-    font-variant-numeric: tabular-nums;
-    font-weight: 800;
-    color: var(--accent-ink);
-    text-align: right;
-    white-space: nowrap;
-  }
-  .pc-table .td-act { text-align: right; white-space: nowrap; width: 145px; }
-
-  body.mode-table .grid { display: none; }
-  body.mode-table .table-wrap { display: block; }
-  body.mode-card .grid { display: grid; }
-  body.mode-card .table-wrap { display: none; }
 
   .chips {
     display: flex;
-    gap: 6px;
+    gap: 5px;
     overflow-x: auto;
     scrollbar-width: none;
-    margin-top: 8px;
+    margin-top: 7px;
     min-width: 0;
   }
   .chips::-webkit-scrollbar { display: none; }
@@ -325,9 +252,9 @@
     background: var(--surface);
     color: var(--ink-2);
     font: inherit;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
-    padding: 6px 11px;
+    padding: 5px 10px;
     border-radius: 999px;
     cursor: pointer;
   }
@@ -341,65 +268,66 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 12.5px;
+    font-size: 12px;
     color: var(--ink-2);
-    margin: 2px 2px 10px;
+    margin: 2px 2px 8px;
   }
 
-  /* Cards Grid - High Readability */
+  /* Main Layout (Content + Optional PC Side Cart) */
+  .main-layout {
+    display: block;
+  }
+  .side-cart {
+    display: none;
+  }
+
+  /* Mobile Card Grid */
   .grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 11px;
+    gap: 10px;
   }
-  @media (min-width: 680px) {
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (min-width: 980px) {
-    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
-
   .card {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 15px 16px;
+    border-radius: 13px;
+    padding: 14px 15px;
     box-shadow: var(--shadow);
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 9px;
     min-width: 0;
   }
   .card.selected {
     border-color: var(--accent);
     box-shadow: 0 0 0 2px var(--accent-soft);
   }
-
   .card-head {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 12px;
+    gap: 10px;
   }
   .card-main { min-width: 0; flex: 1; }
   .badges {
     display: flex;
     align-items: center;
-    gap: 6px;
-    margin-bottom: 6px;
+    gap: 5px;
+    margin-bottom: 5px;
     flex-wrap: wrap;
   }
   .no-tag {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11.5px;
+    font-size: 11px;
     color: var(--ink-3);
     font-weight: 700;
   }
   .grade {
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 6px;
+    padding: 2px 7px;
+    border-radius: 5px;
+    white-space: nowrap;
   }
   .g-로얄 { background: var(--royal-bg); color: var(--royal-ink); }
   .g-골드 { background: var(--gold-bg); color: var(--gold-ink); }
@@ -410,101 +338,275 @@
 
   .card-name {
     margin: 0;
-    font-size: 17px;
+    font-size: 16.5px;
     font-weight: 800;
-    letter-spacing: -0.02em;
     color: var(--ink);
     word-break: keep-all;
   }
   .card-board {
-    margin: 4px 0 0;
-    font-size: 13px;
+    margin: 3px 0 0;
+    font-size: 12.5px;
     color: var(--ink-2);
     word-break: break-word;
   }
-  .price-col {
-    text-align: right;
-    flex-shrink: 0;
-  }
+  .price-col { text-align: right; flex-shrink: 0; }
   .price {
     font-family: 'JetBrains Mono', 'Pretendard', monospace;
     font-variant-numeric: tabular-nums;
-    font-size: 17px;
+    font-size: 16.5px;
     font-weight: 800;
     color: var(--accent-ink);
     white-space: nowrap;
   }
-  .vat-note {
-    font-size: 11px;
-    color: var(--ink-3);
-    margin-top: 1px;
-  }
-
+  .vat-note { font-size: 10.5px; color: var(--ink-3); }
   .card-foot {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    padding-top: 10px;
+    padding-top: 9px;
     border-top: 1px solid var(--line);
-    font-size: 12.5px;
+    font-size: 12px;
   }
-  .members {
-    color: var(--ink-2);
-    font-weight: 600;
-  }
-  .card-actions {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-    flex-shrink: 0;
-  }
+  .members { color: var(--ink-2); font-weight: 600; }
+  .card-actions { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
   .link-btn {
     text-decoration: none;
     color: var(--ink-2);
     background: var(--surface-sub);
     border: 1px solid var(--line);
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
-    padding: 6px 10px;
-    border-radius: 8px;
+    padding: 5px 8px;
+    border-radius: 7px;
+    white-space: nowrap;
   }
   .pick-btn {
     border: 1px solid var(--line);
     background: var(--surface-sub);
     color: var(--ink);
     font: inherit;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
-    padding: 6px 11px;
-    border-radius: 8px;
+    padding: 5px 9px;
+    border-radius: 7px;
     cursor: pointer;
+    white-space: nowrap;
   }
-  .card.selected .pick-btn {
+  .card.selected .pick-btn, .pc-table tr.selected .pick-btn {
     background: var(--accent);
     border-color: var(--accent);
     color: #fff;
   }
 
+  /* Compact Table View (PC & Wide) */
+  .table-area { display: none; }
+  .multi-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .table-panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    min-width: 0;
+  }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 12px;
+    background: var(--surface-sub);
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .panel-head span.cnt {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    font-weight: 600;
+  }
+  .table-scroll {
+    overflow-x: auto;
+    max-height: calc(100vh - 210px);
+    overflow-y: auto;
+  }
+  table.pc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    text-align: left;
+  }
+  .pc-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--surface-sub);
+    color: var(--ink-2);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .pc-table tbody tr {
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .pc-table tbody tr:last-child { border-bottom: none; }
+  .pc-table tbody tr:hover { background: var(--surface-sub); }
+  .pc-table tbody tr.selected { background: var(--accent-soft); }
+  .pc-table td {
+    padding: 5px 8px;
+    vertical-align: middle;
+  }
+  .pc-table .td-no {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-3);
+    width: 34px;
+    text-align: center;
+  }
+  .pc-table .td-name { font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .pc-table .td-board { color: var(--ink-2); font-size: 11.5px; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pc-table .td-members { color: var(--ink-2); font-size: 11.5px; white-space: nowrap; }
+  .pc-table .td-price {
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    color: var(--accent-ink);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .pc-table .td-act { text-align: right; white-space: nowrap; }
+  .pc-table .link-btn, .pc-table .pick-btn {
+    padding: 3px 6px;
+    font-size: 11px;
+    border-radius: 5px;
+  }
+
+  body.mode-table .grid { display: none; }
+  body.mode-table .table-area { display: block; }
+  body.mode-card .grid { display: grid; }
+  body.mode-card .table-area { display: none; }
+
+  /* Desktop Wide Optimization (>= 1024px) */
+  @media (min-width: 1024px) {
+    .wrap { padding: 10px 18px 28px; }
+    .hero {
+      padding: 9px 14px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      flex-wrap: nowrap;
+    }
+    .hero-left { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .brand-tag { margin-bottom: 0; font-size: 10.5px; }
+    .hero h1 { font-size: 15.5px; }
+    .hero-sub { margin: 0; font-size: 11.5px; }
+    .hero-links { width: auto; justify-content: flex-end; flex-wrap: nowrap; }
+    .notice-box { margin-bottom: 8px; }
+    .notice-btn { padding: 6px 12px; font-size: 12px; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0 8px;
+    }
+    .tabs { padding-bottom: 0; }
+    .tab-btn { padding: 6px 11px; font-size: 12.5px; }
+    .search-row { flex: 1; min-width: 280px; }
+    .search-box input { padding: 6px 28px 6px 10px; font-size: 13px; }
+    .sort-sel, .view-toggle { padding: 6px 9px; font-size: 12px; }
+    .chips { width: 100%; margin-top: 0; }
+
+    .main-layout.has-cart {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 14px;
+      align-items: start;
+    }
+    .main-layout.has-cart .side-cart {
+      display: block;
+      position: sticky;
+      top: 95px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px;
+      box-shadow: var(--shadow);
+    }
+    body.mode-table .cart-bar { display: none !important; }
+    .multi-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .multi-grid.cols-3 .td-board { display: none; }
+    .multi-grid.cols-3 th.th-board { display: none; }
+  }
+
+  .side-cart h3 { margin: 0 0 8px; font-size: 14px; font-weight: 800; }
+  .side-list {
+    max-height: 360px;
+    overflow-y: auto;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin: 8px 0;
+  }
+  .side-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 12px;
+  }
+  .side-item:last-child { border-bottom: none; }
+  .side-item-name { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .side-item-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .side-del {
+    border: none;
+    background: none;
+    color: var(--ink-3);
+    cursor: pointer;
+    font-size: 13px;
+    padding: 0 2px;
+  }
+  .side-total {
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .side-vat { font-size: 11.5px; color: var(--ink-2); margin-bottom: 10px; }
+  .side-btns { display: flex; gap: 6px; }
+  .side-btns button, .side-btns a { flex: 1; text-align: center; }
+
   .empty {
     grid-column: 1 / -1;
     text-align: center;
-    padding: 40px 16px;
+    padding: 36px 16px;
     color: var(--ink-3);
-    font-size: 14px;
+    font-size: 13.5px;
     background: var(--surface);
     border: 1px dashed var(--line);
-    border-radius: 14px;
+    border-radius: 12px;
   }
 
-  /* Bottom Estimate Bar */
+  /* Mobile Bottom Estimate Bar */
   .cart-bar {
     position: fixed;
     left: 0; right: 0; bottom: 0;
     z-index: 30;
     background: var(--surface);
     border-top: 1px solid var(--line);
-    padding: 11px 14px calc(11px + env(safe-area-inset-bottom));
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
     box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.1);
     display: none;
   }
@@ -532,10 +634,10 @@
     background: var(--surface-sub);
     color: var(--ink-2);
     font: inherit;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
-    padding: 9px 11px;
-    border-radius: 9px;
+    padding: 8px 10px;
+    border-radius: 8px;
     cursor: pointer;
   }
   .btn-copy {
@@ -543,20 +645,20 @@
     background: var(--accent-soft);
     color: var(--accent-ink);
     font: inherit;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
-    padding: 9px 12px;
-    border-radius: 9px;
+    padding: 8px 11px;
+    border-radius: 8px;
     cursor: pointer;
   }
   .btn-kakao {
     text-decoration: none;
     background: #fee500;
     color: #191919;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 800;
-    padding: 9px 13px;
-    border-radius: 9px;
+    padding: 8px 12px;
+    border-radius: 8px;
     white-space: nowrap;
   }
 
@@ -615,10 +717,10 @@
   }
 
   .footer-legal {
-    margin-top: 20px;
-    font-size: 12px;
+    margin-top: 18px;
+    font-size: 11.5px;
     color: var(--ink-3);
-    line-height: 1.6;
+    line-height: 1.55;
     text-align: center;
   }
 </style>
@@ -626,10 +728,10 @@
 <body>
 <div class="wrap">
   <div class="hero">
-    <div>
+    <div class="hero-left">
       <span class="brand-tag">(주)강한사람들 공식 단가표</span>
       <h1>핫딜 · 커뮤니티 채널 리스트</h1>
-      <p class="hero-sub">단가는 상시 변동되므로 진행 전 최신 확인이 필요합니다. (VAT 별도)</p>
+      <p class="hero-sub">단가는 상시 변동 · VAT 별도</p>
     </div>
     <div class="hero-links">
       <a href="https://ripe-syrup-5b9.notion.site/1e5da38a536580f1896be99567804b09" target="_blank" rel="noopener">전체상품 안내</a>
@@ -664,7 +766,8 @@
 
   <div class="controls">
     <div class="tabs" id="tabs">
-      <button class="tab-btn active" data-tab="cafe_hotdeal">🔥 카페 핫딜 <span id="cnt-cafe"></span></button>
+      <button class="tab-btn" data-tab="all">🌐 전체 3단 보기 <span id="cnt-all"></span></button>
+      <button class="tab-btn" data-tab="cafe_hotdeal">🔥 카페 핫딜 <span id="cnt-cafe"></span></button>
       <button class="tab-btn" data-tab="comm_hotdeal">⚡ 커뮤니티 핫딜 <span id="cnt-chot"></span></button>
       <button class="tab-btn" data-tab="comm_general">📢 커뮤니티 일반배포 <span id="cnt-cgen"></span></button>
     </div>
@@ -687,31 +790,30 @@
 
   <div class="summary-bar">
     <span id="resultCount">불러오는 중...</span>
-    <span>원하는 채널을 담아 예상 견적을 뽑아보세요</span>
+    <span>행을 누르거나 + 담기로 예상 견적을 계산해 보세요</span>
   </div>
 
-  <div class="grid" id="cardGrid"></div>
+  <div class="main-layout" id="mainLayout">
+    <div>
+      <div class="grid" id="cardGrid"></div>
+      <div class="table-area" id="tableArea"></div>
+    </div>
 
-  <div class="table-wrap" id="tableWrap">
-    <table class="pc-table">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>등급</th>
-          <th>채널명</th>
-          <th>게시판 / 카테고리</th>
-          <th>회원수</th>
-          <th style="text-align:right">단가 (VAT 별도)</th>
-          <th style="text-align:right">작업</th>
-        </tr>
-      </thead>
-      <tbody id="tableBody"></tbody>
-    </table>
+    <aside class="side-cart" id="sideCart">
+      <h3>선택한 채널 견적 <span id="sideCount" style="color:var(--accent-ink)"></span></h3>
+      <div class="side-list" id="sideList"></div>
+      <div class="side-total" id="sideTotal">₩0</div>
+      <div class="side-vat" id="sideVat">VAT 포함 ₩0</div>
+      <div class="side-btns">
+        <button class="btn-reset" id="sideReset" type="button">비우기</button>
+        <button class="btn-copy" id="sideQuoteBtn" type="button">견적서</button>
+        <a class="btn-kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 문의</a>
+      </div>
+    </aside>
   </div>
 
   <p class="footer-legal">
-    ※ 본 자료는 강한사람들의 업무 협의 과정에서 제공되는 공식 자산입니다.<br>
-    협력 업체는 없으며 무단 배포 및 2차 공유 시 법적 책임이 발생할 수 있습니다.
+    ※ 본 자료는 강한사람들의 업무 협의 과정에서 제공되는 공식 자산입니다. 협력 업체는 없으며 무단 배포 및 2차 공유 시 법적 책임이 발생할 수 있습니다.
   </p>
 </div>
 
@@ -735,7 +837,7 @@
       <h3>선택한 채널 견적서</h3>
       <button class="modal-close" id="quoteClose" type="button" aria-label="닫기">✕</button>
     </div>
-    <p class="modal-hint">아래 내용을 길게 눌러 복사한 뒤 카톡 문의로 보내실 수 있어요.</p>
+    <p class="modal-hint">아래 내용을 선택해 복사한 뒤 카톡 문의로 보내실 수 있어요.</p>
     <div class="quote-text" id="quoteText"></div>
   </div>
 </div>
@@ -986,7 +1088,14 @@ DATA.comm_hotdeal.forEach(r => {
   if (!r[5] && COMM_HOTDEAL_LINKS[r[3]]) r[5] = COMM_HOTDEAL_LINKS[r[3]];
 });
 
+const SECTIONS = [
+  { key: 'cafe_hotdeal', title: '🔥 카페 핫딜 리스트' },
+  { key: 'comm_hotdeal', title: '⚡ 커뮤니티 핫딜 채널' },
+  { key: 'comm_general', title: '📢 커뮤니티 일반배포' }
+];
+
 const TAB_ALIASES = {
+  all: 'all',
   cafe: 'cafe_hotdeal',
   cafe_hotdeal: 'cafe_hotdeal',
   hotdeal: 'comm_hotdeal',
@@ -994,15 +1103,17 @@ const TAB_ALIASES = {
   general: 'comm_general',
   comm_general: 'comm_general'
 };
+
+const isWideInit = window.innerWidth >= 1024;
 const urlTab = TAB_ALIASES[new URLSearchParams(location.search).get('tab')];
-let currentTab = urlTab || sessionStorage.getItem('sp_tab') || 'cafe_hotdeal';
+let currentTab = urlTab || sessionStorage.getItem('sp_tab') || (isWideInit ? 'all' : 'cafe_hotdeal');
 let currentGrade = '전체';
 let searchText = '';
 let sortMode = 'no';
 let manualView = null;
 
 function applyViewMode() {
-  const autoMode = window.innerWidth >= 900 ? 'table' : 'card';
+  const autoMode = window.innerWidth >= 1024 ? 'table' : 'card';
   const mode = manualView || autoMode;
   document.body.classList.toggle('mode-table', mode === 'table');
   document.body.classList.toggle('mode-card', mode === 'card');
@@ -1025,9 +1136,29 @@ function gradeClass(g) {
   return ['로얄','골드','프리미엄','디럭스','스탠다드'].includes(g) ? `g-${g}` : 'g-기타';
 }
 
+function getActiveSections() {
+  if (currentTab === 'all') return SECTIONS;
+  return SECTIONS.filter(s => s.key === currentTab);
+}
+
+function filterRows(rows) {
+  const q = searchText.trim().toLowerCase();
+  let filtered = rows.filter(r => {
+    if (currentGrade !== '전체' && r[1] !== currentGrade) return false;
+    if (!q) return true;
+    return [r[1], r[3], r[4], r[6]].some(v => String(v).toLowerCase().includes(q));
+  });
+  if (sortMode === 'price_asc') filtered.sort((a, b) => a[2] - b[2] || a[0] - b[0]);
+  else if (sortMode === 'price_desc') filtered.sort((a, b) => b[2] - a[2] || a[0] - b[0]);
+  else filtered.sort((a, b) => a[0] - b[0]);
+  return filtered;
+}
+
 function renderGrades() {
-  const rows = DATA[currentTab];
-  const grades = ['전체', ...new Set(rows.map(r => r[1]))];
+  const secs = getActiveSections();
+  const allGrades = new Set();
+  secs.forEach(s => DATA[s.key].forEach(r => allGrades.add(r[1])));
+  const grades = ['전체', ...allGrades];
   const wrap = document.getElementById('gradeChips');
   wrap.innerHTML = '';
   grades.forEach(g => {
@@ -1040,122 +1171,210 @@ function renderGrades() {
   });
 }
 
+function togglePickItem(tabKey, row) {
+  const key = itemKey(tabKey, row);
+  const storageKey = 'pick:' + key;
+  if (localStorage.getItem(storageKey)) localStorage.removeItem(storageKey);
+  else localStorage.setItem(storageKey, JSON.stringify({ tab: tabKey, no: row[0], name: row[3], price: row[2] }));
+  renderList();
+}
+
 function renderList() {
-  const rows = DATA[currentTab].slice();
-  const q = searchText.trim().toLowerCase();
-  let filtered = rows.filter(r => {
-    if (currentGrade !== '전체' && r[1] !== currentGrade) return false;
-    if (!q) return true;
-    return [r[1], r[3], r[4], r[6]].some(v => String(v).toLowerCase().includes(q));
-  });
-
-  if (sortMode === 'price_asc') filtered.sort((a, b) => a[2] - b[2] || a[0] - b[0]);
-  else if (sortMode === 'price_desc') filtered.sort((a, b) => b[2] - a[2] || a[0] - b[0]);
-  else filtered.sort((a, b) => a[0] - b[0]);
-
-  document.getElementById('resultCount').textContent = `표시 ${filtered.length}개 / 전체 ${rows.length}개`;
-
+  const secs = getActiveSections();
   const selected = loadSelected();
   const grid = document.getElementById('cardGrid');
-  const tbody = document.getElementById('tableBody');
+  const tableArea = document.getElementById('tableArea');
   grid.innerHTML = '';
-  tbody.innerHTML = '';
+  tableArea.innerHTML = '';
 
-  if (filtered.length === 0) {
-    grid.innerHTML = '<div class="empty">조건에 맞는 채널이 없어요. 검색어나 등급 필터를 바꿔 보세요.</div>';
-    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:36px;color:var(--ink-3)">조건에 맞는 채널이 없어요. 검색어나 등급 필터를 바꿔 보세요.</td></tr>';
-    updateCartBar(selected);
-    return;
-  }
+  let shownTotal = 0;
+  let allTotal = 0;
 
-  filtered.forEach(r => {
-    const [no, grade, price, name, board, url, members] = r;
-    const key = itemKey(currentTab, r);
-    const isSel = Boolean(selected[key]);
+  const multi = document.createElement('div');
+  multi.className = 'multi-grid' + (secs.length === 3 ? ' cols-3' : '');
 
-    const card = document.createElement('div');
-    card.className = 'card' + (isSel ? ' selected' : '');
-    const linkHtml = url ? `<a class="link-btn" href="${url}" target="_blank" rel="noopener">바로가기 ↗</a>` : '';
+  secs.forEach(sec => {
+    const raw = DATA[sec.key];
+    allTotal += raw.length;
+    const rows = filterRows(raw);
+    shownTotal += rows.length;
 
-    card.innerHTML = `
-      <div class="card-head">
-        <div class="card-main">
-          <div class="badges">
-            <span class="no-tag">#${no}</span>
-            <span class="grade ${gradeClass(grade)}">${grade}</span>
+    // Mobile cards
+    rows.forEach(r => {
+      const [no, grade, price, name, board, url, members] = r;
+      const isSel = Boolean(selected[itemKey(sec.key, r)]);
+      const card = document.createElement('div');
+      card.className = 'card' + (isSel ? ' selected' : '');
+      const linkHtml = url ? `<a class="link-btn" href="${url}" target="_blank" rel="noopener">바로가기 ↗</a>` : '';
+      card.innerHTML = `
+        <div class="card-head">
+          <div class="card-main">
+            <div class="badges">
+              <span class="no-tag">#${no}</span>
+              <span class="grade ${gradeClass(grade)}">${grade}</span>
+            </div>
+            <h3 class="card-name"></h3>
+            ${board && board !== '-' ? '<p class="card-board"></p>' : ''}
           </div>
-          <h3 class="card-name"></h3>
-          ${board && board !== '-' ? '<p class="card-board"></p>' : ''}
+          <div class="price-col">
+            <div class="price">${formatWon(price)}</div>
+            <div class="vat-note">VAT 별도</div>
+          </div>
         </div>
-        <div class="price-col">
-          <div class="price">${formatWon(price)}</div>
-          <div class="vat-note">VAT 별도</div>
+        <div class="card-foot">
+          <span class="members">👥 ${members}</span>
+          <div class="card-actions">
+            ${linkHtml}
+            <button type="button" class="pick-btn">${isSel ? '담김 ✓' : '+ 담기'}</button>
+          </div>
         </div>
+      `;
+      card.querySelector('.card-name').textContent = name;
+      const bEl = card.querySelector('.card-board');
+      if (bEl) bEl.textContent = board;
+      card.querySelector('.pick-btn').onclick = () => togglePickItem(sec.key, r);
+      grid.appendChild(card);
+    });
+
+    // PC Table panel
+    const panel = document.createElement('div');
+    panel.className = 'table-panel';
+    panel.innerHTML = `
+      <div class="panel-head">
+        <span>${sec.title}</span>
+        <span class="cnt">${rows.length} / ${raw.length}</span>
       </div>
-      <div class="card-foot">
-        <span class="members">👥 ${members}</span>
-        <div class="card-actions">
-          ${linkHtml}
-          <button type="button" class="pick-btn">${isSel ? '담김 ✓' : '+ 담기'}</button>
-        </div>
+      <div class="table-scroll">
+        <table class="pc-table">
+          <thead>
+            <tr>
+              <th style="width:34px;text-align:center">#</th>
+              <th>등급</th>
+              <th>채널명</th>
+              <th class="th-board">게시판 / 카테고리</th>
+              <th>회원수</th>
+              <th style="text-align:right">단가</th>
+              <th style="text-align:right">선택</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
       </div>
     `;
-    card.querySelector('.card-name').textContent = name;
-    const bEl = card.querySelector('.card-board');
-    if (bEl) bEl.textContent = board;
-
-    const togglePick = () => {
-      const storageKey = 'pick:' + key;
-      if (localStorage.getItem(storageKey)) localStorage.removeItem(storageKey);
-      else localStorage.setItem(storageKey, JSON.stringify({ tab: currentTab, no, name, price }));
-      renderList();
-    };
-    card.querySelector('.pick-btn').onclick = togglePick;
-    grid.appendChild(card);
-
-    const tr = document.createElement('tr');
-    if (isSel) tr.className = 'selected';
-    tr.innerHTML = `
-      <td class="td-no">${no}</td>
-      <td><span class="grade ${gradeClass(grade)}">${grade}</span></td>
-      <td class="td-name"></td>
-      <td class="td-board"></td>
-      <td class="td-members">${members}</td>
-      <td class="td-price">${formatWon(price)}</td>
-      <td class="td-act">
-        <div class="card-actions" style="justify-content:flex-end">
-          ${url ? `<a class="link-btn" href="${url}" target="_blank" rel="noopener">열기 ↗</a>` : ''}
-          <button type="button" class="pick-btn">${isSel ? '담김 ✓' : '+ 담기'}</button>
-        </div>
-      </td>
-    `;
-    tr.querySelector('.td-name').textContent = name;
-    tr.querySelector('.td-board').textContent = (board && board !== '-') ? board : '-';
-    tr.querySelector('.pick-btn').onclick = togglePick;
-    tbody.appendChild(tr);
+    const tbody = panel.querySelector('tbody');
+    if (rows.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--ink-3)">검색 결과 없음</td></tr>';
+    } else {
+      rows.forEach(r => {
+        const [no, grade, price, name, board, url, members] = r;
+        const isSel = Boolean(selected[itemKey(sec.key, r)]);
+        const tr = document.createElement('tr');
+        if (isSel) tr.className = 'selected';
+        tr.innerHTML = `
+          <td class="td-no">${no}</td>
+          <td><span class="grade ${gradeClass(grade)}">${grade}</span></td>
+          <td class="td-name"></td>
+          <td class="td-board"></td>
+          <td class="td-members">${members}</td>
+          <td class="td-price">${formatWon(price)}</td>
+          <td class="td-act">
+            <div class="card-actions" style="justify-content:flex-end">
+              ${url ? `<a class="link-btn" href="${url}" target="_blank" rel="noopener">↗</a>` : ''}
+              <button type="button" class="pick-btn">${isSel ? '✓' : '+'}</button>
+            </div>
+          </td>
+        `;
+        tr.querySelector('.td-name').textContent = name;
+        tr.querySelector('.td-board').textContent = (board && board !== '-') ? board : '-';
+        tr.onclick = (e) => {
+          if (e.target.closest('a')) return;
+          togglePickItem(sec.key, r);
+        };
+        tbody.appendChild(tr);
+      });
+    }
+    multi.appendChild(panel);
   });
 
-  updateCartBar(selected);
+  if (shownTotal === 0) {
+    grid.innerHTML = '<div class="empty">조건에 맞는 채널이 없어요. 검색어나 등급 필터를 바꿔 보세요.</div>';
+  }
+  tableArea.appendChild(multi);
+  document.getElementById('resultCount').textContent = `표시 ${shownTotal}개 / 전체 ${allTotal}개`;
+
+  updateCartUI(selected);
 }
 
 function getSelectedItems(selected) {
   const items = [];
-  Object.values(selected).forEach(raw => {
-    try { items.push(JSON.parse(raw)); } catch {}
+  Object.entries(selected).forEach(([k, raw]) => {
+    try {
+      const obj = JSON.parse(raw);
+      obj._k = k;
+      items.push(obj);
+    } catch {}
   });
   return items;
 }
 
-function updateCartBar(selected) {
+function updateCartUI(selected) {
   const items = getSelectedItems(selected);
-  const bar = document.getElementById('cartBar');
-  if (items.length === 0) { bar.classList.remove('show'); return; }
   const sum = items.reduce((acc, it) => acc + Number(it.price || 0), 0);
-  document.getElementById('cartCount').textContent = `선택 ${items.length}개 채널`;
-  document.getElementById('cartTotal').innerHTML = `${formatWon(sum)} <span style="font-size:11px;font-weight:500;color:var(--ink-2)">(VAT포함 ${formatWon(Math.round(sum * 1.1))})</span>`;
-  bar.classList.add('show');
+  const vatInc = Math.round(sum * 1.1);
+
+  // Mobile bottom bar
+  const bar = document.getElementById('cartBar');
+  if (items.length === 0) bar.classList.remove('show');
+  else {
+    document.getElementById('cartCount').textContent = `선택 ${items.length}개 채널`;
+    document.getElementById('cartTotal').innerHTML = `${formatWon(sum)} <span style="font-size:11px;font-weight:500;color:var(--ink-2)">(VAT포함 ${formatWon(vatInc)})</span>`;
+    bar.classList.add('show');
+  }
+
+  // PC side cart
+  const layout = document.getElementById('mainLayout');
+  layout.classList.toggle('has-cart', items.length > 0);
+  document.getElementById('sideCount').textContent = `${items.length}건`;
+  document.getElementById('sideTotal').textContent = `${formatWon(sum)} (VAT 별도)`;
+  document.getElementById('sideVat').textContent = `VAT 포함 ${formatWon(vatInc)}`;
+
+  const sideList = document.getElementById('sideList');
+  sideList.innerHTML = '';
+  items.forEach(it => {
+    const row = document.createElement('div');
+    row.className = 'side-item';
+    row.innerHTML = `
+      <span class="side-item-name"></span>
+      <span class="side-item-right">
+        <span>${formatWon(it.price)}</span>
+        <button type="button" class="side-del" aria-label="제거">✕</button>
+      </span>
+    `;
+    row.querySelector('.side-item-name').textContent = it.name;
+    row.querySelector('.side-del').onclick = () => {
+      localStorage.removeItem('pick:' + it._k);
+      renderList();
+    };
+    sideList.appendChild(row);
+  });
 }
 
+function openQuoteModal() {
+  const items = getSelectedItems(loadSelected());
+  const sum = items.reduce((a, b) => a + Number(b.price || 0), 0);
+  const lines = items.map(it => `- ${it.name} (${formatWon(it.price)})`);
+  const text = `[강한사람들 채널 견적 문의]\n${lines.join('\n')}\n합계: ${formatWon(sum)} (VAT 별도 / 포함 ${formatWon(Math.round(sum * 1.1))})`;
+  document.getElementById('quoteText').textContent = text;
+  document.getElementById('quoteModal').classList.add('open');
+}
+
+function clearAllPicks() {
+  Object.keys(localStorage).forEach(k => { if (k.startsWith('pick:')) localStorage.removeItem(k); });
+  renderList();
+}
+
+const totalCount = DATA.cafe_hotdeal.length + DATA.comm_hotdeal.length + DATA.comm_general.length;
+document.getElementById('cnt-all').textContent = `(${totalCount})`;
 document.getElementById('cnt-cafe').textContent = `(${DATA.cafe_hotdeal.length})`;
 document.getElementById('cnt-chot').textContent = `(${DATA.comm_hotdeal.length})`;
 document.getElementById('cnt-cgen').textContent = `(${DATA.comm_general.length})`;
@@ -1192,21 +1411,11 @@ document.getElementById('noticeToggle').onclick = () => {
   const open = box.classList.toggle('open');
   document.getElementById('noticeArrow').textContent = open ? '▴' : '▾';
 };
-document.getElementById('cartReset').onclick = () => {
-  Object.keys(localStorage).forEach(k => { if (k.startsWith('pick:')) localStorage.removeItem(k); });
-  renderList();
-};
-document.getElementById('cartCopy').onclick = () => {
-  const items = getSelectedItems(loadSelected());
-  const sum = items.reduce((a, b) => a + Number(b.price || 0), 0);
-  const lines = items.map(it => `- ${it.name} (${formatWon(it.price)})`);
-  const text = `[강한사람들 채널 견적 문의]\n${lines.join('\n')}\n합계: ${formatWon(sum)} (VAT 별도 / 포함 ${formatWon(Math.round(sum * 1.1))})`;
-  document.getElementById('quoteText').textContent = text;
-  document.getElementById('quoteModal').classList.add('open');
-};
-document.getElementById('quoteClose').onclick = () => {
-  document.getElementById('quoteModal').classList.remove('open');
-};
+document.getElementById('cartReset').onclick = clearAllPicks;
+document.getElementById('sideReset').onclick = clearAllPicks;
+document.getElementById('cartCopy').onclick = openQuoteModal;
+document.getElementById('sideQuoteBtn').onclick = openQuoteModal;
+document.getElementById('quoteClose').onclick = () => document.getElementById('quoteModal').classList.remove('open');
 document.getElementById('quoteModal').onclick = (e) => {
   if (e.target.id === 'quoteModal') document.getElementById('quoteModal').classList.remove('open');
 };
