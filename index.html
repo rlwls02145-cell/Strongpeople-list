@@ -234,6 +234,80 @@
     padding: 10px 8px;
     border-radius: 10px;
   }
+  .view-toggle {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 10px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .view-toggle:hover { border-color: var(--accent); color: var(--accent-ink); }
+
+  /* PC Table View */
+  .table-wrap {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+  }
+  table.pc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    text-align: left;
+  }
+  .pc-table thead th {
+    position: sticky;
+    top: 0;
+    background: var(--surface-sub);
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .pc-table tbody tr {
+    border-bottom: 1px solid var(--line);
+    transition: background 0.12s;
+  }
+  .pc-table tbody tr:last-child { border-bottom: none; }
+  .pc-table tbody tr:hover { background: var(--surface-sub); }
+  .pc-table tbody tr.selected { background: var(--accent-soft); }
+  .pc-table td {
+    padding: 11px 12px;
+    vertical-align: middle;
+  }
+  .pc-table .td-no {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-3);
+    width: 54px;
+  }
+  .pc-table .td-name { font-weight: 700; color: var(--ink); font-size: 14px; }
+  .pc-table .td-board { color: var(--ink-2); font-size: 13px; }
+  .pc-table .td-members { color: var(--ink-2); white-space: nowrap; }
+  .pc-table .td-price {
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    color: var(--accent-ink);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .pc-table .td-act { text-align: right; white-space: nowrap; width: 145px; }
+
+  body.mode-table .grid { display: none; }
+  body.mode-table .table-wrap { display: block; }
+  body.mode-card .grid { display: grid; }
+  body.mode-card .table-wrap { display: none; }
 
   .chips {
     display: flex;
@@ -602,6 +676,7 @@
         <option value="price_asc">낮은 단가순</option>
         <option value="price_desc">높은 단가순</option>
       </select>
+      <button class="view-toggle" id="viewToggle" type="button">표/카드</button>
     </div>
 
     <div class="chips" id="gradeChips"></div>
@@ -613,6 +688,23 @@
   </div>
 
   <div class="grid" id="cardGrid"></div>
+
+  <div class="table-wrap" id="tableWrap">
+    <table class="pc-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>등급</th>
+          <th>채널명</th>
+          <th>게시판 / 카테고리</th>
+          <th>회원수</th>
+          <th style="text-align:right">단가 (VAT 별도)</th>
+          <th style="text-align:right">작업</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
 
   <p class="footer-legal">
     ※ 본 자료는 강한사람들의 업무 협의 과정에서 제공되는 공식 자산입니다.<br>
@@ -904,6 +996,16 @@ let currentTab = urlTab || sessionStorage.getItem('sp_tab') || 'cafe_hotdeal';
 let currentGrade = '전체';
 let searchText = '';
 let sortMode = 'no';
+let manualView = null;
+
+function applyViewMode() {
+  const autoMode = window.innerWidth >= 900 ? 'table' : 'card';
+  const mode = manualView || autoMode;
+  document.body.classList.toggle('mode-table', mode === 'table');
+  document.body.classList.toggle('mode-card', mode === 'card');
+  const btn = document.getElementById('viewToggle');
+  if (btn) btn.textContent = mode === 'table' ? '📱 카드형' : '🖥️ 표형';
+}
 
 function loadSelected() {
   const map = {};
@@ -952,10 +1054,13 @@ function renderList() {
 
   const selected = loadSelected();
   const grid = document.getElementById('cardGrid');
+  const tbody = document.getElementById('tableBody');
   grid.innerHTML = '';
+  tbody.innerHTML = '';
 
   if (filtered.length === 0) {
     grid.innerHTML = '<div class="empty">조건에 맞는 채널이 없어요. 검색어나 등급 필터를 바꿔 보세요.</div>';
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:36px;color:var(--ink-3)">조건에 맞는 채널이 없어요. 검색어나 등급 필터를 바꿔 보세요.</td></tr>';
     updateCartBar(selected);
     return;
   }
@@ -996,13 +1101,35 @@ function renderList() {
     const bEl = card.querySelector('.card-board');
     if (bEl) bEl.textContent = board;
 
-    card.querySelector('.pick-btn').onclick = () => {
+    const togglePick = () => {
       const storageKey = 'pick:' + key;
       if (localStorage.getItem(storageKey)) localStorage.removeItem(storageKey);
       else localStorage.setItem(storageKey, JSON.stringify({ tab: currentTab, no, name, price }));
       renderList();
     };
+    card.querySelector('.pick-btn').onclick = togglePick;
     grid.appendChild(card);
+
+    const tr = document.createElement('tr');
+    if (isSel) tr.className = 'selected';
+    tr.innerHTML = `
+      <td class="td-no">${no}</td>
+      <td><span class="grade ${gradeClass(grade)}">${grade}</span></td>
+      <td class="td-name"></td>
+      <td class="td-board"></td>
+      <td class="td-members">${members}</td>
+      <td class="td-price">${formatWon(price)}</td>
+      <td class="td-act">
+        <div class="card-actions" style="justify-content:flex-end">
+          ${url ? `<a class="link-btn" href="${url}" target="_blank" rel="noopener">열기 ↗</a>` : ''}
+          <button type="button" class="pick-btn">${isSel ? '담김 ✓' : '+ 담기'}</button>
+        </div>
+      </td>
+    `;
+    tr.querySelector('.td-name').textContent = name;
+    tr.querySelector('.td-board').textContent = (board && board !== '-') ? board : '-';
+    tr.querySelector('.pick-btn').onclick = togglePick;
+    tbody.appendChild(tr);
   });
 
   updateCartBar(selected);
@@ -1081,6 +1208,14 @@ document.getElementById('quoteModal').onclick = (e) => {
   if (e.target.id === 'quoteModal') document.getElementById('quoteModal').classList.remove('open');
 };
 
+document.getElementById('viewToggle').onclick = () => {
+  const isTable = document.body.classList.contains('mode-table');
+  manualView = isTable ? 'card' : 'table';
+  applyViewMode();
+};
+window.addEventListener('resize', applyViewMode);
+
+applyViewMode();
 renderGrades();
 renderList();
 </script>
