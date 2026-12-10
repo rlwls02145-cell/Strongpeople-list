@@ -204,6 +204,8 @@
   }
   .pc-table .td-price { font-weight: 800; color: var(--accent-ink); }
   .pc-table .td-act { text-align: right; white-space: nowrap; }
+  .pc-table .td-cond { line-height: 1.5; }
+  .pc-table .td-cond .flag { margin: 1px 3px 1px 0; }
   .pc-table .link-btn, .pc-table .pick-btn { padding: 3px 6px; font-size: 11px; border-radius: 5px; }
   .pick-btn {
     border: 1px solid var(--line); background: var(--surface-sub); color: var(--ink); font: inherit;
@@ -721,16 +723,17 @@ function renderList() {
         <table class="pc-table">
           <thead>
             <tr>
-              <th style="width:34px;text-align:center">#</th>
-              <th>업종</th>
-              <th>카페명</th>
-              <th>2차</th>
-              <th>지역</th>
-              <th style="text-align:right">회원수</th>
-              <th>랭킹</th>
-              <th>발행</th>
-              <th>등급</th>
-              <th style="text-align:right">링크</th>
+              <th style="width:38px;text-align:center">#</th>
+              <th style="width:150px">업종</th>
+              <th style="width:250px">카페명</th>
+              <th style="width:120px">2차</th>
+              <th style="width:96px">지역</th>
+              <th style="width:88px;text-align:right">회원수</th>
+              <th style="width:88px">랭킹</th>
+              <th style="width:76px">발행</th>
+              <th style="width:64px">등급</th>
+              <th>게시 조건</th>
+              <th style="width:56px;text-align:right">링크</th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -751,6 +754,7 @@ function renderList() {
         <td class="td-dim">${c[7] >= 0 ? esc(d.ranks[c[7]]) : '-'}</td>
         <td class="td-dim">${c[9] === 'O' ? 'O' : 'X'}${c[10] ? ' 🔥' : ''}${c[11] ? ' 🌱' : ''}</td>
         <td class="td-dim">${grade}</td>
+        <td class="td-cond">${flagsHtml(c)}</td>
         <td class="td-act"><a class="link-btn" href="${esc(c[1])}" target="_blank" rel="noopener">↗</a></td>`;
       tr.querySelectorAll('.td-dim')[0].textContent = d.c1s[c[2]];
       tr.querySelector('.td-name').textContent = c[0];
