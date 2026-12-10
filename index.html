@@ -570,6 +570,31 @@
   .side-item:last-child { border-bottom: none; }
   .side-item-name { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .side-item-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .qty-ctrl {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--surface-sub);
+  }
+  .qty-ctrl button {
+    border: none;
+    background: none;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    padding: 0;
+  }
+  .qty-ctrl span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 0 4px;
+  }
   .side-del {
     border: none;
     background: none;
@@ -577,6 +602,114 @@
     cursor: pointer;
     font-size: 13px;
     padding: 0 2px;
+  }
+  .preset-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 0 0 8px;
+  }
+  .preset-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .preset-btn {
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .preset-btn:hover { background: var(--accent); color: #fff; }
+  .receipt-box {
+    background: #fff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 12.5px;
+  }
+  .receipt-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .receipt-head h4 { margin: 0; font-size: 15px; font-weight: 800; }
+  .receipt-meta { font-size: 11px; color: #475569; text-align: right; }
+  .receipt-client {
+    width: 100%;
+    border: 1px dashed #cbd5e1;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font: inherit;
+    font-size: 12px;
+    margin-bottom: 10px;
+    color: #0f172a;
+    background: #f8fafc;
+  }
+  .receipt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+  .receipt-table th {
+    text-align: left;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 5px 4px;
+    color: #475569;
+    font-size: 11px;
+  }
+  .receipt-table td {
+    padding: 6px 4px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .receipt-sum {
+    border-top: 2px solid #0f172a;
+    padding-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .receipt-vat {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: #475569;
+    margin-top: 2px;
+  }
+  .modal-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .modal-tab {
+    flex: 1;
+    border: 1px solid var(--line);
+    background: var(--surface-sub);
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .modal-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
   }
   .side-total {
     font-family: 'JetBrains Mono', 'Pretendard', monospace;
@@ -788,6 +921,13 @@
     <div class="chips" id="gradeChips"></div>
   </div>
 
+  <div class="preset-bar">
+    <span class="preset-label">⚡ 추천 조합:</span>
+    <button type="button" class="preset-btn" data-preset="starter">입문 패키지 (약 30만)</button>
+    <button type="button" class="preset-btn" data-preset="mom">맘카페 집중 (약 50만)</button>
+    <button type="button" class="preset-btn" data-preset="allout">전채널 확산 (약 100만)</button>
+  </div>
+
   <div class="summary-bar">
     <span id="resultCount">불러오는 중...</span>
     <span>행을 누르거나 + 담기로 예상 견적을 계산해 보세요</span>
@@ -837,8 +977,35 @@
       <h3>선택한 채널 견적서</h3>
       <button class="modal-close" id="quoteClose" type="button" aria-label="닫기">✕</button>
     </div>
-    <p class="modal-hint">아래 내용을 선택해 복사한 뒤 카톡 문의로 보내실 수 있어요.</p>
-    <div class="quote-text" id="quoteText"></div>
+    <div class="modal-tabs">
+      <button type="button" class="modal-tab active" data-mtab="receipt">🧾 캡처용 견적표</button>
+      <button type="button" class="modal-tab" data-mtab="text">📋 텍스트 복사</button>
+    </div>
+    <div id="receiptPane">
+      <div class="receipt-box">
+        <div class="receipt-head">
+          <h4>(주)강한사람들 견적서</h4>
+          <div class="receipt-meta" id="receiptDate"></div>
+        </div>
+        <input class="receipt-client" id="clientInput" type="text" placeholder="고객명 / 브랜드명 입력 (선택)">
+        <table class="receipt-table">
+          <thead>
+            <tr>
+              <th>채널명</th>
+              <th style="text-align:center;width:64px">횟수</th>
+              <th style="text-align:right">금액</th>
+            </tr>
+          </thead>
+          <tbody id="receiptBody"></tbody>
+        </table>
+        <div class="receipt-sum"><span>합계 (VAT 별도)</span><span id="receiptSub">₩0</span></div>
+        <div class="receipt-vat"><span>VAT 포함 총액 (10%)</span><span id="receiptTot">₩0</span></div>
+      </div>
+    </div>
+    <div id="textPane" style="display:none">
+      <p class="modal-hint">아래 내용을 선택해 복사한 뒤 카톡 문의로 보내실 수 있어요.</p>
+      <div class="quote-text" id="quoteText"></div>
+    </div>
   </div>
 </div>
 
@@ -1175,7 +1342,57 @@ function togglePickItem(tabKey, row) {
   const key = itemKey(tabKey, row);
   const storageKey = 'pick:' + key;
   if (localStorage.getItem(storageKey)) localStorage.removeItem(storageKey);
-  else localStorage.setItem(storageKey, JSON.stringify({ tab: tabKey, no: row[0], name: row[3], price: row[2] }));
+  else localStorage.setItem(storageKey, JSON.stringify({ tab: tabKey, no: row[0], name: row[3], price: row[2], qty: 1 }));
+  renderList();
+}
+
+function changeQty(key, delta) {
+  const storageKey = 'pick:' + key;
+  const raw = localStorage.getItem(storageKey);
+  if (!raw) return;
+  try {
+    const obj = JSON.parse(raw);
+    const nextQty = (Number(obj.qty) || 1) + delta;
+    if (nextQty <= 0) localStorage.removeItem(storageKey);
+    else {
+      obj.qty = nextQty;
+      localStorage.setItem(storageKey, JSON.stringify(obj));
+    }
+    renderList();
+    if (document.getElementById('quoteModal').classList.contains('open')) openQuoteModal();
+  } catch {}
+}
+
+const PRESETS = {
+  starter: [
+    ['cafe_hotdeal', 2], ['cafe_hotdeal', 5], ['cafe_hotdeal', 16],
+    ['comm_hotdeal', 11], ['comm_general', 10]
+  ],
+  mom: [
+    ['cafe_hotdeal', 1], ['cafe_hotdeal', 2], ['cafe_hotdeal', 5], ['cafe_hotdeal', 10],
+    ['cafe_hotdeal', 12], ['cafe_hotdeal', 16], ['cafe_hotdeal', 18], ['cafe_hotdeal', 21],
+    ['cafe_hotdeal', 31], ['cafe_hotdeal', 42]
+  ],
+  allout: [
+    ['cafe_hotdeal', 1], ['cafe_hotdeal', 2], ['cafe_hotdeal', 5], ['cafe_hotdeal', 14],
+    ['cafe_hotdeal', 16], ['cafe_hotdeal', 31],
+    ['comm_hotdeal', 36], ['comm_hotdeal', 48], ['comm_hotdeal', 65],
+    ['comm_general', 10], ['comm_general', 21], ['comm_general', 32]
+  ]
+};
+
+function applyPreset(name) {
+  const picks = PRESETS[name];
+  if (!picks) return;
+  Object.keys(localStorage).forEach(k => { if (k.startsWith('pick:')) localStorage.removeItem(k); });
+  picks.forEach(([tabKey, no]) => {
+    const row = (DATA[tabKey] || []).find(r => r[0] === no);
+    if (row) {
+      localStorage.setItem('pick:' + itemKey(tabKey, row), JSON.stringify({
+        tab: tabKey, no: row[0], name: row[3], price: row[2], qty: 1
+      }));
+    }
+  });
   renderList();
 }
 
@@ -1319,14 +1536,15 @@ function getSelectedItems(selected) {
 
 function updateCartUI(selected) {
   const items = getSelectedItems(selected);
-  const sum = items.reduce((acc, it) => acc + Number(it.price || 0), 0);
+  const totalQty = items.reduce((acc, it) => acc + (Number(it.qty) || 1), 0);
+  const sum = items.reduce((acc, it) => acc + Number(it.price || 0) * (Number(it.qty) || 1), 0);
   const vatInc = Math.round(sum * 1.1);
 
   // Mobile bottom bar
   const bar = document.getElementById('cartBar');
   if (items.length === 0) bar.classList.remove('show');
   else {
-    document.getElementById('cartCount').textContent = `선택 ${items.length}개 채널`;
+    document.getElementById('cartCount').textContent = `선택 ${items.length}개 채널 (${totalQty}건)`;
     document.getElementById('cartTotal').innerHTML = `${formatWon(sum)} <span style="font-size:11px;font-weight:500;color:var(--ink-2)">(VAT포함 ${formatWon(vatInc)})</span>`;
     bar.classList.add('show');
   }
@@ -1334,36 +1552,72 @@ function updateCartUI(selected) {
   // PC side cart
   const layout = document.getElementById('mainLayout');
   layout.classList.toggle('has-cart', items.length > 0);
-  document.getElementById('sideCount').textContent = `${items.length}건`;
+  document.getElementById('sideCount').textContent = `${items.length}종 / ${totalQty}건`;
   document.getElementById('sideTotal').textContent = `${formatWon(sum)} (VAT 별도)`;
   document.getElementById('sideVat').textContent = `VAT 포함 ${formatWon(vatInc)}`;
 
   const sideList = document.getElementById('sideList');
   sideList.innerHTML = '';
   items.forEach(it => {
+    const qty = Number(it.qty) || 1;
     const row = document.createElement('div');
     row.className = 'side-item';
     row.innerHTML = `
       <span class="side-item-name"></span>
       <span class="side-item-right">
-        <span>${formatWon(it.price)}</span>
-        <button type="button" class="side-del" aria-label="제거">✕</button>
+        <span class="qty-ctrl">
+          <button type="button" class="q-minus">-</button>
+          <span>${qty}</span>
+          <button type="button" class="q-plus">+</button>
+        </span>
+        <span>${formatWon(it.price * qty)}</span>
       </span>
     `;
     row.querySelector('.side-item-name').textContent = it.name;
-    row.querySelector('.side-del').onclick = () => {
-      localStorage.removeItem('pick:' + it._k);
-      renderList();
-    };
+    row.querySelector('.q-minus').onclick = () => changeQty(it._k, -1);
+    row.querySelector('.q-plus').onclick = () => changeQty(it._k, 1);
     sideList.appendChild(row);
   });
 }
 
 function openQuoteModal() {
   const items = getSelectedItems(loadSelected());
-  const sum = items.reduce((a, b) => a + Number(b.price || 0), 0);
-  const lines = items.map(it => `- ${it.name} (${formatWon(it.price)})`);
-  const text = `[강한사람들 채널 견적 문의]\n${lines.join('\n')}\n합계: ${formatWon(sum)} (VAT 별도 / 포함 ${formatWon(Math.round(sum * 1.1))})`;
+  const sum = items.reduce((a, b) => a + Number(b.price || 0) * (Number(b.qty) || 1), 0);
+  const vatInc = Math.round(sum * 1.1);
+  const today = new Date().toLocaleDateString('ko-KR');
+  document.getElementById('receiptDate').textContent = today;
+  document.getElementById('receiptSub').textContent = formatWon(sum);
+  document.getElementById('receiptTot').textContent = formatWon(vatInc);
+
+  const rBody = document.getElementById('receiptBody');
+  rBody.innerHTML = '';
+  items.forEach(it => {
+    const qty = Number(it.qty) || 1;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="r-name" style="font-weight:600"></td>
+      <td style="text-align:center">
+        <span class="qty-ctrl">
+          <button type="button" class="q-minus">-</button>
+          <span>${qty}</span>
+          <button type="button" class="q-plus">+</button>
+        </span>
+      </td>
+      <td style="text-align:right;font-weight:700">${formatWon(it.price * qty)}</td>
+    `;
+    tr.querySelector('.r-name').textContent = it.name;
+    tr.querySelector('.q-minus').onclick = () => changeQty(it._k, -1);
+    tr.querySelector('.q-plus').onclick = () => changeQty(it._k, 1);
+    rBody.appendChild(tr);
+  });
+
+  const client = document.getElementById('clientInput').value.trim();
+  const lines = items.map(it => {
+    const qty = Number(it.qty) || 1;
+    return `- ${it.name} × ${qty}회 (${formatWon(it.price * qty)})`;
+  });
+  const header = client ? `[강한사람들 채널 견적 문의 - ${client}]` : `[강한사람들 채널 견적 문의]`;
+  const text = `${header}\n${lines.join('\n')}\n합계: ${formatWon(sum)} (VAT 별도 / 포함 ${formatWon(vatInc)})`;
   document.getElementById('quoteText').textContent = text;
   document.getElementById('quoteModal').classList.add('open');
 }
@@ -1418,6 +1672,29 @@ document.getElementById('sideQuoteBtn').onclick = openQuoteModal;
 document.getElementById('quoteClose').onclick = () => document.getElementById('quoteModal').classList.remove('open');
 document.getElementById('quoteModal').onclick = (e) => {
   if (e.target.id === 'quoteModal') document.getElementById('quoteModal').classList.remove('open');
+};
+
+document.querySelectorAll('.preset-btn').forEach(btn => {
+  btn.onclick = () => applyPreset(btn.dataset.preset);
+});
+document.querySelectorAll('.modal-tab').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.modal-tab').forEach(b => b.classList.toggle('active', b === btn));
+    const isRec = btn.dataset.mtab === 'receipt';
+    document.getElementById('receiptPane').style.display = isRec ? 'block' : 'none';
+    document.getElementById('textPane').style.display = isRec ? 'none' : 'block';
+  };
+});
+document.getElementById('clientInput').oninput = () => {
+  if (document.getElementById('quoteModal').classList.contains('open')) {
+    const items = getSelectedItems(loadSelected());
+    const sum = items.reduce((a, b) => a + Number(b.price || 0) * (Number(b.qty) || 1), 0);
+    const vatInc = Math.round(sum * 1.1);
+    const client = document.getElementById('clientInput').value.trim();
+    const lines = items.map(it => `- ${it.name} × ${Number(it.qty) || 1}회 (${formatWon(it.price * (Number(it.qty) || 1))})`);
+    const header = client ? `[강한사람들 채널 견적 문의 - ${client}]` : `[강한사람들 채널 견적 문의]`;
+    document.getElementById('quoteText').textContent = `${header}\n${lines.join('\n')}\n합계: ${formatWon(sum)} (VAT 별도 / 포함 ${formatWon(vatInc)})`;
+  }
 };
 
 document.getElementById('viewToggle').onclick = () => {
