@@ -201,6 +201,12 @@
     font-weight: 800; color: var(--accent-ink); text-align: right; white-space: nowrap;
   }
   .pc-table .td-act { text-align: right; white-space: nowrap; }
+  .pc-table .td-other { color: var(--ink-2); font-size: 11px; line-height: 1.6; }
+  .pc-table .td-other .mini {
+    display: inline-block; font-size: 10.5px; font-weight: 600; padding: 1px 6px; margin: 1px 3px 1px 0;
+    border-radius: 5px; background: var(--surface-sub); border: 1px solid var(--line); color: var(--ink-2); white-space: nowrap;
+  }
+  .pc-table .td-other .mini.low { background: var(--good-bg); border-color: transparent; color: var(--good-ink); }
   .pc-table .link-btn, .pc-table .pick-btn { padding: 3px 6px; font-size: 11px; border-radius: 5px; }
 
   body.mode-table .grid { display: none; }
@@ -745,6 +751,11 @@ function render() {
   const d = STATE.data;
   if (!d) return;
   applyView();
+  const mediaMap = new Map();
+  d.rows.forEach(x => {
+    if (!mediaMap.has(x[1])) mediaMap.set(x[1], []);
+    mediaMap.get(x[1]).push({ ci: x[0], price: x[2] });
+  });
   const rows = filtered();
   const selected = loadSelected();
   const shown = rows.slice(0, STATE.shown);
@@ -815,11 +826,12 @@ function render() {
         <table class="pc-table">
           <thead>
             <tr>
-              <th style="width:34px;text-align:center">#</th>
-              <th>업종(지면)</th>
-              <th>매체명</th>
-              <th style="text-align:right">단가</th>
-              <th style="text-align:right">선택</th>
+              <th style="width:40px;text-align:center">#</th>
+              <th style="width:130px">업종(지면)</th>
+              <th style="width:230px">매체명</th>
+              <th>같은 매체 · 다른 업종 단가</th>
+              <th style="width:130px;text-align:right">단가</th>
+              <th style="width:96px;text-align:right">선택</th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -835,10 +847,18 @@ function render() {
       const act = isSel
         ? `<span class="qty-ctrl"><button type="button" class="q-minus">-</button><span>${qty}</span><button type="button" class="q-plus">+</button></span>`
         : `<button type="button" class="pick-btn">+</button>`;
+      const others = (mediaMap.get(r[1]) || []).filter(x => x.ci !== r[0]);
+      const lowOther = others.length ? Math.min.apply(null, others.map(x => x.price)) : null;
+      const otherHtml = others.length
+        ? others.slice(0, 6).map(x =>
+            `<span class="mini${x.price === lowOther ? ' low' : ''}">${d.cats[x.ci]} ${won(x.price)}</span>`
+          ).join('') + (others.length > 6 ? `<span class="mini">+${others.length - 6}</span>` : '')
+        : '<span style="color:var(--ink-3)">-</span>';
       tr.innerHTML = `
         <td class="td-no">${idx + 1}</td>
         <td class="td-cat"></td>
         <td class="td-name"></td>
+        <td class="td-other">${otherHtml}</td>
         <td class="td-price">${won(r[2])}</td>
         <td class="td-act"><div class="card-actions" style="justify-content:flex-end">${act}</div></td>`;
       tr.querySelector('.td-cat').textContent = d.cats[r[0]];
