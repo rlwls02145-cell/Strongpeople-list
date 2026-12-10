@@ -866,6 +866,13 @@ function render() {
   document.getElementById('moreBtn').textContent = `더 보기 (${rows.length - shown.length}개 남음)`;
 
   document.getElementById('resultCount').innerHTML = `표시 <b>${shown.length}</b> / <b>${rows.length}</b>개 매체 · 전체 ${d.rows.length}건`;
+  const hint = document.getElementById('summaryHint');
+  if (rows.length) {
+    const prices = rows.map(r => r[2]);
+    hint.textContent = `최저 ${won(Math.min(...prices))} · 최고 ${won(Math.max(...prices))} · 매체를 누르거나 + 담기로 견적 계산`;
+  } else {
+    hint.textContent = '조건을 좁혀 원하는 매체만 빠르게 확인하세요';
+  }
   updateCart();
 }
 
