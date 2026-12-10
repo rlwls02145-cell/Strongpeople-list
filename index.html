@@ -1419,10 +1419,19 @@ function renderList() {
     // Mobile cards
     rows.forEach(r => {
       const [no, grade, price, name, board, url, members] = r;
-      const isSel = Boolean(selected[itemKey(sec.key, r)]);
+      const key = itemKey(sec.key, r);
+      const selRaw = selected[key];
+      let selQty = 0;
+      if (selRaw) {
+        try { selQty = Number(JSON.parse(selRaw).qty) || 1; } catch { selQty = 1; }
+      }
+      const isSel = selQty > 0;
       const card = document.createElement('div');
       card.className = 'card' + (isSel ? ' selected' : '');
       const linkHtml = url ? `<a class="link-btn" href="${url}" target="_blank" rel="noopener">바로가기 ↗</a>` : '';
+      const actHtml = isSel
+        ? `<span class="qty-ctrl"><button type="button" class="q-minus">-</button><span>${selQty}</span><button type="button" class="q-plus">+</button></span>`
+        : `<button type="button" class="pick-btn">+ 담기</button>`;
       card.innerHTML = `
         <div class="card-head">
           <div class="card-main">
@@ -1442,14 +1451,19 @@ function renderList() {
           <span class="members">👥 ${members}</span>
           <div class="card-actions">
             ${linkHtml}
-            <button type="button" class="pick-btn">${isSel ? '담김 ✓' : '+ 담기'}</button>
+            ${actHtml}
           </div>
         </div>
       `;
       card.querySelector('.card-name').textContent = name;
       const bEl = card.querySelector('.card-board');
       if (bEl) bEl.textContent = board;
-      card.querySelector('.pick-btn').onclick = () => togglePickItem(sec.key, r);
+      if (isSel) {
+        card.querySelector('.q-minus').onclick = () => changeQty(key, -1);
+        card.querySelector('.q-plus').onclick = () => changeQty(key, 1);
+      } else {
+        card.querySelector('.pick-btn').onclick = () => togglePickItem(sec.key, r);
+      }
       grid.appendChild(card);
     });
 
@@ -1484,9 +1498,18 @@ function renderList() {
     } else {
       rows.forEach(r => {
         const [no, grade, price, name, board, url, members] = r;
-        const isSel = Boolean(selected[itemKey(sec.key, r)]);
+        const key = itemKey(sec.key, r);
+        const selRaw = selected[key];
+        let selQty = 0;
+        if (selRaw) {
+          try { selQty = Number(JSON.parse(selRaw).qty) || 1; } catch { selQty = 1; }
+        }
+        const isSel = selQty > 0;
         const tr = document.createElement('tr');
         if (isSel) tr.className = 'selected';
+        const actHtml = isSel
+          ? `<span class="qty-ctrl"><button type="button" class="q-minus">-</button><span>${selQty}</span><button type="button" class="q-plus">+</button></span>`
+          : `<button type="button" class="pick-btn">+</button>`;
         tr.innerHTML = `
           <td class="td-no">${no}</td>
           <td><span class="grade ${gradeClass(grade)}">${grade}</span></td>
@@ -1497,14 +1520,20 @@ function renderList() {
           <td class="td-act">
             <div class="card-actions" style="justify-content:flex-end">
               ${url ? `<a class="link-btn" href="${url}" target="_blank" rel="noopener">↗</a>` : ''}
-              <button type="button" class="pick-btn">${isSel ? '✓' : '+'}</button>
+              ${actHtml}
             </div>
           </td>
         `;
         tr.querySelector('.td-name').textContent = name;
         tr.querySelector('.td-board').textContent = (board && board !== '-') ? board : '-';
+        if (isSel) {
+          tr.querySelector('.q-minus').onclick = (e) => { e.stopPropagation(); changeQty(key, -1); };
+          tr.querySelector('.q-plus').onclick = (e) => { e.stopPropagation(); changeQty(key, 1); };
+        } else {
+          tr.querySelector('.pick-btn').onclick = (e) => { e.stopPropagation(); togglePickItem(sec.key, r); };
+        }
         tr.onclick = (e) => {
-          if (e.target.closest('a')) return;
+          if (e.target.closest('a, button, .qty-ctrl')) return;
           togglePickItem(sec.key, r);
         };
         tbody.appendChild(tr);
