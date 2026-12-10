@@ -1,27 +1,1248 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-wide>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>카페 총정리 · (주)강한사람들</title>
-<link rel="canonical" href="./index.html#cafe">
-<meta name="robots" content="noindex,follow">
-<script>location.replace('./index.html' + location.search + '#cafe');</script>
-<meta http-equiv="refresh" content="0; url=./index.html#cafe">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>강한사람들 카페 총정리 리스트</title>
 <style>
-  html,body{margin:0;height:100%;background:#f4f6fa;color:#0d1526;
-    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',system-ui,sans-serif}
-  @media (prefers-color-scheme:dark){html,body{background:#080e1a;color:#f2f6fc}}
-  .w{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px}
-  .w b{font-size:15px} .w p{margin:0;font-size:13px;opacity:.7}
-  a{color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none}
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-sub: #f8fafc;
+    --ink: #0f172a;
+    --ink-2: #475569;
+    --ink-3: #64748b;
+    --line: #e2e8f0;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --accent-ink: #1e40af;
+    --warn-bg: #fffbeb;
+    --warn-line: #fde68a;
+    --warn-ink: #92400e;
+    --good-bg: #ecfdf5; --good-ink: #047857;
+    --vip-bg: #ede9fe; --vip-ink: #5b21b6;
+    --vvip-bg: #fef3c7; --vvip-ink: #92400e;
+    --hot-bg: #fee2e2; --hot-ink: #b91c1c;
+    --std-bg: #f1f5f9; --std-ink: #334155;
+    --shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-sub: #1a243d;
+      --ink: #f8fafc;
+      --ink-2: #cbd5e1;
+      --ink-3: #94a3b8;
+      --line: #24304d;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --accent-ink: #93c5fd;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-line: rgba(245, 158, 11, 0.3);
+      --warn-ink: #fcd34d;
+      --good-bg: rgba(16, 185, 129, 0.16); --good-ink: #6ee7b7;
+      --vip-bg: rgba(139, 92, 246, 0.22); --vip-ink: #c4b5fd;
+      --vvip-bg: rgba(245, 158, 11, 0.22); --vvip-ink: #fcd34d;
+      --hot-bg: rgba(239, 68, 68, 0.2); --hot-ink: #fca5a5;
+      --std-bg: #1e293b; --std-ink: #cbd5e1;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45; overflow-x: hidden;
+  }
+  .wrap { max-width: 100%; margin: 0 auto; padding: 12px 14px calc(120px + env(safe-area-inset-bottom)); }
+
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff; border-radius: 10px; padding: 7px 12px; margin-bottom: 6px;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    box-shadow: var(--shadow);
+  }
+  .hero-left { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; min-width: 0; }
+  .brand-tag {
+    display: inline-block; font-size: 10px; font-weight: 700;
+    background: rgba(255,255,255,0.16); padding: 1px 7px; border-radius: 999px; margin-bottom: 0;
+  }
+  .hero h1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+  .hero-sub { margin: 0; font-size: 11px; color: rgba(255,255,255,0.82); }
+  .hero-links { display: flex; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; margin-left: auto; }
+  .hero-links::-webkit-scrollbar { display: none; }
+  .hero-links a {
+    font-size: 11px; font-weight: 600; color: #fff; text-decoration: none;
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.24);
+    padding: 4px 8px; border-radius: 7px; white-space: nowrap;
+  }
+  .hero-links a.on { background: #fff; color: #1e3a8a; border-color: #fff; }
+  @media (max-width: 719px) {
+    .hero { padding: 6px 10px; gap: 5px; }
+    .brand-tag { display: none; }
+    .hero-left { flex: 1 1 100%; justify-content: space-between; }
+    .hero h1 { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .hero-sub { display: none; }
+    .hero-links { flex: 1 1 100%; }
+  }
+
+  .notice-box {
+    background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-ink);
+    border-radius: 8px; margin-bottom: 6px; overflow: hidden;
+  }
+  .notice-btn {
+    width: 100%; background: none; border: none; color: inherit; font: inherit;
+    font-size: 11.5px; font-weight: 700; padding: 4px 11px;
+    display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left;
+  }
+  .notice-body { display: none; padding: 0 12px 10px; font-size: 12px; line-height: 1.55; border-top: 1px solid var(--warn-line); }
+  .notice-box.open .notice-body { display: block; }
+  .notice-body h4 { margin: 8px 0 3px; font-size: 12px; }
+  .notice-body ul { margin: 0; padding-left: 16px; }
+  .notice-body p { margin: 6px 0 0; white-space: pre-line; }
+
+  .controls { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 4px 0 8px; }
+  .tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 7px; min-width: 0; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+    font: inherit; font-size: 13px; font-weight: 700; padding: 8px 12px; border-radius: 9px; cursor: pointer; white-space: nowrap;
+  }
+  .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .search-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .search-box { flex: 1; min-width: 140px; position: relative; }
+  .search-box input {
+    width: 100%; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    font: inherit; font-size: 14px; padding: 9px 32px 9px 11px; border-radius: 9px; outline: none;
+  }
+  .search-box input:focus { border-color: var(--accent); }
+  .clear-btn {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: none;
+    background: none; color: var(--ink-3); font-size: 15px; cursor: pointer; display: none; padding: 4px;
+  }
+  .sel {
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit;
+    font-size: 12.5px; font-weight: 600; padding: 9px 8px; border-radius: 9px; cursor: pointer;
+    white-space: nowrap; max-width: 45vw;
+  }
+  @media (max-width: 719px) { #summaryHint { display: none; } }
+
+  .filter-row { display: none; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-top: 7px; }
+  .filter-row.open { display: flex; }
+  .filter-row::-webkit-scrollbar { display: none; }
+  .chips { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; margin-top: 7px; min-width: 0; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+    font: inherit; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+  }
+  .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+  .chip small { opacity: .65; font-weight: 600; margin-left: 2px; }
+
+  .summary-bar {
+    display: flex; justify-content: space-between; align-items: center; font-size: 11.5px;
+    color: var(--ink-2); margin: 0 2px 6px; gap: 8px; flex-wrap: wrap;
+  }
+  .summary-bar b { color: var(--ink); }
+
+  .main-layout { display: block; }
+  .side-cart { display: none; }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 13px 14px;
+    box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; min-width: 0;
+  }
+  .card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .card-main { min-width: 0; flex: 1; }
+  .badges { display: flex; align-items: center; gap: 5px; margin-bottom: 5px; flex-wrap: wrap; }
+  .no-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-3); font-weight: 700; }
+  .tag {
+    font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 5px; white-space: nowrap;
+    background: var(--std-bg); color: var(--std-ink);
+  }
+  .tag.cat { background: var(--accent-soft); color: var(--accent-ink); }
+  .tag.vip { background: var(--vip-bg); color: var(--vip-ink); }
+  .tag.vvip { background: var(--vvip-bg); color: var(--vvip-ink); }
+  .tag.hot { background: var(--hot-bg); color: var(--hot-ink); }
+  .tag.good { background: var(--good-bg); color: var(--good-ink); }
+  .card-name { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--ink); word-break: keep-all; }
+  .card-sub { margin: 3px 0 0; font-size: 12px; color: var(--ink-2); word-break: break-word; }
+  .card-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding-top: 8px; border-top: 1px solid var(--line); font-size: 12px; flex-wrap: wrap;
+  }
+  .meta { color: var(--ink-2); font-weight: 600; }
+  .meta b { color: var(--ink); font-family: 'JetBrains Mono', monospace; }
+  .card-actions { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
+  .link-btn {
+    text-decoration: none; color: var(--ink-2); background: var(--surface-sub); border: 1px solid var(--line);
+    font-size: 11.5px; font-weight: 600; padding: 5px 8px; border-radius: 7px; white-space: nowrap;
+  }
+  .flags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 2px; }
+  .flag { font-size: 10.5px; color: var(--ink-3); background: var(--surface-sub); border: 1px solid var(--line); padding: 1px 6px; border-radius: 999px; }
+  .flag.no { color: var(--ink-3); opacity: .8; }
+  .pub-yes { color: var(--good-ink); font-weight: 700; }
+  .pub-wait { color: var(--ink-3); font-weight: 600; }
+
+  .table-area { display: none; }
+  .multi-grid { display: grid; grid-template-columns: 1fr; gap: 12px; align-items: start; }
+  .table-panel {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: var(--shadow); overflow: hidden; min-width: 0;
+  }
+  .panel-head {
+    display: flex; justify-content: space-between; align-items: center; padding: 9px 12px;
+    background: var(--surface-sub); border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 800;
+  }
+  .panel-head span.cnt { font-size: 11.5px; color: var(--ink-3); font-weight: 600; }
+  .table-scroll { overflow-x: auto; max-height: calc(100vh - 240px); overflow-y: auto; }
+  table.pc-table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; table-layout: fixed; }
+  .pc-table thead th {
+    position: sticky; top: 0; z-index: 2; background: var(--surface-sub); color: var(--ink-2);
+    font-size: 11.5px; font-weight: 700; padding: 7px 8px; border-bottom: 1px solid var(--line); white-space: nowrap;
+  }
+  .pc-table tbody tr { border-bottom: 1px solid var(--line); cursor: pointer; }
+  .pc-table tbody tr:last-child { border-bottom: none; }
+  .pc-table tbody tr:hover { background: var(--surface-sub); }
+  .pc-table tbody tr.selected { background: var(--accent-soft); }
+  .pc-table td { padding: 5px 8px; vertical-align: middle; }
+  .pc-table .td-no { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-3); width: 34px; text-align: center; }
+  .pc-table th.th-no { width: 32px; text-align: center; }
+  .pc-table th.th-grade { width: 62px; }
+  .pc-table th.th-name { width: 210px; }
+  .pc-table th.th-board { width: 230px; }
+  .pc-table th.th-members { width: 84px; }
+  .pc-table th.th-price { width: 92px; text-align: right; }
+  .pc-table th.th-act { width: 84px; text-align: right; }
+  .pc-table th.th-spacer { width: auto; }
+  .pc-table .td-name { font-weight: 700; color: var(--ink); white-space: nowrap; max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
+  .pc-table .td-dim { color: var(--ink-2); font-size: 11.5px; white-space: nowrap; }
+  .pc-table .td-num {
+    font-family: 'JetBrains Mono', 'Pretendard', monospace; font-variant-numeric: tabular-nums;
+    text-align: right; white-space: nowrap;
+  }
+  .pc-table .td-price { font-weight: 800; color: var(--accent-ink); }
+  .pc-table .td-act { text-align: right; white-space: nowrap; }
+  .pc-table .td-cond { line-height: 1.5; }
+  .pc-table .td-cond .flag { margin: 1px 3px 1px 0; }
+  .pc-table .link-btn, .pc-table .pick-btn { padding: 3px 6px; font-size: 11px; border-radius: 5px; }
+  .pick-btn {
+    border: 1px solid var(--line); background: var(--surface-sub); color: var(--ink); font: inherit;
+    font-size: 11.5px; font-weight: 700; padding: 5px 9px; border-radius: 7px; cursor: pointer; white-space: nowrap;
+  }
+  .pc-table tr.selected .pick-btn { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  body.mode-table .grid { display: none; }
+  body.mode-table .table-area { display: block; }
+  body.mode-card .grid { display: grid; }
+  body.mode-card .table-area { display: none; }
+
+  @media (min-width: 1024px) {
+    .wrap { padding: 10px 18px 28px; }
+    .hero { padding: 7px 12px; margin-bottom: 6px; border-radius: 10px; flex-wrap: nowrap; }
+    .hero-left { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .brand-tag { margin-bottom: 0; font-size: 10px; }
+    .hero h1 { font-size: 15px; }
+    .hero-sub { margin: 0; font-size: 11px; }
+    .hero-links { width: auto; justify-content: flex-end; flex-wrap: nowrap; }
+    .notice-box { margin-bottom: 4px; }
+    .notice-btn { padding: 4px 11px; font-size: 11.5px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 3px 0 6px; }
+    .tabs { padding-bottom: 0; }
+    .tab-btn { padding: 5px 10px; font-size: 12px; }
+    .search-row { flex: 1; min-width: 380px; flex-wrap: nowrap; }
+    .search-box input { padding: 6px 28px 6px 10px; font-size: 13px; }
+    .sel { padding: 6px 8px; font-size: 12px; max-width: none; }
+    .filter-row, .chips { width: 100%; margin-top: 0; }
+    #listControls, #priceControls {
+      flex: 1 1 100%; width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    }
+    #listControls .search-row, #priceControls .search-row { flex: 1 1 auto; min-width: 340px; flex-wrap: nowrap; }
+    #listControls .filter-row { flex: 0 0 auto; overflow: visible; }
+    #listControls .chips, #priceControls .chips { flex: 1 1 100%; }
+    .main-layout.has-cart { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 14px; align-items: start; }
+    .main-layout.has-cart .side-cart {
+      display: block; position: sticky; top: 95px; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 12px; padding: 13px; box-shadow: var(--shadow);
+    }
+    body.mode-table .cart-bar { display: none !important; }
+  }
+
+  .side-cart h3 { margin: 0 0 8px; font-size: 14px; font-weight: 800; }
+  .side-list { max-height: 360px; overflow-y: auto; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 8px 0; }
+  .side-item { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px dashed var(--line); font-size: 12px; }
+  .side-item:last-child { border-bottom: none; }
+  .side-item-name { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .side-item-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .qty-ctrl {
+    display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 6px;
+    overflow: hidden; background: var(--surface-sub);
+  }
+  .qty-ctrl button { border: none; background: none; color: var(--ink); font-size: 12px; font-weight: 700; width: 20px; height: 20px; cursor: pointer; padding: 0; }
+  .qty-ctrl span { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; padding: 0 4px; }
+
+  .receipt-box { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; font-size: 12.5px; }
+  .receipt-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 10px; }
+  .receipt-head h4 { margin: 0; font-size: 15px; font-weight: 800; }
+  .receipt-meta { font-size: 11px; color: #475569; text-align: right; }
+  .receipt-client { width: 100%; border: 1px dashed #cbd5e1; border-radius: 6px; padding: 5px 8px; font: inherit; font-size: 12px; margin-bottom: 10px; color: #0f172a; background: #f8fafc; }
+  .receipt-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 10px; }
+  .receipt-table th { text-align: left; border-bottom: 1px solid #cbd5e1; padding: 5px 4px; color: #475569; font-size: 11px; }
+  .receipt-table td { padding: 6px 4px; border-bottom: 1px solid #f1f5f9; }
+  .receipt-sum { border-top: 2px solid #0f172a; padding-top: 8px; display: flex; justify-content: space-between; font-weight: 800; font-size: 14px; }
+  .receipt-vat { display: flex; justify-content: space-between; font-size: 11.5px; color: #475569; margin-top: 2px; }
+  .modal-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+  .modal-tab { flex: 1; border: 1px solid var(--line); background: var(--surface-sub); color: var(--ink-2); font: inherit; font-size: 12px; font-weight: 700; padding: 7px; border-radius: 8px; cursor: pointer; }
+  .modal-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .side-total { font-family: 'JetBrains Mono', 'Pretendard', monospace; font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+  .side-vat { font-size: 11.5px; color: var(--ink-2); margin-bottom: 10px; }
+  .side-btns { display: flex; gap: 6px; }
+  .side-btns button, .side-btns a { flex: 1; text-align: center; }
+
+  .empty {
+    grid-column: 1 / -1; text-align: center; padding: 36px 16px; color: var(--ink-3); font-size: 13.5px;
+    background: var(--surface); border: 1px dashed var(--line); border-radius: 12px;
+  }
+  .more-wrap { text-align: center; margin: 12px 0 4px; }
+  .more-btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; padding: 10px 18px; border-radius: 10px; cursor: pointer; }
+
+  .cart-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--surface);
+    border-top: 1px solid var(--line); padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.1); display: none;
+  }
+  .cart-bar.show { display: block; }
+  .cart-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .cart-info { min-width: 0; }
+  .cart-count { font-size: 12px; color: var(--ink-2); font-weight: 600; }
+  .cart-total { font-family: 'JetBrains Mono', 'Pretendard', monospace; font-size: 16px; font-weight: 800; color: var(--ink); }
+  .cart-btns { display: flex; gap: 6px; flex-shrink: 0; }
+  .btn-reset { border: 1px solid var(--line); background: var(--surface-sub); color: var(--ink-2); font: inherit; font-size: 12px; font-weight: 700; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+  .btn-copy { border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-ink); font: inherit; font-size: 12px; font-weight: 700; padding: 8px 11px; border-radius: 8px; cursor: pointer; }
+  .btn-kakao { text-decoration: none; background: #fee500; color: #191919; font-size: 12px; font-weight: 800; padding: 8px 12px; border-radius: 8px; white-space: nowrap; }
+
+  .modal-bg { position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.55); display: none; align-items: flex-end; justify-content: center; padding: 14px; }
+  .modal-bg.open { display: flex; }
+  .modal { width: 100%; max-width: 520px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: env(safe-area-inset-bottom); box-shadow: var(--shadow); max-height: 88vh; overflow-y: auto; }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .modal-head h3 { margin: 0; font-size: 15.5px; font-weight: 800; }
+  .modal-close { border: none; background: none; color: var(--ink-2); font-size: 18px; cursor: pointer; padding: 4px; }
+  .modal-hint { margin: 0 0 8px; font-size: 12px; color: var(--ink-2); }
+  .quote-text {
+    width: 100%; min-height: 150px; background: var(--surface-sub); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 10px; padding: 11px; font-family: 'Pretendard', sans-serif; font-size: 13px; line-height: 1.55;
+    white-space: pre-wrap; user-select: text; -webkit-user-select: text;
+  }
+  .footer-legal { margin-top: 18px; font-size: 11.5px; color: var(--ink-3); line-height: 1.55; text-align: center; }
+  .footer-links a { color: var(--ink-3); text-decoration: underline; margin: 0 5px; }
+
+  /* ===== 공유 업그레이드 (견적함 출처 · 고객용 모드 · 토스트) ===== */
+  .client-only { display: none !important; }
+  html.client .client-only { display: inline-block !important; }
+  html.client .internal { display: none !important; }
+  .client-badge {
+    font-size: 10px; font-weight: 800; letter-spacing: .02em;
+    background: rgba(255,255,255,.22); color: #fff; padding: 1px 7px; border-radius: 999px;
+    vertical-align: middle;
+  }
+  .client-link {
+    font: inherit; font-size: 11px; font-weight: 700; color: #fff;
+    background: rgba(255,255,255,.16); border: 1px dashed rgba(255,255,255,.5);
+    padding: 4px 8px; border-radius: 7px; white-space: nowrap; cursor: pointer;
+  }
+  .client-link:hover { background: rgba(255,255,255,.26); }
+  .src-tag {
+    display: inline-block; font-size: 10px; font-weight: 800; line-height: 1.5;
+    padding: 0 4px; border-radius: 4px; margin-right: 4px; vertical-align: 1px;
+    background: var(--accent-soft); color: var(--accent-ink); white-space: nowrap;
+  }
+  .src-tag.s-hot { background: #fee2e2; color: #b91c1c; }
+  .src-tag.s-press { background: #dbeafe; color: #1e40af; }
+  .src-tag.s-cafe { background: #dcfce7; color: #047857; }
+  @media (prefers-color-scheme: dark) {
+    .src-tag.s-hot { background: rgba(239,68,68,.24); color: #fca5a5; }
+    .src-tag.s-press { background: rgba(59,130,246,.24); color: #93c5fd; }
+    .src-tag.s-cafe { background: rgba(16,185,129,.24); color: #6ee7b7; }
+  }
+  .script-tag {
+    display: inline-block; font-size: 9.5px; font-weight: 800; color: #b45309;
+    background: #fef3c7; border-radius: 4px; padding: 0 4px; margin-left: 3px; vertical-align: 1px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .script-tag { background: rgba(245,158,11,.24); color: #fcd34d; }
+  }
+  .script-note { font-size: 10px; color: #b45309; font-weight: 700; }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px);
+    z-index: 90; max-width: min(92vw, 460px); text-align: center;
+    background: #0f172a; color: #f8fafc; font-size: 12.5px; font-weight: 650; line-height: 1.45;
+    padding: 9px 14px; border-radius: 10px; box-shadow: 0 8px 24px rgba(15,23,42,.28);
+    opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease;
+  }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  /* 접이식 카페바이럴 단가표 */
+  .price-sheet {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    margin-bottom: 8px; box-shadow: var(--shadow); overflow: hidden;
+  }
+  .price-sheet > summary {
+    list-style: none; cursor: pointer; padding: 7px 12px; font-size: 12px; font-weight: 800;
+    color: var(--accent-ink); background: var(--accent-soft); display: flex; align-items: center; gap: 6px;
+  }
+  .price-sheet > summary::-webkit-details-marker { display: none; }
+  .price-sheet > summary::after { content: '▾'; margin-left: auto; opacity: .8; }
+  .price-sheet[open] > summary::after { content: '▴'; }
+  .price-body { padding: 10px 12px 12px; }
+  .price-body h4 { margin: 12px 0 5px; font-size: 12px; font-weight: 800; color: var(--ink); }
+  .price-body h4:first-of-type { margin-top: 6px; }
+  .tbl-scroll { overflow-x: auto; }
+  table.price-tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  table.price-tbl th, table.price-tbl td { padding: 5px 7px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  table.price-tbl th { background: var(--surface-sub); color: var(--ink-2); font-size: 11px; font-weight: 700; }
+  table.price-tbl td.num, table.price-tbl th.num { text-align: right; font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+  table.price-tbl tbody tr:last-child td { border-bottom: none; }
+  .price-note { margin: 6px 0 0; font-size: 11px; color: var(--ink-3); }
+  .price-list { margin: 0; padding-left: 16px; font-size: 11.5px; color: var(--ink-2); line-height: 1.6; }
+
+  /* 체크박스 */
+  .chk { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; margin: 0; }
+  .card .chk-wrap { display: flex; align-items: center; padding-top: 2px; }
+  .pc-table th.th-chk { width: 32px; text-align: center; }
+  .pc-table td.td-chk { width: 32px; text-align: center; }
+  .pc-table .td-dim, .pc-table .td-name { overflow: hidden; text-overflow: ellipsis; }
+  .pc-table td.td-cond { overflow: hidden; }
+  .pc-table tbody tr.picked { background: var(--accent-soft); }
+  .card.picked { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+
+  /* 선택 카페 하단 액션 바 */
+  .sel-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    background: var(--surface); border-top: 1px solid var(--line);
+    box-shadow: 0 -6px 20px rgba(15, 23, 42, .14);
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  }
+  .sel-bar[hidden] { display: none; }
+  .sel-in { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 7px; }
+  .sel-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; }
+  .sel-top b { color: var(--ink); font-weight: 800; }
+  .sel-top b .n { color: var(--accent-ink); }
+  .sel-cfg { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .sel-cfg .sel { font-size: 12px; padding: 6px 8px; max-width: none; }
+  .sel-top .sel-amt {
+    margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 800;
+    color: var(--accent-ink); white-space: nowrap;
+  }
+  .sel-amt small { font-family: 'Pretendard', sans-serif; font-size: 10.5px; color: var(--ink-3); font-weight: 600; }
+  .sel-btns { display: flex; gap: 6px; }
+  .sel-btns .btn-reset, .sel-btns .btn-copy { flex: 1 1 auto; padding: 9px 10px; }
+  .sel-btns .btn-copy { flex: 2 1 auto; }
+  @media (max-width: 719px) {
+    .sel-cfg .sel { flex: 1 1 0; min-width: 0; padding: 6px 5px; font-size: 11.5px; }
+    .sel-top { font-size: 12px; gap: 6px; }
+    .sel-top .sel-amt { font-size: 13px; }
+    .sel-top .btn-reset { padding: 5px 8px; font-size: 11px; }
+    .sel-btns .btn-reset, .sel-btns .btn-copy, .sel-btns .btn-kakao { padding: 8px 8px; font-size: 11.5px; }
+  }
+  body.has-sel .wrap { padding-bottom: calc(var(--selh, 190px) + 20px); }
+  body.has-sel .toast { bottom: calc(var(--selh, 190px) + 12px); }
+
+  /* 표는 항상 100% 너비 (우측 사이드바 없음) */
+  .main-layout { display: block; width: 100%; }
+  .table-panel { width: 100%; }
+  .wrap { max-width: 100%; }
+
 </style>
 </head>
 <body>
-<div class="w">
-  <b>카페 총정리 리스트</b>
-  <p>통합 안내 페이지로 이동합니다…</p>
-  <a href="./index.html#cafe">바로 이동</a>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-left">
+      <span class="brand-tag">(주)강한사람들 공식 단가표</span>
+      <h1>카페 총정리 리스트<span class="client-badge client-only">고객용</span></h1>
+      <p class="hero-sub" id="heroSub">일반 카페 발행 리스트 · 발행 가능 여부 · 등급</p>
+    </div>
+    <div class="hero-links">
+      <a href="./index.html">핫딜·커뮤니티</a>
+      <a href="./press.html">언론사</a>
+      <a class="on" href="./cafe.html">카페 총정리</a>
+      <a href="./products.html">전체상품 안내</a>
+      <a href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 문의</a>
+      <button class="client-link internal" id="clientLink" type="button">고객용 링크</button>
+    </div>
+  </div>
+
+  <div class="notice-box" id="noticeBox">
+    <button class="notice-btn" id="noticeToggle" type="button">
+      <span>📌 발행 조건 · AS 규정 보기</span>
+      <span id="noticeArrow">▾</span>
+    </button>
+    <div class="notice-body" id="noticeBody"></div>
+  </div>
+
+  <details class="price-sheet" id="priceSheet">
+    <summary>💸 카페바이럴 등급별 단가표 보기 (VAT 별도)</summary>
+    <div class="price-body">
+      <div class="tbl-scroll"><table class="price-tbl">
+        <thead><tr><th>등급</th><th>구성</th><th class="num">1건</th><th class="num">50건</th><th class="num">100건</th><th class="num">200건</th><th class="num">300건</th></tr></thead>
+        <tbody>
+          <tr><td><b>스탠다드</b></td><td>원고 X · 댓1+대댓1</td><td class="num">13,000</td><td class="num">630,000</td><td class="num">1,200,000</td><td class="num">2,320,000</td><td class="num">3,300,000</td></tr>
+          <tr><td><b>디럭스</b></td><td>원고 O · 수정2회 · 댓1+대댓1</td><td class="num">16,000</td><td class="num">780,000</td><td class="num">1,500,000</td><td class="num">2,920,000</td><td class="num">4,200,000</td></tr>
+          <tr><td><b>프리미엄</b></td><td>원고 O · 수정2회 · 댓2+대댓2</td><td class="num">18,000</td><td class="num">880,000</td><td class="num">1,700,000</td><td class="num">3,320,000</td><td class="num">4,800,000</td></tr>
+          <tr><td><b>로얄</b></td><td>원고 O · 수정2회 · 댓5+대댓5</td><td class="num">35,000</td><td class="num">1,730,000</td><td class="num">3,400,000</td><td class="num">6,720,000</td><td class="num">9,900,000</td></tr>
+        </tbody>
+      </table></div>
+      <p class="price-note">구간 할인: 50건 2만원 · 100건 10만원 · 200건 28만원 · 300건 60만원 / 최소 진행 10건</p>
+
+      <h4>고위험 업종 (병의원 · 코인 · 주식 · 금융 · 보험 · 법률 · 창업 · 부업)</h4>
+      <div class="tbl-scroll"><table class="price-tbl">
+        <thead><tr><th>등급</th><th class="num">1건 단가</th></tr></thead>
+        <tbody>
+          <tr><td>스탠다드</td><td class="num">30,000</td></tr>
+          <tr><td>디럭스</td><td class="num">35,000</td></tr>
+          <tr><td>프리미엄</td><td class="num">40,000</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>2단계 전환형 카페바이럴</h4>
+      <div class="tbl-scroll"><table class="price-tbl">
+        <thead><tr><th>수량</th><th>댓글 구성</th><th class="num">단가</th></tr></thead>
+        <tbody>
+          <tr><td>10건</td><td>댓글1 + 대댓글1</td><td class="num">250,000</td></tr>
+          <tr><td>20건</td><td>댓글1 + 대댓글1</td><td class="num">450,000</td></tr>
+          <tr><td>10건</td><td>댓글2 + 대댓글2</td><td class="num">270,000</td></tr>
+          <tr><td>20건</td><td>댓글2 + 대댓글2</td><td class="num">490,000</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>정보공유형 카페바이럴</h4>
+      <div class="tbl-scroll"><table class="price-tbl">
+        <thead><tr><th>수량</th><th>댓글 구성</th><th class="num">단가</th></tr></thead>
+        <tbody>
+          <tr><td>10건</td><td>댓글1 + 대댓글1</td><td class="num">300,000</td></tr>
+          <tr><td>20건</td><td>댓글1 + 대댓글1</td><td class="num">550,000</td></tr>
+          <tr><td>10건</td><td>댓글2 + 대댓글2</td><td class="num">350,000</td></tr>
+          <tr><td>20건</td><td>댓글2 + 대댓글2</td><td class="num">650,000</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>추가 옵션</h4>
+      <ul class="price-list">
+        <li>댓글 추가 — 계정 1개당 +3,000원 / 건</li>
+        <li>VIP 카페 진행 +18,000원 · VVIP 카페 진행 +50,000원 (카페당)</li>
+        <li>야간(18시 이후) · 주말 발행 +10,000원 / 건</li>
+        <li>리스트 외 기준 미달 카페 +10,000원 / 계정</li>
+        <li>원고 옵션 — 프리미엄 +5,000원 · 프로페셔널 +10,000원 · 엘리트 +100,000원 (건당)</li>
+      </ul>
+      <h4>진행 기준</h4>
+      <ul class="price-list">
+        <li>최소 10건부터 · 50 / 100 / 200 / 300건 구간 할인</li>
+        <li>리스트 외 카페는 활성 카페 3만 명 / 비활성 카페 5만 명 이상이면 추가금 없이 진행</li>
+        <li>24시간 이내 삭제된 게시글은 기존 원고로 1회 무상 A/S (동일 카페 재발행 불가)</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="controls">
+    <div id="listControls">
+      <div class="search-row">
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="카페명 · 업종 · 지역 검색..." autocomplete="off">
+          <button class="clear-btn" id="clearSearch" type="button" aria-label="검색어 지우기">✕</button>
+        </div>
+        <select class="sel" id="sortSelect" aria-label="정렬">
+          <option value="members_desc">회원수 많은순</option>
+          <option value="members_asc">회원수 적은순</option>
+          <option value="name">카페명순</option>
+          <option value="no">시트 순서</option>
+        </select>
+        <button class="sel" id="viewToggle" type="button">표/카드</button>
+      </div>
+      <div class="chips" id="flagChips"></div>
+      <div class="filter-row" id="filterRow">
+        <select class="sel" id="catSelect" aria-label="업종"></select>
+        <select class="sel" id="tabSelect" aria-label="탭"></select>
+        <select class="sel" id="regionSelect" aria-label="지역"></select>
+        <select class="sel" id="memberSelect" aria-label="회원수">
+          <option value="0">회원수 전체</option>
+          <option value="10000">1만 이상</option>
+          <option value="50000">5만 이상</option>
+          <option value="100000">10만 이상</option>
+          <option value="500000">50만 이상</option>
+          <option value="1000000">100만 이상</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-bar">
+    <span id="resultCount">불러오는 중...</span>
+    <span id="summaryHint">체크한 카페로 문의 문구를 바로 만들 수 있어요</span>
+  </div>
+
+  <div class="main-layout">
+    <div>
+      <div class="grid" id="cardGrid"></div>
+      <div class="table-area" id="tableArea"></div>
+      <div class="more-wrap" id="moreWrap" style="display:none">
+        <button class="more-btn" id="moreBtn" type="button">더 보기</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="footer-legal">
+    ※ 본 자료는 강한사람들의 업무 협의 과정에서 제공되는 공식 자산입니다. 협력 업체는 없으며 무단 배포 및 2차 공유 시 법적 책임이 발생할 수 있습니다.<br>
+    <span class="footer-links">
+      <a href="https://ripe-syrup-5b9.notion.site/1e5da38a536580f1896be99567804b09" target="_blank" rel="noopener">전체상품 안내 노션</a>
+    </span>
+  </p>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="sel-bar" id="selBar" hidden>
+  <div class="sel-in">
+    <div class="sel-top">
+      <b>문의할 카페 <span class="n" id="selCount">0</span>곳 선택</b>
+      <span class="sel-amt" id="selAmt">₩0 <small>~ VAT 별도</small></span>
+      <button class="btn-reset" id="selClear" type="button">선택 비우기</button>
+    </div>
+    <div class="sel-cfg">
+      <select class="sel" id="selGrade" aria-label="카페바이럴 등급">
+        <option value="std">스탠다드 · 원고 X · 13,000원</option>
+        <option value="dlx">디럭스 · 원고 O · 16,000원</option>
+        <option value="prm">프리미엄 · 원고 O · 18,000원</option>
+        <option value="royal">로얄 · 원고 O · 35,000원</option>
+      </select>
+      <select class="sel" id="selScript" aria-label="원고 유무">
+        <option value="1">원고 포함</option>
+        <option value="0">원고 미포함</option>
+      </select>
+      <select class="sel" id="selQty" aria-label="희망 수량">
+        <option value="10">10건</option>
+        <option value="20">20건</option>
+        <option value="30">30건</option>
+        <option value="50">50건</option>
+        <option value="100">100건</option>
+        <option value="200">200건</option>
+        <option value="300">300건</option>
+      </select>
+    </div>
+    <div class="sel-btns">
+      <button class="btn-reset" id="selCart" type="button">견적함 담기</button>
+      <button class="btn-copy" id="selCopy" type="button">선택 카페 문의 복사</button>
+      <a class="btn-kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 문의</a>
+    </div>
+  </div>
+</div>
+
+<script>
+
+/* ===== 공유 견적함 (index.html · press.html · cafe.html 공통 localStorage) ===== */
+const SQ_KEY = 'sp_shared_quote_v1';
+const SQ_LABEL = { hot: '핫딜', press: '언론', cafe: '카페' };
+const SQ = {
+  read() {
+    try {
+      const a = JSON.parse(localStorage.getItem(SQ_KEY) || '[]');
+      return Array.isArray(a) ? a.filter(x => x && x.id) : [];
+    } catch (e) { return []; }
+  },
+  write(list) { localStorage.setItem(SQ_KEY, JSON.stringify(list)); },
+  all() { return SQ.read(); },
+  bySrc(src) { return SQ.read().filter(x => x.src === src); },
+  find(src, key) { return SQ.read().find(x => x.src === src && x.key === key) || null; },
+  add(item) {
+    const list = SQ.read();
+    const id = item.src + ':' + item.key;
+    const found = list.find(x => x.id === id);
+    if (found) found.qty = (Number(found.qty) || 1) + (Number(item.qty) || 1);
+    else list.push({
+      id: id, src: item.src, key: item.key, name: item.name,
+      sub: item.sub || '', price: Number(item.price) || 0, qty: Number(item.qty) || 1,
+      base: item.base, script: item.script, media: item.media, cat: item.cat
+    });
+    SQ.write(list);
+  },
+  set(item) {
+    const list = SQ.read();
+    const id = item.src + ':' + item.key;
+    const found = list.find(x => x.id === id);
+    if (found) Object.assign(found, item);
+    else list.push({
+      id: id, src: item.src, key: item.key, name: item.name,
+      sub: item.sub || '', price: Number(item.price) || 0, qty: Number(item.qty) || 1,
+      base: item.base, script: item.script, media: item.media, cat: item.cat
+    });
+    SQ.write(list);
+  },
+  update(id, patch) {
+    const list = SQ.read();
+    const it = list.find(x => x.id === id);
+    if (!it) return;
+    Object.assign(it, patch);
+    SQ.write(list);
+  },
+  remove(id) {
+    const list = SQ.read().filter(x => x.id !== id);
+    SQ.write(list);
+  },
+  setQty(id, delta) {
+    const list = SQ.read();
+    const it = list.find(x => x.id === id);
+    if (!it) return;
+    const next = (Number(it.qty) || 1) + delta;
+    if (next <= 0) SQ.write(list.filter(x => x.id !== id));
+    else { it.qty = next; SQ.write(list); }
+  },
+  clear() { localStorage.removeItem(SQ_KEY); }
+};
+window.SQ = SQ;
+
+function sqToast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(sqToast._t);
+  sqToast._t = setTimeout(() => el.classList.remove('on'), 2400);
+}
+function sqCopy(text, okMsg) {
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    ta.style.top = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    sqToast(ok ? okMsg : '복사가 차단되었습니다. 문구를 길게 눌러 복사해 주세요.');
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text)
+      .then(() => sqToast(okMsg))
+      .catch(fallback);
+  } else fallback();
+}
+window.sqToast = sqToast;
+window.sqCopy = sqCopy;
+
+const IS_CLIENT = new URLSearchParams(location.search).get('client') === '1';
+if (IS_CLIENT) document.documentElement.classList.add('client');
+function applyClientNav() {
+  if (!IS_CLIENT) return;
+  document.querySelectorAll('.hero-links a[href^="./"]').forEach(a => {
+    if (a.getAttribute('href').indexOf('client=1') < 0) {
+      a.setAttribute('href', a.getAttribute('href') + '?client=1');
+    }
+  });
+}
+function bindClientLink() {
+  const btn = document.getElementById('clientLink');
+  if (!btn) return;
+  btn.onclick = () => {
+    const u = new URL(location.href);
+    u.searchParams.set('client', '1');
+    sqCopy(u.toString(), '고객용 링크를 복사했습니다. 이 링크를 고객에게 보내세요.');
+  };
+}
+applyClientNav();
+
+const D = {
+  data: null,
+  q: '', cat: -1, tab: -1, region: '', members: 0, sort: 'members_desc',
+  flags: { pub: true, act: false, hd: false, sap: false, vip: false, vvip: false },
+  mode: null, shown: 0, pageSize: 36
+};
+
+/* ---------- 카페바이럴 등급 단가 ---------- */
+const GRADE_NAME = { std: '스탠다드', dlx: '디럭스', prm: '프리미엄', royal: '로얄' };
+const GRADE_DESC = {
+  std: '원고 미포함 · 댓글1+대댓글1',
+  dlx: '원고 포함 · 수정2회 · 댓글1+대댓글1',
+  prm: '원고 포함 · 수정2회 · 댓글2+대댓글2',
+  royal: '원고 포함 · 수정2회 · 댓글5+대댓글5'
+};
+const PRICE = {
+  std:   { 1: 13000, 50: 630000,  100: 1200000, 200: 2320000, 300: 3300000 },
+  dlx:   { 1: 16000, 50: 780000,  100: 1500000, 200: 2920000, 300: 4200000 },
+  prm:   { 1: 18000, 50: 880000,  100: 1700000, 200: 3320000, 300: 4800000 },
+  royal: { 1: 35000, 50: 1730000, 100: 3400000, 200: 6720000, 300: 9900000 }
+};
+function cafePrice(grade, qty) {
+  qty = Math.max(1, Number(qty) || 1);
+  const tier = PRICE[grade] || PRICE.dlx;
+  const keys = [1, 50, 100, 200, 300].filter(k => k <= qty);
+  const k = keys.length ? Math.max.apply(null, keys) : 1;
+  return Math.round((tier[k] / k) * qty / 10000) * 10000;
+}
+
+/* ---------- 선택 상태 ---------- */
+const SEL_KEY = 'sp_cafe_pick_v1';
+const SEL = { rows: [], grade: 'dlx', qty: 30, script: true };
+(function loadSel() {
+  try {
+    const o = JSON.parse(localStorage.getItem(SEL_KEY) || '{}');
+    if (o && Array.isArray(o.rows)) SEL.rows = o.rows.filter(n => Number.isInteger(n));
+    if (o && PRICE[o.grade]) SEL.grade = o.grade;
+    if (o && Number(o.qty) > 0) SEL.qty = Number(o.qty);
+    if (o && typeof o.script === 'boolean') SEL.script = o.script;
+  } catch (e) {}
+})();
+function saveSel() { localStorage.setItem(SEL_KEY, JSON.stringify(SEL)); }
+
+function won(n) { return '₩' + Number(n).toLocaleString('ko-KR'); }
+function compact(n) {
+  if (n === null || n === undefined) return '-';
+  if (n >= 10000) return (Math.round(n / 10000 * 10) / 10) + '만';
+  return Number(n).toLocaleString('ko-KR');
+}
+function esc(t) { return String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+/* ---------- 초기 ---------- */
+function applyData(d) {
+  D.data = d;
+  if (IS_CLIENT) {
+    D.flags.pub = true;
+    D.flags.act = D.flags.hd = D.flags.sap = D.flags.vip = D.flags.vvip = false;
+  }
+  const pubCount = d.cafes.filter(c => c[9] === 'O').length;
+  document.getElementById('heroSub').textContent =
+    `카페 ${d.cafes.length.toLocaleString('ko-KR')}곳 · 발행 가능 ${pubCount.toLocaleString('ko-KR')}곳 · ${d.updated} 기준`;
+
+  const nb = document.getElementById('noticeBody');
+  nb.innerHTML = '<p>' + esc(d.notice) + '</p>' +
+    (IS_CLIENT ? '' : '<p><b>※ 표기 안내</b> 「발행 가능」은 지금 바로 발행 가능한 계정이 있다는 뜻입니다. 그 외 상태는 별도 문의가 필요합니다.</p>') +
+    '<h4>카페 핫딜 AS</h4><ul>' + d.rules.cafeHotdeal.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' +
+    '<h4>커뮤니티 핫딜 AS</h4><ul>' + d.rules.commHotdeal.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' +
+    '<h4>커뮤니티 일반배포</h4><ul>' + d.rules.commGeneral.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>';
+
+  buildSelects();
+  buildChips();
+  D.shown = D.pageSize;
+  renderList();
+  renderSel();
+}
+
+function buildSelects() {
+  const d = D.data;
+  const catSel = document.getElementById('catSelect');
+  const counts = {};
+  d.cafes.forEach(c => { counts[c[2]] = (counts[c[2]] || 0) + 1; });
+  catSel.innerHTML = `<option value="-1">업종 전체</option>` +
+    d.c1s.map((c, i) => `<option value="${i}">${esc(c)} (${(counts[i] || 0).toLocaleString('ko-KR')})</option>`).join('');
+
+  const tabSel = document.getElementById('tabSelect');
+  tabSel.innerHTML = `<option value="-1">탭 전체</option>` +
+    d.tabs.map((t, i) => `<option value="${i}">${esc(t[1])} (${t[2].toLocaleString('ko-KR')})</option>`).join('');
+
+  const regions = {};
+  d.cafes.forEach(c => { if (c[4]) regions[c[4]] = (regions[c[4]] || 0) + 1; });
+  const regList = Object.entries(regions).sort((a, b) => b[1] - a[1]);
+  const regSel = document.getElementById('regionSelect');
+  regSel.innerHTML = `<option value="">지역 전체</option>` +
+    regList.map(([r, n]) => `<option value="${esc(r)}">${esc(r)} (${n})</option>`).join('');
+}
+
+function buildChips() {
+  const d = D.data;
+  const counts = {
+    pub: d.cafes.filter(c => c[9] === 'O').length,
+    act: d.cafes.filter(c => c[8] === 'O').length,
+    hd: d.cafes.filter(c => c[10]).length,
+    sap: d.cafes.filter(c => c[11]).length,
+    vip: d.cafes.filter(c => c[12]).length,
+    vvip: d.cafes.filter(c => c[13]).length
+  };
+  const defs = [
+    ['pub', '발행 가능'], ['act', '활성화'], ['hd', '핫딜 게시판'],
+    ['sap', '새싹 가능'], ['vip', 'VIP'], ['vvip', 'VVIP']
+  ];
+  const wrap = document.getElementById('flagChips');
+  const open = document.getElementById('filterRow').classList.contains('open');
+  wrap.innerHTML = defs.map(([k, label]) =>
+    `<button class="chip${D.flags[k] ? ' active' : ''}" data-f="${k}">${label}<small>${counts[k].toLocaleString('ko-KR')}</small></button>`
+  ).join('') +
+    `<button class="chip chip-more${open ? ' active' : ''}" data-f="more">⚙ 업종·탭·지역·회원수</button>` +
+    `<button class="chip" data-f="reset">초기화</button>`;
+  wrap.querySelectorAll('.chip').forEach(b => {
+    b.onclick = () => {
+      const k = b.dataset.f;
+      if (k === 'more') {
+        document.getElementById('filterRow').classList.toggle('open');
+        b.classList.toggle('active', document.getElementById('filterRow').classList.contains('open'));
+        return;
+      }
+      if (k === 'reset') {
+        D.flags = { pub: true, act: false, hd: false, sap: false, vip: false, vvip: false };
+        D.q = ''; D.cat = -1; D.tab = -1; D.region = ''; D.members = 0;
+        document.getElementById('searchInput').value = '';
+        document.getElementById('catSelect').value = '-1';
+        document.getElementById('tabSelect').value = '-1';
+        document.getElementById('regionSelect').value = '';
+        document.getElementById('memberSelect').value = '0';
+      } else {
+        if (IS_CLIENT && k !== 'pub') { sqToast('고객용 화면에서는 발행 가능한 카페만 표시됩니다'); return; }
+        D.flags[k] = !D.flags[k];
+      }
+      D.shown = D.pageSize;
+      buildChips();
+      renderList();
+    };
+  });
+}
+
+/* ---------- 목록 ---------- */
+function membersNum(s) {
+  if (!s) return 0;
+  const m = String(s).replace(/,/g, '').match(/([0-9.]+)\s*만/);
+  if (m) return Math.round(parseFloat(m[1]) * 10000);
+  const n = String(s).replace(/,/g, '').match(/[0-9]+/);
+  return n ? Number(n[0]) : 0;
+}
+
+function filteredCafes() {
+  const d = D.data;
+  const q = D.q.trim().toLowerCase();
+  let rows = d.cafes.filter(c => {
+    if (D.flags.pub && c[9] !== 'O') return false;
+    if (D.flags.act && c[8] !== 'O') return false;
+    if (D.flags.hd && !c[10]) return false;
+    if (D.flags.sap && !c[11]) return false;
+    if (D.flags.vip && !c[12]) return false;
+    if (D.flags.vvip && !c[13]) return false;
+    if (D.cat >= 0 && c[2] !== D.cat) return false;
+    if (D.tab >= 0 && c[20].indexOf(D.tab) < 0) return false;
+    if (D.region && c[4] !== D.region) return false;
+    if (D.members && (c[6] || 0) < D.members) return false;
+    if (!q) return true;
+    const hay = (c[0] + ' ' + d.c1s[c[2]] + ' ' + (c[3] || '') + ' ' + (c[4] || '') + ' ' + (c[5] || '')).toLowerCase();
+    return hay.includes(q);
+  });
+  if (D.sort === 'members_desc') rows = rows.slice().sort((a, b) => (b[6] || 0) - (a[6] || 0));
+  else if (D.sort === 'members_asc') rows = rows.slice().sort((a, b) => (a[6] || 0) - (b[6] || 0));
+  else if (D.sort === 'name') rows = rows.slice().sort((a, b) => a[0].localeCompare(b[0], 'ko'));
+  return rows;
+}
+
+function flagsHtml(c) {
+  const out = [];
+  if (c[10]) out.push('<span class="flag">핫딜게시판</span>');
+  if (c[11]) out.push('<span class="flag">새싹가능</span>');
+  if (!IS_CLIENT && c[17] === 'O') out.push('<span class="flag">비실명 가능</span>');
+  if (!IS_CLIENT && c[17] === 'X') out.push('<span class="flag no">비실명 불가</span>');
+  if (c[18]) out.push('<span class="flag">링크삽입</span>');
+  if (!IS_CLIENT && c[14]) out.push(`<span class="flag no">금지: ${esc(c[14])}</span>`);
+  if (!IS_CLIENT && c[15]) out.push('<span class="flag no">진입불가</span>');
+  return out.join('');
+}
+
+function applyView() {
+  const auto = window.innerWidth >= 1024 ? 'table' : 'card';
+  const mode = D.mode || auto;
+  document.body.classList.toggle('mode-table', mode === 'table');
+  document.body.classList.toggle('mode-card', mode === 'card');
+  const btn = document.getElementById('viewToggle');
+  if (btn) btn.textContent = mode === 'table' ? '📱 카드형' : '🖥️ 표형';
+}
+
+function chkHtml(idx) {
+  const on = SEL.rows.indexOf(idx) >= 0;
+  return `<input type="checkbox" class="chk" data-i="${idx}" aria-label="문의할 카페로 선택"${on ? ' checked' : ''}>`;
+}
+
+function renderList() {
+  if (!D.data) return;
+  applyView();
+  const d = D.data;
+  const rows = filteredCafes();
+  const shown = rows.slice(0, D.shown);
+  const grid = document.getElementById('cardGrid');
+  const tableArea = document.getElementById('tableArea');
+  grid.innerHTML = '';
+  tableArea.innerHTML = '';
+
+  if (!rows.length) {
+    grid.innerHTML = '<div class="empty">조건에 맞는 카페가 없어요. 필터를 조금 넓혀 보세요.</div>';
+    tableArea.innerHTML = '<div class="empty">조건에 맞는 카페가 없어요.</div>';
+  } else {
+    const frag = document.createDocumentFragment();
+    shown.forEach((c, i) => {
+      const idx = d.cafes.indexOf(c);
+      const on = SEL.rows.indexOf(idx) >= 0;
+      const card = document.createElement('div');
+      card.className = 'card' + (on ? ' picked' : '');
+      card.setAttribute('data-row', String(idx));
+      const gradeTag = c[13] ? '<span class="tag vvip">VVIP</span>' : (c[12] ? '<span class="tag vip">VIP</span>' : '');
+      const where = [c[3], c[4], c[5]].filter(Boolean).join(' · ');
+      card.innerHTML = `
+        <div class="card-head">
+          <label class="chk-wrap">${chkHtml(idx)}</label>
+          <div class="card-main">
+            <div class="badges">
+              <span class="no-tag">#${i + 1}</span>
+              <span class="tag cat">${esc(d.c1s[c[2]])}</span>
+              ${gradeTag}
+            </div>
+            <h3 class="card-name"></h3>
+            <p class="card-sub"></p>
+            <div class="flags">${flagsHtml(c)}</div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span class="meta">👥 <b>${compact(c[6])}</b>${c[7] >= 0 ? ' · ' + esc(d.ranks[c[7]]) : ''} · ${c[9] === 'O' ? '<span class="pub-yes">발행 가능</span>' : '<span class="pub-wait">계정 대기</span>'}${c[8] === 'O' ? ' · 활성' : ''}</span>
+          <div class="card-actions">
+            <a class="link-btn" href="${esc(c[1])}" target="_blank" rel="noopener">카페 ↗</a>
+          </div>
+        </div>`;
+      card.querySelector('.card-name').textContent = c[0];
+      card.querySelector('.card-sub').textContent = where || '지역 정보 없음';
+      frag.appendChild(card);
+    });
+    grid.appendChild(frag);
+
+    const panel = document.createElement('div');
+    panel.className = 'table-panel';
+    const catLabel = D.cat >= 0 ? esc(d.c1s[D.cat]) : '전체 업종';
+    const tabLabel = D.tab >= 0 ? esc(d.tabs[D.tab][1]) : '전체 탭';
+    const pagePicked = shown.filter(c => SEL.rows.indexOf(d.cafes.indexOf(c)) >= 0).length;
+    panel.innerHTML = `
+      <div class="panel-head">
+        <span>${catLabel} · ${tabLabel}</span>
+        <span class="cnt">${pagePicked ? '선택 ' + pagePicked + '곳 · ' : ''}${shown.length} / ${rows.length}</span>
+      </div>
+      <div class="table-scroll">
+        <table class="pc-table">
+          <thead>
+            <tr>
+              <th class="th-chk"><input type="checkbox" class="chk" id="chkAll" aria-label="보이는 카페 전체 선택"></th>
+              <th style="width:32px;text-align:center">#</th>
+              <th style="width:110px">업종</th>
+              <th style="width:210px">카페명</th>
+              <th style="width:88px">2차</th>
+              <th style="width:70px">지역</th>
+              <th style="width:78px;text-align:right">회원수</th>
+              <th style="width:64px">랭킹</th>
+              <th style="width:78px">발행 상태</th>
+              <th style="width:50px">등급</th>
+              <th>게시 조건</th>
+              <th style="width:44px;text-align:right">링크</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>`;
+    const tb = panel.querySelector('tbody');
+    const frag2 = document.createDocumentFragment();
+    shown.forEach((c, i) => {
+      const idx = d.cafes.indexOf(c);
+      const on = SEL.rows.indexOf(idx) >= 0;
+      const tr = document.createElement('tr');
+      if (on) tr.className = 'picked';
+      tr.setAttribute('data-row', String(idx));
+      const grade = c[13] ? 'VVIP' : (c[12] ? 'VIP' : '-');
+      tr.innerHTML = `
+        <td class="td-chk">${chkHtml(idx)}</td>
+        <td class="td-no">${i + 1}</td>
+        <td class="td-dim td-cat"></td>
+        <td class="td-name"></td>
+        <td class="td-dim td-sub"></td>
+        <td class="td-dim td-region"></td>
+        <td class="td-num">${compact(c[6])}</td>
+        <td class="td-dim">${c[7] >= 0 ? esc(d.ranks[c[7]]) : '-'}</td>
+        <td class="td-dim">${c[9] === 'O' ? '<span class="pub-yes">발행 가능</span>' : '<span class="pub-wait">계정 대기</span>'}${c[10] ? ' 🔥' : ''}${c[11] ? ' 🌱' : ''}</td>
+        <td class="td-dim">${grade}</td>
+        <td class="td-cond">${flagsHtml(c)}</td>
+        <td class="td-act"><a class="link-btn" href="${esc(c[1])}" target="_blank" rel="noopener">↗</a></td>`;
+      tr.querySelector('.td-cat').textContent = d.c1s[c[2]];
+      tr.querySelector('.td-cat').title = d.c1s[c[2]];
+      tr.querySelector('.td-name').textContent = c[0];
+      tr.querySelector('.td-name').title = c[0];
+      tr.querySelector('.td-sub').textContent = c[3] || '-';
+      tr.querySelector('.td-region').textContent = c[4] || '-';
+      frag2.appendChild(tr);
+    });
+    tb.appendChild(frag2);
+    tableArea.appendChild(panel);
+    // 헤더 전체 선택 상태 반영
+    const all = panel.querySelector('#chkAll');
+    if (all) {
+      all.checked = shown.length > 0 && shown.every(c => SEL.rows.indexOf(d.cafes.indexOf(c)) >= 0);
+      all.onchange = () => setVisibleSel(shown, all.checked);
+    }
+  }
+
+  const moreWrap = document.getElementById('moreWrap');
+  moreWrap.style.display = rows.length > shown.length ? 'block' : 'none';
+  document.getElementById('moreBtn').textContent = `더 보기 (${(rows.length - shown.length).toLocaleString('ko-KR')}곳 남음)`;
+  document.getElementById('resultCount').innerHTML =
+    `표시 <b>${shown.length.toLocaleString('ko-KR')}</b> / <b>${rows.length.toLocaleString('ko-KR')}</b>곳 · 전체 ${d.cafes.length.toLocaleString('ko-KR')}곳`;
+  document.getElementById('summaryHint').textContent = '발행 가능 여부는 매일 11:30 업데이트됩니다';
+}
+
+/* ---------- 선택 ---------- */
+function selIndexOf(i) { return SEL.rows.indexOf(i); }
+function setVisibleSel(rows, on) {
+  const d = D.data;
+  rows.forEach(c => {
+    const idx = d.cafes.indexOf(c);
+    const p = selIndexOf(idx);
+    if (on && p < 0) SEL.rows.push(idx);
+    if (!on && p >= 0) SEL.rows.splice(p, 1);
+  });
+  saveSel();
+  refreshSelMarks();
+  renderSel();
+  const all = document.getElementById('chkAll');
+  if (all) all.checked = rows.length > 0 && rows.every(c => selIndexOf(d.cafes.indexOf(c)) >= 0);
+}
+function toggleSel(idx, on) {
+  const p = selIndexOf(idx);
+  if (on && p < 0) SEL.rows.push(idx);
+  if (!on && p >= 0) SEL.rows.splice(p, 1);
+  saveSel();
+  refreshSelMarks();
+  renderSel();
+}
+function refreshSelMarks() {
+  document.querySelectorAll('input.chk[data-i]').forEach(cb => {
+    const on = selIndexOf(Number(cb.dataset.i)) >= 0;
+    cb.checked = on;
+    const row = cb.closest('[data-row]');
+    if (row) {
+      row.classList.toggle('picked', on);
+      row.classList.toggle('selected', on);
+    }
+  });
+}
+function renderSel() {
+  const bar = document.getElementById('selBar');
+  const n = SEL.rows.length;
+  document.body.classList.toggle('has-sel', n > 0);
+  bar.hidden = n === 0;
+  document.getElementById('selCount').textContent = n;
+  document.getElementById('selGrade').value = SEL.grade;
+  document.getElementById('selScript').value = SEL.script ? '1' : '0';
+  document.getElementById('selQty').value = String(SEL.qty);
+  const amt = cafePrice(SEL.grade, SEL.qty);
+  document.getElementById('selAmt').innerHTML = n
+    ? `${Number(amt).toLocaleString('ko-KR')}원 <small>~ VAT 별도</small>`
+    : `— <small>카페를 체크하세요</small>`;
+  requestAnimationFrame(syncBarHeight);
+}
+function syncBarHeight() {
+  const bar = document.getElementById('selBar');
+  const h = bar && !bar.hidden ? bar.offsetHeight : 0;
+  document.documentElement.style.setProperty('--selh', h + 'px');
+}
+
+function selectedCafes() {
+  const d = D.data;
+  return SEL.rows.map(i => d.cafes[i]).filter(Boolean);
+}
+
+function cafeQuoteText() {
+  const d = D.data;
+  const names = selectedCafes();
+  const amt = cafePrice(SEL.grade, SEL.qty);
+  const lines = names.map((c, i) => {
+    const cats = [d.c1s[c[2]] || '', c[4] || ''].filter(Boolean).join(' · ');
+    return `${i + 1}. ${c[0]} (${cats}${cats ? ' · ' : ''}회원 ${compact(c[6])}) ${c[1] || ''}`;
+  });
+  return `[강한사람들 카페 바이럴 문의]\n`
+    + `· 희망 카페 ${names.length}곳 · 희망 수량 ${SEL.qty}건\n`
+    + `· 등급 ${GRADE_NAME[SEL.grade]} (${GRADE_DESC[SEL.grade]})\n`
+    + `· 원고 ${SEL.script ? '포함' : '미포함 (직접 제공)'}\n`
+    + (lines.length ? `\n${lines.join('\n')}\n` : '')
+    + `\n예상 금액: ${won(amt)} ~ (VAT 별도 · 대량 발행 시 할인 협의)\n`
+    + `※ 위 카페 중 발행이 어려운 곳은 유사 카페로 대체 제안드립니다.`;
+}
+
+/* ---------- 이벤트 ---------- */
+function bind() {
+  const onChk = (e) => {
+    const cb = e.target.closest('input.chk[data-i]');
+    if (!cb) return;
+    toggleSel(Number(cb.dataset.i), cb.checked);
+  };
+  document.getElementById('cardGrid').addEventListener('change', onChk);
+  document.getElementById('tableArea').addEventListener('change', onChk);
+
+  const search = document.getElementById('searchInput');
+  const clearBtn = document.getElementById('clearSearch');
+  if (window.innerWidth < 600) search.placeholder = '카페명 · 업종 검색';
+  search.oninput = () => {
+    D.q = search.value;
+    clearBtn.style.display = D.q ? 'block' : 'none';
+    D.shown = D.pageSize;
+    renderList();
+  };
+  clearBtn.onclick = () => {
+    search.value = ''; D.q = ''; clearBtn.style.display = 'none'; D.shown = D.pageSize; renderList();
+  };
+  document.getElementById('sortSelect').onchange = (e) => { D.sort = e.target.value; D.shown = D.pageSize; renderList(); };
+  document.getElementById('catSelect').onchange = (e) => { D.cat = Number(e.target.value); D.shown = D.pageSize; renderList(); };
+  document.getElementById('tabSelect').onchange = (e) => { D.tab = Number(e.target.value); D.shown = D.pageSize; renderList(); };
+  document.getElementById('regionSelect').onchange = (e) => { D.region = e.target.value; D.shown = D.pageSize; renderList(); };
+  document.getElementById('memberSelect').onchange = (e) => { D.members = Number(e.target.value); D.shown = D.pageSize; renderList(); };
+  document.getElementById('viewToggle').onclick = () => {
+    D.mode = document.body.classList.contains('mode-table') ? 'card' : 'table';
+    applyView();
+  };
+  document.getElementById('moreBtn').onclick = () => { D.shown += D.pageSize; renderList(); };
+  document.getElementById('noticeToggle').onclick = () => {
+    const box = document.getElementById('noticeBox');
+    const open = box.classList.toggle('open');
+    document.getElementById('noticeArrow').textContent = open ? '▴' : '▾';
+  };
+
+  document.getElementById('selGrade').onchange = (e) => { SEL.grade = e.target.value; saveSel(); renderSel(); };
+  document.getElementById('selQty').onchange = (e) => { SEL.qty = Number(e.target.value); saveSel(); renderSel(); };
+  document.getElementById('selScript').onchange = (e) => { SEL.script = e.target.value === '1'; saveSel(); renderSel(); };
+  document.getElementById('selClear').onclick = () => {
+    SEL.rows = [];
+    saveSel();
+    refreshSelMarks();
+    renderSel();
+  };
+  document.getElementById('selCopy').onclick = () => {
+    if (!SEL.rows.length) { sqToast('문의할 카페를 먼저 체크해 주세요'); return; }
+    sqCopy(cafeQuoteText(), `선택한 ${SEL.rows.length}곳 문의 문구를 복사했습니다. 카톡에 붙여넣으세요.`);
+  };
+  document.getElementById('selCart').onclick = () => {
+    if (!SEL.rows.length) { sqToast('문의할 카페를 먼저 체크해 주세요'); return; }
+    const n = SEL.rows.length;
+    const amt = cafePrice(SEL.grade, SEL.qty);
+    SQ.set({
+      src: 'cafe', key: `${SEL.grade}:${SEL.qty}:${SEL.rows.slice().sort((a, b) => a - b).join(',')}`,
+      name: `카페 바이럴 ${SEL.qty}건 · ${GRADE_NAME[SEL.grade]} (희망 카페 ${n}곳)`,
+      sub: SEL.script ? '원고 포함' : '원고 미포함',
+      price: amt, qty: 1
+    });
+    sqToast(`견적함에 담았습니다 · 카페 바이럴 ${SEL.qty}건 (희망 카페 ${n}곳)`);
+  };
+
+  bindClientLink();
+  window.addEventListener('resize', () => { applyView(); syncBarHeight(); });
+}
+
+applyView();
+bind();
+fetch('./cafe_data.json?t=' + Date.now())
+  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .then(applyData)
+  .catch(err => {
+    document.getElementById('resultCount').textContent = '데이터를 불러오지 못했습니다.';
+    document.getElementById('cardGrid').innerHTML = '<div class="empty">카페 데이터를 불러오지 못했어요.<br>(' + err.message + ')</div>';
+  });
+</script>
 </body>
 </html>
