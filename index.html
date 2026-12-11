@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>핫딜 · 커뮤니티 채널 단가표 | (주)강한사람들</title>
-<meta name="description" content="유명한 곳만 되는 게 아닙니다. 네이버 카페 핫딜 49곳 + 커뮤니티 120곳, 169개 채널을 한 번에 돌립니다. 등급표는 빼고 실제 단가만. 금액대만 누르면 오늘 올릴 수 있는 곳이 남습니다.">
+<title>카페·커뮤니티 169곳 단가표 | (주)강한사람들</title>
+<meta name="description" content="남들 다 하는 몇 곳 말고, 네이버 카페 49곳과 커뮤니티 120곳 — 169개 채널을 한 번에. 등급표는 빼고 실제 단가만. 금액대만 고르면 오늘 올릴 수 있는 곳이 남습니다.">
 <meta name="color-scheme" content="light dark">
-<meta property="og:title" content="핫딜 · 커뮤니티 채널 단가표 | (주)강한사람들">
-<meta property="og:description" content="핫딜 169곳, 등급표는 뺐습니다. 네이버 카페 49 · 커뮤니티 120을 한 번에. 금액대만 누르면 끝.">
+<meta property="og:title" content="카페·커뮤니티 169곳 단가표 | (주)강한사람들">
+<meta property="og:description" content="카페 49 · 커뮤니티 120, 169곳을 한 번에. 등급표는 빼고 실제 단가만. 금액대만 고르면 오늘 올릴 곳이 남습니다.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -124,6 +124,16 @@
   .hero h1{font-size:clamp(24px,3.1vw,38px);line-height:1.22;font-weight:800;letter-spacing:-.045em;color:#fff}
   .hero h1 em{font-style:normal;color:#9DBCFF}
   .hero-lede{margin-top:12px;max-width:44em;font-size:clamp(13px,1.05vw,14.5px);line-height:1.7;color:var(--hero-dim)}
+  .hero-act{display:flex;align-items:center;gap:8px;margin-top:18px;flex-wrap:wrap}
+  .hbtn{
+    display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;letter-spacing:-.02em;
+    padding:11px 17px;border-radius:999px;white-space:nowrap;transition:background .16s,color .16s,border-color .16s;
+  }
+  .hbtn i{font-style:normal;font-size:11px;opacity:.75}
+  .hbtn.p{background:#fff;color:#0B1B2E}
+  .hbtn.p:hover{background:#9DBCFF;color:#06121F}
+  .hbtn.g{border:1px solid rgba(255,255,255,.32);color:#fff}
+  .hbtn.g:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5)}
   .hero-facts{display:flex;gap:clamp(18px,2.4vw,34px);flex:none;padding-bottom:2px}
   .hero-facts div{display:flex;flex-direction:column;gap:1px}
   .hero-facts b{font-family:var(--mono);font-size:clamp(17px,1.7vw,22px);font-weight:800;color:#fff;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.15}
@@ -171,11 +181,11 @@
     white-space:nowrap;transition:background .14s,color .14s,border-color .14s;
   }
   .chip:hover{border-color:var(--ink-3);color:var(--ink)}
-  .chip b{font-family:var(--mono);font-size:11px;font-weight:700;opacity:.55;margin-left:5px;font-variant-numeric:tabular-nums}
+  .chip b{font-family:var(--sans);font-size:11.5px;font-weight:650;opacity:.55;margin-left:5px;letter-spacing:0;font-variant-numeric:tabular-nums}
   .chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
   .chip.on b{opacity:.7}
   .chip .sm{display:none}
-  .chip.price.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .chip.band.on{background:var(--accent);border-color:var(--accent);color:#fff}
   .chip[disabled]{opacity:.35;pointer-events:none}
 
   /* ── reference banner ─────────────────────────── */
@@ -231,9 +241,21 @@
     padding:1px 8px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;
   }
   .colhead .cn b{color:var(--ink);font-weight:800}
-  .colcard > .list{border:0;border-radius:0;box-shadow:none;background:transparent;overflow:visible}
+  .colcard > .colbody > .list{border:0;border-radius:0;box-shadow:none;background:transparent;overflow:visible}
+  .colbody{flex:1 1 auto;min-height:0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .colbody::-webkit-scrollbar{width:6px}
+  .colbody::-webkit-scrollbar-track{background:transparent}
+  .colbody::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+  .colbody:hover::-webkit-scrollbar-thumb{background:var(--ink-3)}
   .col-empty{padding:26px 14px;text-align:center;font-size:12px;color:var(--ink-3);line-height:1.6}
   .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+  /* PC 3단 — 세 칼럼 높이를 맞추고 각 칼럼 바디만 따로 스크롤 */
+  @media (min-width:1024px){
+    .cols3{align-items:stretch}
+    .colbody{max-height:clamp(440px,calc(100vh - 290px),640px);overflow-y:auto}
+    .colcard{box-shadow:0 1px 2px rgba(12,26,43,.04),0 18px 34px -26px rgba(12,26,43,.34)}
+    .colhead{position:relative;z-index:2}
+  }
   .cols3 .row{
     grid-template-columns:72px minmax(0,1fr) auto;
     grid-template-areas:"p n a" "p m a";row-gap:0;column-gap:8px;padding:9px 12px;
@@ -431,6 +453,8 @@
     .eyebrow{margin-bottom:10px;font-size:10.5px}
     .hero h1{font-size:22px;line-height:1.26}
     .hero-lede{margin-top:9px;font-size:12.5px;line-height:1.65}
+    .hero-act{margin-top:14px;gap:6px}
+    .hbtn{font-size:12px;padding:9px 14px}
     .hero-facts{margin-top:16px;gap:20px;width:100%}
     .hero-facts b{font-size:16px}
     .hero-facts span{font-size:9.5px}
@@ -514,8 +538,12 @@
     <div class="hero-flex">
       <div>
         <p class="eyebrow"><i></i>카페 핫딜 · 커뮤니티 채널 단가표</p>
-        <h1>핫딜 169곳,<br><em>가격만 남겼습니다.</em></h1>
-        <p class="hero-lede">유명한 곳만 되는 게 아닙니다. 네이버 카페 49곳, 커뮤니티 120곳. 169곳을 한 번에 돌립니다. 금액대랑 채널만 누르면 오늘 올릴 수 있는 곳이 남습니다. 표기 단가는 VAT 별도.</p>
+        <h1>남들 다 하는 몇 곳 말고,<br><em>카페·커뮤니티 169곳 한 번에.</em></h1>
+        <p class="hero-lede">보통은 유명한 핫딜 몇 곳만 진행하지만, 저희는 네이버 카페 49곳과 커뮤니티 120곳을 같이 돌립니다. 원하시는 금액대만 골라 담아보세요. 표기 단가는 VAT 별도.</p>
+        <div class="hero-act">
+          <a class="hbtn p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 기획안 받기 <i>↗</i></a>
+          <a class="hbtn g" href="#list">단가표 먼저 보기</a>
+        </div>
       </div>
       <div class="hero-facts">
         <div><b>169</b><span>전체 진행 채널</span></div>
@@ -550,11 +578,11 @@
     </div>
   </section>
 
-  <a class="refbanner" href="./references.html">
+  <a class="refbanner" href="./references.html?tab=hotdeal">
     <span class="rb-tag">REFERENCE</span>
     <span class="rb-main">
-      <b>레퍼런스부터 보고 고르세요 <i>↗</i></b>
-      <span>카페·커뮤니티에 실제로 올라간 글 480건 · 조회·댓글까지 원문 그대로</span>
+      <b>실제로 올라간 글부터 확인해 보세요 <i>↗</i></b>
+      <span>카페 356 · 핫딜 124 · 스레드 15건 — 클릭하면 원문 그대로 열립니다</span>
     </span>
     <span class="rb-go">바로가기</span>
   </a>
@@ -617,6 +645,7 @@
         <h4>CONTACT</h4>
         <ul>
           <li><a href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡 채널</a></li>
+          <li><a href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 기획안 받기</a></li>
           <li><a href="tel:18009014">대표번호 1800-9014</a></li>
           <li><span>평일 10:00 – 18:00</span></li>
         </ul>
@@ -1092,7 +1121,7 @@ function renderChips() {
   bdEl.innerHTML = '';
   const all = document.createElement('button');
   all.type = 'button';
-  all.className = 'chip price' + (STATE.band === -1 ? ' on' : '');
+  all.className = 'chip band' + (STATE.band === -1 ? ' on' : '');
   all.innerHTML = `<span class="lg">전체</span><span class="sm">전체</span>`;
   all.setAttribute('aria-label', `금액 전체 ${chCount(STATE.ch)}개`);
   all.onclick = () => { STATE.band = -1; renderChips(); renderList(); };
@@ -1102,7 +1131,7 @@ function renderChips() {
     const n = bandCount(i, STATE.ch);
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'chip price' + (STATE.band === i ? ' on' : '');
+    b.className = 'chip band' + (STATE.band === i ? ' on' : '');
     b.innerHTML = `<span class="lg">${band.label}</span><span class="sm">${band.short}</span><b>${n}</b>`;
     b.setAttribute('aria-label', `${band.label} ${n}개`);
     if (!n) b.disabled = true;
@@ -1152,7 +1181,7 @@ function renderList() {
         : '<div class="col-empty">이 조건엔 없습니다.<br>금액대를 한 칸 넓혀 보세요.</div>';
       return `<section class="colcard" aria-label="${SECTION_TITLE[k]}">
         <div class="colhead"><h3 class="ct">${SECTION_TITLE[k]}</h3><span class="cn"><b>${rs.length}</b>곳</span></div>
-        <div class="list">${body}</div>
+        <div class="colbody"><div class="list">${body}</div></div>
       </section>`;
     }).join('');
   } else if (!rows.length) {
@@ -1359,9 +1388,12 @@ if (location.protocol.startsWith('http')) {
     var raw = a.getAttribute('href') || '';
     if (raw.indexOf('client=1') > -1) return;
     var hash = raw.indexOf('#') > -1 ? raw.slice(raw.indexOf('#')) : '';
-    var path = raw.split('#')[0].split('?')[0];
+    var base = raw.split('#')[0];
+    var qm = base.indexOf('?');
+    var path = qm > -1 ? base.slice(0, qm) : base;
+    var query = qm > -1 ? base.slice(qm + 1) : '';
     if (!PAGE.test(path)) return;
-    a.setAttribute('href', path + '?client=1' + hash);
+    a.setAttribute('href', path + '?' + (query ? query + '&' : '') + 'client=1' + hash);
   }
   function run() { Array.prototype.forEach.call(document.querySelectorAll('a[href]'), patch); }
   run();

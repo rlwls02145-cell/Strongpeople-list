@@ -143,24 +143,34 @@
   .empty span{font-size:12.5px;color:var(--ink-3)}
   mark{background:var(--accent-soft);color:var(--accent-ink);border-radius:3px;padding:0 1px}
 
-  /* ── table (PC) ── */
-  .tblwrap{display:none;background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:var(--shadow)}
-  .tbl-scroll{max-height:calc(100vh - 260px);overflow:auto}
-  table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
-  thead th{position:sticky;top:0;z-index:2;background:var(--paper-2);color:var(--ink-2);font-size:11px;font-weight:700;letter-spacing:.02em;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
-  thead th.n{text-align:right}
-  tbody td{padding:9px 12px;border-bottom:1px solid var(--line-2);vertical-align:middle}
-  tbody tr:hover{background:var(--paper-2)}
-  td.no{font-family:var(--mono);font-size:11px;color:var(--ink-3);width:46px;text-align:right;font-variant-numeric:tabular-nums}
-  td.ind-cell{width:132px;white-space:nowrap}
-  td.name{font-weight:650;color:var(--ink)}
-  td .sub{font-size:11px;color:var(--ink-3);font-weight:600}
-  td.ind-cell{color:var(--ink-3)}
-  td.type{width:80px;color:var(--ink-2);font-size:12px;white-space:nowrap}
-  td.go{width:84px;text-align:right}
-  td.go a{font-size:11.5px;font-weight:650;color:var(--accent);white-space:nowrap}
-  td.go a:hover{text-decoration:underline;text-underline-offset:2px}
-  .tblnote{padding:9px 12px;font-size:11px;color:var(--ink-3);border-top:1px solid var(--line-2);background:var(--paper-2)}
+  /* ── PC wide view (사이드 패널 + 업종별 카드 그리드) ── */
+  .layout{display:block}
+  .side-in{min-width:0}
+  #pcgroups{display:none}
+  .pcsec{margin-bottom:22px}
+  .pcsec:last-child{margin-bottom:4px}
+  .pcsec-h{display:flex;align-items:baseline;gap:8px;margin:0 2px 9px}
+  .pcsec-h .t{font-size:14px;font-weight:800;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+  .pcsec-h .n{font-size:11.5px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pcsec-h::after{content:"";flex:1;height:1px;background:var(--line-2);transform:translateY(-2px)}
+  .pcgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .pccard{
+    display:flex;flex-direction:column;gap:5px;min-width:0;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px 12px;
+    transition:border-color .15s,transform .15s,box-shadow .15s;
+  }
+  .pccard:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));transform:translateY(-1px);box-shadow:var(--shadow)}
+  .pc-top{display:flex;align-items:center;gap:6px;min-height:18px}
+  .pc-name{font-size:14px;font-weight:750;letter-spacing:-.03em;line-height:1.4;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+  .pc-sub{font-size:11.5px;color:var(--ink-3);line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pc-foot{margin-top:auto;display:flex;align-items:center;gap:6px;min-width:0}
+  .pc-type{flex:none;font-size:10.5px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border-radius:5px;padding:1px 6px;letter-spacing:-.01em;white-space:nowrap}
+  .pc-go{margin-left:auto;flex:none;font-size:11px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+  .pccard:hover .pc-go{color:var(--accent)}
+  .pcmore{margin:4px 0 0;text-align:center;font-size:11.5px;color:var(--ink-3)}
+  .pcmore-btn{display:block;width:100%;margin-top:8px;padding:9px 10px;border:1px dashed var(--line);border-radius:10px;background:transparent;font-size:12px;font-weight:650;color:var(--ink-2);text-align:center;transition:border-color .15s,color .15s,background .15s}
+  .pcmore-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  .side-cta{display:none}
 
   /* ── cta/footer ── */
   .cta{margin-top:34px;border-radius:18px;padding:28px 24px;background:radial-gradient(130% 140% at 90% 0%,#17406C 0%,#0A2038 48%,#06121F 100%);color:#fff;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
@@ -174,10 +184,39 @@
   .foot .nb{white-space:nowrap}
   .mob-cta{display:none}
 
+  @media (min-width:1240px){
+    .pcgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
   @media (min-width:1024px){
+    .layout{display:grid;grid-template-columns:266px minmax(0,1fr);gap:28px;align-items:start;margin-top:20px}
+    .side{position:sticky;top:calc(var(--topbar) + 16px)}
+    .side-in{max-height:calc(100vh - var(--topbar) - 34px);overflow-y:auto;overscroll-behavior:contain;padding:0 4px 4px 0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+    .side-in::-webkit-scrollbar{width:6px}
+    .side-in::-webkit-scrollbar-track{background:transparent}
+    .side-in::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+    .side-in:hover::-webkit-scrollbar-thumb{background:var(--ink-3)}
+    .controls{position:static;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);-webkit-backdrop-filter:none;backdrop-filter:none;padding:12px;margin:0 0 10px}
+    .tabs{flex-direction:column;overflow:visible;gap:3px;padding-bottom:0}
+    .tab{width:100%;justify-content:space-between;border-radius:9px;padding:9px 11px;font-size:13px}
+    .tab b{order:2;font-size:11.5px}
+    .srow{margin-top:10px;gap:8px;flex-wrap:wrap}
+    .search{flex:1 1 100%;height:36px}
+    .cnt{display:none}
+    .chips{flex-direction:column;overflow:visible;gap:2px;margin-top:10px;padding-bottom:0}
+    .chip{display:flex;align-items:center;justify-content:space-between;width:100%;border-radius:8px;padding:7px 9px;font-size:12px;text-align:left}
+    .chip small{margin-left:auto;padding-left:6px}
+    .note{margin-bottom:0}
+    .side-cta{display:block;margin-top:10px;padding:13px 14px;border-radius:12px;color:#fff;background:linear-gradient(150deg,#0E2A4A 0%,#15365C 60%,#1B4470 100%);box-shadow:0 14px 28px -24px rgba(7,23,42,.9);transition:transform .16s}
+    .side-cta:hover{transform:translateY(-1px)}
+    .side-cta b{display:block;font-size:12.5px;font-weight:750;letter-spacing:-.02em}
+    .side-cta b i{font-style:normal;color:#9DBCFF;margin-left:2px}
+    .side-cta span{display:block;margin-top:4px;font-size:11px;line-height:1.5;color:rgba(243,246,251,.66);word-break:keep-all}
     .cards{display:none}
-    .tblwrap{display:block}
+    #pcgroups{display:block}
     .hero-in{padding:34px 24px 30px}
+    .list-head{padding:0 2px 12px}
+    .list-head h2{font-size:15px}
+    .cta{margin-top:30px}
   }
   @media (max-width:1023px){
     .hero{padding-bottom:2px}
@@ -286,6 +325,9 @@
 </section>
 
 <div class="wrap">
+  <div class="layout">
+  <aside class="side" aria-label="레퍼런스 필터">
+  <div class="side-in">
   <div class="controls">
     <div class="tabs" role="tablist" aria-label="레퍼런스 구분">
       <button class="tab on" role="tab" data-tab="cafe" aria-selected="true">☕ 카페 <b id="cCafe">356</b></button>
@@ -314,7 +356,14 @@
       </ul>
     </div>
   </details>
+  <a class="side-cta" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">
+    <b>무료 기획안 받기 <i>↗</i></b>
+    <span>업종·제품만 알려주시면 맞춤 레퍼런스와 견적을 정리해 드립니다</span>
+  </a>
+  </div>
+  </aside>
 
+  <main class="main">
   <section id="list">
     <div class="list-head">
       <h2 id="listTitle">카페 진행 레퍼런스</h2>
@@ -322,18 +371,12 @@
       <a class="lnk" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">업종별 추가 레퍼런스 요청 →</a>
     </div>
     <p class="gnote" id="gnote" hidden></p>
-    <div class="tblwrap">
-      <div class="tbl-scroll">
-        <table>
-          <thead><tr><th class="n">No</th><th id="colInd">업종</th><th id="colName">브랜드 / 카페</th><th id="colType">글 유형</th><th style="text-align:right">레퍼런스</th></tr></thead>
-          <tbody id="tbody"></tbody>
-        </table>
-      </div>
-      <p class="tblnote" id="tblnote"></p>
-    </div>
+    <div id="pcgroups"></div>
     <div class="cards" id="cards"></div>
     <div id="empty"></div>
   </section>
+  </main>
+  </div>
 
   <section class="cta">
     <div>
@@ -341,7 +384,8 @@
       <p>업종과 제품만 알려주시면 맞춤 레퍼런스와 견적을 정리해 보내 드립니다. 진행 전 무료 원고 샘플 1건도 작성해 드립니다.</p>
     </div>
     <div class="cta-act">
-      <a class="p" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡 상담</a>
+      <a class="p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 기획안 받기 ↗</a>
+      <a class="g" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡 상담</a>
       <a class="g" href="https://tally.so/r/EqWQ7N" target="_blank" rel="noopener">1분 무료 원고 샘플</a>
     </div>
   </section>
@@ -378,7 +422,12 @@ function mark(t, q) {
   return e.replace(re, '<mark>$1</mark>');
 }
 
-const state = {tab: 'cafe', ind: -1, q: ''};
+const state = {tab: 'cafe', ind: -1, q: '', open: new Set()};
+const PREVIEW = 12;
+/* ?tab=cafe|hotdeal|thread — 링크로 바로 해당 탭 열기 */
+const TAB_ALIASES = {cafe: 'cafe', hotdeal: 'hotdeal', hot: 'hotdeal', thread: 'thread', threads: 'thread'};
+const START_TAB = TAB_ALIASES[(new URLSearchParams(location.search).get('tab') || '').toLowerCase()];
+if (START_TAB) state.tab = START_TAB;
 
 /* 카운트 채우기 */
 const totals = {};
@@ -421,31 +470,13 @@ function render() {
 
   $('#listTitle').textContent = S.title;
   $('#listSub').textContent = `${DATA[state.tab].length}개 ${state.tab === 'thread' ? '구분' : '업종'} · ${all.length}건`;
-  $('#colName').textContent = S.nameCol;
-  $('#colInd').textContent = S.indCol;
-  $('#colType').style.display = S.type ? '' : 'none';
   $('#shown').textContent = rows.length;
   $('#unit').textContent = q || state.ind !== -1 ? `/ ${all.length}건` : '건';
-  $('#tblnote').textContent = S.note;
 
-  /* 표 */
   const grouped = state.ind === -1 && !q;
-  let prev = null;
-  $('#tbody').innerHTML = rows.map((r, i) => {
-    const gname = r.group.replace(/^[^\s]+\s/, '');
-    const showBadge = !grouped || r.group !== prev;
-    prev = r.group;
-    return `
-    <tr>
-      <td class="no">${i + 1}</td>
-      <td class="ind-cell">${showBadge ? `<span class="ind">${esc(gname)}</span>` : ''}${r.k ? `<span class="sub">${esc(r.k)}</span>` : ''}</td>
-      <td class="name">${mark(r.n, q)}</td>
-      ${S.type ? `<td class="type">${mark(r.t || '-', q)}</td>` : ''}
-      <td class="go">${r.u ? `<a href="${esc(r.u)}" target="_blank" rel="noopener">원문 보기 ↗</a>` : '-'}</td>
-    </tr>`;
-  }).join('');
+  $('#pcgroups').innerHTML = pcHTML(rows, q, grouped);
 
-  /* 카드 */
+  /* 모바일 카드 */
   $('#cards').innerHTML = rows.map(r => `
     <a class="row" href="${esc(r.u || '#')}" target="_blank" rel="noopener">
       <span class="r-main">
@@ -466,18 +497,78 @@ function render() {
   $('#empty').innerHTML = rows.length ? '' : '<div class="empty"><b>해당하는 레퍼런스가 없습니다.</b><span>업종 칩을 바꾸거나 “치과”, “후기형”처럼 짧게 검색해 보세요.</span></div>';
 }
 
+/* PC 와이드 뷰 — 업종별 섹션 헤더 아래 2~3열 카드 그리드 */
+function pcHTML(rows, q, grouped) {
+  const S = SECTIONS[state.tab];
+  const groups = DATA[state.tab];
+  const card = (r, showInd) => {
+    const gname = r.group.replace(/^[^\s]+\s/, '');
+    const sub = showInd ? [gname, r.k].filter(Boolean).join(' · ') : (r.k || '');
+    return `<a class="pccard" href="${esc(r.u || '#')}" target="_blank" rel="noopener">
+      <span class="pc-top">${S.type && r.t ? `<span class="pc-type">${mark(r.t, q)}</span>` : ''}<span class="pc-go">원문 보기 ↗</span></span>
+      <span class="pc-name">${mark(r.n, q)}</span>
+      ${sub ? `<span class="pc-sub">${esc(sub)}</span>` : ''}
+    </a>`;
+  };
+  if (grouped) {
+    return groups.map((g, gi) => {
+      const rs = rows.filter(r => r.gi === gi);
+      if (!rs.length) return '';
+      const open = state.open.has(gi);
+      const shown = open ? rs : rs.slice(0, PREVIEW);
+      return `<section class="pcsec">
+        <header class="pcsec-h"><span class="t">${esc(g.label)}</span><span class="n">${rs.length}건</span></header>
+        <div class="pcgrid">${shown.map(r => card(r, false)).join('')}</div>
+        ${rs.length > PREVIEW ? `<button class="pcmore-btn" type="button" data-gi="${gi}">${open ? '접기' : `＋ ${rs.length - PREVIEW}건 더 보기`}</button>` : ''}
+        ${g.note ? `<p class="pcmore">${esc(g.note)}</p>` : ''}
+      </section>`;
+    }).join('');
+  }
+  if (!rows.length) return '';
+  const label = state.ind === -1 ? '검색 결과' : groups[state.ind].label;
+  return `<section class="pcsec">
+    <header class="pcsec-h"><span class="t">${esc(label)}</span><span class="n">${rows.length}건</span></header>
+    <div class="pcgrid">${rows.map(r => card(r, state.ind === -1)).join('')}</div>
+    ${state.ind !== -1 && groups[state.ind].note ? `<p class="pcmore">${esc(groups[state.ind].note)}</p>` : ''}
+  </section>`;
+}
+
 /* 탭 */
+function syncTabs() {
+  document.querySelectorAll('.tab').forEach(t => {
+    const on = t.dataset.tab === state.tab;
+    t.classList.toggle('on', on);
+    t.setAttribute('aria-selected', String(on));
+  });
+}
+function syncURL() {
+  try {
+    const u = new URL(location.href);
+    u.searchParams.set('tab', state.tab);
+    history.replaceState(null, '', u.toString());
+  } catch (e) {}
+}
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   state.tab = t.dataset.tab;
   state.ind = -1;
-  document.querySelectorAll('.tab').forEach(x => {
-    const on = x === t;
-    x.classList.toggle('on', on);
-    x.setAttribute('aria-selected', String(on));
-  });
+  state.open = new Set();
+  syncTabs();
+  syncURL();
   renderChips();
   render();
   window.scrollTo({top: 0, behavior: 'auto'});
+});
+
+/* PC 업종 섹션 ‘더 보기’ */
+document.getElementById('pcgroups').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-gi]');
+  if (!btn) return;
+  const gi = Number(btn.dataset.gi);
+  const sec = btn.closest('.pcsec');
+  const top = sec ? sec.getBoundingClientRect().top + window.scrollY - 78 : null;
+  if (state.open.has(gi)) state.open.delete(gi); else state.open.add(gi);
+  render();
+  if (top !== null) window.scrollTo({top: Math.max(0, top), behavior: 'auto'});
 });
 
 /* 검색 */
@@ -496,7 +587,7 @@ if (IS_CLIENT) {
   document.documentElement.classList.add('client');
   document.querySelectorAll('.topnav a[href^="./"]').forEach(a => {
     const h = a.getAttribute('href');
-    if (h.indexOf('client=1') < 0) a.setAttribute('href', h + '?client=1');
+    if (h.indexOf('client=1') < 0) a.setAttribute('href', h + (h.indexOf('?') > -1 ? '&' : '?') + 'client=1');
   });
   $('#clientLink') && $('#clientLink').remove();
 }
@@ -511,6 +602,7 @@ $('#clientLink') && ($('#clientLink').onclick = () => {
   }).catch(() => {});
 });
 
+syncTabs();
 renderChips();
 render();
 </script>
@@ -524,9 +616,12 @@ render();
     var raw = a.getAttribute('href') || '';
     if (raw.indexOf('client=1') > -1) return;
     var hash = raw.indexOf('#') > -1 ? raw.slice(raw.indexOf('#')) : '';
-    var path = raw.split('#')[0].split('?')[0];
+    var base = raw.split('#')[0];
+    var qm = base.indexOf('?');
+    var path = qm > -1 ? base.slice(0, qm) : base;
+    var query = qm > -1 ? base.slice(qm + 1) : '';
     if (!PAGE.test(path)) return;
-    a.setAttribute('href', path + '?client=1' + hash);
+    a.setAttribute('href', path + '?' + (query ? query + '&' : '') + 'client=1' + hash);
   }
   function run() { Array.prototype.forEach.call(document.querySelectorAll('a[href]'), patch); }
   run();
