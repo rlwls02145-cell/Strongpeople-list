@@ -1047,7 +1047,7 @@ function renderChips() {
   const all = document.createElement('button');
   all.type = 'button';
   all.className = 'chip price' + (STATE.band === -1 ? ' on' : '');
-  all.innerHTML = `<span class="lg">전체</span><span class="sm">전체</span><b>${chCount(STATE.ch)}</b>`;
+  all.innerHTML = `<span class="lg">전체</span><span class="sm">전체</span>`;
   all.setAttribute('aria-label', `금액 전체 ${chCount(STATE.ch)}개`);
   all.onclick = () => { STATE.band = -1; renderChips(); renderList(); };
   bdEl.appendChild(all);
