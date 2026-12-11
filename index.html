@@ -1993,5 +1993,28 @@ if (location.protocol.startsWith('http') && !location.hostname.includes('localho
     .catch(() => {});
 }
 </script>
+<script>
+/* 고객용 링크(?client=1) 전파 — 상단 내비·바로가기·하단 메뉴 전체 */
+(function () {
+  var PAGE = /^(?:\.\/)?(?:index|press|cafe|products|sns-products|references)\.html$/;
+  if (new URLSearchParams(location.search).get('client') !== '1') return;
+  document.documentElement.classList.add('client');
+  function patch(a) {
+    var raw = a.getAttribute('href') || '';
+    if (raw.indexOf('client=1') > -1) return;
+    var hash = raw.indexOf('#') > -1 ? raw.slice(raw.indexOf('#')) : '';
+    var path = raw.split('#')[0].split('?')[0];
+    if (!PAGE.test(path)) return;
+    a.setAttribute('href', path + '?client=1' + hash);
+  }
+  function run() { Array.prototype.forEach.call(document.querySelectorAll('a[href]'), patch); }
+  run();
+  document.addEventListener('DOMContentLoaded', run);
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (a) patch(a);
+  }, true);
+})();
+</script>
 </body>
 </html>
