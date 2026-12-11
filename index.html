@@ -1029,7 +1029,9 @@ function renderChips() {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'chip' + (STATE.ch === c.key ? ' on' : '');
-    b.innerHTML = `<span class="lg">${c.label}</span><span class="sm">${c.short}</span><b>${chCount(c.key)}</b>`;
+    const n = chCount(c.key);
+    b.innerHTML = `<span class="lg">${c.label}</span><span class="sm">${c.short}</span><b>${n}</b>`;
+    b.setAttribute('aria-label', `${c.label} ${n}개`);
     b.onclick = () => {
       STATE.ch = c.key;
       STATE.band = -1;
@@ -1044,6 +1046,7 @@ function renderChips() {
   all.type = 'button';
   all.className = 'chip price' + (STATE.band === -1 ? ' on' : '');
   all.innerHTML = `<span class="lg">전체</span><span class="sm">전체</span><b>${chCount(STATE.ch)}</b>`;
+  all.setAttribute('aria-label', `금액 전체 ${chCount(STATE.ch)}개`);
   all.onclick = () => { STATE.band = -1; renderChips(); renderList(); };
   bdEl.appendChild(all);
 
@@ -1053,6 +1056,7 @@ function renderChips() {
     b.type = 'button';
     b.className = 'chip price' + (STATE.band === i ? ' on' : '');
     b.innerHTML = `<span class="lg">${band.label}</span><span class="sm">${band.short}</span><b>${n}</b>`;
+    b.setAttribute('aria-label', `${band.label} ${n}개`);
     if (!n) b.disabled = true;
     b.onclick = () => {
       STATE.band = STATE.band === i ? -1 : i;
