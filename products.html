@@ -393,6 +393,7 @@
   .sheet-root.open .sheet-bg{opacity:1}
   .sheet{position:absolute;top:0;right:0;height:100%;width:min(620px,100%);background:var(--paper);border-left:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .34s cubic-bezier(.32,.72,0,1);box-shadow:-30px 0 60px -30px rgba(0,0,0,.4)}
   .sheet-root.open .sheet{transform:none}
+  .sheet:focus{outline:none}
   .sheet-top{display:flex;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid var(--line);flex:none}
   .sheet-cat{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase}
   .sheet-close{margin-left:auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--paper-2);color:var(--ink-2);font-size:14px;transition:background .18s,color .18s}
@@ -966,7 +967,7 @@
 <!-- ── 상세 시트 ────────────────────────────────────── -->
 <div class="sheet-root" id="sheetRoot" inert>
   <div class="sheet-bg" data-close></div>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
     <div class="sheet-top">
       <span class="sheet-cat" id="sheetCat"></span>
       <button class="sheet-close" type="button" data-close aria-label="상세 닫기">✕</button>
@@ -2571,7 +2572,7 @@ function buildSheet(p){
       const id = 'ds-t' + i;
       chips.push([id, meta.chip]);
       body += '<section class="ds-sec type" id="' + id + '">'
-        + '<header class="ds-head"><span class="ds-no">' + esc(meta.no) + '</span><h4>' + esc(meta.title) + '</h4></header>'
+        + '<header class="ds-head">' + (meta.no && meta.no !== meta.title ? '<span class="ds-no">' + esc(meta.no) + '</span>' : '') + '<h4>' + esc(meta.title) + '</h4></header>'
         + ((ctx.refs && ctx.refs[t.title]) ? secrefHTML(ctx.refs[t.title]) : '')
         + tableHTML(t)
         + (t.note ? '<p class="tnote">' + esc(t.note) + '</p>' : '')
@@ -2662,7 +2663,7 @@ function openSheet(id){
   root.classList.add('open');
   document.body.classList.add('locked');
   $('#sheetScroll').scrollTop = 0;
-  setTimeout(() => $('.sheet-close').focus(), 60);
+  setTimeout(() => $('.sheet').focus(), 60);
 }
 function closeSheet(){
   root.classList.remove('open');
@@ -2670,6 +2671,17 @@ function closeSheet(){
   document.body.classList.remove('locked');
   if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
+
+$('#sheetScroll').addEventListener('scroll', () => {
+  if (!root.classList.contains('open')) return;
+  const sc = $('#sheetScroll'), y = sc.getBoundingClientRect().top + $('#sheetChips').offsetHeight + 14;
+  let cur = null;
+  $$('#sheetChips .jchip').forEach(b => {
+    const el = document.getElementById(b.dataset.target);
+    if (el && el.getBoundingClientRect().top <= y) cur = b;
+  });
+  if (cur) $$('#sheetChips .jchip').forEach(b => b.classList.toggle('on', b === cur));
+}, { passive: true });
 
 $('#sheetChips').addEventListener('click', e => {
   const b = e.target.closest('.jchip');
