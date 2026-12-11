@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>핫딜 · 커뮤니티 채널 단가표 | (주)강한사람들</title>
-<meta name="description" content="카페 핫딜 49곳 · 커뮤니티 핫딜 81곳 · 커뮤니티 일반배포 39곳, 총 169개 채널을 실제 단가 그대로. 채널과 금액대 버튼 두 번으로 골라 담고 견적까지 바로 확인하세요.">
+<meta name="description" content="유명한 곳만 되는 게 아닙니다. 네이버 카페 핫딜 49곳 + 커뮤니티 120곳, 169개 채널을 한 번에 돌립니다. 등급표는 빼고 실제 단가만. 금액대만 누르면 오늘 올릴 수 있는 곳이 남습니다.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="핫딜 · 커뮤니티 채널 단가표 | (주)강한사람들">
-<meta property="og:description" content="169개 핫딜 채널, 등급 대신 실제 단가로. 두 번 눌러 고르고 견적서까지.">
+<meta property="og:description" content="핫딜 169곳, 등급표는 뺐습니다. 네이버 카페 49 · 커뮤니티 120을 한 번에. 금액대만 누르면 끝.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -205,10 +205,50 @@
   .listhead .cnt{font-size:12.5px;color:var(--ink-2);font-weight:600}
   .listhead .cnt b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
   .listhead .hint{font-size:11.5px;color:var(--ink-3)}
+  .cols{min-width:0}
   .list{
     background:var(--card);border:1px solid var(--line);border-radius:16px;
     overflow:hidden;box-shadow:var(--shadow);
   }
+
+  /* ── PC 3단 와이드 뷰 ─────────────────────────── */
+  .colcard{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    overflow:hidden;box-shadow:var(--shadow);min-width:0;
+    display:flex;flex-direction:column;
+  }
+  .colhead{
+    display:flex;align-items:center;gap:8px;padding:10px 13px;
+    background:var(--paper-2);border-bottom:1px solid var(--line);
+  }
+  .colhead .ct{
+    font-size:13px;font-weight:800;letter-spacing:-.03em;color:var(--ink);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+  }
+  .colhead .cn{
+    margin-left:auto;flex:none;font-family:var(--mono);font-size:10.5px;font-weight:700;
+    color:var(--ink-2);background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:1px 8px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+  }
+  .colhead .cn b{color:var(--ink);font-weight:800}
+  .colcard > .list{border:0;border-radius:0;box-shadow:none;background:transparent;overflow:visible}
+  .col-empty{padding:26px 14px;text-align:center;font-size:12px;color:var(--ink-3);line-height:1.6}
+  .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+  .cols3 .row{
+    grid-template-columns:72px minmax(0,1fr) auto;
+    grid-template-areas:"p n a" "p m a";row-gap:0;column-gap:8px;padding:9px 12px;
+  }
+  .cols3 .pcell{align-self:center}
+  .cols3 .price{font-size:13px;padding:4px 6px;border-radius:8px;letter-spacing:-.05em}
+  .cols3 .price .u{font-size:9.5px}
+  .cols3 .nm{display:block;font-size:13.5px;line-height:1.36;letter-spacing:-.03em}
+  .cols3 .mcell{
+    margin-top:2px;text-align:left;font-size:10.8px;line-height:1.45;
+    white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;
+  }
+  .cols3 .add{font-size:11.5px;padding:6px 10px}
+  .cols3 .qty button{width:23px;height:26px;font-size:12px}
+  .cols3 .qty span{font-size:11px;padding:0 2px}
   .lhead{
     display:grid;grid-template-columns:124px minmax(0,1fr) minmax(0,300px) 92px;
     gap:12px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--line);
@@ -474,13 +514,13 @@
     <div class="hero-flex">
       <div>
         <p class="eyebrow"><i></i>카페 핫딜 · 커뮤니티 채널 단가표</p>
-        <h1>핫딜 채널 <em>169곳</em>,<br>금액 그대로 고르세요.</h1>
-        <p class="hero-lede">등급 대신 실제 단가로 정리했습니다. 채널과 금액대 버튼을 누르면 바로 추려지고, 담은 만큼 하단에서 합계와 견적서까지 이어집니다. 표기 단가는 VAT 별도입니다.</p>
+        <h1>핫딜 169곳,<br><em>가격만 남겼습니다.</em></h1>
+        <p class="hero-lede">유명한 곳만 되는 게 아닙니다. 네이버 카페 49곳, 커뮤니티 120곳. 169곳을 한 번에 돌립니다. 금액대랑 채널만 누르면 오늘 올릴 수 있는 곳이 남습니다. 표기 단가는 VAT 별도.</p>
       </div>
       <div class="hero-facts">
-        <div><b>169</b><span>총 채널</span></div>
-        <div><b>29,000<span class="u">원</span></b><span>최저 단가</span></div>
-        <div><b>260,000<span class="u">원</span></b><span>최고 단가</span></div>
+        <div><b>169</b><span>전체 진행 채널</span></div>
+        <div><b>49</b><span>네이버 카페 핫딜</span></div>
+        <div><b>120</b><span>커뮤니티 핫딜·배포</span></div>
       </div>
     </div>
   </div>
@@ -489,7 +529,7 @@
 <main class="shell">
   <div class="tools">
     <div class="sbox">
-      <input id="q" type="search" placeholder="채널명 · 게시판 검색" autocomplete="off" aria-label="채널 검색">
+      <input id="q" type="search" placeholder="채널 이름으로 검색" autocomplete="off" aria-label="채널 검색">
       <button class="clr" id="qclr" type="button" aria-label="검색어 지우기">✕</button>
     </div>
     <select class="sortsel" id="sort" aria-label="정렬">
@@ -513,8 +553,8 @@
   <a class="refbanner" href="./references.html">
     <span class="rb-tag">REFERENCE</span>
     <span class="rb-main">
-      <b>실제 핫딜·카페 레퍼런스 보기 <i>↗</i></b>
-      <span>실제 발행 사례 480건+ 바로 확인 · 조회·댓글 반응까지 원문 그대로</span>
+      <b>레퍼런스부터 보고 고르세요 <i>↗</i></b>
+      <span>카페·커뮤니티에 실제로 올라간 글 480건 · 조회·댓글까지 원문 그대로</span>
     </span>
     <span class="rb-go">바로가기</span>
   </a>
@@ -522,9 +562,9 @@
   <section id="list">
     <div class="listhead">
       <span class="cnt" id="cnt">불러오는 중…</span>
-      <span class="hint">＋ 담기로 합계·견적서 확인</span>
+      <span class="hint">＋ 담으면 아래에 합계가 잡힙니다</span>
     </div>
-    <div class="list" id="rows"></div>
+    <div class="cols" id="rows"></div>
   </section>
 
   <section class="infos" aria-label="이용 안내">
@@ -532,10 +572,10 @@
       <summary>진행 절차</summary>
       <div class="body">
         <ol class="steps">
-          <li>채널을 골라 ‘＋ 담기’로 합계를 확인합니다.</li>
-          <li>하단 ‘견적 복사’로 문구를 복사해 카톡 상담으로 보내 주세요.</li>
-          <li>원고·이미지와 발행 일정을 확정합니다. (영업일 1~2일)</li>
-          <li>발행 후 게시 URL을 전달드리고, 24시간 게시 확인으로 마무리됩니다.</li>
+          <li>마음에 드는 채널에 ‘＋ 담기’. 아래에 합계가 바로 잡힙니다.</li>
+          <li>‘견적 복사’를 눌러 카톡 상담에 붙여넣어 주세요.</li>
+          <li>원고·이미지랑 발행 일정을 정합니다. 영업일 1~2일이면 충분합니다.</li>
+          <li>발행 후 게시 URL을 보내드리고, 24시간 뒤 게시 여부까지 확인해 드립니다.</li>
         </ol>
       </div>
     </details>
@@ -639,7 +679,7 @@
       </div>
     </div>
     <div id="paneText" style="display:none">
-      <p class="mhint">아래 문구를 복사해 카톡 상담으로 보내 주세요.</p>
+      <p class="mhint">복사해서 카톡 상담에 붙여넣으시면 됩니다.</p>
       <div class="qtext" id="qtext"></div>
     </div>
   </div>
@@ -1003,6 +1043,11 @@ const TAB_ALIASES = {
 let STATE = { ch: 'all', band: -1, q: '', sort: 'price_asc' };
 let ROWS = [];
 
+/* PC(≥1024px)에서만 3단 와이드 뷰 — 모바일은 지금의 1열 리스트 그대로 */
+const SECTIONS = ['cafe_hotdeal', 'comm_hotdeal', 'comm_general'];
+const mqPC = window.matchMedia('(min-width: 1024px)');
+let WIDE3 = mqPC.matches;
+
 function buildRows() {
   ROWS = [];
   ['cafe_hotdeal', 'comm_hotdeal', 'comm_general'].forEach(k => {
@@ -1096,38 +1141,55 @@ function renderList() {
   const rows = filtered();
   const sel = selMap();
   const box = document.getElementById('rows');
+  const wide3 = WIDE3 && STATE.ch === 'all';
+  box.classList.toggle('cols3', wide3);
 
-  if (!rows.length) {
-    box.innerHTML = '<div class="empty">조건에 맞는 채널이 없습니다. 채널·금액대 버튼을 다시 눌러 보세요.</div>';
+  if (wide3) {
+    box.innerHTML = SECTIONS.map(k => {
+      const rs = rows.filter(r => r.tab === k);
+      const body = rs.length
+        ? rs.map(r => rowHtml(r, sel, true)).join('')
+        : '<div class="col-empty">이 조건엔 없습니다.<br>금액대를 한 칸 넓혀 보세요.</div>';
+      return `<section class="colcard" aria-label="${SECTION_TITLE[k]}">
+        <div class="colhead"><h3 class="ct">${SECTION_TITLE[k]}</h3><span class="cn"><b>${rs.length}</b>곳</span></div>
+        <div class="list">${body}</div>
+      </section>`;
+    }).join('');
+  } else if (!rows.length) {
+    box.innerHTML = '<div class="list"><div class="empty">이 조합엔 채널이 없습니다. 금액대를 한 칸 넓혀 보세요.</div></div>';
   } else {
-    const showCat = STATE.ch === 'all';
-    const html = rows.map(r => {
-      const key = r.tab + ':' + r.no;
-      const qty = sel[key] || 0;
-      const nameHtml = r.url
-        ? `<a class="nm" href="${r.url}" target="_blank" rel="noopener">${esc(r.name)}<i>↗</i></a>`
-        : `<span class="nm">${esc(r.name)}</span>`;
-      const subParts = [];
-      if (showCat) subParts.push(`<span class="cat">${SRC_LABEL[r.tab]}</span>`);
-      if (r.board) subParts.push(`<span class="bd">${esc(r.board)}</span>`);
-      if (r.members) subParts.push(`<span class="mb">회원 ${esc(r.members)}</span>`);
-      const meta = subParts.length ? subParts.join('') : '-';
-      const act = qty
-        ? `<span class="qty"><button type="button" data-act="minus" data-key="${key}" aria-label="빼기">−</button><span>${qty}</span><button type="button" data-act="plus" data-key="${key}" aria-label="더하기">＋</button></span>`
-        : `<button class="add" type="button" data-act="add" data-key="${key}">＋ 담기</button>`;
-      return `<div class="row${qty ? ' sel' : ''}" data-key="${key}">
+    box.innerHTML = `<div class="list"><div class="lhead"><span>금액</span><span>채널명</span><span>게시판 · 회원</span><span>선택</span></div>${rows.map(r => rowHtml(r, sel, false)).join('')}</div>`;
+  }
+
+  const total = chCount(STATE.ch);
+  const scope = STATE.ch === 'all' ? `전체 ${ROWS.length}곳` : `${SECTION_TITLE[STATE.ch]} ${total}곳`;
+  document.getElementById('cnt').innerHTML = rows.length === total
+    ? `${scope} 전부 보는 중`
+    : `${scope} 중 <b>${rows.length}</b>곳`;
+  updateBar();
+}
+
+/* 행 하나 — 3단 좁은 열(compact)과 1열 와이드에서 같은 마크업 공유 */
+function rowHtml(r, sel, compact) {
+  const key = r.tab + ':' + r.no;
+  const qty = sel[key] || 0;
+  const nameHtml = r.url
+    ? `<a class="nm" href="${r.url}" target="_blank" rel="noopener">${esc(r.name)}<i>↗</i></a>`
+    : `<span class="nm">${esc(r.name)}</span>`;
+  const subParts = [];
+  if (!compact && STATE.ch === 'all') subParts.push(`<span class="cat">${SRC_LABEL[r.tab]}</span>`);
+  if (r.board) subParts.push(`<span class="bd">${esc(r.board)}</span>`);
+  if (r.members) subParts.push(`<span class="mb">회원 ${esc(r.members)}</span>`);
+  const meta = subParts.length ? subParts.join('') : '-';
+  const act = qty
+    ? `<span class="qty"><button type="button" data-act="minus" data-key="${key}" aria-label="빼기">−</button><span>${qty}</span><button type="button" data-act="plus" data-key="${key}" aria-label="더하기">＋</button></span>`
+    : `<button class="add" type="button" data-act="add" data-key="${key}">＋ 담기</button>`;
+  return `<div class="row${qty ? ' sel' : ''}" data-key="${key}">
         <div class="pcell"><span class="price">${Number(r.price).toLocaleString('ko-KR')}<span class="u">원</span></span></div>
         <div class="ncell">${nameHtml}</div>
         <div class="mcell">${meta}</div>
         <div class="acell">${act}</div>
       </div>`;
-    }).join('');
-    box.innerHTML = `<div class="lhead"><span>금액</span><span>채널명</span><span>게시판 · 회원</span><span>선택</span></div>` + html;
-  }
-
-  const total = chCount(STATE.ch);
-  document.getElementById('cnt').innerHTML = `<b>${rows.length}</b>개 표시 · ${STATE.ch === 'all' ? '전체' : SECTION_TITLE[STATE.ch]} ${total}개`;
-  updateBar();
 }
 
 function esc(s) {
@@ -1261,11 +1323,13 @@ document.getElementById('sort').onchange = e => { STATE.sort = e.target.value; r
 /* 최초 상태 */
 const urlCh = TAB_ALIASES[new URLSearchParams(location.search).get('tab')];
 if (urlCh) STATE.ch = urlCh;
-if (window.innerWidth < 600) qInput.placeholder = '채널 · 게시판 검색';
+if (window.innerWidth < 600) qInput.placeholder = '채널 이름 검색';
 
 buildRows();
 renderChips();
 renderList();
+/* 창 폭이 PC 경계(1024px)를 넘나들면 3단 ⇄ 1열을 다시 그림 */
+mqPC.addEventListener('change', e => { WIDE3 = e.matches; renderList(); });
 window.addEventListener('storage', e => { if (e.key === SQ_KEY) { renderList(); } });
 
 /* 최신 data.json 반영 (실패해도 내장 데이터로 동작) */
