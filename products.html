@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>마케팅 상품 안내 | (주)강한사람들</title>
-<meta name="description" content="카페 후기 1건 13,000원부터. 맘카페·블로그·지식인·상위노출·당근·스레드·인스타·언론까지 — (주)강한사람들 5개 분야 23개 마케팅 상품을 목적별로 안내합니다.">
+<meta name="description" content="카페 후기 1건 13,000원부터. 맘카페·블로그·지식인·상위노출·당근·스레드·인스타·언론까지 — (주)강한사람들 주력 10개 상품의 시작 단가를 한 표로, 5개 분야 23개 상품을 분야별로 안내합니다.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="마케팅 상품 안내 | (주)강한사람들">
-<meta property="og:description" content="후기 1건 13,000원부터. 목적만 고르면 필요한 구성과 가격을 바로 보여 드립니다.">
+<meta property="og:description" content="후기 1건 13,000원부터. 주력 상품 가격표를 먼저, 5개 분야 23개 상품을 한눈에.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -602,16 +602,208 @@
     .qprices b{font-size:10.8px}
     .qprices i{font-size:9.5px}
   }
+
+  /* ═════ v5 — 주력 가격표 최상단 · 콤팩트 밀도 · 분야/세부 구분 ═════ */
+  .hero{padding-top:clamp(32px,3.6vw,54px)}
+  .hero h1{font-size:clamp(29px,3.7vw,50px)}
+  .hero-lede{margin-top:20px}
+  .hero-actions{margin-top:26px}
+  .hero-foot{margin-top:clamp(20px,2.6vw,30px);padding:14px 0 16px}
+  .sec-head .kicker{margin-bottom:12px}
+  .pricelist{margin-top:16px}
+  .hero-facts .fact b{font-size:clamp(21px,2.1vw,27px)}
+  .hero-facts .fact b em{font-size:.46em;opacity:.7;margin-left:0}
+  .sec{padding-top:clamp(44px,5vw,72px)}
+  .sec-lede{margin-top:12px}
+  .kicker{margin-bottom:14px}
+  .cat-sec{padding-top:clamp(34px,4vw,52px)}
+
+  /* 01 가격표 */
+  .price-sec{padding-top:clamp(26px,3vw,38px)}
+  .pricelist{margin-top:20px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+  .phead{display:grid;grid-template-columns:76px minmax(0,1fr) 142px 46px 62px;gap:12px;align-items:center;padding:9px 16px;background:var(--paper-2);border-bottom:1px solid var(--line);font-family:var(--serif);font-size:10px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase}
+  .phead .r{text-align:right}
+  .prow{display:grid;grid-template-columns:76px minmax(0,1fr) 142px 46px 62px;gap:12px;align-items:center;width:100%;padding:10px 16px;border-bottom:1px solid var(--line-2);text-align:left;transition:background .16s}
+  .prow:last-child{border-bottom:0}
+  .prow:hover,.prow:focus-visible{background:var(--paper-2)}
+  .prow:hover .pname{color:var(--accent-ink)}
+  .prow:hover .pgo i{transform:translateX(3px)}
+  .pgroup{justify-self:start;font-size:10.5px;font-weight:700;color:var(--ink-2);background:var(--paper-2);border:1px solid var(--line-2);border-radius:5px;padding:3px 7px;white-space:nowrap}
+  .prow:hover .pgroup{background:var(--card)}
+  .pmain{display:flex;align-items:baseline;gap:10px;min-width:0}
+  .pname{font-size:15px;font-weight:750;letter-spacing:-.035em;color:var(--ink);white-space:nowrap;transition:color .16s}
+  .ptag{min-width:0;font-size:12.5px;color:var(--ink-3);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pval{text-align:right;font-size:14.5px;font-weight:800;letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pgo{display:flex;align-items:center;justify-content:flex-end;gap:3px;font-size:11.5px;font-weight:650;color:var(--ink-3);white-space:nowrap}
+  .pgo i{font-style:normal;transition:transform .18s}
+  .price-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-top:12px}
+  .price-foot p{font-size:11.5px;color:var(--ink-3);line-height:1.5}
+  .price-more{display:flex;flex-wrap:wrap;gap:7px}
+  .price-more a{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:12px;font-weight:650;color:var(--ink-2);transition:border-color .16s,color .16s,background .16s}
+  .price-more a:hover{border-color:var(--ink-3);color:var(--ink);background:var(--paper-2)}
+  .price-more b{color:var(--accent);font-weight:750}
+
+  /* 02 분야별 */
+  .catalog{padding-top:clamp(44px,5vw,72px);scroll-margin-top:calc(var(--topbar) + 24px)}
+  .searchwrap{margin-top:20px}
+  .fieldnav{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px}
+  .fn-lbl{font-family:var(--serif);font-size:10px;letter-spacing:.16em;color:var(--ink-3);margin-right:6px;text-transform:uppercase}
+  .fieldnav a{font-size:12px;font-weight:600;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card);transition:border-color .16s,color .16s}
+  .fieldnav a:hover{border-color:var(--ink-3);color:var(--ink)}
+  .is-searching .fieldnav{display:none}
+  .cat-head{padding-bottom:18px;margin-bottom:20px}
+  .cat-line{margin-bottom:9px}
+  .cards{gap:12px}
+  .card{padding:17px 17px 14px;border-radius:14px}
+  .card-top{gap:8px}
+  .card-tag{margin-top:7px;font-size:13px}
+  .card-lead{margin-top:5px;font-size:12.5px;line-height:1.55}
+  .card-meta{margin-top:9px;font-size:11px}
+  .card-meta + .card-more{margin-top:12px}
+  .card-more{margin-top:12px;padding-top:10px;font-size:11px}
+
+  /* 03 그 외 세부 상품 */
+  .pricelist.small .prow{padding:9px 16px}
+  .pricelist.small .pname{font-size:14px}
+  .pricelist.small .ptag{font-size:12px}
+  .pricelist.small .pval{font-size:13.5px}
+  .extra-sec{margin-top:clamp(26px,3vw,40px);padding-top:clamp(40px,4.6vw,62px);border-top:1px solid var(--line)}
+  .extra-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-top:14px;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;background:var(--paper-2)}
+  .extra-foot p{font-size:12.5px;color:var(--ink-2);line-height:1.5}
+  .extra-foot b{font-weight:700;color:var(--ink)}
+  .extra-foot a{flex:none;padding:9px 15px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:12.5px;font-weight:650;transition:background .16s}
+  .extra-foot a:hover{background:var(--accent)}
+
+  /* 05 진행 안내 */
+  .subsec{margin-top:clamp(38px,4.6vw,58px);padding-top:clamp(28px,3.4vw,44px);border-top:1px solid var(--line)}
+  .subsec-head h3{font-size:clamp(19px,1.9vw,23px);font-weight:800;letter-spacing:-.04em;line-height:1.32}
+  .policy-grid{margin-top:22px}
+  .steps{margin-top:28px}
+
+  /* 고객용 배지 */
+  .client-badge{display:none;align-items:center;height:19px;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-size:9.5px;font-weight:700;letter-spacing:0;vertical-align:4px;margin-left:6px}
+  html.client .client-badge{display:inline-flex}
+
+  /* 모바일 페이지 전환 */
+  .mobnav{display:none}
+  @media (max-width:767px){
+    .mobnav{display:block;position:sticky;top:var(--topbar);z-index:75;background:color-mix(in srgb,var(--paper) 96%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .mobnav-in{display:flex;gap:5px;overflow-x:auto;padding:7px 12px;scrollbar-width:none}
+    .mobnav-in::-webkit-scrollbar{display:none}
+    .mobnav a{flex:none;font-size:11px;font-weight:600;color:var(--ink-2);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 10px;white-space:nowrap;letter-spacing:-.02em}
+    .mobnav a.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+    .mobnav a.k{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink);font-weight:700}
+    .chapbar{top:calc(var(--topbar) + 47px)}
+    .sec,.cat-sec,.catalog{scroll-margin-top:calc(var(--topbar) + 110px)}
+  }
+
+  /* 담기 */
+  .pick{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:2px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:11.5px;font-weight:650;color:var(--ink-2);letter-spacing:-.02em;white-space:nowrap;transition:border-color .16s,color .16s,background .16s}
+  .pick:hover{border-color:var(--accent);color:var(--accent)}
+  .pick[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .prow > .pick{justify-self:end}
+  .card-act{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line-2)}
+  .card-act .card-more{margin:0;padding:0;border:0}
+  .card-act .pick{padding:5px 9px;font-size:11px}
+
+  /* 담기 바 */
+  .pickbar{position:fixed;left:0;right:0;bottom:0;z-index:95;background:color-mix(in srgb,var(--paper) 96%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -14px 30px -26px rgba(12,26,43,.5)}
+  .pickbar[hidden]{display:none}
+  .pickbar-in{max-width:var(--wrap);margin:0 auto;padding:10px clamp(16px,4vw,40px) calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px}
+  .pb-chips{display:flex;gap:5px;overflow-x:auto;flex:1;min-width:0;padding-bottom:0;scrollbar-width:none}
+  .pb-chips::-webkit-scrollbar{display:none}
+  .pb-chip{flex:none;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:11px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+  .pb-chip i{font-style:normal;font-size:9.5px;color:var(--ink-3)}
+  .pb-chip:hover{border-color:var(--ink-3);color:var(--ink)}
+  .pb-act{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
+  .pb-n{font-size:12.5px;font-weight:750;letter-spacing:-.02em;margin-right:auto}
+  .pb-n span{color:var(--accent)}
+  .pb-btn{padding:9px 15px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+  .pb-copy{background:var(--ink);color:var(--paper)}
+  .pb-copy:hover{background:var(--accent)}
+  .pb-kakao{background:var(--accent-soft);color:var(--accent-ink)}
+  .pb-kakao:hover{background:var(--accent);color:#fff}
+  .pb-clear{font-size:11.5px;color:var(--ink-3);text-decoration:underline;text-underline-offset:3px}
+  .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);z-index:130;opacity:0;pointer-events:none;background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:999px;font-size:12.5px;font-weight:600;transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px);text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:767px){
+    .pickbar{bottom:0;box-shadow:none;border-top:1px solid var(--line)}
+    .pickbar-in{padding:9px 14px calc(9px + env(safe-area-inset-bottom));flex-wrap:wrap;gap:8px}
+    .pb-chips{flex:1 0 100%;order:1}
+    .pb-act{flex:1 0 100%;order:2;margin-left:0;gap:6px}
+    body.has-pick .mob-cta{display:none}
+    .pb-btn{padding:8px 12px;font-size:12px}
+    .toast{bottom:150px;font-size:12px;padding:10px 15px}
+    .card .pick{grid-row:1;grid-column:3;align-self:center;justify-self:end}
+    .card-act{display:contents}
+    .card-more{display:none}
+    .sheet-foot{grid-template-columns:auto auto minmax(0,1fr)}
+    .sheet-foot .btn{padding:12px 8px;font-size:12px}
+  }
+
+  /* 상세 시트 — 상품별 차이 */
+  .sheet-foot{grid-template-columns:auto auto minmax(0,1fr)}
+  .sheet-diff{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);padding:13px 15px}
+  .sheet-diff h4{font-family:var(--serif);font-size:10px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase;margin-bottom:8px}
+  .sheet-diff dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:5px 10px;font-size:12.5px;line-height:1.55}
+  .sheet-diff dt{color:var(--ink-3);font-weight:650}
+  .sheet-diff dd{color:var(--ink-2)}
+
+  @media (max-width:1180px){
+    .phead,.prow{grid-template-columns:62px minmax(0,1fr) 128px 40px 58px;gap:8px}
+    .pmain{gap:8px}
+    .ptag{font-size:12px}
+  }
+  @media (max-width:900px){
+    .phead{display:none}
+    .prow{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"name val pick" "tag tag tag";gap:1px 8px;align-items:baseline;padding:11px 13px}
+    .pmain{display:contents}
+    .pname{grid-area:name;font-size:14.5px}
+    .ptag{grid-area:tag;font-size:12px;white-space:normal;overflow:visible;margin-top:1px}
+    .pval{grid-area:val;font-size:14px}
+    .prow > .pick{grid-area:pick;align-self:center;justify-self:end;padding:5px 9px;font-size:11px}
+    .pgroup,.pgo{display:none}
+    .pval::after{content:" ›";color:var(--ink-3);font-weight:600}
+    .pricelist.small .prow{padding:10px 13px}
+  }
+  @media (max-width:767px){
+    .price-sec{padding-top:26px}
+    .pricelist{margin-top:16px;border-radius:12px}
+    .price-foot{flex-direction:column;align-items:flex-start;gap:8px}
+    .catalog{padding-top:40px}
+    .searchwrap{margin-top:16px}
+    .fieldnav{gap:5px}
+    .fieldnav a{font-size:11.5px;padding:5px 10px}
+    .fn-lbl{display:none}
+    .cards{gap:0;border-top:1px solid var(--line)}
+    .card{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;padding:12px 2px 11px;border:0;border-bottom:1px solid var(--line-2);border-radius:0;background:none;box-shadow:none}
+    .card:hover{transform:none;box-shadow:none;background:var(--paper-2)}
+    .card::after{display:none}
+    .card-top{display:contents}
+    .card-name{font-size:14.5px}
+    .card-price{font-size:13px}
+    .card-tag{grid-column:1/-1;margin-top:3px;font-size:12.5px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+    .card-lead{display:none}
+    .card-meta{grid-column:1/-1;margin-top:5px;font-size:10.5px}
+    .card-more{display:none}
+    .card-consult{padding:16px 14px;border-radius:12px;margin-top:10px}
+    .cat-sec{padding-top:32px}
+    .cat-head{padding-bottom:14px;margin-bottom:14px}
+    .extra-foot{padding:12px 14px}
+    .extra-foot a{width:100%;text-align:center}
+    .steps{margin-top:22px}
+    .subsec{margin-top:34px;padding-top:26px}
+  }
 </style>
 </head>
 <body>
-<a class="skip" href="#catalog">본문으로 바로가기</a>
+<a class="skip" href="#price">본문으로 바로가기</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="./products.html" aria-label="강한사람들 마케팅 상품 안내">
-      <b>강한사람들</b>
+      <b>강한사람들<span class="client-badge">고객용</span></b>
       <span>MARKETING CATALOGUE</span>
     </a>
     <nav class="topnav" aria-label="페이지 이동">
@@ -626,16 +818,25 @@
   </div>
 </header>
 
+<nav class="mobnav" aria-label="페이지 이동">
+  <div class="mobnav-in">
+    <a href="./index.html">핫딜·커뮤니티</a>
+    <a href="./press.html">언론사</a>
+    <a href="./cafe.html">카페 총정리</a>
+    <a href="./products.html" class="on" aria-current="page">전체상품</a>
+    <a href="./sns-products.html">SNS 상품</a>
+    <a href="./references.html">레퍼런스</a>
+    <a class="k" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡</a>
+  </div>
+</nav>
+
 <nav class="chapbar" id="chapbar" aria-label="챕터 이동">
   <div class="chapbar-in">
-    <a href="#goals" class="on"><b>01</b>목적별 추천</a>
-    <a href="#cat-nc"><b>02</b>네이버·커뮤니티</a>
-    <a href="#cat-blog"><b>03</b>블로그·지식인</a>
-    <a href="#cat-rank"><b>04</b>상위노출</a>
-    <a href="#cat-sns"><b>05</b>SNS</a>
-    <a href="#cat-etc"><b>06</b>언론·평판</a>
-    <a href="#process"><b>07</b>프로세스</a>
-    <a href="#policy"><b>08</b>공통 기준</a>
+    <a href="#price" class="on"><b>01</b>메인 가격표</a>
+    <a href="#catalog"><b>02</b>분야별 상품</a>
+    <a href="#cat-extra"><b>03</b>그 외 상품</a>
+    <a href="#goals"><b>04</b>패키지</a>
+    <a href="#process"><b>05</b>진행 안내</a>
   </div>
 </nav>
 
@@ -653,7 +854,7 @@
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
-            <a class="btn btn-ghost" href="#goals">목적별 추천 보기</a>
+            <a class="btn btn-ghost" href="#price">상품별 가격 보기</a>
           </div>
           <div class="hero-tables">
             <span class="lbl">단가표</span>
@@ -662,16 +863,18 @@
             <a href="./cafe.html">카페 총정리 <i>↗</i></a>
           </div>
         </div>
-        <aside class="hero-facts" aria-label="강한사람들 주요 지표">
-          <div class="fact"><b>23</b><span>마케팅 상품</span></div>
-          <div class="fact"><b>5</b><span>핵심 서비스 분야</span></div>
-          <div class="fact"><b>116</b><span>제휴 언론 매체</span></div>
-          <div class="fact"><b>4,418</b><span>크몽 누적 거래</span></div>
+        <aside class="hero-facts" aria-label="주력 상품 시작가">
+          <div class="fact"><b>13,000<em>원~</em></b><span>카페 후기 1건</span></div>
+          <div class="fact"><b>35,000<em>원</em></b><span>블로그 체험단 1건</span></div>
+          <div class="fact"><b>200,000<em>원~</em></b><span>카페 상위노출 1키워드</span></div>
+          <div class="fact"><b>74,000<em>원~</em></b><span>언론 기사 1건</span></div>
         </aside>
       </div>
       <div class="hero-foot">
         <span>크몽 평점 <b>4.8</b> (리뷰 1,070건)</span>
         <span>고객 만족도 <b>98%</b></span>
+        <span>상품 <b>23개</b> · 제3자 언론 <b>116곳</b></span>
+        <span>크몽 누적 거래 <b>4,418건</b></span>
         <span>전 상품 <b>세금계산서 발행</b></span>
         <span>표기 단가는 <b>VAT 별도</b></span>
       </div>
@@ -683,14 +886,11 @@
     <aside class="toc" aria-label="목차">
       <p class="toc-t">CONTENTS</p>
       <nav>
-        <a class="toc-link on" href="#goals"><b>01</b>목적별 추천</a>
-        <a class="toc-link" href="#cat-nc"><b>02</b>네이버 · 커뮤니티</a>
-        <a class="toc-link" href="#cat-blog"><b>03</b>블로그 · 지식인</a>
-        <a class="toc-link" href="#cat-rank"><b>04</b>상위노출 · 검색</a>
-        <a class="toc-link" href="#cat-sns"><b>05</b>SNS · 플랫폼</a>
-        <a class="toc-link" href="#cat-etc"><b>06</b>언론 · 평판</a>
-        <a class="toc-link" href="#process"><b>07</b>진행 프로세스</a>
-        <a class="toc-link" href="#policy"><b>08</b>공통 기준</a>
+        <a class="toc-link on" href="#price"><b>01</b>메인 상품 · 가격</a>
+        <a class="toc-link" href="#catalog"><b>02</b>분야별 상품</a>
+        <a class="toc-link" href="#cat-extra"><b>03</b>그 외 상품</a>
+        <a class="toc-link" href="#goals"><b>04</b>패키지 (참고)</a>
+        <a class="toc-link" href="#process"><b>05</b>진행 안내</a>
       </nav>
       <div class="toc-cta">
         <p>뭐가 맞을지<br>모르겠다면</p>
@@ -699,81 +899,129 @@
     </aside>
 
     <div class="content">
-      <!-- ── 01 GOAL ─────────────────────────────── -->
+      <!-- ── 01 MAIN PRICE ───────────────────────── -->
+      <section class="sec price-sec" id="price">
+        <div class="sec-head">
+          <p class="kicker"><b>01</b> Main products <i></i></p>
+          <h2>가장 많이 하는 상품부터, 가격 그대로.</h2>
+          <p class="sec-lede">주력 10개 상품입니다. 오른쪽 시작가가 실제 최저 단가이고, 줄을 누르면 대량 단가표·진행 과정·레퍼런스가 바로 열립니다.</p>
+        </div>
+        <div class="pricelist" id="priceList" aria-label="주력 상품 시작가"></div>
+        <div class="price-foot">
+          <p>표기 단가는 <b>VAT 별도</b> 최저가 기준입니다. 수량·키워드·업종에 따라 견적이 달라집니다.</p>
+          <div class="price-more">
+            <a href="#cat-extra">그 외 세부 상품 <b>8개</b> 보기 →</a>
+            <a href="#goals">목적별 패키지 (참고) →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 02 FIELD CATALOG ─────────────────────── -->
+      <div class="catalog" id="catalog">
+        <div class="sec-head cat-intro">
+          <p class="kicker"><b>02</b> Field <i></i></p>
+          <h2>분야별 주력 상품.</h2>
+          <p class="sec-lede">주력 15개 상품을 분야별로 묶었습니다. 찾는 상품이 없으면 검색하거나, 아래 <b>03 그 외 세부 상품군</b>을 보세요.</p>
+        </div>
+
+        <div class="searchwrap">
+          <label class="search-field" for="q">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input id="q" type="search" placeholder="상품명·키워드로 찾기 — 카페, 상위노출, 체험단…" autocomplete="off" aria-label="상품 검색">
+            <button class="q-clear" id="qClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+          </label>
+          <p class="search-count"><b id="qCount">23</b><span id="qLabel">개 상품 · 5개 분야</span></p>
+        </div>
+
+        <nav class="fieldnav" aria-label="분야 바로가기">
+          <span class="fn-lbl">분야</span>
+          <a href="#cat-nc">네이버 · 커뮤니티</a>
+          <a href="#cat-blog">블로그 · 지식인</a>
+          <a href="#cat-rank">상위노출 · 검색</a>
+          <a href="#cat-sns">SNS · 플랫폼</a>
+          <a href="#cat-etc">언론 · 평판</a>
+        </nav>
+
+        <section class="sec cat-sec" id="cat-nc">
+          <header class="cat-head">
+            <div class="cat-line"><span class="cat-no">분야 01</span><span class="cat-en">NAVER &amp; COMMUNITY</span><span class="cat-count" data-cat-count="nc">2개 상품</span></div>
+            <h2>네이버 · 커뮤니티</h2>
+            <p class="cat-desc">맘카페·지역카페·핫딜 게시판. 사람들이 실제로 머무는 곳에서 이야기가 시작됩니다.</p>
+          </header>
+          <div class="cards" data-cat="nc"></div>
+        </section>
+
+        <section class="sec cat-sec" id="cat-blog">
+          <header class="cat-head">
+            <div class="cat-line"><span class="cat-no">분야 02</span><span class="cat-en">BLOG &amp; Q&amp;A</span><span class="cat-count" data-cat-count="blog">4개 상품</span></div>
+            <h2>블로그 · 지식인</h2>
+            <p class="cat-desc">검색 결과에 남는 글. 후기 배포부터 브랜드 블로그 운영까지 차곡차곡 쌓습니다.</p>
+          </header>
+          <div class="cards" data-cat="blog"></div>
+        </section>
+
+        <section class="sec cat-sec" id="cat-rank">
+          <header class="cat-head">
+            <div class="cat-line"><span class="cat-no">분야 03</span><span class="cat-en">SEARCH RANKING</span><span class="cat-count" data-cat-count="rank">6개 상품</span></div>
+            <h2>상위노출 · 검색 최적화</h2>
+            <p class="cat-desc">같은 글이어도 위치가 다르면 결과가 다릅니다. 검색 첫 화면 자리를 잡습니다.</p>
+          </header>
+          <div class="cards" data-cat="rank"></div>
+        </section>
+
+        <section class="sec cat-sec" id="cat-sns">
+          <header class="cat-head">
+            <div class="cat-line"><span class="cat-no">분야 04</span><span class="cat-en">SNS &amp; PLATFORM</span><span class="cat-count" data-cat-count="sns">2개 상품</span></div>
+            <h2>SNS · 당근 · 스레드 · 인스타</h2>
+            <p class="cat-desc">동네와 관심사 단위로 좁혀서, 짧게 퍼뜨립니다.</p>
+          </header>
+          <div class="cards" data-cat="sns"></div>
+        </section>
+
+        <section class="sec cat-sec" id="cat-etc">
+          <header class="cat-head">
+            <div class="cat-line"><span class="cat-no">분야 05</span><span class="cat-en">PRESS &amp; REPUTATION</span><span class="cat-count" data-cat-count="etc">1개 상품</span></div>
+            <h2>언론 홍보 · 평판 관리</h2>
+            <p class="cat-desc">기사와 평판. 검색했을 때 남는 인상을 관리합니다.</p>
+          </header>
+          <div class="cards" data-cat="etc"></div>
+        </section>
+
+        <div class="empty is-hidden" id="empty">
+          <b>해당하는 상품이 없습니다.</b>
+          <span>다른 키워드로 검색하시거나, 카카오톡으로 문의해 주세요.</span>
+        </div>
+      </div>
+
+      <!-- ── 03 EXTRA ────────────────────────────── -->
+      <section class="sec cat-sec extra-sec" id="cat-extra">
+        <div class="sec-head">
+          <p class="kicker"><b>03</b> Extra <i></i></p>
+          <h2>그 외 세부 상품군.</h2>
+          <p class="sec-lede">주력은 아니지만 요청이 있으면 진행합니다. 다음카페·카페 활성화·댓글·트래픽·인플루언서·당근·비방글 삭제 — 8개입니다.</p>
+        </div>
+        <div class="pricelist small" id="extraList" aria-label="그 외 세부 상품 시작가"></div>
+        <div class="extra-foot">
+          <p>찾는 상품이 없으면 <b>업종과 목적만 알려주세요.</b> 가능한 방법과 단가를 정리해 드립니다.</p>
+          <a href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡으로 문의 →</a>
+        </div>
+      </section>
+
+      <!-- ── 04 GOAL / PACKAGE (참고) ────────────── -->
       <section class="sec" id="goals">
         <div class="sec-head">
-          <p class="kicker"><b>01</b> Goal <i></i></p>
-          <h2>어디서 손님이 끊기는지부터 봅니다.</h2>
-          <p class="sec-lede">네 가지 상황 중 하나만 고르세요. 필요한 구성, 왜 그 상품인지, 얼마부터 시작하는지 바로 보여드립니다. 구성은 수량과 예산에 맞춰 조정합니다.</p>
+          <p class="kicker"><b>04</b> Package · 참고 <i></i></p>
+          <h2>묶어서 한 번에 진행하고 싶다면.</h2>
+          <p class="sec-lede">참고용입니다. 위 가격표에서 상품을 직접 고르셔도 되고, 목적만 알려주시면 필요한 조합과 금액을 만들어 드립니다. 구성은 수량과 예산에 맞춰 조정합니다.</p>
         </div>
         <div class="goals" role="tablist" aria-label="광고 목적 선택" id="goalTabs"></div>
         <div class="goal-panel" id="goalPanel" role="tabpanel" aria-live="polite"></div>
       </section>
 
-      <!-- ── CATALOG ─────────────────────────────── -->
-      <div class="searchwrap" id="catalog">
-        <label class="search-field" for="q">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-          <input id="q" type="search" placeholder="상품명·키워드로 찾기 — 카페, 상위노출, 체험단…" autocomplete="off" aria-label="상품 검색">
-          <button class="q-clear" id="qClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
-        </label>
-        <p class="search-count"><b id="qCount">23</b><span id="qLabel">개 상품 · 5개 분야</span></p>
-      </div>
-
-      <section class="sec cat-sec" id="cat-nc">
-        <header class="cat-head">
-          <div class="cat-line"><span class="cat-no">02</span><span class="cat-en">NAVER &amp; COMMUNITY</span><span class="cat-count" data-cat-count="nc">6개 상품</span></div>
-          <h2>네이버 · 커뮤니티</h2>
-          <p class="cat-desc">맘카페·지역카페·핫딜 게시판. 사람들이 실제로 머무는 곳에서 이야기가 시작됩니다.</p>
-        </header>
-        <div class="cards" data-cat="nc"></div>
-      </section>
-
-      <section class="sec cat-sec" id="cat-blog">
-        <header class="cat-head">
-          <div class="cat-line"><span class="cat-no">03</span><span class="cat-en">BLOG &amp; Q&amp;A</span><span class="cat-count" data-cat-count="blog">6개 상품</span></div>
-          <h2>블로그 · 지식인</h2>
-          <p class="cat-desc">검색 결과에 남는 글. 후기 배포부터 브랜드 블로그 운영까지 차곡차곡 쌓습니다.</p>
-        </header>
-        <div class="cards" data-cat="blog"></div>
-      </section>
-
-      <section class="sec cat-sec" id="cat-rank">
-        <header class="cat-head">
-          <div class="cat-line"><span class="cat-no">04</span><span class="cat-en">SEARCH RANKING</span><span class="cat-count" data-cat-count="rank">6개 상품</span></div>
-          <h2>상위노출 · 검색 최적화</h2>
-          <p class="cat-desc">같은 글이어도 위치가 다르면 결과가 다릅니다. 검색 첫 화면 자리를 잡습니다.</p>
-        </header>
-        <div class="cards" data-cat="rank"></div>
-      </section>
-
-      <section class="sec cat-sec" id="cat-sns">
-        <header class="cat-head">
-          <div class="cat-line"><span class="cat-no">05</span><span class="cat-en">SNS &amp; PLATFORM</span><span class="cat-count" data-cat-count="sns">3개 상품</span></div>
-          <h2>SNS · 당근 · 스레드 · 인스타</h2>
-          <p class="cat-desc">동네와 관심사 단위로 좁혀서, 짧게 퍼뜨립니다.</p>
-        </header>
-        <div class="cards" data-cat="sns"></div>
-      </section>
-
-      <section class="sec cat-sec" id="cat-etc">
-        <header class="cat-head">
-          <div class="cat-line"><span class="cat-no">06</span><span class="cat-en">PRESS &amp; REPUTATION</span><span class="cat-count" data-cat-count="etc">2개 상품</span></div>
-          <h2>언론 홍보 · 평판 관리</h2>
-          <p class="cat-desc">기사와 평판. 검색했을 때 남는 인상을 관리합니다.</p>
-        </header>
-        <div class="cards" data-cat="etc"></div>
-      </section>
-
-      <div class="empty is-hidden" id="empty">
-        <b>해당하는 상품이 없습니다.</b>
-        <span>다른 키워드로 검색하시거나, 카카오톡으로 문의해 주세요.</span>
-      </div>
-
-      <!-- ── 07 PROCESS ──────────────────────────── -->
+      <!-- ── 05 PROCESS + POLICY ─────────────────── -->
       <section class="sec" id="process">
         <div class="sec-head">
-          <p class="kicker"><b>07</b> Process <i></i></p>
+          <p class="kicker"><b>05</b> Process <i></i></p>
           <h2>결제하고 나서가 더 중요합니다.</h2>
           <p class="sec-lede">상품마다 조금씩 다르지만 순서는 같습니다. 결제하면 1:1 카톡방이 열리고, 담당자가 마지막 보고서까지 붙습니다.</p>
         </div>
@@ -799,55 +1047,54 @@
             <p>삭제·누락 건은 상품 기준대로 처리하고, 결과를 엑셀·링크 보고서로 드립니다.</p>
           </li>
         </ol>
-      </section>
 
-      <!-- ── 08 POLICY ───────────────────────────── -->
-      <section class="sec" id="policy">
-        <div class="sec-head">
-          <p class="kicker"><b>08</b> Policy <i></i></p>
-          <h2>진행 전에 알아 두실 것.</h2>
-          <p class="sec-lede">상품별 조건이 먼저고, 아래는 전 상품에 공통으로 적용되는 기준입니다.</p>
-        </div>
-        <div class="policy-grid">
-          <article class="policy">
-            <h3><span>01</span>결제 · 세금계산서</h3>
-            <ul>
-              <li>선결제가 원칙입니다. 전 상품 세금계산서를 발행합니다.</li>
-              <li>표기 단가는 모두 <b>VAT 별도</b>입니다.</li>
-              <li>진행 단계에 따라 후불·충전 결제가 되는 상품도 있습니다.</li>
-            </ul>
-          </article>
-          <article class="policy">
-            <h3><span>02</span>환불</h3>
-            <ul>
-              <li>진행 전 취소는 상품별 기준을 따릅니다.</li>
-              <li>원고 작성이 끝났거나 발행된 뒤에는 환불이 어렵습니다.</li>
-              <li>진행 중 환불은 잔여 건 기준 50% 한도인 상품이 많습니다.</li>
-            </ul>
-          </article>
-          <article class="policy">
-            <h3><span>03</span>A/S</h3>
-            <ul>
-              <li>카페는 24시간 안에 삭제되면 기존 원고로 1회 무상 재진행합니다.</li>
-              <li>핫딜은 2시간 안이면 하위 등급으로 재진행합니다.</li>
-              <li>댓글 작업과 더쿠·뽐뿌 같은 일부 커뮤니티는 A/S가 안 됩니다.</li>
-            </ul>
-          </article>
-          <article class="policy">
-            <h3><span>04</span>진행 제한 업종</h3>
-            <ul>
-              <li>도박·성인·불법 대출은 취급하지 않습니다.</li>
-              <li>병의원·금융·보험·주식·코인·창업은 심의 기준과 별도 단가가 붙습니다.</li>
-              <li>심의 업종은 사전 확인 후 진행 여부를 안내합니다.</li>
-            </ul>
-          </article>
-        </div>
-        <div class="meeting">
-          <b>미팅</b>
-          <span style="white-space:normal">당산역 사무실 방문 · 서울 영등포구 당산로 49길 22 현대리버사이드 2층 (당산역 도보 3분)</span>
-          <span>서울 지역 방문 미팅 (사전 예약)</span>
-          <span>비대면 · Zoom / Google Meet / 카카오톡</span>
-          <span>월~금 10:00–18:00</span>
+        <div class="subsec">
+          <div class="subsec-head">
+            <p class="kicker"><b>Policy</b> <i></i></p>
+            <h3>진행 전에 알아 두실 것.</h3>
+            <p class="sec-lede">상품별 조건이 먼저고, 아래는 전 상품에 공통으로 적용되는 기준입니다.</p>
+          </div>
+          <div class="policy-grid">
+            <article class="policy">
+              <h3><span>01</span>결제 · 세금계산서</h3>
+              <ul>
+                <li>선결제가 원칙입니다. 전 상품 세금계산서를 발행합니다.</li>
+                <li>표기 단가는 모두 <b>VAT 별도</b>입니다.</li>
+                <li>진행 단계에 따라 후불·충전 결제가 되는 상품도 있습니다.</li>
+              </ul>
+            </article>
+            <article class="policy">
+              <h3><span>02</span>환불</h3>
+              <ul>
+                <li>진행 전 취소는 상품별 기준을 따릅니다.</li>
+                <li>원고 작성이 끝났거나 발행된 뒤에는 환불이 어렵습니다.</li>
+                <li>진행 중 환불은 잔여 건 기준 50% 한도인 상품이 많습니다.</li>
+              </ul>
+            </article>
+            <article class="policy">
+              <h3><span>03</span>A/S</h3>
+              <ul>
+                <li>카페는 24시간 안에 삭제되면 기존 원고로 1회 무상 재진행합니다.</li>
+                <li>핫딜은 2시간 안이면 하위 등급으로 재진행합니다.</li>
+                <li>댓글 작업과 더쿠·뽐뿌 같은 일부 커뮤니티는 A/S가 안 됩니다.</li>
+              </ul>
+            </article>
+            <article class="policy">
+              <h3><span>04</span>진행 제한 업종</h3>
+              <ul>
+                <li>도박·성인·불법 대출은 취급하지 않습니다.</li>
+                <li>병의원·금융·보험·주식·코인·창업은 심의 기준과 별도 단가가 붙습니다.</li>
+                <li>심의 업종은 사전 확인 후 진행 여부를 안내합니다.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="meeting">
+            <b>미팅</b>
+            <span style="white-space:normal">당산역 사무실 방문 · 서울 영등포구 당산로 49길 22 현대리버사이드 2층 (당산역 도보 3분)</span>
+            <span>서울 지역 방문 미팅 (사전 예약)</span>
+            <span>비대면 · Zoom / Google Meet / 카카오톡</span>
+            <span>월~금 10:00–18:00</span>
+          </div>
         </div>
       </section>
 
@@ -903,6 +1150,20 @@
   <a href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
 </div>
 
+<!-- ── 관심 상품 담기 바 ──────────────────────────── -->
+<div class="pickbar" id="pickBar" hidden>
+  <div class="pickbar-in">
+    <div class="pb-chips" id="pbChips"></div>
+    <div class="pb-act">
+      <b class="pb-n"><span id="pbCount">0</span>개 담음</b>
+      <button class="pb-btn pb-copy" id="pbCopy" type="button">문의 문구 복사</button>
+      <a class="pb-btn pb-kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
+      <button class="pb-clear" id="pbClear" type="button">비우기</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <!-- ── DETAIL SHEET ───────────────────────────────── -->
 <div class="sheet-root" id="sheetRoot" inert>
   <div class="sheet-bg" data-close></div>
@@ -916,6 +1177,10 @@
       <p class="sheet-tag" id="sheetTag"></p>
       <div class="sheet-price"><span>시작가</span><strong id="sheetPrice"></strong><em>VAT 별도</em></div>
       <p class="sheet-lead" id="sheetLead"></p>
+      <div class="sheet-diff" id="sheetDiff" hidden>
+        <h4>이 상품만 다른 점</h4>
+        <dl id="sheetDiffList"></dl>
+      </div>
       <div class="dtabs" id="sheetTabs" role="tablist" aria-label="상세 정보 구분">
         <button class="dtab" type="button" role="tab" data-tab="price" aria-selected="true"><b>01</b>가격·대량할인</button>
         <button class="dtab" type="button" role="tab" data-tab="flow" aria-selected="false"><b>02</b>진행·옵션</button>
@@ -925,6 +1190,7 @@
     </div>
     <div class="sheet-foot">
       <a class="btn btn-ghost" id="sheetNotion" href="#" target="_blank" rel="noopener">노션 원문</a>
+      <button class="btn btn-ghost" id="sheetPick" type="button">담기</button>
       <a class="btn btn-primary" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">이 상품 카톡 문의</a>
     </div>
   </div>
@@ -1273,6 +1539,7 @@ const PRODUCTS = [
     lead:'제공한 사진과 가이드로 블로거가 글을 씁니다. 지도·플레이스 리뷰 수를 채우는 데 맞습니다.',
     meta:['일 5건부터','사진 4장·300자','원고 +10,000원'],
     summary:'맛집·매장·뷰티·숙박 후기형으로 배포합니다. 상위노출 상품이 아니라 제목 검색 노출이 정상 기준입니다.',
+    diff:[['대상','체험 없이 사진·가이드만 주고 글만 필요할 때'],['방식','블로거가 직접 작성 · 사진 4장·300자 · 일 5건부터 분할 발행'],['기준','상위노출 아님 — 제목 검색 노출 + 유사문서 미분류가 정상 처리']],
     priceNote:'원고 작성 미포함 기준입니다. 지면 규모(등급)에 따라 단가가 나뉩니다.',
     tables:[
       { title:'단가', head:['구분','단가'],
@@ -1314,6 +1581,7 @@ const PRODUCTS = [
     lead:'섭외된 인플루언서가 제품을 직접 써 보고 콘텐츠를 씁니다.',
     meta:['최소 10건','비심의 68만','심의 75만'],
     summary:'심의가 필요한 업종은 심의가 끝난 뒤에 시작합니다. 블로그마다 일정이 달라 발행일이 조금씩 다릅니다.',
+    diff:[['대상','팔로워가 있는 인플루언서 채널이 필요할 때'],['방식','조건에 맞는 인플루언서 섭외 → 원고 검수 → 블로그별 일정대로 발행'],['기준','최소 10건 · 비심의 680,000 / 심의 750,000']],
     priceNote:'최소 진행 수량 10건 기준입니다.',
     tables:[
       { title:'단가', head:['구분','단가'],
@@ -1352,6 +1620,7 @@ const PRODUCTS = [
     lead:'모집한 체험단이 제품을 받아 쓰거나 매장을 다녀와 후기를 올립니다.',
     meta:['건당 35,000원','리뷰성 후기','제목 검색 기준'],
     summary:'리뷰성 콘텐츠가 필요할 때 가장 단순한 방법입니다. 상위노출용은 아닙니다.',
+    diff:[['대상','제품을 실제로 써 본 후기가 필요할 때'],['방식','체험단 모집 → 제품 배송·매장 방문 → 원고 컨펌 → 업로드'],['기준','건당 35,000원 리뷰성 후기 · 상위노출 아님']],
     priceNote:'건당 35,000원입니다.',
     tables:[
       { title:'단가', head:['구분','단가'], rows:[['블로그 체험단','35,000 / 건']] }
@@ -1389,6 +1658,7 @@ const PRODUCTS = [
     lead:'브랜드 공식 블로그를 기획부터 운영까지 맡습니다. 4개월 계약하면 홈페이지형 스킨을 무상으로 드립니다.',
     meta:['월 10회','최소 3개월','스킨 무상'],
     summary:'월 10회(주 2~3회) 포스팅과 키워드 최적화, 트래픽 관리까지 한 팀이 맡습니다.',
+    diff:[['대상','자사 공식 블로그를 맡기고 싶을 때'],['방식','월 10회(주 2~3회) 기획·작성·발행 + 트래픽 관리'],['기준','월 단가 400,000 · 최소 3개월(4개월 권장) · 스킨 무상']],
     priceNote:'월 단가입니다. 첫 계약은 4개월 이상을 권장합니다.',
     tables:[
       { title:'월 단가', head:['구분','단가'],
@@ -1427,6 +1697,7 @@ const PRODUCTS = [
     lead:'이미 상위에 있는 남의 글에 댓글로 침투해 브랜드명을 노출합니다.',
     meta:['최소 100건','당일 작업','A/S 불가'],
     summary:'배포·상위노출 상품과 함께 쓸 때 효과적입니다. 댓글은 삭제되면 되돌릴 수 없습니다.',
+    diff:[['대상','이미 상위에 있는 남의 글 댓글창에 브랜드명을 심을 때'],['방식','게시글 링크 + 댓글 내용 전달 → 당일 작업'],['기준','최소 100건 · 삭제되면 A/S 불가']],
     priceNote:'건당 단가 · 최소 100건부터입니다.',
     tables:[
       { title:'단가', head:['구분','단가'],
@@ -2068,6 +2339,49 @@ const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+/* ── 등급 구분: 상품 데이터(PRODUCTS)는 그대로 두고 화면에서만 주력/세부를 나눈다 ── */
+const MAIN_IDS = ['cafe','hotdeal','blog_exp','blog_general','blog_brand','jisin','rank_cafe','rank_blog','rank_blog_premium','rank_jisin','rank_place','rank_web','thread','insta','press'];
+const EXTRA_IDS = ['cafe_comment','traffic','daum','cafe_active','blog_influ','blog_comment','danggeun','delete'];
+const isMain = id => MAIN_IDS.indexOf(id) > -1;
+
+/* 01 가격표 — 순서·분야 라벨 */
+const PRICE_ROWS = [
+  ['cafe','카페'],
+  ['hotdeal','커뮤니티'],
+  ['blog_exp','블로그'],
+  ['blog_general','블로그'],
+  ['rank_cafe','상위노출'],
+  ['rank_blog','상위노출'],
+  ['rank_place','상위노출'],
+  ['thread','SNS'],
+  ['insta','SNS'],
+  ['press','언론']
+];
+/* 03 세부 상품 — 카테고리 안에서 밀려난 상품 */
+const EXTRA_ROWS = [
+  ['daum','카페'],
+  ['cafe_active','카페'],
+  ['cafe_comment','커뮤니티'],
+  ['traffic','커뮤니티'],
+  ['blog_influ','블로그'],
+  ['blog_comment','블로그'],
+  ['danggeun','SNS'],
+  ['delete','평판']
+];
+
+function prowHTML(p, group){
+  return '<div class="prow" role="button" tabindex="0" data-id="' + p.id + '" aria-label="' + esc(p.name) + ' 상세 보기">'
+    + '<span class="pgroup">' + esc(group) + '</span>'
+    + '<span class="pmain"><b class="pname">' + esc(p.name) + '</b><span class="ptag">' + esc(p.tagline) + '</span></span>'
+    + '<span class="pval">' + esc(p.price) + '</span>'
+    + '<span class="pgo">상세 <i>→</i></span>'
+    + '<button class="pick" type="button" data-pick="' + p.id + '" aria-pressed="false">+ 담기</button>'
+    + '</div>';
+}
+$('#priceList').innerHTML = '<div class="phead"><span>분야</span><span>상품 · 한 줄 요약</span><span class="r">시작가 (VAT 별도)</span><span></span></div>'
+  + PRICE_ROWS.map(r => prowHTML(P[r[0]], r[1])).join('');
+$('#extraList').innerHTML = EXTRA_ROWS.map(r => prowHTML(P[r[0]], r[1])).join('');
+
 /* 카드 */
 function cardHTML(p){
   return '<article class="card" data-id="' + p.id + '" tabindex="0" role="button" aria-label="' + esc(p.name) + ' 상세 보기">'
@@ -2075,12 +2389,13 @@ function cardHTML(p){
     + '<p class="card-tag">' + esc(p.tagline) + '</p>'
     + '<p class="card-lead">' + esc(p.lead) + '</p>'
     + '<p class="card-meta">' + p.meta.map(m => '<span>' + esc(m) + '</span>').join('') + '</p>'
-    + '<span class="card-more">가격·과정·레퍼런스 보기 <i>→</i></span>'
+    + '<div class="card-act"><span class="card-more">가격·과정·레퍼런스 보기 <i>→</i></span>'
+    + '<button class="pick" type="button" data-pick="' + p.id + '" aria-pressed="false">+ 담기</button></div>'
     + '</article>';
 }
 CATS.forEach(c => {
   const grid = document.querySelector('.cards[data-cat="' + c.key + '"]');
-  const items = PRODUCTS.filter(p => p.cat === c.key);
+  const items = PRODUCTS.filter(p => p.cat === c.key && isMain(p.id));
   let html = items.map(cardHTML).join('');
   if (items.length < 3){
     html += '<aside class="card-consult">'
@@ -2092,6 +2407,88 @@ CATS.forEach(c => {
   }
   grid.innerHTML = html;
 });
+
+/* ── 관심 상품 담기 · 견적 문구 복사 (sp_shared_quote_v1 공유) ── */
+const PQ_KEY = 'sp_shared_quote_v1';
+let pickedId = null;   /* 상세 시트에서 마지막으로 연 상품 */
+function pqRead(){
+  try { const a = JSON.parse(localStorage.getItem(PQ_KEY) || '[]'); return Array.isArray(a) ? a.filter(x => x && x.id) : []; }
+  catch (e) { return []; }
+}
+function pqWrite(list){
+  try { localStorage.setItem(PQ_KEY, JSON.stringify(list)); } catch (e) {}
+  renderPicks();
+}
+function pqMine(){ return pqRead().filter(x => x.src === 'prod'); }
+function pqPrice(p){ const m = String(p.price).replace(/[^0-9]/g, ''); return m ? Number(m) : 0; }
+function pqHas(id){ return pqMine().some(x => x.key === id); }
+function pqToggle(id){
+  const p = P[id];
+  if (!p) return;
+  if (pqHas(id)){ pqRemove(id); return; }
+  const list = pqRead().filter(x => !(x.src === 'prod' && x.key === id));
+  list.push({ id: 'prod:' + id, src: 'prod', key: id, name: p.name, sub: p.tagline, price: pqPrice(p), qty: 1, cat: catOf(p.cat).title });
+  pqWrite(list);
+  toastShow(p.name + ' 담았습니다');
+}
+function pqRemove(id){ pqWrite(pqRead().filter(x => !(x.src === 'prod' && x.key === id))); }
+function pqClear(){ pqWrite(pqRead().filter(x => x.src !== 'prod')); }
+
+const faNum = n => Number(n || 0).toLocaleString('ko-KR');
+function quoteText(){
+  const items = pqMine();
+  if (!items.length) return '';
+  const lines = items.map((it, i) => (i + 1) + '. ' + it.name + ' — ' + faNum(it.price) + '원~');
+  const sum = items.reduce((a, b) => a + (Number(b.price) || 0), 0);
+  return '[강한사람들 상품 견적 문의]\n' + lines.join('\n')
+    + '\n\n참고 단가 합계: ' + faNum(sum) + '원~ (VAT 별도)'
+    + '\n업종 / 브랜드:\n문의 내용:';
+}
+let toastTimer = null;
+function toastShow(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), 2200);
+}
+function renderPicks(){
+  const items = pqMine();
+  $('#pickBar').hidden = items.length === 0;
+  document.body.classList.toggle('has-pick', items.length > 0);
+  $$('[data-pick]').forEach(b => {
+    const on = items.some(x => x.key === b.dataset.pick);
+    b.setAttribute('aria-pressed', String(on));
+    if (b.id !== 'sheetPick') b.textContent = on ? '담김 ✓' : '+ 담기';
+  });
+  const linked = pickedId ? items.some(x => x.key === pickedId) : false;
+  const sp = $('#sheetPick');
+  if (sp){ sp.textContent = linked ? '담김 ✓' : '담기'; sp.setAttribute('aria-pressed', String(linked)); }
+  $('#pbCount').textContent = items.length;
+  $('#pbChips').innerHTML = items.map(it => '<button class="pb-chip" type="button" data-unpick="' + esc(it.key) + '">' + esc(it.name) + ' <i>✕</i></button>').join('');
+}
+$('#pbClear').addEventListener('click', pqClear);
+$('#pbCopy').addEventListener('click', () => {
+  const t = quoteText();
+  if (!t) return;
+  const done = () => toastShow('문의 문구를 복사했습니다. 카톡에 붙여넣어 주세요.');
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done).catch(() => fallbackCopy(t, done));
+  } else fallbackCopy(t, done);
+});
+function fallbackCopy(text, done){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) { toastShow('복사가 안 되면 문의 문구를 직접 선택해 주세요'); }
+  ta.remove();
+}
+$('#sheetPick').addEventListener('click', () => { if (pickedId) pqToggle(pickedId); });
+window.addEventListener('storage', e => { if (e.key === PQ_KEY) renderPicks(); });
+window.addEventListener('pageshow', renderPicks);
+renderPicks();
 
 /* 목적 탭 */
 const tabsEl = $('#goalTabs');
@@ -2171,26 +2568,61 @@ function markText(text, q){
   return esc(text.slice(0, idx)) + '<mark>' + esc(text.slice(idx, idx + q.length)) + '</mark>' + esc(text.slice(idx + q.length));
 }
 
+function phay(p){
+  const c = catOf(p.cat);
+  return (p.name + ' ' + p.tagline + ' ' + p.lead + ' ' + p.meta.join(' ') + ' ' + (c ? c.title : '')).toLowerCase();
+}
+
 function applySearch(){
   const q = qEl.value.trim().toLowerCase();
   qClear.hidden = !q;
+  const hitOf = p => !q || phay(p).includes(q);
   let shown = 0;
+
+  /* 01 가격표 */
+  let pm = 0;
+  $$('#priceList .prow').forEach(el => {
+    const p = P[el.dataset.id], hit = hitOf(p);
+    el.classList.toggle('is-hidden', !hit);
+    el.querySelector('.pname').innerHTML = hit ? markText(p.name, q) : esc(p.name);
+    if (hit) pm++;
+  });
+  $('#price').classList.toggle('is-hidden', !!q && pm === 0);
+
+  /* 02 분야별 카드 */
   CATS.forEach(c => {
     let n = 0;
-    PRODUCTS.filter(p => p.cat === c.key).forEach(p => {
+    PRODUCTS.filter(p => p.cat === c.key && isMain(p.id)).forEach(p => {
       const el = document.querySelector('.card[data-id="' + p.id + '"]');
-      const hay = (p.name + ' ' + p.tagline + ' ' + p.lead + ' ' + p.meta.join(' ') + ' ' + c.title).toLowerCase();
-      const hit = !q || hay.includes(q);
+      if (!el) return;
+      const hit = hitOf(p);
       el.classList.toggle('is-hidden', !hit);
       el.querySelector('.card-name').innerHTML = hit ? markText(p.name, q) : esc(p.name);
       if (hit) n++;
     });
-    document.getElementById('cat-' + c.key).classList.toggle('is-hidden', !!q && n === 0);
-    const total = PRODUCTS.filter(p => p.cat === c.key).length;
+    const sec = document.getElementById('cat-' + c.key);
+    if (sec){
+      sec.classList.toggle('is-hidden', !!q && n === 0);
+      const cons = sec.querySelector('.card-consult');
+      if (cons) cons.classList.toggle('is-hidden', !!q);
+    }
     const cnt = document.querySelector('[data-cat-count="' + c.key + '"]');
-    if (cnt) cnt.textContent = q ? n + '개' : total + '개 상품';
+    if (cnt) cnt.textContent = q ? n + '개' : n + '개 상품';
     shown += n;
   });
+
+  /* 03 세부·보조 상품 */
+  let xm = 0;
+  $$('#extraList .prow').forEach(el => {
+    const p = P[el.dataset.id], hit = hitOf(p);
+    el.classList.toggle('is-hidden', !hit);
+    el.querySelector('.pname').innerHTML = hit ? markText(p.name, q) : esc(p.name);
+    if (hit) xm++;
+  });
+  shown += xm;
+  $('#cat-extra').classList.toggle('is-hidden', !!q && xm === 0);
+
+  $('#catalog').classList.toggle('is-searching', !!q);
   qCount.textContent = q ? shown : TOTAL;
   qLabel.textContent = q ? '개 검색 결과' : '개 상품 · 5개 분야';
   emptyEl.classList.toggle('is-hidden', shown !== 0);
@@ -2296,12 +2728,21 @@ function openSheet(id){
   if (!p) return;
   lastFocus = document.activeElement;
   curId = id;
+  pickedId = id;
   curTab = 'price';
   $('#sheetCat').textContent = catOf(p.cat).title;
   $('#sheetTitle').textContent = p.name;
   $('#sheetTag').textContent = p.tagline;
   $('#sheetPrice').textContent = p.price;
   $('#sheetLead').textContent = p.summary;
+  const dEl = $('#sheetDiff'), dList = $('#sheetDiffList');
+  if (p.diff && p.diff.length){
+    dEl.hidden = false;
+    dList.innerHTML = p.diff.map(r => '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>').join('');
+  } else {
+    dEl.hidden = true;
+    dList.innerHTML = '';
+  }
   $('#sheetNotion').href = p.notion;
   renderTab();
   root.removeAttribute('inert');
@@ -2338,19 +2779,27 @@ $('#sheetTabs').addEventListener('keydown', e => {
 document.addEventListener('click', e => {
   const closer = e.target.closest('[data-close]');
   if (closer){ closeSheet(); return; }
+  const pickBtn = e.target.closest('[data-pick]');
+  if (pickBtn){ e.preventDefault(); e.stopPropagation(); pqToggle(pickBtn.dataset.pick); return; }
+  const unpick = e.target.closest('[data-unpick]');
+  if (unpick){ pqRemove(unpick.dataset.unpick); return; }
   const card = e.target.closest('.card');
   if (card){ openSheet(card.dataset.id); return; }
+  const row = e.target.closest('.prow');
+  if (row){ openSheet(row.dataset.id); return; }
   const rec = e.target.closest('.rec-item');
   if (rec){ openSheet(rec.dataset.id); }
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && root.classList.contains('open')){ closeSheet(); return; }
   const card = e.target.closest && e.target.closest('.card');
-  if (card && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openSheet(card.dataset.id); }
+  if (card && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openSheet(card.dataset.id); return; }
+  const prow = e.target.closest && e.target.closest('.prow');
+  if (prow && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openSheet(prow.dataset.id); }
 });
 
 /* ─────────────────────────────── 스크롤 상태 ─────────────────────────────── */
-const secIds = ['goals','cat-nc','cat-blog','cat-rank','cat-sns','cat-etc','process','policy'];
+const secIds = ['price','catalog','cat-extra','goals','process'];
 const links = $$('.toc-link');
 const chapLinks = $$('.chapbar a');
 const progress = $('#progress');

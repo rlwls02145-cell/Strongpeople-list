@@ -457,8 +457,46 @@
   .wrap { max-width: 100%; }
 
 </style>
+<style>
+  /* ── 모바일 페이지 전환 바 + 회사 푸터 (6종 공통) ── */
+  .mobnav { display: none; }
+  .site-foot { margin-top: 16px; padding: 20px 2px 28px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--ink-3); line-height: 1.7; text-align: left; }
+  .sf-in { display: grid; grid-template-columns: minmax(0,1.7fr) repeat(3, minmax(0,1fr)); gap: 18px; }
+  .sf-brand b { display: block; font-size: 12.5px; font-weight: 750; color: var(--ink); margin-bottom: 5px; letter-spacing: -.02em; }
+  .sf-brand p { margin: 0 0 3px; }
+  .sf-col h4 { margin: 0 0 6px; font-size: 10px; letter-spacing: .1em; font-weight: 700; color: var(--ink-3); text-transform: uppercase; }
+  .sf-col ul { list-style: none; margin: 0; padding: 0; }
+  .sf-col li { margin-bottom: 3px; }
+  .sf-col a { color: var(--ink-2); text-decoration: none; }
+  .sf-col a:hover { color: var(--accent); text-decoration: underline; }
+  .sf-legal { margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 11px; color: var(--ink-3); }
+  @media (max-width: 767px) {
+    .mobnav { display: block; position: sticky; top: 0; z-index: 90; background: color-mix(in srgb, var(--bg) 96%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .mobnav-in { display: flex; gap: 5px; overflow-x: auto; padding: 7px 10px; scrollbar-width: none; }
+    .mobnav-in::-webkit-scrollbar { display: none; }
+    .mobnav a { flex: none; font-size: 11px; font-weight: 600; color: var(--ink-2); border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 10px; white-space: nowrap; letter-spacing: -.02em; text-decoration: none; }
+    .mobnav a.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .mobnav a.k { background: var(--accent-soft); border-color: transparent; color: var(--accent-ink); font-weight: 700; }
+    .hero-links > a[href$=".html"] { display: none; }
+    .sf-in { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .sf-brand { grid-column: 1 / -1; }
+  }
+</style>
 </head>
 <body>
+
+<nav class="mobnav" aria-label="페이지 이동">
+  <div class="mobnav-in">
+    <a href="./index.html">핫딜·커뮤니티</a>
+    <a href="./press.html">언론사</a>
+    <a href="./cafe.html" class="on" aria-current="page">카페 총정리</a>
+    <a href="./products.html">전체상품</a>
+    <a href="./sns-products.html">SNS 상품</a>
+    <a href="./references.html">레퍼런스</a>
+    <a class="k" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡</a>
+  </div>
+</nav>
+
 <div class="wrap">
   <div class="hero">
     <div class="hero-left">
@@ -595,6 +633,44 @@
       </div>
     </div>
   </div>
+
+  <footer class="site-foot">
+    <div class="sf-in">
+      <div class="sf-brand">
+        <b>(주)강한사람들 · 그느드컴퍼니</b>
+        <p>네이버 카페바이럴·핫딜·블로그·언론홍보·스레드를 직접 집행하는 마케팅 실행사입니다.</p>
+        <p>서울 영등포구 당산로 49길 22 현대리버사이드 2층 (당산역 도보 3분)</p>
+      </div>
+      <div class="sf-col">
+        <h4>문의</h4>
+        <ul>
+          <li><a href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡 채널</a></li>
+          <li><a href="tel:18009014">대표번호 1800-9014</a></li>
+          <li>평일 10:00–18:00</li>
+        </ul>
+      </div>
+      <div class="sf-col">
+        <h4>담당</h4>
+        <ul>
+          <li>네이버·검색·언론 PR 장지선 팀장</li>
+          <li><a href="mailto:wkdwltjs26@strongpeople.co.kr">wkdwltjs26@strongpeople.co.kr</a></li>
+          <li>인스타·SNS 박지현 팀장</li>
+          <li><a href="mailto:qkrwl6309@strongpeople.co.kr">qkrwl6309@strongpeople.co.kr</a></li>
+        </ul>
+      </div>
+      <div class="sf-col">
+        <h4>단가표</h4>
+        <ul>
+          <li><a href="./index.html">핫딜 · 커뮤니티</a></li>
+          <li><a href="./press.html">언론사 매체</a></li>
+          <li><a href="./cafe.html">카페 총정리</a></li>
+          <li><a href="./products.html">전체상품 안내</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="sf-legal">(주)강한사람들 · 그느드컴퍼니 | 서울 영등포구 당산로 49길 22 현대리버사이드 2층 | 대표번호 1800-9014<br>
+    모든 표기 단가는 VAT 별도이며, 채널 사정과 일정에 따라 조정될 수 있습니다.</p>
+  </footer>
 
   <p class="footer-legal">
     ※ 본 자료는 강한사람들의 업무 협의 과정에서 제공되는 공식 자산입니다. 협력 업체는 없으며 무단 배포 및 2차 공유 시 법적 책임이 발생할 수 있습니다.<br>

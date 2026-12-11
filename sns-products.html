@@ -705,6 +705,21 @@
     .hero-foot{grid-template-columns:1fr 1fr}
   }
 </style>
+<style>
+  /* 모바일 페이지 전환 바 (6종 공통) */
+  .mobnav{display:none}
+  .client-badge{display:none;align-items:center;height:19px;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-size:9.5px;font-weight:700;letter-spacing:0;vertical-align:4px;margin-left:6px}
+  html.client .client-badge{display:inline-flex}
+  @media (max-width:767px){
+    .mobnav{display:block;position:sticky;top:var(--topbar);z-index:78;background:color-mix(in srgb,var(--paper) 96%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .mobnav-in{display:flex;gap:5px;overflow-x:auto;padding:7px 12px;scrollbar-width:none}
+    .mobnav-in::-webkit-scrollbar{display:none}
+    .mobnav a{flex:none;font-size:11px;font-weight:600;color:var(--ink-2);border:1px solid var(--line);background:var(--card,#fff);border-radius:999px;padding:6px 10px;white-space:nowrap;letter-spacing:-.02em}
+    .mobnav a.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+    .mobnav a.k{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink);font-weight:700}
+    .chapbar{top:calc(var(--topbar) + 47px)}
+  }
+</style>
 </head>
 <body>
 <a class="skip" href="#catalog">본문으로 바로가기</a>
@@ -713,7 +728,7 @@
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="./sns-products.html" aria-label="그느드컴퍼니 SNS 마케팅 상품 안내">
-      <b>그느드컴퍼니</b>
+      <b>그느드컴퍼니<span class="client-badge">고객용</span></b>
       <span>SNS MARKETING CATALOGUE</span>
     </a>
     <nav class="topnav" aria-label="페이지 이동">
@@ -726,6 +741,20 @@
     </nav>
   </div>
 </header>
+
+<nav class="mobnav" aria-label="페이지 이동">
+  <div class="mobnav-in">
+    <a href="./index.html">핫딜·커뮤니티</a>
+    <a href="./press.html">언론사</a>
+    <a href="./cafe.html">카페 총정리</a>
+    <a href="./products.html">전체상품</a>
+    <a href="./sns-products.html" class="on" aria-current="page">SNS 상품</a>
+    <a href="./references.html">레퍼런스</a>
+    <a class="k" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡</a>
+  </div>
+</nav>
+
+
 
 <nav class="chapbar" id="chapbar" aria-label="챕터 이동">
   <div class="chapbar-in">
