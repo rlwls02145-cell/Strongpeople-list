@@ -113,6 +113,7 @@
     cursor: pointer; white-space: nowrap;
   }
   .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tab-btn .tab-note { font-weight: 600; opacity: .8; }
 
   .search-row { display: flex; gap: 6px; align-items: center; }
   .search-box { flex: 1; min-width: 0; position: relative; }
@@ -867,6 +868,8 @@ const PRESETS = [
 
 function won(n) { return '₩' + Number(n).toLocaleString('ko-KR'); }
 function rowKey(r) { return r[0] + ':' + r[1]; }
+/* 지면(행) 수와 구분되는 고유 매체 수 */
+function mediaCount(d) { return new Set(d.rows.map(r => r[1])).size; }
 
 /* ---------- 데이터 ---------- */
 function applyData(d) {
@@ -890,11 +893,11 @@ function renderTabs() {
   const wrap = document.getElementById('tabs');
   const counts = {};
   d.rows.forEach(r => { counts[r[0]] = (counts[r[0]] || 0) + 1; });
-  const items = [['-1', '전체', d.rows.length, true]].concat(
-    d.cats.map((c, i) => [String(i), c, counts[i] || 0, false])
+  const items = [['-1', '전체 지면', d.rows.length, true, `(${mediaCount(d)}개 매체)`]].concat(
+    d.cats.map((c, i) => [String(i), c, counts[i] || 0, false, ''])
   );
-  wrap.innerHTML = items.map(([v, label, cnt, all]) =>
-    `<button class="tab-btn${(String(STATE.cat) === v) ? ' active' : ''}" data-cat="${v}">${label} <span style="opacity:.7">${cnt}</span></button>`
+  wrap.innerHTML = items.map(([v, label, cnt, all, note]) =>
+    `<button class="tab-btn${(String(STATE.cat) === v) ? ' active' : ''}" data-cat="${v}" title="${label} ${cnt}개">${label} <span style="opacity:.7">${cnt}</span>${note ? ` <span class="tab-note">${note}</span>` : ''}</button>`
   ).join('');
   wrap.querySelectorAll('.tab-btn').forEach(b => {
     b.onclick = () => {
@@ -1161,7 +1164,7 @@ function render() {
       panel.innerHTML = `
         <div class="panel-head">
           <span>${STATE.cat >= 0 ? d.cats[STATE.cat] : '전체 언론사'} 단가</span>
-          <span class="cnt">${c * per + 1}–${c * per + part.length} / ${rows.length}</span>
+          <span class="cnt">${c * per + 1}–${c * per + part.length} / ${rows.length}지면</span>
         </div>
         <div class="table-scroll">
           <table class="pc-table">
@@ -1230,7 +1233,7 @@ function render() {
   moreWrap.style.display = rows.length > shown.length ? 'block' : 'none';
   document.getElementById('moreBtn').textContent = `더 보기 (${rows.length - shown.length}개 남음)`;
 
-  document.getElementById('resultCount').innerHTML = `표시 <b>${shown.length}</b> / <b>${rows.length}</b>개 매체 · 전체 ${d.rows.length}건`;
+  document.getElementById('resultCount').innerHTML = `표시 <b>${shown.length}</b> / <b>${rows.length}</b>지면 · 전체 지면 <b>${d.rows.length}</b> <span style="opacity:.85">(${mediaCount(d)}개 매체)</span>`;
   const hint = document.getElementById('summaryHint');
   if (rows.length) {
     const prices = rows.map(r => r[2]);
