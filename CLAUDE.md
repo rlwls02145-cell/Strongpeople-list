@@ -157,3 +157,31 @@
 - 카피를 다듬다 문장을 `<br>`로 토막 내는 경우 (의미 단위인지 다시 확인)
 - `cafe.html`에서 `D.flags.pub` 기본값(true) 때문에 VIP 탭이 비어 보이는 경우 → VIP/VVIP/핫딜 탭 선택 시 `pub`을 끄고, 업종/전체로 돌아오면 다시 켠다
 - 김포 주소·`strongpeople-ad.com`이 템플릿에 남아 복사되는 경우
+
+---
+
+## 8. 원천 노션·구글시트 정본 주소 (내용 대조·누락 검수용)
+
+클로드 코드에서 웹 페이지와 원본 노션·시트 내용을 1:1 대조할 때 아래 주소를 참고한다. (**단, 고객용 웹 HTML에는 이 링크를 직접 넣지 않는다.**)
+
+### 강한사람들 아웃바운드 제안서 5종 & 공식 노션
+- **1번 통합 제안서**: `https://succinct-day-961.notion.site/423285bacaf4816ea4a7c4380129bac2`
+- **2번 핫딜 제안서**: `https://succinct-day-961.notion.site/424285bacaf481739e38d7deee8c0f2f`
+- **3번 병의원 제안서**: `https://succinct-day-961.notion.site/423285bacaf48107826df821e387a1ea`
+- **4번 대행사 제안서**: `https://succinct-day-961.notion.site/428285bacaf481fbb7e5f84d28b33acc`
+- **5번 SNS/인스타 제안서**: `https://succinct-day-961.notion.site/SNS-428285bacaf4813bac2bc14da49fd8e9`
+- **공식 진행상품 (강한사람들 마케팅 진행상품)**: `https://ripe-syrup-5b9.notion.site/1e5da38a536580f1896be99567804b09`
+- **대표레퍼런스 통합 노션 (12/9)**: `https://succinct-day-961.notion.site/430285bacaf481daa410f9f597a31468`
+
+### 그느드컴퍼니 SNS 상품 소개서 & 하위 노션
+- **그느드 SNS 마케팅 상품 소개서 (메인)**: `https://app.notion.com/p/152f7e351e3a80ad8aacd8afe982634d`
+- **카페 브랜드 맞춤형 SNS 바이럴 제안**: `https://app.notion.com/p/422f7e351e3a8044871ae33bc7dfc044`
+- **콘텐츠 기획+촬영+제작**: `https://succinct-day-961.notion.site/326f7e351e3a80929d28ed64cd350e59`
+- **패키지 상품**: `https://succinct-day-961.notion.site/326f7e351e3a804caa45fb740ba244a2`
+- **인스타그램 체험단 진행**: `https://succinct-day-961.notion.site/327f7e351e3a81939f30de4195ee9cb6`
+- **신규 / 스레드 마케팅**: `https://succinct-day-961.notion.site/415da38a536580b3a7c9f5db71761c45`
+
+### 원본 구글 시트 (공개 읽기 / `tools/refresh.py` 연동)
+- **강한사람들_카페리스트(총정리)** (핫딜·커뮤니티 단가표 + 카페 3,076곳): `https://docs.google.com/spreadsheets/d/1xXx0xDj4ri0iQXWkO5F6FxmNpOzcugdpw23aRFnbLpE/edit`
+- **SPA_언론사 매체 리스트2** (언론사 261지면 / 116개 매체): `https://docs.google.com/spreadsheets/d/1A3J-Kbp4Z2j4ImcpKTsHrp0Gs3JmL8BNmAENPCuzZpA/edit?gid=1027440759`
+
