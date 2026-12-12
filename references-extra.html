@@ -290,7 +290,7 @@ function render(k){
   cards.innerHTML = d.rows.map(r => '<a class="card" href="' + esc(r[2]) + '" target="_blank" rel="noopener">'
     + '<span class="k">' + esc(r[1]) + '</span>'
     + '<span class="n">' + esc(r[0]) + '</span>'
-    + '<span class="m">' + esc(r[2].replace(/^https?:\/\//, '').slice(0, 48)) + '</span>'
+    + '<span class="m">' + esc(r[2].replace(/^https?:\/\//, '').slice(0, 46) + (r[2].length > 54 ? '…' : '')) + '</span>'
     + '<span class="go">원문 보기 <i>↗</i></span></a>').join('');
 }
 $('#tabs').addEventListener('click', e => {

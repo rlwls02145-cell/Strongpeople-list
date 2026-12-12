@@ -1,37 +1,95 @@
-# 강한사람들 단가표 (GitHub Pages)
+# 강한사람들 마케팅 자료 웹 (GitHub Pages)
 
-| 페이지 | 내용 | 원본 시트 |
+(주)강한사람들의 단가표·채널 리스트·상품 안내·레퍼런스·가이드를 **고정 링크 웹페이지**로 배포하는 저장소입니다.
+원본 시트·노션은 내부에서 계속 쓰고, 고객·아웃바운드에 보내는 링크는 이 저장소의 페이지만 씁니다.
+
+- 배포 주소: <https://rlwls02145-cell.github.io/Strongpeople-list/>
+- 배포: `main` 브랜치에 push → GitHub Pages 자동 빌드(보통 1분 이내)
+- 저장소: `rlwls02145-cell/Strongpeople-list` (PUBLIC)
+
+---
+
+## 1. 페이지 목록
+
+| 페이지 | 역할 | 주요 내용 |
 | --- | --- | --- |
-| `index.html` | 핫딜·커뮤니티 채널 단가표 | 카페리스트 총정리 → `핫딜,커뮤니티단가는 해당탭만 적용됩니다` |
-| `press.html` | 언론사 매체 단가표 (업종 11종 · 261건) | `SPA_언론사 매체 리스트2` → `*총 가격 리스트*` |
-| `cafe.html` | 카페 총정리 (3,076곳 · 단가 169건) | `강한사람들_카페리스트(총정리)` 전체 공개 탭 |
-| `products.html` | 마케팅 상품 소개서 (5개 분야 23개 상품 · 목적별 추천) | 노션 「강한사람들 마케팅 진행상품」 |
+| `products.html` | **전체상품 안내 카탈로그** | 상단 강점 3 · 주력 6종 · 실전 옵션 17행 · 패키지 4종 · 진행 안내/정책 |
+| `index.html` | **핫딜·커뮤니티 단가표** | 카페 핫딜 49 + 커뮤니티 핫딜 81 + 일반배포 39 = 총 169채널 |
+| `press.html` | **언론사 매체 단가표** | 11개 업종 · 261개 매체 |
+| `cafe.html` | **카페 총정리 리스트** | 3,076곳 · 업종 11분류 · VIP/VVIP/핫딜 탭 · 발행 가능 여부 |
+| `sns-products.html` | **SNS 상품 안내** | 파워페이지 8종 · 187개 채널 탐색기 · SNS 상품 13종 |
+| `references.html` | **대표 레퍼런스** | 카페 356 · 핫딜 124 · 스레드 15 (업종별·글 유형별 필터) |
+| `guide.html` | 하위 자료 — **가이드·양식·예시** | 카페 일반형/SNS확장형, 상위노출·블로그, 체험단, 보도자료 양식과 실제 예시, 원고 예시, 보고 양식, 핫딜 예시, 당근 가능지역 173곳, 제안서 PDF 3종 |
+| `references-extra.html` | 하위 자료 — **상위노출·블로그·언론 레퍼런스** | 블로그 배포 30건·언론 기사 22건 실제 링크, 지식인/블로그 상위노출 사례 |
+| `package-hotdeal.html` | 하위 자료 — **핫딜 패키지 안내** | 리뷰 작업 + 사전 배포 구성, 서비스 조건, 진행 조건 |
 
-주소
+> `_unified_index.html`은 과거 통합 시안 백업입니다. **수정·삭제·링크 연결 금지.**
 
-- https://rlwls02145-cell.github.io/Strongpeople-list/
-- https://rlwls02145-cell.github.io/Strongpeople-list/press.html
-- https://rlwls02145-cell.github.io/Strongpeople-list/cafe.html
-- https://rlwls02145-cell.github.io/Strongpeople-list/products.html
+---
 
-## 공통 기능
+## 2. 하위 자료 링크 매핑 (옛 시트·노션 → 웹)
 
-- 모바일 카드형 / PC 와이드 표형 자동 전환 (표/카드 버튼으로 수동 전환)
-- 검색 · 업종/등급/단가대 필터 · 정렬
-- `[- 1 +]` 인라인 수량 조절 견적 장바구니 (모바일 하단 바 / PC 우측 고정)
-- 캡처용 영수증 견적표 · 텍스트 복사 (VAT 별도 / 포함 자동 계산)
-- 다크 모드 자동 대응
+`products.html` 안의 버튼은 아래 웹페이지로 연결됩니다. 옛 `docs.google.com` / `notion.site` 링크는 남아 있지 않습니다.
 
-`products.html`은 단가표가 아니라 상품 소개서(디지털 브로셔)입니다. 장바구니·견적 계산 없이 목적별 추천, 분야별 상품 카드, 상세 패널, 키워드 검색만 제공합니다.
+| 원본 | 지금 연결되는 곳 |
+| --- | --- |
+| 카페 리스트 시트 | `cafe.html` |
+| VIP / VVIP 카페 리스트 시트 | `cafe.html?tab=vip` · `cafe.html?tab=vvip` |
+| 커뮤니티 단가 시트 | `index.html` |
+| 언론사 가격안내·매체 리스트 시트 | `press.html` |
+| 인스타 채널리스트 노션 | `sns-products.html` |
+| 카페 바이럴 레퍼런스 노션 | `references.html?tab=cafe` |
+| 카페 핫딜 / 커뮤니티 핫딜 레퍼런스 노션 | `references.html?tab=hotdeal` |
+| 지식인 상위노출 레퍼런스 노션 | `references-extra.html?tab=jisin` |
+| 블로그 상위노출 레퍼런스 노션 | `references-extra.html?tab=blogrank` |
+| 블로그 일반배포 레퍼런스 노션 | `references-extra.html?tab=blogdist` |
+| 언론홍보 레퍼런스 노션 | `references-extra.html?tab=press` |
+| 당근 레퍼런스 노션 | `references-extra.html?tab=danggeun` (원본이 비어 있어 사유 안내) |
+| 카페 가이드라인 시트 2종 | `guide.html#cafe` · `guide.html#cafe-sns` |
+| 상위노출/블로그 가이드라인 시트 | `guide.html#rank` · `guide.html#blog` |
+| 보도자료 작성 요청서 시트 | `guide.html#press` |
+| 원고 예시본 문서 3종 | `guide.html#copy` |
+| 보고서 양식 문서 | `guide.html#report` |
+| 핫딜 가이드라인 작성예시 노션 | `guide.html#hotdeal` |
+| 당근 가능지역 문서 | `guide.html#danggeun` |
+| 제안서 문서 3종 | `guide.html#proposal` → `assets/proposals/*.pdf` |
+| 핫딜 패키지 노션 | `package-hotdeal.html` |
 
-## 데이터 갱신
+---
 
-시트가 바뀌면 아래 스크립트가 두 JSON을 다시 만듭니다 (구글시트는 공개 읽기).
+## 3. 공통 규칙
+
+- **주소**: 서울 영등포구 당산로 49길 22 현대리버사이드 2층 (당산역 도보 3분)만 표기. 김포 본사 주소는 쓰지 않음.
+- **이메일**: `@strongpeople.co.kr`만 사용. `@strongpeople-ad.com` 표기 금지.
+- **대표번호**: 1800-9014.
+- **고객용 모드**: `?client=1`로 열면 배지가 붙고, 상단 네비·본문 링크에 `client=1`이 전파됩니다. 새 페이지를 추가하면 각 페이지 하단 `PAGE` 정규식에 파일명을 추가해야 전파됩니다.
+- **디자인 톤**: 다크 네이비(`#07172A`) + 아이보리(`#F7F4EE`) + 액센트 블루(`#1E4FD8`). 다크 모드 자동 대응.
+- **문장**: `word-break: keep-all` 유지. 줄바꿈은 의미 단위로만. (자세한 기준은 `CLAUDE.md`)
+
+---
+
+## 4. 데이터와 갱신
+
+| 파일 | 쓰는 페이지 | 갱신 방법 |
+| --- | --- | --- |
+| `data.json` | `index.html` | Apps Script(`apps_script_Code.gs`)가 시트에서 갱신 |
+| `press_data.json` | `press.html` | `tools/refresh.py` |
+| `cafe_data.json` | `cafe.html` | `tools/refresh.py` |
 
 ```bash
 python3 tools/refresh.py          # press_data.json / cafe_data.json 재생성
-python3 tools/refresh.py --push   # 재생성 후 GitHub에 반영 (1~2분 뒤 페이지 적용)
+python3 tools/refresh.py --push   # 재생성 후 GitHub 반영
 ```
 
-- `index.html`의 `data.json`은 기존 Apps Script(`apps_script_Code.gs`)가 계속 갱신합니다.
-- `cafe.html`의 발행 가능 여부는 시트에서 매일 11:30 갱신되므로, 그 뒤에 `refresh.py`를 돌리면 최신 상태가 반영됩니다.
+- 시트는 공개 읽기(`gviz` CSV / `htmlview`)로 수집합니다. 분당 호출 제한(429)에 걸리면 잠시 뒤 다시 실행하세요.
+- `cafe_data.json`의 발행 가능 여부는 원본 시트에서 매일 11:30 갱신됩니다. 그 뒤에 `refresh.py`를 돌리면 최신 상태가 반영됩니다.
+- `cafe_data.json` 구조: `cafes`는 배열의 배열입니다. `[0]` 카페명 · `[1]` URL · `[2]` 업종 인덱스(`c1s`) · `[3]` 2차 분류 · `[4]` 지역 · `[6]` 회원수 · `[7]` 랭킹 인덱스(`ranks`) · `[8]` 활성화 · `[9]` 발행 가능 · `[10]` 핫딜 게시판 · `[11]` 새싹 가능 · `[12]` VIP · `[13]` VVIP · `[14]` 금지 사항 · `[15]` 진입 불가 · `[17]` 비실명 · `[18]` 링크 삽입 · `[20]` 탭 인덱스 배열.
+
+---
+
+## 5. 검수
+
+- PC 1440×900 / 모바일 390×844에서 콘솔 에러 0, 가로 넘침 0, 어색한 줄바꿈 0을 확인합니다.
+- `products.html`은 주력 6종 카드·실전 옵션 17행·패키지 4종·상세 시트의 모든 버튼과 하위 링크를 전수 클릭해 404·오매칭이 없는지 봅니다.
+- `cafe.html`은 PC 표 렌더, 더 보기 버튼이 없는지, 업종 탭과 VIP/VVIP 중복 노출, `?tab=vip`·`?tab=vvip` 동작을 확인합니다.
+- 검수 스크린샷은 `work/shots_products_v8/`, `work/shots_cafe_v8/`에 저장합니다.
