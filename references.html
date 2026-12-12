@@ -422,12 +422,26 @@ function mark(t, q) {
   return e.replace(re, '<mark>$1</mark>');
 }
 
-const state = {tab: 'cafe', ind: -1, q: '', open: new Set()};
+const state = {tab: 'cafe', ind: -1, q: '', open: new Set(), type: ''};
 const PREVIEW = 12;
 /* ?tab=cafe|hotdeal|thread — 링크로 바로 해당 탭 열기 */
 const TAB_ALIASES = {cafe: 'cafe', hotdeal: 'hotdeal', hot: 'hotdeal', thread: 'thread', threads: 'thread'};
 const START_TAB = TAB_ALIASES[(new URLSearchParams(location.search).get('tab') || '').toLowerCase()];
 if (START_TAB) state.tab = START_TAB;
+/* ?type=정보형|질문형|후기형 · ?group=병의원 — 상품 상세에서 특정 레퍼런스로 바로 연결 */
+(function () {
+  const p = new URLSearchParams(location.search);
+  const T = { 'info': '정보형', '정보': '정보형', '정보형': '정보형', 'info형': '정보형',
+              'question': '질문형', '질문형': '질문형', 'q': '질문형',
+              'review': '후기형', '후기형': '후기형', '후기': '후기형' };
+  const raw = (p.get('type') || '').trim();
+  if (raw) state.type = T[raw] || T[raw.toLowerCase()] || raw;
+  const g = (p.get('group') || '').trim();
+  if (g) {
+    const i = DATA[state.tab].findIndex(x => (x.label || '').indexOf(g) > -1);
+    if (i > -1) state.ind = i;
+  }
+})();
 
 /* 카운트 채우기 */
 const totals = {};
@@ -464,12 +478,14 @@ function render() {
   const all = rowsOf(state.tab);
   const rows = all.filter(r => {
     if (state.ind !== -1 && r.gi !== state.ind) return false;
+    if (state.type && String(r.t || '').indexOf(state.type) < 0) return false;
     if (!q) return true;
     return [r.n, r.k, r.t, r.group].filter(Boolean).join(' ').toLowerCase().includes(q);
   });
 
   $('#listTitle').textContent = S.title;
-  $('#listSub').textContent = `${DATA[state.tab].length}개 ${state.tab === 'thread' ? '구분' : '업종'} · ${all.length}건`;
+  $('#listSub').textContent = `${DATA[state.tab].length}개 ${state.tab === 'thread' ? '구분' : '업종'} · ${all.length}건`
+    + (state.type ? ` · ${state.type} 발행 ${rows.length}건` : '');
   $('#shown').textContent = rows.length;
   $('#unit').textContent = q || state.ind !== -1 ? `/ ${all.length}건` : '건';
 
@@ -609,7 +625,7 @@ render();
 <script>
 /* 고객용 링크(?client=1) 전파 — 상단 내비·바로가기·하단 메뉴 전체 */
 (function () {
-  var PAGE = /^(?:\.\/)?(?:index|press|cafe|products|sns-products|references)\.html$/;
+  var PAGE = /^(?:\.\/)?(?:index|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal)\.html$/;
   if (new URLSearchParams(location.search).get('client') !== '1') return;
   document.documentElement.classList.add('client');
   function patch(a) {

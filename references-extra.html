@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>상위노출 · 블로그 · 언론 레퍼런스 | (주)강한사람들</title>
+<meta name="description" content="지식인 상위노출·블로그 상위노출·블로그 배포·언론 기사 레퍼런스를 한 페이지에. 실제 발행 링크로 바로 확인하세요.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="상위노출 · 블로그 · 언론 레퍼런스 | (주)강한사람들">
+<meta property="og:description" content="지식인·블로그 상위노출, 블로그 배포, 언론 기사까지 실제 발행 링크로 확인하세요.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --paper:#F7F4EE; --paper-2:#EFEAE1; --card:#FFFDF9;
+    --ink:#0C1A2B; --ink-2:#41546B; --ink-3:#7B8899;
+    --line:#E1DACE; --line-2:#EDE8DF;
+    --accent:#1E4FD8; --accent-ink:#163EA8; --accent-soft:#EBF0FC;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    --shadow:0 1px 2px rgba(12,26,43,.04),0 12px 28px -20px rgba(12,26,43,.22);
+    --topbar:60px; --wrap:1160px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#0A1119; --paper-2:#0F1925; --card:#111C29;
+      --ink:#F1F4F8; --ink-2:#B9C5D3; --ink-3:#8593A5;
+      --line:#233342; --line-2:#1B2937;
+      --accent:#8AA9FF; --accent-ink:#AFC4FF; --accent-soft:rgba(138,169,255,.13);
+      --shadow:0 1px 2px rgba(0,0,0,.35),0 16px 32px -22px rgba(0,0,0,.8);
+    }
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.66;letter-spacing:-.011em;
+    overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,p,ul,ol{margin:0}
+  ul,ol{padding:0;list-style:none}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:12px;top:12px;z-index:200;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px}
+
+  .topbar{position:sticky;top:0;z-index:70;height:var(--topbar);background:color-mix(in srgb,var(--paper) 94%,transparent);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:var(--wrap);margin:0 auto;height:100%;padding:0 clamp(16px,3vw,28px);display:flex;align-items:center;gap:20px}
+  .brand{display:flex;flex-direction:column;justify-content:center;line-height:1.15;flex:none}
+  .brand b{font-size:16px;font-weight:800;letter-spacing:-.045em}
+  .brand span{font-family:var(--serif);font-size:9.5px;letter-spacing:.18em;color:var(--ink-3);margin-top:3px}
+  .client-badge{display:none;align-items:center;height:18px;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-size:9.5px;font-weight:700;vertical-align:3px;margin-left:6px}
+  html.client .client-badge{display:inline-flex}
+  .topnav{display:flex;align-items:center;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+  .topnav::-webkit-scrollbar{display:none}
+  .topnav a{font-size:13px;font-weight:500;color:var(--ink-2);padding:8px 11px;border-radius:999px;white-space:nowrap}
+  .topnav a:hover{color:var(--ink);background:var(--paper-2)}
+  .topnav a.on{color:var(--ink);font-weight:700;background:var(--paper-2)}
+  .topnav a.kakao{color:var(--paper);background:var(--ink);font-weight:600;padding:8px 14px;margin-left:6px}
+  .topnav a.kakao:hover{background:var(--accent);color:#fff}
+
+  .hero{background:radial-gradient(120% 130% at 88% 4%, #17406C 0%, #0B2138 42%, #06121F 100%);color:#F3F6FB;padding:clamp(28px,3.6vw,48px) 0}
+  .hero-in{max-width:var(--wrap);margin:0 auto;padding:0 clamp(18px,3.4vw,30px)}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:#A9C0E0;margin-bottom:14px}
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:#7FA8FF;box-shadow:0 0 0 4px rgba(127,168,255,.16)}
+  .hero h1{font-size:clamp(25px,3.2vw,38px);line-height:1.24;font-weight:800;letter-spacing:-.05em;color:#fff;max-width:22em}
+  .hero h1 em{font-style:normal;color:#9DBCFF}
+  .hero p{margin-top:12px;max-width:44em;font-size:clamp(13px,1.1vw,14.5px);line-height:1.8;color:rgba(243,246,251,.66)}
+
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(18px,3.4vw,30px) 80px}
+  .tabbar{position:sticky;top:var(--topbar);z-index:60;background:color-mix(in srgb,var(--paper) 96%,transparent);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin:0 calc(-1 * clamp(18px,3.4vw,30px));padding:0 clamp(18px,3.4vw,30px)}
+  .tabs{display:flex;gap:5px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);
+    font-size:13px;font-weight:650;color:var(--ink-2);letter-spacing:-.02em;white-space:nowrap}
+  .tab b{font-size:11px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .tab.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .tab.on b{color:color-mix(in srgb,var(--paper) 60%,transparent)}
+  .listhead{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:26px}
+  .listhead h2{font-size:clamp(20px,2.2vw,26px);font-weight:800;letter-spacing:-.045em;line-height:1.35}
+  .listhead p{margin-top:6px;font-size:13.5px;color:var(--ink-2);line-height:1.7;max-width:58ch}
+  .listhead .cnt{font-size:12.5px;color:var(--ink-3);font-weight:650;white-space:nowrap}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+  .card{display:flex;flex-direction:column;gap:6px;padding:15px 16px;background:var(--card);border:1px solid var(--line);border-radius:13px;
+    transition:border-color .16s,transform .16s,box-shadow .16s;min-width:0}
+  .card:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line));transform:translateY(-1px);box-shadow:var(--shadow)}
+  .card .k{font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--accent);font-family:var(--serif)}
+  .card .n{font-size:14.5px;font-weight:750;letter-spacing:-.03em;line-height:1.4;word-break:keep-all}
+  .card .m{font-size:11.8px;color:var(--ink-3);line-height:1.55;word-break:break-all}
+  .card .go{margin-top:2px;font-size:11.5px;font-weight:700;color:var(--ink-2)}
+  .card .go i{font-style:normal;color:var(--accent);margin-left:3px}
+  .shot{display:flex;flex-direction:column;gap:7px;padding:15px 16px;background:var(--card);border:1px dashed color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:13px}
+  .shot .n{font-size:14px;font-weight:750;letter-spacing:-.03em;line-height:1.4}
+  .shot .m{font-size:11.8px;color:var(--ink-3);line-height:1.55}
+  .empty{padding:26px 18px;border:1px dashed var(--line);border-radius:13px;background:var(--paper-2);font-size:13.5px;line-height:1.75;color:var(--ink-2)}
+  .empty b{color:var(--ink)}
+  .note{margin-top:18px;padding:12px 14px;border:1px dashed var(--line);border-radius:11px;background:var(--paper-2);font-size:12.4px;line-height:1.7;color:var(--ink-2)}
+  .note b{color:var(--ink)}
+  .cta{margin-top:44px;border-radius:22px;background:radial-gradient(130% 140% at 88% 0%, #17406C 0%, #0A2038 45%, #06121F 100%);
+    color:#fff;padding:clamp(24px,3.6vw,40px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:center}
+  .cta h2{font-size:clamp(19px,2.1vw,26px);line-height:1.4;font-weight:800;letter-spacing:-.04em}
+  .cta p{margin-top:8px;font-size:13px;line-height:1.7;color:rgba(255,255,255,.64);max-width:38ch}
+  .cta-act{display:flex;flex-direction:column;gap:8px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:999px;font-size:13.5px;font-weight:650}
+  .btn.p{background:#fff;color:#0B1B2E}
+  .btn.g{border:1px solid rgba(255,255,255,.26);color:#fff}
+  .btn.g:hover{background:rgba(255,255,255,.1)}
+  .foot{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:12px;line-height:1.8;color:var(--ink-3)}
+  .foot b{color:var(--ink);font-size:12.5px;font-weight:750}
+  .foot a{color:var(--ink-2);border-bottom:1px solid var(--line)}
+  .foot a:hover{color:var(--accent)}
+  @media (max-width:1023px){
+    .topnav a:not(.kakao){display:none}
+    .cards{grid-template-columns:1fr 1fr}
+    .cta{grid-template-columns:1fr}
+  }
+  @media (max-width:719px){
+    :root{--topbar:54px}
+    body{font-size:15px}
+    .brand span{display:none}
+    .hero h1{font-size:23px}
+    .cards{grid-template-columns:1fr}
+    .tab{font-size:12px;padding:7px 11px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#list">본문으로 바로가기</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./products.html" aria-label="강한사람들 마케팅 상품 안내"><b>강한사람들<span class="client-badge">고객용</span></b><span>REFERENCE</span></a>
+    <nav class="topnav" aria-label="페이지 이동">
+      <a href="./index.html">핫딜·커뮤니티</a>
+      <a href="./press.html">언론사</a>
+      <a href="./cafe.html">카페 총정리</a>
+      <a href="./products.html">전체상품</a>
+      <a href="./sns-products.html">SNS 상품</a>
+      <a href="./references.html">레퍼런스</a>
+      <a href="./guide.html">가이드</a>
+      <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <p class="eyebrow"><i></i>상위노출 · 블로그 · 언론</p>
+    <h1>말로 설명하는 것보다<br><em>실제 발행된 링크</em> 한 개가 낫습니다.</h1>
+    <p>지식인·블로그 상위노출, 블로그 배포, 언론 기사까지 실제로 나간 결과물입니다. 업종이 맞지 않으면 카톡으로 요청해 주세요. 해당 업종 자료를 찾아 보내 드립니다.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="tabbar">
+    <div class="tabs" id="tabs" role="tablist" aria-label="레퍼런스 구분"></div>
+  </div>
+
+  <section id="list">
+    <div class="listhead">
+      <div>
+        <h2 id="listTitle"></h2>
+        <p id="listSub"></p>
+      </div>
+      <span class="cnt" id="listCnt"></span>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div id="extra"></div>
+  </section>
+
+  <div class="note">※ 링크는 실제 발행 원문입니다. 카페·블로그 정책이나 작성자 사정으로 오래된 글은 삭제될 수 있습니다. 표시된 레퍼런스 외 업종은 담당자에게 요청하시면 별도로 전달드립니다.</div>
+
+  <section class="cta" aria-label="상담 안내">
+    <div>
+      <h2>우리 업종 레퍼런스가 안 보이면</h2>
+      <p>업종과 제품만 알려주시면 맞는 레퍼런스를 골라 보내 드립니다. 견적과 원고 샘플도 함께 정리해 드립니다.</p>
+    </div>
+    <div class="cta-act">
+      <a class="btn p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 기획안 받기</a>
+      <a class="btn g" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡으로 요청하기</a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <b>(주)강한사람들</b> · 서울 영등포구 당산로 49길 22 현대리버사이드 2층 (당산역 도보 3분)<br>
+    대표번호 <a href="tel:18009014">1800-9014</a> · <a href="mailto:wkdwltjs26@strongpeople.co.kr">wkdwltjs26@strongpeople.co.kr</a> · 인스타·SNS <a href="mailto:qkrwl6309@strongpeople.co.kr">qkrwl6309@strongpeople.co.kr</a><br>
+    <span style="display:inline-block;margin-top:8px;font-size:11px">카페·핫딜 레퍼런스는 <a href="./references.html">대표 레퍼런스</a>에서 업종별로 보실 수 있습니다.</span>
+  </footer>
+</div>
+
+<script>
+const MEDIA = {
+  'kids.donga.com':'어린이동아','www.etoday.co.kr':'이투데이','www.kmib.co.kr':'국민일보','fashionbiz.co.kr':'패션비즈',
+  'www.jeonmin.co.kr':'전민일보','www.sisunnews.co.kr':'시선뉴스','magazine.hankyung.com':'한경매거진','www.stardailynews.co.kr':'스타데일리뉴스',
+  'www.imaeil.com':'매일신문','www.khan.co.kr':'경향신문','www.news1.kr':'뉴스1','www.hankyung.com':'한국경제',
+  'www.donga.com':'동아일보','sjbnews.com':'새전북신문','www.kdpress.co.kr':'경도신문','www.it-b.co.kr':'IT비즈'
+};
+const PRESS_LINKS = ["https://kids.donga.com/news/articleView.html?idxno=166025", "https://www.etoday.co.kr/news/view/2474012", "https://www.kmib.co.kr/article/view.asp?arcid=0028161131&code=61171811&cp=nv", "https://fashionbiz.co.kr/article/216539", "https://www.jeonmin.co.kr/news/articleView.html?idxno=418415", "https://www.sisunnews.co.kr/news/articleView.html?idxno=224797", "https://magazine.hankyung.com/business/article/202505229385b", "https://magazine.hankyung.com/business/article/202505229381b", "https://www.stardailynews.co.kr/news/articleView.html?idxno=488094", "https://www.imaeil.com/page/view/2025052211245441422", "https://www.jeonmin.co.kr/news/articleView.html?idxno=418270", "https://www.khan.co.kr/article/202505221615018", "https://www.news1.kr/industry/general-industry/5790972", "https://www.hankyung.com/article/202505217492O", "https://www.donga.com/news/Economy/article/all/20250521/131655107/1", "https://www.stardailynews.co.kr/news/articleView.html?idxno=487953", "https://www.jeonmin.co.kr/news/articleView.html?idxno=418237", "http://sjbnews.com/news/news.php?number=850603", "https://www.stardailynews.co.kr/news/articleView.html?idxno=487935", "https://www.sisunnews.co.kr/news/articleView.html?idxno=224750", "http://www.kdpress.co.kr/news/articleView.html?idxno=137963", "https://www.it-b.co.kr/news/articleView.html?idxno=81872"];
+const BLOG_LINKS = ["https://blog.naver.com/l8nhbttc/223850847173", "https://blog.naver.com/e5sbq24l/223849887318", "https://blog.naver.com/w486svqa/223832408077", "https://blog.naver.com/cr987d6z/223829677767", "https://blog.naver.com/xsuz8kd0/223829674386", "https://blog.naver.com/xsuz8kd0/223829674386", "https://blog.naver.com/lady30792/223821052211", "https://blog.naver.com/slow1437/223819531518", "https://blog.naver.com/y1svgh2n/223819545576", "https://m.blog.naver.com/oarpa8cw/223810311172", "https://blog.naver.com/uhfxb6qe/223879314570", "https://blog.naver.com/53alrdku/223879496699", "https://blog.naver.com/uhfxb6qe/223879314570", "https://blog.naver.com/53alrdku/223879496699", "https://blog.naver.com/ey6bm3so/223880464588", "https://blog.naver.com/iv0ucq1y/223881796742", "https://blog.naver.com/rwverlyc/223882875364", "https://blog.naver.com/fikg03gd/223879637179", "https://blog.naver.com/w486svqa", "https://blog.naver.com/xsuz8kd0/223882879244", "https://blog.naver.com/iv0ucq1y/223882886937", "https://blog.naver.com/rwverlyc/223889415193", "https://blog.naver.com/z11v2fe6/223889418536", "https://blog.naver.com/rwverlyc/223889557720", "https://blog.naver.com/ynjxa590t2/223890744776", "https://blog.naver.com/vador/223895910529", "https://blog.naver.com/ln836qso/223897848498", "https://blog.naver.com/cr987d6z/223896784396", "https://blog.naver.com/kyp04q4o/223896717064", "https://blog.naver.com/xsuz8kd0/223902405914"];
+
+const DATA = {
+  jisin: {
+    tab: '지식인 상위노출', count: 4,
+    title: '지식인 상위노출',
+    sub: '지정 키워드로 1페이지 노출을 진행한 캡처입니다. 노출 화면은 상담 시 원본으로 보내 드립니다.',
+    kind: 'shot',
+    rows: [
+      ['월 보장', '1페이지 노출 진행', '키워드 · 요철 없애는 법'],
+      ['건바이', '1페이지 노출 진행', '키워드 · 토너패드 추천'],
+      ['월 보장', '1페이지 노출 진행', '키워드 · 요철 없애는 법'],
+      ['일 보장', '1페이지 노출 진행', '키워드 · 랏토샷']
+    ]
+  },
+  blogrank: {
+    tab: '블로그 상위노출', count: 5,
+    title: '블로그 상위노출',
+    sub: '일 보장으로 1페이지 노출을 진행한 사례입니다. 키워드 난이도에 따라 단가와 기간이 달라집니다.',
+    kind: 'shot',
+    rows: [
+      ['일 보장', '1페이지 노출 진행', '키워드 · 홍대파스타맛집'],
+      ['일 보장', '1페이지 노출 진행', '키워드 · 담적병'],
+      ['일 보장', '1페이지 노출 진행', '키워드 · 담적병'],
+      ['일 보장', '1페이지 노출 진행', '키워드 · 사주궁합'],
+      ['일 보장', '1페이지 노출 진행', '키워드 · 인터넷사주']
+    ]
+  },
+  blogdist: {
+    tab: '블로그 배포', count: BLOG_LINKS.length,
+    title: '블로그 일반배포',
+    sub: '사진과 가이드만 주고 블로거가 작성한 배포 글입니다. 상위노출 상품이 아니라 제목 검색 노출이 정상 기준입니다.',
+    kind: 'link',
+    rows: BLOG_LINKS.map((u, i) => ['배포 예시 ' + (i + 1), 'blog.naver.com', u])
+  },
+  press: {
+    tab: '언론 기사', count: PRESS_LINKS.length,
+    title: '언론 홍보',
+    sub: '제휴 매체에 송출되어 포털에 노출된 기사입니다. 매체·업종에 따라 단가가 다릅니다.',
+    kind: 'link',
+    rows: PRESS_LINKS.map((u, i) => {
+      let host = '';
+      try { host = new URL(u).host; } catch (e) {}
+      return [MEDIA[host] || host, '기사 예시 ' + (i + 1), u];
+    })
+  },
+  danggeun: {
+    tab: '당근', count: 0,
+    title: '당근 레퍼런스',
+    sub: '당근 동네생활 레퍼런스는 현재 정리된 공개 링크가 없습니다.',
+    kind: 'empty',
+    rows: []
+  }
+};
+
+const ORDER = ['blogdist', 'press', 'jisin', 'blogrank', 'danggeun'];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function renderTabs(active){
+  $('#tabs').innerHTML = ORDER.map(k => {
+    const d = DATA[k];
+    return '<button class="tab' + (k === active ? ' on' : '') + '" role="tab" aria-selected="' + (k === active) + '" data-tab="' + k + '">'
+      + esc(d.tab) + ' <b>' + d.count + '</b></button>';
+  }).join('');
+}
+function render(k){
+  const d = DATA[k] || DATA.blogdist;
+  renderTabs(k);
+  $('#listTitle').textContent = d.title;
+  $('#listSub').textContent = d.sub;
+  $('#listCnt').textContent = d.count ? d.count + '건' : '';
+  const cards = $('#cards');
+  const extra = $('#extra');
+  cards.innerHTML = '';
+  extra.innerHTML = '';
+  if (d.kind === 'empty'){
+    extra.innerHTML = '<div class="empty"><b>당근 레퍼런스는 아직 정리된 링크가 없습니다.</b><br>'
+      + '동네생활 게시는 지역·동네 단위로 진행되고, 게시글이 짧은 시간에 내려가는 경우가 많아 링크를 모아 두지 못했습니다. '
+      + '진행 지역과 업종을 알려주시면 최근 진행 건의 캡처를 담당자가 바로 찾아 보내 드립니다.</div>';
+    return;
+  }
+  if (d.kind === 'shot'){
+    cards.innerHTML = d.rows.map(r => '<div class="shot">'
+      + '<span class="k">' + esc(r[0]) + '</span>'
+      + '<span class="n">' + esc(r[1]) + '</span>'
+      + '<span class="m">' + esc(r[2]) + '</span>'
+      + '<span class="m">노출 화면 캡처 · 요청 시 원본 전달</span></div>').join('');
+    return;
+  }
+  cards.innerHTML = d.rows.map(r => '<a class="card" href="' + esc(r[2]) + '" target="_blank" rel="noopener">'
+    + '<span class="k">' + esc(r[1]) + '</span>'
+    + '<span class="n">' + esc(r[0]) + '</span>'
+    + '<span class="m">' + esc(r[2].replace(/^https?:\/\//, '').slice(0, 48)) + '</span>'
+    + '<span class="go">원문 보기 <i>↗</i></span></a>').join('');
+}
+$('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('.tab');
+  if (!b) return;
+  render(b.dataset.tab);
+  const u = new URL(location.href);
+  u.searchParams.set('tab', b.dataset.tab);
+  history.replaceState(null, '', u);
+});
+const start = new URLSearchParams(location.search).get('tab');
+render(DATA[start] ? start : 'blogdist');
+
+/* 고객용 링크(?client=1) 전파 */
+(function(){
+  const PAGE = /^(?:\.\/)?(?:index|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal)\.html$/;
+  if (new URLSearchParams(location.search).get('client') !== '1') return;
+  document.documentElement.classList.add('client');
+  function patch(a){
+    const raw = a.getAttribute('href') || '';
+    if (raw.indexOf('client=1') > -1) return;
+    const hash = raw.indexOf('#') > -1 ? raw.slice(raw.indexOf('#')) : '';
+    const path = raw.split('#')[0].split('?')[0];
+    if (!PAGE.test(path)) return;
+    a.setAttribute('href', path + '?client=1' + hash);
+  }
+  function run(){ Array.prototype.forEach.call(document.querySelectorAll('a[href]'), patch); }
+  run();
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (a) patch(a); }, true);
+})();
+</script>
+</body>
+</html>

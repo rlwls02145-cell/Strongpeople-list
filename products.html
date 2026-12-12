@@ -149,6 +149,23 @@
   .hero-foot span + span::before{content:"·";margin:0 16px;color:rgba(255,255,255,.26);font-weight:700}
   .hero-foot b{color:rgba(255,255,255,.82);font-weight:600}
 
+  /* ── 강점 3 ─────────────────────────────────────── */
+  .why{background:linear-gradient(180deg,var(--paper-2),var(--paper));border-bottom:1px solid var(--line)}
+  .why-in{max-width:var(--wrap);margin:0 auto;padding:clamp(26px,3.4vw,44px) clamp(18px,4vw,32px) clamp(22px,2.8vw,34px)}
+  .why-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:clamp(16px,2vw,22px)}
+  .why-head .kicker{margin-bottom:9px}
+  .why-head h2{font-size:clamp(20px,2.2vw,27px);line-height:1.34;font-weight:800;letter-spacing:-.045em}
+  .why-head p{font-size:13px;line-height:1.65;color:var(--ink-3);max-width:26em}
+  .why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+  .why-item{padding:20px clamp(16px,2vw,26px) 4px 0;border-right:1px solid var(--line);min-width:0}
+  .why-item:last-child{border-right:0;padding-right:0}
+  .why-item:not(:first-child){padding-left:clamp(16px,2vw,26px)}
+  .why-no{display:inline-flex;align-items:center;gap:8px;font-family:var(--serif);font-size:11px;letter-spacing:.14em;color:var(--accent)}
+  .why-no::after{content:"";width:22px;height:1px;background:color-mix(in srgb,var(--accent) 35%,transparent)}
+  .why-item h3{margin-top:9px;font-size:clamp(15px,1.3vw,17px);font-weight:800;letter-spacing:-.04em;line-height:1.4}
+  .why-item p{margin-top:9px;font-size:13px;line-height:1.78;color:var(--ink-2);letter-spacing:-.015em}
+  .why-item .tagline{display:block;margin-top:9px;font-size:11.5px;font-weight:650;color:var(--ink-3)}
+
   /* ── 본문 틀 ─────────────────────────────────────── */
   .shell{max-width:var(--wrap);margin:0 auto;padding:0 clamp(18px,4vw,32px);display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(30px,4.4vw,64px);align-items:start}
   .toc{position:sticky;top:calc(var(--topbar) + 24px);align-self:start;padding-top:clamp(44px,5vw,72px);max-height:calc(100vh - var(--topbar) - 40px);overflow:auto;scrollbar-width:none}
@@ -543,6 +560,8 @@
     .mc:first-child,.mc:last-child{grid-template-columns:1fr;grid-template-areas:"head" "hook" "money" "facts" "links" "act"}
     .mc:first-child .mc-money,.mc:last-child .mc-money{grid-template-columns:1fr 1fr;margin-top:14px}
     .mc:first-child .mc-hook,.mc:last-child .mc-hook{font-size:15.5px}
+    .why-grid{grid-template-columns:1fr;border-top:0}
+    .why-item,.why-item:not(:first-child){padding:16px 0 18px;border-right:0;border-top:1px solid var(--line)}
   }
   @media (max-width:900px){
     .mcards{grid-template-columns:1fr}
@@ -582,6 +601,11 @@
     .hero-facts{display:none}
     .hero-foot{margin-top:14px;padding:11px 0 13px;display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:10.5px;line-height:1.55}
     .hero-foot span + span::before{content:none}
+    .why-in{padding-top:24px;padding-bottom:22px}
+    .why-head h2{font-size:20px}
+    .why-head p{display:none}
+    .why-item h3{font-size:15.5px}
+    .why-item p{font-size:12.4px;line-height:1.75}
 
     #main-products{padding-top:28px}
     .sec{padding-top:38px}
@@ -731,7 +755,7 @@
         <div class="hero-copy">
           <p class="eyebrow"><i></i>(주)강한사람들 · 마케팅 상품 안내</p>
           <h1>후기 한 건 <span class="hl">13,000원</span>부터,<br>검색 첫 화면까지 한 번에.</h1>
-          <p class="hero-lede">광고비만 태우고 남는 게 없다면, 대개 채널을 잘못 고른 탓입니다. 지금 실제로 매출이 나가는 것들만 단가 그대로 적었습니다.</p>
+          <p class="hero-lede">돈 쓴 만큼 안 나오면, 대개 채널이 문제입니다.<br>지금 실제로 매출이 나가는 채널만 골라서, 단가 그대로 적었습니다.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 기획안 받기</a>
             <a class="btn btn-ghost" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
@@ -741,6 +765,7 @@
             <a href="./index.html">핫딜·커뮤니티 <i>↗</i></a>
             <a href="./press.html">언론사 <i>↗</i></a>
             <a href="./cafe.html">카페 총정리 <i>↗</i></a>
+            <a href="./guide.html">가이드·양식 <i>↗</i></a>
           </div>
         </div>
         <aside class="hero-facts" aria-label="주력 상품 시작가">
@@ -757,6 +782,38 @@
         <span>크몽 누적 거래 <b>4,418건</b></span>
         <span>전 상품 <b>세금계산서 발행</b></span>
         <span>표기 단가는 <b>VAT 별도</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" aria-label="강한사람들이 일하는 방식">
+    <div class="why-in">
+      <div class="why-head">
+        <div>
+          <p class="kicker"><b>WHY US</b> <i></i></p>
+          <h2>잘 하는 곳이 따로 있는 이유가 있습니다.</h2>
+        </div>
+        <p>세 가지만 보시면 됩니다. 늘 같은 기준으로 일합니다.</p>
+      </div>
+      <div class="why-grid">
+        <article class="why-item">
+          <span class="why-no">01</span>
+          <h3>기획·촬영부터<br>인스타·네이버 확산까지 한 팀</h3>
+          <p>기획은 A사, 촬영은 B사, 광고 집행은 또 다른 곳.<br>중간에서 전달만 하다 일정이 먼저 밀립니다.<br>앞에서 만든 콘텐츠랑 뒤에서 터뜨릴 채널이 따로 놀면 결과도 따로 놉니다.<br>저희는 기획·촬영부터 자사 221만 인스타와 3,000개 네이버 카페·핫딜·스레드·언론·리포트까지 끊김 없이 이어서 갑니다.</p>
+          <span class="tagline">카페 · 핫딜 · 스레드 · 언론 PR · 리포트</span>
+        </article>
+        <article class="why-item">
+          <span class="why-no">02</span>
+          <h3>동시 100업체 정원제<br>자리가 비어야 신규</h3>
+          <p>담당자 한 명이 수십 곳을 맡으면 남는 건 빠른 답장뿐입니다.<br>저희는 동시에 맡는 업체를 100곳으로 묶어 뒀습니다.<br>재계약하는 곳을 먼저 챙기고, 자리가 차면 신규는 멈춥니다.<br>빈자리가 났을 때만 문의 순서대로 들어갑니다. 대신 들어가면 끝까지 갑니다.</p>
+          <span class="tagline">재계약 최우선 · 100곳 정원 · 대기 후 착수</span>
+        </article>
+        <article class="why-item">
+          <span class="why-no">03</span>
+          <h3>실행팀이 직접 보고<br>구조를 짭니다</h3>
+          <p>카페 바이럴 한 건은 카톡이랑 레퍼런스만 봐도 됩니다.<br>근데 여러 채널을 묶어 매출을 만들어야 하는 건 다릅니다.<br>실제로 돌리는 팀이 서울·수도권이면 직접 방문하고, 아니면 당산역 사무실에서 얼굴 보고 제품과 구조를 맞춥니다.<br>여기서 한 번 맞춰 놓으면 중간에 흔들리지 않습니다.</p>
+          <span class="tagline">서울·수도권 방문 · 당산역 사무실 미팅</span>
+        </article>
       </div>
     </div>
   </section>
@@ -791,7 +848,7 @@
       <section class="sec" id="options">
         <div class="sec-head">
           <p class="kicker"><b>02</b> Options <i></i></p>
-          <h2>메인에 얹으면 훨씬 세지는 실전 옵션들.</h2>
+          <h2>주력 6종에 얹으면 커지는 옵션들.</h2>
           <p class="sec-lede">하나만 필요해도, 주력 6종에 얹어도 됩니다.</p>
         </div>
         <div class="olist">
@@ -905,7 +962,7 @@
         <div class="cta-actions">
           <a class="btn btn-primary" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 기획안 받기</a>
           <a class="btn btn-ghost" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡 채널로 상담하기</a>
-          <a class="btn btn-ghost" href="https://ripe-syrup-5b9.notion.site/1e5da38a536580f1896be99567804b09" target="_blank" rel="noopener">노션에서 전체 상품 보기 ↗</a>
+          <a class="btn btn-ghost" href="./guide.html" target="_blank" rel="noopener">가이드 · 작성 양식 보기 ↗</a>
           <small>평일 10:00–18:00 · 1:1 전담 카카오톡 진행</small>
         </div>
       </section>
@@ -931,7 +988,7 @@
             <ul>
               <li><a href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡 채널</a></li>
               <li><a href="./references.html">대표 레퍼런스</a></li>
-              <li><a href="https://ripe-syrup-5b9.notion.site/1e5da38a536580f1896be99567804b09" target="_blank" rel="noopener">노션 전체 상품 안내</a></li>
+              <li><a href="./guide.html">가이드 · 작성 양식</a></li>
             </ul>
           </div>
         </div>
@@ -984,7 +1041,7 @@
       <div id="sheetBody"></div>
     </div>
     <div class="sheet-foot">
-      <a class="btn btn-ghost" id="sheetNotion" href="#" target="_blank" rel="noopener">노션 원문</a>
+      <a class="btn btn-ghost" id="sheetNotion" href="#" target="_blank" rel="noopener">가이드 · 자료</a>
       <button class="btn btn-ghost" id="sheetPick" type="button">담기</button>
       <a class="btn btn-primary" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">이 상품 카톡 문의</a>
     </div>
@@ -993,48 +1050,54 @@
 
 <script>
 const KAKAO = 'https://pf.kakao.com/_dMQyG';
-const NOTION_MAIN = 'https://ripe-syrup-5b9.notion.site/1e5da38a536580f1896be99567804b09';
+const NOTION_MAIN = './guide.html';
 
-/* 노션·시트·드라이브 원본 링크 */
+/* 사이트 안 웹페이지로 전부 교체 — 옛 구글시트·문서·노션 링크는 쓰지 않습니다 */
 const L = {
-  cafeList:'https://docs.google.com/spreadsheets/d/1xXx0xDj4ri0iQXWkO5F6FxmNpOzcugdpw23aRFnbLpE/edit?gid=50775847#gid=50775847',
-  vipList:'https://docs.google.com/spreadsheets/d/1xXx0xDj4ri0iQXWkO5F6FxmNpOzcugdpw23aRFnbLpE/edit?gid=184799773#gid=184799773',
-  vvipList:'https://docs.google.com/spreadsheets/d/1xXx0xDj4ri0iQXWkO5F6FxmNpOzcugdpw23aRFnbLpE/edit?gid=436077852#gid=436077852',
-  commuPrice:'https://docs.google.com/spreadsheets/d/1xXx0xDj4ri0iQXWkO5F6FxmNpOzcugdpw23aRFnbLpE/edit?gid=1326315769#gid=1326315769',
-  guideCafe:'https://docs.google.com/spreadsheets/d/1CAdI5Kob4VQmfvH5p54mCU_RAhOdJBQbHlh_3XwrptA/edit?gid=176997470#gid=176997470',
-  guideCafeAlt:'https://docs.google.com/spreadsheets/d/19duE61uY3HKLdbA67neQeCNcMnD1epigk2CTl9YJ2Ys/edit?gid=1567830312#gid=1567830312',
-  exampleCafe:'https://drive.google.com/file/d/1m4wjBnFrgwvnF0Y8-fUbYgTUKvkV2Mjf/view',
-  proposalCafe:'https://drive.google.com/file/d/1x6-2dBhH5ShTJH8J1_e6fB4n13xBBYsl/view',
-  reportForm:'https://drive.google.com/file/d/1sGbGS0ZK63AHC7YUD5vordhF58EJsOd7/view',
-  refCafe:'https://www.notion.so/201da38a536580c39d0ecaaff02c2e03',
-  draft1:'https://docs.google.com/document/d/1oFG62qKwQBjaYjfuccvpoDhYSV-M_G9_-hrqHOhKyxs/edit',
-  draft2:'https://docs.google.com/document/d/1o0XQE6eF1AMmeFB15QCSCm0iriekI9nVqqrNdHFmAgw/edit',
-  draft3:'https://docs.google.com/document/d/1LzY6RrcO9dttTIzb3-LYHBN_wsHYuMKB224B_RevcV8/edit',
-  refUp:'https://www.notion.so/202da38a5365802e873ee8d2d7d52d38',
-  refUpPremium:'https://www.notion.so/202da38a536580d8bc19f924daccb53c',
-  guideUp:'https://docs.google.com/spreadsheets/d/1HlWsbG-k9V9-WcsPcO8ph9s2HKt9IFYQp7fkAVYw3H0/edit?gid=0#gid=0',
-  exampleUp:'https://drive.google.com/file/d/1WFxK7lvRkBDRwzi5ey15tO-YB4P3Z3dY/view',
-  proposalUp:'https://drive.google.com/file/d/1-sJD6GHjRkH1LlRKO82nhoZghIXwc23i/view',
-  examplePremium:'https://drive.google.com/file/d/1hxw-9phElqwwy77FP3_0SRmuAgzy6PWt/view',
+  /* 채널 리스트 · 단가표 (이미 있는 웹) */
+  cafeList:'./cafe.html',
+  vipList:'./cafe.html?tab=vip',
+  vvipList:'./cafe.html?tab=vvip',
+  commuPrice:'./index.html',
+  pressPrice:'./press.html',
+  pressList:'./press.html',
+  instaPage:'./sns-products.html',
+  /* 가이드 · 양식 · 예시 (guide.html) */
+  guideCafe:'./guide.html#cafe',
+  guideCafeAlt:'./guide.html#cafe-sns',
+  guideUp:'./guide.html#rank',
+  guideBlog:'./guide.html#blog',
+  guidePress:'./guide.html#press',
+  exampleCafe:'./guide.html#cafe',
+  exampleUp:'./guide.html#rank',
+  examplePremium:'./guide.html#copy',
+  exampleBlog:'./guide.html#copy',
+  exampleBlog2:'./guide.html#blog',
+  examplePress:'./guide.html#press',
+  reportForm:'./guide.html#report',
+  draft1:'./guide.html#copy',
+  draft2:'./guide.html#copy',
+  draft3:'./guide.html#copy',
+  proposalCafe:'./guide.html#proposal',
+  proposalUp:'./guide.html#proposal',
+  proposalPress:'./guide.html#proposal',
+  danggeunArea:'./guide.html#danggeun',
+  /* 레퍼런스 */
+  refCafe:'./references.html?tab=cafe',
+  refCafeHigh:'./references.html?tab=cafe&group=병의원',
+  refCafeConv:'./references.html?tab=cafe&type=질문형',
+  refCafeInfo:'./references.html?tab=cafe&type=정보형',
+  refHotdeal:'./references.html?tab=hotdeal',
+  refHotdeal2:'./references.html?tab=hotdeal',
+  refBlog:'./references-extra.html?tab=blogdist',
+  refUp:'./references-extra.html?tab=jisin',
+  refUpPremium:'./references-extra.html?tab=blogrank',
+  refPress:'./references-extra.html?tab=press',
+  refDanggeun:'./references-extra.html?tab=danggeun',
   refPremium1:'https://m.blog.naver.com/mntbwele204/224298124457',
   refPremium2:'https://m.blog.naver.com/PostView.naver?blogId=sungen22946&logNo=224276681184&navType=by',
-  guideBlog:'https://docs.google.com/spreadsheets/d/1S76MOy89CsCzp2gO4VMu4cWFnKN4qjKQHZkwdOp5i6o/edit?gid=0#gid=0',
-  exampleBlog:'https://drive.google.com/file/d/1hzNbbO6cR2Sn-LZ9MbTrHTOxyy5VUn_Z/view',
-  exampleBlog2:'https://drive.google.com/file/d/1eLx6bUR0E4hh60T5bBcPVXc_QdAdumbc/view',
-  refBlog:'https://www.notion.so/202da38a536580d881b8fcf4028af371',
-  refPress:'https://www.notion.so/202da38a536580189ecce9ae283a1d37',
-  pressPrice:'https://docs.google.com/spreadsheets/d/1A3J-Kbp4Z2j4ImcpKTsHrp0Gs3JmL8BNmAENPCuzZpA/edit?gid=1027440759#gid=1027440759',
-  pressList:'https://docs.google.com/spreadsheets/d/1rxRsevXTjh2jYHoSxFU4y1wrSQiYIxdRuJSoVK2Tx3Q/edit?gid=1027440759#gid=1027440759',
-  guidePress:'https://docs.google.com/spreadsheets/d/1XYdOvypYiqvyAaEgswJBvtXdOSqmgE7WWR-EfjKbR14/edit?gid=0#gid=0',
-  examplePress:'https://drive.google.com/file/d/18DTRBW3IukoAtBf4aBRng2-4iwKC7bJw/view',
-  proposalPress:'https://drive.google.com/file/d/1_7hgbq6CrOlrgjGUq2D4-junOliCi2I2/view',
-  refHotdeal:'https://www.notion.so/201da38a536580d78e8fc555167702c2',
-  refHotdeal2:'https://www.notion.so/201da38a53658057b6f6ef626c88b154',
-  exampleHotdeal:'https://www.notion.so/200da38a5365800496fce19f77e86aba',
-  hotdealPkg:'https://level-slime-21f.notion.site/28d08f27c4bd80609e63ccc69cc8b938',
-  danggeunArea:'https://drive.google.com/file/d/15NHLHaEsAOZhpvJX2hFNGHXIr1bVVx_s/view',
-  refDanggeun:'https://www.notion.so/25cda38a536580c081dfe2171a1a7bcf',
-  instaPage:'https://colorful-modem-ed3.notion.site/SNS-152f7e351e3a80ad8aacd8afe982634d'
+  exampleHotdeal:'./guide.html#hotdeal',
+  hotdealPkg:'./package-hotdeal.html'
 };
 
 const CATS = [
@@ -1099,17 +1162,17 @@ const PRODUCTS = [
       ['리스트 외 카페 (기준 미달)','+10,000원/계정','회원 수 기준을 못 채우는 카페']
     ],
     refs:[
-      ['카페 리스트 (발행 가능 카페)', L.cafeList, '시트'],
-      ['VIP 카페 리스트', L.vipList, '시트'],
-      ['VVIP 카페 리스트', L.vvipList, '시트'],
-      ['가이드라인 양식', L.guideCafe, '시트'],
-      ['가이드라인 작성 예시', L.exampleCafe, '문서'],
-      ['원고 예시본 1', L.draft1, '문서'],
-      ['원고 예시본 2', L.draft2, '문서'],
-      ['원고 예시본 3', L.draft3, '문서'],
-      ['제안서', L.proposalCafe, '문서'],
-      ['보고서 양식', L.reportForm, '문서'],
-      ['레퍼런스', L.refCafe, '노션']
+      ['카페 리스트 (발행 가능 카페)', L.cafeList, '리스트'],
+      ['VIP 카페 리스트', L.vipList, '리스트'],
+      ['VVIP 카페 리스트', L.vvipList, '리스트'],
+      ['가이드라인 양식', L.guideCafe, '가이드'],
+      ['가이드라인 작성 예시', L.exampleCafe, '가이드'],
+      ['원고 예시본 1', L.draft1, '가이드'],
+      ['원고 예시본 2', L.draft2, '가이드'],
+      ['원고 예시본 3', L.draft3, '가이드'],
+      ['제안서', L.proposalCafe, '가이드'],
+      ['보고서 양식', L.reportForm, '가이드'],
+      ['레퍼런스', L.refCafe, '레퍼런스']
     ],
     guide:'가이드라인 양식을 사본으로 떠서 작성해 주시면 원고 품질이 확 올라갑니다. 질문형은 댓글로 브랜드를 추천하는 방식, 후기형은 사용 후기 중심입니다.',
     refund:['발행 없이 원고만 작성된 뒤 취소해도 원고비가 발생합니다.','진행이 시작된 뒤 환불은 잔여 건 기준 50% 한도입니다.'],
@@ -1119,7 +1182,7 @@ const PRODUCTS = [
       '카페 회원 수·활성도는 실제 진행 가능 여부를 확인하는 과정에서 검토합니다.',
       '모든 표기 단가는 VAT 별도입니다.'
     ],
-    notion:'https://ripe-syrup-5b9.notion.site/321da38a536580cba09bfeeb28534c50'
+    notion:'./guide.html#cafe'
   },
   {
     id:'cafe_comment', cat:'nc', name:'네이버 댓글 마케팅', price:'3,000원~',
@@ -1153,11 +1216,11 @@ const PRODUCTS = [
       ['댓글 추가','+10,000원/건','모니터링 기본 주 10건 초과분']
     ],
     refs:[
-      ['보고서 양식', L.reportForm, '문서'],
-      ['제안서', L.proposalCafe, '문서'],
-      ['레퍼런스', L.refCafe, '노션'],
-      ['VIP 카페 리스트', L.vipList, '시트'],
-      ['VVIP 카페 리스트', L.vvipList, '시트']
+      ['보고서 양식', L.reportForm, '가이드'],
+      ['제안서', L.proposalCafe, '가이드'],
+      ['레퍼런스', L.refCafe, '레퍼런스'],
+      ['VIP 카페 리스트', L.vipList, '리스트'],
+      ['VVIP 카페 리스트', L.vvipList, '리스트']
     ],
     guide:'댓글 작성 기준은 사전에 협의합니다. 협의가 끝나면 컨펌 없이 협의한 조건대로 바로 작업합니다.',
     refund:['기간제 모니터링은 검색 게시글이 없어 댓글 작업을 못 했어도 기본 이용료가 발생합니다.'],
@@ -1167,7 +1230,7 @@ const PRODUCTS = [
       '기간제 모니터링은 실시간 감시가 아니라 정해진 시간에 검색하는 서비스입니다.',
       '브랜드명·줄임말·초성 같은 변형 검색어는 추가 키워드로 협의합니다.'
     ],
-    notion:'https://ripe-syrup-5b9.notion.site/321da38a53658004a50dff44288f5e1f'
+    notion:'./guide.html#report'
   },
   {
     id:'hotdeal', cat:'nc', name:'핫딜 · 커뮤니티 마케팅', price:'29,000원~',
@@ -1204,12 +1267,12 @@ const PRODUCTS = [
       ['장수왕 게시','실제 판매 상품 구매비용 청구','커뮤니티 일부 채널']
     ],
     refs:[
-      ['카페 리스트', L.cafeList, '시트'],
-      ['커뮤니티 단가표', L.commuPrice, '시트'],
-      ['핫딜 패키지 상품', L.hotdealPkg, '노션'],
-      ['가이드라인 작성 예시', L.exampleHotdeal, '노션'],
-      ['레퍼런스 1', L.refHotdeal, '노션'],
-      ['레퍼런스 2', L.refHotdeal2, '노션']
+      ['카페 리스트', L.cafeList, '리스트'],
+      ['커뮤니티 단가표', L.commuPrice, '리스트'],
+      ['핫딜 패키지 상품', L.hotdealPkg, '안내'],
+      ['가이드라인 작성 예시', L.exampleHotdeal, '안내'],
+      ['레퍼런스 1', L.refHotdeal, '레퍼런스'],
+      ['레퍼런스 2', L.refHotdeal2, '레퍼런스']
     ],
     guide:'가이드라인 양식은 상품 링크 · 메인 상품 · 최종가 · 희망 매체 · 희망 일시 · 해당 매체 게시 경험 여부 순으로 적으면 됩니다.',
     refund:['로얄·골드·프리미엄이 2시간 안에 삭제되면 디럭스·스탠다드로 A/S합니다. 이 조건 때문에 결제 후 환불은 어렵습니다.'],
@@ -1219,7 +1282,7 @@ const PRODUCTS = [
       '커뮤니티 A/S는 24시간 게시 기준입니다(야간 발행 시 다음날 처리).',
       '핫딜이 아닌 일반 배포도 대부분 가능하지만, 커뮤니티별 기준이 다릅니다.'
     ],
-    notion:'https://ripe-syrup-5b9.notion.site/215da38a536580beb1a2f1c5bfc38283'
+    notion:'./guide.html#hotdeal'
   },
   {
     id:'traffic', cat:'nc', name:'트래픽 작업 (조회수)', price:'2,000원~',
@@ -1252,7 +1315,7 @@ const PRODUCTS = [
       '글 품질·키워드·카페 성격에 따라 효과가 다릅니다.',
       '상위노출·댓글·원고 작성 상품과 함께 쓸 때 효과가 큽니다.'
     ],
-    notion:'https://ripe-syrup-5b9.notion.site/2a1da38a536580209013cc0e71c17286'
+    notion:'./cafe.html'
   },
   {
     id:'daum', cat:'nc', name:'다음 카페 마케팅', price:'26,000원~',
@@ -1279,8 +1342,8 @@ const PRODUCTS = [
     ],
     options:[],
     refs:[
-      ['가이드라인 작성 예시', L.exampleCafe, '문서'],
-      ['가이드라인 양식', L.guideCafe, '시트']
+      ['가이드라인 작성 예시', L.exampleCafe, '가이드'],
+      ['가이드라인 양식', L.guideCafe, '가이드']
     ],
     guide:'원고를 맡기실 경우 제품·서비스 정보를 기반으로 작성합니다.',
     refund:['원고 작성이 끝난 뒤에는 환불이 어렵습니다.'],
@@ -1289,7 +1352,7 @@ const PRODUCTS = [
       '허위·과장 광고 문구, 플랫폼 정책 위반 콘텐츠는 올릴 수 없습니다.',
       '의료·금융·건강기능식품은 사전 검토가 필요합니다.'
     ],
-    notion:'https://ripe-syrup-5b9.notion.site/391da38a5365809c8528f1b8df43330b'
+    notion:'./guide.html#cafe'
   },
   {
     id:'cafe_active', cat:'nc', name:'카페 활성화 관리', price:'200,000원~',
@@ -1323,7 +1386,7 @@ const PRODUCTS = [
       '게시글·댓글은 스토리텔링 중심의 비홍보성 대화체로 운영합니다.',
       '카페 주소·등급·목적을 미리 주시면 견적과 방향이 정확해집니다.'
     ],
-    notion:'https://ripe-syrup-5b9.notion.site/249da38a53658039830aecdab33191ec'
+    notion:'./cafe.html'
   },
 
   /* ── 03 블로그 · 지식인 ── */
@@ -1356,9 +1419,9 @@ const PRODUCTS = [
       ['공정위 문구 제거','+15,000원','지수가 낮은 일반 배포만 가능']
     ],
     refs:[
-      ['가이드라인 양식', L.guideBlog, '시트'],
-      ['가이드라인 작성 예시', L.exampleBlog, '문서'],
-      ['레퍼런스', L.refBlog, '노션']
+      ['가이드라인 양식', L.guideBlog, '가이드'],
+      ['가이드라인 작성 예시', L.exampleBlog, '가이드'],
+      ['레퍼런스', L.refBlog, '레퍼런스']
     ],
     guide:'가이드가 상세할수록 품질이 올라갑니다. 내돈내산 키워드는 공정위 문구를 포함해야 하고, 지수가 낮은 일반 배포만 문구 제외가 가능합니다.',
     refund:['원고 컨펌 후에는 수정이 안 됩니다. 블로거 오탈자 등 실수는 수정 가능합니다.'],
@@ -1367,7 +1430,7 @@ const PRODUCTS = [
       '제공한 이미지는 다른 게시물과 중복될 수 있습니다. 사진을 많이 주시면 중복률이 낮아집니다.',
       '개인 취향 사유로는 수정·A/S가 안 됩니다.'
     ],
-    notion:'https://ripe-syrup-5b9.notion.site/200da38a5365807ca420d1d6d618dc6e'
+    notion:'./guide.html#copy'
   },
   {
     id:'blog_influ', cat:'blog', name:'블로그 인플루언서 배포', price:'680,000원~',
@@ -1397,8 +1460,8 @@ const PRODUCTS = [
     ],
     options:[],
     refs:[
-      ['제안서', L.proposalUp, '문서'],
-      ['레퍼런스', L.refBlog, '노션']
+      ['제안서', L.proposalUp, '가이드'],
+      ['레퍼런스', L.refBlog, '레퍼런스']
     ],
     guide:'',
     refund:[],
@@ -1406,7 +1469,7 @@ const PRODUCTS = [
       '의료·건강기능식품·금융 등 심의 업종은 심의 완료 후 진행됩니다.',
       '발행 후 수정 여부는 블로거 정책에 따라 다릅니다.'
     ],
-    notion:'https://ripe-syrup-5b9.notion.site/200da38a5365807ca420d1d6d618dc6e'
+    notion:'./guide.html#blog'
   },
   {
     id:'blog_exp', cat:'blog', name:'블로그 체험단', price:'35,000원~',
@@ -1434,9 +1497,9 @@ const PRODUCTS = [
     ],
     options:[],
     refs:[
-      ['가이드라인 양식', L.guideCafe, '시트'],
-      ['가이드라인 작성 예시', L.exampleCafe, '문서'],
-      ['제안서', L.proposalUp, '문서']
+      ['가이드라인 양식', L.guideCafe, '가이드'],
+      ['가이드라인 작성 예시', L.exampleCafe, '가이드'],
+      ['제안서', L.proposalUp, '가이드']
     ],
     guide:'',
     refund:[],
@@ -1444,7 +1507,7 @@ const PRODUCTS = [
       '상위노출용이 아닌 리뷰성 게시글입니다.',
       '개인 취향 사유로는 수정·A/S가 안 됩니다.'
     ],
-    notion:'https://ripe-syrup-5b9.notion.site/200da38a5365807ca420d1d6d618dc6e'
+    notion:'./guide.html#blog'
   },
   {
     id:'blog_brand', cat:'blog', name:'브랜드 블로그 대행', price:'400,000원~',
@@ -1474,8 +1537,8 @@ const PRODUCTS = [
       ['홈페이지형 스킨','원가 300,000원 → 4개월 이상 무상','맞춤 디자인·버튼·위젯·SNS 연동 포함']
     ],
     refs:[
-      ['가이드라인 양식', L.guideBlog, '시트'],
-      ['제안서', L.proposalCafe, '문서']
+      ['가이드라인 양식', L.guideBlog, '가이드'],
+      ['제안서', L.proposalCafe, '가이드']
     ],
     guide:'키워드는 자사 분석 후 효율이 좋은 것 위주로 잡습니다. 일반형과 디자인형은 내용이 같고 시각적 퀄리티만 다릅니다.',
     refund:[],
@@ -1483,7 +1546,7 @@ const PRODUCTS = [
       '3개월 미만 계약은 진행하지 않습니다.',
       '방문자·조회수·노출 성과는 키워드 난이도와 시장 경쟁도에 따라 달라집니다.'
     ],
-    notion:'https://ripe-syrup-5b9.notion.site/200da38a5365807ca420d1d6d618dc6e'
+    notion:'./guide.html#rank'
   },
   {
     id:'blog_comment', cat:'blog', name:'블로그 댓글 크롤링', price:'2,500원~',
@@ -1510,15 +1573,15 @@ const PRODUCTS = [
     ],
     options:[],
     refs:[
-      ['가이드라인 양식', L.guideBlog, '시트'],
-      ['레퍼런스', L.refBlog, '노션']
+      ['가이드라인 양식', L.guideBlog, '가이드'],
+      ['레퍼런스', L.refBlog, '레퍼런스']
     ],
     guide:'',
     refund:[],
     warnings:[
       '댓글은 삭제·차단되면 복구나 재작업이 안 됩니다.'
     ],
-    notion:'https://ripe-syrup-5b9.notion.site/200da38a5365807ca420d1d6d618dc6e'
+    notion:'./guide.html#copy'
   },
   {
     id:'jisin', cat:'blog', name:'지식인 배포', price:'25,000원~',
@@ -1549,8 +1612,8 @@ const PRODUCTS = [
       ['댓글 추가','+7,000~10,000원/건','대량 댓글은 계정 위험으로 제한']
     ],
     refs:[
-      ['가이드라인 양식', L.guideUp, '시트'],
-      ['가이드라인 작성 예시', L.exampleUp, '문서']
+      ['가이드라인 양식', L.guideUp, '가이드'],
+      ['가이드라인 작성 예시', L.exampleUp, '가이드']
     ],
     guide:'',
     refund:[],
@@ -1558,7 +1621,7 @@ const PRODUCTS = [
       '답변은 1개만 올립니다. 2개 이상이면 삭제 확률이 높아집니다.',
       '바이럴 의심이 커지면 계정 위험이 생겨 대량 댓글은 제한됩니다.'
     ],
-    notion:'https://ripe-syrup-5b9.notion.site/200da38a5365806d8cedef5a9c2c2539'
+    notion:'./guide.html#rank'
   },
 
   /* ── 04 상위노출 ── */
@@ -1591,10 +1654,10 @@ const PRODUCTS = [
       ['원고 대행','+10,000원/건','']
     ],
     refs:[
-      ['레퍼런스', L.refUp, '노션'],
-      ['가이드라인 양식', L.guideUp, '시트'],
-      ['가이드라인 작성 예시', L.exampleUp, '문서'],
-      ['제안서', L.proposalUp, '문서']
+      ['레퍼런스', L.refUp, '레퍼런스'],
+      ['가이드라인 양식', L.guideUp, '가이드'],
+      ['가이드라인 작성 예시', L.exampleUp, '가이드'],
+      ['제안서', L.proposalUp, '가이드']
     ],
     guide:'',
     refund:['1페이지 노출 확인 후 결제하는 구조입니다.'],
@@ -1603,7 +1666,7 @@ const PRODUCTS = [
       '기간이 끝나도 게시글은 삭제하지 않습니다.',
       '당일 요청은 당일 작업하고 링크를 드립니다.'
     ],
-    notion:'https://ripe-syrup-5b9.notion.site/31ada38a5365800e8bc8dc8fbe51e7ce'
+    notion:'./guide.html#rank'
   },
   {
     id:'rank_blog', cat:'rank', name:'블로그 상위노출', price:'200,000원~',
@@ -1634,10 +1697,10 @@ const PRODUCTS = [
       ['원고 대행','+10,000원/건','']
     ],
     refs:[
-      ['레퍼런스', L.refUp, '노션'],
-      ['가이드라인 양식', L.guideUp, '시트'],
-      ['가이드라인 작성 예시', L.exampleUp, '문서'],
-      ['제안서', L.proposalUp, '문서']
+      ['레퍼런스', L.refUp, '레퍼런스'],
+      ['가이드라인 양식', L.guideUp, '가이드'],
+      ['가이드라인 작성 예시', L.exampleUp, '가이드'],
+      ['제안서', L.proposalUp, '가이드']
     ],
     guide:'',
     refund:['1페이지 상위노출 확인 후 링크 전달 → 입금 → 마감일 안내 순서입니다.'],
@@ -1646,7 +1709,7 @@ const PRODUCTS = [
       '기간 종료 후에도 게시글은 유지되고 별도 삭제는 하지 않습니다.',
       '마감일이 다가오면 연장 여부를 따로 확인합니다.'
     ],
-    notion:'https://ripe-syrup-5b9.notion.site/31ada38a5365800e8bc8dc8fbe51e7ce'
+    notion:'./guide.html#rank'
   },
   {
     id:'rank_blog_premium', cat:'rank', name:'프리미엄 블로그 상위노출', price:'120,000원~',
@@ -1678,10 +1741,10 @@ const PRODUCTS = [
       ['맞춤 원고 작성','+30,000원/건','작성자 상황·업종에 맞춰 제작']
     ],
     refs:[
-      ['가이드라인 양식', L.guideUp, '시트'],
-      ['가이드라인 작성 예시', L.examplePremium, '문서'],
-      ['레퍼런스 1', L.refPremium1, '블로그'],
-      ['레퍼런스 2', L.refPremium2, '블로그']
+      ['가이드라인 양식', L.guideUp, '가이드'],
+      ['가이드라인 작성 예시', L.examplePremium, '가이드'],
+      ['레퍼런스 1', L.refPremium1, '레퍼런스'],
+      ['레퍼런스 2', L.refPremium2, '레퍼런스']
     ],
     guide:'작성자 컨셉은 20대 직장인·신혼부부·아이 엄마·자영업자 등으로 지정할 수 있습니다. 비교 업체를 넣는 것도 가능합니다.',
     refund:[],
@@ -1691,7 +1754,7 @@ const PRODUCTS = [
       '발행 이후에는 수정 범위가 제한됩니다.',
       '업종에 따라 진행 가능 여부가 달라집니다.'
     ],
-    notion:'https://ripe-syrup-5b9.notion.site/31ada38a5365800e8bc8dc8fbe51e7ce'
+    notion:'./guide.html#rank'
   },
   {
     id:'rank_jisin', cat:'rank', name:'지식인 상위노출', price:'200,000원~',
@@ -1723,9 +1786,9 @@ const PRODUCTS = [
       ['원고 대행','+10,000원/건','']
     ],
     refs:[
-      ['레퍼런스', L.refUp, '노션'],
-      ['가이드라인 양식', L.guideUp, '시트'],
-      ['가이드라인 작성 예시', L.exampleUp, '문서']
+      ['레퍼런스', L.refUp, '레퍼런스'],
+      ['가이드라인 양식', L.guideUp, '가이드'],
+      ['가이드라인 작성 예시', L.exampleUp, '가이드']
     ],
     guide:'',
     refund:['1페이지 상위노출 확인 후 링크 전달 → 입금 → 마감일 안내 순서입니다.'],
@@ -1734,7 +1797,7 @@ const PRODUCTS = [
       '당일 요청 건은 당일 작업 후 링크를 드립니다.',
       '마감일이 다가오면 연장 여부를 따로 확인합니다.'
     ],
-    notion:'https://ripe-syrup-5b9.notion.site/31ada38a5365800e8bc8dc8fbe51e7ce'
+    notion:'./guide.html#rank'
   },
   {
     id:'rank_place', cat:'rank', name:'플레이스 상위노출', price:'200,000원~',
@@ -1764,7 +1827,7 @@ const PRODUCTS = [
     warnings:[
       '네이버 지도 영역은 업체 정보·리뷰 상태에 영향을 받습니다. 리뷰 수가 적으면 먼저 채우는 편이 좋습니다.'
     ],
-    notion:'https://ripe-syrup-5b9.notion.site/218da38a536580689db2d48fac63895b'
+    notion:'./guide.html#rank'
   },
   {
     id:'rank_web', cat:'rank', name:'웹 영역 상위노출', price:'200,000원~',
@@ -1794,7 +1857,7 @@ const PRODUCTS = [
     warnings:[
       '씨랭크급 경쟁 키워드도 상담은 가능하지만, 견적과 기간이 달라집니다.'
     ],
-    notion:'https://ripe-syrup-5b9.notion.site/211da38a53658035906dc9c485b20175'
+    notion:'./guide.html#rank'
   },
 
   /* ── 05 SNS ── */
@@ -1830,10 +1893,10 @@ const PRODUCTS = [
       ['주말 발행','+10,000원/건','비영업일']
     ],
     refs:[
-      ['당근 가능지역', L.danggeunArea, '문서'],
-      ['가이드라인 양식', L.guideCafe, '시트'],
-      ['가이드라인 작성 예시', L.exampleCafe, '문서'],
-      ['레퍼런스', L.refDanggeun, '노션']
+      ['당근 가능지역', L.danggeunArea, '안내'],
+      ['가이드라인 양식', L.guideCafe, '가이드'],
+      ['가이드라인 작성 예시', L.exampleCafe, '가이드'],
+      ['레퍼런스', L.refDanggeun, '레퍼런스']
     ],
     guide:'질문형은 댓글로 브랜드를 추천하고, 후기형은 사용 후기 중심으로 씁니다. 대한민국이면 리스트에 없어도 모든 지역이 가능합니다.',
     refund:['원고 작성 후 취소 시 건당 3,000원을 빼고 환불합니다.','진행 시작 후에는 잔여 건의 50%만 환불됩니다.'],
@@ -1842,7 +1905,7 @@ const PRODUCTS = [
       '희망 동네·카페는 저희가 통제할 수 없어, 계정·등업 문제로 지연되면 다른 곳으로 진행될 수 있습니다.',
       '단골·후기 수치는 초기화되지 않습니다.'
     ],
-    notion:'https://ripe-syrup-5b9.notion.site/3d5da38a5365807895ccdb03ef39ef04'
+    notion:'./guide.html#danggeun'
   },
   {
     id:'thread', cat:'sns', name:'스레드 마케팅', price:'20,000원~',
@@ -1906,7 +1969,7 @@ const PRODUCTS = [
       ['콘텐츠 제작','스탠다드·디럭스·프리미엄','카드뉴스·릴스·방문 촬영']
     ],
     refs:[
-      ['채널리스트 · 콘텐츠 레퍼런스 · 상품 소개서', L.instaPage, '노션']
+      ['채널리스트 · 콘텐츠 레퍼런스 · 상품 소개서', L.instaPage, '가이드']
     ],
     guide:'브랜드와 업종을 알려주시면 업로드 가능한 채널 리스트와 단가를 안내합니다.',
     refund:[],
@@ -1914,7 +1977,7 @@ const PRODUCTS = [
       '파워페이지 업로드는 채널 팔로워와 카테고리에 따라 단가가 달라집니다.',
       'SNS 채널 정책에 따라 게시가 제한될 수 있습니다.'
     ],
-    notion:'https://colorful-modem-ed3.notion.site/SNS-152f7e351e3a80ad8aacd8afe982634d'
+    notion:'./sns-products.html'
   },
 
   /* ── 06 언론 · 평판 ── */
@@ -1947,12 +2010,12 @@ const PRODUCTS = [
       ['특정 매체 지정','추가 비용 협의','사전 상담 필요']
     ],
     refs:[
-      ['가격안내 (매체별 단가)', L.pressPrice, '시트'],
-      ['언론 홍보 매체 리스트', L.pressList, '시트'],
-      ['가이드라인 양식', L.guidePress, '시트'],
-      ['가이드라인 작성 예시', L.examplePress, '문서'],
-      ['제안서', L.proposalPress, '문서'],
-      ['레퍼런스', L.refPress, '노션']
+      ['가격안내 (매체별 단가)', L.pressPrice, '리스트'],
+      ['언론 홍보 매체 리스트', L.pressList, '리스트'],
+      ['가이드라인 양식', L.guidePress, '가이드'],
+      ['가이드라인 작성 예시', L.examplePress, '가이드'],
+      ['제안서', L.proposalPress, '가이드'],
+      ['레퍼런스', L.refPress, '레퍼런스']
     ],
     guide:'원고는 사실 확인과 검수를 충분히 거쳐 주세요. 이미지는 저작권 문제가 없는 것만 사용해야 합니다.',
     refund:['뉴스 송출 후에는 수정·삭제·환불이 불가합니다.'],
@@ -1963,7 +2026,7 @@ const PRODUCTS = [
       '일부 매체 기사에는 중간 광고가 삽입될 수 있습니다.',
       'PR 매체의 내부 가이드는 비공개라 상세 기준을 확인하기 어렵습니다.'
     ],
-    notion:'https://ripe-syrup-5b9.notion.site/200da38a536580b1b442efed09e50449'
+    notion:'./guide.html#press'
   },
   {
     id:'delete', cat:'etc', name:'비방글 삭제', price:'150,000원~',
@@ -1999,7 +2062,7 @@ const PRODUCTS = [
       '게시자가 30일 안에 이의신청을 내고 받아들여지면 글이 복구될 수 있고, 그때는 민사 대응을 따로 진행해야 합니다.',
       '진행 내용은 비밀 보장됩니다.'
     ],
-    notion:'https://ripe-syrup-5b9.notion.site/200da38a536580abb9e6e1026e5262eb'
+    notion:'./references.html'
   }
 ];
 
@@ -2022,7 +2085,7 @@ const GOALS = [
       was:'900,000원',
       save:'30,000원 할인',
       items:[
-        ['맘카페 / 지역카페 바이럴 30건','실제 방문기 · 단골 추천식 스토리'],
+        ['맘카페 / 지역카페 바이럴 30건','직접 다녀온 사람이 쓰는 방문 후기'],
         ['블로그 일반 배포 15건','매장 위치·지도·상호 노출 + 키워드'],
         ['지식인 Q&A 세트 5건','지역 키워드 질문 + 전문가 톤 답변'],
         ['추가 선택 택 1','당근마켓 일반 배포 또는 블라인드 배포']
@@ -2141,7 +2204,7 @@ const MAIN_CARDS = [
   {
     id:'cafe', no:'01', name:'네이버 카페 바이럴', ch:'맘카페 · 지역카페 · 업종카페 3,076곳',
     flag:'가장 많이 나가는 상품',
-    hook:'상세페이지 다 읽고 사는 사람 없습니다. 결제 직전 네이버에 쳐본 댓글 3개 보고 결정하죠.',
+    hook:'상세페이지 다 읽고 사는 사람 없습니다.\n결제 직전에 네이버 쳐보고, 댓글 세 개 보고 결정하죠.',
     start:'13,000', startUnit:'원~', startSub:'1건 · 스탠다드 · 원고 미포함',
     dealLabel:'50건부터 할인', deal:'50건 −3% · 300건 −15%', dealSub:'스탠다드 기준 · 등급별 조금씩 다름',
     facts:['최소 10건','댓글 1+대댓글 1','24시간 삭제 1회 재발행','VIP·VVIP 별도'],
@@ -2153,7 +2216,7 @@ const MAIN_CARDS = [
   {
     id:'hotdeal', no:'02', name:'핫딜 · 커뮤니티', ch:'카페 핫딜 · 루리웹 · 에펨 · 더쿠 · 뽐뿌',
     flag:'완판 낼 때',
-    hook:'가격만 깎으면 마진만 날아갑니다. ‘지금 안 사면 손해’로 첫 3줄부터 잡아야 완판 나요.',
+    hook:'핫딜은 첫 세 줄에서 끝납니다.\n가격표부터 붙이면 그냥 광고로 읽히고, \'나 이거 사려고요\'가 먼저 보여야 클릭이 붙습니다.',
     start:'29,000', startUnit:'원~', startSub:'스탠다드 1건 · 카페',
     dealLabel:'등급별 단가', deal:'29,000 ~ 89,000원', dealSub:'맘이베베 로얄 89,000 · 조회수 기본 포함',
     facts:['최저가 노출 필수','2시간 삭제 재진행','커뮤니티는 채널별 단가'],
@@ -2165,7 +2228,7 @@ const MAIN_CARDS = [
   {
     id:'blog_general', no:'03', name:'블로그 배포', ch:'사진 4장 + 300자 · 지도·플레이스 리뷰',
     flag:'제일 싸게 깔기',
-    hook:'체험단까지 갈 필요 없습니다. 사진 몇 장만 넘기면 블로거가 300자 써서 올려둡니다.',
+    hook:'체험단까지 갈 필요 없습니다.\n사진 몇 장만 넘기면 블로거가 300자 써서 올려둡니다.',
     start:'15,000', startUnit:'원~', startSub:'1건 · 사진 4장·300자 · 원고 미포함',
     dealLabel:'지면 등급별', deal:'15,000 ~ 60,000원', dealSub:'원고 +10,000 · 공정위 문구 제거 +15,000',
     facts:['일 5건부터 분할 발행','상위노출 아님','유사문서 미분류가 정상'],
@@ -2177,7 +2240,7 @@ const MAIN_CARDS = [
   {
     id:'insta', no:'04', name:'인스타그램 · 파워페이지', ch:'파워페이지 · 체험단 · 운영대행',
     flag:'채널을 키울 때',
-    hook:'팔로워 3만 계정의 업로드 한 번이, 광고 세팅 며칠보다 빠를 때가 있습니다.',
+    hook:'팔로워 3만 계정 업로드 한 번이,\n광고 세팅 며칠보다 빠를 때가 있습니다.',
     start:'300,000', startUnit:'원~', startSub:'상품 기준 시작가',
     dealLabel:'대표 단가', deal:'파워페이지 200,000~700,000원', dealSub:'운영대행 월 650,000원~ · 메타 광고 10%',
     facts:['체험단 35,000 · 기자단 35,000','월 25일 상위노출','콘텐츠 제작 가능'],
@@ -2189,19 +2252,19 @@ const MAIN_CARDS = [
   {
     id:'thread', no:'05', name:'스레드 마케팅', ch:'게시 1건 + 댓글 1개',
     flag:'가볍게 시작',
-    hook:'짧은 글 한 줄이 검색보다 빨리 퍼질 때가 있습니다. 원고만 주시면 사흘 뒤엔 올라가 있습니다.',
+    hook:'짧은 글 한 줄이 검색보다 빨리 퍼질 때가 있습니다.\n원고만 주시면 사흘 뒤엔 올라가 있습니다.',
     start:'20,000', startUnit:'원', startSub:'원고 직접 제공',
     dealLabel:'원고 맡기면', deal:'23,000원', dealSub:'게시 1 + 댓글 1 · 성과 보장 없음',
     facts:['희망일 3일 전 원고','팔로워 등급 없음','조회수·좋아요 보장 없음'],
     links:[
       {t:'SNS 상품 안내', h:'./sns-products.html'},
-      {t:'노션 원문', h:NOTION_MAIN}
+      {t:'SNS 상품 안내', h:'./sns-products.html'}
     ]
   },
   {
     id:'press', no:'06', name:'언론 PR', ch:'116개 제휴 매체 · 11개 업종',
     flag:'검색에 남는 신뢰',
-    hook:'기사 한 건은 광고보다 오래 남습니다. 검색했을 때 ‘이 회사 괜찮네’가 되려면 남는 게 하나 있어야 하죠.',
+    hook:'기사 한 건은 광고보다 오래 남습니다.\n검색했을 때 \'이 회사 괜찮네\'가 되려면, 남는 게 하나는 있어야 하죠.',
     start:'74,000', startUnit:'원~', startSub:'매체 등급별',
     dealLabel:'매체', deal:'116곳 · 11개 업종', dealSub:'원고 작성 +20,000원 · 송출 후 환불 불가',
     facts:['포털 기사 노출','광고 포함 문구 자동','수정·삭제 불가'],
@@ -2239,7 +2302,7 @@ function mcHTML(c){
     +   '<div class="mc-tt"><h3>' + esc(c.name) + '</h3><p>' + esc(c.ch) + '</p></div>'
     +   '<span class="mc-flag">' + esc(c.flag) + '</span>'
     + '</div>'
-    + '<p class="mc-hook">' + esc(c.hook) + '</p>'
+    + '<p class="mc-hook">' + esc(c.hook).replace(/\n/g,'<br>') + '</p>'
     + '<div class="mc-money">'
     +   '<div class="mc-start"><span>시작가</span><b>' + esc(c.start) + '<em>' + esc(c.startUnit) + '</em></b><small>' + esc(c.startSub) + '</small></div>'
     +   '<div class="mc-deal"><span>' + esc(c.dealLabel) + '</span><b>' + esc(c.deal) + '</b><small>' + esc(c.dealSub) + '</small></div>'
@@ -2378,7 +2441,7 @@ function renderGoal(id, animate){
         + '<div class="pkg-for"><h4>이런 분께</h4><ul>' + g.pkg.forWhom.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>'
         + '<div class="pkg-steps"><h4>진행 절차</h4><ol>' + g.pkg.steps.map(t => '<li>' + esc(t) + '</li>').join('') + '</ol></div>'
       + '</div>'
-      + '<p class="pkg-note">금액은 구성·수량에 따라 달라집니다. 조정이 필요하면 상담으로 정리해 드립니다. <a href="' + NOTION_MAIN + '" target="_blank" rel="noopener">노션에서 보기 ↗</a></p>'
+      + '<p class="pkg-note">금액은 구성·수량에 따라 달라집니다. 조정이 필요하면 상담으로 정리해 드립니다. <a href="./guide.html" target="_blank" rel="noopener">가이드 · 작성 양식 보기 ↗</a></p>'
     + '</div>'
     + '<div class="recs">'
       + '<h4>이 목적에 함께 쓰는 상품</h4>'
@@ -2445,10 +2508,11 @@ const SHEET_CTX = {
     top:[{t:'카페 3,076곳 채널리스트', h:'./cafe.html', main:true},{t:'실제 진행 레퍼런스', h:L.refCafe}],
     sub:'발행 가능 카페만 골라 보기 · VIP·VVIP 리스트 포함',
     refs:{
-      '고위험 업종 단가':[{t:'고위험 업종 실제 레퍼런스', h:L.refCafe}],
-      '2단계 전환형 바이럴':[{t:'전환형 실제 진행 레퍼런스', h:L.refCafe}],
-      '정보공유형 바이럴':[{t:'정보공유형 실제 진행 레퍼런스', h:L.refCafe}],
-      '원고 퀄리티 옵션':[{t:'원고 예시본 1', h:L.draft1},{t:'원고 예시본 2', h:L.draft2}]
+      '일반형 단가표':[{t:'후기·질문·정보형 사례 보기', h:'./references.html?tab=cafe'}],
+      '고위험 업종 단가':[{t:'병의원·금융 업종 사례 보기', h:L.refCafeHigh}],
+      '2단계 전환형 바이럴':[{t:'전환형(질문형) 사례 보기', h:L.refCafeConv}],
+      '정보공유형 바이럴':[{t:'정보공유형(정보형) 사례 보기', h:L.refCafeInfo}],
+      '원고 퀄리티 옵션':[{t:'원고 예시 보기', h:'./guide.html#copy'}]
     },
     vip:{
       title:'VIP · VVIP 카페',
@@ -2482,13 +2546,13 @@ const SHEET_CTX = {
     sub:'브랜드·업종을 알려주시면 업로드 가능 채널과 단가를 안내합니다'
   },
   thread:{
-    top:[{t:'SNS 상품 안내', h:'./sns-products.html'},{t:'노션 원문', h:NOTION_MAIN}],
+    top:[{t:'SNS 상품 안내', h:'./sns-products.html'},{t:'스레드 발행 사례', h:'./references.html?tab=thread'}],
     sub:'게시 1건 + 댓글 1개 · 성과는 보장하지 않습니다'
   },
   press:{
     top:[{t:'116개 매체 단가표', h:'./press.html', main:true},{t:'실제 기사 레퍼런스', h:L.refPress}],
     sub:'매체 등급별 단가 · 11개 업종',
-    refs:{'단가':[{t:'매체별 가격안내 시트', h:L.pressPrice}]}
+    refs:{'단가':[{t:'매체별 단가표', h:L.pressPrice}]}
   }
 };
 
@@ -2761,7 +2825,7 @@ onScroll();
 <script>
 /* 고객용 링크(?client=1) 전파 — 상단 내비·바로가기·하단 메뉴 전체 */
 (function () {
-  var PAGE = /^(?:\.\/)?(?:index|press|cafe|products|sns-products|references)\.html$/;
+  var PAGE = /^(?:\.\/)?(?:index|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal)\.html$/;
   if (new URLSearchParams(location.search).get('client') !== '1') return;
   document.documentElement.classList.add('client');
   function patch(a) {
