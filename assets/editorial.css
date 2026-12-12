@@ -1,0 +1,60 @@
+/* 소개서·제안서·하위 페이지 공통 톤: 흑백+아이보리 · 명조 제목 · 가는 선 · 넓은 여백
+   기존 토큰만 덮어써서 기능 마크업·스크립트는 건드리지 않는다. */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{
+  --paper:#FBFAF7;--paper-2:#F2EFE9;--paper-3:#E7E4DE;--card:#FFFFFF;
+  --ink:#101010;--ink-2:#4A4742;--ink-3:#716C65;
+  --line:#E0DCD4;--line-2:#ECE9E3;
+  --accent:#1E6C78;--accent-ink:#155059;--accent-soft:#E7F0F1;
+  --navy:#0B0B0B;--navy-2:#1B1B1B;--hero-ink:#F2EFE9;--hero-dim:rgba(242,239,233,.68);
+  --serif:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --display:"Noto Serif KR","Nanum Myeongjo",serif;
+  --r:4px;
+  --shadow:0 1px 2px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0E0E0D;--paper-2:#151513;--paper-3:#1D1C1A;--card:#171715;
+    --ink:#F2EFE9;--ink-2:#C4BFB6;--ink-3:#948F86;
+    --line:#2C2A27;--line-2:#222120;
+    --accent:#72BFC9;--accent-ink:#9AD4DB;--accent-soft:rgba(114,191,201,.13);
+    --navy:#050505;--navy-2:#121211;
+  }
+}
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.025em}
+h1 b,h1 strong,h2 b,h2 strong,h3 b,h3 strong{font-weight:700}
+h1{line-height:1.3}
+h2{line-height:1.4}
+
+/* 고정업체 모집 특가 (products.html #special) */
+.sp-group{margin-top:14px;border-top:1px solid var(--line)}
+.sp-group summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:18px 0;list-style:none}
+.sp-group summary::-webkit-details-marker{display:none}
+.sp-group summary b{font-family:var(--display);font-weight:500;font-size:19px}
+.sp-group summary span{font-size:13px;color:var(--ink-3)}
+.sp-group summary::after{content:'+';margin-left:auto;font-size:20px;color:var(--ink-3)}
+.sp-group[open] summary::after{content:'−'}
+.sp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:10px}
+.sp-card{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:20px 18px}
+.sp-card.sp-pick{border-color:var(--ink)}
+.sp-amt{margin:0;font-family:var(--display);font-size:24px}
+.sp-amt em{margin-left:8px;font:600 11px/1 var(--sans);font-style:normal;color:var(--accent)}
+.sp-price{margin:6px 0 14px;font-size:13px;color:var(--ink-3)}
+.sp-price b{color:var(--ink);font-size:15px}
+.sp-price i{font-style:normal;color:var(--accent);font-weight:700}
+.sp-card li span{white-space:nowrap}
+.sp-card ul{margin:0;padding:12px 0 0;list-style:none;border-top:1px solid var(--line-2)}
+.sp-card li{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:3px 0;color:var(--ink-2)}
+.sp-card li b{color:var(--ink);white-space:nowrap}
+.sp-note{margin:12px 0 18px;font-size:12.5px;line-height:1.7;color:var(--ink-3)}
+
+/* 큰 숫자와 단위는 한 덩어리 */
+.fact b,.mc-start b{white-space:nowrap;font-family:var(--display)}
+
+/* 상단·CTA 배경: 남색 그라데이션 대신 샘플 홈페이지의 먹색 */
+body .hero,body .cta{background:#0B0B0B}
+body .cta{border-radius:var(--r)}
+body .hero h1 .hl,body .hero h1 em,body .hero h1 b,body .hero h1 span:not(.nb){color:#8FCBD2}
+body .hero .eyebrow{color:rgba(242,239,233,.72)}
+body .hero .eyebrow i{background:#72BFC9;box-shadow:0 0 0 4px rgba(114,191,201,.16)}
+@media (prefers-color-scheme: dark){body .cta{background:#151513}}

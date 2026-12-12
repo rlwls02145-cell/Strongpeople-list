@@ -457,6 +457,10 @@
   .table-panel { width: 100%; }
   .wrap { max-width: 100%; }
 
+  .cat-hint { max-width: 1400px; margin: 0 auto; padding: 0 16px 8px; font-size: 11.5px; color: var(--ink-2); word-break: keep-all; }
+  .pc-table th.th-name, .pc-table .td-name { max-width: 250px; }
+  .pc-table .td-name { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.35; }
+  .pc-table td.td-dim { text-overflow: clip; }
 </style>
 <style>
   /* ── 모바일 페이지 전환 바 + 회사 푸터 (6종 공통) ── */
@@ -540,6 +544,7 @@
   }
   .pc-table tbody tr { content-visibility: auto; }
 </style>
+<link rel="stylesheet" href="./assets/site.css">
 </head>
 <body>
 
@@ -648,6 +653,7 @@
 
   <nav class="catbar" id="catBar" aria-label="업종 분류">
     <div class="catbar-in" id="catTabs"></div>
+      <p class="cat-hint" id="catHint"></p>
   </nav>
 
   <div class="controls">
@@ -979,12 +985,13 @@ function buildCatTabs() {
   const d = D.data;
   const wrap = document.getElementById('catTabs');
   const counts = new Array(d.c1s.length).fill(0);
-  d.cafes.forEach(c => { counts[c[2]] = (counts[c[2]] || 0) + 1; });
+  const base = D.flags.pub || D.special ? d.cafes.filter(c => c[9] === 'O') : d.cafes;   // VIP·VVIP·핫딜을 보는 중에도 업종 탭은 발행 가능 기준
+  base.forEach(c => { counts[c[2]] = (counts[c[2]] || 0) + 1; });
   const vipN = d.cafes.filter(c => c[12]).length;
   const vvipN = d.cafes.filter(c => c[13]).length;
   const hotN = d.cafes.filter(c => c[10]).length;
   const tabs = [];
-  tabs.push('<button class="cattab' + (D.cat === -1 && !D.special ? ' active' : '') + '" data-kind="all" type="button">업종 전체 <small>' + d.cafes.length.toLocaleString('ko-KR') + '</small></button>');
+  tabs.push('<button class="cattab' + (D.cat === -1 && !D.special ? ' active' : '') + '" data-kind="all" type="button">업종 전체 <small>' + base.length.toLocaleString('ko-KR') + '</small></button>');
   d.c1s.forEach((label, i) => {
     tabs.push('<button class="cattab' + (D.cat === i ? ' active' : '') + '" data-kind="cat" data-i="' + i + '" type="button">'
       + esc(label) + ' <small>' + (counts[i] || 0).toLocaleString('ko-KR') + '</small></button>');
@@ -993,6 +1000,10 @@ function buildCatTabs() {
   tabs.push('<button class="cattab special-amber' + (D.special === 'vvip' ? ' active' : '') + '" data-kind="vvip" type="button">VVIP <small>' + vvipN.toLocaleString('ko-KR') + '</small></button>');
   tabs.push('<button class="cattab hot' + (D.special === 'hot' ? ' active' : '') + '" data-kind="hot" type="button">핫딜 게시판 <small>' + hotN.toLocaleString('ko-KR') + '</small></button>');
   wrap.innerHTML = tabs.join('');
+  const hint = document.getElementById('catHint');
+  if (hint) hint.textContent = (D.flags.pub || D.special)
+    ? '업종 탭 숫자 = 지금 발행 가능한 카페 · 전체 ' + d.cafes.length.toLocaleString('ko-KR') + '곳 중 ' + base.length.toLocaleString('ko-KR') + '곳 · VIP·VVIP·핫딜 탭은 전체 수'
+    : '업종 탭 숫자 = 발행 가능 여부 상관없이 전체';
   wrap.querySelectorAll('.cattab').forEach(b => {
     b.onclick = () => {
       const k = b.dataset.kind;
@@ -1041,6 +1052,7 @@ function buildChips() {
       if (IS_CLIENT && k !== 'pub') { sqToast('고객용 화면에서는 발행 가능한 카페만 표시됩니다'); return; }
       D.flags[k] = !D.flags[k];
       buildChips();
+      buildCatTabs();
       renderList();
     };
   });
@@ -1164,11 +1176,11 @@ const HEAD_HTML = '<thead><tr>'
   + '<th class="th-chk"><input type="checkbox" class="chk chk-all" aria-label="이 업종 보이는 카페 전체 선택"></th>'
   + '<th style="width:34px;text-align:center">#</th>'
   + '<th style="width:120px">업종</th>'
-  + '<th style="width:230px">카페명</th>'
+  + '<th style="width:250px">카페명</th>'
   + '<th style="width:110px">2차</th>'
   + '<th style="width:86px">지역</th>'
   + '<th style="width:86px;text-align:right">회원수</th>'
-  + '<th style="width:70px">랭킹</th>'
+  + '<th style="width:104px">랭킹</th>'
   + '<th style="width:96px">발행 상태</th>'
   + '<th style="width:56px">등급</th>'
   + '<th>게시 조건</th>'
@@ -1348,7 +1360,7 @@ function cafeQuoteText() {
     + `· 원고 ${SEL.script ? '포함' : '미포함 (직접 제공)'}\n`
     + (lines.length ? `\n${lines.join('\n')}\n` : '')
     + `\n예상 금액: ${won(amt)} ~ (VAT 별도 · 대량 발행 시 할인 협의)\n`
-    + `※ 위 카페 중 발행이 어려운 곳은 유사 카페로 대체 제안드립니다.`;
+    + `※ 위 카페 중 발행이 막힌 곳은 비슷한 카페로 바꿔 제안합니다.`;
 }
 
 /* ---------- 이벤트 ---------- */
@@ -1465,5 +1477,6 @@ fetch('./cafe_data.json?t=' + Date.now())
   }, true);
 })();
 </script>
+<script src="./assets/cta.js" defer></script>
 </body>
 </html>

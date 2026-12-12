@@ -69,6 +69,10 @@
 
 ---
 
+## 3-1. 공통 자산
+
+`assets/site.css` · `assets/cta.js`(9개 페이지), `assets/editorial.css`(소개서·하위 6종). 설명은 `CLAUDE.md` 3-0.
+
 ## 4. 데이터와 갱신
 
 | 파일 | 쓰는 페이지 | 갱신 방법 |

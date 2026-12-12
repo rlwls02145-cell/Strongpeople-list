@@ -92,6 +92,16 @@
 | `references-extra.html` | 상위노출·블로그·언론 레퍼런스 | `?tab=blogdist|press|jisin|blogrank|danggeun` |
 | `package-hotdeal.html` | 핫딜 패키지 안내 | 리뷰 작업 + 사전 배포, 서비스 조건, 진행 조건 |
 
+### 3-0. 공통 자산 (`assets/`)
+
+| 파일 | 연결 | 역할 |
+| --- | --- | --- |
+| `site.css` | 9개 페이지 전부 | 의미 단위 줄바꿈 보강, 끝 지점 CTA·떠 있는 상담 버튼 모양 |
+| `cta.js` | 9개 페이지 전부 | `index`·`press`·`cafe` 끝 CTA 삽입(문구는 파일 안 `COPY`), 하단 바 없는 페이지의 상담 버튼, 가운뎃점 뒤 줄바꿈 방지 |
+| `editorial.css` | 소개서·하위 6종 | 샘플 홈페이지 톤(먹색·아이보리·명조 제목). `index`·`press`·`cafe`에는 연결하지 않는다 |
+
+- `products.html#special`: 고정업체 모집 특가(통합·핫딜·병의원 3묶음 × 4구성). 원본은 1·2·3번 제안서이며 값이 바뀌면 같이 고친다.
+
 ### 3-1. 하위 링크 매핑 (products.html → 웹)
 
 | 원본 | 연결 |

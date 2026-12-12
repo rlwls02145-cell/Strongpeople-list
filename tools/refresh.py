@@ -141,7 +141,6 @@ def build_press():
             cats.append(r['cat'])
     data = {
         'updated': UPDATED,
-        'source': f'https://docs.google.com/spreadsheets/d/{PRESS_ID}/edit?gid={PRESS_GID}',
         'notice': PRESS_NOTICE,
         'cats': cats,
         'rows': [[idx[r['cat']], r['name'], r['price']] for r in rows],
@@ -247,7 +246,6 @@ def build_cafe():
     ch, cmh, cmg = parse_price_block()
     data = {
         'updated': UPDATED,
-        'source': f'https://docs.google.com/spreadsheets/d/{CAFE_ID}/edit?gid=530794588',
         'notice': CAFE_NOTICE, 'rules': CAFE_RULES,
         'tabs': tabs, 'c1s': c1s, 'ranks': ranks, 'cafes': cafes,
         'cafeHotdeal': ch, 'commHotdeal': cmh, 'commGeneral': cmg,

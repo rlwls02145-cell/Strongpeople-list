@@ -499,6 +499,7 @@
     .sf-brand { grid-column: 1 / -1; }
   }
 </style>
+<link rel="stylesheet" href="./assets/site.css">
 </head>
 <body>
 
@@ -877,7 +878,7 @@ function applyData(d) {
   STATE.script = SQ.bySrc('press').some(it => it.script);
   document.getElementById('noticeBody').textContent =
     '· 원고 작성 요청 시 건당 +20,000원이 추가됩니다 (원고 없이 진행 시 단가 그대로).\n' + d.notice +
-    '\n\n· 모든 단가는 VAT 별도이며 상시 변동됩니다.\n· 리스트에 없는 매체는 문의 주시면 확인해 드립니다.';
+    '\n\n· 모든 단가는 VAT 별도이며 상시 변동됩니다.\n· 리스트에 없는 매체는 이름만 보내세요. 바로 확인합니다.';
   document.title = '강한사람들 언론사 매체 단가표';
   renderTabs();
   renderChips();
@@ -1435,5 +1436,6 @@ fetch('./press_data.json?t=' + Date.now())
   }, true);
 })();
 </script>
+<script src="./assets/cta.js" defer></script>
 </body>
 </html>

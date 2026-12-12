@@ -181,6 +181,8 @@
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+<link rel="stylesheet" href="./assets/site.css">
+<link rel="stylesheet" href="./assets/editorial.css">
 </head>
 <body>
 <a class="skip" href="#content">본문으로 바로가기</a>
@@ -531,7 +533,7 @@
             <tbody></tbody>
           </table>
         </div>
-        <div class="note">인구수는 원본 자료 기준입니다. 희망 동네가 목록에 없어도 상담 시 확인해 드립니다.</div>
+        <div class="note">인구수는 원본 자료 기준입니다. 목록에 없는 동네는 상담 때 바로 확인합니다.</div>
       </div>
     </section>
 
@@ -547,14 +549,14 @@
           <a class="pdf" href="./assets/proposals/proposal-rank.pdf" target="_blank" rel="noopener"><b>상위노출 제안서</b><span>블로그·지식인·플레이스 상위노출 구성과 보장 기준</span><i>PDF 열기 ↗</i></a>
           <a class="pdf" href="./assets/proposals/proposal-press.pdf" target="_blank" rel="noopener"><b>언론 PR 제안서</b><span>116개 매체 구성과 보도자료 송출 절차</span><i>PDF 열기 ↗</i></a>
         </div>
-        <div class="note">제안서는 협의용 자료입니다. 실제 견적과 일정은 업종·수량에 맞춰 다시 정리해 드립니다.</div>
+        <div class="note">제안서는 협의용 자료입니다. 실제 견적과 일정은 업종·수량 따라 다시 짭니다.</div>
       </div>
     </section>
 
     <section class="cta" aria-label="상담 안내">
       <div>
-        <h2>양식 채우다 막히면<br>그냥 카톡 한 줄 주세요.</h2>
-        <p>브랜드와 제품만 알려주시면 저희가 양식에 맞춰 다시 정리해 드립니다. 원고 샘플 1건도 무료로 보내 드립니다.</p>
+        <h2>양식 채우다가<br>멈추셨죠?</h2>
+        <p>브랜드랑 제품만 적어도 됩니다.<br>나머지는 저희가 물어볼게요. 원고 샘플 1건은 무료예요.</p>
       </div>
       <div class="cta-act">
         <a class="btn p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 기획안 받기</a>
@@ -638,5 +640,6 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (a) patch(a); }, true);
 })();
 </script>
+<script src="./assets/cta.js" defer></script>
 </body>
 </html>
