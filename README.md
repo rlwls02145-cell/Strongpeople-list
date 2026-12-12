@@ -38,6 +38,7 @@
 | 커뮤니티 단가 시트 | `index.html` |
 | 언론사 가격안내·매체 리스트 시트 | `press.html` |
 | 인스타 채널리스트 노션 | `sns-products.html` |
+| SNS 상품 상세의 노션 원본(카페바이럴 레퍼런스·지면 인사이트·패키지/운영/상위노출/체험단 안내 등) | `references.html?tab=cafe` · `references.html?tab=thread` · `products.html` · `products.html#options` · `guide.html#rank` · `guide.html#blog` |
 | 카페 바이럴 레퍼런스 노션 | `references.html?tab=cafe` |
 | 카페 핫딜 / 커뮤니티 핫딜 레퍼런스 노션 | `references.html?tab=hotdeal` |
 | 지식인 상위노출 레퍼런스 노션 | `references-extra.html?tab=jisin` |
