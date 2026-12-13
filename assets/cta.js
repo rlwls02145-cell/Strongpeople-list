@@ -76,6 +76,8 @@
     'cafe': ['업종·지역에 맞는\n카페를 골라 드립니다.', '업종과 지역을 알려 주세요.\n진행할 카페 목록을 정리해 보내 드립니다.']
   };
   var c = COPY[file];
+  /* 대행사 제안서(type=4)는 무료 샘플 대신 전화·카톡 직통 */
+  var agency = file === 'proposal' && document.body.getAttribute('data-type') === '4';
   
 
   function a(href, label, cls) {
@@ -114,7 +116,7 @@
   if (document.querySelector('.mob-cta')) return;   // 자체 하단 바가 있는 페이지
   var fab = document.createElement('div');
   fab.className = 'spfab off';
-  fab.innerHTML = a(TALLY, /proposal/.test(location.pathname) ? '30초 신청' : '무료 기획안 받기', 'p') + a(KAKAO, '카톡 상담');
+  fab.innerHTML = agency ? a('tel:18009014', '전화 문의', 'p') + a(KAKAO, '단가 비교 카톡') : a(TALLY, /proposal/.test(location.pathname) ? '30초 신청' : '무료 기획안 받기', 'p') + a(KAKAO, '카톡 상담');
   document.body.appendChild(fab);
 
   // 견적함 바·모달처럼 바닥에 붙은 것이 있으면 비켜 준다.
