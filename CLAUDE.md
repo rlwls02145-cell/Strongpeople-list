@@ -86,9 +86,9 @@
 | `index.html` | 핫딜·커뮤니티 단가표 | PC 3단 독립 스크롤(카페 핫딜/커뮤니티 핫딜/일반배포), 등급명 없이 **금액 배지 + 금액 버튼 필터**, `data.json` 사용 |
 | `press.html` | 언론사 매체 단가표 | 11개 업종 탭, 원고 작성 요청 토글(+20,000원), 261개 매체, `press_data.json` 사용 |
 | `cafe.html` | 카페 총정리 리스트 | **PC/모바일 레이아웃 분리**, **36개 제한·더 보기 없음(전체 청크 렌더)**, **업종 11탭 + VIP/VVIP/핫딜 탭(업종과 중복 노출)**, `?tab=vip` · `?tab=vvip` · `?tab=cat-N` 지원, `cafe_data.json` 사용 |
-| `sns-products.html` | SNS 상품 안내 | 파워페이지 8종 · 188개 채널 탐색기 · SNS 상품 13종. 카드 바깥에 대표 레퍼런스 칩(`p.refs` 중 인스타·스레드·캡처·레퍼런스)을 직접 노출하고, `#refglance`에 `references_data.json`의 insta·thread와 인사이트 캡처를 클릭 없이 펼친다 |
+| `sns-products.html` | SNS 상품 안내 | 파워페이지 8종 · 188개 채널 탐색기 · SNS 상품 13종. 상품 상세는 모달·탭 없이 세로로 펼친다(핵심·단가 → 절차·조건 → 레퍼런스·문의). 추가 상품 영역에 products.html 대표 상품군(카페·핫딜·블로그·언론) 교차 링크. 카드 바깥에 대표 레퍼런스 칩(`p.refs` 중 인스타·스레드·캡처·레퍼런스)을 직접 노출하고, `#refglance`에 `references_data.json`의 insta·thread와 인사이트 캡처를 클릭 없이 펼친다 |
 | `references.html` | 대표 레퍼런스 | 카페 356 / 핫딜 124 / 스레드 15, `?tab=cafe|hotdeal|thread`, `?type=정보형|질문형|후기형`, `?group=병의원` |
-| `guide.html` | 가이드·양식·예시 | `#cafe` `#cafe-sns` `#rank` `#blog` `#press` `#copy` `#report` `#hotdeal` `#danggeun` `#proposal` |
+| `guide.html` | 가이드·양식·예시 · 선택형 빌더(`#builder`) | `#cafe` `#cafe-sns` `#rank` `#blog` `#press` `#copy` `#report` `#hotdeal` `#danggeun` `#proposal` · **`?product=cafe|trial|rank|press|hotdeal|sns`** 로 진입하면 해당 상품 빌더·양식이 바로 열린다(products.html 의 `L.gd*` 가 이 키로 연결, sns 는 그느드 카톡 `_xezeMn` · 나머지 `_dMQyG` 로 자동 분기) |
 | `references-extra.html` | 상위노출·블로그·언론 레퍼런스 | `?tab=blogdist|press|jisin|blogrank|danggeun` |
 | `package-hotdeal.html` | 핫딜 패키지 안내 | 리뷰 작업 + 사전 배포, 서비스 조건, 진행 조건 |
 | `proposal.html` | 아웃바운드 맞춤 제안서 5종 | `?type=1` 통합 · `2` 핫딜 특가 · `3` 병의원 · `4` 대행사 · `5` 인스타·SNS(기본 `1`). 유형 전환은 `?preview=1`일 때만 **상단바 바로 아래 얇은 서브바**로 노출. 본문은 `<details>` 접이식 — 모바일(≤899px) 기본 접힘 / PC(≥900px) `data-pc-open`는 기본 펼침. 카드 안쪽 `.mini-tg`(자세히)는 PC·모바일 모두 기본 접힘. **사용자가 누른 토글 상태는 `localStorage`(`sp.proposal.toggles.v2`)에 유형별로 저장**해 새로고침·유형 이동 뒤에도 유지. 상단 점프 칩(`#t1-weapon` 등)은 접힌 토글을 열고 이동. 표지 바로 아래 `무료 샘플 1건 받기` 퀵 버튼(type=4는 대행사 테스트 물량 카톡) |
@@ -243,7 +243,7 @@
 - 8개 지면 표(`a.pg8c`)와 인스타 토글은 지면별 바로가기를 건다. 카페·핫딜 토글에는 `cafe.html`·`references.html` 버튼을 둔다(구글 시트는 걸지 않는다).
 - 2단계 시차 전환형·SNS 확산형 `자세히`는 실제 원고 예시로 쓴다. 수정·정보 글 예시에는 광고 표시를 넣고, "제재 없음·규칙에 안 걸림" 같은 보장은 쓰지 않는다.
 - 담당자 명함은 `assets/img/cards/`(.co.kr 교정본). type=3 은 장지선만, type=5 는 박지현만 보인다.
-- `products.html` 의 사례 버튼은 예시를 먼저 펼친 뒤 `references.html` 로 보낸다. 체험단·후기·전환 예시에는 광고(대가) 표시를 넣는다.
+- `products.html` 의 `예시 보기` 버튼(`data-ex`)은 작성 예시 박스를 펼치고(박스에 '실제로 진행한 글이 아닙니다' 명시), `실제 진행 레퍼런스` 버튼은 `references.html` 로 바로 보낸다. 스레드는 `L.refThread`(`references.html?tab=thread`). 체험단·후기·전환 예시에는 광고(대가) 표시를 넣는다.
 - 인스타 토글의 지면 이름에는 팔로워 수를 괄호로 붙인다(표·`followers.json` 값).
 - 2단계 시차 전환형: 목적은 네이버 검색 노출, 7~14일 뒤 제목·본문 수정, 수정 글에 광고 표시. 운영진 검수를 피하는 방법은 고객 화면에 쓰지 않는다.
 - SNS 확산형: 리스트형 큐레이션 카드뉴스에 제품 1개를 넣어 인스타 지면과 카페 정보공유형에 함께 올린다. 광고 표시 필수.

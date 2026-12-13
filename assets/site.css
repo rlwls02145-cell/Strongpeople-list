@@ -110,3 +110,13 @@ body.p-index .filters .mdrop{margin:0}
 @media print{.sptop{display:none}}
 /* 언론사: 1023px 이하는 자체 단가 선택창이 있어 하나만 보여 준다 */
 @media (max-width:1023px){select.mdrop:has(+ #priceChips){display:none}}
+
+/* 하단 담당자 명함 2장: PC 2열 가로 · 모바일 세로 1열 풀폭 */
+.spcards,.bc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1080px;margin:36px auto 12px;padding:0 clamp(14px,3vw,24px);box-sizing:border-box}
+.spcards figure,.bc figure{margin:0;width:100%;min-width:0}
+.spcards a{display:block}
+.spcards img,.bc img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);border-radius:14px;background:#f4f4f4}
+.spcards figcaption,.bc figcaption{margin-top:8px;text-align:center;font-size:13px;color:#555;word-break:keep-all}
+.bc{justify-content:center}
+@media (max-width:700px){.spcards,.bc{grid-template-columns:1fr;gap:16px;margin-top:28px}}
+@media print{.spcards{break-inside:avoid}}

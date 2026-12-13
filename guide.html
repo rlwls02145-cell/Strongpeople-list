@@ -215,8 +215,9 @@
   .fb-rh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
   .fb-rh b{font-size:14px;font-weight:800}
   .fb-rh span{font-size:11.5px;color:var(--ink-3)}
-  .fb-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-  .fb-acts .k{grid-column:1/-1}
+  .fb-acts{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+  .fb-to{flex:1 1 100%;margin:4px 0 0;font-size:12px;line-height:1.6;color:var(--ink-3)}
+  .fb-btn[data-busy]{opacity:.6;pointer-events:none}
   .fb-rs{margin-top:8px;font-size:12px;color:var(--ink-3);background:none;border:0;text-decoration:underline;min-height:36px}
   .fb-toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:300;max-width:min(92vw,420px);padding:12px 18px;border-radius:12px;background:var(--ink);color:var(--paper);font-size:13px;line-height:1.5;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
   .fb-toast.on{opacity:1;transform:translate(-50%,0)}
@@ -235,7 +236,7 @@
   .fb-ex-btns{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:var(--paper-2)}
   .fb-ex-btns .fb-btn{min-height:40px;font-size:12.5px;padding:0 14px}
   @media (max-width:1023px){.fb-wrap{grid-template-columns:1fr}.fb-result{position:static}.fb-out{height:420px}}
-  @media (max-width:560px){.fb-bar .fb-btn{flex:1 1 100%}.fb-acts{grid-template-columns:1fr}.fb-chip{font-size:13px}}
+  @media (max-width:560px){.fb-bar .fb-btn{flex:1 1 100%}.fb-chip{font-size:13px}}
 </style>
 <link rel="stylesheet" href="./assets/site.css">
 <link rel="stylesheet" href="./assets/editorial.css">
@@ -341,10 +342,10 @@
           <div class="fb-rh"><b>완성된 가이드라인</b><span id="fbCount" aria-live="polite">0자</span></div>
           <textarea class="fb-out" id="fbOut" readonly aria-label="완성된 가이드라인 텍스트"></textarea>
           <div class="fb-acts" id="fbActs">
-            <button type="button" class="fb-btn p" id="fbDl">.txt 다운로드</button>
-            <button type="button" class="fb-btn" id="fbCp">복사</button>
-            <a class="fb-btn k" id="fbKk" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">복사하고 카톡으로 문의</a>
+            <a class="fb-btn k" id="fbKk" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">내용 복사 후 카톡으로 보내기</a>
+            <button type="button" class="fb-btn" id="fbDl">텍스트 파일(.txt)로 저장</button>
           </div>
+          <p class="fb-to" id="fbTo">강한사람들 카톡 채널(새 탭)이 열립니다. 복사된 내용을 붙여넣어 보내 주세요.</p>
           <button type="button" class="fb-rs" id="fbReset">처음부터 다시</button>
         </div>
       </div>
@@ -357,9 +358,10 @@
       <p class="sec-lede">가장 많이 쓰는 양식입니다. 브랜드명과 제품명, 강조점, 희망 카페만 채우면 원고가 나옵니다. 나머지는 비워 두셔도 됩니다.</p>
 
       <div class="fb-bar" role="group" aria-label="카페 바이럴 양식 받기">
-        <button type="button" class="fb-btn p" data-form="cafe" data-act="dl">양식 다운로드 (.txt)</button>
-        <button type="button" class="fb-btn" data-form="cafe" data-act="copy">양식 복사</button>
+        <a class="fb-btn k" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener" data-form="cafe" data-act="kk">내용 복사 후 카톡으로 보내기</a>
+        <button type="button" class="fb-btn" data-form="cafe" data-act="dl">텍스트 파일(.txt)로 저장</button>
         <a class="fb-btn" href="#builder" data-pick="cafe">빌더로 바로 작성</a>
+        <p class="fb-to">양식이 복사됩니다. 강한사람들 카톡 채널(새 탭)에 붙여넣고 빈칸을 채워 보내 주세요.</p>
       </div>
 
       <div class="block">
@@ -558,9 +560,10 @@
       <p class="sec-lede">카페 글을 인스타·블로그 결로 확장할 때 쓰는 양식입니다. 제품 정보와 타깃, 어투를 조금 더 구체적으로 적습니다.</p>
 
       <div class="fb-bar" role="group" aria-label="카페 SNS확장형 양식 받기">
-        <button type="button" class="fb-btn p" data-form="sns" data-act="dl">양식 다운로드 (.txt)</button>
-        <button type="button" class="fb-btn" data-form="sns" data-act="copy">양식 복사</button>
+        <a class="fb-btn k" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener" data-form="sns" data-act="kk">내용 복사 후 카톡으로 보내기</a>
+        <button type="button" class="fb-btn" data-form="sns" data-act="dl">텍스트 파일(.txt)로 저장</button>
         <a class="fb-btn" href="#builder" data-pick="sns">빌더로 바로 작성</a>
+        <p class="fb-to">양식이 복사됩니다. 그느드컴퍼니 카톡 채널(새 탭)에 붙여넣고 빈칸을 채워 보내 주세요.</p>
       </div>
       <div class="block">
         <h3>기재 항목 <span>Required</span></h3>
@@ -653,9 +656,10 @@
       <p class="sec-lede">블로그 상위노출과 프리미엄 원고에 쓰는 양식입니다. 키워드와 작성자 컨셉이 결과를 가릅니다.</p>
 
       <div class="fb-bar" role="group" aria-label="상위노출·블로그 양식 받기">
-        <button type="button" class="fb-btn p" data-form="rank" data-act="dl">양식 다운로드 (.txt)</button>
-        <button type="button" class="fb-btn" data-form="rank" data-act="copy">양식 복사</button>
+        <a class="fb-btn k" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener" data-form="rank" data-act="kk">내용 복사 후 카톡으로 보내기</a>
+        <button type="button" class="fb-btn" data-form="rank" data-act="dl">텍스트 파일(.txt)로 저장</button>
         <a class="fb-btn" href="#builder" data-pick="rank">빌더로 바로 작성</a>
+        <p class="fb-to">양식이 복사됩니다. 강한사람들 카톡 채널(새 탭)에 붙여넣고 빈칸을 채워 보내 주세요.</p>
       </div>
       <div class="block">
         <h3>기재 항목 <span>Required</span></h3>
@@ -745,9 +749,10 @@
       <p class="sec-lede">체험단을 모집할 때 쓰는 캠페인 양식입니다. 모집 공고에 그대로 넣을 수 있게 정리되어 있습니다.</p>
 
       <div class="fb-bar" role="group" aria-label="블로그 체험단 양식 받기">
-        <button type="button" class="fb-btn p" data-form="blog" data-act="dl">양식 다운로드 (.txt)</button>
-        <button type="button" class="fb-btn" data-form="blog" data-act="copy">양식 복사</button>
+        <a class="fb-btn k" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener" data-form="blog" data-act="kk">내용 복사 후 카톡으로 보내기</a>
+        <button type="button" class="fb-btn" data-form="blog" data-act="dl">텍스트 파일(.txt)로 저장</button>
         <a class="fb-btn" href="#builder" data-pick="blog">빌더로 바로 작성</a>
+        <p class="fb-to">양식이 복사됩니다. 강한사람들 카톡 채널(새 탭)에 붙여넣고 빈칸을 채워 보내 주세요.</p>
       </div>
       <div class="block">
         <h3>캠페인 기본 정보 <span>Campaign</span></h3>
@@ -836,9 +841,10 @@
       <p class="sec-lede">기사 송출 전에 이 요청서 한 장을 채워 주시면 됩니다. 사실관계가 정확할수록 수정이 줄어듭니다.</p>
 
       <div class="fb-bar" role="group" aria-label="언론 보도자료 양식 받기">
-        <button type="button" class="fb-btn p" data-form="press" data-act="dl">양식 다운로드 (.txt)</button>
-        <button type="button" class="fb-btn" data-form="press" data-act="copy">양식 복사</button>
+        <a class="fb-btn k" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener" data-form="press" data-act="kk">내용 복사 후 카톡으로 보내기</a>
+        <button type="button" class="fb-btn" data-form="press" data-act="dl">텍스트 파일(.txt)로 저장</button>
         <a class="fb-btn" href="#builder" data-pick="press">빌더로 바로 작성</a>
+        <p class="fb-to">양식이 복사됩니다. 강한사람들 카톡 채널(새 탭)에 붙여넣고 빈칸을 채워 보내 주세요.</p>
       </div>
       <div class="block">
         <h3>기재 항목 <span>Required</span></h3>
@@ -1009,9 +1015,10 @@
       <p class="sec-lede">핫딜은 형식이 정해져 있습니다. 아래 여섯 줄만 채워 주시면 됩니다.</p>
 
       <div class="fb-bar" role="group" aria-label="핫딜 양식 받기">
-        <button type="button" class="fb-btn p" data-form="hotdeal" data-act="dl">양식 다운로드 (.txt)</button>
-        <button type="button" class="fb-btn" data-form="hotdeal" data-act="copy">양식 복사</button>
+        <a class="fb-btn k" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener" data-form="hotdeal" data-act="kk">내용 복사 후 카톡으로 보내기</a>
+        <button type="button" class="fb-btn" data-form="hotdeal" data-act="dl">텍스트 파일(.txt)로 저장</button>
         <a class="fb-btn" href="#builder" data-pick="hotdeal">빌더로 바로 작성</a>
+        <p class="fb-to">양식이 복사됩니다. 강한사람들 카톡 채널(새 탭)에 붙여넣고 빈칸을 채워 보내 주세요.</p>
       </div>
       <div class="block">
         <h3>기재 항목 <span>Required</span></h3>
@@ -1197,7 +1204,10 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
 <script>
 (function(){
   'use strict';
-  var KAKAO='https://pf.kakao.com/_dMQyG';
+  var KAKAO='https://pf.kakao.com/_dMQyG',KAKAO_SNS='https://pf.kakao.com/_xezeMn';
+  function chOf(k){return k==='sns'?{url:KAKAO_SNS,name:'그느드컴퍼니'}:{url:KAKAO,name:'강한사람들'};}
+  var lockAt={};
+  function locked(key,ms){var n=Date.now();if(lockAt[key]&&n-lockAt[key]<(ms||1200))return true;lockAt[key]=n;return false;}
   var $=function(s,r){return (r||document).querySelector(s);};
   var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -1234,7 +1244,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
       '희망 일시 : 날짜와 시간대','게시 경험 여부 : 있음 / 없음','','※ 온라인 판매 페이지가 있고 네이버 쇼핑 최저가로 노출되어야 합니다.','※ 커뮤니티는 동시 다업체 진행이 안 됩니다.']}
   };
   function crlf(t){return t.replace(/\r\n/g,'\n').replace(/\n/g,'\r\n');}
-  function blankText(k){var b=BLANK[k];return '['+b.title+' 양식]\n(강한사람들) 아래 칸을 채워 카톡 또는 메일로 보내 주세요. 모르는 칸은 비워 두셔도 됩니다.\n\n'+b.lines.join('\n')+'\n';}
+  function blankText(k){var b=BLANK[k];return '['+b.title+' 양식]\n('+chOf(k).name+') 아래 칸을 채워 카톡 또는 메일로 보내 주세요. 모르는 칸은 비워 두셔도 됩니다.\n\n'+b.lines.join('\n')+'\n';}
 
   /* ---------- 토스트 · 다운로드 · 복사 ---------- */
   var toastEl=$('#fbToast'),tt;
@@ -1254,27 +1264,29 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     var ta=$('textarea',w);ta.value=text;ta.focus();ta.select();
   }
   function copy(text,anchor,ta,msg){
-    function viaExec(){
-      var t=ta||document.createElement('textarea');
-      if(!ta){t.value=text;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(t);}
-      t.select();t.setSelectionRange(0,t.value.length);var ok=false;try{ok=document.execCommand('copy');}catch(e){}
-      if(!ta)document.body.removeChild(t);
-      if(ok){toast(msg||'복사했습니다. 붙여넣기 하시면 됩니다.');}
-      else if(ta){ta.focus();ta.select();toast('복사가 막혀 있어 전체를 선택해 두었습니다. 길게 눌러 복사해 주세요.');}
+    var ok=msg||'복사했습니다. 붙여넣기 하시면 됩니다.';
+    function fail(){
+      if(ta){ta.focus();ta.select();toast('복사가 막혀 있어 전체를 선택해 두었습니다. 길게 눌러 복사해 주세요.');}
       else{fallbackBox(anchor,text);toast('복사가 막혀 있어 선택 상태로 열어 두었습니다.');}
     }
-    if(navigator.clipboard&&window.isSecureContext){
-      navigator.clipboard.writeText(text).then(function(){toast(msg||'복사했습니다. 붙여넣기 하시면 됩니다.');},viaExec);
-    }else viaExec();
+    /* 새 탭이 열리기 전에 끝나야 하므로 동기 복사를 먼저 시도 */
+    var t=ta||document.createElement('textarea'),done=false;
+    if(!ta){t.value=text;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(t);}
+    try{t.select();t.setSelectionRange(0,t.value.length);done=document.execCommand('copy');}catch(e){}
+    if(!ta)document.body.removeChild(t);
+    if(done){toast(ok);return;}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(function(){toast(ok);},fail);}
+    else fail();
   }
   window.__fbCopy=copy; /* 검증용 */
 
   /* 섹션별 양식 버튼 */
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('[data-form]');if(!b)return;
-    var k=b.getAttribute('data-form'),act=b.getAttribute('data-act');
+    var k=b.getAttribute('data-form'),act=b.getAttribute('data-act'),bar=b.closest('.fb-bar');
+    if(locked(k+act)){if(act==='kk')e.preventDefault();return;}
     if(act==='dl')download('강한사람들_'+BLANK[k].label+'_가이드라인_양식',blankText(k));
-    else if(act==='copy')copy(blankText(k),b.closest('.fb-bar'));
+    else if(act==='kk'){copy(blankText(k),bar,null,'양식을 복사했습니다. '+chOf(k).name+' 카톡 대화창에 붙여넣어 주세요.');}
   });
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('[data-pick]');if(!a)return;
@@ -1439,7 +1451,8 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   }
 
   var out=$('#fbOut'),last={};
-  function update(){last=compose();out.value=last.text;$('#fbCount').textContent=last.text.replace(/\s/g,'').length.toLocaleString('ko-KR')+'자';}
+  function syncChannel(){var c=chOf(prod),kk=$('#fbKk');kk.href=c.url;$('#fbTo').textContent=c.name+' 카톡 채널(새 탭)이 열립니다. 복사된 내용을 붙여넣어 보내 주세요.';}
+  function update(){last=compose();syncChannel();out.value=last.text;$('#fbCount').textContent=last.text.replace(/\s/g,'').length.toLocaleString('ko-KR')+'자';}
   function pick(p){
     if(!SPEC[p])return;prod=p;
     $$('[name="prod"]').forEach(function(e){e.checked=(e.value===p);});
@@ -1456,11 +1469,56 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   });
   form.addEventListener('input',update);
   update();
-  $('#fbDl').addEventListener('click',function(){update();download(fname(),last.text);});
-  $('#fbCp').addEventListener('click',function(){update();copy(last.text,$('#fbActs'),out);});
-  $('#fbKk').addEventListener('click',function(){update();copy(last.text,$('#fbActs'),out,'복사했습니다. 카톡 대화창에 붙여넣기 하시면 됩니다.');});
+  function warnEmpty(){return !last.name?' (제품명이 비어 있습니다. 담당자가 여쭤봅니다.)':'';}
+  $('#fbDl').addEventListener('click',function(){if(locked('fbDl'))return;update();download(fname(),last.text);if(!last.name)toast('파일을 저장했습니다.'+warnEmpty());});
+  $('#fbKk').addEventListener('click',function(e){
+    if(locked('fbKk')){e.preventDefault();return;}
+    update();copy(last.text,$('#fbActs'),out,'복사했습니다. '+chOf(prod).name+' 카톡 대화창에 붙여넣기 하시면 됩니다.'+warnEmpty());
+  });
   $('#fbReset').addEventListener('click',function(){form.reset();$('#fbName').value=$('#fbKw').value=$('#fbReq').value='';renderStatic();renderSpec();update();});
-  /* 해시로 들어올 때 상품 선택: #builder?p= 대신 data-pick 사용 */
+
+  /* ---------- 주소로 바로 열기 (?product= · #앵커) ---------- */
+  var KEY2PROD={cafe:'cafe',trial:'blog',rank:'rank',press:'press',hotdeal:'hotdeal',sns:'sns'};
+  var PROD2SEC={cafe:'cafe',blog:'blog',rank:'rank',press:'press',hotdeal:'hotdeal',sns:'cafe-sns'};
+  var ALIAS={
+    cafe:['cafe','카페','카페바이럴','네이버카페','cafe-viral','cafeviral','cafe-sns','cafesns','카페sns'],
+    trial:['trial','blog','체험단','기자단','블로그체험단','블로그체험단기자단','블로그체험단·기자단','experience','review','reporter'],
+    rank:['rank','상위노출','블로그배포','블로그상위노출','blogrank','blog-rank','blogdist','blog-dist','seo','ranking'],
+    press:['press','언론','언론pr','pr','보도자료','news'],
+    hotdeal:['hotdeal','hot-deal','핫딜','커뮤니티','커뮤니티핫딜','community','deal'],
+    sns:['sns','instagram','insta','인스타','인스타그램','스레드','threads','인스타스레드sns','sns-products']
+  };
+  var A2K={};Object.keys(ALIAS).forEach(function(k){ALIAS[k].forEach(function(a){A2K[a.toLowerCase()]=k;});});
+  function normKey(v){if(!v)return null;try{v=decodeURIComponent(v);}catch(e){}v=v.trim().toLowerCase().replace(/\s+/g,'').replace(/[_.]/g,'-');return A2K[v]||A2K[v.replace(/-/g,'')]||null;}
+  var HASH2PROD={cafe:'cafe','cafe-sns':'sns',rank:'rank',blog:'blog',press:'press',hotdeal:'hotdeal'};
+  function hashId(){var h=location.hash.replace(/^#/,'');try{h=decodeURIComponent(h);}catch(e){}return h;}
+  function paramKey(){
+    var q=new URLSearchParams(location.search),v=q.get('product')||q.get('p');
+    if(!v){var m=/^(?:product|p)=(.+)$/.exec(hashId());if(m)v=m[1];}
+    return normKey(v);
+  }
+  function openFor(p){
+    var sec=document.getElementById(PROD2SEC[p]);if(!sec)return;
+    var d=sec.querySelector('details.fb-d');if(d)d.open=true;
+  }
+  function goBuilder(){var el=document.getElementById('builder');if(el)el.scrollIntoView({block:'start'});}
+  function apply(p){if(p!==prod)pick(p);openFor(p);}
+  function route(initial){
+    var h=hashId(),pk=initial?paramKey():null,hp=HASH2PROD[h];
+    if(pk){
+      var p=KEY2PROD[pk];apply(p);
+      var tgt=h&&h!=='builder'&&!/^(?:product|p)=/.test(h)&&document.getElementById(h);
+      (tgt||document.getElementById('builder')).scrollIntoView({block:'start'});
+      var again=function(){(tgt||document.getElementById('builder')).scrollIntoView({block:'start'});};
+      window.addEventListener('load',function(){setTimeout(again,60);});
+    }else if(hp){apply(hp);}
+  }
+  route(true);
+  window.addEventListener('hashchange',function(){
+    var m=/^(?:product|p)=(.+)$/.exec(hashId());
+    if(m){var k=normKey(m[1]);if(k){apply(KEY2PROD[k]);goBuilder();}return;}
+    route(false);
+  });
 })();
 
 </script>

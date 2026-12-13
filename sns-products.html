@@ -67,7 +67,6 @@
     word-break:keep-all;overflow-wrap:break-word;
     -webkit-font-smoothing:antialiased;
   }
-  body.locked{overflow:hidden}
   h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
   ul,ol{padding:0;list-style:none}
   a{color:inherit;text-decoration:none}
@@ -370,30 +369,6 @@
   .foot-legal{margin-top:32px;padding-top:18px;border-top:1px solid var(--line-2);font-size:11px;line-height:1.8;color:var(--ink-3)}
   .mob-cta{display:none}
 
-  /* ── detail sheet ────────────────────────────────── */
-  .sheet-root{position:fixed;inset:0;z-index:120;visibility:hidden}
-  .sheet-root.open{visibility:visible}
-  .sheet-bg{position:absolute;inset:0;background:rgba(6,15,26,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .28s}
-  .sheet-root.open .sheet-bg{opacity:1}
-  .sheet{
-    position:absolute;top:0;right:0;height:100%;width:min(560px,100%);
-    background:var(--paper);border-left:1px solid var(--line);
-    display:flex;flex-direction:column;
-    transform:translateX(100%);transition:transform .34s cubic-bezier(.32,.72,0,1);
-    box-shadow:-30px 0 60px -30px rgba(0,0,0,.4);
-  }
-  .sheet-root.open .sheet{transform:none}
-  .sheet-top{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line);flex:none}
-  .sheet-cat{font-size:11px;font-weight:650;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase}
-  .sheet-close{margin-left:auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--paper-2);color:var(--ink-2);font-size:14px;transition:background .18s,color .18s}
-  .sheet-close:hover{background:var(--ink);color:var(--paper)}
-  .sheet-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:clamp(22px,4vw,34px) clamp(20px,4vw,34px) 28px}
-  .sheet-scroll h3{font-size:clamp(22px,3.4vw,27px);font-weight:800;letter-spacing:-.045em;line-height:1.3}
-  .sheet-tag{margin-top:8px;font-size:14px;line-height:1.6;color:var(--ink-2)}
-  .sheet-price{display:flex;align-items:baseline;gap:9px;margin-top:20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
-  .sheet-price span{font-size:10.5px;letter-spacing:.12em;color:var(--ink-3);font-weight:650}
-  .sheet-price strong{font-size:26px;font-weight:800;letter-spacing:-.04em;color:var(--accent);font-variant-numeric:tabular-nums}
-  .sheet-price em{font-style:normal;font-size:11.5px;color:var(--ink-3)}
   .sheet-lead{margin-top:18px;font-size:14px;line-height:1.75;color:var(--ink-2)}
   .sheet-block{margin-top:26px}
   .sheet-block h4{font-family:var(--serif);font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);font-weight:400;margin-bottom:10px;text-transform:uppercase}
@@ -410,12 +385,6 @@
   .specs dd{font-size:13.5px;color:var(--ink-2);line-height:1.6}
   .notes li{position:relative;padding-left:13px;font-size:13px;line-height:1.65;color:var(--ink-2);margin-bottom:7px}
   .notes li::before{content:"–";position:absolute;left:0;top:0;color:var(--ink-3)}
-  .sheet-foot{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;padding:14px clamp(16px,3vw,22px);padding-bottom:calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:color-mix(in srgb,var(--paper) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-  .sheet-foot .btn{padding:13px 18px;font-size:13.5px;border-radius:12px}
-  .sheet-foot .btn-ghost{border:1px solid var(--line);color:var(--ink-2)}
-  .sheet-foot .btn-ghost:hover{background:var(--paper-2);border-color:var(--ink-3)}
-  .sheet-foot .btn-primary{background:var(--ink);color:var(--paper)}
-  .sheet-foot .btn-primary:hover{background:var(--accent)}
 
   /* ── responsive ──────────────────────────────────── */
   @media (max-width:1180px){
@@ -464,9 +433,9 @@
     .hero-foot{display:grid;grid-template-columns:1fr 1fr;margin-top:34px;font-size:11.5px;gap:6px 14px}
     .hero-foot span + span::before{content:none}
     .sec-head h2{letter-spacing:-.04em}
-    .goals{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:24px -18px 0;padding:2px 18px 10px;scrollbar-width:none}
+    .goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:24px 0 0;padding:0}
     .goals::-webkit-scrollbar{display:none}
-    .goal{flex:0 0 68%;scroll-snap-align:start;min-height:104px;padding:15px}
+    .goal{min-height:96px;padding:13px}
     .goal .g-t{font-size:13.5px}
     .goal-panel{margin-top:16px;gap:12px}
     .pkg{padding:20px 18px;border-radius:16px}
@@ -505,12 +474,6 @@
     .mob-cta-txt b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.03em}
     .mob-cta-txt span{font-size:11px;color:var(--ink-3)}
     .mob-cta a{flex:none;background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:999px;font-size:13px;font-weight:650}
-    .sheet{top:auto;bottom:0;height:auto;max-height:92vh;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:20px 20px 0 0;transform:translateY(100%)}
-    .sheet::before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:38px;height:4px;border-radius:99px;background:var(--line);z-index:2}
-    .sheet-top{padding:18px 18px 12px;border-bottom:0}
-    .sheet-scroll{padding:0 18px 20px}
-    .sheet-foot{padding:12px 14px calc(12px + env(safe-area-inset-bottom));grid-template-columns:1fr 1.35fr}
-    .sheet-foot .btn{font-size:12.5px;padding:12px 10px}
   }
   @media (prefers-color-scheme: dark){
     .goal[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#08131F;box-shadow:0 16px 30px -22px rgba(0,0,0,.9)}
@@ -521,7 +484,7 @@
     *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
   }
   @media print{
-    .topbar,.toc,.mob-cta,.searchwrap,.sheet-root{display:none !important}
+    .topbar,.toc,.mob-cta,.searchwrap{display:none !important}
     .shell{display:block}
     body{background:#fff}
   }
@@ -544,12 +507,6 @@
   .pkg-price s{font-size:13px;color:var(--ink-3);text-decoration-thickness:1px}
   .pkg-price em{font-style:normal;font-size:11.5px;font-weight:700;color:#fff;background:var(--accent);padding:3px 8px;border-radius:5px;letter-spacing:-.01em}
 
-  .dtabs{display:flex;gap:3px;margin-top:22px;padding:4px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px}
-  .dtab{flex:1;min-width:0;padding:9px 4px;border-radius:9px;font-size:12px;font-weight:650;color:var(--ink-3);text-align:center;line-height:1.35;letter-spacing:-.03em;transition:background .18s,color .18s,box-shadow .18s}
-  .dtab b{display:block;font-family:var(--serif);font-size:9.5px;font-weight:400;letter-spacing:.12em;color:var(--ink-3);margin-bottom:2px}
-  .dtab[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(12,26,43,.1)}
-  .dtab[aria-selected="true"] b{color:var(--accent)}
-  .dpanel{margin-top:6px}
   .dnote{margin-top:18px;padding:13px 15px;background:var(--paper-2);border:1px solid var(--line-2);border-radius:12px;font-size:12.5px;line-height:1.65;color:var(--ink-2)}
   .tnote{margin-top:9px;font-size:11.5px;line-height:1.6;color:var(--ink-3)}
   .ptable td.nm{color:var(--ink);font-weight:600}
@@ -622,8 +579,6 @@
     .hero-facts{display:none}
     .hero-foot{margin-top:13px;padding:11px 0 13px;display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:10.5px;line-height:1.55}
     .hero-foot span + span::before{content:none}
-    .dtab{font-size:11px;padding:8px 3px}
-    .dtab b{font-size:9px}
     .pkg-price strong{font-size:23px}
     .qprices{gap:3px}
     .qprices b{font-size:10.8px}
@@ -641,7 +596,7 @@
   .chx-search{display:flex;align-items:center;gap:8px;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 12px;height:36px}
   .chx-search svg{flex:none;opacity:.4}
   .chx-search input{flex:1;min-width:0;border:0;background:none;outline:none;font:inherit;font-size:13px;color:var(--ink);height:100%}
-  .chx-groups{display:flex;gap:5px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+  .chx-groups{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
   .chx-groups::-webkit-scrollbar{display:none}
   .chx-g{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink-2);font:inherit;font-size:11.5px;font-weight:650;padding:5px 10px;border-radius:999px;letter-spacing:-.02em;white-space:nowrap}
   .chx-g[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
@@ -656,9 +611,9 @@
   .chx-meta a{color:var(--ink-2);font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:2px}
   .chx-meta a:hover{color:var(--accent)}
   .chx-empty{padding:26px 16px;text-align:center;font-size:12.5px;color:var(--ink-3)}
-  .tscroll{overflow-x:auto;margin-top:2px;-webkit-overflow-scrolling:touch}
+  .tscroll{margin-top:2px}
   .tscroll table{min-width:100%}
-  .ptable.mx td,.ptable.mx th{white-space:nowrap}
+  
   .tcap{margin-top:14px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-family:var(--serif)}
   .dual{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
   .dual .box{border:1px solid var(--line);border-radius:12px;padding:14px 15px;background:var(--card)}
@@ -744,6 +699,100 @@
     .mobnav a.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
     .mobnav a.k{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink);font-weight:700}
     .chapbar{top:var(--topbar)}
+  }
+</style>
+<style>
+  /* ═════ 세로 펼침 상품 상세 (products.html 상세 시트와 같은 순서) ═════ */
+  .prodnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+  .prodnav a{font-size:12.5px;font-weight:650;color:var(--ink-2);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;letter-spacing:-.02em;line-height:1.3}
+  .prodnav a:hover{border-color:var(--accent);color:var(--accent)}
+  .prods{display:flex;flex-direction:column;gap:22px}
+  .prod{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px);scroll-margin-top:calc(var(--topbar) + 76px);min-width:0}
+  .prod-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+  .prod-name{font-size:clamp(20px,2.4vw,25px);font-weight:800;letter-spacing:-.045em;line-height:1.3}
+  .prod-price{font-size:clamp(18px,2vw,22px);font-weight:800;color:var(--accent);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+  .prod-tag{margin-top:8px;font-size:14.5px;font-weight:600;color:var(--ink-2);line-height:1.6}
+  .prod-lead{margin-top:6px;font-size:14px;line-height:1.7;color:var(--ink-3)}
+  .prod .card-meta{margin-top:12px;display:flex;flex-wrap:wrap;gap:0;font-size:12px;line-height:1.6;color:var(--ink-3)}
+  .prod .card-meta span{white-space:normal}
+  .prod .card-meta span:not(:last-child)::after{content:"·";margin:0 7px;color:var(--line);font-weight:700}
+  .prod-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .prod-act a{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:13px;font-weight:700;letter-spacing:-.02em}
+  .prod-act a:hover{background:var(--accent)}
+  .ps{margin-top:26px;padding-top:22px;border-top:1px solid var(--line-2)}
+  .ps-h{font-size:12.5px;font-weight:750;letter-spacing:.02em;color:var(--ink-3);margin-bottom:2px}
+  .ps-h::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:1px}
+  .prod .sheet-lead{margin-top:10px}
+  .prod .ptable td,.prod .ptable td:last-child{white-space:normal}
+  .prod .ptable td.pr{white-space:normal}
+  .prod .ptable.g3 td,.prod .ptable.g3 th{text-align:left;vertical-align:top}
+  .prod .ptable th{padding-right:8px}
+  .prod-contact{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-top:26px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper-2)}
+  .prod-contact p{font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+  .prod-contact p b{color:var(--ink)}
+  .prod-contact .cc-row{display:flex;gap:6px;flex-wrap:wrap}
+  .prod-contact .cc-row a{font-size:12px;font-weight:650;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+  .prod-contact .cc-row a:hover{border-color:var(--accent);color:var(--accent)}
+  .grade3.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grade3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+  .grade{border:1px solid var(--line);border-radius:14px;padding:14px 15px;background:var(--paper-2);min-width:0}
+  .grade b{display:block;font-size:14px;font-weight:780;letter-spacing:-.03em}
+  .grade small{display:block;margin-top:4px;font-size:11.5px;color:var(--ink-3);line-height:1.55}
+  .grade ul{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+  .grade a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:12.5px;font-weight:650;line-height:1.4}
+  .grade a:hover{border-color:var(--accent);color:var(--accent)}
+  .grade a i{font-style:normal;color:var(--ink-3);flex:none}
+  .grade .none{font-size:12px;color:var(--ink-3)}
+  .exb{margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:16px 17px;background:var(--card)}
+  .exb-k{display:flex;align-items:baseline;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+  .exb-k b{font-size:15px;font-weight:780;letter-spacing:-.035em}
+  .exb-k span{font-size:12px;font-weight:700;color:var(--accent)}
+  .exb-p{margin-top:8px;font-size:13px;line-height:1.7;color:var(--ink-2)}
+  .exb-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+  .exb-steps.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .exb-step{border-radius:12px;background:var(--paper-2);border:1px solid var(--line-2);padding:12px 13px;min-width:0}
+  .exb-step em{display:block;font-style:normal;font-family:var(--serif);font-size:10px;letter-spacing:.14em;color:var(--accent)}
+  .exb-step b{display:block;margin-top:3px;font-size:13px;font-weight:720;letter-spacing:-.03em;line-height:1.45}
+  .exb-step p{margin-top:5px;font-size:12.5px;line-height:1.65;color:var(--ink-2)}
+  .exb-note{margin-top:10px;font-size:11.5px;line-height:1.6;color:var(--ink-3)}
+  .exb-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+  .exb-shots a{display:flex;flex-direction:column;gap:7px;padding:9px;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);min-width:0}
+  .exb-shots img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;border-radius:8px;background:var(--card)}
+  .exb-shots span{font-size:12px;line-height:1.5;color:var(--ink-2)}
+  .xs-wrap{margin-top:34px}
+  .xs-wrap h3{font-size:clamp(18px,2vw,21px);font-weight:800;letter-spacing:-.04em;line-height:1.4}
+  .xs-lede{margin-top:6px;font-size:13.5px;line-height:1.7;color:var(--ink-2)}
+  .xs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+  .xs{display:flex;flex-direction:column;gap:6px;padding:18px 17px 15px;border:1px solid var(--line);border-radius:16px;background:var(--card);min-width:0;transition:border-color .16s,transform .16s}
+  .xs:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .xs-n{font-size:15.5px;font-weight:760;letter-spacing:-.035em;line-height:1.35}
+  .xs-p{font-size:14px;font-weight:780;color:var(--accent);font-variant-numeric:tabular-nums}
+  .xs-t{font-size:12.5px;font-weight:600;line-height:1.55;color:var(--ink-2)}
+  .xs-d{font-size:12.5px;line-height:1.65;color:var(--ink-3)}
+  .xs-go{margin-top:auto;padding-top:8px;font-size:12px;font-weight:700;color:var(--accent)}
+  .rg-shots{grid-template-columns:repeat(5,minmax(0,1fr))}
+  @media (max-width:1180px){.xs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rg-shots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:767px){
+    .prods{gap:16px}
+    .prod{border-radius:16px;padding:18px 15px}
+    .prod-tag{font-size:13.5px}
+    .prod-lead{font-size:13px}
+    .grade3{grid-template-columns:1fr}
+    .grade3.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .exb{padding:14px 13px}
+    .exb-steps,.exb-steps.s3{grid-template-columns:1fr}
+    .xs-grid{grid-template-columns:1fr}
+    .rg-shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .prod .ptable{font-size:12.5px}
+    .prod .ptable.stk thead{display:none}
+    .prod .ptable.stk,.prod .ptable.stk tbody{display:block}
+    .prod .ptable.stk tr{display:block;border:1px solid var(--line-2);border-radius:12px;padding:9px 12px;margin-bottom:8px;background:var(--paper-2)}
+    .prod .ptable.stk td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}
+    .prod .ptable.stk td::before{content:attr(data-l);flex:none;color:var(--ink-3);font-size:11.5px;font-weight:600;text-align:left}
+    .prod .ptable.stk td:first-child{display:block;text-align:left;font-weight:750;padding:0 0 5px}
+    .prod .ptable.stk td:first-child::before{content:none}
+    .prod .ptable.g3 td,.prod .ptable.g3 th{padding-right:6px;font-size:12px}
+    .prod-contact{flex-direction:column;align-items:flex-start}
   }
 </style>
 <link rel="stylesheet" href="./assets/site.css">
@@ -1118,31 +1167,6 @@
   <a href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">카톡 상담</a>
 </div>
 
-<div class="sheet-root" id="sheetRoot" aria-hidden="true">
-  <div class="sheet-bg" id="sheetBg"></div>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetName">
-    <div class="sheet-top">
-      <span class="sheet-cat" id="sheetCat"></span>
-      <button class="sheet-close" id="sheetClose" type="button" aria-label="닫기">✕</button>
-    </div>
-    <div class="sheet-scroll" id="sheetScroll">
-      <h3 id="sheetName"></h3>
-      <p class="sheet-tag" id="sheetTag"></p>
-      <div class="sheet-price"><span>FROM</span><strong id="sheetPrice"></strong><em>VAT 별도</em></div>
-      <div class="dtabs" role="tablist" aria-label="상세 탭" id="dtabs">
-        <button class="dtab" role="tab" data-tab="0" aria-selected="true"><b>01</b>핵심 · 단가</button>
-        <button class="dtab" role="tab" data-tab="1" aria-selected="false"><b>02</b>절차 · 패키지</button>
-        <button class="dtab" role="tab" data-tab="2" aria-selected="false"><b>03</b>레퍼런스 · 문의</button>
-      </div>
-      <div class="dpanel" id="dpanel"></div>
-    </div>
-    <div class="sheet-foot">
-      <a class="btn btn-ghost" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플</a>
-      <a class="btn btn-primary" href="https://pf.kakao.com/_xezeMn" id="sheetCta" target="_blank" rel="noopener">이 상품 카톡 상담</a>
-    </div>
-  </div>
-</div>
-
 <script>
 /* ─────────────────────────────── 데이터 ─────────────────────────────── */
 const KAKAO = 'https://pf.kakao.com/_xezeMn';
@@ -1190,7 +1214,7 @@ const CATS = [
   {key:'pp',    no:'02', title:'인스타그램 파워페이지', en:'POWER PAGE', desc:'직접 운영하는 대표 8개 파워페이지(합산 221만)를 포함해 188개 보유 채널 중 브랜드에 맞는 페이지를 골라 업로드합니다. 단순 업로드부터 카테고리 패키지·선결제 정액권까지.'},
   {key:'make',  no:'03', title:'콘텐츠 제작 · 배포', en:'CONTENT PRODUCTION', desc:'카드뉴스와 릴스를 기획부터 촬영·편집까지. 유튜브 쇼츠는 30채널 동시 배포로 조회수를 띄웁니다.'},
   {key:'run',   no:'04', title:'운영 · 확산', en:'OPERATION & SPREAD', desc:'계정 자체를 키우는 운영 대행과 상위노출, 체험단, 스레드·카페 확산까지. 인스타 밖에서 브랜드가 검색되는 자리를 만듭니다.'},
-  {key:'addon', no:'05', title:'추가 상품', en:'ADD-ON', desc:'업로드한 게시물의 반응을 한 번 더 끌어올리는 옵션들. 스토리·상단 고정·DM 자동 답장·스폰서드 광고까지.'}
+  {key:'addon', no:'05', title:'추가 상품', en:'ADD-ON', desc:'업로드한 게시물의 반응을 한 번 더 끌어올리는 옵션들. 스토리·상단 고정·DM 자동 답장·스폰서드 광고까지. 아래에는 (주)강한사람들의 카페·핫딜·블로그·언론 상품도 함께 모아 두었습니다.'}
 ];
 
 const PRODUCTS = [
@@ -1440,7 +1464,7 @@ const PRODUCTS = [
     summary:'브랜드·개인·기업 계정을 대신해 기획, 제작, 운영, 분석까지 관리합니다. 초기 세팅과 단일 이미지 업로드, 스토리·하이라이트 관리, 해시태그·문구 작성, 업종 키워드 추천, 타겟 광고까지 등급별로 포함됩니다.',
     priceNote:'VAT 별도. 타겟 광고비는 상품에 포함된 금액(5/10/15만원)이며, 그 이상 집행은 별도입니다.',
     tables:[
-      {title:'운영 대행 3등급', head:['STANDARD','DELUXE','PREMIUM'], mx:true, rows:[
+      {title:'운영 대행 3등급', head:['STANDARD','DELUXE','PREMIUM'], cls:'g3', rows:[
         ['초기세팅 + 단일이미지 10건 업로드','초기세팅 + 단일이미지 20건 업로드','초기세팅 + 단일이미지 30건 업로드'],
         ['스토리·하이라이트 관리','스토리·하이라이트 관리','스토리·하이라이트 관리'],
         ['해시태그 및 문구 작성','해시태그 및 문구 작성','해시태그 및 문구 작성'],
@@ -1508,38 +1532,42 @@ const PRODUCTS = [
     notion:''
   },
   {
-    id:'thread', cat:'run', name:'스레드 바이럴', price:'2만원~',
-    tagline:'원고 제공 20,000원 · 원고 작성 23,000원',
-    lead:'팔로워 수로 값을 매기지 않습니다. 게시물 1건과 댓글 1개로 진행합니다.',
-    meta:['게시 1건 + 댓글 1','팔로워 등급 없음','3일 전 원고 권장'],
-    summary:'스레드는 팔로워 수만으로 노출이 결정되지 않는 플랫폼입니다. 그래서 등급을 나누지 않고 콘텐츠 중심의 단일 상품으로 운영합니다. 원고를 주시면 게시와 댓글 1개까지, 원고 작성이 필요하면 작성까지 포함해 진행합니다.',
-    priceNote:'VAT 별도. 원고 제공 시 20,000원, 원고 작성 포함 시 23,000원입니다. 팔로워 수에 따른 추가금은 없습니다.',
+    id:'thread', cat:'run', name:'스레드 마케팅', price:'20,000원~',
+    tagline:'짧은 글 하나로 · 20,000원',
+    lead:'스레드에 게시물 1건과 댓글 1개를 올립니다. 팔로워 등급이나 추가금이 없습니다.',
+    meta:['게시 1 + 댓글 1','3일 전 원고','성과 보장 없음'],
+    summary:'단일 상품입니다. 조회수·좋아요·노출 순위는 보장하지 않습니다.',
+    priceNote:'VAT 별도. 원고 제공 여부로만 나뉩니다.',
+    act:['스레드 레퍼런스 보기','./references.html?tab=thread'],
     tables:[
-      {title:'스레드 단가', head:['구성','금액'], rows:[['원고 제공 X + 게시 1건 + 댓글 1개','20,000원'],['원고 작성 O + 게시 1건 + 댓글 1개','23,000원']],
+      {title:'단가', head:['구분','단가'], rows:[['원고 직접 제공','20,000원'],['원고 작성 포함','23,000원']],
        note:'기본 포함: 게시물 1건 + 댓글 1개. 추가 댓글은 별도 문의.'}
     ],
     steps:[
-      ['정보 전달','브랜드·제품·서비스 정보와 소구점을 전달합니다.'],
-      ['원고 전달 또는 작성','직접 쓰신 원고를 주시거나, 원고 작성 옵션을 선택합니다.'],
-      ['게시','전달받은 원고 기준으로 희망 시간대에 게시합니다.'],
-      ['완료 안내','게시물 링크를 전달합니다.']
+      ['원고 전달','희망 발행일 최소 3일 전에 주세요.'],
+      ['게시 · 댓글 배포','게시물 1건과 댓글 1개를 올립니다.'],
+      ['링크 전달','발행 링크부터 갑니다.']
     ],
     specs:[
-      ['기본 구성','게시물 1건 + 댓글 1개'],
-      ['원고','제공 또는 작성 옵션 (3,000원 차이)'],
-      ['일정','희망 진행일 3일 전 원고 전달 권장 · 1~2일 차이 가능'],
-      ['등급','팔로워 수에 따른 등급 없음']
+      ['구성','게시 1건 + 댓글 1개'],
+      ['일정','희망일 기준 최소 3일 전 원고 전달'],
+      ['A/S','발행 자체가 안 된 경우만 재진행']
     ],
     flow:[
-      {h:'원고는 이렇게 다릅니다', p:'“저희 제품 정말 좋아요” 같은 광고 문구보다, “요즘 이거 쓰는 사람 은근 많던데 나만 이제 알았나”처럼 스레드 이용자가 실제로 쓰는 말투가 훨씬 잘 읽힙니다. 정보형·공감형·경험형·의견형 중에서 업종에 맞게 구성합니다.'},
-      {h:'보장하지 않는 것', p:'조회수, 좋아요 수, 댓글 수, 노출 순위, 바이럴 여부는 보장하지 않습니다. 게시물 발행 자체가 안 된 경우만 동일 조건으로 재진행합니다.'}
+      {h:'원고는 이렇게 다릅니다', p:'“저희 제품 정말 좋아요” 같은 광고 문구보다, “요즘 이거 쓰는 사람 은근 많던데 나만 이제 알았나”처럼 스레드 이용자가 실제로 쓰는 말투가 훨씬 잘 읽힙니다. 정보형·공감형·경험형·의견형 중에서 업종에 맞게 구성합니다.'}
     ],
     refs:[
       ['스레드 발행 레퍼런스 15건','./references.html?tab=thread','레퍼런스'],
       ['일반 계정 예시','https://www.threads.com/@ekgm16630/post/DaKfqFkCCc-','스레드'],
       ['2,000+ 팔로워 예시','https://www.threads.com/@5959999__/post/Db2qPmjAraa','스레드']
     ],
-    warnings:['의료·금융·건강기능식품 등 일부 업종은 사전 검토가 필요합니다.','게시 후 원고 수정·삭제는 어려울 수 있습니다.','댓글이 앱 환경에 따라 바로 보이지 않을 수 있으며, 이는 작업 누락으로 보지 않습니다.'],
+    warnings:[
+      '조회수·좋아요·댓글·노출 순위·바이럴은 보장하지 않습니다.',
+      '성과 미달은 A/S 대상이 아닙니다.',
+      '의료·금융·건강기능식품 등 일부 업종은 사전 검토가 필요합니다.',
+      '게시 후 원고 수정·삭제는 어려울 수 있습니다.',
+      '댓글이 앱 환경에 따라 바로 보이지 않을 수 있으며, 이는 작업 누락으로 보지 않습니다.'
+    ],
     notion:''
   },
   {
@@ -1578,14 +1606,10 @@ const PRODUCTS = [
       ['최소 수량','10건부터'],
       ['기본 포함','맞춤 이미지 제작 · 카페 배포 · 원고 1줄 보정'],
       ['댓글','댓글 1+대댓글 1 기본 · 2+2는 프리미엄'],
-      ['추가금','야간(18시 이후)·주말 발행 각 건당 10,000원'],
+      ['추가금','야간(18:00 이후)·주말 발행 각 건당 10,000원'],
       ['A/S','24시간 내 삭제 건 1회 무상 · 기존 원고로만']
     ],
     flow:[
-      {h:'큐레이션 컨셉', p:"단품 광고 대신, 저장·공유가 붙는 리스트형 카드뉴스 안에 우리 제품 1개를 넣습니다. 인스타와 카페 두 곳 모두 광고 표시를 함께 넣습니다."},
-      {h:'① 카드뉴스 1세트', p:"\"올리브영에서 지금 사야 하는 10종\" 또는 \"다이소 인기 화장품 5종\". 목록 중 1개가 우리 제품입니다."},
-      {h:'② 인스타 파워페이지', p:"같은 세트를 고른 지면에 올립니다. 페이지 금액은 따로 더해집니다."},
-      {h:'③ 네이버 카페 정보공유형', p:"같은 세트를 정리 글에 붙여 검색에 남깁니다."},
       {h:'일반 카페바이럴과의 차이', p:'일반형은 질문형·후기형·정보형 원고를 새로 써서 배포하고, SNS 확산형은 인스타에 올린 콘텐츠를 그대로 활용합니다. 브랜드 채널 밖에서 “같은 콘텐츠가 퍼지는” 느낌을 만드는 쪽입니다.'},
       {h:'주의사항', p:'“추천해요!”, “홍보합니다” 같은 광고성 어투는 지양하고 “공유드려요~”처럼 톤을 낮춥니다. 동일 이미지를 반복 업로드하면 삭제 가능성이 높아집니다.'}
     ],
@@ -1657,6 +1681,68 @@ const PRODUCTS = [
 
 const P = {};
 PRODUCTS.forEach(p => P[p.id] = p);
+
+/* 인사이트 캡처 — assets/img/insights/ 전량. 캡션은 proposal.html 의 data-cap 값 그대로(새 숫자 없음) */
+const INSIGHTS = [
+  ['01','조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)'],
+  ['02','조회 13.2만 · 공유 4천 · 저장 679'],
+  ['04','조회 4.5만 · 저장 691 · 공유 244'],
+  ['05','조회 3.9만 · 공유 1.3천 · 저장 1.8천'],
+  ['06','조회 계정 3.6만 · 공유 220 · 저장 231 (광고 포함)'],
+  ['07','조회 3.4만 · 저장 1천 · 공유 721'],
+  ['08','조회 2.1만 · 저장 438 · 공유 217'],
+  ['09','조회 계정 1.7만 · 좋아요 329 (광고 포함)'],
+  ['03','조회 5.2천 · 좋아요 933 · 반응 942'],
+  ['10','조회 4.9천 · 좋아요 270']
+];
+const insSrc = n => './assets/img/insights/insight-' + n + '.png';
+const insCap = n => (INSIGHTS.find(x => x[0] === n) || [])[1] || '';
+
+/* (주)강한사람들 대표 상품군 — products.html 의 실제 문구·단가 그대로. 링크는 products.html#v=상품id */
+const XSELL = [
+  ['cafe','네이버 카페 마케팅','13,000원~','후기 1건 13,000원부터 · 최소 10건','맘카페·지역카페에 후기처럼 읽히는 글을 올리고, 댓글까지 붙입니다.'],
+  ['hotdeal','핫딜 · 커뮤니티 마케팅','29,000원~','최저가 상품을 핫딜 게시판에 · 29,000원부터','스마트스토어·쿠팡·자사몰 상품을 카페와 커뮤니티 핫딜 게시판에 올립니다.'],
+  ['blog_general','블로그 배포','15,000원~','일반배포 · 체험 없이 사진 4장·300자 · 15,000원부터','제공한 사진과 가이드로 블로거가 글을 씁니다. 지도·플레이스 리뷰 수를 채우는 데 맞습니다.'],
+  ['press','언론 홍보 마케팅','74,000원~','116개 매체 · 74,000원부터','116개 제휴 매체에 보도자료를 송출해 포털 기사로 노출합니다.']
+];
+
+/* 상품별 예시 블록 (표 바로 아래) */
+const exSteps = (arr, cls) => `<div class="exb-steps${cls ? ' ' + cls : ''}">${arr.map(x => `<div class="exb-step"><em>${esc(x[0])}</em><b>${esc(x[1])}</b><p>${esc(x[2]).replace(/\n/g, '<br>')}</p></div>`).join('')}</div>`;
+const exShots = ids => `<div class="exb-shots">${ids.map(n => `<a href="${insSrc(n)}" target="_blank" rel="noopener"><img src="${insSrc(n)}" alt="인스타 게시물 인사이트 캡처 — ${esc(insCap(n))}" loading="lazy"><span>${esc(insCap(n))}</span></a>`).join('')}</div>`;
+const EXTRA = {
+  content: () => {
+    const G = [
+      ['스탠다드','간편형 · 제품 단독 촬영',[['카드뉴스 예시','https://www.instagram.com/p/DIIODDZsqu-/?img_index=1'],['릴스 예시','https://www.instagram.com/reel/DNZmomiPoO0/']]],
+      ['디럭스','연출형 · 제품 + 기본 연출 소품',[['카드뉴스 예시','https://www.instagram.com/p/DNm6BpoJLS-/?img_index=1']]],
+      ['프리미엄','브랜딩형 · 다각도 컷 + 다양한 연출·배경',[['릴스 예시','https://www.instagram.com/reel/DGckd2pJxZ0/']]]
+    ];
+    return `<div class="sheet-block"><h4>등급별 제작 예시</h4>
+      <div class="grade3">${G.map(g => `<div class="grade"><b>${g[0]}</b><small>${g[1]}</small><ul>${g[2].map(l => `<li><a href="${l[1]}" target="_blank" rel="noopener">${l[0]}<i>↗</i></a></li>`).join('')}</ul></div>`).join('')}</div>
+      <p class="tnote">누르시면 인스타그램 원본 게시물로 이동합니다.</p></div>
+      <div class="sheet-block"><h4>카페·F&amp;B 제작 릴스 사례</h4>
+      <div class="grade3 g4">${[['사례 1','https://www.instagram.com/p/DYUKGP2D5j0/'],['사례 2','https://www.instagram.com/reel/DW0y4MakeZJ/'],['사례 3','https://www.instagram.com/reel/DW0zn69kmuo/'],['사례 4','https://www.instagram.com/reel/DYOf0q7jSO2/']].map(c => `<div class="grade" style="padding:10px"><ul style="margin-top:0"><li><a href="${c[1]}" target="_blank" rel="noopener">${c[0]}<i>↗</i></a></li></ul></div>`).join('')}</div></div>`;
+  },
+  spread: () => `<div class="sheet-block"><h4>카페 확장 예시 · 실제 원고 방식</h4>
+    <div class="exb">
+      <div class="exb-k"><b>2단계 시차 전환형</b><span>10건 25만 원~</span></div>
+      <p class="exb-p">고등급 카페(파우더룸·여우야·맘이베베 등)에 일상 질문·고민 글로 올려 댓글과 공감을 먼저 쌓습니다. 1~2주(7~14일) 뒤 그 글을 추천형 원고로 고쳐, 높은 카페 랭킹으로 네이버 검색 상단 노출을 노립니다.</p>
+      ${exSteps([['STEP 1 · 첫날','일상 질문 글','제목: 지성인데 오후만 되면 선크림 밀리는 분 계세요?\n본문: 점심쯤이면 번들거리고 화장이 다 밀려요. 다들 뭘 보고 고르세요?'],['STEP 2 · 7~14일 뒤','추천 글로 수정','제목: 지성 선크림 추천, 안 밀리는 걸 고르는 기준 3가지\n본문: 번들거림이 고민이면 마무리감, 덧바름, 눈시림부터 보세요. 이 기준으로는 ○○ 선크림이 맞는 편이에요. (광고 · ○○ 제공)']])}
+      <p class="exb-note">순위와 게시 유지는 카페 규칙과 상황에 따라 달라집니다. 써 본 후기는 실제로 쓴 내용이 있을 때만 적습니다.</p>
+    </div>
+    <div class="exb">
+      <div class="exb-k"><b>SNS 확산형 · 큐레이션 카드뉴스</b><span>10건 45만 원~</span></div>
+      <p class="exb-p">단품 광고 대신, 저장·공유가 붙는 리스트형 카드뉴스 안에 우리 제품 1개를 넣습니다.</p>
+      ${exSteps([['① 카드뉴스 1세트','리스트형 카드뉴스','“올리브영에서 지금 사야 하는 10종” 또는 “다이소 인기 화장품 5종”. 목록 중 1개가 우리 제품입니다.'],['② 인스타 파워페이지','같은 세트를 지면에','같은 세트를 고른 지면에 올립니다. 페이지 금액은 따로 더해집니다.'],['③ 네이버 카페 정보공유형','검색에 남기기','같은 세트를 정리 글에 붙여 검색에 남깁니다.']], 's3')}
+      <p class="exb-note">인스타와 카페 두 곳 모두 광고 표시를 함께 넣습니다. 아래는 직영 지면에 올라간 리스트형 카드뉴스 인사이트입니다.</p>
+      ${exShots(['02','04'])}
+    </div>
+    <div class="exb">
+      <div class="exb-k"><b>정보공유형 · 예시 2줄</b><span>10건 30만 원~</span></div>
+      ${exSteps([['체크리스트형','','[광고] 지성 선크림 고르기 전 확인할 4가지: 백탁, 눈시림, 밀림, 덧바름'],['성분 비교형','','[광고] 무기자차와 유기자차, 지성 피부는 성분표에서 무엇을 볼까']])}
+      <p class="exb-note">후기 톤을 빼고 정보를 정리하는 말투로 씁니다. 세 방식 모두 최소 10건부터이고, 표기 단가는 VAT 별도입니다.</p>
+    </div></div>`
+};
+
 
 const GOALS = [
   {
@@ -1783,16 +1869,15 @@ function renderGoal(id, animate) {
       <ul class="rec-list">
         ${g.recs.map(([pid, name, price, why]) => `
           <li>
-            <button class="rec-item" data-open="${pid}">
+            <a class="rec-item" href="#prod-${pid}">
               <span class="rec-name">${name}</span>
               <span class="rec-price">${price}</span>
               <span class="rec-why">${why}</span>
-            </button>
+            </a>
           </li>`).join('')}
       </ul>
       <a class="rec-cta" href="${KAKAO}" target="_blank" rel="noopener">이 구성으로 상담하기 →</a>
     </div>`;
-  $$('.rec-item').forEach(b => b.onclick = () => openSheet(b.dataset.open));
 }
 goalTabs.addEventListener('click', e => {
   const b = e.target.closest('.goal');
@@ -1812,130 +1897,14 @@ function cardRefs(p) {
   }).join('');
   return chips ? `<div class="card-refs"><span class="cr-k">대표 레퍼런스</span>${chips}</div>` : '';
 }
-catalogBody.innerHTML = CATS.map(c => {
-  const items = PRODUCTS.filter(p => p.cat === c.key);
-  return `
-    <section class="cat-sec" id="cat-${c.key}">
-      <div class="cat-head">
-        <div class="cat-line">
-          <span class="cat-no">${c.no}</span>
-          <span class="cat-en">${c.en}</span>
-          <span class="cat-count">${items.length}개 상품</span>
-        </div>
-        <h2>${c.title}</h2>
-        <p class="cat-desc">${c.desc}</p>
-        ${c.key === 'make' ? '<p class="cat-desc">카페·F&amp;B 제작 릴스: <a href="https://www.instagram.com/p/DYUKGP2D5j0/" target="_blank" rel="noopener">사례 1 ↗</a> · <a href="https://www.instagram.com/reel/DW0y4MakeZJ/" target="_blank" rel="noopener">사례 2 ↗</a> · <a href="https://www.instagram.com/reel/DW0zn69kmuo/" target="_blank" rel="noopener">사례 3 ↗</a> · <a href="https://www.instagram.com/reel/DYOf0q7jSO2/" target="_blank" rel="noopener">사례 4 ↗</a></p>' : ''}
-      </div>
-      <div class="cards">
-        ${items.map(p => `
-          <article class="card" data-id="${p.id}" tabindex="0" role="button" aria-label="${p.name} 상세 보기">
-            <div class="card-top">
-              <h3 class="card-name">${p.name}</h3>
-              <span class="card-price">${p.price}</span>
-            </div>
-            <p class="card-tag">${p.tagline}</p>
-            <p class="card-lead">${p.lead}</p>
-            <div class="card-meta">${p.meta.map(m => `<span>${m}</span>`).join('')}</div>
-            ${cardRefs(p)}
-            <div class="card-more">자세히 보기 <i>→</i></div>
-          </article>`).join('')}
-        ${c.key === 'addon' ? `
-          <div class="card-consult">
-            <span class="cc-k">Still unsure</span>
-            <p class="cc-t">뭘 골라야 할지<br>모르겠다면</p>
-            <p class="cc-d">브랜드와 업종을 알려 주시면 가능한 채널과 단가를 안내해 드립니다.</p>
-            <a class="cc-a" href="${KAKAO}" target="_blank" rel="noopener">카톡으로 상담 →</a>
-          </div>` : ''}
-      </div>
-    </section>`;
-}).join('');
-
-catalogBody.addEventListener('click', e => {
-  if (e.target.closest('a')) return;
-  const card = e.target.closest('.card');
-  if (card) openSheet(card.dataset.id);
-});
-catalogBody.addEventListener('keydown', e => {
-  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')) {
-    e.preventDefault();
-    openSheet(e.target.dataset.id);
-  }
-});
-
-/* 레퍼런스 한눈에 보기 — references_data.json(insta·thread) + 상품 refs 의 인사이트 캡처. 없는 숫자는 만들지 않는다 */
-(function () {
-  const box = $('#rgBody');
-  const shots = [], seenS = {};
-  PRODUCTS.forEach(p => (p.refs || []).forEach(r => { if (r[2] === '캡처' && !seenS[r[1]]) { seenS[r[1]] = 1; shots.push(r); } }));
-  const fol = {};
-  P8.forEach(x => { fol[x.h.toLowerCase()] = x.f; });
-  const item = (t, s, u) => `<a class="rg-item" href="${esc(u)}" target="_blank" rel="noopener"><span class="t">${esc(t)}</span>${s ? `<span class="s">${esc(s)}</span>` : ''}<span class="go">원본 보기 ↗</span></a>`;
-  function paint(d) {
-    let h = '';
-    const ins = (d && d.insta) || [], thr = (d && d.thread) || [];
-    ins.forEach(g => {
-      const rows = g.rows.map(r => {
-        const f = fol[String(r.k || '').toLowerCase()];
-        return item(r.n, [r.k, f ? '팔로워 ' + f : ''].filter(Boolean).join(' · '), r.u);
-      }).join('');
-      h += `<div class="rg-g"><h3>인스타 · ${esc(g.label.replace(/^\S+\s/, ''))}<em>${g.rows.length}건</em></h3><div class="rg-list">${rows}</div></div>`;
-    });
-    if (shots.length) {
-      h += `<div class="rg-g"><h3>인사이트 캡처<em>${shots.length}건</em></h3><div class="rg-shots">${shots.map(r => `<a class="rg-shot" href="${esc(r[1])}" target="_blank" rel="noopener"><img src="${esc(r[1])}" alt="${esc(r[0])}" loading="lazy"><span>${esc(r[0])}</span></a>`).join('')}</div></div>`;
-    }
-    thr.forEach(g => {
-      h += `<div class="rg-g"><h3>스레드 · ${esc(g.label.replace(/^\S+\s/, ''))}<em>${g.rows.length}건</em></h3><div class="rg-list">${g.rows.map(r => item(r.n, '', r.u)).join('')}</div></div>`;
-    });
-    h += '<p class="rg-more">카페·핫딜·블로그 레퍼런스까지 모두 보려면 <a href="./references.html">발행 레퍼런스 전체</a>를 열어 주세요.</p>';
-    box.innerHTML = h;
-  }
-  paint(null);
-  fetch('./references_data.json').then(r => r.json()).then(paint).catch(() => {});
-})();
-
-/* 검색 */
-const qInput = $('#q'), qClear = $('#qClear'), qCount = $('#qCount'), qLabel = $('#qLabel');
-function applySearch() {
-  const q = qInput.value.trim().toLowerCase();
-  qClear.hidden = !q;
-  let shown = 0;
-  PRODUCTS.forEach(p => {
-    const card = catalogBody.querySelector(`.card[data-id="${p.id}"]`);
-    if (!card) return;
-    const hay = [p.name, p.tagline, p.lead, p.summary, p.meta.join(' '), (p.tables || []).map(t => t.head.join(' ') + t.rows.flat().join(' ')).join(' ')].join(' ').toLowerCase();
-    const hit = !q || hay.includes(q);
-    card.classList.toggle('is-hidden', !hit);
-    if (hit) shown++;
-  });
-  CATS.forEach(c => {
-    const sec = document.getElementById('cat-' + c.key);
-    if (!sec) return;
-    const any = !!sec.querySelector('.card:not(.is-hidden)');
-    sec.classList.toggle('is-hidden', !any);
-  });
-  qCount.textContent = shown;
-  qLabel.textContent = q ? (shown ? '개 상품 찾음' : '개 결과 없음') : '개 상품 · 4개 분류';
-  const empty = document.getElementById('catEmpty');
-  if (!shown && !empty) {
-    const d = document.createElement('div');
-    d.id = 'catEmpty'; d.className = 'empty';
-    d.innerHTML = '<b>해당하는 상품이 없습니다.</b><span>“카페”, “릴스”, “스레드”처럼 짧게 검색해 보세요.</span>';
-    catalogBody.appendChild(d);
-  } else if (shown && empty) empty.remove();
-}
-qInput.addEventListener('input', applySearch);
-qClear.addEventListener('click', () => { qInput.value = ''; applySearch(); qInput.focus(); });
-
-/* ─────────────────────────────── 상세 시트 ─────────────────────────────── */
-const sheetRoot = $('#sheetRoot'), sheetScroll = $('#sheetScroll');
-let cur = null, curTab = 0, chGroup = 0, chQuery = '';
-
 function tableHTML(t) {
+  const n = (t.head || []).length;
+  const stk = n >= 4 && !t.cls;
   const head = t.head ? `<thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>` : '';
-  const body = t.rows.map(r => `<tr>${r.map((c, i) => `<td class="${i === 0 ? 'nm' : 'pr'}">${esc(c)}</td>`).join('')}</tr>`).join('');
+  const body = t.rows.map(r => `<tr>${r.map((c, i) => `<td class="${i === 0 ? 'nm' : 'pr'}"${stk ? ` data-l="${esc(t.head[i])}"` : ''}>${esc(c)}</td>`).join('')}</tr>`).join('');
   return `<div class="sheet-block">
     <h4>${esc(t.title)}</h4>
-    <div class="tscroll"><table class="ptable${t.mx ? ' mx' : ''}">${head}<tbody>${body}</tbody></table></div>
+    <div class="tscroll"><table class="ptable${stk ? ' stk' : ''}${t.cls ? ' ' + t.cls : ''}">${head}<tbody>${body}</tbody></table></div>
     ${t.note ? `<p class="tnote">${esc(t.note)}</p>` : ''}
   </div>`;
 }
@@ -1980,117 +1949,188 @@ function channelHTML() {
     ${!q && !showAll && g.desc ? `<p class="tnote" style="padding:10px 16px 0">${esc(g.desc)}</p>` : ''}
   </div>`;
 }
-
-function pricePanel(p) {
-  return `
-    <p class="sheet-lead">${esc(p.summary)}</p>
-    ${p.channels ? channelHTML() : ''}
-    ${(p.tables || []).map(tableHTML).join('')}
-    <div class="dnote">${esc(p.priceNote)}</div>`;
-}
-function flowPanel(p) {
-  const steps = (p.steps || []).map((s, i) => `<li><span>${i + 1}</span><div><b>${esc(s[0])}</b><p>${esc(s[1])}</p></div></li>`).join('');
-  const specs = (p.specs || []).map(s => `<div><dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd></div>`).join('');
-  const flow = (p.flow || []).map(f => `<div class="sheet-block"><h4>${esc(f.h)}</h4><p class="sheet-lead" style="margin-top:0">${esc(f.p)}</p></div>`).join('');
-  return `
-    <div class="sheet-block"><h4>진행 절차</h4><ol class="dsteps">${steps}</ol></div>
-    ${specs ? `<div class="sheet-block"><h4>한눈에 보는 조건</h4><dl class="specs">${specs}</dl></div>` : ''}
-    ${flow}`;
-}
-function refPanel(p) {
-  const refs = (p.refs || []).map(r => `<li><a href="${esc(r[1])}" target="_blank" rel="noopener"><span class="rk">${esc(r[2])}</span><span class="rn">${esc(r[0])}</span><span class="rx">↗</span></a></li>`).join('');
-  return `
-    ${refs ? `<div class="sheet-block"><h4>레퍼런스 · 원본</h4><ul class="dreflist">${refs}</ul></div>` : ''}
-    ${p.guide ? `<div class="dnote">${esc(p.guide)}</div>` : ''}
-    ${(p.warnings || []).length ? `<div class="sheet-block"><h4>알아두실 점</h4><ul class="notes warn">${p.warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>` : ''}
-    <div class="contact-card">
-      <b>담당자 직통</b>
-      <p>박지현 팀장 · 010-2878-4616<br><a href="mailto:qkrwl6309@strongpeople.co.kr">qkrwl6309@strongpeople.co.kr</a> · 카카오톡 qkrwl6309</p>
-      <div class="cc-row">
-        <a href="${KAKAO}" target="_blank" rel="noopener">카톡 채널</a>
-        <a href="tel:01028784616">전화 연결</a>
-        <a href="${SAMPLE}" target="_blank" rel="noopener">무료 샘플 신청</a>
-      </div>
-    </div>`;
-}
-
-function renderSheet() {
-  const p = cur;
-  if (!p) return;
-  const cat = CATS.find(c => c.key === p.cat);
-  $('#sheetCat').textContent = cat ? cat.title : 'SNS PRODUCT';
-  $('#sheetName').textContent = p.name;
-  $('#sheetTag').textContent = p.tagline;
-  $('#sheetPrice').textContent = p.price;
-  $('#dpanel').innerHTML = curTab === 0 ? pricePanel(p) : curTab === 1 ? flowPanel(p) : refPanel(p);
-  $$('.dtab').forEach(b => b.setAttribute('aria-selected', String(+b.dataset.tab === curTab)));
-  $('#sheetCta').href = KAKAO;
-  sheetScroll.scrollTop = 0;
-  if (curTab === 0 && p.channels) bindChannels();
-}
-
-function bindChannels() {
+let chGroup = 0, chQuery = '';
+function renderChannels() {
+  const box = document.getElementById('chxBox');
+  if (!box) return;
+  box.innerHTML = channelHTML();
   const q = document.getElementById('chq');
-  if (q) {
-    q.addEventListener('input', () => {
-      chQuery = q.value;
-      const pos = q.selectionStart;
-      renderSheet();
-      const nq = document.getElementById('chq');
-      if (nq) { nq.focus(); nq.setSelectionRange(pos, pos); }
-    });
-  }
-  $$('.chx-g').forEach(b => b.onclick = () => { chGroup = +b.dataset.g; chQuery = ''; renderSheet(); });
+  if (q) q.addEventListener('input', () => {
+    chQuery = q.value;
+    const pos = q.selectionStart;
+    renderChannels();
+    const nq = document.getElementById('chq');
+    if (nq) { nq.focus(); nq.setSelectionRange(pos, pos); }
+  });
+  $$('.chx-g').forEach(b => b.onclick = () => { chGroup = +b.dataset.g; chQuery = ''; renderChannels(); });
 }
 
-function openSheet(id) {
-  cur = P[id]; curTab = 0; chGroup = 0; chQuery = '';
-  if (!cur) return;
-  renderSheet();
-  sheetRoot.classList.add('open');
-  sheetRoot.setAttribute('aria-hidden', 'false');
-  document.body.classList.add('locked');
-  history.replaceState(null, '', '#' + id);
+function prodHTML(p) {
+  const steps = (p.steps || []).map((x, i) => `<li><span>${i + 1}</span><div><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div></li>`).join('');
+  const specs = (p.specs || []).map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('');
+  const flow = (p.flow || []).map(f => `<div class="sheet-block"><h4>${esc(f.h)}</h4><p class="sheet-lead" style="margin-top:0">${esc(f.p)}</p></div>`).join('');
+  const refs = (p.refs || []).map(r => {
+    const ext = /^https?:/.test(r[1]) || /\.png$/.test(r[1]);
+    return `<li><a href="${esc(r[1])}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="rk">${esc(r[2])}</span><span class="rn">${esc(r[0])}</span><span class="rx">↗</span></a></li>`;
+  }).join('');
+  const act = p.act ? `<div class="prod-act"><a href="${esc(p.act[1])}">${esc(p.act[0])} →</a></div>` : '';
+  return `
+  <article class="prod" id="prod-${p.id}" data-id="${p.id}">
+    <header>
+      <div class="prod-top"><h3 class="prod-name">${p.name}</h3><span class="prod-price">${p.price}</span></div>
+      <p class="prod-tag">${p.tagline}</p>
+      <p class="prod-lead">${p.lead}</p>
+      <div class="card-meta">${p.meta.map(m => `<span>${m}</span>`).join('')}</div>
+      ${cardRefs(p)}
+      ${act}
+    </header>
+    <section class="ps">
+      <h4 class="ps-h">핵심 · 단가</h4>
+      <p class="sheet-lead">${esc(p.summary)}</p>
+      ${p.channels ? '<div id="chxBox"></div>' : ''}
+      ${(p.tables || []).map(tableHTML).join('')}
+      <div class="dnote">${esc(p.priceNote)}</div>
+      ${EXTRA[p.id] ? EXTRA[p.id]() : ''}
+    </section>
+    <section class="ps">
+      <h4 class="ps-h">진행 절차 · 조건</h4>
+      <div class="sheet-block" style="margin-top:12px"><h4>진행 절차</h4><ol class="dsteps">${steps}</ol></div>
+      ${specs ? `<div class="sheet-block"><h4>한눈에 보는 조건</h4><dl class="specs">${specs}</dl></div>` : ''}
+      ${flow}
+    </section>
+    <section class="ps">
+      <h4 class="ps-h">레퍼런스 · 문의</h4>
+      ${refs ? `<div class="sheet-block" style="margin-top:12px"><h4>레퍼런스 · 원본</h4><ul class="dreflist">${refs}</ul></div>` : ''}
+      ${p.guide ? `<div class="dnote">${esc(p.guide)}</div>` : ''}
+      ${(p.warnings || []).length ? `<div class="sheet-block"><h4>알아두실 점</h4><ul class="notes warn">${p.warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>` : ''}
+      <div class="prod-contact">
+        <p><b>박지현 팀장</b> · 010-2878-4616<br><a href="mailto:qkrwl6309@strongpeople.co.kr">qkrwl6309@strongpeople.co.kr</a></p>
+        <div class="cc-row">
+          <a href="${KAKAO}" target="_blank" rel="noopener">카톡 상담</a>
+          <a href="tel:01028784616">전화 연결</a>
+          <a href="${SAMPLE}" target="_blank" rel="noopener">무료 샘플 신청</a>
+        </div>
+      </div>
+    </section>
+  </article>`;
 }
-function closeSheet() {
-  sheetRoot.classList.remove('open');
-  sheetRoot.setAttribute('aria-hidden', 'true');
-  document.body.classList.remove('locked');
-  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+
+catalogBody.innerHTML = `<nav class="prodnav" aria-label="상품 바로가기">${PRODUCTS.map(p => `<a href="#prod-${p.id}">${p.name}</a>`).join('')}</nav>` + CATS.map(c => {
+  const items = PRODUCTS.filter(p => p.cat === c.key);
+  return `
+    <section class="cat-sec" id="cat-${c.key}">
+      <div class="cat-head">
+        <div class="cat-line">
+          <span class="cat-no">${c.no}</span>
+          <span class="cat-en">${c.en}</span>
+          <span class="cat-count">${items.length}개 상품${c.key === 'addon' ? ' · 연계 상품 ' + XSELL.length + '개' : ''}</span>
+        </div>
+        <h2>${c.title}</h2>
+        <p class="cat-desc">${c.desc}</p>
+      </div>
+      <div class="prods">
+        ${items.map(prodHTML).join('')}
+      </div>
+      ${c.key === 'addon' ? `
+        <div class="xs-wrap" id="xsell">
+          <h3>(주)강한사람들 대표 상품군도 함께 보세요</h3>
+          <p class="xs-lede">인스타에서 본 브랜드를 네이버에서 다시 검색하는 고객이 많습니다.<br>카페·핫딜·블로그·언론 상품은 (주)강한사람들 전체상품 안내에서 단가와 진행 방식을 그대로 확인하실 수 있습니다.</p>
+          <div class="xs-grid">
+            ${XSELL.map(x => `<a class="xs" href="./products.html#v=${x[0]}"><span class="xs-n">${x[1]}</span><span class="xs-p">${x[2]}</span><span class="xs-t">${x[3]}</span><span class="xs-d">${x[4]}</span><span class="xs-go">상세 보기 →</span></a>`).join('')}
+          </div>
+        </div>
+        <div class="card-consult" style="margin-top:22px">
+          <span class="cc-k">Still unsure</span>
+          <p class="cc-t">뭘 골라야 할지 모르겠다면</p>
+          <p class="cc-d">브랜드와 업종을 알려 주시면 가능한 채널과 단가를 안내해 드립니다.</p>
+          <a class="cc-a" href="${KAKAO}" target="_blank" rel="noopener">카톡으로 상담 →</a>
+        </div>` : ''}
+    </section>`;
+}).join('');
+renderChannels();
+
+
+/* 레퍼런스 한눈에 보기 — references_data.json(insta·thread) + 상품 refs 의 인사이트 캡처. 없는 숫자는 만들지 않는다 */
+(function () {
+  const box = $('#rgBody');
+  const shots = INSIGHTS;
+  const fol = {};
+  P8.forEach(x => { fol[x.h.toLowerCase()] = x.f; });
+  const item = (t, s, u) => `<a class="rg-item" href="${esc(u)}" target="_blank" rel="noopener"><span class="t">${esc(t)}</span>${s ? `<span class="s">${esc(s)}</span>` : ''}<span class="go">원본 보기 ↗</span></a>`;
+  function paint(d) {
+    let h = '';
+    const ins = (d && d.insta) || [], thr = (d && d.thread) || [];
+    ins.forEach(g => {
+      const rows = g.rows.map(r => {
+        const f = fol[String(r.k || '').toLowerCase()];
+        return item(r.n, [r.k, f ? '팔로워 ' + f : ''].filter(Boolean).join(' · '), r.u);
+      }).join('');
+      h += `<div class="rg-g"><h3>인스타 · ${esc(g.label.replace(/^\S+\s/, ''))}<em>${g.rows.length}건</em></h3><div class="rg-list">${rows}</div></div>`;
+    });
+    if (shots.length) {
+      h += `<div class="rg-g"><h3>인사이트 캡처<em>${shots.length}건</em></h3><div class="rg-shots">${shots.map(r => `<a class="rg-shot" href="${insSrc(r[0])}" target="_blank" rel="noopener"><img src="${insSrc(r[0])}" alt="인스타 게시물 인사이트 캡처 — ${esc(r[1])}" loading="lazy"><span>${esc(r[1])}</span></a>`).join('')}</div></div>`;
+    }
+    thr.forEach(g => {
+      h += `<div class="rg-g"><h3>스레드 · ${esc(g.label.replace(/^\S+\s/, ''))}<em>${g.rows.length}건</em></h3><div class="rg-list">${g.rows.map(r => item(r.n, '', r.u)).join('')}</div></div>`;
+    });
+    h += '<p class="rg-more">카페·핫딜·블로그 레퍼런스까지 모두 보려면 <a href="./references.html' + (new URLSearchParams(location.search).get('client') === '1' ? '?client=1' : '') + '">발행 레퍼런스 전체</a>를 열어 주세요.</p>';
+    box.innerHTML = h;
+  }
+  paint(null);
+  fetch('./references_data.json').then(r => r.json()).then(paint).catch(() => {});
+})();
+
+/* 검색 */
+const qInput = $('#q'), qClear = $('#qClear'), qCount = $('#qCount'), qLabel = $('#qLabel');
+function applySearch() {
+  const q = qInput.value.trim().toLowerCase();
+  qClear.hidden = !q;
+  let shown = 0;
+  PRODUCTS.forEach(p => {
+    const card = catalogBody.querySelector(`.prod[data-id="${p.id}"]`);
+    if (!card) return;
+    const hay = [p.name, p.tagline, p.lead, p.summary, p.meta.join(' '), (p.tables || []).map(t => t.head.join(' ') + t.rows.flat().join(' ')).join(' ')].join(' ').toLowerCase();
+    const hit = !q || hay.includes(q);
+    card.classList.toggle('is-hidden', !hit);
+    if (hit) shown++;
+  });
+  CATS.forEach(c => {
+    const sec = document.getElementById('cat-' + c.key);
+    if (!sec) return;
+    const any = !!sec.querySelector('.prod:not(.is-hidden)') || (c.key === 'addon' && !qInput.value.trim());
+    sec.classList.toggle('is-hidden', !any);
+  });
+  qCount.textContent = shown;
+  qLabel.textContent = q ? (shown ? '개 상품 찾음' : '개 결과 없음') : '개 상품 · 4개 분류';
+  const empty = document.getElementById('catEmpty');
+  if (!shown && !empty) {
+    const d = document.createElement('div');
+    d.id = 'catEmpty'; d.className = 'empty';
+    d.innerHTML = '<b>해당하는 상품이 없습니다.</b><span>“카페”, “릴스”, “스레드”처럼 짧게 검색해 보세요.</span>';
+    catalogBody.appendChild(d);
+  } else if (shown && empty) empty.remove();
 }
-$('#sheetClose').onclick = closeSheet;
-$('#sheetBg').onclick = closeSheet;
-$('#dtabs').addEventListener('click', e => {
-  const b = e.target.closest('.dtab');
-  if (!b) return;
-  curTab = +b.dataset.tab;
-  renderSheet();
-});
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && sheetRoot.classList.contains('open')) closeSheet();
-});
-if (location.hash && P[location.hash.slice(1)]) {
-  setTimeout(() => openSheet(location.hash.slice(1)), 60);
-}
+qInput.addEventListener('input', applySearch);
+qClear.addEventListener('click', () => { qInput.value = ''; applySearch(); qInput.focus(); });
 
 /* ─────────────────────── 대표 8개 파워페이지 → 채널 탐색기 연결 ─────────────────────── */
 function openExplorer(groupKey, query) {
-  if (!P.powerpage) return;
-  cur = P.powerpage; curTab = 0;
   chQuery = query || '';
   const gi = groupKey ? CH.findIndex(x => x.key === groupKey) : -1;
   chGroup = groupKey ? (gi > -1 ? gi : 0) : -1;
-  renderSheet();
-  sheetRoot.classList.add('open');
-  sheetRoot.setAttribute('aria-hidden', 'false');
-  document.body.classList.add('locked');
-  history.replaceState(null, '', '#powerpage');
-  const box = sheetScroll.querySelector('.chx');
-  if (box) sheetScroll.scrollTop = Math.max(0, box.offsetTop - 6);
+  renderChannels();
+  const box = document.getElementById('chxBox');
+  if (box) { box.style.scrollMarginTop = 'calc(var(--topbar) + 80px)'; box.scrollIntoView({behavior: 'smooth', block: 'start'}); }
 }
 $$('[data-explore]').forEach(b => b.addEventListener('click', () => openExplorer(b.dataset.explore, b.dataset.q || '')));
 const pp8All = $('#pp8All');
 if (pp8All) pp8All.addEventListener('click', () => openExplorer(null, ''));
+
+/* 예전 #상품id 주소도 해당 상품 위치로 */
+(function () {
+  const h = location.hash.slice(1);
+  if (h && P[h]) setTimeout(() => { const el = document.getElementById('prod-' + h); if (el) el.scrollIntoView(); }, 80);
+})();
 
 /* ─────────────────────────────── 스크롤 상태 ─────────────────────────────── */
 const links = $$('.toc-link'), chapLinks = $$('.chapbar a');

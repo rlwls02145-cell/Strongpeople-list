@@ -378,6 +378,10 @@
     box-shadow:0 -10px 30px -22px rgba(12,26,43,.5);
   }
   .qbar.on{display:block}
+  .qopt{max-width:var(--wrap);margin:0 auto 7px;padding:0 clamp(14px,3.4vw,24px);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .qopt label{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer;min-height:24px}
+  .qopt input{width:18px;height:18px;accent-color:var(--accent);flex:none;margin:0}
+  .qopt .ext{font-size:11.5px;color:var(--ink-3);font-weight:600;font-variant-numeric:tabular-nums}
   .qbar-in{max-width:var(--wrap);margin:0 auto;padding:0 clamp(14px,3.4vw,24px);display:flex;align-items:center;gap:12px}
   .qsum{min-width:0;flex:1}
   .qsum .c{display:block;font-size:11px;color:var(--ink-3);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -423,6 +427,7 @@
   .rt .rnm{display:block;font-weight:650;font-size:12px}
   .rt .rsub2{display:block;margin-top:1px;font-size:10.5px;color:#5A6B7E;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .rsum{border-top:2px solid #0C1A2B;padding-top:8px;display:flex;justify-content:space-between;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+  .rext{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:#5A6B7E;margin:0 0 8px;font-variant-numeric:tabular-nums}
   .rvat{display:flex;justify-content:space-between;font-size:11.5px;color:#5A6B7E;margin-top:2px;font-variant-numeric:tabular-nums}
   .qtext{width:100%;min-height:160px;background:var(--paper-2);color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:12px;font-family:var(--sans);font-size:12.5px;line-height:1.65;white-space:pre-wrap;user-select:text;-webkit-user-select:text;word-break:break-all}
   .mhint{font-size:11.5px;color:var(--ink-3);margin:0 0 8px}
@@ -470,7 +475,6 @@
     .chip b{font-size:9.5px;margin-left:3px}
     .chip .lg{display:none}
     .chip .sm{display:inline}
-    .flabel{display:none}
     .refbanner{margin:12px 0 11px;padding:13px 14px;gap:10px;border-radius:14px}
     .rb-tag{display:none}
     .rb-main b{font-size:13.5px;line-height:1.4}
@@ -497,6 +501,7 @@
     .foot{margin-top:26px;padding-top:20px}
     .foot-grid{grid-template-columns:1fr 1fr;gap:20px}
     .foot-grid > div:first-child{grid-column:1/-1}
+    html body.p-index .filters .mdrop{font-size:11.5px;padding-left:10px;padding-right:24px;letter-spacing:-.03em;text-overflow:ellipsis}
     .qbar-in{gap:8px}
     .qacts{gap:5px}
     .qi{width:32px;height:32px;font-size:12px}
@@ -575,11 +580,9 @@
 
   <section class="filters" aria-label="필터">
     <div class="frow">
-      <span class="flabel">채널</span>
       <div class="chips" id="chChips"></div>
     </div>
     <div class="frow">
-      <span class="flabel">금액</span>
       <div class="chips" id="bdChips"></div>
     </div>
   </section>
@@ -672,6 +675,10 @@
 </main>
 
 <div class="qbar" id="qbar">
+  <div class="qopt">
+    <label for="qnight"><input type="checkbox" id="qnight"> 주말 · 야간(18:00 이후) 발행</label>
+    <span class="ext" id="qnightx">건당 +10,000원</span>
+  </div>
   <div class="qbar-in">
     <div class="qsum">
       <span class="c" id="qc">선택 0개</span>
@@ -709,6 +716,7 @@
           <thead><tr><th>채널명</th><th style="text-align:center;width:70px">횟수</th><th style="text-align:right">금액</th></tr></thead>
           <tbody id="rbody"></tbody>
         </table>
+        <div class="rext" id="rext" style="display:none"><span id="rextl"></span><span id="rextv"></span></div>
         <div class="rsum"><span>합계 (VAT 별도)</span><span id="rsub">0원</span></div>
         <div class="rvat"><span>VAT 포함 총액 (10%)</span><span id="rtot">0원</span></div>
       </div>
@@ -739,7 +747,7 @@ const SQ = {
     const list = SQ.read();
     const id = item.src + ':' + item.key;
     const found = list.find(x => x.id === id);
-    if (found) found.qty = (Number(found.qty) || 1) + (Number(item.qty) || 1);
+    if (found) found.qty = (Math.floor(Number(found.qty)) > 0 ? Math.floor(Number(found.qty)) : 1) + (Math.floor(Number(item.qty)) > 0 ? Math.floor(Number(item.qty)) : 1);
     else list.push({
       id: id, src: item.src, key: item.key, name: item.name,
       sub: item.sub || '', price: Number(item.price) || 0, qty: Number(item.qty) || 1,
@@ -771,7 +779,7 @@ const SQ = {
     const list = SQ.read();
     const it = list.find(x => x.id === id);
     if (!it) return;
-    const next = (Number(it.qty) || 1) + delta;
+    const cur = Math.floor(Number(it.qty)); const next = (isFinite(cur) && cur > 0 ? cur : 1) + delta;
     if (next <= 0) SQ.write(list.filter(x => x.id !== id));
     else { it.qty = next; SQ.write(list); }
   },
@@ -1114,7 +1122,7 @@ function renderChips() {
     b.className = 'chip' + (STATE.ch === c.key ? ' on' : '');
     const n = chCount(c.key);
     b.innerHTML = `<span class="lg">${c.label}</span><span class="sm">${c.short}</span><b>${n}</b>`;
-    b.setAttribute('aria-label', `${c.label} ${n}개`);
+    b.setAttribute('aria-label', c.key === 'all' ? `전체 ${n}곳 · 종류별로 보기` : `${c.label} ${n}곳`);
     b.onclick = () => {
       STATE.ch = c.key;
       STATE.band = -1;
@@ -1129,7 +1137,7 @@ function renderChips() {
   all.type = 'button';
   all.className = 'chip band' + (STATE.band === -1 ? ' on' : '');
   all.innerHTML = `<span class="lg">전체</span><span class="sm">전체</span>`;
-  all.setAttribute('aria-label', `금액 전체 ${chCount(STATE.ch)}개`);
+  all.setAttribute('aria-label', `금액대별로 보기 (${chCount(STATE.ch)}곳)`);
   all.onclick = () => { STATE.band = -1; renderChips(); renderList(); };
   bdEl.appendChild(all);
 
@@ -1139,7 +1147,7 @@ function renderChips() {
     b.type = 'button';
     b.className = 'chip band' + (STATE.band === i ? ' on' : '');
     b.innerHTML = `<span class="lg">${band.label}</span><span class="sm">${band.short}</span><b>${n}</b>`;
-    b.setAttribute('aria-label', `${band.label} ${n}개`);
+    b.setAttribute('aria-label', `${band.label} · ${n}곳`);
     if (!n) b.disabled = true;
     b.onclick = () => {
       STATE.band = STATE.band === i ? -1 : i;
@@ -1168,7 +1176,7 @@ function filtered() {
 
 function selMap() {
   const map = {};
-  SQ.bySrc('hot').forEach(it => { map[it.key] = Number(it.qty) || 1; });
+  SQ.bySrc('hot').forEach(it => { map[it.key] = qtyOf(it); });
   return map;
 }
 
@@ -1253,43 +1261,65 @@ document.getElementById('rows').addEventListener('click', e => {
   if (document.getElementById('mbg').classList.contains('on')) paintModal();
 });
 
+/* 주말·야간(18:00 이후) 발행 옵션 — 건당 +10,000원. 견적함과 별도 키로 저장 */
+const NIGHT_KEY = 'sp_quote_night_v1';
+const NIGHT_FEE = 10000;
+function nightOn() { try { return localStorage.getItem(NIGHT_KEY) === '1'; } catch (e) { return false; } }
+function setNight(on) { try { if (on) localStorage.setItem(NIGHT_KEY, '1'); else localStorage.removeItem(NIGHT_KEY); } catch (e) {} }
+/* 건수·단가는 항상 유한한 양의 정수·0 이상 숫자로 보정 */
+function qtyOf(it) { const n = Math.floor(Number(it && it.qty)); return isFinite(n) && n > 0 ? n : 1; }
+function priceOf(it) { const n = Number(it && it.price); return isFinite(n) && n > 0 ? n : 0; }
+
 function totals() {
   const items = SQ.all();
-  const qty = items.reduce((a, b) => a + (Number(b.qty) || 1), 0);
-  const sum = items.reduce((a, b) => a + Number(b.price || 0) * (Number(b.qty) || 1), 0);
-  return { items, qty, sum, vat: Math.round(sum * 1.1) };
+  const qty = items.reduce((a, b) => a + qtyOf(b), 0);
+  const base = items.reduce((a, b) => a + priceOf(b) * qtyOf(b), 0);
+  const night = items.length > 0 && nightOn();
+  const extra = night ? qty * NIGHT_FEE : 0;
+  const sum = base + extra;
+  return { items, qty, base, night, extra, sum, vat: Math.round(sum * 1.1) };
 }
 
 function updateBar() {
-  const { items, qty, sum } = totals();
+  const { items, qty, sum, night, extra } = totals();
   const bar = document.getElementById('qbar');
   if (!items.length) { bar.classList.remove('on'); return; }
   const hot = items.filter(i => i.src === 'hot').length;
   document.getElementById('qc').textContent =
     `선택 ${qty}건 · ${hot}개 채널` + (items.length - hot ? ` + 다른 상품 ${items.length - hot}개` : '');
+  document.getElementById('qnight').checked = night;
+  document.getElementById('qnightx').textContent = night ? `+${won(extra)} (${qty}건 × ${won(NIGHT_FEE)})` : `건당 +${won(NIGHT_FEE)}`;
   document.getElementById('qt').innerHTML = `${won(sum)}<s>VAT 별도</s>`;
   bar.classList.add('on');
 }
 
 function quoteText(items, client) {
-  const { sum, vat } = totals();
+  const { qty, base, night, extra, sum, vat } = totals();
   const lines = items.map(it => {
-    const q = Number(it.qty) || 1;
-    return `- ${it.name}${it.sub ? ' (' + it.sub + ')' : ''} × ${q}회 (${won(it.price * q)})`;
+    const q = qtyOf(it), p = priceOf(it);
+    return `- ${it.name}${it.sub ? ' (' + it.sub + ')' : ''} / 단가 ${won(p)} × ${q}건 = ${won(p * q)}`;
   });
   const head = client ? `[강한사람들 채널 견적 문의 - ${client}]` : '[강한사람들 채널 견적 문의]';
-  return `${head}\n${lines.join('\n')}\n합계: ${won(sum)} (VAT 별도 / 포함 ${won(vat)})`;
+  const opt = night
+    ? `주말·야간(18:00 이후) 발행: 적용 (+건당 ${won(NIGHT_FEE)} × 총 ${qty}건 = +${won(extra)})`
+    : '주말·야간(18:00 이후) 발행: 미적용';
+  return [head, '■ 선택 채널', ...lines, `■ 총 건수: ${qty}건 (채널 합계 ${won(base)})`, `■ 옵션`, opt,
+    `■ 예상 합계: ${won(sum)} (VAT 별도 / VAT 포함 ${won(vat)})`].join('\n');
 }
 
 function paintModal() {
-  const { items, sum, vat } = totals();
+  const { items, sum, vat, night, extra, qty } = totals();
+  const rext = document.getElementById('rext');
+  rext.style.display = night ? 'flex' : 'none';
+  document.getElementById('rextl').textContent = `주말·야간(18:00 이후) 발행 · ${qty}건 × ${won(NIGHT_FEE)}`;
+  document.getElementById('rextv').textContent = '+' + won(extra);
   document.getElementById('rdate').textContent = new Date().toLocaleDateString('ko-KR');
   document.getElementById('rsub').textContent = won(sum);
   document.getElementById('rtot').textContent = won(vat);
   const body = document.getElementById('rbody');
   body.innerHTML = '';
   items.forEach(it => {
-    const q = Number(it.qty) || 1;
+    const q = qtyOf(it);
     const tr = document.createElement('tr');
     const nm = document.createElement('td');
     const nmB = document.createElement('b');
@@ -1303,10 +1333,10 @@ function paintModal() {
       nm.appendChild(nmS);
     }
     const qd = document.createElement('td');
-    qd.textContent = q + '회';
+    qd.textContent = q + '건';
     const pd = document.createElement('td');
     pd.style.fontWeight = '700';
-    pd.textContent = won(it.price * q);
+    pd.textContent = won(priceOf(it) * q);
     tr.append(nm, qd, pd);
     body.appendChild(tr);
   });
@@ -1316,11 +1346,19 @@ function paintModal() {
 document.getElementById('qcopy').onclick = () => {
   const items = SQ.all();
   if (!items.length) return;
+  if (copyText._busy) return;
+  copyText._busy = true; setTimeout(() => { copyText._busy = false; }, 600);
   copyText(quoteText(items, ''), '견적 문구를 복사했습니다. 카톡 상담에 붙여넣으세요.');
+};
+document.getElementById('qnight').onchange = e => {
+  setNight(e.target.checked);
+  updateBar();
+  if (document.getElementById('mbg').classList.contains('on')) paintModal();
 };
 document.getElementById('qclear').onclick = () => {
   if (!confirm('담은 채널을 모두 비울까요?')) return;
   SQ.clear();
+  setNight(false);
   renderList();
   toast('선택을 비웠습니다');
 };

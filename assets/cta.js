@@ -144,6 +144,27 @@
   document.addEventListener('click', function () { setTimeout(queue, 60); });
 })();
 
+/* 하단 담당자 명함 2장(전 페이지 공통). proposal.html 은 유형별로 숨기는 자체 .bc 가 있어 건너뛴다. */
+(function () {
+  if (document.querySelector('.bc, .spcards')) return;
+  var sec = document.createElement('section');
+  sec.className = 'spcards';
+  sec.setAttribute('aria-label', '담당자 명함');
+  function fig(img, alt, cap) {
+    return '<figure><a href="' + img + '" target="_blank" rel="noopener" title="명함 크게 보기"><img src="' + img +
+      '" width="1000" height="1250" loading="lazy" alt="' + alt + '"></a><figcaption>' + cap + '</figcaption></figure>';
+  }
+  sec.innerHTML =
+    fig('assets/img/cards/card-jang.jpg', '강한사람들 장지선 팀장 명함. 대표번호 1800-9014, 휴대전화 010-9284-9609', '네이버·검색·언론 담당 · 장지선 팀장') +
+    fig('assets/img/cards/card-park.jpg', '그느드컴퍼니 박지현 팀장 명함. 대표번호 1800-9014, 휴대전화 010-2878-4616', '인스타·SNS 담당 · 박지현 팀장');
+  var foot = document.querySelector('footer');
+  if (foot && foot.parentNode) foot.parentNode.insertBefore(sec, foot);
+  else document.body.appendChild(sec);
+  /* 목차 옆 좁은 본문 칸 안이면 칸 밖(전체 폭)으로 뺀다 */
+  var shell = sec.closest('.shell');
+  if (shell && shell.tagName !== 'MAIN' && shell.parentNode) shell.parentNode.insertBefore(sec, shell.nextSibling);
+})();
+
 /* 맨 위로(↑): 9개 페이지 공통. 아래에 붙은 상담 버튼·견적함 바가 있으면 그 위에 올라선다. */
 (function () {
   var b = document.createElement('button');
