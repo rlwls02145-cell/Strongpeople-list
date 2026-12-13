@@ -69,6 +69,7 @@
   .eyebrow i{width:6px;height:6px;border-radius:50%;background:#7FA8FF;box-shadow:0 0 0 4px rgba(127,168,255,.16)}
   .hero h1{font-size:clamp(26px,3.4vw,42px);line-height:1.22;font-weight:800;letter-spacing:-.05em;color:#fff;max-width:20em}
   .hero h1 em{font-style:normal;color:#9DBCFF}
+  .hero .fx-hl{--fx-hl:rgba(255,210,63,.32)}
   .hero p{margin-top:14px;max-width:46em;font-size:clamp(13.5px,1.1vw,15.5px);line-height:1.8;color:rgba(243,246,251,.68)}
   .hero-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px;padding-bottom:22px}
   .hero-chips a{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.24);
@@ -240,6 +241,7 @@
 </style>
 <link rel="stylesheet" href="./assets/site.css">
 <link rel="stylesheet" href="./assets/editorial.css">
+<link rel="stylesheet" href="./assets/fx.css?v=3">
 <style>.tbl-req{min-width:640px}.tbl-req th,.tbl-req td{white-space:nowrap}</style>
 </head>
 <body>
@@ -282,7 +284,7 @@
   <div class="hero-in">
     <p class="eyebrow"><i></i>(주)강한사람들 · 가이드·작성 양식</p>
     <h1>원고 쓰다 막히면<br><em>시간만 갑니다.</em></h1>
-    <p>브랜드랑 제품만 적어도 돼요. 강조점과 희망 카페가 있으면 원고가 바로 나와요.</p>
+    <p>브랜드랑 제품만 적어도 돼요. <span class="fx-hl">강조점과 희망 카페가 있으면 원고가 바로 나와요.</span></p>
     <div class="hero-chips">
       <a href="#builder"><b>00</b>가이드 빌더</a>
       <a href="#cafe"><b>01</b>카페 바이럴</a>
@@ -772,7 +774,7 @@
         <ul class="fields">
           <li><b>사진</b><span>15장</span></li>
           <li><b>동영상</b><span>포함</span></li>
-          <li><b>글자 수</b><span>1,500자 이상</span></li>
+          <li><b>글자 수</b><span data-count>1,500자 이상</span></li>
           <li><b>링크</b><span>제품 링크 또는 지도 링크를 포스팅에 포함</span></li>
           <li><b>제목 키워드</b><span>1개 (예: 강남피부과 추천)</span></li>
         </ul>
@@ -997,7 +999,7 @@
     <section class="sec" id="subscribe">
       <p class="kicker"><b>+</b>Monthly <i></i></p>
       <h2>월 구독 혜택표</h2>
-      <p class="sec-lede">월 200만원 이상, 월 선결제로 2개월 이상 진행하실 때 붙습니다.</p>
+      <p class="sec-lede">월 <span data-count>200만원</span> 이상, 월 선결제로 2개월 이상 진행하실 때 붙습니다.</p>
       <div class="block"><table class="opt-tbl"><thead><tr><th>혜택</th><th>내용</th></tr></thead><tbody>
         <tr><td>A/S</td><td>2회</td></tr>
         <tr><td>월간 보고서</td><td>노션형</td></tr>
@@ -1524,5 +1526,6 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
 
 </script>
 <script src="./assets/cta.js" defer></script>
+<script src="./assets/fx.js?v=3" defer></script>
 </body>
 </html>

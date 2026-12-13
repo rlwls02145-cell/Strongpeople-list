@@ -541,6 +541,8 @@
   .rg-item .go{margin-top:4px;font-size:11.5px;font-weight:650;color:var(--accent)}
   .rg-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .rg-shot{display:flex;flex-direction:column;gap:8px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink)}
+  .rg-shot{position:relative}
+  .rg-shot .fx-badge{position:absolute;left:18px;top:18px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
   .rg-shot img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;border-radius:8px;background:var(--paper-2)}
   .rg-shot span{font-size:12.5px;line-height:1.45;overflow-wrap:anywhere}
   .rg-more{font-size:12.5px;color:var(--ink-3)}
@@ -795,6 +797,7 @@
 </style>
 <link rel="stylesheet" href="./assets/site.css">
 <link rel="stylesheet" href="./assets/editorial.css">
+<link rel="stylesheet" href="./assets/fx.css?v=3">
 <style>
   /* ═════ 상품 상세 중앙 모달 (카드 클릭 → 팝업, 안에서는 세로 스크롤 한 번에) ═════ */
   body.locked{overflow:hidden}
@@ -890,8 +893,8 @@
         </div>
         <aside class="hero-facts" aria-label="그느드컴퍼니 주요 지표">
           <div class="fact"><b>8</b><span>직접 운영 파워페이지</span></div>
-          <div class="fact"><b>221만</b><span>대표 8개 페이지 팔로워</span></div>
-          <div class="fact"><b>188</b><span>전체 보유 인스타 채널</span></div>
+          <div class="fact"><b data-count>221만</b><span>대표 8개 페이지 팔로워</span></div>
+          <div class="fact"><b data-count>188</b><span>전체 보유 인스타 채널</span></div>
           <div class="fact"><b>15<em>일</em></b><span>패키지 업로드 기한</span></div>
         </aside>
       </div>
@@ -930,7 +933,7 @@
         <div class="pp8-head">
           <p class="kicker"><b>Flagship</b> <i></i></p>
           <h2 id="pp8Title">직접 운영하는 <em>대표 파워페이지</em><br>합산 팔로워 221만</h2>
-          <p class="pp8-lede"><b>1건만 맡겨도 하이라이트 고정이나 스토리 중 하나가 붙어요.</b><br>더 넓게 알리려면 나머지 페이지를 붙이면 돼요.</p>
+          <p class="pp8-lede"><b><span class="fx-hl">1건만 맡겨도 하이라이트 고정이나 스토리 중 하나가 붙어요.</span></b><br>더 넓게 알리려면 나머지 페이지를 붙이면 돼요.</p>
           <div class="pp8-kpi">
             <span>대표 운영 <b>8개</b></span>
             <span>전체 보유 채널 <b>188개</b></span>
@@ -1735,6 +1738,8 @@ const INSIGHTS = [
   ['03','조회 5.2천 · 좋아요 933 · 반응 942'],
   ['10','조회 4.9천 · 좋아요 270']
 ];
+/* 호버 배지 — 캡처 하단에서 직접 확인한 조회·공유 숫자만(02·04·05·07·08). 나머지는 배지 없음 */
+const SHOTBADGE = {'02':'13.2만 조회 · 4천 공유','04':'4.5만 조회 · 244 공유','05':'3.9만 조회 · 1.3천 공유','07':'3.4만 조회 · 721 공유','08':'2.1만 조회 · 217 공유'};
 const insSrc = n => './assets/img/insights/insight-' + n + '.png';
 const insCap = n => (INSIGHTS.find(x => x[0] === n) || [])[1] || '';
 
@@ -2204,10 +2209,10 @@ document.addEventListener('focusin', e => {
         const f = fol[String(r.k || '').toLowerCase()];
         return item(r.n, [r.k, f ? '팔로워 ' + f : ''].filter(Boolean).join(' · '), r.u);
       }).join('');
-      h += `<div class="rg-g"><h3>인스타 · ${esc(g.label.replace(/^\S+\s/, ''))}<em>${g.rows.length}건</em></h3><div class="rg-list">${rows}</div></div>`;
+      h += `<div class="rg-g"><h3>인스타 · ${esc(g.label.replace(/^\S+\s/, ''))}<em>${g.rows.length}건</em></h3><div class="rg-list fx-swipe">${rows}</div></div>`;
     });
     if (shots.length) {
-      h += `<div class="rg-g"><h3>조회·공유 캡처<em>${shots.length}건</em></h3><div class="rg-shots">${shots.map(r => `<a class="rg-shot" href="${insSrc(r[0])}" target="_blank" rel="noopener"><img src="${insSrc(r[0])}" alt="인스타 게시물 인사이트 캡처 — ${esc(r[1])}" loading="lazy"><span>${esc(r[1])}</span></a>`).join('')}</div></div>`;
+      h += `<div class="rg-g"><h3>조회·공유 캡처<em>${shots.length}건</em></h3><div class="rg-shots fx-swipe">${shots.map(r => `<a class="rg-shot fx-lift" href="${insSrc(r[0])}" target="_blank" rel="noopener"><img src="${insSrc(r[0])}" alt="인스타 게시물 인사이트 캡처 — ${esc(r[1])}" loading="lazy"><span>${esc(r[1])}</span>${SHOTBADGE[r[0]] ? `<span class="fx-badge">${SHOTBADGE[r[0]]}</span>` : ''}</a>`).join('')}</div></div>`;
     }
     const tp = P.thread, tpr = tp.tables[0].rows;
     h += `<div class="rg-g"><h3>스레드 마케팅 상품</h3><div class="rg-th">
@@ -2220,12 +2225,13 @@ document.addEventListener('focusin', e => {
     let thN = 0;
     thr.forEach(g => {
       thN += g.rows.length;
-      h += `<div class="rg-g"><h3>스레드 · ${esc(g.label.replace(/^\S+\s/, ''))}<em>${g.rows.length}건</em></h3><div class="rg-list">${g.rows.map(r => item(r.n, '', r.u)).join('')}</div></div>`;
+      h += `<div class="rg-g"><h3>스레드 · ${esc(g.label.replace(/^\S+\s/, ''))}<em>${g.rows.length}건</em></h3><div class="rg-list fx-swipe">${g.rows.map(r => item(r.n, '', r.u)).join('')}</div></div>`;
     });
     if (thN) h += `<p class="rg-more"><a href="./references.html?tab=thread${CLQ}">스레드 발행 레퍼런스 ${thN}건 전체 보기</a></p>`;
     h += '<p class="rg-more">카페·핫딜·블로그 레퍼런스는 <a href="./references.html' + (CLQ ? '?client=1' : '') + '">발행 레퍼런스 전체</a>에 있습니다.</p>';
     box.innerHTML = h;
     if (window.spPatchAll) window.spPatchAll(box);
+    if (window.fxArm) window.fxArm();
   }
   paint(null);
   fetch('./references_data.json').then(r => r.json()).then(paint).catch(() => {});
@@ -2326,5 +2332,6 @@ onScroll();
 })();
 </script>
 <script src="./assets/cta.js" defer></script>
+<script src="./assets/fx.js?v=3" defer></script>
 </body>
 </html>

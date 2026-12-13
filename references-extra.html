@@ -65,6 +65,8 @@
   .eyebrow i{width:6px;height:6px;border-radius:50%;background:#7FA8FF;box-shadow:0 0 0 4px rgba(127,168,255,.16)}
   .hero h1{font-size:clamp(25px,3.2vw,38px);line-height:1.24;font-weight:800;letter-spacing:-.05em;color:#fff;max-width:22em}
   .hero h1 em{font-style:normal;color:#9DBCFF}
+  .hero .fx-hl{--fx-hl:rgba(255,210,63,.32)}
+  body .hero h1 span.fx-hl.fx-hl{color:#fff}
   .hero p{margin-top:12px;max-width:44em;font-size:clamp(13px,1.1vw,14.5px);line-height:1.8;color:rgba(243,246,251,.66)}
 
   .wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(18px,3.4vw,30px) 80px}
@@ -126,6 +128,7 @@
 </style>
 <link rel="stylesheet" href="./assets/site.css">
 <link rel="stylesheet" href="./assets/editorial.css">
+<link rel="stylesheet" href="./assets/fx.css?v=3">
 </head>
 <body>
 <a class="skip" href="#list">본문으로 바로가기</a>
@@ -149,7 +152,7 @@
 <section class="hero">
   <div class="hero-in">
     <p class="eyebrow"><i></i>상위노출 · 블로그 · 언론</p>
-    <h1><em>블로그·언론은 원문 링크가 열리고,</em> 상위노출은 캡처만 있어요.</h1>
+    <h1><em>블로그·언론은 원문 링크가 열리고,</em> <span class="fx-hl">상위노출은 캡처만 있어요.</span></h1>
   </div>
 </section>
 
@@ -166,7 +169,7 @@
       </div>
       <span class="cnt" id="listCnt"></span>
     </div>
-    <div class="cards" id="cards"></div>
+    <div class="cards fx-swipe" id="cards"></div>
     <div id="extra"></div>
   </section>
 
@@ -280,6 +283,7 @@ function render(k){
   const cards = $('#cards');
   const extra = $('#extra');
   cards.innerHTML = '';
+  cards.scrollLeft = 0;
   extra.innerHTML = '';
   if (d.kind === 'empty'){
     extra.innerHTML = '<div class="empty"><b>당근 레퍼런스는 아직 정리된 링크가 없어요.</b><br>'
@@ -292,13 +296,15 @@ function render(k){
       + '<span class="k">' + esc(r[0]) + '</span>'
       + '<span class="n">' + esc(r[1]) + '</span>'
       + '<span class="m">' + esc(r[2]) + '</span></div>').join('');
+    cards.dispatchEvent(new Event('scroll'));
     return;
   }
-  cards.innerHTML = d.rows.map(r => '<a class="card" href="' + esc(r[2]) + '" target="_blank" rel="noopener">'
+  cards.innerHTML = d.rows.map(r => '<a class="card fx-lift" href="' + esc(r[2]) + '" target="_blank" rel="noopener">'
     + '<span class="k">' + esc(r[1]) + '</span>'
     + '<span class="n">' + esc(r[0]) + '</span>'
     + '<span class="m">' + esc(r[2].replace(/^https?:\/\//, '').slice(0, 46) + (r[2].length > 54 ? '…' : '')) + '</span>'
     + '<span class="go">원문 보기 <i>↗</i></span></a>').join('');
+  cards.dispatchEvent(new Event('scroll'));
 }
 $('#tabs').addEventListener('click', e => {
   const b = e.target.closest('.tab');
@@ -333,5 +339,6 @@ render(DATA[start] && DATA[start].count > 0 ? start : 'blogdist');
 })();
 </script>
 <script src="./assets/cta.js" defer></script>
+<script src="./assets/fx.js?v=3" defer></script>
 </body>
 </html>

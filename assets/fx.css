@@ -1,0 +1,76 @@
+/* 절제된 인터랙션 공통 규격. 속도 0.5s · 감속 cubic-bezier(.22,.61,.36,1) · transform/opacity 위주. */
+:root{--fx-ease:cubic-bezier(.22,.61,.36,1);--fx-t:.5s;--fx-hl:rgba(255,210,63,.55)}
+
+/* 1. 상단 읽기 진행 바 (2px) */
+.fx-progress{position:fixed;left:0;top:0;width:100%;height:2px;z-index:2147483000;pointer-events:none;background:transparent}
+.fx-progress i{display:block;height:100%;width:100%;background:#FFD23F;transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+
+/* 2. 형광펜 밑줄: 스크롤로 들어오면 왼쪽→오른쪽으로 1회 */
+.fx-hl{background-image:linear-gradient(var(--fx-hl),var(--fx-hl));background-repeat:no-repeat;background-position:0 88%;background-size:0 .46em;
+  transition:background-size .6s var(--fx-ease) .15s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.fx-hl.fx-in{background-size:100% .46em}
+
+/* 3. 숫자 카운트업: 폭이 흔들리지 않게 숫자 폭 고정 */
+.fx-num{font-variant-numeric:tabular-nums}
+
+/* 4. 최우선 CTA 빛 스침: 5초 주기, 한 번 스치고 쉰다 */
+.fx-cta{position:relative;overflow:hidden;isolation:isolate}
+.fx-cta .fx-shine{position:absolute;top:0;bottom:0;left:0;width:42%;pointer-events:none;z-index:1;opacity:0;
+  background:linear-gradient(100deg,transparent 0,rgba(255,255,255,.55) 50%,transparent 100%);transform:translateX(-120%) skewX(-18deg);
+  animation:fxShine 5s var(--fx-ease) 1.2s infinite}
+@keyframes fxShine{0%{transform:translateX(-120%) skewX(-18deg);opacity:0}4%{opacity:1}16%{transform:translateX(320%) skewX(-18deg);opacity:1}17%,100%{transform:translateX(320%) skewX(-18deg);opacity:0}}
+
+/* 5. 카드 호버: PC 에서만 부드럽게 떠오름 */
+@media (hover:hover) and (min-width:769px){
+  .fx-lift{transition:transform var(--fx-t) var(--fx-ease),box-shadow var(--fx-t) var(--fx-ease)}
+  .fx-lift:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.14)}
+  .fx-lift .fx-badge{opacity:.0;transform:translateY(4px);transition:opacity var(--fx-t) var(--fx-ease),transform var(--fx-t) var(--fx-ease)}
+  .fx-lift:hover .fx-badge,.fx-lift:focus-within .fx-badge{opacity:1;transform:none}
+}
+.fx-badge{display:inline-block;font-size:12px;font-weight:700;line-height:1;padding:6px 9px;border-radius:999px;background:#111;color:#fff}
+
+/* 6. 모바일 스와이프 카드 + 위치 표시(1/10) */
+.fx-pos{display:none}
+@media (max-width:768px){
+  .fx-swipe{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;gap:12px;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;
+    max-height:none!important;grid-template-columns:none!important}
+  .fx-swipe::-webkit-scrollbar{display:none}
+  .fx-swipe>*{flex:0 0 82%!important;max-width:82%!important;scroll-snap-align:center;margin:0!important;width:auto!important}
+  .fx-pos{display:flex;justify-content:center;align-items:center;gap:10px;margin:10px 0 2px;font-size:13px;font-weight:700;color:#555}
+  .fx-pos b{font-weight:800;color:#111;font-variant-numeric:tabular-nums}
+}
+
+/* 7. 집행 전/후 비교 슬라이더 */
+.fx-ba{position:relative;max-width:760px;margin:20px auto;border:1px solid #e3e3e3;border-radius:14px;overflow:hidden;background:#fff;
+  user-select:none;-webkit-user-select:none;touch-action:pan-y;--p:32%}
+.fx-ba-cap{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;font-size:12px;color:#666;border-bottom:1px solid #eee;background:#fafafa}
+.fx-ba-stage{position:relative;height:300px;cursor:ew-resize}
+.fx-ba-pane{position:absolute;inset:0;padding:16px 18px;overflow:hidden;box-sizing:border-box}
+.fx-ba-pane.a{background:#f4f4f4;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.fx-ba-pane.b{background:#fff;padding-left:calc(32% + 16px)}
+.fx-ba-pane.b .fx-ba-q{margin-left:0}
+.fx-ba-tag{position:absolute;top:10px;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:800;z-index:2}
+.fx-ba-pane.a .fx-ba-tag{left:12px;background:#888;color:#fff}
+.fx-ba-pane.b .fx-ba-tag{right:12px;background:#FFD23F;color:#111}
+.fx-ba-q{margin:30px 0 12px;padding:9px 12px;border:1px solid #d6d6d6;border-radius:999px;font-size:14px;color:#333;background:#fff}
+.fx-ba-empty{max-width:calc(var(--p) - 18px);word-break:keep-all;margin-top:34px;text-align:left;color:#777;font-size:15px;line-height:1.7}
+.fx-ba-empty b{display:block;font-size:22px;color:#444;margin-bottom:6px}
+.fx-ba-item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #f0f0f0}
+.fx-ba-item:last-child{border-bottom:0}
+.fx-ba-item i{flex:0 0 auto;font-style:normal;font-size:11px;font-weight:800;padding:3px 7px;border-radius:6px;background:#111;color:#fff;margin-top:2px}
+.fx-ba-item span{font-size:14px;line-height:1.55;color:#222}
+.fx-ba-bar{position:absolute;top:0;bottom:0;left:var(--p);width:0;z-index:3}
+.fx-ba-bar::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#111}
+.fx-ba-bar::after{content:"↔";position:absolute;top:50%;left:0;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#111;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.fx-ba-bar:focus-visible::after{outline:3px solid #FFD23F}
+.fx-ba-hint{text-align:center;font-size:12px;color:#888;padding:8px 0 12px}
+@media (max-width:768px){.fx-ba{margin:16px 0}.fx-ba-stage{height:340px}.fx-ba-pane.b{padding-left:calc(32% + 10px);padding-right:12px}.fx-ba-empty b{font-size:18px}}
+
+@media (prefers-reduced-motion:reduce){
+  .fx-hl{transition:none;background-size:100% .46em}
+  .fx-cta .fx-shine{animation:none;display:none}
+  .fx-lift,.fx-lift .fx-badge{transition:none}
+  .fx-progress i{transition:none}
+}

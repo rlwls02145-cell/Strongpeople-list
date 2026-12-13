@@ -1,3 +1,10 @@
+/* 절제된 인터랙션(읽기 진행 바·형광펜·카운트업·스와이프·빛 스침·비포애프터) 공통 파일을 한 번만 불러온다. */
+(function () {
+  if (document.getElementById('fx-css') || document.querySelector('link[href*="assets/fx.css"]')) return;
+  var l = document.createElement('link'); l.id = 'fx-css'; l.rel = 'stylesheet'; l.href = './assets/fx.css?v=3'; document.head.appendChild(l);
+  var s = document.createElement('script'); s.src = './assets/fx.js?v=3'; s.defer = true; if (!document.querySelector('script[src*="assets/fx.js"]')) document.head.appendChild(s);
+})();
+
 /* 끝 지점 CTA + 떠 있는 상담 버튼. 문구는 페이지별로 COPY 에서만 고친다. */
 /* '카페·핫딜' 가운뎃점 앞뒤에서 줄이 갈라지지 않게 앞뒤를 붙여 둔다(화면 글자에만 적용). */
 (function () {

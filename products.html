@@ -720,6 +720,11 @@
 <link rel="stylesheet" href="./assets/site.css">
 <link rel="stylesheet" href="./assets/editorial.css">
 <style>
+  .fxba-sec{background:var(--paper);border-bottom:1px solid var(--line)}
+  .fxba-in{max-width:var(--wrap);margin:0 auto;padding:clamp(24px,3vw,38px) clamp(18px,4vw,32px)}
+  .fxba-lede{margin:0;font-size:clamp(15px,1.4vw,17px);font-weight:700;letter-spacing:-.03em;line-height:1.6;color:var(--ink);text-align:center;word-break:keep-all}
+</style>
+<style>
   .exbox{margin:12px 0;border:2px solid var(--ink);border-radius:12px;padding:14px;background:var(--card);text-align:left;flex-basis:100%;width:100%;word-break:keep-all}
   .exbox p{margin:0 0 8px;font-size:13px;line-height:1.75;white-space:pre-line}
   .exbox b{display:block;font-size:12px}
@@ -774,7 +779,7 @@
         <div class="hero-copy">
           <p class="eyebrow"><i></i>(주)강한사람들 · 마케팅 상품 안내</p>
           <h1>상세페이지 다 읽고<br>사는 사람 없습니다.</h1>
-          <p class="hero-lede"><b style="color:#fff">후기 한 건 13,000원부터</b>, 검색에 남는 글까지 함께 진행해요.<br>카페 3,076곳과 언론 116곳을 직접 집행해요.<br>업종과 예산만 보내면 맞는 상품부터 짚어요.</p>
+          <p class="hero-lede"><b style="color:#fff"><span class="fx-hl">후기 한 건 13,000원부터</span></b>, 검색에 남는 글까지 함께 진행해요.<br>카페 3,076곳과 언론 116곳을 직접 집행해요.<br>업종과 예산만 보내면 맞는 상품부터 짚어요.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 기획안 받기</a>
             <a class="btn btn-ghost" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
@@ -788,7 +793,7 @@
           </div>
         </div>
         <aside class="hero-facts" aria-label="주력 상품 시작가">
-          <div class="fact"><b>13,000<em>원~</em></b><span>카페 후기 1건</span></div>
+          <div class="fact"><b><span data-count>13,000</span><em>원~</em></b><span>카페 후기 1건</span></div>
           <div class="fact"><b>29,000<em>원~</em></b><span>핫딜 1건</span></div>
           <div class="fact"><b>15,000<em>원~</em></b><span>블로그 배포 1건</span></div>
           <div class="fact"><b>74,000<em>원~</em></b><span>언론 기사 1건</span></div>
@@ -797,11 +802,18 @@
       <div class="hero-foot">
         <span>크몽 평점 <b>4.8</b> (리뷰 1,070건)</span>
         <span>고객 만족도 <b>98%</b></span>
-        <span>상품 <b>23개</b> · 제3자 언론 <b>116곳</b></span>
-        <span>크몽 누적 거래 <b>4,418건</b></span>
+        <span>상품 <b data-count>23개</b> · 제3자 언론 <b data-count>116곳</b></span>
+        <span>크몽 누적 거래 <b data-count>4,418건</b></span>
         <span>전 상품 <b>세금계산서 발행</b></span>
         <span>표기 단가는 <b>VAT 별도</b></span>
       </div>
+    </div>
+  </section>
+
+  <section class="fxba-sec" aria-label="진행 전후 예시">
+    <div class="fxba-in">
+      <p class="fxba-lede">브랜드명을 검색하면 보이는 화면이 진행 전후로 어떻게 달라지는지 예시로 만들어 봤어요.</p>
+      <div class="fx-ba" data-variant="base"></div>
     </div>
   </section>
 
@@ -810,7 +822,7 @@
       <div class="why-head">
         <div>
           <p class="kicker"><b>WHY US</b> <i></i></p>
-          <h2>한 팀이 맡고, 월 100곳만 받습니다.</h2>
+          <h2>한 팀이 맡고, <span class="fx-hl">월 100곳만 받습니다.</span></h2>
         </div>
       </div>
       <div class="why-grid">

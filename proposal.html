@@ -157,6 +157,13 @@
   .gal-i:hover{border-color:color-mix(in srgb,var(--accent) 46%,var(--line))}
   .gal-i:hover img{opacity:.94}
   .gal-n{margin-top:12px;font-size:11.5px;line-height:1.7;color:var(--ink-3)}
+  .gal-i{position:relative}
+  .gal-i .fx-badge{position:absolute;top:8px;right:8px;flex:none;max-width:calc(100% - 16px);padding:5px 8px;border-radius:10px;
+    background:#FFD23F;color:#111;font-size:11px;font-weight:800;line-height:1.35;letter-spacing:-.01em;pointer-events:none}
+  .fx-ba-sec{margin-top:clamp(26px,3.4vw,40px)}
+  .fx-ba-lead{max-width:760px;margin:0 auto;font-size:clamp(17px,2vw,21px);font-weight:800;line-height:1.5;letter-spacing:-.025em;word-break:keep-all}
+  .fx-ba-sec .fx-ba{margin-top:12px;box-shadow:0 10px 28px rgba(0,0,0,.07)}
+  .why-sec .fx-hl{font-weight:inherit}
   .lb{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(8,8,8,.93)}
   .lb[hidden]{display:none!important}
   .lb-f{margin:0;max-width:min(1120px,96vw);max-height:94vh;display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -282,13 +289,14 @@
   .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
   .num{padding:16px 14px;border-radius:14px;background:#171717;border:1px solid rgba(255,210,63,.28)}
   .num b{display:block;font-size:clamp(34px,3.8vw,50px);font-weight:850;line-height:1.05;letter-spacing:-.045em;color:#FFD23F;white-space:nowrap}
+  body[data-type="3"] .num:nth-child(3) b{font-size:clamp(28px,3.1vw,42px)}
   .num small{font-size:.48em;font-weight:800;letter-spacing:-.02em;margin-left:2px}
-  .num span{display:block;margin-top:7px;font-size:12.5px;font-weight:650;line-height:1.45;color:#fff;word-break:keep-all}
+  .num > span{display:block;margin-top:7px;font-size:12.5px;font-weight:650;line-height:1.45;color:#fff;word-break:keep-all}
   .hero-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
   .hero-act .hero-cta{margin-top:0;min-height:56px;padding:0 28px;font-size:16px;font-weight:850;background:#FFD23F;border-color:#FFD23F;color:#111}
   .hero-act .hero-cta:hover{background:#FFDD6B;border-color:#FFDD6B}
   .hero-alt{display:inline-flex;align-items:center;min-height:50px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:#fff;font-size:14px;font-weight:700}
-  .hero-sub{flex-basis:100%;margin:0;font-size:12px;color:rgba(255,255,255,.62);word-break:keep-all}
+  .hero-sub{flex-basis:100%;margin:0;font-size:12px;color:rgba(255,255,255,.78);word-break:keep-all}
   .why-sec h2{font-size:clamp(24px,3.4vw,36px);font-weight:800;line-height:1.35;word-break:keep-all}
   .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
   .why article{padding:22px 20px;border-radius:14px;background:#0B0B0B;color:#F2EFE9;border-top:5px solid #FFD23F}
@@ -493,6 +501,7 @@
 </style>
 <link rel="stylesheet" href="./assets/site.css">
 <link rel="stylesheet" href="./assets/editorial.css">
+<link rel="stylesheet" href="./assets/fx.css?v=3">
 </head>
 <body data-type="1">
 <a class="skip" href="#main">본문으로 바로가기</a>
@@ -526,10 +535,10 @@
         <li><b>4 · 구매 직전</b>블로그 · 언론 PR</li>
       </ol>
       <div class="nums">
-        <div class="num"><b>221<small>만</small></b><span>직영 인스타 8개 페이지 팔로워</span></div>
-        <div class="num"><b>3,000<small>개+</small></b><span>자체 네이버 카페</span></div>
+        <div class="num"><b><span data-count>221</span><small>만</small></b><span>직영 인스타 8개 페이지 팔로워</span></div>
+        <div class="num"><b><span data-count>3,000</span><small>개+</small></b><span>자체 네이버 카페</span></div>
         <div class="num"><b>7<small>단계</small></b><span>촬영부터 언론 PR까지 한 팀</span></div>
-        <div class="num"><b>31<small>%</small></b><span>패키지 최대 할인</span></div>
+        <div class="num"><b><span data-count>31</span><small>%</small></b><span>패키지 최대 할인</span></div>
       </div>
       <div class="hero-act">
         <a class="hero-cta" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">30초 신청하고 무료 샘플 받기 <i aria-hidden="true">→</i></a>
@@ -547,10 +556,15 @@
       <a href="#t1-insta">인스타</a>
     </nav>
 
+    <section class="sec fx-ba-sec">
+      <p class="fx-ba-lead">진행 전과 후, 검색 결과가 이렇게 달라져요.</p>
+      <div class="fx-ba" data-variant="base"></div>
+    </section>
+
     <section class="sec why-sec">
       <p class="kicker"><b>Straight</b> Why <i></i></p>
       <div class="why">
-        <article><h3>왜 맡겨도 반응이 안 나오나</h3><p>첫 줄부터 광고 티가 나고, 검색해 보면 후기가 없습니다.</p></article>
+        <article><h3>왜 맡겨도 반응이 안 나오나</h3><p>첫 줄부터 광고 티가 나고, <span class="fx-hl">검색해 보면 후기가 없습니다.</span></p></article>
         <article><h3>중간 마진 빼면 왜 이 단가인가</h3><p>카페·인스타 8개 지면·스튜디오를 직접 돌립니다. 500만 원 구성은 정가보다 31% 낮습니다.</p></article>
         <article><h3>왜 월 100곳까지만 받나</h3><p>담당 한 명이 맡는 곳이 늘면 원고가 복붙이 됩니다. 도박·성인·불법 대출은 받지 않습니다.</p></article>
       </div>
@@ -823,17 +837,17 @@
         <p class="stat-lead"><b>13.2만</b> 조회 · <b>4천</b> 공유</p>
         <p class="stat-n">게시물 1건의 숫자입니다. 좋아요 1천보다 공유가 네 배 많았습니다. 게시물마다 편차가 커서 4.9천에 그친 글도 함께 둡니다.</p>
       </div>
-          <div class="gal">
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-01.png" data-cap="조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)"><img src="./assets/img/insights/insight-01.png" alt="인스타 게시물 인사이트 캡처 — 조회 계정 35.4만" loading="lazy" decoding="async"><span>조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-02.png" data-cap="조회 13.2만 · 공유 4천 · 저장 679"><img src="./assets/img/insights/insight-02.png" alt="인스타 게시물 인사이트 캡처 — 조회 13.2만" loading="lazy" decoding="async"><span>조회 13.2만 · 공유 4천 · 저장 679</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-04.png" data-cap="조회 4.5만 · 저장 691 · 공유 244"><img src="./assets/img/insights/insight-04.png" alt="인스타 게시물 인사이트 캡처 — 조회 4.5만" loading="lazy" decoding="async"><span>조회 4.5만 · 저장 691 · 공유 244</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-05.png" data-cap="조회 3.9만 · 공유 1.3천 · 저장 1.8천"><img src="./assets/img/insights/insight-05.png" alt="인스타 게시물 인사이트 캡처 — 조회 3.9만" loading="lazy" decoding="async"><span>조회 3.9만 · 공유 1.3천 · 저장 1.8천</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-06.png" data-cap="조회 계정 3.6만 · 공유 220 · 저장 231 (광고 포함)"><img src="./assets/img/insights/insight-06.png" alt="인스타 게시물 인사이트 캡처 — 조회 계정 3.6만" loading="lazy" decoding="async"><span>조회 계정 3.6만 · 공유 220 · 저장 231 (광고 포함)</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-07.png" data-cap="조회 3.4만 · 저장 1천 · 공유 721"><img src="./assets/img/insights/insight-07.png" alt="인스타 게시물 인사이트 캡처 — 조회 3.4만" loading="lazy" decoding="async"><span>조회 3.4만 · 저장 1천 · 공유 721</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-08.png" data-cap="조회 2.1만 · 저장 438 · 공유 217"><img src="./assets/img/insights/insight-08.png" alt="인스타 게시물 인사이트 캡처 — 조회 2.1만" loading="lazy" decoding="async"><span>조회 2.1만 · 저장 438 · 공유 217</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-09.png" data-cap="조회 계정 1.7만 · 좋아요 329 (광고 포함)"><img src="./assets/img/insights/insight-09.png" alt="인스타 게시물 인사이트 캡처 — 조회 계정 1.7만" loading="lazy" decoding="async"><span>조회 계정 1.7만 · 좋아요 329 (광고 포함)</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-03.png" data-cap="조회 5.2천 · 좋아요 933 · 반응 942"><img src="./assets/img/insights/insight-03.png" alt="인스타 게시물 인사이트 캡처 — 조회 5.2천" loading="lazy" decoding="async"><span>조회 5.2천 · 좋아요 933 · 반응 942</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-10.png" data-cap="조회 4.9천 · 좋아요 270"><img src="./assets/img/insights/insight-10.png" alt="인스타 게시물 인사이트 캡처 — 조회 4.9천" loading="lazy" decoding="async"><span>조회 4.9천 · 좋아요 270</span></button>
+          <div class="gal fx-swipe">
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-01.png" data-cap="조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)"><img src="./assets/img/insights/insight-01.png" alt="인스타 게시물 인사이트 캡처 — 조회 계정 35.4만" loading="lazy" decoding="async"><span>조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)</span><span class="fx-badge" aria-hidden="true">35.4만 조회 계정 · 25 공유 (광고 포함)</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-02.png" data-cap="조회 13.2만 · 공유 4천 · 저장 679"><img src="./assets/img/insights/insight-02.png" alt="인스타 게시물 인사이트 캡처 — 조회 13.2만" loading="lazy" decoding="async"><span>조회 13.2만 · 공유 4천 · 저장 679</span><span class="fx-badge" aria-hidden="true">13.2만 조회 · 4천 공유</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-04.png" data-cap="조회 4.5만 · 저장 691 · 공유 244"><img src="./assets/img/insights/insight-04.png" alt="인스타 게시물 인사이트 캡처 — 조회 4.5만" loading="lazy" decoding="async"><span>조회 4.5만 · 저장 691 · 공유 244</span><span class="fx-badge" aria-hidden="true">4.5만 조회 · 244 공유</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-05.png" data-cap="조회 3.9만 · 공유 1.3천 · 저장 1.8천"><img src="./assets/img/insights/insight-05.png" alt="인스타 게시물 인사이트 캡처 — 조회 3.9만" loading="lazy" decoding="async"><span>조회 3.9만 · 공유 1.3천 · 저장 1.8천</span><span class="fx-badge" aria-hidden="true">3.9만 조회 · 1.3천 공유</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-06.png" data-cap="조회 계정 3.6만 · 공유 220 · 저장 231 (광고 포함)"><img src="./assets/img/insights/insight-06.png" alt="인스타 게시물 인사이트 캡처 — 조회 계정 3.6만" loading="lazy" decoding="async"><span>조회 계정 3.6만 · 공유 220 · 저장 231 (광고 포함)</span><span class="fx-badge" aria-hidden="true">3.6만 조회 계정 · 220 공유 (광고 포함)</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-07.png" data-cap="조회 3.4만 · 저장 1천 · 공유 721"><img src="./assets/img/insights/insight-07.png" alt="인스타 게시물 인사이트 캡처 — 조회 3.4만" loading="lazy" decoding="async"><span>조회 3.4만 · 저장 1천 · 공유 721</span><span class="fx-badge" aria-hidden="true">3.4만 조회 · 721 공유</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-08.png" data-cap="조회 2.1만 · 저장 438 · 공유 217"><img src="./assets/img/insights/insight-08.png" alt="인스타 게시물 인사이트 캡처 — 조회 2.1만" loading="lazy" decoding="async"><span>조회 2.1만 · 저장 438 · 공유 217</span><span class="fx-badge" aria-hidden="true">2.1만 조회 · 217 공유</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-09.png" data-cap="조회 계정 1.7만 · 좋아요 329 (광고 포함)"><img src="./assets/img/insights/insight-09.png" alt="인스타 게시물 인사이트 캡처 — 조회 계정 1.7만" loading="lazy" decoding="async"><span>조회 계정 1.7만 · 좋아요 329 (광고 포함)</span><span class="fx-badge" aria-hidden="true">1.7만 조회 계정 · 329 좋아요 (광고 포함)</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-03.png" data-cap="조회 5.2천 · 좋아요 933 · 반응 942"><img src="./assets/img/insights/insight-03.png" alt="인스타 게시물 인사이트 캡처 — 조회 5.2천" loading="lazy" decoding="async"><span>조회 5.2천 · 좋아요 933 · 반응 942</span><span class="fx-badge" aria-hidden="true">5.2천 조회 · 933 좋아요</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-10.png" data-cap="조회 4.9천 · 좋아요 270"><img src="./assets/img/insights/insight-10.png" alt="인스타 게시물 인사이트 캡처 — 조회 4.9천" loading="lazy" decoding="async"><span>조회 4.9천 · 좋아요 270</span><span class="fx-badge" aria-hidden="true">4.9천 조회 · 270 좋아요</span></button>
           </div>
           <p class="gal-n">브랜드명·상호·계정·얼굴만 모자이크했고 숫자는 손대지 않았습니다. '광고 포함'은 광고 집행분이 섞인 수치입니다. 게시 시점과 지면에 따라 수치는 달라지고, 같은 지면에서도 편차가 큽니다.</p>
         </div>
@@ -852,10 +866,10 @@
 그때 후기가 비어 있으면 그대로 나가요.
 핫딜 뒤에 후기가 있어야 결제까지 가요.</p>
       <div class="nums">
-        <div class="num"><b>169<small>곳</small></b><span>핫딜·커뮤니티 채널 (카페 49 · 커뮤니티 120)</span></div>
-        <div class="num"><b>3,000<small>개+</small></b><span>후기를 올릴 자체 네이버 카페</span></div>
-        <div class="num"><b>221<small>만</small></b><span>직영 인스타 8개 페이지 팔로워</span></div>
-        <div class="num"><b>31<small>%</small></b><span>패키지 최대 할인</span></div>
+        <div class="num"><b><span data-count>169</span><small>곳</small></b><span>핫딜·커뮤니티 채널 (카페 49 · 커뮤니티 120)</span></div>
+        <div class="num"><b><span data-count>3,000</span><small>개+</small></b><span>후기를 올릴 자체 네이버 카페</span></div>
+        <div class="num"><b><span data-count>221</span><small>만</small></b><span>직영 인스타 8개 페이지 팔로워</span></div>
+        <div class="num"><b><span data-count>31</span><small>%</small></b><span>패키지 최대 할인</span></div>
       </div>
       <div class="hero-act">
         <a class="hero-cta" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">30초 신청하고 무료 샘플 받기 <i aria-hidden="true">→</i></a>
@@ -875,11 +889,16 @@
       <a href="#t2-terms">진행 조건</a>
     </nav>
 
+    <section class="sec fx-ba-sec">
+      <p class="fx-ba-lead">핫딜을 보고 검색했을 때, 후기가 있으면 이렇게 보여요.</p>
+      <div class="fx-ba" data-variant="base"></div>
+    </section>
+
     <section class="sec why-sec">
       <p class="kicker"><b>Straight</b> Why <i></i></p>
       <h2>핫딜, 왜 올려도<br>팔리지 않을까요.</h2>
       <div class="why">
-        <article><h3>왜 클릭이 안 붙나</h3><p>표시가만 적으면 비교가 안 됩니다. 1팩·1통 값과 배송비가 첫 줄에 보여야 누릅니다.</p></article>
+        <article><h3>왜 클릭이 안 붙나</h3><p>표시가만 적으면 비교가 안 됩니다. <span class="fx-hl">1팩·1통 값과 배송비가 첫 줄에 보여야 누릅니다.</span></p></article>
         <article><h3>중간 마진 빼면 왜 이 단가인가</h3><p>핫딜은 저희가 직접 올립니다. 대량 구성은 표준가보다 16~31% 낮습니다.</p></article>
         <article><h3>핫딜 조건은 무엇이 필요한가</h3><p>판매 페이지(스마트스토어·쿠팡·자사몰 등)가 있어야 해요. 네이버 쇼핑 최저가 노출도 필요해요. 채널 사정과 규제에 따라 단가가 바뀔 수 있어, 진행 전에 최종 확인해요.</p></article>
       </div>
@@ -1077,17 +1096,17 @@
       <details class="tg" data-pc-open style="margin-top:18px">
         <summary><span class="tg-ar" aria-hidden="true">▶</span><span class="tg-t">실제 조회·공유·저장 캡처 10장<em>2026-11 캡처 · 누르면 원본 크기로 열립니다</em></span></summary>
         <div class="tg-b">
-          <div class="gal">
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-01.png" data-cap="조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)"><img src="./assets/img/insights/insight-01.png" alt="인스타 게시물 인사이트 캡처 — 조회 계정 35.4만" loading="lazy" decoding="async"><span>조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-02.png" data-cap="조회 13.2만 · 공유 4천 · 저장 679"><img src="./assets/img/insights/insight-02.png" alt="인스타 게시물 인사이트 캡처 — 조회 13.2만" loading="lazy" decoding="async"><span>조회 13.2만 · 공유 4천 · 저장 679</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-04.png" data-cap="조회 4.5만 · 저장 691 · 공유 244"><img src="./assets/img/insights/insight-04.png" alt="인스타 게시물 인사이트 캡처 — 조회 4.5만" loading="lazy" decoding="async"><span>조회 4.5만 · 저장 691 · 공유 244</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-05.png" data-cap="조회 3.9만 · 공유 1.3천 · 저장 1.8천"><img src="./assets/img/insights/insight-05.png" alt="인스타 게시물 인사이트 캡처 — 조회 3.9만" loading="lazy" decoding="async"><span>조회 3.9만 · 공유 1.3천 · 저장 1.8천</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-06.png" data-cap="조회 계정 3.6만 · 공유 220 · 저장 231 (광고 포함)"><img src="./assets/img/insights/insight-06.png" alt="인스타 게시물 인사이트 캡처 — 조회 계정 3.6만" loading="lazy" decoding="async"><span>조회 계정 3.6만 · 공유 220 · 저장 231 (광고 포함)</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-07.png" data-cap="조회 3.4만 · 저장 1천 · 공유 721"><img src="./assets/img/insights/insight-07.png" alt="인스타 게시물 인사이트 캡처 — 조회 3.4만" loading="lazy" decoding="async"><span>조회 3.4만 · 저장 1천 · 공유 721</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-08.png" data-cap="조회 2.1만 · 저장 438 · 공유 217"><img src="./assets/img/insights/insight-08.png" alt="인스타 게시물 인사이트 캡처 — 조회 2.1만" loading="lazy" decoding="async"><span>조회 2.1만 · 저장 438 · 공유 217</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-09.png" data-cap="조회 계정 1.7만 · 좋아요 329 (광고 포함)"><img src="./assets/img/insights/insight-09.png" alt="인스타 게시물 인사이트 캡처 — 조회 계정 1.7만" loading="lazy" decoding="async"><span>조회 계정 1.7만 · 좋아요 329 (광고 포함)</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-03.png" data-cap="조회 5.2천 · 좋아요 933 · 반응 942"><img src="./assets/img/insights/insight-03.png" alt="인스타 게시물 인사이트 캡처 — 조회 5.2천" loading="lazy" decoding="async"><span>조회 5.2천 · 좋아요 933 · 반응 942</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-10.png" data-cap="조회 4.9천 · 좋아요 270"><img src="./assets/img/insights/insight-10.png" alt="인스타 게시물 인사이트 캡처 — 조회 4.9천" loading="lazy" decoding="async"><span>조회 4.9천 · 좋아요 270</span></button>
+          <div class="gal fx-swipe">
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-01.png" data-cap="조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)"><img src="./assets/img/insights/insight-01.png" alt="인스타 게시물 인사이트 캡처 — 조회 계정 35.4만" loading="lazy" decoding="async"><span>조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)</span><span class="fx-badge" aria-hidden="true">35.4만 조회 계정 · 25 공유 (광고 포함)</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-02.png" data-cap="조회 13.2만 · 공유 4천 · 저장 679"><img src="./assets/img/insights/insight-02.png" alt="인스타 게시물 인사이트 캡처 — 조회 13.2만" loading="lazy" decoding="async"><span>조회 13.2만 · 공유 4천 · 저장 679</span><span class="fx-badge" aria-hidden="true">13.2만 조회 · 4천 공유</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-04.png" data-cap="조회 4.5만 · 저장 691 · 공유 244"><img src="./assets/img/insights/insight-04.png" alt="인스타 게시물 인사이트 캡처 — 조회 4.5만" loading="lazy" decoding="async"><span>조회 4.5만 · 저장 691 · 공유 244</span><span class="fx-badge" aria-hidden="true">4.5만 조회 · 244 공유</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-05.png" data-cap="조회 3.9만 · 공유 1.3천 · 저장 1.8천"><img src="./assets/img/insights/insight-05.png" alt="인스타 게시물 인사이트 캡처 — 조회 3.9만" loading="lazy" decoding="async"><span>조회 3.9만 · 공유 1.3천 · 저장 1.8천</span><span class="fx-badge" aria-hidden="true">3.9만 조회 · 1.3천 공유</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-06.png" data-cap="조회 계정 3.6만 · 공유 220 · 저장 231 (광고 포함)"><img src="./assets/img/insights/insight-06.png" alt="인스타 게시물 인사이트 캡처 — 조회 계정 3.6만" loading="lazy" decoding="async"><span>조회 계정 3.6만 · 공유 220 · 저장 231 (광고 포함)</span><span class="fx-badge" aria-hidden="true">3.6만 조회 계정 · 220 공유 (광고 포함)</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-07.png" data-cap="조회 3.4만 · 저장 1천 · 공유 721"><img src="./assets/img/insights/insight-07.png" alt="인스타 게시물 인사이트 캡처 — 조회 3.4만" loading="lazy" decoding="async"><span>조회 3.4만 · 저장 1천 · 공유 721</span><span class="fx-badge" aria-hidden="true">3.4만 조회 · 721 공유</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-08.png" data-cap="조회 2.1만 · 저장 438 · 공유 217"><img src="./assets/img/insights/insight-08.png" alt="인스타 게시물 인사이트 캡처 — 조회 2.1만" loading="lazy" decoding="async"><span>조회 2.1만 · 저장 438 · 공유 217</span><span class="fx-badge" aria-hidden="true">2.1만 조회 · 217 공유</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-09.png" data-cap="조회 계정 1.7만 · 좋아요 329 (광고 포함)"><img src="./assets/img/insights/insight-09.png" alt="인스타 게시물 인사이트 캡처 — 조회 계정 1.7만" loading="lazy" decoding="async"><span>조회 계정 1.7만 · 좋아요 329 (광고 포함)</span><span class="fx-badge" aria-hidden="true">1.7만 조회 계정 · 329 좋아요 (광고 포함)</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-03.png" data-cap="조회 5.2천 · 좋아요 933 · 반응 942"><img src="./assets/img/insights/insight-03.png" alt="인스타 게시물 인사이트 캡처 — 조회 5.2천" loading="lazy" decoding="async"><span>조회 5.2천 · 좋아요 933 · 반응 942</span><span class="fx-badge" aria-hidden="true">5.2천 조회 · 933 좋아요</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-10.png" data-cap="조회 4.9천 · 좋아요 270"><img src="./assets/img/insights/insight-10.png" alt="인스타 게시물 인사이트 캡처 — 조회 4.9천" loading="lazy" decoding="async"><span>조회 4.9천 · 좋아요 270</span><span class="fx-badge" aria-hidden="true">4.9천 조회 · 270 좋아요</span></button>
           </div>
           <p class="gal-n">브랜드명·상호·계정·얼굴만 모자이크했고 숫자는 손대지 않았습니다. '광고 포함'은 광고 집행분이 섞인 수치입니다. 게시 시점과 지면에 따라 수치는 달라지고, 같은 지면에서도 편차가 큽니다.</p>
         </div>
@@ -1121,8 +1140,8 @@
       <p class="hero-lede">그래서 후기는 만들지 않고, 병원 이름과 광고 표시를 붙인 안내글만 올려요.
 병원 위치·진료 안내·건강정보를 동네 카페·스레드·당근·병원 PR로 전합니다.</p>
       <div class="nums">
-        <div class="num"><b>3,000<small>개+</small></b><span>자체 네이버 카페</span></div>
-        <div class="num"><b>100<small>곳</small></b><span>동시 진행 상한</span></div>
+        <div class="num"><b><span data-count>3,000</span><small>개+</small></b><span>자체 네이버 카페</span></div>
+        <div class="num"><b><span data-count>100</span><small>곳</small></b><span>동시 진행 상한</span></div>
         <div class="num"><b>50~500<small>만 원</small></b><span>병의원 패키지 구성</span></div>
         <div class="num"><b>0<small>건</small></b><span>효과 보장 · 전후 사진</span></div>
       </div>
@@ -1140,11 +1159,16 @@
       <a href="#t3-pkg">패키지</a>
     </nav>
 
+    <section class="sec fx-ba-sec">
+      <p class="fx-ba-lead">병원 이름으로 검색하면 안내글이 이렇게 보여요.</p>
+      <div class="fx-ba" data-variant="clinic"></div>
+    </section>
+
     <section class="sec why-sec">
       <p class="kicker"><b>Straight</b> Why <i></i></p>
       <h2>후기 대신<br>안내글부터 올려요.</h2>
       <div class="why">
-        <article><h3>왜 후기 작업부터 하면 안 되나</h3><p>적발되면 병원도 같이 제재받을 수 있어서요.</p></article>
+        <article><h3>왜 후기 작업부터 하면 안 되나</h3><p><span class="fx-hl">적발되면 병원도 같이 제재받을 수 있어서요.</span></p></article>
         <article><h3>그럼 무엇을 올리나</h3><p>상담 방식·대기 시간·회복 일정을 정보글로 올립니다.</p></article>
         <article><h3>동시에 몇 곳까지 받나</h3><p>동시 진행은 100곳까지입니다.</p></article>
       </div>
@@ -1325,8 +1349,8 @@
       <p class="hero-lede">저희는 하청 없는 직접 실행사입니다. 외주 실행사와 단가·답장 속도를 비교하는 대행사를 위해 만든 단가표예요.</p>
       <div class="nums">
         <div class="num"><b>3,066<small>개</small></b><span>통합 채널 직통</span></div>
-        <div class="num"><b>13,000<small>원~</small></b><span>카페 1건 시작가 · 최소 10건</span></div>
-        <div class="num"><b>24<small>시간</small></b><span>안에 삭제되면 1회 재진행</span></div>
+        <div class="num"><b><span data-count>13,000</span><small>원~</small></b><span>카페 1건 시작가 · 최소 10건</span></div>
+        <div class="num"><b><span data-count>24</span><small>시간</small></b><span>안에 삭제되면 1회 재진행</span></div>
         <div class="num"><b>당일</b><span>수정 요청 답변</span></div>
       </div>
       <div class="hero-act">
@@ -1352,10 +1376,15 @@
       <a href="#t4-terms">진행 조건</a>
     </nav>
 
+    <section class="sec fx-ba-sec">
+      <p class="fx-ba-lead">의뢰받은 브랜드를 검색하면, 진행 전과 후가 이렇게 달라져요.</p>
+      <div class="fx-ba" data-variant="base"></div>
+    </section>
+
     <section class="sec why-sec">
       <p class="kicker"><b>Straight</b> Why <i></i></p>
       <div class="why">
-        <article><h3>수정 요청은 누가 받나</h3><p>저희는 중간 업체 없이 실행 담당자가 직접 받아 그날 답합니다.</p></article>
+        <article><h3>수정 요청은 누가 받나</h3><p><span class="fx-hl">저희는 중간 업체 없이 실행 담당자가 직접 받아 그날 답합니다.</span></p></article>
         <article><h3>이 단가가 왜 나오나</h3><p>카페·스레드·블로그·언론을 직접 돌려서 중간 몫이 붙지 않습니다. 카페는 1건 13,000원~(스탠다드)부터예요.</p></article>
         <article><h3>까다로운 가이드는 누가 맞추나</h3><p>클라이언트 가이드에 카페별 조건이 걸리면 발행 전에 담당자가 바로 맞춥니다.</p></article>
       </div>
@@ -1589,11 +1618,11 @@
       <details class="tg" data-pc-open>
         <summary><span class="tg-ar" aria-hidden="true">▶</span><span class="tg-t">실제 조회·공유·저장 캡처 4장<em>2026-11 캡처 · 누르면 원본 크기로 열립니다</em></span></summary>
         <div class="tg-b">
-          <div class="gal">
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-01.png" data-cap="조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)"><img src="./assets/img/insights/insight-01.png" alt="인스타 게시물 인사이트 캡처 — 조회 계정 35.4만" loading="lazy" decoding="async"><span>조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-02.png" data-cap="조회 13.2만 · 공유 4천 · 저장 679"><img src="./assets/img/insights/insight-02.png" alt="인스타 게시물 인사이트 캡처 — 조회 13.2만" loading="lazy" decoding="async"><span>조회 13.2만 · 공유 4천 · 저장 679</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-04.png" data-cap="조회 4.5만 · 저장 691 · 공유 244"><img src="./assets/img/insights/insight-04.png" alt="인스타 게시물 인사이트 캡처 — 조회 4.5만" loading="lazy" decoding="async"><span>조회 4.5만 · 저장 691 · 공유 244</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-05.png" data-cap="조회 3.9만 · 공유 1.3천 · 저장 1.8천"><img src="./assets/img/insights/insight-05.png" alt="인스타 게시물 인사이트 캡처 — 조회 3.9만" loading="lazy" decoding="async"><span>조회 3.9만 · 공유 1.3천 · 저장 1.8천</span></button>
+          <div class="gal fx-swipe">
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-01.png" data-cap="조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)"><img src="./assets/img/insights/insight-01.png" alt="인스타 게시물 인사이트 캡처 — 조회 계정 35.4만" loading="lazy" decoding="async"><span>조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)</span><span class="fx-badge" aria-hidden="true">35.4만 조회 계정 · 25 공유 (광고 포함)</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-02.png" data-cap="조회 13.2만 · 공유 4천 · 저장 679"><img src="./assets/img/insights/insight-02.png" alt="인스타 게시물 인사이트 캡처 — 조회 13.2만" loading="lazy" decoding="async"><span>조회 13.2만 · 공유 4천 · 저장 679</span><span class="fx-badge" aria-hidden="true">13.2만 조회 · 4천 공유</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-04.png" data-cap="조회 4.5만 · 저장 691 · 공유 244"><img src="./assets/img/insights/insight-04.png" alt="인스타 게시물 인사이트 캡처 — 조회 4.5만" loading="lazy" decoding="async"><span>조회 4.5만 · 저장 691 · 공유 244</span><span class="fx-badge" aria-hidden="true">4.5만 조회 · 244 공유</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-05.png" data-cap="조회 3.9만 · 공유 1.3천 · 저장 1.8천"><img src="./assets/img/insights/insight-05.png" alt="인스타 게시물 인사이트 캡처 — 조회 3.9만" loading="lazy" decoding="async"><span>조회 3.9만 · 공유 1.3천 · 저장 1.8천</span><span class="fx-badge" aria-hidden="true">3.9만 조회 · 1.3천 공유</span></button>
           </div>
           <p class="gal-n">브랜드명·상호·계정·얼굴만 모자이크했고 숫자는 손대지 않았습니다. '광고 포함'은 광고 집행분이 섞인 수치입니다. 게시 시점과 지면에 따라 수치는 달라지고, 같은 지면에서도 편차가 큽니다.</p>
         </div>
@@ -1639,10 +1668,10 @@
       <h1 class="h1-t5">인스타 광고만 돌리면<br>클릭만 오고 <em>결제는 다른 곳에서</em> 일어납니다.</h1>
       <p class="hero-lede">촬영부터 네이버 검색까지 4단계예요.</p>
       <div class="nums">
-        <div class="num"><b>221<small>만</small></b><span>직영 인스타 8개 페이지 팔로워</span></div>
-        <div class="num"><b>8<small>개</small></b><span>직영 파워페이지</span></div>
+        <div class="num"><b><span data-count>221</span><small>만</small></b><span>직영 인스타 8개 페이지 팔로워</span></div>
+        <div class="num"><b><span data-count>8</span><small>개</small></b><span>직영 파워페이지</span></div>
         <div class="num"><b>4<small>단계</small></b><span>기획 → 확산 → 입소문 → 네이버 검색</span></div>
-        <div class="num"><b>20<small>%</small></b><span>다중 게재 최대 할인</span></div>
+        <div class="num"><b><span data-count>20</span><small>%</small></b><span>다중 게재 최대 할인</span></div>
       </div>
       <div class="hero-act">
         <a class="hero-cta" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">30초 신청하고 무료 샘플 받기 <i aria-hidden="true">→</i></a>
@@ -1656,7 +1685,7 @@
     <div class="proof-in">
       <div>
         <p class="proof-k">실측 · 직영 지면 뷰티 카드뉴스 1건</p>
-        <p class="proof-b"><b>13.2만</b> 조회 · <b>4천</b> 공유</p>
+        <p class="proof-b"><b data-count>13.2만</b> 조회 · <b>4천</b> 공유</p>
         <p class="proof-n">좋아요 1천보다 공유가 네 배 많았습니다. 게시물마다 편차가 커서 4.9천에 그친 글도 아래 캡처 모음에 둡니다.</p>
       </div>
       <button type="button" class="gal-i proof-img" data-src="./assets/img/insights/insight-02.png" data-cap="조회 13.2만 · 공유 4천 · 저장 679"><img src="./assets/img/insights/insight-02.png" alt="인스타 게시물 인사이트 캡처 — 조회 13.2만"><span>캡처 원본 · 누르면 크게 보기</span></button>
@@ -1672,11 +1701,16 @@
       <a href="#t5-run">진행 순서</a>
     </nav>
 
+    <section class="sec fx-ba-sec">
+      <p class="fx-ba-lead">광고를 본 사람이 브랜드명을 검색하면, 진행 전과 후가 이렇게 달라져요.</p>
+      <div class="fx-ba" data-variant="base"></div>
+    </section>
+
     <section class="sec why-sec">
       <p class="kicker"><b>Straight</b> Why <i></i></p>
       <h2>광고 본 사람이 결제 전에<br>들르는 곳은 네이버입니다.</h2>
       <div class="why">
-        <article><h3>보고 나서 어디로 가나</h3><p>피드·릴스를 본 사람이 브랜드명을 검색했을 때 후기가 없으면 놓쳐요.</p></article>
+        <article><h3>보고 나서 어디로 가나</h3><p>피드·릴스를 본 사람이 브랜드명을 검색했을 때 <span class="fx-hl">후기가 없으면 놓쳐요.</span></p></article>
         <article><h3>첫 장면이 약하면 어떻게 되나</h3><p>같은 광고비라도 소재가 약하면 넘어갑니다. 기획과 촬영부터 같이 봅니다.</p></article>
         <article><h3>왜 월 100곳까지만 받나</h3><p>담당 한 명이 맡는 곳이 늘면 원고가 복붙이 됩니다.</p></article>
       </div>
@@ -1809,17 +1843,17 @@
       <details class="tg" data-pc-open style="margin-top:14px">
         <summary><span class="tg-ar" aria-hidden="true">▶</span><span class="tg-t">실제 조회·공유·저장 캡처 10장<em>2026-11 캡처 · 누르면 원본 크기로 열립니다</em></span></summary>
         <div class="tg-b">
-          <div class="gal">
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-01.png" data-cap="조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)"><img src="./assets/img/insights/insight-01.png" alt="인스타 게시물 인사이트 캡처 — 조회 계정 35.4만" loading="lazy" decoding="async"><span>조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-02.png" data-cap="조회 13.2만 · 공유 4천 · 저장 679"><img src="./assets/img/insights/insight-02.png" alt="인스타 게시물 인사이트 캡처 — 조회 13.2만" loading="lazy" decoding="async"><span>조회 13.2만 · 공유 4천 · 저장 679</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-04.png" data-cap="조회 4.5만 · 저장 691 · 공유 244"><img src="./assets/img/insights/insight-04.png" alt="인스타 게시물 인사이트 캡처 — 조회 4.5만" loading="lazy" decoding="async"><span>조회 4.5만 · 저장 691 · 공유 244</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-05.png" data-cap="조회 3.9만 · 공유 1.3천 · 저장 1.8천"><img src="./assets/img/insights/insight-05.png" alt="인스타 게시물 인사이트 캡처 — 조회 3.9만" loading="lazy" decoding="async"><span>조회 3.9만 · 공유 1.3천 · 저장 1.8천</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-06.png" data-cap="조회 계정 3.6만 · 공유 220 · 저장 231 (광고 포함)"><img src="./assets/img/insights/insight-06.png" alt="인스타 게시물 인사이트 캡처 — 조회 계정 3.6만" loading="lazy" decoding="async"><span>조회 계정 3.6만 · 공유 220 · 저장 231 (광고 포함)</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-07.png" data-cap="조회 3.4만 · 저장 1천 · 공유 721"><img src="./assets/img/insights/insight-07.png" alt="인스타 게시물 인사이트 캡처 — 조회 3.4만" loading="lazy" decoding="async"><span>조회 3.4만 · 저장 1천 · 공유 721</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-08.png" data-cap="조회 2.1만 · 저장 438 · 공유 217"><img src="./assets/img/insights/insight-08.png" alt="인스타 게시물 인사이트 캡처 — 조회 2.1만" loading="lazy" decoding="async"><span>조회 2.1만 · 저장 438 · 공유 217</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-09.png" data-cap="조회 계정 1.7만 · 좋아요 329 (광고 포함)"><img src="./assets/img/insights/insight-09.png" alt="인스타 게시물 인사이트 캡처 — 조회 계정 1.7만" loading="lazy" decoding="async"><span>조회 계정 1.7만 · 좋아요 329 (광고 포함)</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-03.png" data-cap="조회 5.2천 · 좋아요 933 · 반응 942"><img src="./assets/img/insights/insight-03.png" alt="인스타 게시물 인사이트 캡처 — 조회 5.2천" loading="lazy" decoding="async"><span>조회 5.2천 · 좋아요 933 · 반응 942</span></button>
-            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-10.png" data-cap="조회 4.9천 · 좋아요 270"><img src="./assets/img/insights/insight-10.png" alt="인스타 게시물 인사이트 캡처 — 조회 4.9천" loading="lazy" decoding="async"><span>조회 4.9천 · 좋아요 270</span></button>
+          <div class="gal fx-swipe">
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-01.png" data-cap="조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)"><img src="./assets/img/insights/insight-01.png" alt="인스타 게시물 인사이트 캡처 — 조회 계정 35.4만" loading="lazy" decoding="async"><span>조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)</span><span class="fx-badge" aria-hidden="true">35.4만 조회 계정 · 25 공유 (광고 포함)</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-02.png" data-cap="조회 13.2만 · 공유 4천 · 저장 679"><img src="./assets/img/insights/insight-02.png" alt="인스타 게시물 인사이트 캡처 — 조회 13.2만" loading="lazy" decoding="async"><span>조회 13.2만 · 공유 4천 · 저장 679</span><span class="fx-badge" aria-hidden="true">13.2만 조회 · 4천 공유</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-04.png" data-cap="조회 4.5만 · 저장 691 · 공유 244"><img src="./assets/img/insights/insight-04.png" alt="인스타 게시물 인사이트 캡처 — 조회 4.5만" loading="lazy" decoding="async"><span>조회 4.5만 · 저장 691 · 공유 244</span><span class="fx-badge" aria-hidden="true">4.5만 조회 · 244 공유</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-05.png" data-cap="조회 3.9만 · 공유 1.3천 · 저장 1.8천"><img src="./assets/img/insights/insight-05.png" alt="인스타 게시물 인사이트 캡처 — 조회 3.9만" loading="lazy" decoding="async"><span>조회 3.9만 · 공유 1.3천 · 저장 1.8천</span><span class="fx-badge" aria-hidden="true">3.9만 조회 · 1.3천 공유</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-06.png" data-cap="조회 계정 3.6만 · 공유 220 · 저장 231 (광고 포함)"><img src="./assets/img/insights/insight-06.png" alt="인스타 게시물 인사이트 캡처 — 조회 계정 3.6만" loading="lazy" decoding="async"><span>조회 계정 3.6만 · 공유 220 · 저장 231 (광고 포함)</span><span class="fx-badge" aria-hidden="true">3.6만 조회 계정 · 220 공유 (광고 포함)</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-07.png" data-cap="조회 3.4만 · 저장 1천 · 공유 721"><img src="./assets/img/insights/insight-07.png" alt="인스타 게시물 인사이트 캡처 — 조회 3.4만" loading="lazy" decoding="async"><span>조회 3.4만 · 저장 1천 · 공유 721</span><span class="fx-badge" aria-hidden="true">3.4만 조회 · 721 공유</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-08.png" data-cap="조회 2.1만 · 저장 438 · 공유 217"><img src="./assets/img/insights/insight-08.png" alt="인스타 게시물 인사이트 캡처 — 조회 2.1만" loading="lazy" decoding="async"><span>조회 2.1만 · 저장 438 · 공유 217</span><span class="fx-badge" aria-hidden="true">2.1만 조회 · 217 공유</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-09.png" data-cap="조회 계정 1.7만 · 좋아요 329 (광고 포함)"><img src="./assets/img/insights/insight-09.png" alt="인스타 게시물 인사이트 캡처 — 조회 계정 1.7만" loading="lazy" decoding="async"><span>조회 계정 1.7만 · 좋아요 329 (광고 포함)</span><span class="fx-badge" aria-hidden="true">1.7만 조회 계정 · 329 좋아요 (광고 포함)</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-03.png" data-cap="조회 5.2천 · 좋아요 933 · 반응 942"><img src="./assets/img/insights/insight-03.png" alt="인스타 게시물 인사이트 캡처 — 조회 5.2천" loading="lazy" decoding="async"><span>조회 5.2천 · 좋아요 933 · 반응 942</span><span class="fx-badge" aria-hidden="true">5.2천 조회 · 933 좋아요</span></button>
+            <button type="button" class="gal-i fx-lift" data-src="./assets/img/insights/insight-10.png" data-cap="조회 4.9천 · 좋아요 270"><img src="./assets/img/insights/insight-10.png" alt="인스타 게시물 인사이트 캡처 — 조회 4.9천" loading="lazy" decoding="async"><span>조회 4.9천 · 좋아요 270</span><span class="fx-badge" aria-hidden="true">4.9천 조회 · 270 좋아요</span></button>
           </div>
           <p class="gal-n">브랜드명·상호·계정·얼굴만 모자이크했고 숫자는 손대지 않았습니다. '광고 포함'은 광고 집행분이 섞인 수치입니다. 게시 시점과 지면에 따라 수치는 달라지고, 같은 지면에서도 편차가 큽니다.</p>
           <div class="live">
@@ -2201,6 +2235,7 @@
 })();
 </script>
 <script src="./assets/cta.js" defer></script>
+<script src="./assets/fx.js?v=3" defer></script>
 <script>
 /* 인사이트 캘처 확대 보기 */
 (function () {
