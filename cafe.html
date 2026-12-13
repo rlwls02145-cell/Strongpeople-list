@@ -442,6 +442,7 @@
     font-variant-numeric: tabular-nums;
   }
   .sel-q input:focus { outline: none; border-color: var(--accent); }
+  .sel-hint { margin: 0; font-size: 10.5px; color: var(--ink-3); line-height: 1.4; word-break: keep-all; }
   .sel-opt { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--ink); cursor: pointer; line-height: 1.35; }
   .sel-opt input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); flex: none; }
   .sel-opt small { color: var(--ink-3); font-weight: 600; }
@@ -821,6 +822,7 @@
       <label for="qPrm">프리미엄 <small>18,000원</small><input id="qPrm" data-g="prm" type="number" inputmode="numeric" min="0" max="9999" step="1" placeholder="0" aria-label="프리미엄 건수"></label>
       <label for="qRoyal">로얄 <small>35,000원</small><input id="qRoyal" data-g="royal" type="number" inputmode="numeric" min="0" max="9999" step="1" placeholder="0" aria-label="로얄 건수"></label>
     </div>
+    <p class="sel-hint">카페별 건수를 바꾸면 등급 칸에, 등급 칸을 바꾸면 카페별 건수에 자동 반영됩니다.</p>
     <label class="sel-opt" for="selNight"><input type="checkbox" id="selNight"><span>주말 · 야간(18:00 이후) 발행 <small>+10,000원/건</small></span></label>
     <div class="sel-sum" id="selSum" aria-live="polite"></div>
     <div class="sel-btns">
@@ -975,7 +977,7 @@ const PRICE = {
 const GRADES = ['std', 'dlx', 'prm', 'royal'];
 const FEE = { vip: 18000, vvip: 50000, night: 10000 };           /* 건당 가산 */
 const DISC = [[300, 600000], [200, 280000], [100, 100000], [50, 20000]]; /* 총 건수 도달 시 총액에서 차감 (직전 구간 값 유지) */
-const MIN_QTY = 10, CAP_G = 9999, CAP_C = 999;
+const MIN_QTY = 10, CAP_G = 9999, CAP_C = 999, CAP_T = 9999; /* CAP_T: 카페 선택 시 총 건수 상한 */
 function toCount(v, max) {
   const n = Math.floor(Number(v));
   if (!isFinite(n) || n < 0) return 0;
@@ -988,7 +990,7 @@ function discountFor(total) {
 
 /* ---------- 선택 상태 ---------- */
 const SEL_KEY = 'sp_cafe_pick_v1';
-const SEL = { rows: [], cnt: {}, q: { std: 0, dlx: 0, prm: 0, royal: 0 }, night: false };
+const SEL = { rows: [], cnt: {}, q: { std: 0, dlx: 0, prm: 0, royal: 0 }, night: false, last: '' };
 (function loadSel() {
   try {
     const o = JSON.parse(localStorage.getItem(SEL_KEY) || '{}');
@@ -996,9 +998,10 @@ const SEL = { rows: [], cnt: {}, q: { std: 0, dlx: 0, prm: 0, royal: 0 }, night:
       o.rows.forEach(n => { if (Number.isInteger(n) && n >= 0 && SEL.rows.indexOf(n) < 0) SEL.rows.push(n); });
     }
     const oc = (o && o.cnt && typeof o.cnt === 'object') ? o.cnt : {};
-    SEL.rows.forEach(n => { SEL.cnt[n] = Math.max(1, toCount(oc[n], CAP_C)); });
+    SEL.rows.forEach(n => { SEL.cnt[n] = oc[n] === undefined ? 1 : toCount(oc[n], CAP_C); });
     if (o && o.q && typeof o.q === 'object') GRADES.forEach(g => { SEL.q[g] = toCount(o.q[g], CAP_G); });
     SEL.night = !!(o && o.night === true);
+    if (o && GRADES.indexOf(o.last) >= 0) SEL.last = o.last;
   } catch (e) {}
 })();
 function saveSel() { try { localStorage.setItem(SEL_KEY, JSON.stringify(SEL)); } catch (e) {} }
@@ -1025,6 +1028,7 @@ function applyData(d) {
   d.cafes.forEach((c, i) => IDX.set(c, i));
   SEL.rows = SEL.rows.filter(i => i < d.cafes.length);
   Object.keys(SEL.cnt).forEach(k => { if (SEL.rows.indexOf(Number(k)) < 0) delete SEL.cnt[k]; });
+  if (SEL.rows.length) { if (cafeSum() > CAP_T) fitCafesToCap(); syncFromCafes(); saveSel(); }
   applyStartTab();
   buildCatTabs();
   buildSelects();
@@ -1327,27 +1331,77 @@ function applyStartTab() {
 }
 /* ---------- 선택 ---------- */
 function selIndexOf(i) { return SEL.rows.indexOf(i); }
-function setVisibleSel(rows, on) {
-  const d = D.data;
-  rows.forEach(c => {
-    const idx = IDX.get(c);
-    const p = selIndexOf(idx);
-    if (on && p < 0) { SEL.rows.push(idx); SEL.cnt[idx] = 1; }
-    if (!on && p >= 0) { SEL.rows.splice(p, 1); delete SEL.cnt[idx]; }
+/* ---- 총 건수 = 카페별 건수 합 = 등급별 건수 합 (카페가 있을 때 항상 성립) ---- */
+function cafeSum() { let t = 0; SEL.rows.forEach(i => { t += toCount(SEL.cnt[i], CAP_C); }); return t; }
+function gradeSum() { return GRADES.reduce((a, g) => a + toCount(SEL.q[g], CAP_G), 0); }
+function lastGrade() {
+  if (GRADES.indexOf(SEL.last) >= 0) return SEL.last;
+  return GRADES.find(g => SEL.q[g] > 0) || 'std';
+}
+/* 등급 칸 합계를 t로 맞춘다: 늘리면 마지막으로 수정한 등급(없으면 첫 사용 등급, 없으면 스탠다드), 줄이면 그 등급부터 차감하고 모자라면 나머지 등급 순서대로 */
+function setTotal(t) {
+  const diff = t - gradeSum();
+  const lg = lastGrade();
+  if (diff > 0) SEL.q[lg] = toCount(SEL.q[lg] + diff, 1e9);
+  else if (diff < 0) {
+    let need = -diff;
+    [lg].concat(GRADES.filter(g => g !== lg)).forEach(g => {
+      const take = Math.min(SEL.q[g], need); SEL.q[g] -= take; need -= take;
+    });
+  }
+}
+function syncFromCafes() { if (SEL.rows.length) setTotal(cafeSum()); }
+function fitCafesToCap() {
+  let over = cafeSum() - CAP_T;
+  for (let k = SEL.rows.length - 1; k >= 0 && over > 0; k--) {
+    const i = SEL.rows[k]; const take = Math.min(SEL.cnt[i], over); SEL.cnt[i] -= take; over -= take;
+  }
+}
+/* 등급 칸 합계(N)에 맞춰 카페별 건수를 늘리거나 줄인다 (늘리면 앞 카페부터 한 건씩 돌아가며, 줄이면 뒤 카페부터) */
+function spreadToCafes() {
+  const m = SEL.rows.length;
+  if (!m) return;
+  const cap = Math.min(CAP_T, CAP_C * m);
+  if (gradeSum() > cap) setTotal(cap);
+  let diff = gradeSum() - cafeSum();
+  let p = 0, guard = 0;
+  while (diff > 0 && guard++ < 200000) {
+    const i = SEL.rows[p % m]; p++;
+    if (SEL.cnt[i] < CAP_C) { SEL.cnt[i]++; diff--; }
+  }
+  p = 0; guard = 0;
+  while (diff < 0 && guard++ < 200000) {
+    const i = SEL.rows[m - 1 - (p % m)]; p++;
+    if (SEL.cnt[i] > 0) { SEL.cnt[i]--; diff++; }
+  }
+}
+function applySelection(adds, removes) {
+  const hadC = SEL.rows.length > 0;
+  const n0 = gradeSum();
+  removes.forEach(i => {
+    const p = selIndexOf(i);
+    if (p >= 0) { SEL.rows.splice(p, 1); delete SEL.cnt[i]; }
   });
+  const added = [];
+  adds.forEach(i => {
+    if (selIndexOf(i) < 0) { SEL.rows.push(i); SEL.cnt[i] = 0; added.push(i); }
+  });
+  if (SEL.rows.length) {
+    if (!hadC && n0 > 0) spreadToCafes();                 /* 카페를 처음 고르면 입력해 둔 건수를 카페들에 나눈다 */
+    else { added.forEach(i => { SEL.cnt[i] = 1; }); if (cafeSum() > CAP_T) fitCafesToCap(); syncFromCafes(); }
+  }
   saveSel();
   refreshSelMarks();
   renderSel();
+}
+function setVisibleSel(rows, on) {
+  const ids = rows.map(c => IDX.get(c));
+  if (on) applySelection(ids, []); else applySelection([], ids);
   const all = document.getElementById('chkAll');
   if (all) all.checked = rows.length > 0 && rows.every(c => selIndexOf(IDX.get(c)) >= 0);
 }
 function toggleSel(idx, on) {
-  const p = selIndexOf(idx);
-  if (on && p < 0) { SEL.rows.push(idx); SEL.cnt[idx] = 1; }
-  if (!on && p >= 0) { SEL.rows.splice(p, 1); delete SEL.cnt[idx]; }
-  saveSel();
-  refreshSelMarks();
-  renderSel();
+  if (on) applySelection([idx], []); else applySelection([], [idx]);
 }
 function refreshSelMarks() {
   document.querySelectorAll('input.chk[data-i]').forEach(cb => {
@@ -1377,7 +1431,7 @@ function calcQuote() {
   SEL.rows.forEach(i => {
     const c = d && d.cafes[i];
     if (!c) return;
-    const n = Math.max(1, toCount(SEL.cnt[i], CAP_C));
+    const n = toCount(SEL.cnt[i], CAP_C);
     const k = cafeKind(c);
     const fee = k === 'vvip' ? FEE.vvip * n : (k === 'vip' ? FEE.vip * n : 0);
     out.cafes.push({ i, c, n, k, fee });
@@ -1394,24 +1448,30 @@ function calcQuote() {
 function renderSel() {
   const bar = document.getElementById('selBar');
   const n = SEL.rows.length;
-  document.body.classList.toggle('has-sel', n > 0);
-  bar.hidden = n === 0;
+  const show = n > 0 || gradeSum() > 0;
+  document.body.classList.toggle('has-sel', show);
+  bar.hidden = !show;
   document.getElementById('selCount').textContent = n;
-  GRADES.forEach(g => {
-    const el = document.querySelector('.sel-q input[data-g="' + g + '"]');
-    if (el && document.activeElement !== el) el.value = SEL.q[g] ? String(SEL.q[g]) : '';
-  });
+  syncQInputs();
   document.getElementById('selNight').checked = SEL.night;
   renderSelItems();
   updateTotals();
 }
+function syncQInputs() {
+  GRADES.forEach(g => {
+    const el = document.querySelector('.sel-q input[data-g="' + g + '"]');
+    if (!el) return;
+    if (document.activeElement === el && toCount(el.value, CAP_G) === SEL.q[g]) return;
+    el.value = SEL.q[g] ? String(SEL.q[g]) : '';
+  });
+}
 function updateTotals() {
   const q = calcQuote();
   const n = SEL.rows.length;
-  document.getElementById('selAmt').innerHTML = n
+  document.getElementById('selAmt').innerHTML = (n || q.N)
     ? `${nf(q.total)}원 <small>~ VAT 별도</small>`
     : `— <small>카페를 체크하세요</small>`;
-  document.getElementById('selListN').textContent = n + '곳 · 총 ' + nf(q.C) + '건';
+  document.getElementById('selListN').textContent = n + '곳 · 총 ' + nf(q.N) + '건';
   const parts = [];
   if (q.N > 0) parts.push(`<span>등급 합계 ${nf(q.sub)}원 (${nf(q.N)}건)</span>`);
   if (q.vipFee) parts.push(`<span>VIP 가산 +${nf(q.vipFee)}원 (${nf(q.vipC)}건)</span>`);
@@ -1420,7 +1480,6 @@ function updateTotals() {
   if (q.disc) parts.push(`<span>구간 할인 -${nf(q.disc)}원</span>`);
   if (!q.N) parts.push('<span class="warn">등급별 건수를 입력해 주세요</span>');
   else if (q.N < MIN_QTY) parts.push(`<span class="warn">최소 진행 ${MIN_QTY}건부터입니다</span>`);
-  if (q.N > 0 && q.C !== q.N) parts.push(`<span class="warn">카페별 건수 ${nf(q.C)}건 · 등급별 건수 ${nf(q.N)}건 (상담 시 맞춰 드립니다)</span>`);
   document.getElementById('selSum').innerHTML = parts.join('');
   requestAnimationFrame(syncBarHeight);
 }
@@ -1449,7 +1508,7 @@ function renderSelItems() {
   ul.appendChild(frag);
 }
 function setItemCount(li, i, c) {
-  const n = Math.max(1, toCount(SEL.cnt[i], CAP_C));
+  const n = toCount(SEL.cnt[i], CAP_C);
   const k = cafeKind(c);
   li.querySelector('.cn').textContent = n;
   const fee = k === 'vvip' ? FEE.vvip * n : (k === 'vip' ? FEE.vip * n : 0);
@@ -1458,10 +1517,16 @@ function setItemCount(li, i, c) {
 function stepCafe(i, delta) {
   const c = D.data && D.data.cafes[i];
   if (!c || SEL.rows.indexOf(i) < 0) return;
-  SEL.cnt[i] = Math.min(CAP_C, Math.max(1, toCount(SEL.cnt[i], CAP_C) + delta));
+  const cur = toCount(SEL.cnt[i], CAP_C);
+  const next = Math.min(CAP_C, Math.max(0, cur + delta));
+  if (next === cur) return;
+  if (delta > 0 && cafeSum() + 1 > CAP_T) return;
+  SEL.cnt[i] = next;
+  syncFromCafes();
   saveSel();
   const li = document.querySelector('#selItems li[data-i="' + i + '"]');
   if (li) setItemCount(li, i, c);
+  syncQInputs();
   updateTotals();
 }
 function syncBarHeight() {
@@ -1476,7 +1541,7 @@ function cafeQuoteText() {
   const L = [];
   L.push('[강한사람들 카페 바이럴 견적]');
   L.push('');
-  L.push(`■ 선택 카페 ${q.cafes.length}곳 (총 ${nf(q.C)}건)`);
+  L.push(q.cafes.length ? `■ 선택 카페 ${q.cafes.length}곳 (총 ${nf(q.N)}건)` : `■ 선택 카페 없음 (카페 미지정 · 총 ${nf(q.N)}건)`);
   q.cafes.forEach((x, j) => {
     const lab = { vvip: 'VVIP', vip: 'VIP', norm: '일반' }[x.k];
     const add = x.fee ? ` · ${lab} 가산 ${nf(x.k === 'vvip' ? FEE.vvip : FEE.vip)}원×${x.n} = +${nf(x.fee)}원` : '';
@@ -1499,7 +1564,6 @@ function cafeQuoteText() {
   L.push(q.disc ? `- 총 ${nf(q.N)}건: -${nf(q.disc)}원` : '- 해당 없음 (50건부터 적용)');
   L.push('');
   L.push(`■ 예상 합계 ${nf(q.total)}원 (VAT 별도)`);
-  if (q.N > 0 && q.C !== q.N) L.push(`※ 카페별 건수(${nf(q.C)}건)와 등급별 건수(${nf(q.N)}건)가 달라 상담 시 맞춰 드립니다.`);
   if (q.N > 0 && q.N < MIN_QTY) L.push(`※ 최소 진행 ${MIN_QTY}건부터입니다.`);
   L.push('※ 선택한 카페 중 발행이 막힌 곳은 비슷한 카페로 바꿔 제안합니다.');
   return L.join('\n');
@@ -1564,23 +1628,29 @@ function bind() {
 
   document.querySelectorAll('.sel-q input[data-g]').forEach(inp => {
     const g = inp.dataset.g;
-    inp.addEventListener('input', () => { SEL.q[g] = toCount(inp.value, CAP_G); saveSel(); updateTotals(); });
-    inp.addEventListener('change', () => { SEL.q[g] = toCount(inp.value, CAP_G); inp.value = SEL.q[g] ? String(SEL.q[g]) : ''; saveSel(); updateTotals(); });
+    const apply = (norm) => {
+      SEL.q[g] = toCount(inp.value, CAP_G);
+      SEL.last = g;
+      if (SEL.rows.length) { spreadToCafes(); renderSelItems(); syncQInputs(); }
+      if (norm) inp.value = SEL.q[g] ? String(SEL.q[g]) : '';
+      saveSel(); updateTotals();
+    };
+    inp.addEventListener('input', () => apply(false));
+    inp.addEventListener('change', () => apply(true));
   });
   document.getElementById('selNight').onchange = (e) => { SEL.night = e.target.checked; saveSel(); updateTotals(); };
   document.getElementById('selClear').onclick = () => {
     SEL.rows = []; SEL.cnt = {};
-    SEL.q = { std: 0, dlx: 0, prm: 0, royal: 0 }; SEL.night = false;
+    SEL.q = { std: 0, dlx: 0, prm: 0, royal: 0 }; SEL.night = false; SEL.last = '';
     saveSel();
     refreshSelMarks();
     renderSel();
   };
   document.getElementById('selCopy').onclick = () => {
-    if (!SEL.rows.length) { sqToast('문의할 카페를 먼저 체크해 주세요'); return; }
+    if (!SEL.rows.length && !gradeSum()) { sqToast('문의할 카페를 먼저 체크해 주세요'); return; }
     sqCopy(cafeQuoteText(), `선택한 ${SEL.rows.length}곳 견적을 복사했습니다. 카톡에 붙여넣으세요.`);
   };
   document.getElementById('selCart').onclick = () => {
-    if (!SEL.rows.length) { sqToast('문의할 카페를 먼저 체크해 주세요'); return; }
     const q = calcQuote();
     if (!q.N) { sqToast('등급별 건수를 먼저 입력해 주세요'); return; }
     const gl = q.gl.map(x => `${GRADE_NAME[x.g]} ${x.n}건`).join(' + ');
@@ -1590,11 +1660,11 @@ function bind() {
     for (let k = 0; k < sig.length; k++) h = (h * 31 + sig.charCodeAt(k)) | 0;
     SQ.set({
       src: 'cafe', key: 'mix:' + (h >>> 0).toString(36) + ':' + q.N + ':' + q.cafes.length,
-      name: `카페 바이럴 ${q.N}건 · ${gl} (희망 카페 ${q.cafes.length}곳)`,
+      name: `카페 바이럴 ${q.N}건 · ${gl} (${q.cafes.length ? '희망 카페 ' + q.cafes.length + '곳' : '카페 미지정'})`,
       sub: opt.length ? opt.join(' · ') : '',
       price: q.total, qty: 1
     });
-    sqToast(`견적함에 담았습니다 · 카페 바이럴 ${q.N}건 (희망 카페 ${q.cafes.length}곳)`);
+    sqToast(`견적함에 담았습니다 · 카페 바이럴 ${q.N}건 (${q.cafes.length ? '희망 카페 ' + q.cafes.length + '곳' : '카페 미지정'})`);
   };
 
   bindClientLink();

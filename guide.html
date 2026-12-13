@@ -1478,10 +1478,11 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   $('#fbReset').addEventListener('click',function(){form.reset();$('#fbName').value=$('#fbKw').value=$('#fbReq').value='';renderStatic();renderSpec();update();});
 
   /* ---------- 주소로 바로 열기 (?product= · #앵커) ---------- */
-  var KEY2PROD={cafe:'cafe',trial:'blog',rank:'rank',press:'press',hotdeal:'hotdeal',sns:'sns'};
+  var KEY2PROD={cafe:'cafe','cafe-sns':'sns',trial:'blog',rank:'rank',press:'press',hotdeal:'hotdeal',sns:'sns'};
   var PROD2SEC={cafe:'cafe',blog:'blog',rank:'rank',press:'press',hotdeal:'hotdeal',sns:'cafe-sns'};
   var ALIAS={
-    cafe:['cafe','카페','카페바이럴','네이버카페','cafe-viral','cafeviral','cafe-sns','cafesns','카페sns'],
+    cafe:['cafe','카페','카페바이럴','네이버카페','cafe-viral','cafeviral'],
+    'cafe-sns':['cafe-sns','cafesns','카페sns','카페sns확산','카페sns확산형','sns확산','sns확산형','snsexpand'],
     trial:['trial','blog','체험단','기자단','블로그체험단','블로그체험단기자단','블로그체험단·기자단','experience','review','reporter'],
     rank:['rank','상위노출','블로그배포','블로그상위노출','blogrank','blog-rank','blogdist','blog-dist','seo','ranking'],
     press:['press','언론','언론pr','pr','보도자료','news'],
@@ -1508,15 +1509,16 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     if(pk){
       var p=KEY2PROD[pk];apply(p);
       var tgt=h&&h!=='builder'&&!/^(?:product|p)=/.test(h)&&document.getElementById(h);
-      (tgt||document.getElementById('builder')).scrollIntoView({block:'start'});
-      var again=function(){(tgt||document.getElementById('builder')).scrollIntoView({block:'start'});};
+      var dest=tgt||(pk==='cafe-sns'?document.getElementById('cafe-sns'):document.getElementById('builder'));
+      dest.scrollIntoView({block:'start'});
+      var again=function(){dest.scrollIntoView({block:'start'});};
       window.addEventListener('load',function(){setTimeout(again,60);});
     }else if(hp){apply(hp);}
   }
   route(true);
   window.addEventListener('hashchange',function(){
     var m=/^(?:product|p)=(.+)$/.exec(hashId());
-    if(m){var k=normKey(m[1]);if(k){apply(KEY2PROD[k]);goBuilder();}return;}
+    if(m){var k=normKey(m[1]);if(k){apply(KEY2PROD[k]);if(k==='cafe-sns'){var cs=document.getElementById('cafe-sns');if(cs)cs.scrollIntoView({block:'start'});}else goBuilder();}return;}
     route(false);
   });
 })();
