@@ -71,9 +71,9 @@
   document.body.classList.add('p-' + file);
   var KAKAO = file === 'sns-products' ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';
   var COPY = {
-    'index': ['어떤 채널부터 할지\n정해 드립니다.', '업종과 예산을 적어 주세요.\n맞는 채널을 골라 보내 드립니다.'],
-    'press': ['업종에 맞는 매체를\n골라 드립니다.', '업종과 예산을 적어 주세요.\n매체와 단가를 정리해 보내 드립니다.'],
-    'cafe': ['업종·지역에 맞는\n카페를 골라 드립니다.', '업종과 지역을 알려 주세요.\n진행할 카페 목록을 정리해 보내 드립니다.']
+    'index': ['어떤 채널부터 할지\n같이 정해요.', '업종과 예산만 적어 주세요.'],
+    'press': ['업종에 맞는 매체부터\n먼저 추려요.', '업종과 예산만 적어 주세요.'],
+    'cafe': ['어느 카페에 올려야 할지 모르겠으면\n업종·지역만 보내 주세요.', '카톡에 한 줄이면 돼요.']
   };
   var c = COPY[file];
   /* 대행사 제안서(type=4)는 무료 샘플 대신 전화·카톡 직통 */
@@ -92,7 +92,7 @@
   end.innerHTML = '<p class="spcta-k">FREE PLAN</p><h2>' + c[0].replace('\n', '<br>') + '</h2>'
     + '<p class="spcta-s">' + c[1] + '</p>'
     + '<div class="spcta-btns">' + a(TALLY, /proposal/.test(location.pathname) ? '30초 신청' : '무료 기획안 받기', 'p') + a(KAKAO, '카톡으로 물어보기') + '</div>'
-    + '<p class="spcta-n">작성 1분 · 기획안 비용 없음 · 진행 여부는 받아 보신 뒤 정하시면 됩니다</p>';
+    + '<p class="spcta-n">작성 1분 · 기획안 비용 없음 · 진행은 받아 보고 정하세요</p>';
   var foot = document.querySelector('footer');
   if (foot && foot.parentNode) foot.parentNode.insertBefore(end, foot);
   else document.body.appendChild(end);
