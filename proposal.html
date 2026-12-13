@@ -289,9 +289,11 @@
     .cross{grid-template-columns:1fr}
     .catgrid{grid-template-columns:1fr}
     .route li{grid-template-columns:2.1em minmax(0,1fr);gap:9px}
-    .tbl{font-size:12px}
-    .tbl th,.tbl td{padding:9px 8px}
-    .tbl td:last-child{padding-right:10px}
+    .tbl{table-layout:fixed;width:100%;font-size:12px}
+    .tbl th,.tbl td{padding:9px 7px}
+    .tbl th:first-child,.tbl td:first-child{width:34%}
+    .tbl th:nth-child(2),.tbl td:nth-child(2){width:38%}
+    .tbl th:last-child,.tbl td:last-child{width:28%;padding-right:9px}
     .cta-act a{min-height:48px}
     .jump a{min-height:38px;padding:0 12px;font-size:12px}
     .ladder .row{grid-template-columns:6.6em minmax(0,1fr);gap:10px}
