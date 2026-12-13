@@ -1472,9 +1472,12 @@ fetch('./cafe_data.json?t=' + Date.now())
     var raw = a.getAttribute('href') || '';
     if (raw.indexOf('client=1') > -1) return;
     var hash = raw.indexOf('#') > -1 ? raw.slice(raw.indexOf('#')) : '';
-    var path = raw.split('#')[0].split('?')[0];
+    var base = raw.split('#')[0];
+    var qm = base.indexOf('?');
+    var path = qm > -1 ? base.slice(0, qm) : base;
+    var query = qm > -1 ? base.slice(qm + 1) : '';
     if (!PAGE.test(path)) return;
-    a.setAttribute('href', path + '?client=1' + hash);
+    a.setAttribute('href', path + '?' + (query ? query + '&' : '') + 'client=1' + hash);
   }
   function run() { Array.prototype.forEach.call(document.querySelectorAll('a[href]'), patch); }
   run();
