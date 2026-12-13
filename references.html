@@ -328,6 +328,7 @@
       <button class="tab" role="tab" data-tab="hotdeal" aria-selected="false">🔥 핫딜 <b id="cHot">124</b></button>
       <button class="tab" role="tab" data-tab="thread" aria-selected="false">🧵 스레드 <b id="cThread">15</b></button>
       <button class="tab" role="tab" data-tab="insta" aria-selected="false">📸 인스타그램 <b id="cInsta">8</b></button>
+      <button class="tab" role="tab" data-tab="blog" aria-selected="false">📰 블로그·언론 <b id="cBlog">4</b></button>
     </div>
     <div class="srow">
       <label class="search" for="q">
@@ -408,7 +409,8 @@ const SECTIONS = {
   cafe:    {title:'카페 진행 레퍼런스', unit:'건', indCol:'업종', nameCol:'브랜드 / 카페', note:'카페 진행 건은 실제 발행 링크 기준입니다. 24시간 내 삭제된 글은 1회 무상 A/S로 재발행합니다.', type:true},
   hotdeal: {title:'핫딜 레퍼런스', unit:'건', indCol:'업종', nameCol:'브랜드 / 품목', note:'핫딜형은 특가·구매 전환 목적의 글입니다. 최소 10건부터 진행합니다.', type:true},
   thread:  {title:'스레드 레퍼런스', unit:'건', indCol:'구분', nameCol:'레퍼런스 예시', note:'스레드는 팔로워 등급 없이 콘텐츠 기준으로 진행합니다. 조회수·노출은 보장하지 않습니다.', type:false},
-  insta:   {title:'인스타그램 콘텐츠 레퍼런스', unit:'건', indCol:'형식', nameCol:'콘텐츠', note:'직접 만든 카드뉴스와 릴스입니다. 누르면 인스타 원문이 열립니다.', type:false}
+  insta:   {title:'인스타그램 콘텐츠 레퍼런스', unit:'건', indCol:'형식', nameCol:'콘텐츠', note:'직영 지면 게시물과 직접 만든 카드뉴스·릴스입니다. 누르면 인스타 원문이 열립니다.', type:false},
+  blog:    {title:'블로그·언론 PR 레퍼런스', unit:'건', indCol:'구분', nameCol:'레퍼런스', note:'실제 게시된 블로그 글과 송출 기사입니다. 누르면 원문이 열립니다.', type:false}
 };
 
 const $ = s => document.querySelector(s);
@@ -422,7 +424,7 @@ function mark(t, q) {
 
 const state = {tab: 'cafe', ind: -1, q: '', type: ''};
 /* ?tab=cafe|hotdeal|thread — 링크로 바로 해당 탭 열기 */
-const TAB_ALIASES = {cafe: 'cafe', hotdeal: 'hotdeal', hot: 'hotdeal', thread: 'thread', threads: 'thread', insta: 'insta', instagram: 'insta'};
+const TAB_ALIASES = {cafe: 'cafe', hotdeal: 'hotdeal', hot: 'hotdeal', thread: 'thread', threads: 'thread', insta: 'insta', instagram: 'insta', blog: 'blog', press: 'blog'};
 const START_TAB = TAB_ALIASES[(new URLSearchParams(location.search).get('tab') || '').toLowerCase()];
 if (START_TAB) state.tab = START_TAB;
 /* ?type=정보형|질문형|후기형 · ?group=병의원 — 상품 상세에서 특정 레퍼런스로 바로 연결 */
@@ -447,6 +449,7 @@ $('#cCafe').textContent = totals.cafe;
 $('#cHot').textContent = totals.hotdeal;
 $('#cThread').textContent = totals.thread;
 $('#cInsta').textContent = totals.insta;
+$('#cBlog').textContent = totals.blog;
 $('#stCafe').textContent = totals.cafe;
 $('#stHot').textContent = totals.hotdeal;
 
@@ -482,7 +485,7 @@ function render() {
   });
 
   $('#listTitle').textContent = S.title;
-  $('#listSub').textContent = `${DATA[state.tab].length}개 ${state.tab === 'thread' ? '구분' : state.tab === 'insta' ? '형식' : '업종'} · ${all.length}건`
+  $('#listSub').textContent = `${DATA[state.tab].length}개 ${state.tab === 'thread' ? '구분' : state.tab === 'insta' ? '형식' : state.tab === 'blog' ? '구분' : '업종'} · ${all.length}건`
     + (state.type ? ` · ${state.type} 발행 ${rows.length}건` : '');
   $('#shown').textContent = rows.length;
   $('#typebar').hidden = !state.type;

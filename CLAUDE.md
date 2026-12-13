@@ -30,7 +30,7 @@
      현재: `index|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal`
    - 새 페이지를 만들면 이 정규식을 **모든 페이지에서** 같이 고친다.
 4. **`_unified_index.html`은 절대 건드리지 않는다** (과거 통합 시안 백업, 링크 연결 금지).
-5. **옛 구글시트·구글문서·노션 링크를 새로 넣지 않는다** (예외 하나: `proposal.html` 카페·핫딜 토글의 채널리스트 시트 2개, gid `1122795651`·`1326315769`, 2026-12-13 대표 지시)
+5. **옛 구글시트·구글문서·노션 링크를 새로 넣지 않는다**
    - 하위 자료는 이미 `guide.html` / `references-extra.html` / `package-hotdeal.html` / 기존 6종 페이지로 전환되어 있다. (`README.md`의 매핑표 참고)
    - 예외: 원본 노션은 내부 관리용으로만 존재하며 페이지에 링크하지 않는다.
 
@@ -148,7 +148,7 @@
 ### 그 외
 - `data.json`: `cafe_hotdeal` 49 / `comm_hotdeal` 81 / `comm_general` 39 (합 169채널)
 - `press_data.json`: `cats` 11 / `rows` 261
-- `references_data.json`: `cafe` 356 · `hotdeal` 124 · `thread` 15 · `insta` 8. 새 건은 `tools/merge_references.py`로 **덧붙이기만** 한다.
+- `references_data.json`: `cafe` 356 · `hotdeal` 124 · `thread` 15 · `insta` 16 · `blog` 4(원본 시트 없음, 자동 동기화 대상 아님). 새 건은 `tools/merge_references.py`로 **덧붙이기만** 한다.
 - **시트 자동 반영**: `.github/workflows/sync-sheets.yml`(매일 12:00 KST + 수동)이 `tools/sync_sheets.py`를 실행한다. `tools/sheet_snapshot.json`과 비교해 시트에서 바뀐 칸만 반영하므로 웹에서 손으로 고친 값은 남는다.
 - **시트 수정 즉시 실행**: 두 시트의 installable `onEdit` 트리거(Apps Script 독립형 「강한사람들 단가표 자동 동기화」, 코드는 `apps_script_Code.gs`)가 90초 디바운스 뒤 `sync-sheets.yml`을 `workflow_dispatch`로 부른다. 새 시트를 추가하거나 트리거를 다시 걸 때는 그 프로젝트에서 `setupTriggers()`를 실행한다.
 
@@ -191,7 +191,7 @@
 
 ## 8. 원천 노션·구글시트 정본 주소 (내용 대조·누락 검수용)
 
-클로드 코드에서 웹 페이지와 원본 노션·시트 내용을 1:1 대조할 때 아래 주소를 참고한다. (**고객용 웹 HTML에는 넣지 않는다. 예외는 §1-5 의 채널리스트 시트 2개뿐.**)
+클로드 코드에서 웹 페이지와 원본 노션·시트 내용을 1:1 대조할 때 아래 주소를 참고한다. (**단, 고객용 웹 HTML에는 이 링크를 직접 넣지 않는다.**)
 
 ### 강한사람들 아웃바운드 제안서 5종 & 공식 노션
 - **1번 통합 제안서**: `https://succinct-day-961.notion.site/423285bacaf4816ea4a7c4380129bac2`
@@ -240,6 +240,7 @@
   3: 3문답→지키는 3가지→5단계 토글→패키지(인스타·221만 금지). 4: 3문답→이유 3가지→실행 채널 토글→2가지 방식→단가표→인스타 안내→캡처 4장→조건→문의.
   5: 3문답+13.2만 카드→5단계→지면 표·할인→캡처·게시물 링크→확장→진행 순서.
 - 실행 채널 단계 토글(`.tg.core`)은 진한 테두리 + `핵심 실행 · 사례·리스트 보기` 배지. 촬영·인플루언서 토글에는 붙이지 않는다.
-- 8개 지면 표(`a.pg8c`)와 인스타 토글은 지면별 바로가기를 건다. 카페·핫딜 토글에는 채널리스트 2개·`cafe.html`·`references.html` 버튼을 둔다.
+- 8개 지면 표(`a.pg8c`)와 인스타 토글은 지면별 바로가기를 건다. 카페·핫딜 토글에는 `cafe.html`·`references.html` 버튼을 둔다(구글 시트는 걸지 않는다).
 - 2단계 시차 전환형·SNS 확산형 `자세히`는 실제 원고 예시로 쓴다. 수정·정보 글 예시에는 광고 표시를 넣고, "제재 없음·규칙에 안 걸림" 같은 보장은 쓰지 않는다.
 - 담당자 명함은 `assets/img/cards/`(.co.kr 교정본). type=3 은 장지선만, type=5 는 박지현만 보인다.
+- `products.html` 의 사례 버튼은 예시를 먼저 펼친 뒤 `references.html` 로 보낸다. 체험단·후기·전환 예시에는 광고(대가) 표시를 넣는다.

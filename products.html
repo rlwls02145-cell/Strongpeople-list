@@ -720,6 +720,27 @@
 </style>
 <link rel="stylesheet" href="./assets/site.css">
 <link rel="stylesheet" href="./assets/editorial.css">
+<style>
+  .exbox{margin:12px 0;border:2px solid var(--ink);border-radius:12px;padding:14px;background:var(--card);text-align:left;flex-basis:100%;width:100%;word-break:keep-all}
+  .exbox p{margin:0 0 8px;font-size:13px;line-height:1.75;white-space:pre-line}
+  .exbox b{display:block;font-size:12px}
+  .exbox .exbox-t{font-weight:800;font-size:13.5px}
+  .exbox .exbox-n{color:var(--ink-3);font-size:12px;margin-bottom:0}
+  .exbox .exbox-go{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;text-decoration:underline}
+  .proofband{margin-top:44px}
+  @media (max-width:760px){.proofband{padding:0 16px}}
+  .proofband h3{font-size:19px;margin:0 0 12px}
+  .pf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .pf-grid figure{margin:0}
+  .pf-grid img{display:block;width:100%;height:220px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:10px}
+  .pf-grid figcaption{font-size:11.5px;color:var(--ink-3);margin-top:5px;line-height:1.5}
+  .pf-n{font-size:12.5px;color:var(--ink-2);margin-top:10px}
+  .pf-n a{text-decoration:underline}
+  .pf-cards{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+  .pf-cards a{width:min(300px,100%)}
+  .pf-cards img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+  @media (max-width:760px){.pf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main-products">본문으로 바로가기</a>
@@ -991,6 +1012,18 @@
           <a class="btn btn-ghost" href="./guide.html" target="_blank" rel="noopener">가이드 · 작성 양식 보기 ↗</a>
           <small>평일 10:00–18:00 · 1:1 전담 카카오톡 진행</small>
         </div>
+      </section>
+
+      <section class="proofband" aria-label="인사이트 실측과 담당자">
+        <h3>직접 운영 지면의 실제 인사이트</h3>
+        <div class="pf-grid">
+          <figure><a href="assets/img/insights/insight-01.png" target="_blank" rel="noopener"><img src="assets/img/insights/insight-01.png" loading="lazy" alt="인스타 게시물 인사이트 캡처. 조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)"></a><figcaption>조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)</figcaption></figure>
+          <figure><a href="assets/img/insights/insight-02.png" target="_blank" rel="noopener"><img src="assets/img/insights/insight-02.png" loading="lazy" alt="인스타 게시물 인사이트 캡처. 조회 13.2만 · 공유 4천 · 저장 679"></a><figcaption>조회 13.2만 · 공유 4천 · 저장 679</figcaption></figure>
+          <figure><a href="assets/img/insights/insight-04.png" target="_blank" rel="noopener"><img src="assets/img/insights/insight-04.png" loading="lazy" alt="인스타 게시물 인사이트 캡처. 조회 4.5만 · 저장 691 · 공유 244"></a><figcaption>조회 4.5만 · 저장 691 · 공유 244</figcaption></figure>
+          <figure><a href="assets/img/insights/insight-05.png" target="_blank" rel="noopener"><img src="assets/img/insights/insight-05.png" loading="lazy" alt="인스타 게시물 인사이트 캡처. 조회 3.9만 · 공유 1.3천 · 저장 1.8천"></a><figcaption>조회 3.9만 · 공유 1.3천 · 저장 1.8천</figcaption></figure>
+        </div>
+        <p class="pf-n">2026-11 캡처입니다. 게시 시점과 지면에 따라 수치는 달라집니다. <a href="./proposal.html?type=5&amp;client=1" target="_blank" rel="noopener">전체 캡처 10장 보기 ↗</a></p>
+        <div class="pf-cards"><a href="assets/img/cards/card-jang.jpg" target="_blank" rel="noopener"><img src="assets/img/cards/card-jang.jpg" loading="lazy" alt="강한사람들 장지선 팀장 명함"></a><a href="assets/img/cards/card-park.jpg" target="_blank" rel="noopener"><img src="assets/img/cards/card-park.jpg" loading="lazy" alt="그느드컴퍼니 박지현 팀장 명함"></a></div>
       </section>
 
       <footer class="foot">
@@ -2889,5 +2922,37 @@ onScroll();
 })();
 </script>
 <script src="./assets/cta.js" defer></script>
+<script>
+/* 사례 버튼은 바로 이동하지 않고 예시를 먼저 펼친다 */
+(function(){
+  const X = {"up_convert": ["2단계 전환형 · 원고 예시", [["1단계 · 등록하는 날 (브랜드명 0번)", "제목: 여름만 되면 선크림이 밀리는 분 계세요?\n본문: 지성이라 점심쯤이면 번들거리고 화장이 밀려요. 다들 뭘 확인하고 고르시나요?"], ["2단계 · 7·10·14일 중 정한 날 수정", "본문에 덧붙임: [광고] ○○ 업체 안내입니다. 지성 피부용 ○○ 선크림은 번들거림을 덜도록 만든 제품입니다. 검색어는 \"지성 선크림\"입니다."]], "수정 글에는 광고 표시를 붙입니다. 카페 규칙에 따라 노출이 달라질 수 있습니다."], "up_sns": ["SNS 확산형 · 진행 예시 1건", [["① 카드뉴스 1세트 제작", "\"여름 지성 피부, 선크림 고를 때 보는 3가지\" 6장"], ["② 인스타 지면 (선택)", "고르신 지면에 올립니다. 페이지 금액은 따로 더해집니다."], ["③ 카페 게시", "같은 3가지를 카페 말투 글로 다시 쓰고 맞춤 이미지를 붙입니다. 광고 표시를 함께 넣습니다."]], "인스타에서 본 사람이 검색하면 같은 내용의 글을 다시 만납니다."], "up_info": ["정보공유형 · 예시 2줄", [["체크리스트형", "[광고] 지성 선크림 고르기 전 확인할 4가지: 백탁, 눈시림, 밀림, 덧바름"], ["성분 비교형", "[광고] 무기자차와 유기자차, 지성 피부는 성분표에서 무엇을 볼까"]], "후기 톤을 빼고 정보를 정리하는 말투로 씁니다."], "q": ["질문형 원고 예시", [["본문", "지성 피부인데 오후만 되면 화장이 밀려요. 선크림 고를 때 뭐부터 보시나요?"], ["댓글", "[광고] ○○ 업체입니다. 번들거림이 고민이면 ○○ 선크림의 성분표를 먼저 확인해 보세요."]], "질문 글에 댓글로 브랜드를 안내합니다. 광고 표시를 함께 넣습니다."], "review": ["후기형 원고 방향", [["도입", "고민(고르기 어려움, 가격 부담)에서 시작"], ["전개", "제품을 알게 된 계기와 실제 사용감"], ["마무리", "구체적 이유 2~3개, 대가를 받은 글은 그 사실을 표시"]], "실제로 써 본 내용만 씁니다."], "hot": ["핫딜 제목 예시", [["뷰티·리빙", "[자사몰] 1통당 4,900원대(2개 세트 9,900원·무료배송) 고보습 핸드크림 특가"], ["식품·공구", "[자사몰] 1팩당 3,400원대(500g 4팩 13,900원·무료배송) 한입 돼지국밥 특가"]], "가격·구성·배송비를 첫 줄에 적습니다."], "thread": ["스레드 진행 방식", [["구성", "게시 1건 + 댓글 1개"], ["기준", "조회수·노출은 보장하지 않습니다."]], "실제 게시글은 전체 사례에서 확인하실 수 있습니다."], "all": ["진행 사례 안내", [["카페", "질문형·후기형·정보형 실제 발행 링크"], ["핫딜", "업종별 특가 게시글"]], "링크는 카페 정책·작성자 사정으로 만료될 수 있습니다."]};
+  const e = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function box(k, href){
+    const d = X[k], el = document.createElement('div'); el.className = 'exbox';
+    el.innerHTML = '<p class="exbox-t">' + e(d[0]) + '</p>' + d[1].map(r => '<p><b>' + e(r[0]) + '</b>' + e(r[1]) + '</p>').join('') +
+      '<p class="exbox-n">' + e(d[2]) + '</p>' + (href ? '<a class="exbox-go" href="' + e(href) + '" target="_blank" rel="noopener">실제 진행 사례 전체 보기 ↗</a>' : '');
+    return el;
+  }
+  const kind = u => { const q = decodeURIComponent(u);
+    return /type=질문형/.test(q) ? 'q' : /type=정보형/.test(q) ? 'up_info' : /type=후기형/.test(q) ? 'review' : /tab=hotdeal/.test(q) ? 'hot' : /tab=thread/.test(q) ? 'thread' : 'all'; };
+  document.addEventListener('click', ev => {
+    const a = ev.target.closest && ev.target.closest('a[href*="references.html"]');
+    if (!a || a.classList.contains('exbox-go') || a.closest('nav, footer')) return;
+    ev.preventDefault(); ev.stopPropagation();
+    const next = a.nextElementSibling;
+    if (next && next.classList.contains('exbox')) { next.remove(); a.setAttribute('aria-expanded', 'false'); return; }
+    a.insertAdjacentElement('afterend', box(kind(a.getAttribute('href')), a.getAttribute('href')));
+    a.setAttribute('aria-expanded', 'true');
+  }, true);
+  /* 상품 상세를 열면 해당 원고 예시를 설명 바로 아래에 붙인다 */
+  const title = document.getElementById('sheetTitle'), lead = document.getElementById('sheetLead');
+  const NAME = {'2단계 전환형 카페바이럴':'up_convert','정보공유형 카페바이럴':'up_info','SNS 확산형 카페바이럴':'up_sns'};
+  new MutationObserver(() => {
+    const old = document.getElementById('sheetEx'); if (old) old.remove();
+    const k = NAME[title.textContent.trim()]; if (!k) return;
+    const b = box(k); b.id = 'sheetEx'; lead.insertAdjacentElement('afterend', b);
+  }).observe(title, {childList:true});
+})();
+</script>
 </body>
 </html>

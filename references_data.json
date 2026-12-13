@@ -3088,6 +3088,59 @@
  ],
  "insta": [
   {
+   "label": "📌 직영 8개 지면",
+   "rows": [
+    {
+     "n": "일상의 모든것",
+     "k": "@daily.all_",
+     "t": "",
+     "u": "https://www.instagram.com/p/DTSSmg4lbe_/"
+    },
+    {
+     "n": "남녀생활백서",
+     "k": "@menwgirl",
+     "t": "",
+     "u": "https://www.instagram.com/reel/DcSpRFqjlJ8/"
+    },
+    {
+     "n": "여행, 여기서 행복할 것",
+     "k": "@travel_behappyhere",
+     "t": "",
+     "u": "https://www.instagram.com/travel_behappyhere/p/Df6YxOclGcF/"
+    },
+    {
+     "n": "이슈포인트",
+     "k": "@issue__point",
+     "t": "",
+     "u": "https://www.instagram.com/p/Dcx6xgyifZS/"
+    },
+    {
+     "n": "오늘밥뭐먹을래",
+     "k": "@5neul.bab",
+     "t": "",
+     "u": "https://www.instagram.com/5neul.bab/p/Df6mfPwgf5D/"
+    },
+    {
+     "n": "일상기록",
+     "k": "@rest_behappyhere",
+     "t": "",
+     "u": "https://www.instagram.com/rest_behappyhere/p/DfO1CWtFCqy/"
+    },
+    {
+     "n": "꽃분이",
+     "k": "@kkotbun_beauty",
+     "t": "",
+     "u": "https://www.instagram.com/p/DcNLBZhDdoE/"
+    },
+    {
+     "n": "먹을까",
+     "k": "@meogeulkka",
+     "t": "",
+     "u": "https://www.instagram.com/meogeulkka/p/Df3fZAYGkPq/"
+    }
+   ]
+  },
+  {
    "label": "🖼️ 카드뉴스",
    "rows": [
     {
@@ -3142,6 +3195,42 @@
      "k": "브랜딩·스토리형",
      "t": "",
      "u": "https://www.instagram.com/reel/DGh1YcKMuQh/"
+    }
+   ]
+  }
+ ],
+ "blog": [
+  {
+   "label": "✍️ 네이버 블로그",
+   "rows": [
+    {
+     "n": "리빙 블로그 글",
+     "k": "",
+     "t": "",
+     "u": "https://m.blog.naver.com/cr987d6z/223896784396"
+    },
+    {
+     "n": "홈트·다이어트 블로그 글",
+     "k": "",
+     "t": "",
+     "u": "https://m.blog.naver.com/rwverlyc/223889557720"
+    },
+    {
+     "n": "생활가전 블로그 글",
+     "k": "",
+     "t": "",
+     "u": "https://m.blog.naver.com/z11v2fe6/223889418536"
+    }
+   ]
+  },
+  {
+   "label": "📰 언론 PR",
+   "rows": [
+    {
+     "n": "시선뉴스 기사",
+     "k": "언론 송출",
+     "t": "",
+     "u": "https://www.sisunnews.co.kr/news/articleView.html?idxno=224797"
     }
    ]
   }
