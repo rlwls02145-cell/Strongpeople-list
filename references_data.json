@@ -3091,26 +3091,26 @@
    "label": "🖼️ 카드뉴스",
    "rows": [
     {
-     "n": "카드뉴스 사례 1",
-     "k": "카드뉴스",
+     "n": "스탠다드 카드뉴스 ①",
+     "k": "제품 단독 촬영",
      "t": "",
      "u": "https://www.instagram.com/p/DH-hiw9NGpq/"
     },
     {
-     "n": "스탠다드 카드뉴스 예시",
-     "k": "카드뉴스",
+     "n": "스탠다드 카드뉴스 ②",
+     "k": "제품 단독 촬영",
      "t": "",
      "u": "https://www.instagram.com/p/DIIODDZsqu-/"
     },
     {
-     "n": "디럭스 카드뉴스 예시",
-     "k": "카드뉴스",
+     "n": "디럭스 카드뉴스 ①",
+     "k": "소품 연출",
      "t": "",
      "u": "https://www.instagram.com/p/DNm6BpoJLS-/"
     },
     {
-     "n": "카드뉴스 사례 4",
-     "k": "카드뉴스",
+     "n": "디럭스 카드뉴스 ②",
+     "k": "소품 연출",
      "t": "",
      "u": "https://www.instagram.com/p/DNz_xgu1AtF/"
     }
@@ -3120,28 +3120,28 @@
    "label": "🎬 릴스",
    "rows": [
     {
-     "n": "프리미엄 릴스 예시",
-     "k": "릴스",
+     "n": "스탠다드 릴스 ①",
+     "k": "제품 단독 촬영",
      "t": "",
-     "u": "https://www.instagram.com/reel/DGckd2pJxZ0/"
+     "u": "https://www.instagram.com/reel/DNZmomiPoO0/"
     },
     {
-     "n": "릴스 사례 2",
-     "k": "릴스",
-     "t": "",
-     "u": "https://www.instagram.com/reel/DGh1YcKMuQh/"
-    },
-    {
-     "n": "릴스 사례 3",
-     "k": "릴스",
+     "n": "스탠다드 릴스 ②",
+     "k": "제품 단독 촬영",
      "t": "",
      "u": "https://www.instagram.com/reel/DJ33uPsorvD/"
     },
     {
-     "n": "스탠다드 릴스 예시",
-     "k": "릴스",
+     "n": "프리미엄 릴스 ①",
+     "k": "브랜딩·스토리형",
      "t": "",
-     "u": "https://www.instagram.com/reel/DNZmomiPoO0/"
+     "u": "https://www.instagram.com/reel/DGckd2pJxZ0/"
+    },
+    {
+     "n": "프리미엄 릴스 ②",
+     "k": "브랜딩·스토리형",
+     "t": "",
+     "u": "https://www.instagram.com/reel/DGh1YcKMuQh/"
     }
    ]
   }

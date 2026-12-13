@@ -76,6 +76,7 @@
 ## 4. 데이터와 갱신
 
 - **자동 반영**: GitHub Actions `sync-sheets`(매일 12:00 KST, Actions 탭에서 수동 실행 가능). 시트에서 바뀐 칸만 웹에 옮긴다.
+- **인스타 팔로워**: 같은 워크플로가 `followers.json`을 갱신. 저장소 Settings → Secrets에 `IG_ACCESS_TOKEN`, `IG_USER_ID`를 넣어야 동작(없으면 건너뜀).
 - **레퍼런스**: `references_data.json` (자동 동기화 대상 아님, 새 건은 덧붙이기만).
 
 | 파일 | 쓰는 페이지 | 갱신 방법 |

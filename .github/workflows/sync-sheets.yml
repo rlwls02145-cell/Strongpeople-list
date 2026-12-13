@@ -24,11 +24,17 @@ jobs:
           python-version: '3.12'
       - name: 시트 읽어 반영
         run: python tools/sync_sheets.py
+      - name: 인스타 팔로워 반영 (공식 API, 실패하면 기존 숫자 유지)
+        continue-on-error: true
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: python tools/update_followers.py
       - name: 바뀐 것만 커밋
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add data.json press_data.json cafe_data.json tools/sheet_snapshot.json
+          git add data.json press_data.json cafe_data.json tools/sheet_snapshot.json followers.json
           git diff --cached --quiet && { echo "변경 없음"; exit 0; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

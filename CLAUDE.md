@@ -109,6 +109,9 @@
 - **카페 표기**: 3,076곳 전체를 기본 노출하고 `바로 발행` / `요청 시 진입`으로 나눈다. 새싹 배지·필터는 쓰지 않는다.
 - **상품 상세 바로 열기**: `products.html#v=상품id` (예: `#v=up_convert`).
 
+- **인스타 팔로워**: `followers.json`이 화면 값보다 우선한다(`sns-products.html`). `tools/update_followers.py`가 `sync-sheets` 워크플로에서 **인스타 공식 API**로만 갱신한다(프로필 화면 긁기 금지). Secrets `IG_ACCESS_TOKEN`·`IG_USER_ID`가 없거나 조회에 실패하면 기존 숫자를 유지한다. 계정 링크가 없는 채널(잇츠 23곳)은 갱신 대상이 아니다. 채널을 새로 넣으면 `followers.json`에도 추가한다.
+- **맨 위로(↑) 버튼**은 `cta.js`가 9개 페이지에 붙인다.
+
 ### 3-1. 하위 링크 매핑 (products.html → 웹)
 
 | 원본 | 연결 |

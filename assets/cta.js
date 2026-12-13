@@ -138,3 +138,44 @@
   addEventListener('resize', queue);
   document.addEventListener('click', function () { setTimeout(queue, 60); });
 })();
+
+/* 맨 위로(↑): 9개 페이지 공통. 아래에 붙은 상담 버튼·견적함 바가 있으면 그 위에 올라선다. */
+(function () {
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'sptop';
+  b.setAttribute('aria-label', '맨 위로');
+  b.textContent = '↑';
+  document.body.appendChild(b);
+  b.addEventListener('click', function () {
+    var root = document.documentElement, prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = prev;
+  });
+  function place() {
+    queued = false;
+    b.classList.toggle('on', scrollY > 600);
+    var base = 16;
+    [].forEach.call(document.querySelectorAll('.spfab:not(.off), .mob-cta, .pickbar, .dock, .cartbar, .quote-bar, #selBar, #cartBar'), function (e) {
+      var st = getComputedStyle(e), r = e.getBoundingClientRect();
+      if (st.position !== 'fixed' || st.display === 'none' || st.visibility === 'hidden' || +st.opacity === 0) return;
+      if (r.height && r.right > innerWidth - 64 && r.top < innerHeight && r.bottom > innerHeight - 140) base = Math.max(base, innerHeight - r.top + 10);
+    });
+    // 이름을 모르는 바닥 바도 비켜 간다.
+    [].forEach.call(document.elementsFromPoint(innerWidth - 36, innerHeight - base - 4), function (e) {
+      for (; e && e !== document.body && e !== document.documentElement && e !== b; e = e.parentElement) {
+        var st = getComputedStyle(e), r = e.getBoundingClientRect();
+        if (st.position === 'fixed' && r.height < 200) { base = Math.max(base, innerHeight - r.top + 10); break; }
+      }
+    });
+    b.style.bottom = base + 'px';
+  }
+  var queued = false;
+  function queue() { if (!queued) { queued = true; setTimeout(place, 80); } }
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  addEventListener('transitionend', queue);
+  document.addEventListener('click', function () { setTimeout(queue, 300); });
+  place();
+})();
