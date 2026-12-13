@@ -641,7 +641,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
 
 /* 고객용 링크(?client=1) 전파 */
 (function(){
-  const PAGE = /^(?:\.\/)?(?:index|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal)\.html$/;
+  const PAGE = /^(?:\.\/)?(?:index|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal)\.html$/;
   if (new URLSearchParams(location.search).get('client') !== '1') return;
   document.documentElement.classList.add('client');
   function patch(a){

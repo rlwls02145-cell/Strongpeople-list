@@ -27,7 +27,7 @@
 3. **고객용 모드(`?client=1`)를 깨지 않는다**
    - `?client=1`이면 `html.client` 클래스가 붙고 배지가 보이며, 페이지 안의 내부 링크에 `client=1`이 자동 전파된다.
    - 각 페이지 하단 스크립트의 `PAGE` 정규식에 **모든 페이지 파일명**이 들어 있어야 한다.
-     현재: `index|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal`
+     현재: `index|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal`
    - 새 페이지를 만들면 이 정규식을 **모든 페이지에서** 같이 고친다.
 4. **`_unified_index.html`은 절대 건드리지 않는다** (과거 통합 시안 백업, 링크 연결 금지).
 5. **옛 구글시트·구글문서·노션 링크를 새로 넣지 않는다**
@@ -91,6 +91,7 @@
 | `guide.html` | 가이드·양식·예시 | `#cafe` `#cafe-sns` `#rank` `#blog` `#press` `#copy` `#report` `#hotdeal` `#danggeun` `#proposal` |
 | `references-extra.html` | 상위노출·블로그·언론 레퍼런스 | `?tab=blogdist|press|jisin|blogrank|danggeun` |
 | `package-hotdeal.html` | 핫딜 패키지 안내 | 리뷰 작업 + 사전 배포, 서비스 조건, 진행 조건 |
+| `proposal.html` | 아웃바운드 맞춤 제안서 5종 | `?type=1` 통합 · `2` 핫딜 특가 · `3` 병의원 · `4` 대행사 · `5` 인스타·SNS(기본 `1`). 유형 전환은 `?preview=1`일 때만 노출 |
 
 ### 3-0. 공통 자산 (`assets/`)
 
