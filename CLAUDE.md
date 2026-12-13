@@ -86,7 +86,7 @@
 | `index.html` | 핫딜·커뮤니티 단가표 | PC 3단 독립 스크롤(카페 핫딜/커뮤니티 핫딜/일반배포), 등급명 없이 **금액 배지 + 금액 버튼 필터**, `data.json` 사용 |
 | `press.html` | 언론사 매체 단가표 | 11개 업종 탭, 원고 작성 요청 토글(+20,000원), 261개 매체, `press_data.json` 사용 |
 | `cafe.html` | 카페 총정리 리스트 | **PC/모바일 레이아웃 분리**, **36개 제한·더 보기 없음(전체 청크 렌더)**, **업종 11탭 + VIP/VVIP/핫딜 탭(업종과 중복 노출)**, `?tab=vip` · `?tab=vvip` · `?tab=cat-N` 지원, `cafe_data.json` 사용 |
-| `sns-products.html` | SNS 상품 안내 | 파워페이지 8종 · 188개 채널 탐색기 · SNS 상품 13종 |
+| `sns-products.html` | SNS 상품 안내 | 파워페이지 8종 · 188개 채널 탐색기 · SNS 상품 13종. 카드 바깥에 대표 레퍼런스 칩(`p.refs` 중 인스타·스레드·캡처·레퍼런스)을 직접 노출하고, `#refglance`에 `references_data.json`의 insta·thread와 인사이트 캡처를 클릭 없이 펼친다 |
 | `references.html` | 대표 레퍼런스 | 카페 356 / 핫딜 124 / 스레드 15, `?tab=cafe|hotdeal|thread`, `?type=정보형|질문형|후기형`, `?group=병의원` |
 | `guide.html` | 가이드·양식·예시 | `#cafe` `#cafe-sns` `#rank` `#blog` `#press` `#copy` `#report` `#hotdeal` `#danggeun` `#proposal` |
 | `references-extra.html` | 상위노출·블로그·언론 레퍼런스 | `?tab=blogdist|press|jisin|blogrank|danggeun` |
@@ -148,9 +148,9 @@
 ### 그 외
 - `data.json`: `cafe_hotdeal` 49 / `comm_hotdeal` 81 / `comm_general` 39 (합 169채널)
 - `press_data.json`: `cats` 11 / `rows` 261
-- `references_data.json`: `cafe` 356 · `hotdeal` 124 · `thread` 15 · `insta` 16 · `blog` 4(원본 시트 없음, 자동 동기화 대상 아님). 새 건은 `tools/merge_references.py`로 **덧붙이기만** 한다.
+- `references_data.json`: `cafe` 356 · `hotdeal` 124 · `thread` 15 · `insta` 16 · `blog` 4(원본 시트 없음, 자동 동기화 대상 아님). 새 건은 `tools/merge_references.py`로 **덧붙이기만** 한다. 레퍼런스 시트(카페·핫딜·스레드·인스타 4탭, 열 A그룹·B이름·C품목·D유형·E URL)는 `tools/sync_references.py`가 같은 덧붙이기로 반영하며, 시트 ID(`REFERENCES_SHEET_ID` 저장소 Variables)가 비어 있으면 건너뛴다.
 - **시트 자동 반영**: `.github/workflows/sync-sheets.yml`(매일 12:00 KST + 수동)이 `tools/sync_sheets.py`를 실행한다. `tools/sheet_snapshot.json`과 비교해 시트에서 바뀐 칸만 반영하므로 웹에서 손으로 고친 값은 남는다.
-- **시트 수정 즉시 실행**: 두 시트의 installable `onEdit` 트리거(Apps Script 독립형 「강한사람들 단가표 자동 동기화」, 코드는 `apps_script_Code.gs`)가 90초 디바운스 뒤 `sync-sheets.yml`을 `workflow_dispatch`로 부른다. 새 시트를 추가하거나 트리거를 다시 걸 때는 그 프로젝트에서 `setupTriggers()`를 실행한다.
+- **시트 수정 즉시 실행**: 두 시트의 installable `onEdit` 트리거(Apps Script 독립형 「강한사람들 단가표 자동 동기화」, 코드는 `apps_script_Code.gs`)가 90초 디바운스 뒤 `sync-sheets.yml`을 `workflow_dispatch`로 부른다. 새 시트를 추가하거나 트리거를 다시 걸 때는 그 프로젝트에서 `setupTriggers()`를 실행한다. 레퍼런스 시트는 `apps_script_Code.gs`의 `REF_ID`에 ID를 넣은 뒤 같은 방식으로 건다.
 
 ---
 

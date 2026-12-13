@@ -576,6 +576,30 @@
   .dsteps b{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.03em;line-height:1.45}
   .dsteps p{margin-top:3px;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
 
+  /* 카드 바깥 레퍼런스 칩 · 한눈에 보기 */
+  .card-refs{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+  .card-refs .cr-k{flex:none;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--ink-3);align-self:center;margin-right:2px}
+  .rchip{display:inline-flex;align-items:center;gap:5px;max-width:100%;min-width:0;padding:5px 9px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:11.5px;line-height:1.35;color:var(--ink-2);text-decoration:none;transition:border-color .16s,color .16s}
+  .rchip:hover{border-color:var(--accent);color:var(--accent)}
+  .rchip b{flex:none;font-size:9.5px;font-weight:700;color:var(--accent)}
+  .rchip span{min-width:0;overflow-wrap:anywhere}
+  .rg{display:flex;flex-direction:column;gap:26px;margin-top:24px}
+  .rg-g h3{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:10px}
+  .rg-g h3 em{font-style:normal;font-weight:500;font-size:12px;color:var(--ink-3);margin-left:6px}
+  .rg-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .rg-item{display:flex;flex-direction:column;gap:3px;min-width:0;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink);transition:border-color .16s}
+  .rg-item:hover{border-color:var(--accent)}
+  .rg-item .t{font-size:13.5px;font-weight:650;line-height:1.4;overflow-wrap:anywhere}
+  .rg-item .s{font-size:11.5px;color:var(--ink-3);line-height:1.4;overflow-wrap:anywhere}
+  .rg-item .go{margin-top:4px;font-size:11.5px;font-weight:650;color:var(--accent)}
+  .rg-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .rg-shot{display:flex;flex-direction:column;gap:8px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink)}
+  .rg-shot img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;border-radius:8px;background:var(--paper-2)}
+  .rg-shot span{font-size:12.5px;line-height:1.45;overflow-wrap:anywhere}
+  .rg-more{font-size:12.5px;color:var(--ink-3)}
+  .rg-more a{color:var(--accent);font-weight:650}
+  @media (max-width:1100px){.rg-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:560px){.rg-list{grid-template-columns:minmax(0,1fr)}.rg-shots{grid-template-columns:minmax(0,1fr)}}
   .dreflist{display:flex;flex-direction:column;border-top:1px solid var(--line-2)}
   .dreflist li{border-bottom:1px solid var(--line-2)}
   .dreflist a{display:flex;align-items:center;gap:9px;padding:11px 2px;font-size:13px;transition:color .16s,padding .16s}
@@ -754,6 +778,7 @@
 <nav class="chapbar" id="chapbar" aria-label="챕터 이동">
   <div class="chapbar-in">
     <a href="#pp8" class="on"><b>★</b>대표 8</a>
+    <a href="#refglance"><b>R</b>레퍼런스</a>
     <a href="#goals"><b>01</b>목적별 추천</a>
     <a href="#cat-pp"><b>02</b>인스타 파워페이지</a>
     <a href="#cat-make"><b>03</b>콘텐츠 제작</a>
@@ -811,6 +836,7 @@
       <p class="toc-t">CONTENTS</p>
       <nav>
         <a class="toc-link on" href="#pp8"><b>★</b>대표 8개</a>
+        <a class="toc-link" href="#refglance"><b>R</b>레퍼런스 한눈에</a>
         <a class="toc-link" href="#goals"><b>01</b>목적별 추천</a>
         <a class="toc-link" href="#cat-pp"><b>02</b>파워페이지</a>
         <a class="toc-link" href="#cat-make"><b>03</b>콘텐츠 제작</a>
@@ -916,6 +942,17 @@
           <button class="pp8-all" id="pp8All" type="button">188개 채널 전체 탐색기 <span aria-hidden="true">→</span></button>
           <p class="pp8-note">대표 8개 외의 페이지도 팔로워와 단가를 보고 고르실 수 있습니다.</p>
         </div>
+      </section>
+
+
+      <!-- ── 레퍼런스 한눈에 보기 ─────────────────── -->
+      <section class="sec" id="refglance" aria-labelledby="rgTitle">
+        <div class="sec-head">
+          <p class="kicker"><b>Reference</b> <i></i></p>
+          <h2 id="rgTitle">SNS·인스타 주요 레퍼런스 한눈에 보기</h2>
+          <p class="sec-lede">직영 지면에 실제로 올라간 게시물과 인사이트 캡처입니다.<br>누르시면 원본 게시물로 이동합니다.</p>
+        </div>
+        <div class="rg" id="rgBody"></div>
       </section>
 
       <!-- ── 01 GOAL ─────────────────────────────── -->
@@ -1765,6 +1802,16 @@ renderGoal('launch', false);
 
 /* ─────────────────────────────── 카탈로그 ─────────────────────────────── */
 const catalogBody = $('#catalogBody');
+/* 카드 바깥 대표 레퍼런스 칩 — p.refs 중 실제 게시물·캡처·레퍼런스 페이지만, 없으면 만들지 않는다 */
+const CHIP_KINDS = ['인스타', '스레드', '캡처', '레퍼런스', '노션'];
+function cardRefs(p) {
+  const seen = {};
+  const chips = (p.refs || []).filter(r => CHIP_KINDS.indexOf(r[2]) > -1 && !seen[r[1]] && (seen[r[1]] = 1)).map(r => {
+    const ext = /^https?:/.test(r[1]) || /\.png$/.test(r[1]);
+    return `<a class="rchip" href="${esc(r[1])}"${ext ? ' target="_blank" rel="noopener"' : ''}><b>${esc(r[2] === '노션' ? '레퍼런스' : r[2])}</b><span>${esc(r[0])}</span></a>`;
+  }).join('');
+  return chips ? `<div class="card-refs"><span class="cr-k">대표 레퍼런스</span>${chips}</div>` : '';
+}
 catalogBody.innerHTML = CATS.map(c => {
   const items = PRODUCTS.filter(p => p.cat === c.key);
   return `
@@ -1789,6 +1836,7 @@ catalogBody.innerHTML = CATS.map(c => {
             <p class="card-tag">${p.tagline}</p>
             <p class="card-lead">${p.lead}</p>
             <div class="card-meta">${p.meta.map(m => `<span>${m}</span>`).join('')}</div>
+            ${cardRefs(p)}
             <div class="card-more">자세히 보기 <i>→</i></div>
           </article>`).join('')}
         ${c.key === 'addon' ? `
@@ -1803,6 +1851,7 @@ catalogBody.innerHTML = CATS.map(c => {
 }).join('');
 
 catalogBody.addEventListener('click', e => {
+  if (e.target.closest('a')) return;
   const card = e.target.closest('.card');
   if (card) openSheet(card.dataset.id);
 });
@@ -1812,6 +1861,37 @@ catalogBody.addEventListener('keydown', e => {
     openSheet(e.target.dataset.id);
   }
 });
+
+/* 레퍼런스 한눈에 보기 — references_data.json(insta·thread) + 상품 refs 의 인사이트 캡처. 없는 숫자는 만들지 않는다 */
+(function () {
+  const box = $('#rgBody');
+  const shots = [], seenS = {};
+  PRODUCTS.forEach(p => (p.refs || []).forEach(r => { if (r[2] === '캡처' && !seenS[r[1]]) { seenS[r[1]] = 1; shots.push(r); } }));
+  const fol = {};
+  P8.forEach(x => { fol[x.h.toLowerCase()] = x.f; });
+  const item = (t, s, u) => `<a class="rg-item" href="${esc(u)}" target="_blank" rel="noopener"><span class="t">${esc(t)}</span>${s ? `<span class="s">${esc(s)}</span>` : ''}<span class="go">원본 보기 ↗</span></a>`;
+  function paint(d) {
+    let h = '';
+    const ins = (d && d.insta) || [], thr = (d && d.thread) || [];
+    ins.forEach(g => {
+      const rows = g.rows.map(r => {
+        const f = fol[String(r.k || '').toLowerCase()];
+        return item(r.n, [r.k, f ? '팔로워 ' + f : ''].filter(Boolean).join(' · '), r.u);
+      }).join('');
+      h += `<div class="rg-g"><h3>인스타 · ${esc(g.label.replace(/^\S+\s/, ''))}<em>${g.rows.length}건</em></h3><div class="rg-list">${rows}</div></div>`;
+    });
+    if (shots.length) {
+      h += `<div class="rg-g"><h3>인사이트 캡처<em>${shots.length}건</em></h3><div class="rg-shots">${shots.map(r => `<a class="rg-shot" href="${esc(r[1])}" target="_blank" rel="noopener"><img src="${esc(r[1])}" alt="${esc(r[0])}" loading="lazy"><span>${esc(r[0])}</span></a>`).join('')}</div></div>`;
+    }
+    thr.forEach(g => {
+      h += `<div class="rg-g"><h3>스레드 · ${esc(g.label.replace(/^\S+\s/, ''))}<em>${g.rows.length}건</em></h3><div class="rg-list">${g.rows.map(r => item(r.n, '', r.u)).join('')}</div></div>`;
+    });
+    h += '<p class="rg-more">카페·핫딜·블로그 레퍼런스까지 모두 보려면 <a href="./references.html">발행 레퍼런스 전체</a>를 열어 주세요.</p>';
+    box.innerHTML = h;
+  }
+  paint(null);
+  fetch('./references_data.json').then(r => r.json()).then(paint).catch(() => {});
+})();
 
 /* 검색 */
 const qInput = $('#q'), qClear = $('#qClear'), qCount = $('#qCount'), qLabel = $('#qLabel');

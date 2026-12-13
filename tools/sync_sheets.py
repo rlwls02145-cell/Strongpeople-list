@@ -6,7 +6,8 @@
 - 시트에서 실제로 바뀐 칸만 웹에 반영한다.
 - 시트가 그대로인 칸은 웹 파일에 있는 값(수기 수정 포함)을 둔다.
 - 시트에서 사라진 행은 지우고, 웹에만 따로 넣은 행은 남긴다.
-references_data.json 은 건드리지 않는다. 행 수가 20% 넘게 줄면 아무것도 쓰지 않고 실패한다.
+references_data.json 은 tools/sync_references.py 가 덧붙이기만 한다(시트 ID 미설정이면 건너뜀, 기존 건 삭제·수정 없음).
+행 수가 20% 넘게 줄면 아무것도 쓰지 않고 실패한다.
 """
 import json, os, re, sys, tempfile
 
@@ -14,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
 sys.path.insert(0, HERE)
 import refresh  # noqa: E402
+import sync_references  # noqa: E402
 
 SNAP = os.path.join(HERE, 'sheet_snapshot.json')
 SECTIONS = ('cafe_hotdeal', 'comm_hotdeal', 'comm_general')
@@ -122,6 +124,9 @@ def main():
     snap = load(SNAP)
     fresh = {'press': press_new, 'cafe': cafe_new, 'price': price_new}
     if snap is None or '--snapshot' in sys.argv:
+        refs_snap = refs_sync(None, apply=False)
+        if refs_snap is not None:
+            fresh['references'] = refs_snap
         dump(SNAP, fresh)
         print('기준 스냅숏만 저장했습니다.')
         return
@@ -160,7 +165,30 @@ def main():
         dump(os.path.join(ROOT, 'cafe_data.json'), dict(cafe_out(cm, cafe_new, cur_cafe), **blocks))
         print('cafe_data.json 갱신')
 
+    refs_snap = refs_sync(snap.get('references'), apply=True)
+    if refs_snap is None:  # 미설정·실패 → 지난 기록 유지
+        refs_snap = snap.get('references')
+    if refs_snap is not None:
+        fresh['references'] = refs_snap
     dump(SNAP, fresh)
+
+
+def refs_sync(snap_refs, apply):
+    """references_data.json 덧붙이기. 실패해도 위 3종 동기화는 이미 끝났으므로 경고만 남기고 넘어간다."""
+    path = os.path.join(ROOT, 'references_data.json')
+    try:
+        data = load(path)
+        res = sync_references.run(data, snap_refs)
+        if res is None:
+            return None
+        added, urls = res
+        if apply and added:
+            sync_references.save(path, data)
+            print('references_data.json 덧붙임 %d건' % added)
+        return urls
+    except Exception as e:  # noqa: BLE001
+        print('::warning::references 동기화 건너뜀: %s' % e)
+        return None
 
 
 def dump(path, data, indent=None):

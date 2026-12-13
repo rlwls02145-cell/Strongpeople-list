@@ -1,9 +1,10 @@
 /**
- * (주)강한사람들 시트 2종 → GitHub Actions(sync-sheets) 즉시 실행 스크립트
+ * (주)강한사람들 시트 2종(+레퍼런스 시트 선택) → GitHub Actions(sync-sheets) 즉시 실행 스크립트
  *
  * 대상 시트
  *   - 강한사람들_카페리스트 : 1xXx0xDj4ri0iQXWkO5F6FxmNpOzcugdpw23aRFnbLpE
  *   - 강한사람들_언론사     : 1A3J-Kbp4Z2j4ImcpKTsHrp0Gs3JmL8BNmAENPCuzZpA
+ *   - 레퍼런스 시트(선택)   : REF_ID 에 ID 를 넣으면 같은 방식으로 감시한다. 빈 문자열이면 건너뜀
  *
  * 동작
  *   편집 → onSpreadsheetEdit(e) → 90초 뒤 예약(연속 편집은 마지막 기준 재예약)
@@ -16,6 +17,7 @@
 
 var CAFE_ID       = '1xXx0xDj4ri0iQXWkO5F6FxmNpOzcugdpw23aRFnbLpE';
 var PRESS_ID      = '1A3J-Kbp4Z2j4ImcpKTsHrp0Gs3JmL8BNmAENPCuzZpA';
+var REF_ID        = '';   // 레퍼런스 시트 ID (미설정이면 감시 대상에서 제외)
 var GH_OWNER      = 'rlwls02145-cell';
 var GH_REPO       = 'Strongpeople-list';
 var GH_WORKFLOW   = 'sync-sheets.yml';
@@ -32,7 +34,7 @@ function onSpreadsheetEdit(e) {
     if (!ss && e && e.range) ss = e.range.getSheet().getParent();
     if (!ss) return;
     var id = ss.getId();
-    if (id !== CAFE_ID && id !== PRESS_ID) return;
+    if (id !== CAFE_ID && id !== PRESS_ID && !(REF_ID && id === REF_ID)) return;
 
     var props = PropertiesService.getScriptProperties();
     var stamp = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm:ss');
@@ -109,6 +111,7 @@ function triggerSyncSheets() {
 /** 최초 1회 실행: 두 시트에 installable onEdit 트리거를 중복 없이 등록 */
 function setupTriggers() {
   var ids = [CAFE_ID, PRESS_ID];
+  if (REF_ID) ids.push(REF_ID);
 
   var existing = ScriptApp.getProjectTriggers();
   for (var i = 0; i < existing.length; i++) {

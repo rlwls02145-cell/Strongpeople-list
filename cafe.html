@@ -449,6 +449,17 @@
     .sel-top .btn-reset { padding: 5px 8px; font-size: 11px; }
     .sel-btns .btn-reset, .sel-btns .btn-copy, .sel-btns .btn-kakao { padding: 8px 8px; font-size: 11.5px; }
   }
+  .sel-list { border: 1px solid var(--line); border-radius: 9px; background: var(--surface-sub); }
+  .sel-list > summary { list-style: none; cursor: pointer; padding: 6px 10px; font-size: 12px; font-weight: 800; color: var(--accent-ink); display: flex; align-items: center; gap: 6px; }
+  .sel-list > summary::-webkit-details-marker { display: none; }
+  .sel-list > summary::after { content: '▾'; margin-left: auto; }
+  .sel-list[open] > summary::after { content: '▴'; }
+  .sel-items { list-style: none; margin: 0; padding: 4px 8px 8px; display: flex; flex-wrap: wrap; gap: 5px; max-height: 112px; overflow-y: auto; }
+  .sel-items li { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 3px 4px 3px 9px; font-size: 11.5px; }
+  .sel-items .nm { font-weight: 700; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px; }
+  .sel-items .gd { color: var(--ink-3); white-space: nowrap; }
+  .sel-items .rm { border: none; background: var(--line); color: var(--ink-2); width: 18px; height: 18px; line-height: 16px; border-radius: 50%; cursor: pointer; font-size: 12px; padding: 0; flex: none; }
+  .sel-items .rm:hover { background: var(--accent); color: #fff; }
   body.has-sel .wrap { padding-bottom: calc(var(--selh, 190px) + 20px); }
   body.has-sel .toast { bottom: calc(var(--selh, 190px) + 12px); }
 
@@ -781,6 +792,10 @@
       <span class="sel-amt" id="selAmt">₩0 <small>~ VAT 별도</small></span>
       <button class="btn-reset" id="selClear" type="button">선택 비우기</button>
     </div>
+    <details class="sel-list" id="selListBox">
+      <summary>선택한 카페 목록 <span id="selListN">0</span>곳</summary>
+      <ul class="sel-items" id="selItems"></ul>
+    </details>
     <div class="sel-cfg">
       <select class="sel" id="selGrade" aria-label="카페바이럴 등급">
         <option value="std">스탠다드 · 원고 X · 13,000원</option>
@@ -804,7 +819,7 @@
     </div>
     <div class="sel-btns">
       <button class="btn-reset" id="selCart" type="button">견적함 담기</button>
-      <button class="btn-copy" id="selCopy" type="button">선택 카페 문의 복사</button>
+      <button class="btn-copy" id="selCopy" type="button">전체 복사</button>
       <a class="btn-kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 문의</a>
     </div>
   </div>
@@ -1298,7 +1313,7 @@ function selIndexOf(i) { return SEL.rows.indexOf(i); }
 function setVisibleSel(rows, on) {
   const d = D.data;
   rows.forEach(c => {
-    const idx = d.cafes.indexOf(c);
+    const idx = IDX.get(c);
     const p = selIndexOf(idx);
     if (on && p < 0) SEL.rows.push(idx);
     if (!on && p >= 0) SEL.rows.splice(p, 1);
@@ -1307,7 +1322,7 @@ function setVisibleSel(rows, on) {
   refreshSelMarks();
   renderSel();
   const all = document.getElementById('chkAll');
-  if (all) all.checked = rows.length > 0 && rows.every(c => selIndexOf(d.cafes.indexOf(c)) >= 0);
+  if (all) all.checked = rows.length > 0 && rows.every(c => selIndexOf(IDX.get(c)) >= 0);
 }
 function toggleSel(idx, on) {
   const p = selIndexOf(idx);
@@ -1341,7 +1356,34 @@ function renderSel() {
   document.getElementById('selAmt').innerHTML = n
     ? `${Number(amt).toLocaleString('ko-KR')}원 <small>~ VAT 별도</small>`
     : `— <small>카페를 체크하세요</small>`;
+  renderSelItems();
   requestAnimationFrame(syncBarHeight);
+}
+function gradeLabel(c) { return c[13] ? 'VVIP' : (c[12] ? 'VIP' : '문의'); }
+function unitPrice() {
+  const tier = PRICE[SEL.grade] || PRICE.dlx;
+  const keys = [1, 50, 100, 200, 300].filter(k => k <= SEL.qty);
+  const k = keys.length ? Math.max.apply(null, keys) : 1;
+  return Math.round(tier[k] / k);
+}
+function renderSelItems() {
+  const d = D.data;
+  const ul = document.getElementById('selItems');
+  document.getElementById('selListN').textContent = SEL.rows.length;
+  ul.innerHTML = '';
+  if (!d) return;
+  const frag = document.createDocumentFragment();
+  SEL.rows.forEach(i => {
+    const c = d.cafes[i];
+    if (!c) return;
+    const li = document.createElement('li');
+    li.innerHTML = '<span class="nm"></span><span class="gd"></span><button type="button" class="rm" data-rm="' + i + '" aria-label="선택 해제">×</button>';
+    li.querySelector('.nm').textContent = c[0];
+    li.querySelector('.nm').title = c[0];
+    li.querySelector('.gd').textContent = gradeLabel(c);
+    frag.appendChild(li);
+  });
+  ul.appendChild(frag);
 }
 function syncBarHeight() {
   const bar = document.getElementById('selBar');
@@ -1360,7 +1402,7 @@ function cafeQuoteText() {
   const amt = cafePrice(SEL.grade, SEL.qty);
   const lines = names.map((c, i) => {
     const cats = [d.c1s[c[2]] || '', c[4] || ''].filter(Boolean).join(' · ');
-    return `${i + 1}. ${c[0]} (${cats}${cats ? ' · ' : ''}회원 ${compact(c[6])}) ${c[1] || ''}`;
+    return `${i + 1}. ${c[0]} (${cats}${cats ? ' · ' : ''}회원 ${compact(c[6])}) · 등급 ${gradeLabel(c)} · 단가 ${Number(unitPrice()).toLocaleString('ko-KR')}원/건 ${c[1] || ''}`;
   });
   return `[강한사람들 카페 바이럴 문의]\n`
     + `· 희망 카페 ${names.length}곳 · 희망 수량 ${SEL.qty}건\n`
@@ -1379,6 +1421,10 @@ function bind() {
     toggleSel(Number(cb.dataset.i), cb.checked);
   };
   document.getElementById('listBody').addEventListener('change', onChk);
+  document.getElementById('selItems').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-rm]');
+    if (b) toggleSel(Number(b.dataset.rm), false);
+  });
 
   const search = document.getElementById('searchInput');
   const clearBtn = document.getElementById('clearSearch');
