@@ -66,7 +66,7 @@
 })();
 
 (function () {
-  var TALLY = 'https://tally.so/r/GezMLZ';
+  var TALLY = 'https://tally.so/r/GezMLZ' + (/proposal/.test(location.pathname) ? '?source=outbound' : '');
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
   document.body.classList.add('p-' + file);
   var KAKAO = file === 'sns-products' ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';

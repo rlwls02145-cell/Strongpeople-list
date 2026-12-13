@@ -214,3 +214,10 @@
 - **강한사람들_카페리스트(총정리)** (핫딜·커뮤니티 단가표 + 카페 3,076곳): `https://docs.google.com/spreadsheets/d/1xXx0xDj4ri0iQXWkO5F6FxmNpOzcugdpw23aRFnbLpE/edit`
 - **SPA_언론사 매체 리스트2** (언론사 261지면 / 116개 매체): `https://docs.google.com/spreadsheets/d/1A3J-Kbp4Z2j4ImcpKTsHrp0Gs3JmL8BNmAENPCuzZpA/edit?gid=1027440759`
 
+## 제안서(proposal) 고정 규칙 — 2026-12-13
+- 인사이트 캡션은 원본 화면의 숫자만 쓴다(`조회 계정`·`광고 포함` 구분 유지). 캡처에 없는 합계·비율은 쓰지 않는다.
+- 모자이크는 브랜드 단어·상호·계정·얼굴만. 숫자 영역은 손대지 않는다. `tools/mosaic_insights.py --src <원본폴더>` 로만 만들고 출력은 PNG. 원본(모자이크 전)은 저장소에 넣지 않는다.
+- type=3(병의원): 병원 이름·광고 표시를 전제로 쓴다. 환자 후기·경험담·체험단·대가성 후기·전후 비교·효과 보장 문구 금지. 그느드·핫딜·인스타 노출 금지.
+- 신청 링크는 `https://tally.so/r/GezMLZ?source=outbound`.
+- 미팅 안내: "서울 당산역·수도권 방문 또는 비대면 줌(Zoom) 30분 미팅".
+- type=1·2·5의 실제 게시물 링크(`.live`)는 토글 밖에 둔다. type=3에는 넣지 않는다.
