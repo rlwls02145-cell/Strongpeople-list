@@ -89,7 +89,7 @@
   end.setAttribute('aria-label', '무료 기획안 · 상담');
   end.innerHTML = '<p class="spcta-k">FREE PLAN</p><h2>' + c[0].replace('\n', '<br>') + '</h2>'
     + '<p class="spcta-s">' + c[1] + '</p>'
-    + '<div class="spcta-btns">' + a(TALLY, '무료 기획안 받기', 'p') + a(KAKAO, '카톡으로 물어보기') + '</div>'
+    + '<div class="spcta-btns">' + a(TALLY, /proposal/.test(location.pathname) ? '30초 신청' : '무료 기획안 받기', 'p') + a(KAKAO, '카톡으로 물어보기') + '</div>'
     + '<p class="spcta-n">작성 1분 · 기획안 비용 없음 · 진행 여부는 받아 보신 뒤 정하시면 됩니다</p>';
   var foot = document.querySelector('footer');
   if (foot && foot.parentNode) foot.parentNode.insertBefore(end, foot);
@@ -114,7 +114,7 @@
   if (document.querySelector('.mob-cta')) return;   // 자체 하단 바가 있는 페이지
   var fab = document.createElement('div');
   fab.className = 'spfab off';
-  fab.innerHTML = a(TALLY, '무료 기획안 받기', 'p') + a(KAKAO, '카톡 상담');
+  fab.innerHTML = a(TALLY, /proposal/.test(location.pathname) ? '30초 신청' : '무료 기획안 받기', 'p') + a(KAKAO, '카톡 상담');
   document.body.appendChild(fab);
 
   // 견적함 바·모달처럼 바닥에 붙은 것이 있으면 비켜 준다.
