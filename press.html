@@ -198,7 +198,7 @@
     background: var(--surface-sub); border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 800;
   }
   .panel-head span.cnt { font-size: 11.5px; color: var(--ink-3); font-weight: 600; }
-  .table-scroll { overflow-x: auto; max-height: calc(100vh - 210px); overflow-y: auto; }
+  .table-scroll { overflow-x: auto; }
   .table-split { display: grid; grid-template-columns: 1fr; gap: 12px; align-items: start; }
   .table-split.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   table.pc-table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; table-layout: fixed; }
@@ -337,11 +337,6 @@
   .empty {
     grid-column: 1 / -1; text-align: center; padding: 36px 16px; color: var(--ink-3); font-size: 13.5px;
     background: var(--surface); border: 1px dashed var(--line); border-radius: 12px;
-  }
-  .more-wrap { text-align: center; margin: 12px 0 4px; }
-  .more-btn {
-    border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit;
-    font-size: 13px; font-weight: 700; padding: 10px 18px; border-radius: 10px; cursor: pointer;
   }
 
   .cart-bar {
@@ -603,9 +598,6 @@
     <div>
       <div class="grid" id="cardGrid"></div>
       <div class="table-area" id="tableArea"></div>
-      <div class="more-wrap" id="moreWrap" style="display:none">
-        <button class="more-btn" id="moreBtn" type="button">더 보기</button>
-      </div>
     </div>
     <aside class="side-cart" id="sideCart">
       <h3>통합 견적함 <span id="sideCount" style="color:var(--accent-ink)"></span></h3>
@@ -842,8 +834,7 @@ const STATE = {
   sort: 'no',
   script: false,
   view: null,
-  shown: 0,
-  pageSize: 40
+  shown: 0
 };
 
 
@@ -881,7 +872,6 @@ function applyData(d) {
   renderChips();
   renderPresets();
   renderCompare();
-  STATE.shown = STATE.pageSize;
   render();
 }
 
@@ -900,7 +890,6 @@ function renderTabs() {
   wrap.querySelectorAll('.tab-btn').forEach(b => {
     b.onclick = () => {
       STATE.cat = Number(b.dataset.cat);
-      STATE.shown = STATE.pageSize;
       renderTabs(); renderChips(); render();
     };
   });
@@ -912,7 +901,7 @@ function renderChips() {
     `<button class="chip${STATE.bucket === b.k ? ' active' : ''}" data-b="${b.k}">${b.label}</button>`
   ).join('');
   wrap.querySelectorAll('.chip').forEach(c => {
-    c.onclick = () => { STATE.bucket = c.dataset.b; STATE.shown = STATE.pageSize; renderChips(); render(); };
+    c.onclick = () => { STATE.bucket = c.dataset.b; renderChips(); render(); };
   });
   const sc = document.getElementById('scriptChip');
   if (sc) {
@@ -955,8 +944,7 @@ function applyPreset(p) {
     if (!r) return;
     SQ.add(pressItem(r));
   });
-  STATE.cat = -1; STATE.bucket = 'all'; STATE.q = ''; STATE.shown = STATE.pageSize;
-  document.getElementById('searchInput').value = '';
+  STATE.cat = -1; STATE.bucket = 'all'; STATE.q = '';  document.getElementById('searchInput').value = '';
   renderTabs(); renderChips(); render();
 }
 
@@ -1093,7 +1081,7 @@ function render() {
   });
   const rows = filtered();
   const selected = loadSelected();
-  const shown = rows.slice(0, STATE.shown);
+  const shown = rows;
   const grid = document.getElementById('cardGrid');
   const tableArea = document.getElementById('tableArea');
   grid.innerHTML = '';
@@ -1227,10 +1215,6 @@ function render() {
     tableArea.appendChild(wrapT);
   }
 
-  const moreWrap = document.getElementById('moreWrap');
-  moreWrap.style.display = rows.length > shown.length ? 'block' : 'none';
-  document.getElementById('moreBtn').textContent = `더 보기 (${rows.length - shown.length}개 남음)`;
-
   document.getElementById('resultCount').innerHTML = `표시 <b>${shown.length}</b> / <b>${rows.length}</b>지면 · 전체 지면 <b>${d.rows.length}</b> <span style="opacity:.85">(${mediaCount(d)}개 매체)</span>`;
   const hint = document.getElementById('summaryHint');
   if (rows.length) {
@@ -1342,24 +1326,21 @@ function bind() {
   searchInput.oninput = () => {
     STATE.q = searchInput.value;
     clearBtn.style.display = STATE.q ? 'block' : 'none';
-    STATE.shown = STATE.pageSize;
     render();
   };
   clearBtn.onclick = () => {
     searchInput.value = ''; STATE.q = '';
-    clearBtn.style.display = 'none'; STATE.shown = STATE.pageSize;
-    render();
+    clearBtn.style.display = 'none';    render();
   };
   document.getElementById('sortSelect').onchange = (e) => { STATE.sort = e.target.value; render(); };
   document.getElementById('bucketSel').onchange = (e) => {
-    STATE.bucket = e.target.value; STATE.shown = STATE.pageSize; renderChips(); render();
+    STATE.bucket = e.target.value; renderChips(); render();
   };
   document.getElementById('viewToggle').onclick = () => {
     const isTable = document.body.classList.contains('mode-table');
     STATE.view = isTable ? 'card' : 'table';
     applyView();
   };
-  document.getElementById('moreBtn').onclick = () => { STATE.shown += STATE.pageSize; render(); };
   document.getElementById('noticeToggle').onclick = () => {
     const box = document.getElementById('noticeBox');
     const open = box.classList.toggle('open');

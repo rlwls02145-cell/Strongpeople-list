@@ -5,3 +5,4 @@ tools/cafe_block.js
 tools/danggeun_regions.json
 tools/ref_links.json
 _unified_index.html
+__pycache__/

@@ -1,0 +1,37 @@
+name: sync-sheets
+
+on:
+  schedule:
+    - cron: '0 3 * * *'   # 매일 12:00 KST (시트 발행 가능 여부 갱신 11:30 뒤)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sync-sheets
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 시트 읽어 반영
+        run: python tools/sync_sheets.py
+      - name: 바뀐 것만 커밋
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data.json press_data.json cafe_data.json tools/sheet_snapshot.json
+          git diff --cached --quiet && { echo "변경 없음"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync sheet data ($(TZ=Asia/Seoul date +%F))"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

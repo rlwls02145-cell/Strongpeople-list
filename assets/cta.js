@@ -14,6 +14,54 @@
   document.addEventListener('click', function () { setTimeout(function () { glue(document.body); }, 120); });
 })();
 
+/* 모바일: 가로 스크롤 분류 줄 → 눌러서 내려 고르는 드롭다운 (원래 버튼을 대신 눌러 준다) */
+(function () {
+  var TARGETS = [['#catTabs', '업종 고르기'], ['#tabs', '분류 고르기'], ['#chips', '업종 고르기'], ['#chChips', '채널 고르기'],
+    ['#bdChips', '금액대 고르기'], ['#goalTabs', '목적 고르기'], ['.chapbar-in', '바로가기'], ['.mobtoc-in', '바로가기'], ['.chx-groups', '분류 고르기']];
+  function label(el) {
+    if (el.getAttribute('aria-label')) return el.getAttribute('aria-label');
+    var t = el.cloneNode(true);
+    [].forEach.call(t.querySelectorAll('br'), function (b) { b.replaceWith(' '); });
+    [].forEach.call(t.querySelectorAll('small,em,b,span,i'), function (n) { n.prepend(' '); });
+    return t.textContent.replace(/\s+/g, ' ').trim();
+  }
+  function make(box, name) {
+    if (box.__mdrop) return;
+    box.__mdrop = true;
+    var sel = document.createElement('select');
+    sel.className = 'mdrop';
+    sel.setAttribute('aria-label', name);
+    box.parentNode.insertBefore(sel, box);
+    box.classList.add('mdrop-src');
+    var items = [], head = 0;
+    function sync() {
+      items = [].slice.call(box.querySelectorAll('button, a'));
+      var on = -1;
+      items.forEach(function (it, i) {
+        if (it.classList.contains('on') || it.classList.contains('active') || it.getAttribute('aria-selected') === 'true' || it.getAttribute('aria-pressed') === 'true') on = i;
+      });
+      head = on < 0 ? 1 : 0;
+      sel.innerHTML = '';
+      if (head) sel.add(new Option(name, ''));
+      items.forEach(function (it, i) { var o = new Option(label(it), i); o.disabled = !!it.disabled; sel.add(o); });
+      sel.selectedIndex = on < 0 ? 0 : on;
+    }
+    sel.onchange = function () { var it = items[sel.selectedIndex - head]; if (it) it.click(); };
+    new MutationObserver(sync).observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'aria-selected', 'aria-pressed'] });
+    sync();
+  }
+  var queued = false;
+  function scan() {
+    queued = false;
+    TARGETS.forEach(function (t) {
+      [].forEach.call(document.querySelectorAll(t[0]), function (box) { make(box, t[1]); });
+    });
+  }
+  scan();
+  new MutationObserver(function () { if (!queued) { queued = true; requestAnimationFrame(scan); } })
+    .observe(document.body, { childList: true, subtree: true });
+})();
+
 (function () {
   var TALLY = 'https://tally.so/r/GezMLZ';
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
@@ -44,6 +92,21 @@
   if (foot && foot.parentNode) foot.parentNode.insertBefore(end, foot);
   else document.body.appendChild(end);
   }
+
+  /* 끝 CTA 를 화면 전체 폭으로. 목차 옆 본문 칸에 있으면 칸 밖으로 뺀다 */
+  end.classList.add('spband');
+  var shell = end.closest('.shell');
+  if (shell && shell.tagName !== 'MAIN') shell.parentNode.insertBefore(end, shell.nextSibling);
+  function bleed() {
+    end.style.marginLeft = end.style.marginRight = '0px';
+    end.style.width = 'auto';
+    var r = end.getBoundingClientRect(), w = document.documentElement.clientWidth;
+    end.style.marginLeft = -r.left + 'px';
+    end.style.marginRight = -(w - r.right) + 'px';
+  }
+  bleed();
+  addEventListener('resize', bleed);
+  addEventListener('load', bleed);
 
   if (document.querySelector('.mob-cta')) return;   // 자체 하단 바가 있는 페이지
   var fab = document.createElement('div');

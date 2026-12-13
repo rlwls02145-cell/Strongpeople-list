@@ -461,6 +461,14 @@
   .pc-table th.th-name, .pc-table .td-name { max-width: 250px; }
   .pc-table .td-name { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.35; }
   .pc-table td.td-dim { text-overflow: clip; }
+  /* 모바일: 검색·정렬·보기·필터를 한 줄로 */
+  @media (max-width:760px){
+    #listControls .search-row{flex-wrap:nowrap;gap:4px}
+    #listControls .search-box{flex:1 1 0;min-width:0}
+    #listControls .search-box input{width:100%;box-sizing:border-box;padding-left:9px;padding-right:20px;font-size:13px}
+    #listControls .search-row>.sel{flex:0 0 auto;padding:6px 4px;font-size:11.5px;white-space:nowrap;letter-spacing:-.03em}
+    #listControls #sortSelect{width:96px}
+  }
 </style>
 <style>
   /* ── 모바일 페이지 전환 바 + 회사 푸터 (6종 공통) ── */
@@ -579,7 +587,7 @@
 
   <div class="notice-box" id="noticeBox">
     <button class="notice-btn" id="noticeToggle" type="button">
-      <span>📌 발행 조건 · AS 규정 보기</span>
+      <span>📌 발행 조건 안내 보기</span>
       <span id="noticeArrow">▾</span>
     </button>
     <div class="notice-body" id="noticeBody"></div>
@@ -588,15 +596,12 @@
   <details class="price-sheet" id="priceSheet">
     <summary>💸 카페바이럴 등급별 단가표 보기 (VAT 별도)</summary>
     <div class="price-body">
-      <div class="tbl-scroll"><table class="price-tbl">
-        <thead><tr><th>등급</th><th>구성</th><th class="num">1건</th><th class="num">50건</th><th class="num">100건</th><th class="num">200건</th><th class="num">300건</th></tr></thead>
-        <tbody>
-          <tr><td><b>스탠다드</b></td><td>원고 X · 댓1+대댓1</td><td class="num">13,000</td><td class="num">630,000</td><td class="num">1,200,000</td><td class="num">2,320,000</td><td class="num">3,300,000</td></tr>
-          <tr><td><b>디럭스</b></td><td>원고 O · 수정2회 · 댓1+대댓1</td><td class="num">16,000</td><td class="num">780,000</td><td class="num">1,500,000</td><td class="num">2,920,000</td><td class="num">4,200,000</td></tr>
-          <tr><td><b>프리미엄</b></td><td>원고 O · 수정2회 · 댓2+대댓2</td><td class="num">18,000</td><td class="num">880,000</td><td class="num">1,700,000</td><td class="num">3,320,000</td><td class="num">4,800,000</td></tr>
-          <tr><td><b>로얄</b></td><td>원고 O · 수정2회 · 댓5+대댓5</td><td class="num">35,000</td><td class="num">1,730,000</td><td class="num">3,400,000</td><td class="num">6,720,000</td><td class="num">9,900,000</td></tr>
-        </tbody>
-      </table></div>
+      <div class="gcards">
+        <div class="gcard"><h5>스탠다드</h5><p class="gc-d">원고 X · 댓1+대댓1</p><dl><div><dt>1건</dt><dd>13,000원</dd></div><div><dt>50건</dt><dd>630,000원</dd></div><div><dt>100건</dt><dd>1,200,000원</dd></div><div><dt>200건</dt><dd>2,320,000원</dd></div><div><dt>300건</dt><dd>3,300,000원</dd></div></dl><div data-gsample="스탠다드"></div></div>
+        <div class="gcard"><h5>디럭스</h5><p class="gc-d">원고 O · 수정2회 · 댓1+대댓1</p><dl><div><dt>1건</dt><dd>16,000원</dd></div><div><dt>50건</dt><dd>780,000원</dd></div><div><dt>100건</dt><dd>1,500,000원</dd></div><div><dt>200건</dt><dd>2,920,000원</dd></div><div><dt>300건</dt><dd>4,200,000원</dd></div></dl><div data-gsample="디럭스"></div></div>
+        <div class="gcard"><h5>프리미엄</h5><p class="gc-d">원고 O · 수정2회 · 댓2+대댓2</p><dl><div><dt>1건</dt><dd>18,000원</dd></div><div><dt>50건</dt><dd>880,000원</dd></div><div><dt>100건</dt><dd>1,700,000원</dd></div><div><dt>200건</dt><dd>3,320,000원</dd></div><div><dt>300건</dt><dd>4,800,000원</dd></div></dl><div data-gsample="프리미엄"></div></div>
+        <div class="gcard"><h5>로얄</h5><p class="gc-d">원고 O · 수정2회 · 댓5+대댓5</p><dl><div><dt>1건</dt><dd>35,000원</dd></div><div><dt>50건</dt><dd>1,730,000원</dd></div><div><dt>100건</dt><dd>3,400,000원</dd></div><div><dt>200건</dt><dd>6,720,000원</dd></div><div><dt>300건</dt><dd>9,900,000원</dd></div></dl><div data-gsample="로얄"></div></div>
+      </div>
       <p class="price-note">구간 할인: 50건 2만원 · 100건 10만원 · 200건 28만원 · 300건 60만원 / 최소 진행 10건</p>
 
       <h4>고위험 업종 (병의원 · 코인 · 주식 · 금융 · 보험 · 법률 · 창업 · 부업)</h4>
@@ -632,13 +637,16 @@
       </table></div>
 
       <h4>추가 옵션</h4>
-      <ul class="price-list">
-        <li>댓글 추가 — 계정 1개당 +3,000원 / 건</li>
-        <li>VIP 카페 진행 +18,000원 · VVIP 카페 진행 +50,000원 (카페당)</li>
-        <li>야간(18시 이후) · 주말 발행 +10,000원 / 건</li>
-        <li>리스트 외 기준 미달 카페 +10,000원 / 계정</li>
-        <li>원고 옵션 — 프리미엄 +5,000원 · 프로페셔널 +10,000원 · 엘리트 +100,000원 (건당)</li>
-      </ul>
+      <table class="opt-tbl"><thead><tr><th>옵션</th><th>추가 금액</th><th>기준</th></tr></thead><tbody>
+        <tr><td>댓글 추가</td><td>+3,000원</td><td>계정 1개당 · 건당</td></tr>
+        <tr><td>VIP 카페</td><td>+18,000원</td><td>카페당</td></tr>
+        <tr><td>VVIP 카페</td><td>+50,000원</td><td>카페당</td></tr>
+        <tr><td>야간(18시 이후) · 주말 발행</td><td>+10,000원</td><td>건당</td></tr>
+        <tr><td>리스트 외 기준 미달 카페</td><td>+10,000원</td><td>계정당</td></tr>
+        <tr><td>프리미엄 원고 (400~500자)</td><td>+5,000원</td><td>건당</td></tr>
+        <tr><td>프로페셔널 원고 (1,000~1,100자)</td><td>+10,000원</td><td>건당</td></tr>
+        <tr><td>엘리트 원고 (5,000자 이상, 상위노출용)</td><td>+100,000원</td><td>건당</td></tr>
+      </tbody></table>
       <h4>진행 기준</h4>
       <ul class="price-list">
         <li>최소 10건부터 · 50 / 100 / 200 / 300건 구간 할인</li>
@@ -657,7 +665,7 @@
     <div id="listControls">
       <div class="search-row">
         <div class="search-box">
-          <input id="searchInput" type="search" placeholder="카페명 · 업종 · 지역 검색..." autocomplete="off">
+          <input id="searchInput" type="search" placeholder="카페명·업종 검색" aria-label="카페명·업종 검색" autocomplete="off">
           <button class="clear-btn" id="clearSearch" type="button" aria-label="검색어 지우기">✕</button>
         </div>
         <select class="sel" id="sortSelect" aria-label="정렬">
@@ -898,7 +906,7 @@ applyClientNav();
 const D = {
   data: null,
   q: '', cat: -1, tab: -1, region: '', members: 0, sort: 'members_desc',
-  flags: { pub: true, act: false, hd: false, sap: false },
+  flags: { pub: false, act: false, hd: false },
   special: '', mode: null
 };
 const SPECIAL_LABEL = { vip: 'VIP', vvip: 'VVIP', hot: '핫딜 게시판' };
@@ -953,20 +961,13 @@ function esc(t) { return String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;'
 /* ---------- 초기 ---------- */
 function applyData(d) {
   D.data = d;
-  if (IS_CLIENT) {
-    D.flags.pub = true;
-    D.flags.act = D.flags.hd = D.flags.sap = false;
-  }
   const pubCount = d.cafes.filter(c => c[9] === 'O').length;
   document.getElementById('heroSub').textContent =
-    `카페 ${d.cafes.length.toLocaleString('ko-KR')}곳 · 발행 가능 ${pubCount.toLocaleString('ko-KR')}곳 · ${d.updated} 기준`;
+    `카페 ${d.cafes.length.toLocaleString('ko-KR')}곳 · 바로 발행 ${pubCount.toLocaleString('ko-KR')}곳, 나머지는 원하시면 진입해서 발행 · ${d.updated} 기준`;
 
   const nb = document.getElementById('noticeBody');
   nb.innerHTML = '<p>' + esc(d.notice) + '</p>' +
-    (IS_CLIENT ? '' : '<p><b>※ 표기 안내</b> 「발행 가능」은 지금 바로 발행 가능한 계정이 있다는 뜻입니다. 그 외 상태는 별도 문의가 필요합니다.</p>') +
-    '<h4>카페 핫딜 AS</h4><ul>' + d.rules.cafeHotdeal.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' +
-    '<h4>커뮤니티 핫딜 AS</h4><ul>' + d.rules.commHotdeal.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' +
-    '<h4>커뮤니티 일반배포</h4><ul>' + d.rules.commGeneral.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>';
+    '<p><b>※ 표기 안내</b> 「바로 발행」은 지금 계정이 준비된 곳입니다. 「요청 시 진입」은 원하시면 진입해서 발행합니다.</p>';
 
   IDX.clear();
   d.cafes.forEach((c, i) => IDX.set(c, i));
@@ -982,7 +983,7 @@ function buildCatTabs() {
   const d = D.data;
   const wrap = document.getElementById('catTabs');
   const counts = new Array(d.c1s.length).fill(0);
-  const base = D.flags.pub || D.special ? d.cafes.filter(c => c[9] === 'O') : d.cafes;   // VIP·VVIP·핫딜을 보는 중에도 업종 탭은 발행 가능 기준
+  const base = D.flags.pub ? d.cafes.filter(c => c[9] === 'O') : d.cafes;
   base.forEach(c => { counts[c[2]] = (counts[c[2]] || 0) + 1; });
   const vipN = d.cafes.filter(c => c[12]).length;
   const vvipN = d.cafes.filter(c => c[13]).length;
@@ -998,14 +999,14 @@ function buildCatTabs() {
   tabs.push('<button class="cattab hot' + (D.special === 'hot' ? ' active' : '') + '" data-kind="hot" type="button">핫딜 게시판 <small>' + hotN.toLocaleString('ko-KR') + '</small></button>');
   wrap.innerHTML = tabs.join('');
   const hint = document.getElementById('catHint');
-  if (hint) hint.textContent = (D.flags.pub || D.special)
-    ? '업종 탭 숫자 = 지금 발행 가능한 카페 · 전체 ' + d.cafes.length.toLocaleString('ko-KR') + '곳 중 ' + base.length.toLocaleString('ko-KR') + '곳 · VIP·VVIP·핫딜 탭은 전체 수'
-    : '업종 탭 숫자 = 발행 가능 여부 상관없이 전체';
+  if (hint) hint.textContent = D.flags.pub
+    ? '업종 숫자 = 바로 발행 가능한 카페만'
+    : '업종 숫자 = 전체 ' + d.cafes.length.toLocaleString('ko-KR') + '곳 기준. 바로 발행만 보려면 「바로 발행」을 누르세요';
   wrap.querySelectorAll('.cattab').forEach(b => {
     b.onclick = () => {
       const k = b.dataset.kind;
-      if (k === 'all') { D.cat = -1; D.special = ''; D.flags.pub = true; }
-      else if (k === 'cat') { D.cat = Number(b.dataset.i); D.special = ''; D.flags.pub = true; }
+      if (k === 'all') { D.cat = -1; D.special = ''; D.flags.pub = false; }
+      else if (k === 'cat') { D.cat = Number(b.dataset.i); D.special = ''; }
       else { D.cat = -1; D.special = k; D.flags.pub = false; }
       buildChips();
       buildCatTabs();
@@ -1035,10 +1036,9 @@ function buildChips() {
   const d = D.data;
   const counts = {
     pub: d.cafes.filter(c => c[9] === 'O').length,
-    act: d.cafes.filter(c => c[8] === 'O').length,
-    sap: d.cafes.filter(c => c[11]).length
+    act: d.cafes.filter(c => c[8] === 'O').length
   };
-  const defs = [['pub', '발행 가능'], ['act', '활성화'], ['sap', '새싹 가능']];
+  const defs = [['pub', '바로 발행'], ['act', '활성화']];
   const wrap = document.getElementById('flagChips');
   wrap.innerHTML = defs.map(([k, label]) =>
     '<button class="chip' + (D.flags[k] ? ' active' : '') + '" data-f="' + k + '" type="button">' + label + '<small>' + counts[k].toLocaleString('ko-KR') + '</small></button>'
@@ -1046,7 +1046,6 @@ function buildChips() {
   wrap.querySelectorAll('.chip').forEach(b => {
     b.onclick = () => {
       const k = b.dataset.f;
-      if (IS_CLIENT && k !== 'pub') { sqToast('고객용 화면에서는 발행 가능한 카페만 표시됩니다'); return; }
       D.flags[k] = !D.flags[k];
       buildChips();
       buildCatTabs();
@@ -1074,7 +1073,6 @@ function filteredCafes() {
     if (D.flags.pub && c[9] !== 'O') return false;
     if (D.flags.act && c[8] !== 'O') return false;
     if (D.flags.hd && !c[10]) return false;
-    if (D.flags.sap && !c[11]) return false;
     if (D.cat >= 0 && c[2] !== D.cat) return false;
     if (D.tab >= 0 && c[20].indexOf(D.tab) < 0) return false;
     if (D.region && c[4] !== D.region) return false;
@@ -1092,7 +1090,6 @@ function filteredCafes() {
 function flagsHtml(c) {
   const out = [];
   if (c[10]) out.push('<span class="flag">핫딜게시판</span>');
-  if (c[11]) out.push('<span class="flag">새싹가능</span>');
   if (!IS_CLIENT && c[17] === 'O') out.push('<span class="flag">비실명 가능</span>');
   if (!IS_CLIENT && c[17] === 'X') out.push('<span class="flag no">비실명 불가</span>');
   if (c[18]) out.push('<span class="flag">링크삽입</span>');
@@ -1107,7 +1104,7 @@ function applyView() {
   document.body.classList.toggle('mode-table', mode === 'table');
   document.body.classList.toggle('mode-card', mode === 'card');
   const btn = document.getElementById('viewToggle');
-  if (btn) btn.textContent = mode === 'table' ? '📱 카드형' : '🖥️ 표형';
+  if (btn) btn.textContent = window.innerWidth < 760 ? (mode === 'table' ? '카드' : '표') : (mode === 'table' ? '📱 카드형' : '🖥️ 표형');
 }
 
 function chkHtml(idx) {
@@ -1131,7 +1128,7 @@ function rowTr(c, n) {
     + '<td class="td-dim td-region"></td>'
     + '<td class="td-num">' + compact(c[6]) + '</td>'
     + '<td class="td-dim">' + (c[7] >= 0 ? esc(d.ranks[c[7]]) : '-') + '</td>'
-    + '<td class="td-dim">' + (c[9] === 'O' ? '<span class="pub-yes">발행 가능</span>' : '<span class="pub-wait">계정 대기</span>') + (c[10] ? ' 🔥' : '') + (c[11] ? ' 🌱' : '') + '</td>'
+    + '<td class="td-dim">' + (c[9] === 'O' ? '<span class="pub-yes">바로 발행</span>' : '<span class="pub-wait">요청 시 진입</span>') + (c[10] ? ' 🔥' : '') + '</td>'
     + '<td class="td-dim">' + grade + '</td>'
     + '<td class="td-cond">' + flagsHtml(c) + '</td>'
     + '<td class="td-act"><a class="link-btn" href="' + esc(c[1]) + '" target="_blank" rel="noopener">↗</a></td>';
@@ -1161,7 +1158,7 @@ function rowCard(c, n) {
     + '<div class="flags">' + flagsHtml(c) + '</div></div></div>'
     + '<div class="card-foot"><span class="meta">👥 <b>' + compact(c[6]) + '</b>'
     + (c[7] >= 0 ? ' · ' + esc(d.ranks[c[7]]) : '')
-    + ' · ' + (c[9] === 'O' ? '<span class="pub-yes">발행 가능</span>' : '<span class="pub-wait">계정 대기</span>')
+    + ' · ' + (c[9] === 'O' ? '<span class="pub-yes">바로 발행</span>' : '<span class="pub-wait">요청 시 진입</span>')
     + (c[8] === 'O' ? ' · 활성' : '') + '</span>'
     + '<div class="card-actions"><a class="link-btn" href="' + esc(c[1]) + '" target="_blank" rel="noopener">카페 ↗</a></div></div>';
   card.querySelector('.card-name').textContent = c[0];
@@ -1217,7 +1214,7 @@ function renderList() {
     const head = document.createElement('div');
     head.className = 'grp-h';
     head.innerHTML = '<h3>' + esc(d.c1s[k] || '기타') + '<span>' + list.length.toLocaleString('ko-KR') + '곳</span></h3>'
-      + '<span class="grp-n">' + (D.special ? SPECIAL_LABEL[D.special] : '발행 가능 ' + list.length.toLocaleString('ko-KR') + '곳') + '</span>';
+      + '<span class="grp-n">' + (D.special ? SPECIAL_LABEL[D.special] : '바로 발행 ' + list.filter(c => c[9] === 'O').length.toLocaleString('ko-KR') + '곳') + '</span>';
     const bd = document.createElement('div');
     bd.className = 'grp-body';
     if (view === 'table') {
@@ -1397,7 +1394,7 @@ function bind() {
     document.getElementById('moreFilterBtn').classList.toggle('active', row.classList.contains('open'));
   };
   document.getElementById('resetBtn').onclick = () => {
-    D.flags = { pub: true, act: false, hd: false, sap: false };
+    D.flags = { pub: false, act: false, hd: false };
     D.q = ''; D.cat = -1; D.tab = -1; D.region = ''; D.members = 0; D.special = '';
     search.value = ''; clearBtn.style.display = 'none';
     document.getElementById('tabSelect').value = '-1';
@@ -1475,5 +1472,7 @@ fetch('./cafe_data.json?t=' + Date.now())
 })();
 </script>
 <script src="./assets/cta.js" defer></script>
+<script src="./assets/grades.js"></script>
+<script>[].forEach.call(document.querySelectorAll('[data-gsample]'),function(b){b.innerHTML=gradeSampleHTML(b.dataset.gsample);});</script>
 </body>
 </html>

@@ -108,3 +108,35 @@ function syncPriceListToGitHub() {
     throw new Error('GitHub 오류 (' + putRes.getResponseCode() + '): ' + putRes.getContentText());
   }
 }
+
+/**
+ * references_data.json 에 새 레퍼런스만 덧붙인다(기존 건은 그대로).
+ * newItems: [{tab:'cafe', group:'🏥 병의원', n:'업체명', k:'품목', t:'후기형', u:'https://...'}]
+ */
+function appendReferencesToGitHub(newItems) {
+  const token = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
+  if (!token) throw new Error('스크립트 속성에 GITHUB_TOKEN을 등록해 주세요.');
+  const api = 'https://api.github.com/repos/' + GITHUB_OWNER + '/' + GITHUB_REPO + '/contents/references_data.json';
+  const headers = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' };
+  const cur = JSON.parse(UrlFetchApp.fetch(api + '?ref=main', { headers: headers }).getContentText());
+  const data = JSON.parse(Utilities.newBlob(Utilities.base64Decode(cur.content.replace(/\n/g, ''))).getDataAsString('UTF-8'));
+  const key = u => String(u || '').replace(/\/$/, '');
+  const seen = {};
+  Object.keys(data).forEach(t => data[t].forEach(g => g.rows.forEach(r => { seen[key(r.u)] = true; })));
+  let added = 0;
+  (newItems || []).forEach(it => {
+    if (!/^https?:\/\//.test(it.u || '') || seen[key(it.u)] || !data[it.tab] || !it.n || !it.group) return;
+    let g = data[it.tab].filter(x => x.label === it.group)[0];
+    if (!g) { g = { label: it.group, rows: [] }; data[it.tab].push(g); }
+    g.rows.push({ n: it.n, k: it.k || '', t: it.t || '', u: it.u });
+    seen[key(it.u)] = true;
+    added++;
+  });
+  if (!added) return 0;
+  UrlFetchApp.fetch(api, {
+    method: 'put', headers: headers, contentType: 'application/json',
+    payload: JSON.stringify({ message: 'Add ' + added + ' references', sha: cur.sha, branch: 'main',
+      content: Utilities.base64Encode(JSON.stringify(data, null, 1), Utilities.Charset.UTF_8) })
+  });
+  return added;
+}

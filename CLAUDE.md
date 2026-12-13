@@ -86,7 +86,7 @@
 | `index.html` | 핫딜·커뮤니티 단가표 | PC 3단 독립 스크롤(카페 핫딜/커뮤니티 핫딜/일반배포), 등급명 없이 **금액 배지 + 금액 버튼 필터**, `data.json` 사용 |
 | `press.html` | 언론사 매체 단가표 | 11개 업종 탭, 원고 작성 요청 토글(+20,000원), 261개 매체, `press_data.json` 사용 |
 | `cafe.html` | 카페 총정리 리스트 | **PC/모바일 레이아웃 분리**, **36개 제한·더 보기 없음(전체 청크 렌더)**, **업종 11탭 + VIP/VVIP/핫딜 탭(업종과 중복 노출)**, `?tab=vip` · `?tab=vvip` · `?tab=cat-N` 지원, `cafe_data.json` 사용 |
-| `sns-products.html` | SNS 상품 안내 | 파워페이지 8종 · 187개 채널 탐색기 · SNS 상품 13종 |
+| `sns-products.html` | SNS 상품 안내 | 파워페이지 8종 · 188개 채널 탐색기 · SNS 상품 13종 |
 | `references.html` | 대표 레퍼런스 | 카페 356 / 핫딜 124 / 스레드 15, `?tab=cafe|hotdeal|thread`, `?type=정보형|질문형|후기형`, `?group=병의원` |
 | `guide.html` | 가이드·양식·예시 | `#cafe` `#cafe-sns` `#rank` `#blog` `#press` `#copy` `#report` `#hotdeal` `#danggeun` `#proposal` |
 | `references-extra.html` | 상위노출·블로그·언론 레퍼런스 | `?tab=blogdist|press|jisin|blogrank|danggeun` |
@@ -97,10 +97,17 @@
 | 파일 | 연결 | 역할 |
 | --- | --- | --- |
 | `site.css` | 9개 페이지 전부 | 의미 단위 줄바꿈 보강, 끝 지점 CTA·떠 있는 상담 버튼 모양 |
+| `grades.js` | `cafe`·`products` | 카페 등급 4종 구성 예시(○○ 표기, "실제 게시글 아님" 문구 유지) |
 | `cta.js` | 9개 페이지 전부 | `index`·`press`·`cafe` 끝 CTA 삽입(문구는 파일 안 `COPY`), 하단 바 없는 페이지의 상담 버튼, 가운뎃점 뒤 줄바꿈 방지 |
 | `editorial.css` | 소개서·하위 6종 | 샘플 홈페이지 톤(먹색·아이보리·명조 제목). `index`·`press`·`cafe`에는 연결하지 않는다 |
 
 - **상단 메뉴**: 9개 페이지 모두 `.spnav` 8칸(핫딜·커뮤니티/언론사/카페 총정리/전체상품/SNS 상품/레퍼런스/가이드/카톡 상담) 고정. 1100px 이하는 4×2. 항목을 바꾸면 9개 파일을 함께 고친다.
+
+- **끝 CTA 는 화면 전체 폭 띠**(`.spband`, `cta.js`가 위치를 맞춘다).
+- **목록을 자르지 않는다**: `더 보기` 버튼·접힌 목록·세로 스크롤 상자를 넣지 않는다.
+- **모바일(760px 이하) 분류 줄은 드롭다운**: `cta.js`의 `TARGETS`에 컨테이너를 등록하면 `<select>`가 붙는다. 가로로 넘기는 칩 줄을 새로 만들지 않는다.
+- **카페 표기**: 3,076곳 전체를 기본 노출하고 `바로 발행` / `요청 시 진입`으로 나눈다. 새싹 배지·필터는 쓰지 않는다.
+- **상품 상세 바로 열기**: `products.html#v=상품id` (예: `#v=up_convert`).
 
 ### 3-1. 하위 링크 매핑 (products.html → 웹)
 
@@ -132,7 +139,8 @@
 ### 그 외
 - `data.json`: `cafe_hotdeal` 49 / `comm_hotdeal` 81 / `comm_general` 39 (합 169채널)
 - `press_data.json`: `cats` 11 / `rows` 261
-- `references.html`의 `DATA`는 파일 안에 인라인 JSON으로 들어 있다(카페 356·핫딜 124·스레드 15).
+- `references_data.json`: `cafe` 356 · `hotdeal` 124 · `thread` 15 · `insta` 8. 새 건은 `tools/merge_references.py` 또는 Apps Script `appendReferencesToGitHub`로 **덧붙이기만** 한다.
+- **시트 자동 반영**: `.github/workflows/sync-sheets.yml`(매일 12:00 KST + 수동)이 `tools/sync_sheets.py`를 실행한다. `tools/sheet_snapshot.json`과 비교해 시트에서 바뀐 칸만 반영하므로 웹에서 손으로 고친 값은 남는다.
 
 ---
 

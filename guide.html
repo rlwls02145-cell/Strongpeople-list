@@ -183,8 +183,7 @@
 </style>
 <link rel="stylesheet" href="./assets/site.css">
 <link rel="stylesheet" href="./assets/editorial.css">
-<style>.tbl-req{min-width:640px}.tbl-req th,.tbl-req td{white-space:nowrap}.dg-toggle{display:none}
-@media (max-width:719px){.dg-toggle{display:block;width:100%;min-height:46px;margin-top:12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700}.dg-box:not(.open){display:none}}</style>
+<style>.tbl-req{min-width:640px}.tbl-req th,.tbl-req td{white-space:nowrap}</style>
 </head>
 <body>
 <a class="skip" href="#content">본문으로 바로가기</a>
@@ -214,6 +213,7 @@
     <a href="#press">보도자료</a>
     <a href="#copy">원고 예시</a>
     <a href="#report">보고 양식</a>
+    <a href="#subscribe">월 구독 혜택</a>
     <a href="#hotdeal">핫딜 예시</a>
     <a href="#danggeun">당근 가능지역</a>
     <a href="#proposal">제안서</a>
@@ -249,6 +249,7 @@
       <a href="#press"><b>05</b>언론 보도자료</a>
       <a href="#copy"><b>06</b>원고 예시</a>
       <a href="#report"><b>07</b>보고 · 진행 양식</a>
+      <a href="#subscribe"><b>+</b>월 구독 혜택표</a>
       <a href="#hotdeal"><b>08</b>핫딜 가이드 예시</a>
       <a href="#danggeun"><b>09</b>당근 가능지역</a>
       <a href="#proposal"><b>10</b>제안서</a>
@@ -482,6 +483,20 @@
       </div>
     </section>
 
+    <section class="sec" id="subscribe">
+      <p class="kicker"><b>+</b>Monthly <i></i></p>
+      <h2>월 구독 혜택표</h2>
+      <p class="sec-lede">월 200만원 이상, 월 선결제로 2개월 이상 진행하실 때 붙습니다.</p>
+      <div class="block"><table class="opt-tbl"><thead><tr><th>혜택</th><th>내용</th></tr></thead><tbody>
+        <tr><td>A/S</td><td>2회</td></tr>
+        <tr><td>월간 보고서</td><td>노션형</td></tr>
+        <tr><td>24시간 이후 쪽지·대댓글</td><td>제한 없음</td></tr>
+        <tr><td>전용 상담</td><td>우선 배정</td></tr>
+        <tr><td>추가 제공 (택 1)</td><td>카페 핫딜 5건 또는 바이럴 5건</td></tr>
+        <tr><td>리포트</td><td>경쟁사 활동 · 키워드</td></tr>
+      </tbody></table></div>
+    </section>
+
     <!-- 08 -->
     <section class="sec" id="hotdeal">
       <p class="kicker"><b>08</b>Hotdeal <i></i></p>
@@ -529,8 +544,7 @@
       <p class="sec-lede">동네생활 게시가 가능한 지역 목록입니다. 대한민국이면 리스트에 없어도 진행됩니다. 표는 인구수 순입니다.</p>
       <div class="block">
         <h3>지역 목록 <span id="dgCount">173개</span></h3>
-        <button type="button" class="dg-toggle" aria-expanded="false" aria-controls="dgBox">지역 목록 펼쳐보기</button>
-        <div class="scroll-x dg-box" id="dgBox" style="max-height:420px;overflow:auto">
+        <div class="scroll-x dg-box" id="dgBox">
           <table class="tbl" id="dgTable">
             <thead><tr><th>지역명</th><th class="num">인구수</th></tr></thead>
             <tbody></tbody>
@@ -644,6 +658,5 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
 })();
 </script>
 <script src="./assets/cta.js" defer></script>
-<script>(function(){var b=document.querySelector('.dg-toggle'),x=document.getElementById('dgBox');if(!b)return;b.addEventListener('click',function(){var o=x.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'지역 목록 접기':'지역 목록 펼쳐보기'})})()</script>
 </body>
 </html>
