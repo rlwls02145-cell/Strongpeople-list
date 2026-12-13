@@ -1425,7 +1425,7 @@ if (location.protocol.startsWith('http')) {
 <script>
 /* 고객용 링크(?client=1) 전파 — 상단 메뉴·레퍼런스 배너 전체 */
 (function () {
-  var PAGE = /^(?:\.\/)?(?:index|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal)\.html$/;
+  var PAGE = /^(?:\.\/)?(?:index|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5])\.html$/;
   if (new URLSearchParams(location.search).get('client') !== '1') return;
   document.documentElement.classList.add('client');
   function patch(a) {

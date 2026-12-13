@@ -367,7 +367,6 @@
   .foot ul a{font-size:12.5px;color:var(--ink-2);transition:color .16s}
   .foot ul a:hover{color:var(--accent)}
   .foot-legal{margin-top:32px;padding-top:18px;border-top:1px solid var(--line-2);font-size:11px;line-height:1.8;color:var(--ink-3)}
-  .mob-cta{display:none}
 
   .sheet-lead{margin-top:18px;font-size:14px;line-height:1.75;color:var(--ink-2)}
   .sheet-block{margin-top:26px}
@@ -463,17 +462,8 @@
     .cta-actions{margin-top:4px}
     .foot-grid{grid-template-columns:1fr;gap:24px}
     .content{padding-bottom:112px}
-    .mob-cta{
-      display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:70;
-      padding:10px 16px calc(10px + env(safe-area-inset-bottom));
-      background:color-mix(in srgb,var(--paper) 92%,transparent);
-      -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-      border-top:1px solid var(--line);
-    }
-    .mob-cta-txt{flex:1;min-width:0;line-height:1.3}
-    .mob-cta-txt b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.03em}
-    .mob-cta-txt span{font-size:11px;color:var(--ink-3)}
-    .mob-cta a{flex:none;background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:999px;font-size:13px;font-weight:650}
+    /* 하단 퀵 바(.spquick)는 site.css. 맨 끝 여백만 맞춘다 */
+    body.has-spquick .content{padding-bottom:24px}
   }
   @media (prefers-color-scheme: dark){
     .goal[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#08131F;box-shadow:0 16px 30px -22px rgba(0,0,0,.9)}
@@ -798,7 +788,7 @@
 <link rel="stylesheet" href="./assets/site.css">
 <link rel="stylesheet" href="./assets/editorial.css">
 </head>
-<body>
+<body class="has-spquick">
 <a class="skip" href="#catalog">본문으로 바로가기</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
@@ -1162,10 +1152,10 @@
   </div>
 </main>
 
-<div class="mob-cta">
-  <div class="mob-cta-txt"><b>13개 상품 · 채널 188개</b><span>올릴 페이지를 함께 골라 드립니다</span></div>
-  <a href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">카톡 상담</a>
-</div>
+<nav class="spquick mob-cta" aria-label="빠른 문의">
+  <a class="k" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">카톡 상담</a>
+  <a class="p" href="./products.html">전체 상품 보기</a>
+</nav>
 
 <script>
 /* ─────────────────────────────── 데이터 ─────────────────────────────── */
@@ -2154,7 +2144,7 @@ onScroll();
 <script>
 /* 고객용 링크(?client=1) 전파 — 상단 내비·바로가기·하단 메뉴 전체 */
 (function () {
-  var PAGE = /^(?:\.\/)?(?:index|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal)\.html$/;
+  var PAGE = /^(?:\.\/)?(?:index|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5])\.html$/;
   if (new URLSearchParams(location.search).get('client') !== '1') return;
   document.documentElement.classList.add('client');
   function patch(a) {

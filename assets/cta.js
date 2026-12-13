@@ -165,6 +165,26 @@
   if (shell && shell.tagName !== 'MAIN' && shell.parentNode) shell.parentNode.insertBefore(sec, shell.nextSibling);
 })();
 
+/* 제안서 모바일(768px 이하) 하단 고정 퀵 바: 카톡 상담 · 전체 단가표. 유형별로 도착 링크를 바꾼다. */
+(function () {
+  if (!/proposal/.test(location.pathname)) return;
+  var bar = document.createElement('nav');
+  bar.className = 'spquick';
+  bar.setAttribute('aria-label', '빠른 문의');
+  var KAK = { 5: 'https://pf.kakao.com/_xezeMn' }, DEF_K = 'https://pf.kakao.com/_dMQyG';
+  var PRICE = { 1: ['products.html', '전체 단가표'], 2: ['index.html', '핫딜 단가표'], 3: ['products.html', '전체 상품'], 4: ['products.html', '공급 단가표'], 5: ['sns-products.html', 'SNS 상품'] };
+  function client() { return new URLSearchParams(location.search).get('client') === '1' ? '?client=1' : ''; }
+  function render() {
+    var t = +(document.body.getAttribute('data-type') || 1), pr = PRICE[t] || PRICE[1];
+    bar.innerHTML = '<a class="k" href="' + (KAK[t] || DEF_K) + '" target="_blank" rel="noopener">카톡 상담</a>' +
+      '<a class="p" href="./' + pr[0] + client() + '">' + pr[1] + ' 보기</a>';
+  }
+  render();
+  new MutationObserver(render).observe(document.body, { attributes: true, attributeFilter: ['data-type'] });
+  document.body.appendChild(bar);
+  document.body.classList.add('has-spquick');
+})();
+
 /* 맨 위로(↑): 9개 페이지 공통. 아래에 붙은 상담 버튼·견적함 바가 있으면 그 위에 올라선다. */
 (function () {
   var b = document.createElement('button');
@@ -183,7 +203,7 @@
     queued = false;
     b.classList.toggle('on', scrollY > 600);
     var base = 16;
-    [].forEach.call(document.querySelectorAll('.spfab:not(.off), .mob-cta, .pickbar, .dock, .cartbar, .quote-bar, #selBar, #cartBar'), function (e) {
+    [].forEach.call(document.querySelectorAll('.spfab:not(.off), .spquick, .mob-cta, .pickbar, .dock, .cartbar, .quote-bar, #selBar, #cartBar'), function (e) {
       var st = getComputedStyle(e), r = e.getBoundingClientRect();
       if (st.position !== 'fixed' || st.display === 'none' || st.visibility === 'hidden' || +st.opacity === 0) return;
       if (r.height && r.right > innerWidth - 64 && r.top < innerHeight && r.bottom > innerHeight - 140) base = Math.max(base, innerHeight - r.top + 10);
