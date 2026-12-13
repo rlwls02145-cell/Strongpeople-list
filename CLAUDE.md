@@ -145,8 +145,9 @@
 ### 그 외
 - `data.json`: `cafe_hotdeal` 49 / `comm_hotdeal` 81 / `comm_general` 39 (합 169채널)
 - `press_data.json`: `cats` 11 / `rows` 261
-- `references_data.json`: `cafe` 356 · `hotdeal` 124 · `thread` 15 · `insta` 8. 새 건은 `tools/merge_references.py` 또는 Apps Script `appendReferencesToGitHub`로 **덧붙이기만** 한다.
+- `references_data.json`: `cafe` 356 · `hotdeal` 124 · `thread` 15 · `insta` 8. 새 건은 `tools/merge_references.py`로 **덧붙이기만** 한다.
 - **시트 자동 반영**: `.github/workflows/sync-sheets.yml`(매일 12:00 KST + 수동)이 `tools/sync_sheets.py`를 실행한다. `tools/sheet_snapshot.json`과 비교해 시트에서 바뀐 칸만 반영하므로 웹에서 손으로 고친 값은 남는다.
+- **시트 수정 즉시 실행**: 두 시트의 installable `onEdit` 트리거(Apps Script 독립형 「강한사람들 단가표 자동 동기화」, 코드는 `apps_script_Code.gs`)가 90초 디바운스 뒤 `sync-sheets.yml`을 `workflow_dispatch`로 부른다. 새 시트를 추가하거나 트리거를 다시 걸 때는 그 프로젝트에서 `setupTriggers()`를 실행한다.
 
 ---
 

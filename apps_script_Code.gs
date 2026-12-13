@@ -1,142 +1,159 @@
 /**
- * (주)강한사람들 단가표 → GitHub Pages(data.json) 자동 반영 스크립트
- * 독립형 Apps Script (시트 탭 보호와 무관하게 시트 ID로 직접 읽기)
+ * (주)강한사람들 시트 2종 → GitHub Actions(sync-sheets) 즉시 실행 스크립트
+ *
+ * 대상 시트
+ *   - 강한사람들_카페리스트 : 1xXx0xDj4ri0iQXWkO5F6FxmNpOzcugdpw23aRFnbLpE
+ *   - 강한사람들_언론사     : 1A3J-Kbp4Z2j4ImcpKTsHrp0Gs3JmL8BNmAENPCuzZpA
+ *
+ * 동작
+ *   편집 → onSpreadsheetEdit(e) → 90초 뒤 예약(연속 편집은 마지막 기준 재예약)
+ *   → triggerSyncSheets() → workflow_dispatch(sync-sheets.yml, ref: main)
+ *   → 워크플로우가 시트를 읽어 cafe.html / press.html / index.html 갱신·커밋·배포
+ *
+ * 설치: setupTriggers() 1회 실행
+ * 비밀값: 프로젝트 설정 > 스크립트 속성 > GH_TOKEN (fine-grained PAT · Actions: Read and write)
  */
 
-const SHEET_ID     = '1xXx0xDj4ri0iQXWkO5F6FxmNpOzcugdpw23aRFnbLpE';
-const SHEET_NAME   = '핫딜,커뮤니티단가는 해당탭만 적용됩니다';
-const GITHUB_OWNER = 'rlwls02145-cell';
-const GITHUB_REPO  = 'Strongpeople-list';
-const TARGET_FILE  = 'data.json';
+var CAFE_ID       = '1xXx0xDj4ri0iQXWkO5F6FxmNpOzcugdpw23aRFnbLpE';
+var PRESS_ID      = '1A3J-Kbp4Z2j4ImcpKTsHrp0Gs3JmL8BNmAENPCuzZpA';
+var GH_OWNER      = 'rlwls02145-cell';
+var GH_REPO       = 'Strongpeople-list';
+var GH_WORKFLOW   = 'sync-sheets.yml';
+var GH_REF        = 'main';
+var DEBOUNCE_MS   = 90 * 1000;
+var PENDING_KEY   = 'PENDING_SYNC_TRIGGER_ID';
+var LAST_EDIT_KEY = 'LAST_EDIT_AT';
+var LAST_DISPATCH_KEY = 'LAST_DISPATCH_AT';
 
-function parseWon_(v) {
-  const num = Number(String(v || '').replace(/[^\d]/g, ''));
-  return isNaN(num) ? 0 : num;
+/** 시트 편집 시 실행되는 installable onEdit 핸들러 (두 시트 공통) */
+function onSpreadsheetEdit(e) {
+  try {
+    var ss = (e && e.source) ? e.source : null;
+    if (!ss && e && e.range) ss = e.range.getSheet().getParent();
+    if (!ss) return;
+    var id = ss.getId();
+    if (id !== CAFE_ID && id !== PRESS_ID) return;
+
+    var props = PropertiesService.getScriptProperties();
+    var stamp = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm:ss');
+    props.setProperty(LAST_EDIT_KEY, stamp + ' / ' + ss.getName());
+
+    scheduleSync_(stamp + ' / ' + ss.getName());
+  } catch (err) {
+    console.error('onSpreadsheetEdit 오류: ' + err);
+  }
 }
 
-function syncPriceListToGitHub() {
-  const ss = SpreadsheetApp.openById(SHEET_ID);
-  const sheet = ss.getSheetByName(SHEET_NAME);
-  if (!sheet) throw new Error('시트를 찾을 수 없습니다: ' + SHEET_NAME);
+/** 90초 뒤 triggerSyncSheets 실행 예약 (기존 대기 트리거는 삭제 후 재예약) */
+function scheduleSync_(reason) {
+  var props = PropertiesService.getScriptProperties();
+  deletePending_();
 
-  const token = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
-  if (!token) throw new Error('프로젝트 설정 > 스크립트 속성에 GITHUB_TOKEN을 등록해 주세요.');
+  var trig = ScriptApp.newTrigger('triggerSyncSheets')
+    .timeBased()
+    .after(DEBOUNCE_MS)
+    .create();
+  props.setProperty(PENDING_KEY, trig.getUniqueId());
+  props.setProperty('PENDING_REASON', String(reason || ''));
+  console.log('동기화 예약: ' + reason + ' / ' + trig.getUniqueId());
+}
 
-  const values = sheet.getDataRange().getDisplayValues();
-  const rich   = sheet.getDataRange().getRichTextValues();
-
-  const blocks = [];
-  for (let r = 0; r < Math.min(values.length, 30); r++) {
-    for (let c = 0; c < values[r].length; c++) {
-      if (String(values[r][c]).trim() === '단가') {
-        blocks.push({ headerRow: r, priceCol: c });
-      }
+/** 예약된 대기 트리거가 있으면 삭제 (중복 실행 방지) */
+function deletePending_() {
+  var props = PropertiesService.getScriptProperties();
+  var pending = props.getProperty(PENDING_KEY);
+  if (!pending) return;
+  try {
+    var triggers = ScriptApp.getProjectTriggers();
+    for (var i = 0; i < triggers.length; i++) {
+      if (triggers[i].getUniqueId() === pending) ScriptApp.deleteTrigger(triggers[i]);
     }
+  } catch (err) {
+    console.error('대기 트리거 삭제 실패: ' + err);
   }
-  if (blocks.length < 3) throw new Error('단가표 3개 블록을 찾지 못했습니다.');
+  props.deleteProperty(PENDING_KEY);
+}
 
-  function readSection(headerInfo) {
-    const r0 = headerInfo.headerRow;
-    const rowHdr = values[r0];
-    const gradeCol = headerInfo.priceCol - 1;
-    let nameCol = -1, boardCol = -1, urlCol = -1, memCol = -1;
-    for (let c = headerInfo.priceCol + 1; c < Math.min(rowHdr.length, headerInfo.priceCol + 8); c++) {
-      const h = String(rowHdr[c] || '').replace(/\s+/g, '');
-      if (!h) break;
-      if (h.includes('카페명') || h.includes('커뮤니티') || h.includes('채널명')) nameCol = c;
-      else if (h.includes('게시판') || h.includes('카테고리')) boardCol = c;
-      else if (h.includes('링크') || h.includes('URL') || h.includes('주소')) urlCol = c;
-      else if (h.includes('회원')) memCol = c;
-    }
-    const rows = [];
-    let idx = 1;
-    for (let r = r0 + 1; r < values.length; r++) {
-      const g = String(values[r][gradeCol] || '').trim();
-      const p = parseWon_(values[r][headerInfo.priceCol]);
-      const n = nameCol >= 0 ? String(values[r][nameCol] || '').trim() : '';
-      if (!n || p <= 0) continue;
-      const b = boardCol >= 0 ? String(values[r][boardCol] || '-').trim() : '';
-      const m = memCol >= 0 ? String(values[r][memCol] || '-').trim() : '-';
-      let u = '';
-      if (urlCol >= 0) {
-        const rt = rich[r][urlCol];
-        u = (rt && rt.getLinkUrl()) ? rt.getLinkUrl() : String(values[r][urlCol] || '').trim();
-        if (!/^https?:\/\//i.test(u)) u = '';
-      }
-      rows.push([idx++, g || '기타', p, n, b, u, m]);
-    }
-    return rows;
-  }
+/** GitHub Actions sync-sheets 워크플로우를 workflow_dispatch 로 실행 */
+function triggerSyncSheets() {
+  var props = PropertiesService.getScriptProperties();
+  deletePending_();
 
-  const payload = {
-    cafe_hotdeal: readSection(blocks[0]),
-    comm_hotdeal: readSection(blocks[1]),
-    comm_general: readSection(blocks[2])
-  };
+  var token = props.getProperty('GH_TOKEN') || props.getProperty('GITHUB_TOKEN');
+  if (!token) throw new Error('스크립트 속성에 GH_TOKEN 이 없습니다.');
 
-  const jsonStr = JSON.stringify(payload, null, 2);
-  const apiUrl = 'https://api.github.com/repos/' + GITHUB_OWNER + '/' + GITHUB_REPO + '/contents/' + TARGET_FILE;
-  const headers = {
-    'Authorization': 'Bearer ' + token,
-    'Accept': 'application/vnd.github+json',
-    'X-GitHub-Api-Version': '2022-11-28'
-  };
-
-  let sha = '';
-  const getRes = UrlFetchApp.fetch(apiUrl, { method: 'get', headers: headers, muteHttpExceptions: true });
-  if (getRes.getResponseCode() === 200) {
-    sha = JSON.parse(getRes.getContentText()).sha || '';
-  }
-
-  const body = {
-    message: 'Sync price list from Google Sheet (' + Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm') + ')',
-    content: Utilities.base64Encode(jsonStr, Utilities.Charset.UTF_8),
-    branch: 'main'
-  };
-  if (sha) body.sha = sha;
-
-  const putRes = UrlFetchApp.fetch(apiUrl, {
-    method: 'put',
-    headers: headers,
+  var url = 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO +
+            '/actions/workflows/' + GH_WORKFLOW + '/dispatches';
+  var res = UrlFetchApp.fetch(url, {
+    method: 'post',
     contentType: 'application/json',
-    payload: JSON.stringify(body),
+    headers: {
+      Authorization: 'Bearer ' + token,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    },
+    payload: JSON.stringify({ ref: GH_REF }),
     muteHttpExceptions: true
   });
 
-  Logger.log('GitHub PUT status: ' + putRes.getResponseCode());
-  if (putRes.getResponseCode() !== 200 && putRes.getResponseCode() !== 201) {
-    throw new Error('GitHub 오류 (' + putRes.getResponseCode() + '): ' + putRes.getContentText());
+  var code = res.getResponseCode();
+  var stamp = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm:ss');
+  props.setProperty(LAST_DISPATCH_KEY, stamp + ' / ' + code);
+
+  if (code !== 204 && code !== 200) {
+    throw new Error('GitHub dispatch 실패 (' + code + '): ' + res.getContentText());
   }
+  console.log('GitHub dispatch 성공 (' + code + ') ' + stamp);
 }
 
-/**
- * references_data.json 에 새 레퍼런스만 덧붙인다(기존 건은 그대로).
- * newItems: [{tab:'cafe', group:'🏥 병의원', n:'업체명', k:'품목', t:'후기형', u:'https://...'}]
- */
-function appendReferencesToGitHub(newItems) {
-  const token = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
-  if (!token) throw new Error('스크립트 속성에 GITHUB_TOKEN을 등록해 주세요.');
-  const api = 'https://api.github.com/repos/' + GITHUB_OWNER + '/' + GITHUB_REPO + '/contents/references_data.json';
-  const headers = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' };
-  const cur = JSON.parse(UrlFetchApp.fetch(api + '?ref=main', { headers: headers }).getContentText());
-  const data = JSON.parse(Utilities.newBlob(Utilities.base64Decode(cur.content.replace(/\n/g, ''))).getDataAsString('UTF-8'));
-  const key = u => String(u || '').replace(/\/$/, '');
-  const seen = {};
-  Object.keys(data).forEach(t => data[t].forEach(g => g.rows.forEach(r => { seen[key(r.u)] = true; })));
-  let added = 0;
-  (newItems || []).forEach(it => {
-    if (!/^https?:\/\//.test(it.u || '') || seen[key(it.u)] || !data[it.tab] || !it.n || !it.group) return;
-    let g = data[it.tab].filter(x => x.label === it.group)[0];
-    if (!g) { g = { label: it.group, rows: [] }; data[it.tab].push(g); }
-    g.rows.push({ n: it.n, k: it.k || '', t: it.t || '', u: it.u });
-    seen[key(it.u)] = true;
-    added++;
-  });
-  if (!added) return 0;
-  UrlFetchApp.fetch(api, {
-    method: 'put', headers: headers, contentType: 'application/json',
-    payload: JSON.stringify({ message: 'Add ' + added + ' references', sha: cur.sha, branch: 'main',
-      content: Utilities.base64Encode(JSON.stringify(data, null, 1), Utilities.Charset.UTF_8) })
-  });
-  return added;
+/** 최초 1회 실행: 두 시트에 installable onEdit 트리거를 중복 없이 등록 */
+function setupTriggers() {
+  var ids = [CAFE_ID, PRESS_ID];
+
+  var existing = ScriptApp.getProjectTriggers();
+  for (var i = 0; i < existing.length; i++) {
+    if (existing[i].getHandlerFunction() === 'onSpreadsheetEdit') {
+      ScriptApp.deleteTrigger(existing[i]);
+    }
+  }
+  deletePending_();
+
+  var created = [];
+  for (var j = 0; j < ids.length; j++) {
+    var t = ScriptApp.newTrigger('onSpreadsheetEdit')
+      .forSpreadsheet(ids[j])
+      .onEdit()
+      .create();
+    created.push(ids[j] + ' / ' + t.getUniqueId());
+  }
+
+  console.log('등록된 트리거: ' + listTriggers().join(' || '));
+  return created;
+}
+
+/** 트리거 목록 확인용 (실행 로그 확인) */
+function listTriggers() {
+  var out = [];
+  var triggers = ScriptApp.getProjectTriggers();
+  for (var i = 0; i < triggers.length; i++) {
+    var t = triggers[i];
+    out.push(t.getHandlerFunction() + ' | ' + t.getEventType() + ' | ' +
+             (t.getTriggerSourceId ? t.getTriggerSourceId() : '-') + ' | ' + t.getUniqueId());
+  }
+  return out;
+}
+
+/** 상태 확인용: 마지막 편집·마지막 dispatch 시각과 트리거 목록 */
+function status_() {
+  var props = PropertiesService.getScriptProperties();
+  var out = {
+    lastEdit: props.getProperty(LAST_EDIT_KEY),
+    lastDispatch: props.getProperty(LAST_DISPATCH_KEY),
+    pending: props.getProperty(PENDING_KEY),
+    pendingReason: props.getProperty('PENDING_REASON'),
+    hasToken: !!(props.getProperty('GH_TOKEN') || props.getProperty('GITHUB_TOKEN')),
+    triggers: listTriggers()
+  };
+  console.log(JSON.stringify(out, null, 2));
+  return out;
 }
