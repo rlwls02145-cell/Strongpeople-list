@@ -17,7 +17,8 @@
   var q = new URLSearchParams(location.search);
   var t = q.get('t') || '1';
   var pv = q.get('pv') === '1' ? '&preview=1' : '';
-  document.getElementById('f').src = './proposal.html?type=' + t + pv;
+  var v = q.get('v') ? '&v=' + q.get('v') : '';
+  document.getElementById('f').src = './proposal.html?type=' + t + pv + v;
   document.getElementById('lab').textContent = 'type=' + t + pv + ' · iframe 390x844';
 </script>
 </body>
