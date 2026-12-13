@@ -598,7 +598,7 @@
     <div class="hero-left">
       <span class="brand-tag">(주)강한사람들 공식 단가표</span>
       <h1>카페 총정리 리스트<span class="client-badge client-only">고객용</span></h1>
-      <p class="hero-sub" id="heroSub">일반 카페 발행 리스트 · 발행 가능 여부 · 등급</p>
+      <p class="hero-sub" id="heroSub">네이버 카페 발행 리스트 · 업종 · 회원수 · 등급</p>
     </div>
     <div class="hero-links">
       <a class="tally" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 기획안 받기</a>
@@ -929,7 +929,7 @@ applyClientNav();
 const D = {
   data: null,
   q: '', cat: -1, tab: -1, region: '', members: 0, sort: 'members_desc',
-  flags: { pub: false, act: false, hd: false },
+  flags: { act: false, hd: false },
   special: '', mode: null
 };
 const SPECIAL_LABEL = { vip: 'VIP', vvip: 'VVIP', hot: '핫딜 게시판' };
@@ -984,13 +984,12 @@ function esc(t) { return String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;'
 /* ---------- 초기 ---------- */
 function applyData(d) {
   D.data = d;
-  const pubCount = d.cafes.filter(c => c[9] === 'O').length;
   document.getElementById('heroSub').textContent =
-    `카페 ${d.cafes.length.toLocaleString('ko-KR')}곳 · 바로 발행 ${pubCount.toLocaleString('ko-KR')}곳, 나머지는 원하시면 진입해서 발행 · ${d.updated} 기준`;
+    `카페 ${d.cafes.length.toLocaleString('ko-KR')}곳 · ${d.updated} 기준`;
 
   const nb = document.getElementById('noticeBody');
-  nb.innerHTML = '<p>' + esc(d.notice) + '</p>' +
-    '<p><b>※ 표기 안내</b> 「바로 발행」은 지금 계정이 준비된 곳입니다. 「요청 시 진입」은 원하시면 진입해서 발행합니다.</p>';
+  nb.innerHTML = '<p>' + esc(String(d.notice).split('\n').filter(l => l.indexOf('발행 가능 여부') < 0).join('\n')) + '</p>' +
+    '<p>※ 카페마다 발행까지 걸리는 기간이 다릅니다. 일정은 상담하실 때 알려 드립니다.</p>';
 
   IDX.clear();
   d.cafes.forEach((c, i) => IDX.set(c, i));
@@ -1006,7 +1005,7 @@ function buildCatTabs() {
   const d = D.data;
   const wrap = document.getElementById('catTabs');
   const counts = new Array(d.c1s.length).fill(0);
-  const base = D.flags.pub ? d.cafes.filter(c => c[9] === 'O') : d.cafes;
+  const base = d.cafes;
   base.forEach(c => { counts[c[2]] = (counts[c[2]] || 0) + 1; });
   const vipN = d.cafes.filter(c => c[12]).length;
   const vvipN = d.cafes.filter(c => c[13]).length;
@@ -1022,15 +1021,13 @@ function buildCatTabs() {
   tabs.push('<button class="cattab hot' + (D.special === 'hot' ? ' active' : '') + '" data-kind="hot" type="button">핫딜 게시판 <small>' + hotN.toLocaleString('ko-KR') + '</small></button>');
   wrap.innerHTML = tabs.join('');
   const hint = document.getElementById('catHint');
-  if (hint) hint.textContent = D.flags.pub
-    ? '업종 숫자 = 바로 발행 가능한 카페만'
-    : '업종 숫자 = 전체 ' + d.cafes.length.toLocaleString('ko-KR') + '곳 기준. 바로 발행만 보려면 「바로 발행」을 누르세요';
+  if (hint) hint.textContent = '업종 숫자는 전체 ' + d.cafes.length.toLocaleString('ko-KR') + '곳 기준입니다';
   wrap.querySelectorAll('.cattab').forEach(b => {
     b.onclick = () => {
       const k = b.dataset.kind;
-      if (k === 'all') { D.cat = -1; D.special = ''; D.flags.pub = false; }
+      if (k === 'all') { D.cat = -1; D.special = ''; }
       else if (k === 'cat') { D.cat = Number(b.dataset.i); D.special = ''; }
-      else { D.cat = -1; D.special = k; D.flags.pub = false; }
+      else { D.cat = -1; D.special = k; }
       buildChips();
       buildCatTabs();
       renderList();
@@ -1045,7 +1042,7 @@ function buildSelects() {
   const d = D.data;
   const tabSel = document.getElementById('tabSelect');
   tabSel.innerHTML = '<option value="-1">탭 전체</option>' +
-    d.tabs.map((t, i) => '<option value="' + i + '">' + esc(t[1]) + ' (' + t[2].toLocaleString('ko-KR') + ')</option>').join('');
+    d.tabs.map((t, i) => t[0] === 'main' ? '' : '<option value="' + i + '">' + esc(t[1]) + ' (' + t[2].toLocaleString('ko-KR') + ')</option>').join('');
 
   const regions = {};
   d.cafes.forEach(c => { if (c[4]) regions[c[4]] = (regions[c[4]] || 0) + 1; });
@@ -1058,10 +1055,9 @@ function buildSelects() {
 function buildChips() {
   const d = D.data;
   const counts = {
-    pub: d.cafes.filter(c => c[9] === 'O').length,
     act: d.cafes.filter(c => c[8] === 'O').length
   };
-  const defs = [['pub', '바로 발행'], ['act', '활성화']];
+  const defs = [['act', '활성화']];
   const wrap = document.getElementById('flagChips');
   wrap.innerHTML = defs.map(([k, label]) =>
     '<button class="chip' + (D.flags[k] ? ' active' : '') + '" data-f="' + k + '" type="button">' + label + '<small>' + counts[k].toLocaleString('ko-KR') + '</small></button>'
@@ -1093,7 +1089,6 @@ function filteredCafes() {
     if (D.special === 'vip' && !c[12]) return false;
     if (D.special === 'vvip' && !c[13]) return false;
     if (D.special === 'hot' && !c[10]) return false;
-    if (D.flags.pub && c[9] !== 'O') return false;
     if (D.flags.act && c[8] !== 'O') return false;
     if (D.flags.hd && !c[10]) return false;
     if (D.cat >= 0 && c[2] !== D.cat) return false;
@@ -1151,7 +1146,6 @@ function rowTr(c, n) {
     + '<td class="td-dim td-region"></td>'
     + '<td class="td-num">' + compact(c[6]) + '</td>'
     + '<td class="td-dim">' + (c[7] >= 0 ? esc(d.ranks[c[7]]) : '-') + '</td>'
-    + '<td class="td-dim">' + (c[9] === 'O' ? '<span class="pub-yes">바로 발행</span>' : '<span class="pub-wait">요청 시 진입</span>') + (c[10] ? ' 🔥' : '') + '</td>'
     + '<td class="td-dim">' + grade + '</td>'
     + '<td class="td-cond">' + flagsHtml(c) + '</td>'
     + '<td class="td-act"><a class="link-btn" href="' + esc(c[1]) + '" target="_blank" rel="noopener">↗</a></td>';
@@ -1181,7 +1175,6 @@ function rowCard(c, n) {
     + '<div class="flags">' + flagsHtml(c) + '</div></div></div>'
     + '<div class="card-foot"><span class="meta">👥 <b>' + compact(c[6]) + '</b>'
     + (c[7] >= 0 ? ' · ' + esc(d.ranks[c[7]]) : '')
-    + ' · ' + (c[9] === 'O' ? '<span class="pub-yes">바로 발행</span>' : '<span class="pub-wait">요청 시 진입</span>')
     + (c[8] === 'O' ? ' · 활성' : '') + '</span>'
     + '<div class="card-actions"><a class="link-btn" href="' + esc(c[1]) + '" target="_blank" rel="noopener">카페 ↗</a></div></div>';
   card.querySelector('.card-name').textContent = c[0];
@@ -1198,7 +1191,6 @@ const HEAD_HTML = '<thead><tr>'
   + '<th style="width:86px">지역</th>'
   + '<th style="width:86px;text-align:right">회원수</th>'
   + '<th style="width:104px">랭킹</th>'
-  + '<th style="width:96px">발행 상태</th>'
   + '<th style="width:56px">등급</th>'
   + '<th>게시 조건</th>'
   + '<th style="width:48px;text-align:right">링크</th>'
@@ -1237,7 +1229,7 @@ function renderList() {
     const head = document.createElement('div');
     head.className = 'grp-h';
     head.innerHTML = '<h3>' + esc(d.c1s[k] || '기타') + '<span>' + list.length.toLocaleString('ko-KR') + '곳</span></h3>'
-      + '<span class="grp-n">' + (D.special ? SPECIAL_LABEL[D.special] : '바로 발행 ' + list.filter(c => c[9] === 'O').length.toLocaleString('ko-KR') + '곳') + '</span>';
+      + '<span class="grp-n">' + (D.special ? SPECIAL_LABEL[D.special] : '') + '</span>';
     const bd = document.createElement('div');
     bd.className = 'grp-body';
     if (view === 'table') {
@@ -1279,7 +1271,6 @@ function renderList() {
   }
   pump();
 
-  document.getElementById('summaryHint').textContent = '발행 가능 여부는 매일 11:30 업데이트됩니다';
 }
 
 function syncUrl() {
@@ -1294,7 +1285,7 @@ function applyStartTab() {
   const t = (new URLSearchParams(location.search).get('tab') || '').trim();
   if (!t) return;
   if (t === 'all') { D.cat = -1; D.special = ''; return; }
-  if (t === 'vip' || t === 'vvip' || t === 'hot') { D.special = t; D.flags.pub = false; return; }
+  if (t === 'vip' || t === 'vvip' || t === 'hot') { D.special = t; return; }
   const m = t.match(/^cat-(\d+)$/);
   if (m) { D.cat = Number(m[1]); return; }
   if (D.data) {
@@ -1417,7 +1408,7 @@ function bind() {
     document.getElementById('moreFilterBtn').classList.toggle('active', row.classList.contains('open'));
   };
   document.getElementById('resetBtn').onclick = () => {
-    D.flags = { pub: false, act: false, hd: false };
+    D.flags = { act: false, hd: false };
     D.q = ''; D.cat = -1; D.tab = -1; D.region = ''; D.members = 0; D.special = '';
     search.value = ''; clearBtn.style.display = 'none';
     document.getElementById('tabSelect').value = '-1';

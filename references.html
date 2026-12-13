@@ -255,6 +255,9 @@
     .r-go{padding:6px 8px;font-size:11px}
   }
   @media (max-width:760px){.tabs{display:grid;grid-template-columns:1fr 1fr;overflow:visible}.tab{justify-content:space-between}}
+  .typebar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;font-weight:650}
+  .typebar[hidden]{display:none}
+  .typebar button{font:inherit;font-size:12.5px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
 </style>
 <style>
   /* 모바일 페이지 전환 바 (6종 공통) */
@@ -362,6 +365,7 @@
       <span id="listSub">18개 업종 · 356건</span>
       <a class="lnk" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">업종별 추가 레퍼런스 요청 →</a>
     </div>
+    <p class="typebar" id="typebar" hidden><span id="typeText"></span><button type="button" id="typeAll">전체 글 보기</button></p>
     <p class="gnote" id="gnote" hidden></p>
     <div id="pcgroups"></div>
     <div class="cards" id="cards"></div>
@@ -372,8 +376,8 @@
 
   <section class="cta">
     <div>
-      <h3>남의 후기만 보다가<br>창 닫으실 건가요?</h3>
-      <p>업종이랑 제품만 주세요.<br>내 업종이면 어떻게 쓸지, 원고 샘플 1건 먼저 보여 드려요.</p>
+      <h3>내 업종 원고가<br>궁금하시면 문의해 주세요.</h3>
+      <p>업종과 제품을 알려 주세요.<br>원고 샘플 1건을 먼저 작성해 보여 드립니다.</p>
     </div>
     <div class="cta-act">
       <a class="p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 기획안 받기 ↗</a>
@@ -391,7 +395,7 @@
 </div>
 
 <div class="mob-cta">
-  <div class="mob-cta-txt"><b>맞춤 레퍼런스 요청</b><span>업종만 보내면 바로 찾습니다</span></div>
+  <div class="mob-cta-txt"><b>맞춤 레퍼런스 요청</b><span>업종을 알려 주시면 찾아 드립니다</span></div>
   <a class="s" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">기획안 받기</a>
   <a href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
 </div>
@@ -481,6 +485,8 @@ function render() {
   $('#listSub').textContent = `${DATA[state.tab].length}개 ${state.tab === 'thread' ? '구분' : state.tab === 'insta' ? '형식' : '업종'} · ${all.length}건`
     + (state.type ? ` · ${state.type} 발행 ${rows.length}건` : '');
   $('#shown').textContent = rows.length;
+  $('#typebar').hidden = !state.type;
+  $('#typeText').textContent = state.type ? `${state.type} 글 ${rows.length}건만 보고 있습니다.` : '';
   $('#unit').textContent = q || state.ind !== -1 ? `/ ${all.length}건` : '건';
 
   const grouped = state.ind === -1 && !q;
@@ -552,18 +558,22 @@ function syncURL() {
   try {
     const u = new URL(location.href);
     u.searchParams.set('tab', state.tab);
+    if (!state.type) u.searchParams.delete('type');
     history.replaceState(null, '', u.toString());
   } catch (e) {}
 }
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   state.tab = t.dataset.tab;
   state.ind = -1;
+  state.type = '';
   syncTabs();
   syncURL();
   renderChips();
   render();
   window.scrollTo({top: 0, behavior: 'auto'});
 });
+
+$('#typeAll').onclick = () => { state.type = ''; syncURL(); render(); };
 
 /* 검색 */
 const qInput = $('#q');

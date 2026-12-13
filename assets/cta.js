@@ -17,7 +17,9 @@
 /* 모바일: 가로 스크롤 분류 줄 → 눌러서 내려 고르는 드롭다운 (원래 버튼을 대신 눌러 준다) */
 (function () {
   var TARGETS = [['#catTabs', '업종 고르기'], ['#tabs', '분류 고르기'], ['#chips', '업종 고르기'], ['#chChips', '채널 고르기'],
-    ['#bdChips', '금액대 고르기'], ['#goalTabs', '목적 고르기'], ['.chapbar-in', '바로가기'], ['.mobtoc-in', '바로가기'], ['.chx-groups', '분류 고르기']];
+    ['#bdChips', '금액대 고르기'], ['#goalTabs', '목적 고르기'], ['.chapbar-in', '바로가기'], ['.mobtoc-in', '바로가기'], ['.chx-groups', '분류 고르기'],
+    ['#priceChips', '단가대 고르기'], ['#dtabs', '보고 싶은 항목'], ['.tabs', '분류 고르기'], ['.mtabs', '분류 고르기'],
+    ['.modal-tabs', '보기 고르기'], ['.hero-chips', '바로가기'], ['#pbChips', '담은 상품 (고르면 빠집니다)']];
   function label(el) {
     if (el.getAttribute('aria-label')) return el.getAttribute('aria-label');
     var t = el.cloneNode(true);
@@ -42,6 +44,7 @@
       });
       head = on < 0 ? 1 : 0;
       sel.innerHTML = '';
+      sel.hidden = !items.length;
       if (head) sel.add(new Option(name, ''));
       items.forEach(function (it, i) { var o = new Option(label(it), i); o.disabled = !!it.disabled; sel.add(o); });
       sel.selectedIndex = on < 0 ? 0 : on;
@@ -68,9 +71,9 @@
   document.body.classList.add('p-' + file);
   var KAKAO = file === 'sns-products' ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';
   var COPY = {
-    'index': ['어디부터 걸지\n모르겠죠?', '업종이랑 예산만 적어 주세요.\n걸 채널부터 추려서 보냅니다.'],
-    'press': ['브랜드명 검색하면\n기사 한 줄 뜨나요?', '비어 있으면 거기부터입니다.\n맞는 매체부터 골라 봅니다.'],
-    'cafe': ['3,000곳 넘게\n다 볼 필요 없습니다.', '업종이랑 지역만 주세요.\n먹히는 카페부터 추립니다.']
+    'index': ['어떤 채널부터 할지\n정해 드립니다.', '업종과 예산을 적어 주세요.\n맞는 채널을 골라 보내 드립니다.'],
+    'press': ['업종에 맞는 매체를\n골라 드립니다.', '업종과 예산을 적어 주세요.\n매체와 단가를 정리해 보내 드립니다.'],
+    'cafe': ['업종·지역에 맞는\n카페를 골라 드립니다.', '업종과 지역을 알려 주세요.\n진행할 카페 목록을 정리해 보내 드립니다.']
   };
   var c = COPY[file];
   
@@ -87,7 +90,7 @@
   end.innerHTML = '<p class="spcta-k">FREE PLAN</p><h2>' + c[0].replace('\n', '<br>') + '</h2>'
     + '<p class="spcta-s">' + c[1] + '</p>'
     + '<div class="spcta-btns">' + a(TALLY, '무료 기획안 받기', 'p') + a(KAKAO, '카톡으로 물어보기') + '</div>'
-    + '<p class="spcta-n">적는 데 1분 · 기획안은 비용 없음 · 안 맞으면 안 하셔도 됩니다</p>';
+    + '<p class="spcta-n">작성 1분 · 기획안 비용 없음 · 진행 여부는 받아 보신 뒤 정하시면 됩니다</p>';
   var foot = document.querySelector('footer');
   if (foot && foot.parentNode) foot.parentNode.insertBefore(end, foot);
   else document.body.appendChild(end);
