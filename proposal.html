@@ -65,6 +65,11 @@
   .flow{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
   .flow span{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font-size:12px;color:rgba(255,255,255,.84)}
   .flow b{font-family:var(--serif,"JetBrains Mono",monospace);font-size:9.5px;letter-spacing:.1em;color:#8FCBD2;font-weight:400}
+  .hero-cta{display:inline-flex;align-items:center;gap:9px;margin-top:22px;min-height:46px;padding:0 22px;border-radius:999px;
+    background:#F2EFE9;border:1px solid #F2EFE9;color:#0B0B0B;font-size:13.5px;font-weight:750;letter-spacing:-.02em;
+    transition:transform .15s ease,background .15s ease}
+  .hero-cta:hover{background:#fff;border-color:#fff;transform:translateY(-1px)}
+  .hero-cta i{font-style:normal;font-size:13px;line-height:1}
 
   /* ── 본문 ────────────────────────────────── */
   .wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(18px,3.4vw,28px)}
@@ -115,6 +120,19 @@
   .tg-b .ex{border:0;background:transparent;padding:0}
   .tg-b .note{margin-top:14px}
 
+  /* 카드 안쪽 미니 토글 — 겉면은 요약 1~2줄만, 부연은 접어 둔다 */
+  .mini-tg{margin-top:10px;border-top:1px solid var(--line-2)}
+  .mini-tg > summary{display:flex;align-items:center;gap:6px;min-height:34px;padding:8px 0 0;cursor:pointer;list-style:none;
+    font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:var(--accent-ink);-webkit-tap-highlight-color:transparent}
+  .mini-tg > summary::-webkit-details-marker{display:none}
+  .mini-tg > summary:hover{color:var(--ink)}
+  .mini-tg .mn-ar{flex:none;font-size:8px;line-height:1;transition:transform .18s ease}
+  .mini-tg[open] .mn-ar{transform:rotate(90deg)}
+  .mini-tg .mini-b{margin-top:7px;font-size:12.3px;line-height:1.75;color:var(--ink-3)}
+  .mini-tg .mini-b p + p{margin-top:6px}
+  .wc .mini-tg{margin-top:auto;padding-top:2px}
+  .card .mini-tg{margin-top:12px}
+
   /* 실측 성과 */
   .stat{margin-top:16px;border-radius:var(--r);background:#0B0B0B;color:#F2EFE9;padding:18px clamp(16px,2.2vw,22px)}
   .stat-k{font-family:var(--serif,"JetBrains Mono",monospace);font-size:10px;letter-spacing:.15em;color:rgba(242,239,233,.55)}
@@ -123,16 +141,21 @@
     letter-spacing:-.04em;line-height:1.2;color:#8FCBD2;font-variant-numeric:tabular-nums}
   .stat-c span{display:block;margin-top:4px;font-size:11.5px;line-height:1.5;letter-spacing:-.01em;color:rgba(242,239,233,.66)}
   .stat-n{margin-top:13px;padding-top:11px;border-top:1px solid rgba(255,255,255,.14);font-size:11.5px;line-height:1.7;color:rgba(242,239,233,.55)}
+  .stat-lead{margin-top:11px;font-family:var(--display,"Noto Serif KR",serif);font-size:clamp(19px,2.4vw,25px);font-weight:700;
+    letter-spacing:-.045em;line-height:1.34;color:#F2EFE9;font-variant-numeric:tabular-nums}
+  .stat-lead b{color:#8FCBD2;font-weight:700}
+  .stat-lead em{font-style:normal;font-size:11.5px;font-weight:600;letter-spacing:-.01em;color:rgba(242,239,233,.6);margin-left:2px}
   @media (prefers-color-scheme:dark){.stat{background:#151513;border:1px solid var(--line)}}
 
-  /* 실물 인사이트 캡처 갤러리 + 확대 보기 */
-  .gal{columns:4;column-gap:8px}
-  .gal-i{display:block;width:100%;margin:0 0 8px;padding:0;border:1px solid var(--line);border-radius:var(--r);background:var(--paper-2);
-    overflow:hidden;cursor:zoom-in;text-align:left;font:inherit;color:inherit;break-inside:avoid;-webkit-column-break-inside:avoid}
-  .gal-i img{display:block;width:100%;height:auto;background:#fff}
-  .gal-i span{display:block;padding:7px 9px 8px;font-size:11px;line-height:1.45;letter-spacing:-.01em;color:var(--ink-3)}
+  /* 실물 인사이트 캡처 갤러리 + 확대 보기 — 같은 비율 칸에 원본 전체를 담는다 */
+  .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:2px}
+  .gal-i{display:flex;flex-direction:column;width:100%;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r);
+    background:var(--card);overflow:hidden;cursor:zoom-in;text-align:left;font:inherit;color:inherit}
+  .gal-i img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;object-position:center;
+    background:#121211;border-bottom:1px solid var(--line-2)}
+  .gal-i span{display:block;flex:1;padding:8px 9px 9px;font-size:11px;line-height:1.45;letter-spacing:-.01em;color:var(--ink-3)}
   .gal-i:hover{border-color:color-mix(in srgb,var(--accent) 46%,var(--line))}
-  .gal-i:hover img{opacity:.92}
+  .gal-i:hover img{opacity:.94}
   .gal-n{margin-top:12px;font-size:11.5px;line-height:1.7;color:var(--ink-3)}
   .lb{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(8,8,8,.93)}
   .lb[hidden]{display:none!important}
@@ -275,7 +298,7 @@
   /* 좁은 화면에서는 미리보기 바가 따라붙지 않게 한다 — 본문을 한 줄도 가리지 않도록 */
   @media (max-width:1100px){.pv{position:static}}
   @media (max-width:900px){
-    .gal{columns:3}
+    .gal{grid-template-columns:repeat(3,minmax(0,1fr))}
     .wgrid{grid-template-columns:1fr}
     .wpn{grid-template-columns:1fr}
     .exgrid{grid-template-columns:1fr}
@@ -303,14 +326,17 @@
     .pv-l{display:none}
     .pv-t{display:none}
     .stat-row{gap:8px}
-    .gal{columns:2}
+    .gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .gal-i span{font-size:10.5px;padding:7px 8px 8px}
+    .hero-cta{width:100%;justify-content:center;margin-top:20px}
     .stp{gap:4px}
     .stp > div{padding:9px 9px}
   }
   @media print{
-    .topbar,.pv,.spfab,.sptop,.jump,.lb{display:none}
+    .topbar,.pv,.spfab,.sptop,.jump,.lb,.hero-cta{display:none}
     article.type details:not([open]) > .tg-b{display:block!important}
-    .tg > summary{cursor:default}
+    article.type details:not([open]) > .mini-b{display:block!important}
+    .tg > summary,.mini-tg > summary{cursor:default}
   }
 </style>
 <link rel="stylesheet" href="./assets/site.css">
@@ -354,6 +380,7 @@
         <span><b>04</b>카페·핫딜</span>
         <span><b>05</b>블로그·PR</span>
       </div>
+      <a class="hero-cta" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 원고·기획 샘플 1건 받기 <i aria-hidden="true">→</i></a>
     </div>
   </section>
 
@@ -373,21 +400,27 @@
           <span class="no">01</span>
           <h3>촬영부터 확산까지<br>한 팀이 돌립니다</h3>
           <p>자사 스튜디오(촬영·제작), 직영 인스타 8개 페이지(팔로워 221만), 자체 네이버 카페 3,000개 이상 풀을 외주 없이 씁니다.</p>
-          <p>기획사·촬영사·실행사를 따로 쓰면 수정 일정을 맞추는 데만 일주일이 갑니다.</p>
+          <details class="mini-tg"><summary><span class="mn-ar" aria-hidden="true">▶</span>자세히</summary>
+            <div class="mini-b"><p>기획사·촬영사·실행사를 따로 쓰면 수정 일정을 맞추는 데만 일주일이 갑니다.</p></div>
+          </details>
           <span class="tag">스튜디오 · 인스타 221만 · 카페 3,000개+</span>
         </article>
         <article class="card">
           <span class="no">02</span>
           <h3>동시 관리는<br>100곳을 넘기지 않습니다</h3>
           <p>전담 인력 한 명이 맡는 업체 수를 제한해 두었습니다. 누적 레퍼런스는 100곳이 넘지만, 같은 달에 돌리는 곳은 100곳까지입니다.</p>
-          <p>이번 달 계약 만료로 빠진 자리만큼만 연락드리고 있습니다. 정원이 차면 단기·소액 문의는 받지 않습니다.</p>
+          <details class="mini-tg"><summary><span class="mn-ar" aria-hidden="true">▶</span>자세히</summary>
+            <div class="mini-b"><p>이번 달 계약 만료로 빠진 자리만큼만 연락드리고 있습니다. 정원이 차면 단기·소액 문의는 받지 않습니다.</p></div>
+          </details>
           <span class="tag">월 100곳 상한 · 만료 자리만 접수</span>
         </article>
         <article class="card">
           <span class="no">03</span>
           <h3>무료 샘플 1건,<br>그다음 30분 미팅</h3>
           <p>계약 얘기 없이 원고·기획 샘플 1건을 먼저 만들어 보냅니다. 방향만 짚어 주시면 다듬어 다시 보냅니다.</p>
-          <p>당산역 사무실 내방이나 수도권 방문으로 30분만 보시면, 귀사와 경쟁사 노출 현황과 맞춤 단가표를 그 자리에서 같이 봅니다.</p>
+          <details class="mini-tg"><summary><span class="mn-ar" aria-hidden="true">▶</span>자세히</summary>
+            <div class="mini-b"><p>당산역 사무실 내방이나 수도권 방문으로 30분만 보시면, 귀사와 경쟁사 노출 현황과 맞춤 단가표를 그 자리에서 같이 봅니다.</p></div>
+          </details>
           <span class="tag">무료 샘플 → 대면 30분</span>
         </article>
       </div>
@@ -408,7 +441,9 @@
             <i aria-hidden="true">→</i>
             <div><b>STEP 2</b><strong>7일 뒤 전환 수정</strong><span>본문·댓글을 추천·키워드로</span></div>
           </div>
-          <p class="wc-f">수정 시점은 7일·10일·14일 중에 고릅니다. 댓글 1 + 대댓글 1이 붙고, 24시간 안에 삭제되면 1회 무상 재진행합니다.</p>
+          <details class="mini-tg"><summary><span class="mn-ar" aria-hidden="true">▶</span>자세히</summary>
+            <div class="mini-b"><p>수정 시점은 7일·10일·14일 중에 고릅니다. 댓글 1 + 대댓글 1이 붙고, 24시간 안에 삭제되면 1회 무상 재진행합니다.</p></div>
+          </details>
         </article>
         <article class="wc">
           <p class="wc-k"><b>EXPAND 02</b><span>10건 45만 원~</span></p>
@@ -419,7 +454,9 @@
             <i aria-hidden="true">→</i>
             <div class="ops"><span>인스타 지면</span><span>카페 정보공유형</span><span>맞춤 이미지</span></div>
           </div>
-          <p class="wc-f">인스타 유저와 네이버 검색 유저를 한 번에 잡습니다. 제작은 한 번, 배포는 세 곳입니다.</p>
+          <details class="mini-tg"><summary><span class="mn-ar" aria-hidden="true">▶</span>자세히</summary>
+            <div class="mini-b"><p>인스타 유저와 네이버 검색 유저를 한 번에 잡습니다. 제작은 한 번, 배포는 세 곳입니다.</p></div>
+          </details>
         </article>
       </div>
       <p class="note">정보공유형(10건 30만 원~)은 후기 톤을 빼고 정보를 정리하는 방식입니다. 세 방식 모두 최소 10건부터이고, 표기 단가는 VAT 별도입니다.</p>
@@ -511,12 +548,8 @@
 업로드는 15일 안에 끝냅니다. (VAT 별도)</p>
       <div class="stat">
         <p class="stat-k">실측 · 2026-09~10 · 자사 뷰티 지면 카드뉴스 1건</p>
-        <div class="stat-row">
-          <div class="stat-c"><b>35.3만</b><span>조회</span></div>
-          <div class="stat-c"><b>21.4만</b><span>도달</span></div>
-          <div class="stat-c"><b>1만+</b><span>공유 10,233</span></div>
-        </div>
-        <p class="stat-n">같은 두 달 카드뉴스·릴스 28건 합산 조회 86만 · 조회 1만 이상 18건. 좋아요보다 공유가 두 배로 붙은 카드가 조회를 만듭니다.</p>
+        <p class="stat-lead"><b>35만+</b> 조회 · <b>1만+</b> 공유</p>
+        <p class="stat-n">단일 카드뉴스 1건에서 나온 숫자입니다. 좋아요보다 공유가 두 배로 붙은 카드가 조회를 만듭니다. 같은 두 달 카드뉴스·릴스 28건 중 18건이 조회 1만을 넘었습니다.</p>
       </div>
       <details class="tg" data-pc-open>
         <summary><span class="tg-ar" aria-hidden="true">▶</span><span class="tg-t">실제 인스타 파워페이지 인사이트 캡처 (클릭해서 보기)<em>2026-11 캡처 10장 · 누르면 원본 크기로 열립니다</em></span></summary>
@@ -533,7 +566,7 @@
             <button type="button" class="gal-i" data-src="./assets/img/insights/insight-09.png" data-cap="조회 1.7만 · 좋아요 329"><img src="./assets/img/insights/insight-09.png" alt="인스타 게시물 인사이트 캡처 — 조회 1.7만" loading="lazy" decoding="async"><span>조회 1.7만 · 좋아요 329</span></button>
             <button type="button" class="gal-i" data-src="./assets/img/insights/insight-10.png" data-cap="조회 4.9천 · 좋아요 270"><img src="./assets/img/insights/insight-10.png" alt="인스타 게시물 인사이트 캡처 — 조회 4.9천" loading="lazy" decoding="async"><span>조회 4.9천 · 좋아요 270</span></button>
           </div>
-          <p class="gal-n">캡처는 게시물 인사이트 화면 그대로입니다. 게시 시점과 지면에 따라 수치는 달라지고, 같은 지면에서도 편차가 큽니다.</p>
+          <p class="gal-n">캡처는 게시물 인사이트 화면 그대로이고, 브랜드명·계정만 모자이크했습니다. 게시 시점과 지면에 따라 수치는 달라지고, 같은 지면에서도 편차가 큽니다.</p>
         </div>
       </details>
       <details class="tg" data-pc-open>
@@ -576,6 +609,7 @@
         <span><b>04</b>블로그</span>
         <span><b>05</b>언론 PR</span>
       </div>
+      <a class="hero-cta" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 원고·기획 샘플 1건 받기 <i aria-hidden="true">→</i></a>
     </div>
   </section>
 
@@ -621,7 +655,9 @@
             <i aria-hidden="true">→</i>
             <div><b>STEP 2</b><strong>7일 뒤 전환 수정</strong><span>본문·댓글을 추천·키워드로</span></div>
           </div>
-          <p class="wc-f">핫딜이 내려간 뒤에도 검색에서 이 글을 만납니다. 수정 시점은 7일·10일·14일 중에 고릅니다.</p>
+          <details class="mini-tg"><summary><span class="mn-ar" aria-hidden="true">▶</span>자세히</summary>
+            <div class="mini-b"><p>핫딜이 내려간 뒤에도 검색에서 이 글을 만납니다. 수정 시점은 7일·10일·14일 중에 고릅니다.</p></div>
+          </details>
         </article>
         <article class="wc">
           <p class="wc-k"><b>EXPAND 02</b><span>10건 45만 원~</span></p>
@@ -632,7 +668,9 @@
             <i aria-hidden="true">→</i>
             <div class="ops"><span>인스타 지면</span><span>카페 정보공유형</span><span>맞춤 이미지</span></div>
           </div>
-          <p class="wc-f">제작은 한 번, 배포는 세 곳입니다. 핫딜 이미지와 톤을 맞춰 따로 만들지 않습니다.</p>
+          <details class="mini-tg"><summary><span class="mn-ar" aria-hidden="true">▶</span>자세히</summary>
+            <div class="mini-b"><p>제작은 한 번, 배포는 세 곳입니다. 핫딜 이미지와 톤을 맞춰 따로 만들지 않습니다.</p></div>
+          </details>
         </article>
       </div>
       <div class="stat">
@@ -722,7 +760,7 @@
             <button type="button" class="gal-i" data-src="./assets/img/insights/insight-09.png" data-cap="조회 1.7만 · 좋아요 329"><img src="./assets/img/insights/insight-09.png" alt="인스타 게시물 인사이트 캡처 — 조회 1.7만" loading="lazy" decoding="async"><span>조회 1.7만 · 좋아요 329</span></button>
             <button type="button" class="gal-i" data-src="./assets/img/insights/insight-10.png" data-cap="조회 4.9천 · 좋아요 270"><img src="./assets/img/insights/insight-10.png" alt="인스타 게시물 인사이트 캡처 — 조회 4.9천" loading="lazy" decoding="async"><span>조회 4.9천 · 좋아요 270</span></button>
           </div>
-          <p class="gal-n">캡처는 게시물 인사이트 화면 그대로입니다. 게시 시점과 지면에 따라 수치는 달라지고, 같은 지면에서도 편차가 큽니다.</p>
+          <p class="gal-n">캡처는 게시물 인사이트 화면 그대로이고, 브랜드명·계정만 모자이크했습니다. 게시 시점과 지면에 따라 수치는 달라지고, 같은 지면에서도 편차가 큽니다.</p>
         </div>
       </details>
       <details class="tg" data-pc-open>
@@ -771,6 +809,7 @@
         <span><b>04</b>당근·블로그</span>
         <span><b>05</b>병원 PR</span>
       </div>
+      <a class="hero-cta" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 원고·기획 샘플 1건 받기 <i aria-hidden="true">→</i></a>
     </div>
   </section>
 
@@ -797,21 +836,28 @@
         <article class="card">
           <span class="no">01</span>
           <h3>촬영부터 카페 게시까지<br>한 곳에서</h3>
-          <p>자사 스튜디오(촬영·제작)와 자체 네이버 카페 3,000개 이상 풀을 내부에서 바로 돌립니다. 촬영 업체와 실행사를 따로 쓰면 소통과 수정 일정에만 일주일이 갑니다.</p>
+          <p>자사 스튜디오(촬영·제작)와 자체 네이버 카페 3,000개 이상 풀을 내부에서 바로 돌립니다.</p>
+          <details class="mini-tg"><summary><span class="mn-ar" aria-hidden="true">▶</span>자세히</summary>
+            <div class="mini-b"><p>촬영 업체와 실행사를 따로 쓰면 소통과 수정 일정에만 일주일이 갑니다.</p></div>
+          </details>
           <span class="tag">스튜디오 · 카페 3,000개+</span>
         </article>
         <article class="card">
           <span class="no">02</span>
           <h3>같은 상권은<br>겹쳐 받지 않습니다</h3>
           <p>같은 상권에 이미 진행 중인 병원이 있으면 그 지역은 받지 않습니다. 같은 동네에서 환자를 나눠 갖는 일을 만들지 않습니다.</p>
-          <p>동시에 맡는 곳도 정해 두어, 담당이 바뀌는 일이 없습니다.</p>
+          <details class="mini-tg"><summary><span class="mn-ar" aria-hidden="true">▶</span>자세히</summary>
+            <div class="mini-b"><p>동시에 맡는 곳도 정해 두어, 담당이 바뀌는 일이 없습니다.</p></div>
+          </details>
           <span class="tag">동일 상권 중복 배제</span>
         </article>
         <article class="card">
           <span class="no">03</span>
           <h3>무료 샘플 1건,<br>그다음 30분 미팅</h3>
           <p>계약 얘기 없이 시술 기준 원고 샘플 1건을 먼저 보냅니다. 표현이 괜찮은지 먼저 보시고 정하시면 됩니다.</p>
-          <p>병원 방문 미팅도, 당산역 사무실 내방도 가능합니다. 30분 동안 경쟁 병원 카페 노출과 맞춤 단가표를 같이 봅니다.</p>
+          <details class="mini-tg"><summary><span class="mn-ar" aria-hidden="true">▶</span>자세히</summary>
+            <div class="mini-b"><p>병원 방문 미팅도, 당산역 사무실 내방도 가능합니다. 30분 동안 경쟁 병원 카페 노출과 맞춤 단가표를 같이 봅니다.</p></div>
+          </details>
           <span class="tag">무료 샘플 → 대면 30분</span>
         </article>
       </div>
@@ -916,6 +962,7 @@
         <span><b>02</b>24시간 A/S</span>
         <span><b>03</b>화이트라벨 보고</span>
       </div>
+      <a class="hero-cta" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">대행사 테스트 물량 카톡 문의 <i aria-hidden="true">→</i></a>
     </div>
   </section>
 
@@ -934,19 +981,28 @@
         <article class="card">
           <span class="no">01</span>
           <h3>통합 채널<br>담당자 직통</h3>
-          <p>네이버 카페·커뮤니티·스레드·블로그·언론을 중간 전달 단계 없이 담당자가 직접 돌립니다. 수정 요청이 당일로 돌아옵니다.</p>
+          <p>네이버 카페·커뮤니티·스레드·블로그·언론을 중간 전달 단계 없이 담당자가 직접 돌립니다.</p>
+          <details class="mini-tg"><summary><span class="mn-ar" aria-hidden="true">▶</span>자세히</summary>
+            <div class="mini-b"><p>대대행을 거치지 않아 수정 요청이 당일로 돌아옵니다. 클라이언트 보고 일정에 맞춰 답을 드립니다.</p></div>
+          </details>
           <span class="tag">대대행 없음 · 당일 피드백</span>
         </article>
         <article class="card">
           <span class="no">02</span>
           <h3>24시간 내 삭제<br>1회 무상 A/S</h3>
-          <p>발행 직후 누락이나 삭제가 나면 책임 소재를 따지기 전에 재발행합니다. 클라이언트 보고 일정을 놓치지 않게 하는 게 먼저입니다.</p>
+          <p>발행 직후 누락이나 삭제가 나면 책임 소재를 따지기 전에 재발행합니다.</p>
+          <details class="mini-tg"><summary><span class="mn-ar" aria-hidden="true">▶</span>자세히</summary>
+            <div class="mini-b"><p>클라이언트 보고 일정을 놓치지 않게 하는 게 먼저입니다. 24시간 안에 삭제된 건은 1회 무상으로 다시 돌립니다.</p></div>
+          </details>
           <span class="tag">정산 핑계 없이 즉시 재발행</span>
         </article>
         <article class="card">
           <span class="no">03</span>
           <h3>화이트라벨<br>결과 보고서</h3>
-          <p>대행사 내부 보고 양식과 로고에 맞춰 결과 리포트를 납품합니다. 발행 링크와 처리 결과를 그대로 넘깁니다.</p>
+          <p>대행사 내부 보고 양식과 로고에 맞춰 결과 리포트를 납품합니다.</p>
+          <details class="mini-tg"><summary><span class="mn-ar" aria-hidden="true">▶</span>자세히</summary>
+            <div class="mini-b"><p>발행 링크와 처리 결과를 그대로 넘깁니다. 회차별 삭제·재발행 내역까지 정리해 드립니다.</p></div>
+          </details>
           <span class="tag">대행사 양식 · 링크 포함</span>
         </article>
       </div>
@@ -975,7 +1031,9 @@
             <i aria-hidden="true">→</i>
             <div><b>STEP 2</b><strong>7일 뒤 전환 수정</strong><span>본문·댓글을 추천·키워드로</span></div>
           </div>
-          <p class="wc-f">7일·10일·14일 중 수정 시점을 정합니다. 24시간 안에 삭제되면 1회 무상 재발행으로 받칩니다.</p>
+          <details class="mini-tg"><summary><span class="mn-ar" aria-hidden="true">▶</span>자세히</summary>
+            <div class="mini-b"><p>7일·10일·14일 중 수정 시점을 정합니다. 24시간 안에 삭제되면 1회 무상 재발행으로 받칩니다.</p></div>
+          </details>
         </article>
         <article class="wc">
           <p class="wc-k"><b>EXPAND 02</b><span>10건 45만 원~</span></p>
@@ -986,7 +1044,9 @@
             <i aria-hidden="true">→</i>
             <div class="ops"><span>인스타 지면</span><span>카페 정보공유형</span><span>맞춤 이미지</span></div>
           </div>
-          <p class="wc-f">대행사는 결과 링크와 발행 결과만 받아 보고서에 붙이면 됩니다. 제작 단가가 세 번 나가지 않습니다.</p>
+          <details class="mini-tg"><summary><span class="mn-ar" aria-hidden="true">▶</span>자세히</summary>
+            <div class="mini-b"><p>대행사는 결과 링크와 발행 결과만 받아 보고서에 붙이면 됩니다. 제작 단가가 세 번 나가지 않습니다.</p></div>
+          </details>
         </article>
       </div>
     </section>
@@ -1036,6 +1096,18 @@
           <p class="note">인스타그램 파워페이지 8개 지면도 직접 실행합니다. 단독 부킹 시 하이라이트 고정이나 스토리 업로드 중 하나를 드리고, 대행사 다건·패키지는 조건 협의로 진행합니다.</p>
         </div>
       </details>
+      <details class="tg" data-pc-open>
+        <summary><span class="tg-ar" aria-hidden="true">▶</span><span class="tg-t">실제 인스타 파워페이지 인사이트 캡처 (클릭해서 보기)<em>2026-11 캡처 4장 · 누르면 원본 크기로 열립니다</em></span></summary>
+        <div class="tg-b">
+          <div class="gal">
+            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-01.png" data-cap="조회 35.4만 · 좋아요 268 · 공유 25"><img src="./assets/img/insights/insight-01.png" alt="인스타 게시물 인사이트 캡처 — 조회 35.4만" loading="lazy" decoding="async"><span>조회 35.4만 · 좋아요 268 · 공유 25</span></button>
+            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-02.jpg" data-cap="조회 13.2만 · 조회한 사람 5.6만 · 저장 4천"><img src="./assets/img/insights/insight-02.jpg" alt="인스타 게시물 인사이트 캡처 — 조회 13.2만" loading="lazy" decoding="async"><span>조회 13.2만 · 조회한 사람 5.6만 · 저장 4천</span></button>
+            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-03.png" data-cap="조회 5.2만 · 좋아요 933 · 반응 942"><img src="./assets/img/insights/insight-03.png" alt="인스타 게시물 인사이트 캡처 — 조회 5.2만" loading="lazy" decoding="async"><span>조회 5.2만 · 좋아요 933 · 반응 942</span></button>
+            <button type="button" class="gal-i" data-src="./assets/img/insights/insight-04.jpg" data-cap="조회 4.5만 · 저장 691 · 공유 45"><img src="./assets/img/insights/insight-04.jpg" alt="인스타 게시물 인사이트 캡처 — 조회 4.5만" loading="lazy" decoding="async"><span>조회 4.5만 · 저장 691 · 공유 45</span></button>
+          </div>
+          <p class="gal-n">캡처는 게시물 인사이트 화면 그대로이고, 브랜드명·계정만 모자이크했습니다. 게시 시점과 지면에 따라 수치는 달라지고, 같은 지면에서도 편차가 큽니다.</p>
+        </div>
+      </details>
     </section>
 
     <section class="sec" id="t4-terms">
@@ -1070,6 +1142,7 @@
         <span><b>04</b>카페·핫딜</span>
         <span><b>05</b>블로그·PR</span>
       </div>
+      <a class="hero-cta" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 원고·기획 샘플 1건 받기 <i aria-hidden="true">→</i></a>
     </div>
   </section>
 
@@ -1107,12 +1180,8 @@
 업로드는 15일 안에 끝냅니다. (VAT 별도)</p>
       <div class="stat">
         <p class="stat-k">실측 · 2026-09~10 · 자사 뷰티 지면 카드뉴스 1건</p>
-        <div class="stat-row">
-          <div class="stat-c"><b>35.3만</b><span>조회</span></div>
-          <div class="stat-c"><b>21.4만</b><span>도달</span></div>
-          <div class="stat-c"><b>1만+</b><span>공유 10,233</span></div>
-        </div>
-        <p class="stat-n">같은 두 달 카드뉴스·릴스 28건 합산 조회 86만 · 조회 1만 이상 18건. 같은 지면에서도 편차가 커서, 평균이 아니라 중간값으로 말씀드립니다.</p>
+        <p class="stat-lead"><b>35만+</b> 조회 · <b>1만+</b> 공유</p>
+        <p class="stat-n">단일 카드뉴스 1건에서 나온 숫자입니다. 같은 지면에서도 편차가 커서, 평균으로 부풀리지 않고 실측값 그대로 적습니다. 같은 두 달 카드뉴스·릴스 28건 중 18건이 조회 1만을 넘었습니다.</p>
       </div>
       <details class="tg" data-pc-open>
         <summary><span class="tg-ar" aria-hidden="true">▶</span><span class="tg-t">실제 인스타 파워페이지 인사이트 캡처 (클릭해서 보기)<em>2026-11 캡처 10장 · 누르면 원본 크기로 열립니다</em></span></summary>
@@ -1129,7 +1198,7 @@
             <button type="button" class="gal-i" data-src="./assets/img/insights/insight-09.png" data-cap="조회 1.7만 · 좋아요 329"><img src="./assets/img/insights/insight-09.png" alt="인스타 게시물 인사이트 캡처 — 조회 1.7만" loading="lazy" decoding="async"><span>조회 1.7만 · 좋아요 329</span></button>
             <button type="button" class="gal-i" data-src="./assets/img/insights/insight-10.png" data-cap="조회 4.9천 · 좋아요 270"><img src="./assets/img/insights/insight-10.png" alt="인스타 게시물 인사이트 캡처 — 조회 4.9천" loading="lazy" decoding="async"><span>조회 4.9천 · 좋아요 270</span></button>
           </div>
-          <p class="gal-n">캡처는 게시물 인사이트 화면 그대로입니다. 게시 시점과 지면에 따라 수치는 달라지고, 같은 지면에서도 편차가 큽니다.</p>
+          <p class="gal-n">캡처는 게시물 인사이트 화면 그대로이고, 브랜드명·계정만 모자이크했습니다. 게시 시점과 지면에 따라 수치는 달라지고, 같은 지면에서도 편차가 큽니다.</p>
         </div>
       </details>
       <details class="tg" data-pc-open>
@@ -1165,7 +1234,9 @@
             <i aria-hidden="true">→</i>
             <div class="ops"><span>인스타 지면</span><span>카페 정보공유형</span><span>맞춤 이미지</span></div>
           </div>
-          <p class="wc-f">인스타 유저와 네이버 검색 유저를 한 번에 잡습니다. 제작·배포가 한 번이라 건당 단가가 낮습니다.</p>
+          <details class="mini-tg"><summary><span class="mn-ar" aria-hidden="true">▶</span>자세히</summary>
+            <div class="mini-b"><p>인스타 유저와 네이버 검색 유저를 한 번에 잡습니다. 제작·배포가 한 번이라 건당 단가가 낮습니다.</p></div>
+          </details>
         </article>
         <article class="wc">
           <p class="wc-k"><b>EXPAND 02</b><span>10건 25만 원~</span></p>
@@ -1176,7 +1247,9 @@
             <i aria-hidden="true">→</i>
             <div><b>STEP 2</b><strong>7일 뒤 전환 수정</strong><span>본문·댓글을 추천·키워드로</span></div>
           </div>
-          <p class="wc-f">인스타에서 본 고객이 검색했을 때 만나는 자리입니다. 수정 시점은 7일·10일·14일 중에 고릅니다.</p>
+          <details class="mini-tg"><summary><span class="mn-ar" aria-hidden="true">▶</span>자세히</summary>
+            <div class="mini-b"><p>인스타에서 본 고객이 검색했을 때 만나는 자리입니다. 수정 시점은 7일·10일·14일 중에 고릅니다.</p></div>
+          </details>
         </article>
       </div>
     </section>
@@ -1427,6 +1500,30 @@
 /* 접이식 토글: PC는 펼쳐서, 모바일은 접어서 시작. 사용자가 직접 누른 토글은 그 상태를 유지한다. */
 (function () {
   var MQ = window.matchMedia ? window.matchMedia('(min-width: 900px)') : null;
+  var KEY = 'sp.proposal.toggles.v2';
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { store = {}; }
+  function keyOf(d) {
+    var art = d.closest ? d.closest('article.type') : null;
+    var t = art ? art.getAttribute('data-type') : '0';
+    var scope = art || document;
+    var i = Array.prototype.indexOf.call(scope.querySelectorAll('details'), d);
+    return 't' + t + '-' + i;
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
+  }
+  function restore() {
+    var list = document.querySelectorAll('details');
+    for (var i = 0; i < list.length; i++) {
+      var d = list[i];
+      var k = keyOf(d);
+      if (Object.prototype.hasOwnProperty.call(store, k)) {
+        d.open = !!store[k];
+        d.setAttribute('data-user', '1');
+      }
+    }
+  }
   function applyDefaults() {
     var list = document.querySelectorAll('details[data-pc-open]');
     for (var i = 0; i < list.length; i++) {
@@ -1435,13 +1532,19 @@
       d.open = MQ ? MQ.matches : false;
     }
   }
+  restore();
+  applyDefaults();
   document.addEventListener('click', function (e) {
     var s = e.target.closest && e.target.closest('summary');
     if (!s) return;
     var d = s.parentElement;
-    if (d && d.tagName === 'DETAILS') d.setAttribute('data-user', '1');
+    if (!d || d.tagName !== 'DETAILS') return;
+    d.setAttribute('data-user', '1');
+    setTimeout(function () {
+      store[keyOf(d)] = d.open ? 1 : 0;
+      save();
+    }, 0);
   }, true);
-  applyDefaults();
   if (MQ) {
     if (MQ.addEventListener) MQ.addEventListener('change', applyDefaults);
     else if (MQ.addListener) MQ.addListener(applyDefaults);

@@ -6,3 +6,5 @@ tools/danggeun_regions.json
 tools/ref_links.json
 _unified_index.html
 __pycache__/
+tools/_mosaic_preview/
+mosaic-work/

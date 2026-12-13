@@ -91,7 +91,8 @@
 | `guide.html` | 가이드·양식·예시 | `#cafe` `#cafe-sns` `#rank` `#blog` `#press` `#copy` `#report` `#hotdeal` `#danggeun` `#proposal` |
 | `references-extra.html` | 상위노출·블로그·언론 레퍼런스 | `?tab=blogdist|press|jisin|blogrank|danggeun` |
 | `package-hotdeal.html` | 핫딜 패키지 안내 | 리뷰 작업 + 사전 배포, 서비스 조건, 진행 조건 |
-| `proposal.html` | 아웃바운드 맞춤 제안서 5종 | `?type=1` 통합 · `2` 핫딜 특가 · `3` 병의원 · `4` 대행사 · `5` 인스타·SNS(기본 `1`). 유형 전환은 `?preview=1`일 때만 **상단바 바로 아래 얇은 서브바**로 노출. 본문은 `<details>` 접이식 — 모바일(≤899px) 기본 접힘 / PC(≥900px) `data-pc-open`는 기본 펼침(JS 초기화, 사용자가 누른 토글은 유지). 상단 점프 칩(`#t1-weapon` 등)은 접힌 토글을 열고 이동 |
+| `proposal.html` | 아웃바운드 맞춤 제안서 5종 | `?type=1` 통합 · `2` 핫딜 특가 · `3` 병의원 · `4` 대행사 · `5` 인스타·SNS(기본 `1`). 유형 전환은 `?preview=1`일 때만 **상단바 바로 아래 얇은 서브바**로 노출. 본문은 `<details>` 접이식 — 모바일(≤899px) 기본 접힘 / PC(≥900px) `data-pc-open`는 기본 펼침. 카드 안쪽 `.mini-tg`(자세히)는 PC·모바일 모두 기본 접힘. **사용자가 누른 토글 상태는 `localStorage`(`sp.proposal.toggles.v2`)에 유형별로 저장**해 새로고침·유형 이동 뒤에도 유지. 상단 점프 칩(`#t1-weapon` 등)은 접힌 토글을 열고 이동. 표지 바로 아래 `무료 샘플 1건 받기` 퀵 버튼(type=4는 대행사 테스트 물량 카톡) |
+| `proposal-1~5.html` | 카톡·메일 링크 미리보기 진입점 | 유형별 `title`·`og:title`·`og:description`만 갖는 얇은 페이지. 접속하면 `?client=1`·`?preview=1` 등 쿼리를 그대로 넘겨 `proposal.html?type=N`으로 즉시 이동(JS `location.replace` + meta refresh 폴백). 본문은 갖지 않는다 |
 
 ### 3-0. 공통 자산 (`assets/`)
 
@@ -101,7 +102,7 @@
 | `grades.js` | `cafe`·`products` | 카페 등급 4종 구성 예시(○○ 표기, "실제 게시글 아님" 문구 유지) |
 | `cta.js` | 9개 페이지 전부 | `index`·`press`·`cafe` 끝 CTA 삽입(문구는 파일 안 `COPY`), 하단 바 없는 페이지의 상담 버튼, 가운뎃점 뒤 줄바꿈 방지 |
 | `editorial.css` | 소개서·하위 6종 | 샘플 홈페이지 톤(먹색·아이보리·명조 제목). `index`·`press`·`cafe`에는 연결하지 않는다 |
-| `img/insights/` | `proposal.html` | 인스타 게시물 인사이트 실물 캡처 10장(`insight-01~10`). type=1·2·5 갤러리에서만 쓰고 **type=3에는 넣지 않는다**. 제3자 댓글·핸들이 찍힌 캡처는 넣지 않는다 |
+| `img/insights/` | `proposal.html` | 인스타 게시물 인사이트 실물 캡처 10장(`insight-01~10`). type=1·2·5·4 갤러리에서 쓰고 **type=3에는 넣지 않는다**. 캡처는 **하단 숫자 영역(조회·도달·좋아요·댓글·공유·저장·프로필 방문)을 자르지 않고**, 브랜드 로고·상호·계정 핸들 영역만 18px 블록 모자이크한다(`tools/mosaic_insights.py`로 좌표 관리(원본 덮어쓰기, 되돌리면 `git checkout -- assets/img/insights/`)). 제3자 댓글·핸들이 그대로 보이는 캡처는 넣지 않는다 |
 
 - **상단 메뉴**: 9개 페이지 모두 `.spnav` 8칸(핫딜·커뮤니티/언론사/카페 총정리/전체상품/SNS 상품/레퍼런스/가이드/카톡 상담) 고정. 1100px 이하는 4×2. 항목을 바꾸면 9개 파일을 함께 고친다.
 
