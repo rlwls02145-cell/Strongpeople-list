@@ -133,13 +133,13 @@
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="./products.html" aria-label="강한사람들 마케팅 상품 안내"><b>강한사람들<span class="client-badge">고객용</span></b><span>REFERENCE</span></a>
-    <nav class="topnav" aria-label="페이지 이동">
+    <nav class="spnav" aria-label="페이지 이동">
       <a href="./index.html">핫딜·커뮤니티</a>
       <a href="./press.html">언론사</a>
       <a href="./cafe.html">카페 총정리</a>
       <a href="./products.html">전체상품</a>
       <a href="./sns-products.html">SNS 상품</a>
-      <a href="./references.html">레퍼런스</a>
+      <a href="./references.html" class="on" aria-current="page">레퍼런스</a>
       <a href="./guide.html">가이드</a>
       <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
     </nav>
@@ -259,7 +259,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function renderTabs(active){
-  $('#tabs').innerHTML = ORDER.map(k => {
+  $('#tabs').innerHTML = ORDER.filter(k => DATA[k].count > 0).map(k => {
     const d = DATA[k];
     return '<button class="tab' + (k === active ? ' on' : '') + '" role="tab" aria-selected="' + (k === active) + '" data-tab="' + k + '">'
       + esc(d.tab) + ' <b>' + d.count + '</b></button>';
@@ -311,7 +311,7 @@ $('#tabs').addEventListener('click', e => {
   history.replaceState(null, '', u);
 });
 const start = new URLSearchParams(location.search).get('tab');
-render(DATA[start] ? start : 'blogdist');
+render(DATA[start] && DATA[start].count > 0 ? start : 'blogdist');
 
 /* 고객용 링크(?client=1) 전파 */
 (function(){

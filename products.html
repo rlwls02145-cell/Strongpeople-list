@@ -706,6 +706,8 @@
 </style>
 <link rel="stylesheet" href="./assets/site.css">
 <link rel="stylesheet" href="./assets/editorial.css">
+<script>(function(){var q=new URLSearchParams(location.search);if(q.get('client')==='1'&&q.get('special')!=='1')document.documentElement.classList.add('no-special')})()</script>
+<style>.no-special #special,.no-special a[href$="#special"]{display:none!important}</style>
 </head>
 <body>
 <a class="skip" href="#main-products">본문으로 바로가기</a>
@@ -717,28 +719,19 @@
       <b>강한사람들<span class="client-badge">고객용</span></b>
       <span>MARKETING CATALOGUE</span>
     </a>
-    <nav class="topnav" aria-label="페이지 이동">
+    <nav class="spnav" aria-label="페이지 이동">
       <a href="./index.html">핫딜·커뮤니티</a>
       <a href="./press.html">언론사</a>
       <a href="./cafe.html">카페 총정리</a>
-      <a href="./products.html" class="on" aria-current="page">전체상품 안내</a>
+      <a href="./products.html" class="on" aria-current="page">전체상품</a>
       <a href="./sns-products.html">SNS 상품</a>
       <a href="./references.html">레퍼런스</a>
+      <a href="./guide.html">가이드</a>
       <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
     </nav>
   </div>
 </header>
 
-<nav class="mobnav" aria-label="페이지 이동">
-  <div class="mobnav-in">
-    <a href="./index.html">핫딜·커뮤니티</a>
-    <a href="./press.html">언론사</a>
-    <a href="./cafe.html">카페 총정리</a>
-    <a href="./products.html" class="on" aria-current="page">전체상품</a>
-    <a href="./sns-products.html">SNS 상품</a>
-    <a href="./references.html">레퍼런스</a>
-  </div>
-</nav>
 
 <nav class="chapbar" id="chapbar" aria-label="챕터 이동">
   <div class="chapbar-in">
@@ -757,7 +750,7 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <p class="eyebrow"><i></i>(주)강한사람들 · 마케팅 상품 안내</p>
-          <h1>후기 한 건 <span class="hl">13,000원</span>부터,<br>검색 첫 화면까지 한 번에.</h1>
+          <h1>후기 한 건 <span class="hl">13,000원부터</span>,<br>검색 첫 화면까지 한 번에.</h1>
           <p class="hero-lede">돈 쓴 만큼 안 나오면, 대개 채널이 문제입니다.<br>지금 실제로 매출이 나가는 채널만 골라서, 단가 그대로 적었습니다.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 기획안 받기</a>
@@ -1065,6 +1058,7 @@
   </div>
 </div>
 
+<script>if(document.documentElement.classList.contains('no-special'))document.querySelectorAll('#special,a[href$="#special"]').forEach(function(e){e.remove()})</script>
 <script>
 const KAKAO = 'https://pf.kakao.com/_dMQyG';
 const NOTION_MAIN = './guide.html';
@@ -1110,7 +1104,7 @@ const L = {
   refUp:'./references-extra.html?tab=jisin',
   refUpPremium:'./references-extra.html?tab=blogrank',
   refPress:'./references-extra.html?tab=press',
-  refDanggeun:'./references-extra.html?tab=danggeun',
+  refDanggeun:'./guide.html#danggeun',
   refPremium1:'https://m.blog.naver.com/mntbwele204/224298124457',
   refPremium2:'https://m.blog.naver.com/PostView.naver?blogId=sungen22946&logNo=224276681184&navType=by',
   exampleHotdeal:'./guide.html#hotdeal',
@@ -1120,7 +1114,7 @@ const L = {
 const CATS = [
   { key:'nc',   no:'02', title:'네이버 · 커뮤니티', en:'NAVER & COMMUNITY' },
   { key:'blog', no:'03', title:'블로그 · 지식인',   en:'BLOG & Q&A' },
-  { key:'rank', no:'04', title:'상위노출 · 검색 최적화', en:'SEARCH RANKING' },
+  { key:'rank', no:'04', title:'상위노출 · 검색 맞춤', en:'SEARCH RANKING' },
   { key:'sns',  no:'05', title:'SNS · 당근 · 스레드 · 인스타', en:'SNS & PLATFORM' },
   { key:'etc',  no:'06', title:'언론 홍보 · 평판 관리', en:'PRESS & REPUTATION' }
 ];
@@ -1531,7 +1525,7 @@ const PRODUCTS = [
     tagline:'월 10회 포스팅 · 월 40만원부터',
     lead:'브랜드 공식 블로그를 기획부터 운영까지 맡습니다. 4개월 계약이면 홈페이지형 스킨은 무상입니다.',
     meta:['월 10회','최소 3개월','스킨 무상'],
-    summary:'월 10회(주 2~3회) 포스팅과 키워드 최적화, 트래픽 관리까지 한 팀이 맡습니다.',
+    summary:'월 10회(주 2~3회) 포스팅과 키워드 맞춤, 트래픽 관리까지 한 팀이 맡습니다.',
     diff:[['대상','자사 공식 블로그를 맡기고 싶을 때'],['방식','월 10회(주 2~3회) 기획·작성·발행 + 트래픽 관리'],['기준','월 단가 400,000 · 최소 3개월(4개월 권장) · 스킨 무상']],
     priceNote:'월 단가입니다. 첫 계약은 4개월 이상을 권장합니다.',
     tables:[
@@ -1616,7 +1610,7 @@ const PRODUCTS = [
       ['입금','진행 건을 정하고 결제합니다.'],
       ['가이드 작성','키워드와 답변 방향을 정합니다.'],
       ['원고 전달','원고를 보내거나 작성 요청합니다.'],
-      ['최적화 계정으로 업로드','계정에 맞춰 답변을 올립니다.'],
+      ['노출 잘 되는 계정으로 업로드','계정에 맞춰 답변을 올립니다.'],
       ['건수 체크 · 보고','업로드 건수와 링크를 표로 남깁니다.']
     ],
     specs:[
@@ -1912,7 +1906,7 @@ const PRODUCTS = [
     refs:[
       ['당근 가능지역', L.danggeunArea, '안내'],
       ['당근 가능 지역', L.danggeunArea, '가이드'],
-      ['레퍼런스', L.refDanggeun, '레퍼런스']
+      ['당근 가능 지역', L.refDanggeun, '지역 목록']
     ],
     guide:'질문형은 댓글로 브랜드를 추천하고, 후기형은 사용 후기 중심으로 씁니다. 대한민국이면 리스트에 없어도 모든 지역이 가능합니다.',
     refund:['원고 작성 후 취소 시 건당 3,000원을 빼고 환불합니다.','진행 시작 후에는 잔여 건의 50%만 환불됩니다.'],

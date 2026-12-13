@@ -183,6 +183,8 @@
 </style>
 <link rel="stylesheet" href="./assets/site.css">
 <link rel="stylesheet" href="./assets/editorial.css">
+<style>.tbl-req{min-width:640px}.tbl-req th,.tbl-req td{white-space:nowrap}.dg-toggle{display:none}
+@media (max-width:719px){.dg-toggle{display:block;width:100%;min-height:46px;margin-top:12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700}.dg-box:not(.open){display:none}}</style>
 </head>
 <body>
 <a class="skip" href="#content">본문으로 바로가기</a>
@@ -190,7 +192,7 @@
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="./products.html" aria-label="강한사람들 마케팅 상품 안내"><b>강한사람들<span class="client-badge">고객용</span></b><span>GUIDE &amp; FORMS</span></a>
-    <nav class="topnav" aria-label="페이지 이동">
+    <nav class="spnav" aria-label="페이지 이동">
       <a href="./index.html">핫딜·커뮤니티</a>
       <a href="./press.html">언론사</a>
       <a href="./cafe.html">카페 총정리</a>
@@ -221,7 +223,7 @@
 <section class="hero">
   <div class="hero-in">
     <p class="eyebrow"><i></i>(주)강한사람들 · 진행 자료실</p>
-    <h1>여기 있는 <em>양식 하나</em>만 채워 주시면,<br>나머지는 저희가 맞춥니다.</h1>
+    <h1>여기 있는 <em>양식 하나만</em> 채워 주시면,<br>나머지는 저희가 맞춥니다.</h1>
     <p>가이드는 길게 쓸 필요 없습니다. 브랜드·제품·강조점·희망 카페만 적어 주시면 원고가 나옵니다. 아래는 실제로 쓰는 양식과 예시 그대로입니다.</p>
     <div class="hero-chips">
       <a href="#cafe"><b>01</b>카페 바이럴</a>
@@ -463,7 +465,7 @@
         <h3>댓글 여론 요청 표 <span>Report</span></h3>
         <p class="desc">빨간 테두리 = 클라이언트 작성(요청) / 파란 테두리 = 강한사람들 작성(작업 여부).</p>
         <div class="scroll-x">
-          <table class="tbl">
+          <table class="tbl tbl-req">
             <thead><tr><th>순번</th><th>요청 카페</th><th>게시글 URL</th><th>댓글(내용)</th><th class="num">작업 여부</th><th>작업일</th></tr></thead>
             <tbody>
               <tr><td>EX</td><td>다이렉트 결혼준비</td><td>cafe.naver.com/directwedding</td><td>오르시아 웨딩링 진짜 예뻐요 ~</td><td class="num">O / X</td><td>—</td></tr>
@@ -527,7 +529,8 @@
       <p class="sec-lede">동네생활 게시가 가능한 지역 목록입니다. 대한민국이면 리스트에 없어도 진행됩니다. 표는 인구수 순입니다.</p>
       <div class="block">
         <h3>지역 목록 <span id="dgCount">173개</span></h3>
-        <div class="scroll-x" style="max-height:420px;overflow:auto">
+        <button type="button" class="dg-toggle" aria-expanded="false" aria-controls="dgBox">지역 목록 펼쳐보기</button>
+        <div class="scroll-x dg-box" id="dgBox" style="max-height:420px;overflow:auto">
           <table class="tbl" id="dgTable">
             <thead><tr><th>지역명</th><th class="num">인구수</th></tr></thead>
             <tbody></tbody>
@@ -641,5 +644,6 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
 })();
 </script>
 <script src="./assets/cta.js" defer></script>
+<script>(function(){var b=document.querySelector('.dg-toggle'),x=document.getElementById('dgBox');if(!b)return;b.addEventListener('click',function(){var o=x.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'지역 목록 접기':'지역 목록 펼쳐보기'})})()</script>
 </body>
 </html>
