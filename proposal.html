@@ -273,6 +273,7 @@
   @media (prefers-color-scheme:dark){.pv a.on{background:#F2EFE9;border-color:#F2EFE9;color:#0B0B0B}}
 
   @media (max-width:900px){
+    .gal{columns:3}
     .wgrid{grid-template-columns:1fr}
     .wpn{grid-template-columns:1fr}
     .exgrid{grid-template-columns:1fr}
@@ -299,6 +300,7 @@
     .pv-l{display:none}
     .pv-t{display:none}
     .stat-row{gap:8px}
+    .gal{columns:2}
     .stp{gap:4px}
     .stp > div{padding:9px 9px}
   }
@@ -1452,6 +1454,10 @@
       if (!p.open) p.open = true;
       var up = p.parentElement;
       p = up ? up.closest('details') : null;
+    }
+    if (el.tagName === 'SECTION') {
+      var kids = el.querySelectorAll(':scope > details');
+      for (var i = 0; i < kids.length; i++) kids[i].open = true;
     }
   }
   document.addEventListener('click', function (e) {
