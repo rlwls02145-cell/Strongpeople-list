@@ -244,3 +244,28 @@
   document.addEventListener('click', function () { setTimeout(queue, 300); });
   place();
 })();
+
+/* 유입 구분 이어받기: 주소에 ?source=inbound|outbound 가 붙어 오면 탈리 버튼과 내부 페이지 링크가 그대로 이어받는다.
+   값이 없거나 다른 값이면 각 링크의 기본값(proposal.html 은 outbound)을 그대로 둔다. */
+(function () {
+  var src = new URLSearchParams(location.search).get('source');
+  if (src !== 'inbound' && src !== 'outbound') return;
+  function patch(a) {
+    var raw = a.getAttribute('href') || '';
+    var tally = /^https:\/\/tally\.so\/r\/GezMLZ/.test(raw);
+    if (!tally && !/^(\.\/)?[\w-]+\.html([?#]|$)/.test(raw)) return;
+    var u = new URL(raw, location.href);
+    if (u.searchParams.get('source') === src) return;
+    u.searchParams.set('source', src);
+    a.setAttribute('href', tally ? u.href : './' + u.pathname.split('/').pop() + u.search + u.hash);
+  }
+  function run() { Array.prototype.forEach.call(document.querySelectorAll('a[href]'), patch); }
+  run();
+  addEventListener('load', run);
+  ['click', 'auxclick', 'contextmenu'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (a) patch(a);
+    }, true);
+  });
+})();
