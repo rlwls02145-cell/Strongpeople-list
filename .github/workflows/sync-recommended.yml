@@ -4,9 +4,16 @@ name: sync-recommended
 # 집계는 구글 계정 권한을 가진 앱스크립트(apps_script_Code.gs)가 하고,
 # 여기서는 결과만 받아 파일에 합친다(추가 전용 · 패킷 소모 0원).
 on:
+  # 앱스크립트의 GH_TOKEN 은 Actions 전용(Contents 없음)이라 repository_dispatch 대신
+  # workflow_dispatch 로 집계 결과를 input 으로 받는다.
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: '집계 결과 JSON (앱스크립트가 넘김)'
+        required: false
+        type: string
   repository_dispatch:
     types: [recommended]
-  workflow_dispatch:      # 수동 점검용(집계 payload 없이 돌면 아무것도 바꾸지 않음)
 
 permissions:
   contents: write
@@ -27,7 +34,7 @@ jobs:
           python-version: '3.12'
       - name: 집계 결과(payload) 저장
         env:
-          REC_PAYLOAD: ${{ toJson(github.event.client_payload) }}
+          REC_PAYLOAD: ${{ github.event.inputs.payload || toJson(github.event.client_payload) }}
         run: |
           python - <<'PY'
           import os, pathlib
