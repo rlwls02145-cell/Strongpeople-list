@@ -619,6 +619,8 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
   .more-btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: inherit; font-size: 13px; padding: 10px 16px; border-radius: 10px; cursor: pointer; }
 </style>
 <link rel="stylesheet" href="./assets/site.css">
+<link rel="stylesheet" href="./assets/editorial.css">
+<link rel="stylesheet" href="./assets/precision.css?v=1">
 <style>.hero{background:#0B0B0B}.hero::after{display:none}
 /* 모바일: 첫 카페가 바로 보이도록 상단을 한 줄씩으로 */
 @media (max-width:760px){
@@ -1827,6 +1829,7 @@ document.getElementById('csvBtn').addEventListener('click', function () {
 });
 </script>
 <script src="./assets/cta.js" defer></script>
+<script src="./assets/precision.js?v=1" defer></script>
 <script src="./assets/grades.js"></script>
 <script>[].forEach.call(document.querySelectorAll('[data-gsample]'),function(b){b.innerHTML=gradeSampleHTML(b.dataset.gsample);});</script>
 </body>

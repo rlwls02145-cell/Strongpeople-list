@@ -1,0 +1,341 @@
+/* 정밀 시스템 레이어: 1px 헤어라인 · 모서리 3px · 그림자 없음 · 숫자 고정폭.
+   문구·데이터·링크·스크립트는 건드리지 않고 겉 형태만 덮는다. 맨 마지막에 불러온다. */
+:root{--hair:1px solid var(--line);--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+body{font-variant-numeric:tabular-nums}
+.price,.prod-price,.num b,.fact b,td,th{font-variant-numeric:tabular-nums}
+html body .hero,html body .cta,html body .refbanner,html body .chnl,html body .side-cta{background:#0B0B0B!important}
+html body .why{background:var(--paper)!important}
+html body .mc:first-child,html body .mc:last-child{background:var(--card)!important}
+html body .eyebrow,html body .hero .eyebrow{color:rgba(242,239,233,.72)!important}
+html body .eyebrow i{background:#8FCBD2!important;box-shadow:none!important;border-radius:0!important;width:6px!important;height:6px!important}
+button,.btn,input,select,textarea{border-radius:3px}
+.spcta-btns a,.spfab,.spfab a,.mdrop,.hero-cta,.csvbtn{border-radius:3px!important}
+.spfab{box-shadow:none!important;border:1px solid rgba(242,239,233,.2)}
+.mdrop{border-radius:3px!important}
+
+/* 가격 칩: 채움 없이 숫자만 (표처럼 읽히게) */
+.row .price{background:transparent!important;padding:0!important;color:var(--ink)!important}
+.row.sel .price{box-shadow:none!important}
+.row,.lhead{border-bottom:1px solid var(--line)!important}
+.lhead{font-family:var(--mono)}
+
+/* 섹션 라벨: 큰 번호 + 가로 헤어라인 */
+.kicker{align-items:baseline!important;gap:14px!important;margin-bottom:16px!important}
+.kicker i{max-width:none!important;background:var(--line)!important}
+.kicker b.kn{font-family:var(--mono)!important;font-size:clamp(26px,3.4vw,36px)!important;line-height:1;letter-spacing:-.05em!important;color:var(--ink)!important;font-weight:400!important}
+.kicker b.kn+*,.kicker{font-family:var(--mono)}
+
+/* 표지 히어로 숫자 박스: 색 테두리 대신 윗선 */
+.nums .num{background:transparent!important;border:0!important;border-top:1px solid rgba(242,239,233,.3)!important;border-radius:0!important;padding:12px 2px 0!important}
+.flow span,.x12-cyc li{border-radius:3px!important}
+
+/* ── 3D 하드커버 (제안서 상단) ── */
+.hero-in.has-bk{display:grid;grid-template-columns:minmax(0,1fr) 20em;column-gap:clamp(28px,4.4vw,64px);font-size:16px}
+.hero-in.has-bk>*{grid-column:1;min-width:0}
+.hero-in.has-bk>.bk{grid-column:2;grid-row:1/span 12;align-self:center;font-size:17.5px}
+.hero-in.has-bk .nums{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.hero-in.has-bk .num b{font-size:clamp(26px,3vw,38px)!important}
+.bk{perspective:1300px;display:flex;justify-content:center;padding:1.2em 0 2.2em;position:relative}
+.bk::after{content:"";position:absolute;left:12%;right:4%;bottom:.9em;height:1.4em;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(6px);transform:skewX(-18deg)}
+.bk-3d{position:relative;width:14.75em;height:21.5em;transform-style:preserve-3d;will-change:transform;
+  transform:rotateX(calc(6deg + var(--rx,0deg))) rotateY(calc(-24deg + var(--ry,0deg)));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.bk-3d.live{transition:transform .09s linear}
+.bk-3d>*{position:absolute;backface-visibility:hidden}
+.bk-f{inset:0;transform:translateZ(1.1em);background:
+  linear-gradient(100deg,rgba(0,0,0,.16) 0,rgba(0,0,0,0) 4.5%,rgba(255,255,255,.55) 5.2%,rgba(0,0,0,.07) 6.6%,rgba(0,0,0,0) 9%),
+  linear-gradient(118deg,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 38%),
+  repeating-linear-gradient(0deg,rgba(0,0,0,.018) 0 1px,transparent 1px 3px),#F2EFE9;
+  color:#101010;padding:1.5em 1.3em 1.3em 1.9em;display:flex;flex-direction:column;overflow:hidden;border-radius:1px 3px 3px 1px}
+.bk-f::before{content:"";position:absolute;inset:.7em .7em .7em 1.4em;border:1px solid rgba(16,16,16,.22);pointer-events:none}
+.bk-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.62em;letter-spacing:.14em;color:#4A4742;text-transform:uppercase;position:relative}
+.bk-no{font-family:var(--mono);font-size:3.1em;line-height:1;letter-spacing:-.06em;margin:.55em 0 .1em;font-weight:400;position:relative}
+.bk-t{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-weight:500;font-size:1.02em;line-height:1.5;letter-spacing:-.03em;white-space:pre-line;position:relative}
+.bk-c{margin:auto 0 0;padding:.7em 0 0;border-top:1px solid #101010;position:relative;display:grid;gap:.18em}
+.bk-c li{display:flex;gap:.7em;font-size:.68em;line-height:1.45;color:#2c2a27;opacity:0;transform:translateX(-.4em);animation:bkin .5s ease forwards}
+.bk-c li b{font-family:var(--mono);font-weight:400;color:#716C65;flex:none}
+.bk-c li:nth-child(2){animation-delay:.08s}.bk-c li:nth-child(3){animation-delay:.16s}.bk-c li:nth-child(4){animation-delay:.24s}.bk-c li:nth-child(5){animation-delay:.32s}.bk-c li:nth-child(6){animation-delay:.4s}
+@keyframes bkin{to{opacity:1;transform:none}}
+.bk-by{position:relative;margin-top:.8em;font-size:.58em;letter-spacing:.06em;color:#716C65}
+.bk-k{inset:0;transform:translateZ(-1.1em) rotateY(180deg);background:#0B0B0B;border:1px solid #2c2a27}
+.bk-s{top:0;left:-1.1em;width:2.2em;height:100%;transform:rotateY(-90deg);background:linear-gradient(90deg,#1b1b1b,#0B0B0B 40%,#242424);border:1px solid #2c2a27;display:flex;align-items:center;justify-content:center}
+.bk-s span{writing-mode:vertical-rl;font-family:var(--mono);font-size:.56em;letter-spacing:.3em;color:#F2EFE9;opacity:.8;text-transform:uppercase}
+.bk-p{top:.2em;right:-1.05em;width:2.1em;height:calc(100% - .4em);transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#fbfaf7 0 1px,#d9d4c8 1px 2px)}
+.bk-tp{left:.2em;top:-1.05em;width:calc(100% - .2em);height:2.1em;transform:rotateX(90deg);background:repeating-linear-gradient(0deg,#fbfaf7 0 1px,#d9d4c8 1px 2px)}
+@media (max-width:860px){
+  .hero-in.has-bk{display:flex;flex-direction:column}
+  .hero-in.has-bk>.bk{order:-1;display:flex;font-size:11.5px;margin:0 0 4px;padding:.8em 0 1.8em}
+  .hero-in.has-bk .nums{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media (prefers-reduced-motion:reduce){.bk-3d,.bk-3d.live{transition:none}.bk-c li{animation:none;opacity:1;transform:none}}
+@media print{.bk{display:none}}
+
+html body .hero h1 .hl,html body .hero h1 .fx-hl{background:none!important;background-image:none!important;color:#8FCBD2!important}
+
+/* ── 자동 수집: 큰 모서리 → 3px / 그림자 제거 ── */
+.add,
+.bc img,
+.bigbtn,
+.block,
+.box,
+.brand-tag,
+.bridge,
+.btn,
+.btn-copy,
+.btn-kakao,
+.btn-reset,
+.card{border-radius:3px!important}
+.card-consult,
+.cattab,
+.ch-btns a,
+.chbtn,
+.chip,
+.chnl,
+.chx,
+.chx-g,
+.chx-search,
+.client-badge,
+.client-link,
+.colbody::-webkit-scrollbar-thumb{border-radius:3px!important}
+.colcard,
+.colhead .cn,
+.cols3 .price,
+.compare-box,
+.contact-card,
+.contact-card .cc-row a,
+.controls,
+.core-b,
+.cta,
+.cta-act a,
+.cur-f img,
+.disc{border-radius:3px!important}
+.disc-cell,
+.dnote,
+.dual .box,
+.empty,
+.ex,
+.exb,
+.exb-shots a,
+.exb-shots img,
+.exb-step,
+.exbox,
+.exbox .exbox-tag,
+.expop-box{border-radius:3px!important}
+.fb-btn,
+.fb-chip,
+.fb-d,
+.fb-fb,
+.fb-fb textarea,
+.fb-form,
+.fb-in input,
+.fb-in textarea,
+.fb-out,
+.fb-result,
+.fb-row select,
+.fb-toast{border-radius:3px!important}
+.flag,
+.flow span,
+.fx-ba,
+.fx-ba-item i,
+.fx-ba-q,
+.fx-ba-tag,
+.fx-badge,
+.gal-i .fx-badge,
+.gcard,
+.goal,
+.grade,
+.grade a{border-radius:3px!important}
+.grp-body,
+.gs-body li,
+.hbtn,
+.hero,
+.hero-alt,
+.hero-chips a,
+.hero-cta,
+.hero-flow span,
+.hero-links a,
+.ig8 a,
+.infos,
+.jchip{border-radius:3px!important}
+.jump a,
+.kid b,
+.link-btn,
+.list,
+.live a,
+.main-layout.has-cart .side-cart,
+.mc,
+.mc-flag,
+.mc-link,
+.mc-money,
+.mc-sub,
+.mc-variants{border-radius:3px!important}
+.mdl,
+.mdrop,
+.meeting,
+.mini,
+.mob-cta a,
+.mobnav a,
+.mobtoc a,
+.modal,
+.modal-tab,
+.more-btn,
+.mtab,
+.n4c{border-radius:3px!important}
+.nav4 a,
+.note,
+.notice-box,
+.num,
+.olist,
+.olist-foot,
+.olist-foot a,
+.ops span,
+.part,
+.pb-btn,
+.pb-chip,
+.pccard{border-radius:3px!important}
+.pdf,
+.pick,
+.pick-btn,
+.pk,
+.pk-price,
+.pk-save,
+.pkg,
+.policy,
+.pp8-all,
+.pp8-btn,
+.pp8-card,
+.pp8-kpi span{border-radius:3px!important}
+.preset-btn,
+.price,
+.price-sheet,
+.prod .ptable.stk tr,
+.prod-act a,
+.prod-contact,
+.prod-contact .cc-row a,
+.prodnav a,
+.proof .proof-img,
+.pv a,
+.qcopy,
+.qi{border-radius:3px!important}
+.qkakao,
+.qprices li,
+.qrow,
+.qrow:last-child,
+.qtext,
+.qty,
+.qty-ctrl,
+.quote-text,
+.r-go,
+.rb,
+.rb-go,
+.rb-tag{border-radius:3px!important}
+.rchip,
+.rclient,
+.rec-cta,
+.receipt,
+.receipt-box,
+.receipt-client,
+.refbanner,
+.rg-fold,
+.rg-item,
+.rg-shot,
+.rg-shot img,
+.rg-th{border-radius:3px!important}
+.rg-th-price div,
+.row,
+.sbox input,
+.scroll-x,
+.search,
+.search-box input,
+.search-field,
+.secref a,
+.sel,
+.sel-items .stp,
+.sel-items li,
+.sel-list{border-radius:3px!important}
+.sel-q input,
+.sheet,
+.sheet-diff,
+.sheet-foot .btn,
+.sheet::before,
+.side-cta,
+.side-in::-webkit-scrollbar-thumb,
+.skip,
+.sort-sel,
+.sortsel,
+.spcards img,
+.spcta-btns a{border-radius:3px!important}
+.spfab,
+.spfab a,
+.spnav a,
+.spnav a.kakao,
+.spquick a,
+.svc div,
+.t3-big,
+.t3-kv li,
+.t4tab-bar button,
+.t5-chips button,
+.tab,
+.tab-btn{border-radius:3px!important}
+.table-panel,
+.tb,
+.tc,
+.toast,
+.toc-cta,
+.toc-cta a,
+.topbar .topbar-in .spnav a.kakao,
+.topnav a,
+.typebar,
+.typebar button,
+.upg-item,
+.view-toggle{border-radius:3px!important}
+.vip,
+.vip-links a,
+.why article,
+.why-cta,
+.x12-big a,
+.x12-bridge,
+.x12-cyc li,
+.x12-tier p,
+.xs,
+a{border-radius:3px!important}
+.btn-primary:hover,
+.card,
+.card.picked,
+.card.selected,
+.card:hover,
+.cart-bar,
+.colcard,
+.compare-box,
+.controls,
+.eyebrow i,
+.fx-ba-bar::after,
+.fx-ba-sec .fx-ba{box-shadow:none!important}
+.fx-lift:hover,
+.goal[aria-selected="true"],
+.hero,
+.list,
+.main-layout.has-cart .side-cart,
+.mc:hover,
+.mdl,
+.modal,
+.pc-table tbody tr.rec td:first-child,
+.pccard:hover,
+.pickbar,
+.pp8-card:hover{box-shadow:none!important}
+.price-sheet,
+.qbar,
+.refbanner,
+.refbanner:hover,
+.rg-shot .fx-badge,
+.sel-bar,
+.sheet,
+.side-cta,
+.spfab,
+.spquick,
+.sptop,
+.steps li::before{box-shadow:none!important}
+.table-panel,
+.tg.core,
+.toast,
+.x12-big a,
+.x12-big a.alt{box-shadow:none!important}
