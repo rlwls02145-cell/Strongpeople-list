@@ -664,7 +664,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
     <div class="hero-left">
       <span class="brand-tag">(주)강한사람들 공식 단가표</span>
       <h1>카페 총정리 리스트<span class="client-badge client-only">고객용</span></h1>
-      <p class="hero-sub" id="heroSub"><span class="fx-hl">카페를 처음부터 다 볼 필요 없습니다.</span> 등급부터 정하세요.</p>
+      <p class="hero-sub" id="heroSub"><span class="fx-hl">카페 3,076곳을 처음부터 다 볼 필요 없습니다.</span> 등급부터 정하세요.</p>
     </div>
     <div class="hero-links">
       <a class="tally" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 기획안 받기</a>
@@ -1073,7 +1073,7 @@ function applyData(d, rec) {
   D.data = d;
   buildRec(d, rec);
   document.getElementById('heroSub').innerHTML =
-    `카페 ${d.cafes.length.toLocaleString('ko-KR')}곳을 <span class="fx-hl">처음부터 다 볼 필요 없어요.</span> 등급부터 정하세요. · ${esc(d.updated)} 기준`;
+    `카페 ${d.cafes.length.toLocaleString('ko-KR')}곳을 <span class="fx-hl">처음부터 다 볼 필요 없습니다.</span> 등급부터 정하세요. · ${esc(d.updated)} 기준`;
   setTimeout(function () { var h = document.querySelector('#heroSub .fx-hl'); if (h) h.classList.add('fx-in'); }, 400);
 
   const nb = document.getElementById('noticeBody');
