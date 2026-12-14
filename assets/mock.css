@@ -65,7 +65,7 @@
 .mk-hd-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--mk-bg);font-size:13px;font-weight:800}
 .mk-hd-q{flex:0 1 55%;min-width:0;padding:6px 12px;border:1px solid var(--mk-line);border-radius:999px;background:#fff;font-weight:500;color:var(--mk-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mk-hd-row{display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px;padding:12px;border-top:1px solid #f0f1f3;text-decoration:none;color:inherit}
-.mk-hd-on{background:#fffbe9;transition:background .45s var(--mk-e)}
+.mk-hd-on{background:#F1F8F9;transition:background .45s var(--mk-e)}
 .mk-hd-on:hover{background:#EAF4F5}
 .mk-hd-on .mk-it-t{flex:1 1 220px;margin:0}
 .mk-hd-tag{flex:0 0 auto;font-size:11px;font-weight:800;padding:3px 7px;border-radius:5px;background:#e8452c;color:#fff;margin-top:2px}

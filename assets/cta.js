@@ -234,7 +234,7 @@
         if (st.position === 'fixed' && r.height < 200) { base = Math.max(base, innerHeight - r.top + 10); break; }
       }
     });
-    b.style.bottom = base + 'px';
+    b.style.bottom = (base + (innerWidth <= 768 ? 40 : 0)) + 'px';
   }
   var queued = false;
   function queue() { if (!queued) { queued = true; setTimeout(place, 80); } }

@@ -48,6 +48,29 @@ def fetch(url, binary=False):
         return r.status, data if binary else data.decode("utf-8", "replace")
 
 
+# 시그니처 색은 민트(#8FCBD2·#1E6C78)다. 아래 노랑·크림 톤이 페이지·CSS·JS에 다시 들어오면 실패로 본다. 카카오 노랑 #FEE500 은 허용.
+YELLOW = ["#FFD23F", "#FFDD6B", "#FCD34D", "#FDE68A", "#FEF3C7", "#FFF4D6", "#F5DC00", "#FFD43B", "#FFFBEB", "#FFFBE9"]
+YELLOW_RGB = re.compile(r"rgba?\(\s*255\s*,\s*210\s*,\s*63\b")
+
+
+def check_yellow(base):
+    fails = []
+    targets = [f"{p}.html?client=1" for p in PAGES] + [d for d in DATA_FILES if d.endswith((".css", ".js"))]
+    for t in targets:
+        try:
+            _, body = fetch(base + t)
+        except Exception as e:  # noqa: BLE001
+            fails.append(f"{t}: 노랑 검사 접속 실패 ({e})")
+            continue
+        low = body.lower()
+        hit = [y for y in YELLOW if y.lower() in low]
+        if YELLOW_RGB.search(body):
+            hit.append("rgb(255,210,63)")
+        if hit:
+            fails.append(f"{t}: 노랑·크림 톤 잔여 {', '.join(hit)}")
+    return fails
+
+
 def check_http(base, samples):
     fails = []
     targets = [f"{p}.html?client=1" for p in PAGES] + DATA_FILES
@@ -143,6 +166,8 @@ def main():
         n += 1
         fails = check_http(base, a.samples)
         if not fails:
+            fails = check_yellow(base)
+        if not fails:
             if a.render:
                 fails = check_render(base)
             break
@@ -155,7 +180,7 @@ def main():
         for f in fails[:40]:
             print(" -", f)
         sys.exit(1)
-    print(f"PASS · 페이지 {len(PAGES)}개 + 파일 {len(DATA_FILES)}개 {a.samples}회씩 200·0바이트 아님" + (" · 렌더 점검 통과" if a.render else ""))
+    print(f"PASS · 페이지 {len(PAGES)}개 + 파일 {len(DATA_FILES)}개 {a.samples}회씩 200·0바이트 아님 · 노랑 잔여 0건" + (" · 렌더 점검 통과" if a.render else ""))
 
 
 if __name__ == "__main__":

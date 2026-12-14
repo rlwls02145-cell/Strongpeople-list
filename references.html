@@ -610,9 +610,9 @@ function renderChips() {
   const kbar = $('#kchips');
   bar.hidden = groups.length < 2;
   if (groups.length < 2) { $('#grpchips').innerHTML = ''; kbar.hidden = true; return; }
-  const chips = [`<button type="button" class="tc ${state.ind === -1 ? 'on' : ''}" data-i="-1" aria-pressed="${state.ind === -1}">전체 <small>${rows.length}</small></button>`];
+  const chips = [`<button type="button" class="tc ${state.ind === -1 ? 'on' : ''}" data-i="-1" aria-pressed="${state.ind === -1}">전체 <small>${state.tab === 'insta' ? `${rows.length}개 채널(${igCnt(rows)}건)` : rows.length}</small></button>`];
   groups.forEach((g, i) => {
-    chips.push(`<button type="button" class="tc ${state.ind === i ? 'on' : ''}" data-i="${i}" aria-pressed="${state.ind === i}">${esc(g.label)} <small>${g.rows.length}</small></button>`);
+    chips.push(`<button type="button" class="tc ${state.ind === i ? 'on' : ''}" data-i="${i}" aria-pressed="${state.ind === i}">${esc(g.label)} <small>${state.tab === 'insta' && igCnt(g.rows) !== g.rows.length ? `${g.rows.length}개(${igCnt(g.rows)}건)` : g.rows.length}</small></button>`);
   });
   $('#grpchips').innerHTML = chips.join('');
   $('#grpchips').querySelectorAll('.tc').forEach(b => b.onclick = () => {
@@ -679,13 +679,15 @@ function render() {
 
   const ng = DATA[state.tab].length;
   $('#listTitle').textContent = S.title;
-  $('#listSub').textContent = (ng > 1 ? `${ng}개 ${state.tab === 'thread' ? '구분' : state.tab === 'insta' ? '형식' : '업종'} · ` : '') + `${state.tab === 'insta' ? igCnt(all) : all.length}건`
+  $('#listSub').textContent = (ng > 1 ? `${ng}개 ${state.tab === 'thread' ? '구분' : state.tab === 'insta' ? '형식' : '업종'} · ` : '') + (state.tab === 'insta' ? `${all.length}개 채널(${igCnt(all)}건)` : `${all.length}건`)
     + (state.type ? ` · ${state.type} 발행 ${rows.length}건` : '')
     + (state.ind !== -1 || state.k || q ? ` · 지금 ${rows.length}건 표시` : '');
   $('#shown').textContent = rows.length;
   $('#typebar').hidden = !state.type;
   $('#typeText').textContent = state.type ? `${state.type} 글 ${rows.length}건만 보고 있습니다.` : '';
-  $('#unit').textContent = q || state.ind !== -1 || state.k ? `/ ${all.length}건` : '건';
+  $('#unit').textContent = state.tab === 'insta'
+    ? (q || state.ind !== -1 || state.k ? `/ ${all.length}개 채널(${igCnt(all)}건)` : `개 채널(${igCnt(rows)}건)`)
+    : (q || state.ind !== -1 || state.k ? `/ ${all.length}건` : '건');
 
   const secs = sectionsOf(rows);
   $('#pcgroups').innerHTML = pcHTML(secs, q);
@@ -835,8 +837,8 @@ fetch('./followers.json', {cache:'no-cache'}).then(function (r) { return r.ok ? 
   }, true);
 })();
 </script>
-<script src="./assets/cta.js?v=3" defer></script>
-<script src="./assets/precision.js?v=7" defer></script>
+<script src="./assets/cta.js?v=4" defer></script>
+<script src="./assets/precision.js?v=8" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 </body>
 </html>

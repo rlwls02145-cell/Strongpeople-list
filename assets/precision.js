@@ -72,7 +72,7 @@
     c.split(' · ').forEach(function (p) {
       p = p.trim(); if (!p) return;
       var m = p.match(/^(.*?)\s*(\d[\d,]*)\s*건$/);
-      out.push(m ? {l: m[1].trim(), v: m[2] + '건'} : {l: p, v: '●'});
+      out.push(m ? {l: m[1].trim(), v: m[2] + '건'} : {l: p, v: /협의/.test(p) ? '협의' : '●'});
     });
     return out;
   }
