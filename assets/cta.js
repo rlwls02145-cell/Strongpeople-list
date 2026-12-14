@@ -180,7 +180,7 @@
   bar.setAttribute('aria-label', '빠른 문의');
   var KAK = { 5: 'https://pf.kakao.com/_xezeMn' }, DEF_K = 'https://pf.kakao.com/_dMQyG';
   var PRICE = { 1: ['products.html', '전체 단가표'], 2: ['index.html', '핫딜 단가표'], 3: ['products.html', '전체 상품'], 4: ['products.html', '공급 단가표'], 5: ['sns-products.html', 'SNS 상품'] };
-  function client() { return new URLSearchParams(location.search).get('client') === '1' ? '?client=1' : ''; }
+  function client() { return '?client=1'; }
   function render() {
     var t = +(document.body.getAttribute('data-type') || 1), pr = PRICE[t] || PRICE[1];
     bar.innerHTML = '<a class="k" href="' + (KAK[t] || DEF_K) + '" target="_blank" rel="noopener">카톡 상담</a>' +
