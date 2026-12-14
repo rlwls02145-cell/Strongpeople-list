@@ -1,0 +1,52 @@
+name: sync-recommended
+
+# 실집행 빈도(누적 20건 이상) → assets/recommended.json 자동 추가.
+# 집계는 구글 계정 권한을 가진 앱스크립트(apps_script_Code.gs)가 하고,
+# 여기서는 결과만 받아 파일에 합친다(추가 전용 · 패킷 소모 0원).
+on:
+  repository_dispatch:
+    types: [recommended]
+  workflow_dispatch:      # 수동 점검용(집계 payload 없이 돌면 아무것도 바꾸지 않음)
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sync-recommended
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 집계 결과(payload) 저장
+        env:
+          REC_PAYLOAD: ${{ toJson(github.event.client_payload) }}
+        run: |
+          python - <<'PY'
+          import os, pathlib
+          raw = os.environ.get('REC_PAYLOAD') or ''
+          print('payload 길이:', len(raw))
+          pathlib.Path('tools/_payload.json').write_text(raw, encoding='utf-8')
+          PY
+      - name: recommended.json 갱신(추가 전용)
+        run: python tools/sync_recommended.py --payload tools/_payload.json
+      - name: 바뀐 것만 커밋·배포
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -f tools/_payload.json
+          git add assets/recommended.json
+          git diff --cached --quiet -- assets/recommended.json && { echo "변경 없음"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync recommended channels ($(TZ=Asia/Seoul date +%F))"
+          git pull --rebase --autostash
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
