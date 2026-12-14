@@ -44,12 +44,14 @@
 
 /* 모바일: 가로로 밀리는 줄(탭·칩 등)의 오른쪽 끝을 흐리게 — 더 밀 수 있을 때만 */
 (function () {
-  var SEL = '.tabs,.chips,.filter-row,.catbar-in,.chx-groups,.hero-chips,.flow,.fx-swipe,.rg-list,.rg-shots,.preset-list,.mtabs,.modal-tabs,.mobtoc-in,.chapbar-in,.jump,#catTabs';
+  var SEL = '.tiermx,.tabs,.chips,.filter-row,.catbar-in,.chx-groups,.hero-chips,.flow,.fx-swipe,.rg-list,.rg-shots,.preset-list,.mtabs,.modal-tabs,.mobtoc-in,.chapbar-in,.jump,#catTabs';
   var mq = matchMedia('(max-width:768px)');
   function upd() {
     [].forEach.call(document.querySelectorAll(SEL), function (e) {
       var on = mq.matches && e.offsetParent && /auto|scroll/.test(getComputedStyle(e).overflowX) && e.scrollWidth > e.clientWidth + 4 && e.scrollLeft + e.clientWidth < e.scrollWidth - 4;
       e.classList.toggle('fade-r', !!on);
+      var hn = e.nextElementSibling;
+      if (hn && hn.classList.contains('tmx-hint')) hn.hidden = !(mq.matches && e.scrollWidth > e.clientWidth + 4);
     });
   }
   var t;
@@ -63,7 +65,8 @@
 /* 제안서 패키지: 기존 구성 문구를 읽어 티어 매트릭스로 다시 배치한다(문구는 새로 쓰지 않는다). 원본 줄은 숨김 처리만 한다. */
 (function () {
   function txt(e) { return (e && e.textContent || '').replace(/\s+/g, ' ').trim(); }
-  function key(l) { return l.replace(/\s/g, '').replace('배포', '').replace(/^카페/, ''); }
+  var ALIAS = {'커뮤니티': '커뮤니티핫딜', '당근': '당근동네생활'};
+  function key(l) { var k = l.replace(/\s/g, '').replace('배포', '').replace(/^네이버/, '').replace(/^카페/, ''); return ALIAS[k] || k; }
   function parse(c) {
     var out = [];
     c.split(' · ').forEach(function (p) {
@@ -122,7 +125,7 @@
     h += '</tbody><tfoot><tr><td></td>';
     cols.forEach(function (c) { h += '<td class="' + (c.rec ? 'tmx-rec' : '') + '">' + esc(c.list0) + '</td>'; });
     h += '</tr></tfoot></table></div>';
-    ladder.insertAdjacentHTML('beforebegin', h);
+    ladder.insertAdjacentHTML('beforebegin', h + '<p class="tmx-hint" hidden>← 좌우로 밀어 비교 →</p>');
     var recTag = cols.filter(function (c) { return c.rec; })[0];
     if (recTag) { var t = sec.querySelector('.tiermx .tmx-r'); if (t) t.textContent = recTag.tag; }
     sec.classList.add('tiermx-on');
@@ -139,7 +142,7 @@
     'menwgirl': [['p/DfT3tEaj16i/', '좋아요 1.7천'], ['p/Des0UU-gQLX/', '좋아요 1.5천'], ['reel/DcSpRFqjlJ8/', '좋아요 1.5천'], ['reel/DaxHrydgSdY/', '조회 34.7만']],
     'travel_behappyhere': [['reel/DAvHUUgyztI/', '조회 1007만'], ['reel/DAQXxdEybHB/', '조회 436만'], ['p/Df6mfWWiaBM/', ''], ['p/DfWH5D0j4-f/', '']],
     'issue__point': [['p/DfbmEuWgMbq/', ''], ['p/DgJg5-woHlX/', ''], ['reel/DaWuhtCDB3q/', ''], ['reel/DgwrS1IEdJ0/', '']],
-    '5neul.bab': [['p/DfbfNmpAZoH/', ''], ['p/DghZPUeD2JN/', ''], ['reel/Dgy7fDkj-OJ/', ''], ['reel/DgwrOedjOt4/', '']],
+    '5neul.bab': [['p/DfbfNmpAZoH/', ''], ['p/Dg7MFm0kQll/', ''], ['reel/Dgy7fDkj-OJ/', ''], ['reel/DgwrOedjOt4/', '']],
     'rest_behappyhere': [['p/DfWqOumFFwK/', ''], ['p/DfO1CWtFCqy/', ''], ['p/Dg64IiaFPpE/', ''], ['p/Dg1Sg6ClN0M/', '']],
     'kkotbun_beauty': [['p/DgMFtvcP8o_/', ''], ['reel/Dfq8DtHDwQ1/', ''], ['p/DcNLBZhDdoE/', ''], ['p/Dg1SceCtZpA/', '']],
     'meogeulkka': [['p/Df3fZAYGkPq/', ''], ['p/DghZPUeD2JN/', ''], ['reel/Dgy7gPGhGmh/', ''], ['reel/DgpKmU9pmTs/', '']]

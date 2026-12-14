@@ -95,3 +95,12 @@ article.type .card,article.type .why article,article.type .reco{border-radius:0!
 
 @media (max-width:768px){.pp8-posts>summary{min-height:44px}}
 .pp8-card .pp8-h{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+
+/* ── products: 주력 6종 배경 통일 · 하위 옵션 패널을 그리드 안으로 · 추가 옵션 표 글자 줄바꿈 ── */
+html body .mcards>.mc:first-child,html body .mcards>.mc:last-child{background:transparent!important;background-image:none!important}
+html body .mcards>.mc-variants{grid-column:1/-1;margin:0!important;border:0!important;border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:var(--paper-2)!important}
+html body .otag,html body .oname{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+
+/* ── 티어 매트릭스: 모바일 스크롤 안내 ── */
+.tmx-hint{display:none;margin:8px 0 0;text-align:center;font-family:var(--mono,"JetBrains Mono",monospace);font-size:12px;color:var(--ink-3)}
+@media (max-width:768px){.tmx-hint:not([hidden]){display:block}}
