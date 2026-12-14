@@ -23,7 +23,7 @@ except Exception:
 
 BASE = "https://rlwls02145-cell.github.io/Strongpeople-list/"
 PAGES = ["index", "cafe", "press", "products", "sns-products", "references", "references-extra", "guide",
-         "package-hotdeal", "proposal", "proposal-1", "proposal-2", "proposal-3", "proposal-4", "proposal-5"]
+         "package-hotdeal", "proposal", "proposal-1", "proposal-2", "proposal-3", "proposal-4", "proposal-5", "proposal-in-1", "proposal-in-2", "proposal-in-3", "proposal-in-4"]
 DATA_FILES = ["cafe_data.json", "press_data.json", "references_data.json", "data.json", "assets/recommended.json",
               "assets/mock.js", "assets/mock.css", "assets/csvdl.js", "assets/precision.css", "assets/precision.js", "assets/mobile.css", "assets/system.css", "assets/fx.js", "assets/fx.css", "assets/cta.js",
               "assets/og.png", "favicon.ico"]

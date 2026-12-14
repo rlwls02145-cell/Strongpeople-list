@@ -85,7 +85,7 @@
 })();
 
 (function () {
-  var TALLY = 'https://tally.so/r/GezMLZ' + (/proposal/.test(location.pathname) ? '?source=outbound' : '');
+  var TALLY = 'https://tally.so/r/GezMLZ' + (/proposal-in-/.test(location.pathname) ? '?source=inbound' : /proposal/.test(location.pathname) ? '?source=outbound' : '');
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
   document.body.classList.add('p-' + file);
   var KAKAO = file === 'sns-products' ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';
@@ -96,7 +96,7 @@
   };
   var c = COPY[file];
   /* 대행사 제안서(type=4)는 무료 샘플 대신 전화·카톡 직통 */
-  var agency = file === 'proposal' && document.body.getAttribute('data-type') === '4';
+  var agency = /^proposal(-in-[24])?$/.test(file) && document.body.getAttribute('data-type') === '4';
   
 
   function a(href, label, cls) {

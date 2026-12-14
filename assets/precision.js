@@ -9,7 +9,7 @@
   function book(art) {
     var hin = art.querySelector('.hero .hero-in'), h1 = art.querySelector('.hero h1');
     if (!hin || !h1 || hin.querySelector('.bk')) return;
-    var n = ('0' + (art.getAttribute('data-type') || '')).slice(-2);
+    var n = ('0' + (art.getAttribute('data-cover') || art.getAttribute('data-type') || '')).slice(-2);
     var title = '';
     [].forEach.call(h1.childNodes, function (c) { title += c.nodeName === 'BR' ? '\n' : c.textContent; });
     var wrap = el('div', 'bk'); wrap.setAttribute('aria-hidden', 'true');
