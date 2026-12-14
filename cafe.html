@@ -4,6 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>강한사람들 카페 총정리 리스트</title>
+<meta name="description" content="네이버 카페 3,076곳을 등급·업종별로 정리했어요. 카페 바이럴 1건 13,000원부터예요.">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="(주)강한사람들">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="강한사람들 카페 총정리 리스트">
+<meta property="og:description" content="네이버 카페 3,076곳을 등급·업종별로 정리했어요. 카페 바이럴 1건 13,000원부터예요.">
+<meta property="og:image" content="https://rlwls02145-cell.github.io/Strongpeople-list/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rlwls02145-cell.github.io/Strongpeople-list/assets/og.png">
+<meta name="twitter:title" content="강한사람들 카페 총정리 리스트">
+<meta name="twitter:description" content="네이버 카페 3,076곳을 등급·업종별로 정리했어요. 카페 바이럴 1건 13,000원부터예요.">
+<script>
+/* 데이터 요청을 큰 스크립트보다 먼저 시작 — 매일 시트 동기화되므로 매번 최신 여부만 확인(no-cache) */
+window.__cafeP = fetch('./cafe_data.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+</script>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -582,6 +603,19 @@
     .grp-h h3 { font-size: 14.5px; }
   }
   .pc-table tbody tr { content-visibility: auto; }
+
+  /* 추천 카페 — 최상단 고정 묶음 + 호박색 하이라이트 */
+  :root { --rec-bg: #fff4d6; --rec-edge: #d99a12; --rec-ink: #7a4b00; --rec-chip: #fbe3a0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --rec-bg: rgba(240,176,48,.12); --rec-edge: #e0a832; --rec-ink: #f6d58a; --rec-chip: rgba(240,176,48,.22); }
+  }
+  .rb { display: inline-block; flex: none; white-space: nowrap; font-size: 10.5px; font-weight: 800; line-height: 1; color: var(--rec-ink); background: var(--rec-chip); border-radius: 999px; padding: 3px 7px; margin-right: 6px; vertical-align: 1px; }
+  .pc-table tbody tr.rec:not(.picked) { background: var(--rec-bg); }
+  .pc-table tbody tr.rec td:first-child { box-shadow: inset 3px 0 0 var(--rec-edge); }
+  .card.rec:not(.picked) { background: var(--rec-bg); border-color: var(--rec-edge); }
+  .grp.rec-grp .grp-h { border-bottom-color: var(--rec-edge); }
+  .more-wrap { text-align: center; padding: 18px 0 28px; min-height: 76px; }
+  .more-btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: inherit; font-size: 13px; padding: 10px 16px; border-radius: 10px; cursor: pointer; }
 </style>
 <link rel="stylesheet" href="./assets/site.css">
 <style>.hero{background:#0B0B0B}.hero::after{display:none}
@@ -757,6 +791,7 @@
 
   <div class="main-layout">
     <div id="listBody"></div>
+    <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button"></button></div>
   </div>
 
   <footer class="site-foot">
@@ -959,8 +994,24 @@ const D = {
 };
 const SPECIAL_LABEL = { vip: 'VIP', vvip: 'VVIP', hot: '핫딜 게시판' };
 const IDX = new Map();
-const CHUNK = 120;
-let renderToken = 0;
+const FIRST_ROWS = 100;   /* 처음 그리는 일반 행 수(추천 묶음은 별도로 항상 먼저) */
+const CHUNK = 150;        /* 스크롤로 이어 붙이는 단위 */
+let R = null;             /* 현재 렌더 진행 상태 */
+let moreIO = null;
+const REC_SET = new Set();   /* 추천 카페 객체 */
+const recNorm = s => String(s == null ? '' : s).replace(/\s+/g, '');
+function recFlag(c) {
+  const o = c[c.length - 1];
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return false;
+  const v = o.recommended !== undefined ? o.recommended : o['추천'];
+  return v === true || /^(y|yes|true|o)$/i.test(String(v == null ? '' : v).trim());
+}
+function buildRec(d, rec) {
+  REC_SET.clear();
+  const names = new Set(((rec && rec.cafe) || []).map(recNorm));
+  d.cafes.forEach(c => { if (names.has(recNorm(c[0])) || recFlag(c)) REC_SET.add(c); });
+}
+const REC_BADGE = '<span class="rb">⭐ 추천</span>';
 
 /* ---------- 카페바이럴 등급 단가 ---------- */
 const GRADE_NAME = { std: '스탠다드', dlx: '디럭스', prm: '프리미엄', royal: '로얄' };
@@ -1017,8 +1068,9 @@ function compact(n) {
 function esc(t) { return String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
 /* ---------- 초기 ---------- */
-function applyData(d) {
+function applyData(d, rec) {
   D.data = d;
+  buildRec(d, rec);
   document.getElementById('heroSub').innerHTML =
     `카페 ${d.cafes.length.toLocaleString('ko-KR')}곳을 <span class="fx-hl">처음부터 다 볼 필요 없어요.</span> 등급부터 정하세요. · ${esc(d.updated)} 기준`;
   setTimeout(function () { var h = document.querySelector('#heroSub .fx-hl'); if (h) h.classList.add('fx-in'); }, 400);
@@ -1174,7 +1226,8 @@ function rowTr(c, n) {
   const idx = IDX.get(c);
   const on = SEL.rows.indexOf(idx) >= 0;
   const tr = document.createElement('tr');
-  if (on) tr.className = 'picked';
+  const isRec = REC_SET.has(c);
+  tr.className = (on ? 'picked' : '') + (isRec ? ' rec' : '');
   tr.setAttribute('data-row', String(idx));
   const grade = c[13] ? 'VVIP' : (c[12] ? 'VIP' : '-');
   tr.innerHTML = '<td class="td-chk">' + chkHtml(idx) + '</td>'
@@ -1190,8 +1243,10 @@ function rowTr(c, n) {
     + '<td class="td-act"><a class="link-btn" href="' + esc(c[1]) + '" target="_blank" rel="noopener">↗</a></td>';
   tr.querySelector('.td-cat').textContent = d.c1s[c[2]];
   tr.querySelector('.td-cat').title = d.c1s[c[2]];
-  tr.querySelector('.td-name').textContent = c[0];
-  tr.querySelector('.td-name').title = c[0];
+  const tn = tr.querySelector('.td-name');
+  if (isRec) tn.innerHTML = REC_BADGE;
+  tn.appendChild(document.createTextNode(c[0]));
+  tn.title = c[0];
   tr.querySelector('.td-sub').textContent = c[3] || '-';
   tr.querySelector('.td-region').textContent = c[4] || '-';
   return tr;
@@ -1202,14 +1257,15 @@ function rowCard(c, n) {
   const idx = IDX.get(c);
   const on = SEL.rows.indexOf(idx) >= 0;
   const card = document.createElement('div');
-  card.className = 'card' + (on ? ' picked' : '');
+  const isRec = REC_SET.has(c);
+  card.className = 'card' + (on ? ' picked' : '') + (isRec ? ' rec' : '');
   card.setAttribute('data-row', String(idx));
   const gradeTag = c[13] ? '<span class="tag vvip">VVIP</span>' : (c[12] ? '<span class="tag vip">VIP</span>' : '');
   const where = [c[3], c[4], c[5]].filter(Boolean).join(' · ');
   card.innerHTML = '<div class="card-head">'
     + '<label class="chk-wrap">' + chkHtml(idx) + '</label>'
     + '<div class="card-main"><div class="badges"><span class="no-tag">#' + n + '</span>'
-    + '<span class="tag cat">' + esc(d.c1s[c[2]]) + '</span>' + gradeTag + '</div>'
+    + (isRec ? REC_BADGE : '') + '<span class="tag cat">' + esc(d.c1s[c[2]]) + '</span>' + gradeTag + '</div>'
     + '<h3 class="card-name"></h3><p class="card-sub"></p>'
     + '<div class="flags">' + flagsHtml(c) + '</div></div></div>'
     + '<div class="card-foot"><span class="meta">👥 <b>' + compact(c[6]) + '</b>'
@@ -1239,77 +1295,114 @@ function renderList() {
   if (!D.data) return;
   applyView();
   const d = D.data;
-  const rows = filteredCafes();
+  const rows = filteredCafes();           /* 검색·필터·정렬은 항상 전체 데이터 기준 */
   const body = document.getElementById('listBody');
   const view = document.body.classList.contains('mode-table') ? 'table' : 'card';
   body.innerHTML = '';
+  if (moreIO) { moreIO.disconnect(); }
+  const wrap = document.getElementById('moreWrap');
+  wrap.hidden = true;
 
   if (!rows.length) {
+    R = null;
     body.innerHTML = '<div class="empty">조건에 맞는 카페가 없어요. 업종이나 필터를 조금 넓혀 보세요.</div>';
     document.getElementById('resultCount').innerHTML = '조건에 맞는 카페 <b>0</b>곳';
     return;
   }
 
-  /* 업종별로 묶기 — VIP·VVIP는 업종과 중복 노출 */
-  const groups = new Map();
+  /* 묶음: 추천(최상단 고정) → 업종별. VIP·VVIP·추천은 업종과 중복 노출 */
+  const groups = [];
+  const recRows = rows.filter(c => REC_SET.has(c));
+  if (recRows.length) groups.push({ rec: true, title: '⭐ 추천 카페', list: recRows, note: '상단 고정' });
+  const byCat = new Map();
   rows.forEach(c => {
     const k = c[2] | 0;
-    if (!groups.has(k)) groups.set(k, []);
-    groups.get(k).push(c);
+    if (!byCat.has(k)) byCat.set(k, []);
+    byCat.get(k).push(c);
   });
-  const keys = Array.from(groups.keys()).sort((a, b) => a - b);
-
-  const jobs = [];
-  keys.forEach(k => {
-    const list = groups.get(k);
-    const sec = document.createElement('section');
-    sec.className = 'grp';
-    sec.setAttribute('data-cat', String(k));
-    const head = document.createElement('div');
-    head.className = 'grp-h';
-    head.innerHTML = '<h3>' + esc(d.c1s[k] || '기타') + '<span>' + list.length.toLocaleString('ko-KR') + '곳</span></h3>'
-      + '<span class="grp-n">' + (D.special ? SPECIAL_LABEL[D.special] : '') + '</span>';
-    const bd = document.createElement('div');
-    bd.className = 'grp-body';
-    if (view === 'table') {
-      bd.innerHTML = '<div class="table-scroll"><table class="pc-table">' + HEAD_HTML + '<tbody></tbody></table></div>';
-      const tb = bd.querySelector('tbody');
-      const all = bd.querySelector('.chk-all');
-      if (all) all.onchange = () => setVisibleSel(list, all.checked);
-      jobs.push({ el: tb, list, make: rowTr });
-    } else {
-      bd.innerHTML = '<div class="grid"></div>';
-      jobs.push({ el: bd.querySelector('.grid'), list, make: rowCard });
-    }
-    sec.appendChild(head);
-    sec.appendChild(bd);
-    body.appendChild(sec);
+  Array.from(byCat.keys()).sort((a, b) => a - b).forEach(k => {
+    groups.push({ rec: false, title: d.c1s[k] || '기타', cat: k, list: byCat.get(k), note: D.special ? SPECIAL_LABEL[D.special] : '' });
   });
 
-  /* 청크 렌더 — 처음부터 끝까지 스크롤로 전부 펼침 (더 보기 없음) */
-  const token = ++renderToken;
-  let ji = 0, ri = 0, done = 0;
-  function pump() {
-    if (token !== renderToken) return;
-    let count = 0;
-    while (ji < jobs.length && count < CHUNK) {
-      const job = jobs[ji];
-      const frag = document.createDocumentFragment();
-      while (ri < job.list.length && count < CHUNK) {
-        frag.appendChild(job.make(job.list[ri], ri + 1));
-        ri++; count++; done++;
-      }
-      job.el.appendChild(frag);
-      if (ri >= job.list.length) { ji++; ri = 0; }
-    }
-    document.getElementById('resultCount').innerHTML =
-      (rows.length === d.cafes.length ? '전체 ' : '') + '<b>' + rows.length.toLocaleString('ko-KR') + '</b>곳'
-      + (done < rows.length ? ' · <span style="color:var(--ink-3)">불러오는 중 ' + done.toLocaleString('ko-KR') + '</span>' : '')
-      + (rows.length === d.cafes.length ? '' : ' · 전체 ' + d.cafes.length.toLocaleString('ko-KR') + '곳');
-    if (ji < jobs.length) requestAnimationFrame(pump);
+  R = { token: (R ? R.token : 0) + 1, groups, gi: 0, ri: 0, done: 0, total: rows.length, view, body };
+  groups.forEach(g => { g.el = null; });
+  document.getElementById('resultCount').innerHTML =
+    (rows.length === d.cafes.length ? '전체 ' : '') + '<b>' + rows.length.toLocaleString('ko-KR') + '</b>곳'
+    + (rows.length === d.cafes.length ? '' : ' · 전체 ' + d.cafes.length.toLocaleString('ko-KR') + '곳');
+
+  renderMore(recRows.length + FIRST_ROWS);
+}
+
+/* 묶음 하나의 DOM(제목+표/카드 컨테이너)을 처음 필요할 때 만든다 */
+function openGroup(g) {
+  const view = R.view;
+  const sec = document.createElement('section');
+  sec.className = 'grp' + (g.rec ? ' rec-grp' : '');
+  if (!g.rec) sec.setAttribute('data-cat', String(g.cat));
+  const head = document.createElement('div');
+  head.className = 'grp-h';
+  head.innerHTML = '<h3>' + esc(g.title) + '<span>' + g.list.length.toLocaleString('ko-KR') + '곳</span></h3>'
+    + '<span class="grp-n">' + esc(g.note || '') + '</span>';
+  const bd = document.createElement('div');
+  bd.className = 'grp-body';
+  if (view === 'table') {
+    bd.innerHTML = '<div class="table-scroll"><table class="pc-table">' + HEAD_HTML + '<tbody></tbody></table></div>';
+    g.el = bd.querySelector('tbody');
+    g.make = rowTr;
+    const all = bd.querySelector('.chk-all');
+    if (all) all.onchange = () => setVisibleSel(g.list, all.checked);
+  } else {
+    bd.innerHTML = '<div class="grid"></div>';
+    g.el = bd.querySelector('.grid');
+    g.make = rowCard;
   }
-  pump();
+  sec.appendChild(head);
+  sec.appendChild(bd);
+  R.body.appendChild(sec);
+}
 
+/* 다음 limit개 행을 이어 붙인다. 묶음은 순서대로 열린다. */
+function renderMore(limit) {
+  if (!R) return;
+  let count = 0;
+  while (R.gi < R.groups.length && count < limit) {
+    const g = R.groups[R.gi];
+    if (!g.el) openGroup(g);
+    const frag = document.createDocumentFragment();
+    while (R.ri < g.list.length && count < limit) {
+      frag.appendChild(g.make(g.list[R.ri], R.ri + 1));
+      R.ri++; count++; R.done++;
+    }
+    g.el.appendChild(frag);
+    if (R.ri >= g.list.length) { R.gi++; R.ri = 0; }
+  }
+  watchMore();
+}
+
+/* 남은 행이 있으면 목록 끝 센티널을 감시한다(스크롤로 가까워지면 자동 이어붙임) */
+function remainingRows() {
+  let n = 0;
+  for (let i = R.gi; i < R.groups.length; i++) n += R.groups[i].list.length - (i === R.gi ? R.ri : 0);
+  return n;
+}
+function watchMore() {
+  const wrap = document.getElementById('moreWrap');
+  const btn = document.getElementById('moreBtn');
+  const left = remainingRows();
+  if (!left) { wrap.hidden = true; if (moreIO) moreIO.disconnect(); return; }
+  wrap.hidden = false;
+  btn.textContent = '아래 카페 ' + left.toLocaleString('ko-KR') + '곳이 이어서 나옵니다 (눌러서 바로 보기)';
+  if (!('IntersectionObserver' in window)) {
+    requestAnimationFrame(() => renderMore(CHUNK));
+    return;
+  }
+  if (!moreIO) {
+    moreIO = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) renderMore(CHUNK);
+    }, { rootMargin: '1400px 0px' });
+  }
+  moreIO.disconnect();
+  moreIO.observe(wrap);   /* 다시 observe 하면 아직 화면 근처에 있을 때도 한 번 더 호출된다 */
 }
 
 function syncUrl() {
@@ -1670,15 +1763,15 @@ function bind() {
     sqToast(`견적함에 담았습니다 · 카페 바이럴 ${q.N}건 (${q.cafes.length ? '희망 카페 ' + q.cafes.length + '곳' : '카페 미지정'})`);
   };
 
+  document.getElementById('moreBtn').onclick = () => renderMore(CHUNK);
   bindClientLink();
   window.addEventListener('resize', () => { applyView(); syncBarHeight(); });
 }
 
 applyView();
 bind();
-fetch('./cafe_data.json?t=' + Date.now())
-  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-  .then(applyData)
+Promise.all([window.__cafeP, window.__recP])
+  .then(function (v) { applyData(v[0], v[1]); })
   .catch(err => {
     document.getElementById('resultCount').textContent = '데이터를 불러오지 못했습니다.';
     document.getElementById('listBody').innerHTML = '<div class="empty">카페 데이터를 불러오지 못했어요.<br>(' + err.message + ')</div>';

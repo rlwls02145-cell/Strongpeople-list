@@ -4,6 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>강한사람들 언론사 매체 단가표</title>
+<meta name="description" content="언론사 지면을 업종별로 모은 단가표예요. 원고 작성 시 건당 +20,000원, VAT 별도예요.">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="(주)강한사람들">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="강한사람들 언론사 매체 단가표">
+<meta property="og:description" content="언론사 지면을 업종별로 모은 단가표예요. 원고 작성 시 건당 +20,000원, VAT 별도예요.">
+<meta property="og:image" content="https://rlwls02145-cell.github.io/Strongpeople-list/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rlwls02145-cell.github.io/Strongpeople-list/assets/og.png">
+<meta name="twitter:title" content="강한사람들 언론사 매체 단가표">
+<meta name="twitter:description" content="언론사 지면을 업종별로 모은 단가표예요. 원고 작성 시 건당 +20,000원, VAT 별도예요.">
 <style>
   :root {
     --bg: #f1f5f9;
@@ -210,6 +226,8 @@
   .pc-table th.th-act { width: 58px; text-align: right; }
   .pc-table th.th-spacer { width: auto; }
   .pc-table .td-name { font-weight: 700; color: var(--ink); white-space: nowrap; padding-right: 12px; }
+  .stop-badge { display: inline-block; font-size: 10px; font-weight: 700; color: #64748b; background: #e2e8f0; border-radius: 4px; padding: 1px 5px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+  @media (prefers-color-scheme: dark) { .stop-badge { color: #cbd5e1; background: #334155; } }
   .pc-table .td-name .also { font-size: 10px; font-weight: 600; color: var(--ink-3); margin-left: 5px; white-space: nowrap; }
   .pc-table thead th {
     position: sticky; top: 0; z-index: 2; background: var(--surface-sub); color: var(--ink-2);
@@ -520,7 +538,7 @@
     <div class="hero-left">
       <span class="brand-tag">(주)강한사람들 공식 단가표</span>
       <h1>언론사 매체 단가표 <span class="hero-pill">원고 작성 시 +20,000원/건</span><span class="client-badge client-only">고객용</span></h1>
-      <p class="hero-sub">회사 이름을 검색했는데 기사가 한 건도 안 나와요.<br>업종(지면)별 단가 · VAT 별도 · 상시 변동<br>업종 탭에서 매체를 고르고, <span class="fx-hl">원고까지 맡기면 건당 +20,000원</span>이에요.</p>
+      <p class="hero-sub">업종(지면)별 단가 · VAT 별도 · 상시 변동</p>
     </div>
     <div class="hero-links">
       <a class="tally" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 기획안 받기</a>
@@ -857,6 +875,20 @@ const PRESETS = [
 ];
 
 function won(n) { return '₩' + Number(n).toLocaleString('ko-KR'); }
+/* 데이터의 '(중단)' 표기는 이름에서 떼고 '발행 중단' 뱃지로 보여 준다(정보는 유지) */
+const STOP_RE = /\s*\(중단\)\s*$/;
+function dispName(n) { return String(n).replace(STOP_RE, ''); }
+function isStopped(n) { return STOP_RE.test(String(n)); }
+function plainName(n) { return isStopped(n) ? dispName(n) + ' (발행 중단)' : String(n); }
+function setName(el, n) {
+  el.textContent = dispName(n);
+  if (isStopped(n)) {
+    const b = document.createElement('span');
+    b.className = 'stop-badge';
+    b.textContent = '발행 중단';
+    el.appendChild(b);
+  }
+}
 function rowKey(r) { return r[0] + ':' + r[1]; }
 /* 지면(행) 수와 구분되는 고유 매체 수 */
 function mediaCount(d) { return new Set(d.rows.map(r => r[1])).size; }
@@ -972,7 +1004,7 @@ function renderCompare() {
       `<span class="cmp-pill${x.price === min ? ' low' : ''}" data-key="${encodeURIComponent(x.key)}">${x.cat} ${won(x.price + (STATE.script ? 20000 : 0))}</span>`
     ).join('');
     tr.innerHTML = `<td class="cmp-name"></td><td>${pills}</td>`;
-    tr.querySelector('.cmp-name').textContent = name;
+    setName(tr.querySelector('.cmp-name'), name);
     tr.querySelectorAll('.cmp-pill').forEach(el => {
       el.style.cursor = 'pointer';
       el.onclick = () => {
@@ -1121,7 +1153,7 @@ function render() {
           <div class="card-actions">${act}</div>
         </div>`;
       card.querySelector('.cat-tag').textContent = d.cats[r[0]];
-      card.querySelector('.card-name').textContent = r[1];
+      setName(card.querySelector('.card-name'), r[1]);
       const note = card.querySelector('.members');
       const others = d.rows.filter(x => x[1] === r[1] && x[0] !== r[0]).length;
       note.textContent = others > 0 ? `📰 다른 업종 ${others}곳에도 등재` : '📰 단일 업종 등재';
@@ -1189,7 +1221,7 @@ function render() {
           <td></td>`;
         tr.querySelector('.td-cat').textContent = d.cats[r[0]];
         const nameEl = tr.querySelector('.td-name');
-        nameEl.textContent = r[1];
+        setName(nameEl, r[1]);
         if (others.length) {
           const also = document.createElement('span');
           also.className = 'also';
@@ -1273,7 +1305,7 @@ function updateCart() {
         </span>
         <span>${won(it.price * qty)}</span>
       </span>`;
-    row.querySelector('.nm').textContent = it.name;
+    row.querySelector('.nm').textContent = plainName(it.name);
     row.querySelector('.q-minus').onclick = () => changeQtyId(it.id, -1);
     row.querySelector('.q-plus').onclick = () => changeQtyId(it.id, 1);
     sideList.appendChild(row);
@@ -1286,7 +1318,7 @@ function quoteText(items, client) {
   const vatInc = Math.round(sum * 1.1);
   const lines = items.map(it => {
     const qty = Number(it.qty) || 1;
-    return `- [${SQ_LABEL[it.src] || ''}] ${it.name} × ${qty}회 (${won(it.price * qty)})`;
+    return `- [${SQ_LABEL[it.src] || ''}] ${plainName(it.name)} × ${qty}회 (${won(it.price * qty)})`;
   });
   const header = client ? `[강한사람들 견적 문의 - ${client}]` : `[강한사람들 견적 문의]`;
   return `${header}\n${lines.join('\n')}\n합계: ${won(sum)} (VAT 별도 / 포함 ${won(vatInc)})`;
@@ -1315,7 +1347,7 @@ function openQuoteModal() {
         </span>
       </td>
       <td style="text-align:right;font-weight:700">${won(it.price * qty)}</td>`;
-    tr.querySelector('.r-name').textContent = `[${SQ_LABEL[it.src] || ''}] ${it.name}`;
+    tr.querySelector('.r-name').textContent = `[${SQ_LABEL[it.src] || ''}] ${plainName(it.name)}`;
     tr.querySelector('.q-minus').onclick = () => changeQtyId(it.id, -1);
     tr.querySelector('.q-plus').onclick = () => changeQtyId(it.id, 1);
     rBody.appendChild(tr);

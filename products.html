@@ -4,6 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>마케팅 상품 안내 | (주)강한사람들</title>
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<meta property="og:site_name" content="(주)강한사람들">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://rlwls02145-cell.github.io/Strongpeople-list/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rlwls02145-cell.github.io/Strongpeople-list/assets/og.png">
+<meta name="twitter:title" content="마케팅 상품 안내 | (주)강한사람들">
+<meta name="twitter:description" content="카페 후기 1건 13,000원부터. 주력 6종(카페 바이럴·핫딜·블로그 배포·인스타 파워페이지·스레드·언론 PR)의 시작가와 대량 할인, 진행 과정, 레퍼런스를 한 번에.">
 <meta name="description" content="카페 후기 1건 13,000원부터. 주력 6종(카페 바이럴·핫딜·블로그 배포·인스타 파워페이지·스레드·언론 PR)의 시작가와 대량 할인, 진행 과정, 레퍼런스를 한 번에.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="마케팅 상품 안내 | (주)강한사람들">
@@ -716,6 +728,38 @@
   .upg-item span{font-size:12.5px;color:var(--ink-2);line-height:1.6;flex:1}
   .upg-item em{font-style:normal;font-size:13px;font-weight:700;color:var(--accent-ink)}
   .upg-item i{font-style:normal;font-size:11.5px;color:var(--ink-3);float:right}
+  /* 카페 바이럴 하위 옵션 · 묶음 패키지 카드 */
+  .mc-variants{grid-column:1/-1;margin:-4px 0 6px;padding:18px 20px 20px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:14px;background:var(--paper-2)}
+  .mcv-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:5px}
+  .mcv-head h3{margin-top:8px;font-size:17px;font-weight:800;letter-spacing:-.04em;line-height:1.35}
+  .mcv-head p{margin-top:3px;font-size:12.5px;color:var(--ink-2);line-height:1.6}
+  .mc-variants .upg-grid{margin-top:12px}
+  .pkcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+  .pk{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;min-width:0}
+  .pk-badge{align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--accent);background:var(--accent-soft);padding:4px 9px;border-radius:5px}
+  .pk h3{margin-top:10px;font-size:19px;font-weight:800;letter-spacing:-.045em;line-height:1.35;word-break:keep-all}
+  .pk-line{margin-top:5px;font-size:12.5px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+  .pk-money{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:stretch;margin-top:14px}
+  .pk-price{display:flex;flex-direction:column;justify-content:center;padding:11px 14px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px}
+  .pk-price strong{font-size:22px;font-weight:800;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2}
+  .pk-price s{margin-top:2px;font-size:11.5px;color:var(--ink-3)}
+  .pk-save{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:118px;padding:8px 12px;border-radius:12px;background:var(--accent);color:#fff;text-align:center}
+  .pk-save span{font-size:10.5px;font-weight:700;letter-spacing:.1em;opacity:.85}
+  .pk-save b{font-size:17px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pk-save-c{background:var(--ink)}
+  .pk .pkg-items{margin-top:10px}
+  .pk .pkg-items li{grid-template-columns:minmax(0,1fr);gap:1px;padding:8px 0}
+  .pk-more{margin-top:10px;border-top:1px solid var(--line-2);padding-top:6px}
+  .pk-more summary{min-height:36px;display:flex;align-items:center;cursor:pointer;font-size:12.5px;font-weight:700;color:var(--accent-ink)}
+  .pk-more .pkg-meta{margin-top:8px;padding-top:10px}
+  .pk-more .pkg-for ul,.pk-more .pkg-steps ol{grid-template-columns:1fr}
+  .pk-more .recs{margin-top:14px;padding:14px}
+  .pk .rec-cta{margin-top:auto}
+  .pk-more{margin-bottom:14px}
+  .pk-note{margin-top:16px;font-size:12px;line-height:1.6;color:var(--ink-3)}
+  .pk-note a{color:var(--accent);font-weight:600;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+  @media (max-width:900px){.pkcards{grid-template-columns:1fr}}
+  @media (max-width:767px){.pk{padding:18px 16px 14px}.pk h3{font-size:17px}.pk-save{min-width:96px}.pk-save b{font-size:15px}.mc-variants{padding:15px 14px 16px}.pk-price strong{font-size:19px}}
 </style>
 <link rel="stylesheet" href="./assets/site.css">
 <link rel="stylesheet" href="./assets/editorial.css">
@@ -765,8 +809,8 @@
 <nav class="chapbar" id="chapbar" aria-label="챕터 이동">
   <div class="chapbar-in">
     <a href="#main-products" class="on"><b>01</b>주력 6종</a>
-    <a href="#options"><b>02</b>실전 옵션</a>
-    <a href="#packages"><b>03</b>패키지</a>
+    <a href="#options"><b>02</b>추가 옵션</a>
+    <a href="#packages"><b>03</b>묶음 패키지</a>
     <a href="#process"><b>04</b>진행 안내</a>
   </div>
 </nav>
@@ -779,7 +823,7 @@
         <div class="hero-copy">
           <p class="eyebrow"><i></i>(주)강한사람들 · 마케팅 상품 안내</p>
           <h1>상세페이지 다 읽고<br>사는 사람 없습니다.</h1>
-          <p class="hero-lede"><b style="color:#fff"><span class="fx-hl">후기 한 건 13,000원부터</span></b>, 검색에 남는 글까지 함께 진행해요.<br>카페 3,076곳과 언론 116곳을 직접 집행해요.<br>업종과 예산만 보내면 맞는 상품부터 짚어요.</p>
+          <p class="hero-lede"><b style="color:#fff"><span class="fx-hl">후기 한 건 13,000원부터</span></b>, 검색에 남는 글까지 함께 진행합니다.<br>카페 3,076곳과 언론 116곳을 직접 집행합니다.<br>업종과 예산을 보내면 맞는 상품부터 정리합니다.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 기획안 받기</a>
             <a class="btn btn-ghost" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
@@ -793,7 +837,7 @@
           </div>
         </div>
         <aside class="hero-facts" aria-label="주력 상품 시작가">
-          <div class="fact"><b><span>13,000</span><em>원~</em></b><span>카페 후기 1건</span></div>
+          <div class="fact"><b>13,000<em>원~</em></b><span>카페 후기 1건</span></div>
           <div class="fact"><b>29,000<em>원~</em></b><span>핫딜 1건</span></div>
           <div class="fact"><b>15,000<em>원~</em></b><span>블로그 배포 1건</span></div>
           <div class="fact"><b>74,000<em>원~</em></b><span>언론 기사 1건</span></div>
@@ -802,7 +846,7 @@
       <div class="hero-foot">
         <span>크몽 평점 <b>4.8</b> (리뷰 1,070건)</span>
         <span>고객 만족도 <b>98%</b></span>
-        <span>상품 <b data-count>23개</b> · 제3자 언론 <b data-count>116곳</b></span>
+        <span>상품 <b data-count>24개</b> · 제3자 언론 <b data-count>116곳</b></span>
         <span>크몽 누적 거래 <b data-count>4,418건</b></span>
         <span>전 상품 <b>세금계산서 발행</b></span>
         <span>표기 단가는 <b>VAT 별도</b></span>
@@ -810,10 +854,10 @@
     </div>
   </section>
 
-  <section class="fxba-sec" aria-label="진행 전후 예시">
+  <section class="fxba-sec" aria-label="브랜드 검색 화면 예시">
     <div class="fxba-in">
-      <p class="fxba-lede">브랜드명을 검색했을 때 보이는 화면이 진행 전후로 달라지는 모습을 예시로 만들었어요.</p>
-      <div class="fx-ba" data-variant="base"></div>
+      <p class="fxba-lede">브랜드명을 검색하면 보이는 화면이 진행 전후로 이렇게 달라집니다.</p>
+      <div class="mk" data-scene="general" data-brand="강한사람들 선크림"></div>
     </div>
   </section>
 
@@ -829,22 +873,22 @@
         <article class="why-item">
           <span class="why-no">01</span>
           <h3>기획·촬영부터 발행·보고까지<br>한 팀이 맡습니다</h3>
-          <p>기획, 촬영, 발행을 한 곳에서 합니다.<br>업체마다 따로 전달할 일이 없어요.</p>
-          <details class="why-more"><summary>더 읽기</summary><p>기획·촬영이 끝나면 221만 인스타와 3,000개 네이버 카페에 올립니다.<br>핫딜·스레드·언론 발행과 결과 보고도 이어서 해요.</p></details>
+          <p>기획, 촬영, 발행을 한 곳에서 합니다.<br>업체 사이에 전달할 일이 없습니다.</p>
+          <details class="why-more"><summary>더 읽기</summary><p>기획·촬영이 끝나면 221만 인스타와 3,000개 네이버 카페에 올립니다.<br>핫딜·스레드·언론 발행과 결과 보고도 이어서 진행합니다.</p></details>
           <span class="tagline">카페 · 핫딜 · 스레드 · 언론 PR · 리포트</span>
         </article>
         <article class="why-item">
           <span class="why-no">02</span>
           <h3>월 100곳까지만<br>맡습니다</h3>
-          <p>기존 업체 진행이 끝나면<br>접수 순서대로 배정해요.</p>
+          <p>기존 업체 진행이 끝나면<br>접수 순서대로 배정합니다.</p>
           <details class="why-more"><summary>더 읽기</summary><p>담당자 한 명이 맡는 곳을 무리하게 늘리지 않습니다.<br>재계약 업체를 우선 배정합니다.</p></details>
           <span class="tagline">재계약 우선 · 월 100곳 한정 · 순차 배정</span>
         </article>
         <article class="why-item">
           <span class="why-no">03</span>
           <h3>서울·수도권은 방문 상담,<br>당산역 사무실 미팅도 됩니다</h3>
-          <p>카톡으로 설명이 길어지면 만나서 얘기합니다.<br>방문 미팅과 당산역 사무실 미팅 중에 고르세요.</p>
-          <details class="why-more"><summary>더 읽기</summary><p>카페 바이럴 한 건은 카톡과 레퍼런스로 충분해요.<br>채널을 여러 개 함께 하실 때는 만나서 제품과 일정부터 맞춰요.</p></details>
+          <p>카톡으로 설명이 길어지면 만나서 얘기합니다.<br>방문 미팅 또는 당산역 사무실 미팅 중 선택합니다.</p>
+          <details class="why-more"><summary>더 읽기</summary><p>카페 바이럴 한 건은 카톡과 레퍼런스로 충분합니다.<br>채널을 여러 개 함께 진행하면 만나서 제품과 일정부터 맞춥니다.</p></details>
           <span class="tagline">서울·수도권 방문 · 당산역 사무실 미팅</span>
         </article>
       </div>
@@ -855,9 +899,9 @@
     <aside class="toc" aria-label="목차">
       <p class="toc-t">CONTENTS</p>
       <nav>
-        <a class="toc-link on" href="#main-products"><b>01</b>주력 상품 6종</a>
-        <a class="toc-link" href="#options"><b>02</b>그 외 실전 옵션</a>
-        <a class="toc-link" href="#packages"><b>03</b>패키지 (참고)</a>
+        <a class="toc-link on" href="#main-products"><b>01</b>주력 상품 6종 · 카페 유형 5</a>
+        <a class="toc-link" href="#options"><b>02</b>추가 옵션 18개</a>
+        <a class="toc-link" href="#packages"><b>03</b>묶음 패키지 4종</a>
         <a class="toc-link" href="#process"><b>04</b>진행 안내</a>
       </nav>
       <div class="toc-cta">
@@ -871,24 +915,14 @@
       <section class="sec" id="main-products">
         <div class="sec-head">
           <p class="kicker"><b>01</b> Main 6 <i></i></p>
-          <h2>상품 6개, 13,000원부터 시작해요.</h2>
+          <h2>상품 6개, 13,000원부터.</h2>
           <p class="sec-lede">표시한 금액은 시작가입니다. 수량이 늘면 건당 단가가 낮아집니다.</p>
         </div>
         <div class="mcards" id="mainCards"></div>
-        <div class="upg" id="viral-upgrade">
-          <h3>카페 바이럴 추가 유형 5가지</h3>
-          <p class="upg-lede">진행 방식이 다른 5가지예요. 눌러서 단가와 조건을 보세요.</p>
-          <div class="upg-grid">
-            <button type="button" class="upg-item" data-open="up_convert"><b>2단계 전환형</b><span>일상 글로 먼저 올리고, 7~14일 뒤 추천글로 고쳐요.</span><em>10건 25만원~ <i>자세히 ↗</i></em></button>
-            <button type="button" class="upg-item" data-open="up_info"><b>정보공유형</b><span>후기 대신 정보를 정리해 올리는 글입니다.</span><em>10건 30만원~ <i>자세히 ↗</i></em></button>
-            <button type="button" class="upg-item" data-open="up_sns"><b>SNS 확산형</b><span>올리브영·다이소 Top N 카드뉴스에 제품 1개를 넣어요. 인스타와 카페에 올립니다.</span><em>10건 45만원~ <i>자세히 ↗</i></em></button>
-            <button type="button" class="upg-item" data-open="up_story"><b>스토리텔링형</b><span>전후 과정을 그림과 함께 이야기로 씁니다.</span><em>5건부터 · 견적 <i>자세히 ↗</i></em></button>
-            <button type="button" class="upg-item" data-open="up_bulk"><b>막배포형</b><span>댓글 없이 안내 글만 올립니다.</span><em>10건 10만원 <i>자세히 ↗</i></em></button>
-          </div>
-          <h3>월 구독과 리뷰 상품</h3>
+        <div class="upg" id="subscription">
+          <h3>월 구독</h3>
           <div class="upg-grid">
             <button type="button" class="upg-item" data-open="sub"><b>월 구독 관리</b><span>월 200만원 이상 진행 시 관리 혜택이 붙습니다.</span><em>월 선결제 <i>자세히 ↗</i></em></button>
-            <button type="button" class="upg-item" data-open="receipt"><b>영수증·방문자 리뷰</b><span>네이버 영수증 리뷰와 방문자 리뷰입니다.</span><em>1건 5,000원~ <i>자세히 ↗</i></em></button>
           </div>
         </div>
       </section>
@@ -897,14 +931,14 @@
       <section class="sec" id="options">
         <div class="sec-head">
           <p class="kicker"><b>02</b> Options <i></i></p>
-          <h2>추가 상품 17개예요. 따로 써도 되고, 위 6가지에 얹어도 돼요.</h2>
+          <h2>추가 옵션 18개 · 단독 또는 위 상품에 추가</h2>
         </div>
         <div class="olist">
           <div class="ohead" aria-hidden="true"><span>분야</span><span>상품</span><span>이럴 때</span><span class="r">시작가</span><span></span><span></span></div>
           <div id="extraList"></div>
         </div>
         <div class="olist-foot">
-          <p>찾는 게 없으면 <b>카톡 한 줄</b>만 주세요. 진행 방법과 단가를 정리해서 답장해요.</p>
+          <p>목록에 없으면 <b>카톡 한 줄</b>로 문의 · 진행 방법과 단가 회신</p>
           <a href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡으로 문의 →</a>
         </div>
       </section>
@@ -912,25 +946,26 @@
       <!-- ── 03 패키지 (참고) ─────────────────────── -->
       <section class="sec" id="packages">
         <div class="sec-head">
-          <p class="kicker"><b>03</b> Package · 참고 <i></i></p>
-          <h2>하나씩 고르셔도 되고, 묶으면 할인돼요.</h2>
+          <p class="kicker"><b>03</b> Package <i></i></p>
+          <h2>묶으면 최대 263,000원 싸집니다.</h2>
+          <p class="sec-lede">단품 정가 합과 패키지가를 비교한 금액입니다.</p>
         </div>
-        <div class="goals" role="tablist" aria-label="광고 목적 선택" id="goalTabs"></div>
-        <div class="goal-panel" id="goalPanel" role="tabpanel" aria-live="polite"></div>
+        <div class="pkcards" id="pkCards"></div>
+        <p class="pk-note">금액은 구성·수량에 따라 달라집니다. 빼거나 늘려서 다시 짤 수 있습니다. <a href="./guide.html?client=1" target="_blank" rel="noopener">가이드 · 작성 양식 보기 ↗</a></p>
       </section>
 
       <!-- ── 04 진행 안내 ─────────────────────────── -->
       <section class="sec" id="process">
         <div class="sec-head">
           <p class="kicker"><b>04</b> Process <i></i></p>
-          <h2>결제하면 1:1 카톡방부터 열어요.</h2>
-          <p class="sec-lede">상품마다 조금씩 다르지만 순서는 같아요. 담당자가 마지막 보고서까지 맡습니다.</p>
+          <h2>결제하면 1:1 카톡방이 열립니다.</h2>
+          <p class="sec-lede">진행 순서는 모든 상품이 같습니다. 담당자가 마지막 보고서까지 맡습니다.</p>
         </div>
         <ol class="steps">
           <li>
             <span class="step-no">STEP 01</span>
             <h3>상담 · 목적 파악</h3>
-            <p>업종, 목표, 예산을 알려 주시면 되는지 안 되는지와 견적을 바로 답장해요.</p>
+            <p>업종·목표·예산을 받으면 진행 가능 여부와 견적을 바로 회신합니다.</p>
           </li>
           <li>
             <span class="step-no">STEP 02</span>
@@ -1004,7 +1039,7 @@
         <div>
           <p class="kicker"><b>Contact</b> <i></i></p>
           <h2>기획안부터 받아 보고<br>상품을 정하세요.</h2>
-          <p>업종·지역·예산 세 가지만 알려 주세요.<br>23개 상품 중 먼저 할 것만 한 장으로 정리해요. 비용은 없어요.</p>
+          <p>업종·지역·예산 세 가지만 보내면 됩니다.<br>24개 상품 중 먼저 할 것만 한 장으로 정리합니다. 비용은 없습니다.</p>
         </div>
         <div class="cta-actions">
           <a class="btn btn-primary" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 기획안 받기</a>
@@ -1018,7 +1053,7 @@
         <div class="foot-grid">
           <div>
             <b>(주)강한사람들</b>
-            <p>카페·핫딜·블로그·언론·스레드를 직접 집행해요. 마케팅 실행사입니다. 크몽 누적 거래 4,418건, 평점 4.8점(리뷰 1,070건), 만족도 98%.<br><a href="https://kmong.com/@%EA%B0%95%ED%95%9C%EC%82%AC%EB%9E%8C%EB%93%A4" target="_blank" rel="noopener">크몽 후기 ↗</a> · <a href="https://strongpeople.co.kr/" target="_blank" rel="noopener">홈페이지 ↗</a> · <a href="https://blog.naver.com/strongpeople0" target="_blank" rel="noopener">블로그 ↗</a></p>
+            <p>카페·핫딜·블로그·언론·스레드를 직접 집행하는 마케팅 실행사입니다. 크몽 누적 거래 4,418건, 평점 4.8점(리뷰 1,070건), 만족도 98%.<br><a href="https://kmong.com/@%EA%B0%95%ED%95%9C%EC%82%AC%EB%9E%8C%EB%93%A4" target="_blank" rel="noopener">크몽 후기 ↗</a> · <a href="https://strongpeople.co.kr/" target="_blank" rel="noopener">홈페이지 ↗</a> · <a href="https://blog.naver.com/strongpeople0" target="_blank" rel="noopener">블로그 ↗</a></p>
             <p style="margin-top:10px">서울 영등포구 당산로 49길 22 현대리버사이드 2층 (당산역 도보 3분)</p>
             <p class="foot-contact">대표번호 <a href="tel:18009014">1800-9014</a> · <a href="mailto:wkdwltjs26@strongpeople.co.kr">wkdwltjs26@strongpeople.co.kr</a><br>인스타·SNS <a href="mailto:qkrwl6309@strongpeople.co.kr">qkrwl6309@strongpeople.co.kr</a></p>
           </div>
@@ -1137,10 +1172,10 @@ const L = {
   refCafeInfo:'./references.html?tab=cafe&type=정보형&client=1',
   refHotdeal:'./references.html?tab=hotdeal&client=1',
   refHotdeal2:'./references.html?tab=hotdeal&client=1',
-  refBlog:'./references-extra.html?tab=blogdist&client=1',
-  refUp:'./references-extra.html?tab=jisin&client=1',
-  refUpPremium:'./references-extra.html?tab=blogrank&client=1',
-  refPress:'./references-extra.html?tab=press&client=1',
+  refBlog:'./references.html?tab=blog&client=1',
+  refUp:'./references.html?tab=blog&client=1',
+  refUpPremium:'./references.html?tab=blog&client=1',
+  refPress:'./references.html?tab=press&client=1',
   refDanggeun:'./guide.html?client=1#danggeun',
   refPremium1:'https://m.blog.naver.com/mntbwele204/224298124457',
   refPremium2:'https://m.blog.naver.com/PostView.naver?blogId=sungen22946&logNo=224276681184&navType=by',
@@ -2029,7 +2064,7 @@ const PRODUCTS = [
     refs:[
       ['채널리스트 · 콘텐츠 레퍼런스 · 상품 소개서', L.instaPage, '가이드']
     ],
-    guide:'브랜드·업종만 보내면 올릴 채널과 단가를 답장해요.',
+    guide:'브랜드·업종을 보내면 올릴 채널과 단가를 회신합니다.',
     refund:[],
     warnings:[
       '파워페이지 업로드는 채널 팔로워와 카테고리에 따라 단가가 달라집니다.',
@@ -2139,6 +2174,8 @@ const catOf = k => CATS.find(c => c.key === k);
 const GOALS = [
   {
     id:'offline',
+    short:'매장 오픈 · 동네 소문 패키지',
+    line:'카페 30건 · 블로그 15건 · 지식인 5건 + 택1',
     tab:'오프라인 매장 오픈',
     sub:'방문 · 예약 유도',
     badge:'패키지',
@@ -2153,7 +2190,7 @@ const GOALS = [
         ['맘카페 / 지역카페 바이럴 30건','직접 다녀온 사람이 쓰는 방문 후기'],
         ['블로그 일반 배포 15건','매장 위치·지도·상호 노출 + 키워드'],
         ['지식인 Q&A 세트 5건','지역 키워드 질문 + 전문가 톤 답변'],
-        ['추가 선택 택 1','당근마켓 일반 배포 또는 블라인드 배포']
+        ['추가 선택 (택1)','당근마켓 일반 배포 또는 블라인드 배포']
       ],
       forWhom:['오픈했는데 동네에서 아무도 몰라요','동네 후기 글이 아직 하나도 없어요','네이버에 가게 이름을 쳐도 안 나와요'],
       steps:['매장 정보·가이드','지역 키워드·타겟 설정','콘텐츠 제작·업로드','결과 리포트']
@@ -2168,6 +2205,8 @@ const GOALS = [
   },
   {
     id:'launch',
+    short:'브랜드 런칭 · 풀세팅 패키지',
+    line:'카페 100건 · 블로그 10건 · 지식인 10건 · 기사 1건 + 택1',
     tab:'신규 브랜드 런칭',
     sub:'인지도 · 확산',
     badge:'패키지',
@@ -2183,7 +2222,7 @@ const GOALS = [
         ['블로그 일반 배포 10건','키워드 삽입 + 브랜드 링크 포함'],
         ['지식인 Q&A 배포 10건','구매로 이어지는 질문·답변'],
         ['기사 송출 1건','포털 노출 가능한 보도자료 형태'],
-        ['추가 선택 택 1','핫딜 1건 또는 당근마켓 배포']
+        ['추가 선택 (택1)','핫딜 1건 또는 당근마켓 배포']
       ],
       forWhom:['막 시작해서 브랜드명을 아는 사람이 없어요','제품명을 빨리 알리고 싶어요','검색·확산·기사를 같이 깔고 싶어요'],
       steps:['브랜드 정보·가이드','채널별 전략 세팅','콘텐츠 제작·순차 업로드','완료 리포트']
@@ -2198,6 +2237,8 @@ const GOALS = [
   },
   {
     id:'shop',
+    short:'쇼핑몰 매출 · 구매 전환 패키지',
+    line:'카페 30건 · 핫딜 5건 · 지식인 5건 · 블로그 10건',
     tab:'온라인 쇼핑몰 매출',
     sub:'핫딜 · 구매 전환',
     badge:'패키지',
@@ -2227,6 +2268,8 @@ const GOALS = [
   },
   {
     id:'search',
+    short:'검색 상위노출 · 맞춤 조합',
+    line:'블로그·지식인 상위노출 + 언론 + 프리미엄 블로그',
     tab:'검색 상위노출',
     sub:'신뢰도 · 키워드',
     badge:'맞춤 조합',
@@ -2269,7 +2312,7 @@ const MAIN_CARDS = [
   {
     id:'cafe', gd:'gdCafe', no:'01', name:'네이버 카페 바이럴', ch:'맘카페 · 지역카페 · 업종카페 3,076곳',
     flag:'후기 한 건부터',
-    hook:'결제 직전에 네이버부터 쳐보죠.\n댓글 세 개 보고 결정하고요.',
+    hook:'결제 직전에 네이버부터 쳐봅니다.\n댓글 세 개 보고 결정합니다.',
     start:'13,000', startUnit:'원~', startSub:'1건 · 스탠다드 · 원고 미포함',
     dealLabel:'50건부터 할인', deal:'50건 −3% · 300건 −15%', dealSub:'스탠다드 기준 · 등급별 조금씩 다름',
     facts:['최소 10건','댓글 1+대댓글 1','24시간 삭제 1회 재발행','VIP·VVIP 별도'],
@@ -2281,7 +2324,7 @@ const MAIN_CARDS = [
   {
     id:'hotdeal', gd:'gdHotdeal', no:'02', name:'핫딜 · 커뮤니티', ch:'카페 핫딜 · 루리웹 · 에펨 · 더쿠 · 뽐뿌',
     flag:'완판 낼 때',
-    hook:'핫딜은 첫 세 줄에서 끝납니다.\n가격표부터 붙이면 그냥 광고로 읽혀요.\n\'나 이거 사려고요\'가 먼저 보여야 클릭이 붙어요.',
+    hook:'핫딜은 첫 세 줄에서 끝납니다.\n가격표부터 붙이면 그냥 광고로 읽힙니다.\n\'나 이거 사려고요\'가 먼저 보여야 클릭이 붙습니다.',
     start:'29,000', startUnit:'원~', startSub:'스탠다드 1건 · 카페',
     dealLabel:'등급별 단가', deal:'29,000 ~ 89,000원', dealSub:'맘이베베 로얄 89,000 · 조회수 기본 포함',
     facts:['최저가 노출 필수','2시간 삭제 재진행','커뮤니티는 채널별 단가'],
@@ -2304,7 +2347,7 @@ const MAIN_CARDS = [
   {
     id:'insta', gd:'gdSns', no:'04', name:'인스타그램 · 파워페이지', ch:'파워페이지 · 체험단 · 운영대행',
     flag:'채널을 키울 때',
-    hook:'광고 세팅에 며칠 걸려요.\n팔로워 3만 계정에 한 번 올리는 게 더 빠를 때도 있죠.',
+    hook:'광고 세팅에 며칠 걸립니다.\n팔로워 3만 계정에 한 번 올리는 게 더 빠를 때도 있습니다.',
     start:'300,000', startUnit:'원~', startSub:'상품 기준 시작가',
     dealLabel:'대표 단가', deal:'파워페이지 200,000~700,000원', dealSub:'운영대행 월 650,000원~ · 메타 광고 10%',
     facts:['체험단 35,000 · 기자단 35,000','월 25일 상위노출','콘텐츠 제작 가능'],
@@ -2316,7 +2359,7 @@ const MAIN_CARDS = [
   {
     id:'thread', gd:'gdSns', no:'05', name:'스레드 마케팅', ch:'게시 1건 + 댓글 1개',
     flag:'가볍게 시작',
-    hook:'글 한 건 올리는 데 20,000원이에요.\n원고만 주시면 사흘 뒤엔 올라가 있습니다.',
+    hook:'글 한 건 올리는 데 20,000원입니다.\n원고만 주시면 사흘 뒤엔 올라가 있습니다.',
     start:'20,000', startUnit:'원', startSub:'원고 직접 제공',
     dealLabel:'원고 맡기면', deal:'23,000원', dealSub:'게시 1 + 댓글 1 · 성과 보장 없음',
     facts:['희망일 3일 전 원고','팔로워 등급 없음','조회수·좋아요 보장 없음'],
@@ -2327,7 +2370,7 @@ const MAIN_CARDS = [
   {
     id:'press', gd:'gdPress', no:'06', name:'언론 PR', ch:'116개 제휴 매체 · 11개 업종',
     flag:'기사 한 건부터',
-    hook:'회사 이름을 검색했는데 기사가 하나도 없으면 허전하죠.\n\'이 회사 괜찮네\'가 되려면 남는 게 하나는 있어야 하고요.',
+    hook:'회사 이름을 검색했는데 기사가 한 건도 안 나와요.\n검색 결과에 남는 기사부터 만듭니다.',
     start:'74,000', startUnit:'원~', startSub:'매체 등급별',
     dealLabel:'매체', deal:'116곳 · 11개 업종', dealSub:'원고 작성 +20,000원 · 송출 후 환불 불가',
     facts:['포털 기사 노출','광고 포함 문구 자동','수정·삭제 불가'],
@@ -2338,7 +2381,7 @@ const MAIN_CARDS = [
   }
 ];
 
-/* ── 02 실전 옵션 17개 (주력 6종에 없는 나머지 전부) ── */
+/* ── 02 추가 옵션 18개 (주력 6종·카페 유형 5종·월 구독 제외 나머지 전부) ── */
 const EXTRA = [
   ['daum', '네이버 밖 다음카페까지 넓힐 때', '카페'],
   ['cafe_active', '카페 자체를 키우는 월 단위 관리', '카페'],
@@ -2355,6 +2398,7 @@ const EXTRA = [
   ['rank_blog_premium', '사진 15~30장 후기형 상위노출', '상위노출'],
   ['rank_jisin', '지식인 5위권 + 링크 삽입', '상위노출'],
   ['rank_web', '홈페이지를 검색 첫 화면에', '상위노출'],
+  ['receipt', '네이버 영수증·방문자 리뷰 채우기', '리뷰'],
   ['danggeun', '우리 동네 주민에게만 노출', '당근'],
   ['delete', '악성글, 공식 절차로 삭제', '평판']
 ];
@@ -2380,7 +2424,21 @@ function mcHTML(c){
     +   '<button type="button" class="pick" data-pick="' + c.id + '" aria-pressed="false">+ 담기</button></div>'
     + '</article>';
 }
-$('#mainCards').innerHTML = MAIN_CARDS.map(mcHTML).join('');
+const CAFE_TYPES = [
+  ['up_convert','2단계 전환형','일상 글로 먼저 올리고, 7~14일 뒤 추천글로 고칩니다.','10건 25만원~'],
+  ['up_info','정보공유형','후기 대신 정보를 정리해 올리는 글입니다.','10건 30만원~'],
+  ['up_sns','SNS 확산형','올리브영·다이소 Top N 카드뉴스에 제품 1개를 넣어 인스타와 카페에 올립니다.','10건 45만원~'],
+  ['up_story','스토리텔링형','전후 과정을 그림과 함께 이야기로 씁니다.','5건부터 · 견적'],
+  ['up_bulk','막배포형','댓글 없이 안내 글만 올립니다.','10건 10만원']
+];
+function variantsHTML(){
+  return '<div class="mc-variants" id="viral-upgrade">'
+    + '<div class="mcv-head"><span class="mcv-tag">카페 바이럴 하위 옵션</span><h3>카페 바이럴 진행 유형 5가지</h3><p>같은 카페 바이럴을 올리는 방식별로 나눴습니다. 눌러서 단가와 조건 확인.</p></div>'
+    + '<div class="upg-grid">' + CAFE_TYPES.map(t =>
+        '<button type="button" class="upg-item" data-open="' + t[0] + '"><b>' + esc(t[1]) + '</b><span>' + esc(t[2]) + '</span><em>' + esc(t[3]) + ' <i>자세히 ↗</i></em></button>').join('')
+    + '</div></div>';
+}
+$('#mainCards').innerHTML = MAIN_CARDS.map(c => mcHTML(c) + (c.id === 'cafe' ? variantsHTML() : '')).join('');
 
 function orowHTML(r){
   const p = P[r[0]];
@@ -2476,72 +2534,36 @@ window.addEventListener('storage', e => { if (e.key === PQ_KEY) renderPicks(); }
 window.addEventListener('pageshow', renderPicks);
 renderPicks();
 
-/* ─────────────────────────────── 목적별 패키지 ─────────────────────────────── */
-const tabsEl = $('#goalTabs');
-tabsEl.innerHTML = GOALS.map((g, i) =>
-  '<button class="goal" role="tab" id="tab-' + g.id + '" aria-selected="' + (i === 0) + '" aria-controls="goalPanel" data-goal="' + g.id + '">'
-  + '<span class="g-no">0' + (i + 1) + '</span>'
-  + '<span class="g-t">' + esc(g.tab) + '</span>'
-  + '<span class="g-s">' + esc(g.sub) + '</span>'
-  + '</button>'
-).join('');
-
-const panel = $('#goalPanel');
-function renderGoal(id, animate){
-  const g = GOALS.find(x => x.id === id) || GOALS[0];
-  $$('#goalTabs .goal').forEach(b => b.setAttribute('aria-selected', String(b.dataset.goal === g.id)));
-  panel.innerHTML =
-    '<div class="pkg">'
-      + '<span class="pkg-badge">' + esc(g.badge) + '</span>'
-      + '<h3>' + esc(g.pkg.name) + '</h3>'
-      + '<p class="pkg-tag">' + esc(g.pkg.tagline) + '</p>'
-      + '<p class="pkg-price"><strong>' + esc(g.pkg.price) + '</strong>'
-        + (g.pkg.was ? '<s>' + esc(g.pkg.was) + '</s>' : '')
-        + (g.pkg.save ? '<em>' + esc(g.pkg.save) + '</em>' : '')
-        + '</p>'
-      + '<p class="pkg-purpose"><span>목적</span>' + esc(g.pkg.purpose) + '</p>'
-      + '<ul class="pkg-items">' + g.pkg.items.map(it => '<li><strong>' + esc(it[0]) + '</strong><span>' + esc(it[1]) + '</span></li>').join('') + '</ul>'
-      + '<div class="pkg-meta">'
-        + '<div class="pkg-for"><h4>이런 말이 나오면</h4><ul>' + g.pkg.forWhom.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>'
-        + '<div class="pkg-steps"><h4>진행 절차</h4><ol>' + g.pkg.steps.map(t => '<li>' + esc(t) + '</li>').join('') + '</ol></div>'
-      + '</div>'
-      + '<p class="pkg-note">금액은 구성·수량에 따라 달라집니다. 뺄 건 빼고 늘릴 건 늘려서 다시 짜면 됩니다. <a href="./guide.html?client=1" target="_blank" rel="noopener">가이드 · 작성 양식 보기 ↗</a></p>'
+/* ─────────────────────────────── 묶음 패키지 ─────────────────────────────── */
+function pkHTML(g){
+  const k = g.pkg;
+  const was = num(k.was), now = num(k.price);
+  const save = (was && now && was > now) ? was - now : 0;
+  return '<article class="pk" data-pk="' + g.id + '">'
+    + '<span class="pk-badge">' + esc(g.badge) + '</span>'
+    + '<h3>' + esc(g.short) + '</h3>'
+    + '<p class="pk-line">' + esc(g.line) + '</p>'
+    + '<div class="pk-money">'
+    +   '<div class="pk-price"><strong>' + esc(k.price) + '</strong>' + (was ? '<s>정가 ' + esc(k.was) + '</s>' : '') + '</div>'
+    +   (save ? '<div class="pk-save"><span>혜택</span><b>' + faNum(save) + '원</b></div>' : '<div class="pk-save pk-save-c"><span>혜택</span><b>맞춤 견적</b></div>')
     + '</div>'
-    + '<div class="recs">'
-      + '<h4>이 목적에 함께 쓰는 상품</h4>'
-      + '<ul class="rec-list">' + g.recs.map(r => {
+    + '<ul class="pkg-items">' + k.items.map(it => '<li><strong>' + esc(it[0]) + '</strong><span>' + esc(it[1]) + '</span></li>').join('') + '</ul>'
+    + '<details class="pk-more"><summary>이럴 때 · 진행 · 함께 쓰는 상품</summary>'
+    +   '<div class="pkg-meta">'
+    +     '<div class="pkg-for"><h4>이럴 때</h4><ul>' + k.forWhom.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>'
+    +     '<div class="pkg-steps"><h4>진행 절차</h4><ol>' + k.steps.map(t => '<li>' + esc(t) + '</li>').join('') + '</ol></div>'
+    +   '</div>'
+    +   '<div class="recs"><h4>함께 쓰는 상품</h4><ul class="rec-list">' + g.recs.map(r => {
           const p = P[r[0]];
           return '<li><button class="rec-item" type="button" data-id="' + p.id + '">'
-            + '<span class="rec-name">' + esc(p.name) + '</span>'
-            + '<span class="rec-price">' + esc(p.price) + '</span>'
-            + '<span class="rec-why">' + esc(r[1]) + '</span>'
-            + '</button></li>';
-        }).join('') + '</ul>'
-      + '<a class="rec-cta" href="' + KAKAO + '" target="_blank" rel="noopener">이 구성으로 상담하기 →</a>'
-    + '</div>';
-  if (animate){
-    panel.classList.remove('swap');
-    void panel.offsetWidth;
-    panel.classList.add('swap');
-  }
+            + '<span class="rec-name">' + esc(p.name) + '</span><span class="rec-price">' + esc(p.price) + '</span>'
+            + '<span class="rec-why">' + esc(r[1]) + '</span></button></li>';
+        }).join('') + '</ul></div>'
+    + '</details>'
+    + '<a class="rec-cta" href="' + KAKAO + '" target="_blank" rel="noopener">이 구성으로 상담 →</a>'
+    + '</article>';
 }
-renderGoal('offline', false);
-
-tabsEl.addEventListener('click', e => {
-  const b = e.target.closest('.goal');
-  if (!b) return;
-  renderGoal(b.dataset.goal, true);
-});
-tabsEl.addEventListener('keydown', e => {
-  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-  const list = $$('#goalTabs .goal');
-  const i = list.indexOf(document.activeElement);
-  if (i < 0) return;
-  e.preventDefault();
-  const next = list[(i + (e.key === 'ArrowRight' ? 1 : list.length - 1)) % list.length];
-  next.focus();
-  renderGoal(next.dataset.goal, true);
-});
+$('#pkCards').innerHTML = GOALS.map(pkHTML).join('');
 
 /* ─────────────────────────────── 상세 시트 ─────────────────────────────── */
 const TYPE_META = {
@@ -2611,7 +2633,7 @@ const SHEET_CTX = {
   },
   insta:{
     top:[{t:'채널 리스트 · 콘텐츠 레퍼런스', h:L.instaPage, main:true},{t:'SNS 담당자 카톡 안내', h:L.kakaoSns},{t:'가이드 작성·양식', h:L.gdSns}],
-    sub:'브랜드·업종만 보내면 올릴 채널과 단가를 답장해요.'
+    sub:'브랜드·업종을 보내면 올릴 채널과 단가를 회신합니다.'
   },
   thread:{
     top:[{t:'스레드 예시 보기', h:L.refThread, main:true},{t:'가이드 작성·양식', h:L.gdSns}],
@@ -2730,7 +2752,7 @@ function buildSheet(p){
   } else {
     chips.push(['ds-price', '가격']);
     body += '<section class="ds-sec type" id="ds-price"><header class="ds-head"><span class="ds-no">가격</span><h4>단가</h4></header>'
-      + '<p class="pnote">' + esc(p.price) + ' · 세부 단가는 톡으로 물어보세요.</p></section>';
+      + '<p class="pnote">' + esc(p.price) + ' · 세부 단가는 카톡으로 문의.</p></section>';
   }
 
   if ((p.steps && p.steps.length) || (p.specs && p.specs.length) || (p.options && p.options.length)){
@@ -2772,7 +2794,7 @@ function buildSheet(p){
 
   if (p.warnings && p.warnings.length){
     chips.push(['ds-warn', '주의사항']);
-    body += '<section class="ds-sec" id="ds-warn"><header class="ds-head"><span class="ds-no">주의</span><h4>진행 전에 꼭 확인하세요</h4></header>'
+    body += '<section class="ds-sec" id="ds-warn"><header class="ds-head"><span class="ds-no">주의</span><h4>진행 전 확인</h4></header>'
       + '<ul class="notes warn">' + p.warnings.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul></section>';
   }
 

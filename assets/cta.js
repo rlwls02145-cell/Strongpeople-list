@@ -5,6 +5,18 @@
   var s = document.createElement('script'); s.src = './assets/fx.js?v=4'; s.defer = true; if (!document.querySelector('script[src*="assets/fx.js"]')) document.head.appendChild(s);
 })();
 
+/* 가상 검색화면 전후 비교(.mk)가 있는 페이지에서만 mock.css/js 를 불러온다. */
+(function () {
+  function load() {
+    if (!document.querySelector('.mk')) return;
+    if (!document.querySelector('link[href*="assets/mock.css"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = './assets/mock.css?v=1'; document.head.appendChild(l); }
+    if (!document.querySelector('script[src*="assets/mock.js"]')) { var s = document.createElement('script'); s.src = './assets/mock.js?v=1'; s.defer = true; document.head.appendChild(s); }
+    else if (window.mkArm) window.mkArm();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+  addEventListener('load', load);
+})();
+
 /* 끝 지점 CTA + 떠 있는 상담 버튼. 문구는 페이지별로 COPY 에서만 고친다. */
 /* '카페·핫딜' 가운뎃점 앞뒤에서 줄이 갈라지지 않게 앞뒤를 붙여 둔다(화면 글자에만 적용). */
 (function () {

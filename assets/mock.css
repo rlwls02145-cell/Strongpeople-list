@@ -1,0 +1,106 @@
+/* 가상 검색화면 전후 비교(.mk). 모든 클래스 mk- 접두사. 모션은 transform/opacity, 0.45s var(--fx-ease). */
+.mk{--mk-ink:#1f2328;--mk-sub:#6b7078;--mk-line:#e3e6ea;--mk-bg:#f5f6f8;--mk-g:#03c75a;--mk-y:#FFD23F;--mk-acc:#111;--mk-e:var(--fx-ease,cubic-bezier(.22,.61,.36,1));
+  max-width:760px;margin:20px auto;word-break:keep-all;overflow-wrap:break-word;color:var(--mk-ink);box-sizing:border-box}
+.mk *,.mk *::before,.mk *::after{box-sizing:border-box}
+.mk[data-scene="clinic"]{--mk-g:#2f5d9e;--mk-y:#2f5d9e;--mk-acc:#2f5d9e}
+.mk-win{border:1px solid var(--mk-line);border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.mk-chrome{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#eceef1;border-bottom:1px solid var(--mk-line)}
+.mk-chrome i{width:9px;height:9px;border-radius:50%;background:#c9ced4;flex:0 0 auto}
+.mk-chrome span{margin-left:8px;flex:1;min-width:0;padding:4px 12px;border-radius:999px;background:#fff;font-size:12px;color:var(--mk-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 진행 전/후 토글 */
+.mk-sw-wrap{padding:12px 14px 0;background:#fff}
+.mk-sw-row{position:relative;display:flex;padding:4px;border-radius:999px;background:var(--mk-bg);max-width:320px;margin:0 auto}
+.mk-sw-row::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--mk-acc);transition:transform .45s var(--mk-e)}
+.mk[data-st="after"] .mk-sw-row::before{transform:translateX(100%)}
+.mk-sw{position:relative;flex:1;min-height:44px;border:0;background:transparent;font:inherit;font-size:15px;font-weight:800;color:var(--mk-sub);cursor:pointer;border-radius:999px;transition:color .45s var(--mk-e)}
+.mk-sw[aria-selected="true"]{color:#fff}
+.mk[data-scene="general"] .mk-sw[aria-selected="true"][data-st="after"],.mk[data-scene="hotdeal"] .mk-sw[aria-selected="true"][data-st="after"],.mk[data-scene="insta"] .mk-sw[aria-selected="true"][data-st="after"]{color:#111}
+.mk[data-scene="general"][data-st="after"] .mk-sw-row::before,.mk[data-scene="hotdeal"][data-st="after"] .mk-sw-row::before,.mk[data-scene="insta"][data-st="after"] .mk-sw-row::before{background:var(--mk-y)}
+.mk-sw:focus-visible,.mk-nv-tab:focus-visible,.mk-it:focus-visible,.mk-hd-on:focus-visible,.mk-ig-p:focus-visible{outline:3px solid var(--mk-y);outline-offset:2px}
+
+.mk-body{padding:14px;min-height:260px}
+.mk-in{animation:mkIn .45s var(--mk-e)}
+@keyframes mkIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* 네이버형 검색 모형 */
+.mk-nv{border:1px solid var(--mk-line);border-radius:10px;overflow:hidden;background:#fff}
+.mk-nv-top{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--mk-line)}
+.mk-nv-dot{flex:0 0 auto;width:26px;height:26px;border-radius:7px;background:var(--mk-g)}
+.mk-nv-q{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;border:2px solid var(--mk-g);border-radius:999px;font-size:14px}
+.mk-nv-q b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-nv-q i{flex:0 0 auto;width:12px;height:12px;border:2px solid var(--mk-g);border-radius:50%;position:relative}
+.mk-nv-q i::after{content:"";position:absolute;width:2px;height:6px;background:var(--mk-g);right:-3px;bottom:-5px;transform:rotate(-45deg)}
+.mk-nv-tabs{display:flex;gap:2px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:0 6px;border-bottom:1px solid var(--mk-line);-webkit-overflow-scrolling:touch}
+.mk-nv-tabs::-webkit-scrollbar{display:none}
+.mk-nv-tab{flex:0 0 auto;min-height:44px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--mk-sub);cursor:pointer;transition:color .45s var(--mk-e),border-color .45s var(--mk-e)}
+.mk-nv-tab[aria-selected="true"]{color:var(--mk-ink);border-bottom-color:var(--mk-g)}
+.mk-nv-body{padding:6px 12px 12px}
+.mk-sec{margin:12px 0 2px;font-size:12px;font-weight:800;color:var(--mk-sub)}
+
+/* 빈 화면 */
+.mk-empty{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;padding:30px 12px;color:var(--mk-sub);font-size:14px;line-height:1.6}
+.mk-empty b{font-size:17px;color:#555}
+.mk-empty small{font-size:12px;color:#9aa0a8}
+
+/* 예시 글 */
+.mk-it{display:block;padding:12px 4px;border-bottom:1px solid #f0f1f3;text-decoration:none;color:inherit;border-radius:6px;transition:background .45s var(--mk-e)}
+.mk-it:last-child{border-bottom:0}
+.mk-it:hover{background:#f8f9fb}
+.mk-it-src{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mk-sub)}
+.mk-it-t{display:block;margin:3px 0;font-size:15px;line-height:1.5;color:#1a0dab;font-weight:700}
+.mk[data-scene="clinic"] .mk-it-t{color:#244b82}
+.mk-it-s{display:block;font-size:13px;line-height:1.55;color:#444}
+.mk-ad{font-style:normal;font-size:11px;font-weight:800;line-height:1;padding:3px 6px;border-radius:4px;background:#eef0f3;color:#555}
+.mk-ref{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#8a6d00;background:rgba(255,210,63,.28);padding:3px 8px;border-radius:999px}
+.mk[data-scene="clinic"] .mk-ref{color:#244b82;background:rgba(47,93,158,.12)}
+
+/* 단계 표시 */
+.mk-step{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:13px;font-weight:800}
+.mk-step b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--mk-acc);color:#fff;font-size:12px}
+.mk-arrow{text-align:center;margin:10px 0 6px;font-size:18px;color:var(--mk-sub)}
+
+/* 핫딜 커뮤니티 */
+.mk-hd{border:1px solid var(--mk-line);border-radius:10px;overflow:hidden}
+.mk-hd-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--mk-bg);font-size:13px;font-weight:800}
+.mk-hd-q{flex:0 1 55%;min-width:0;padding:6px 12px;border:1px solid var(--mk-line);border-radius:999px;background:#fff;font-weight:500;color:var(--mk-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-hd-row{display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px;padding:12px;border-top:1px solid #f0f1f3;text-decoration:none;color:inherit}
+.mk-hd-on{background:#fffbe9;transition:background .45s var(--mk-e)}
+.mk-hd-on:hover{background:#fff4c4}
+.mk-hd-on .mk-it-t{flex:1 1 220px;margin:0}
+.mk-hd-tag{flex:0 0 auto;font-size:11px;font-weight:800;padding:3px 7px;border-radius:5px;background:#e8452c;color:#fff;margin-top:2px}
+.mk-hd-price{display:block;font-size:13px;color:#e8452c;margin-top:2px}
+.mk-sk{gap:10px}
+.mk-sk i{height:10px;border-radius:5px;background:#eceef1;flex:1 1 40%}
+.mk-sk i:first-child{flex:1 1 60%}
+.mk-hd .mk-empty{padding:24px 12px}
+
+/* 인스타 */
+.mk-ig{border:1px solid var(--mk-line);border-radius:10px;overflow:hidden;padding-bottom:6px}
+.mk-ig-head{display:flex;align-items:baseline;gap:10px;padding:10px 12px;background:var(--mk-bg);border-bottom:1px solid var(--mk-line)}
+.mk-ig-head b{font-size:15px}
+.mk-ig-head span{font-size:12px;color:var(--mk-sub)}
+.mk-ig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:12px}
+.mk-ig-p{display:block;text-decoration:none;color:inherit;border-radius:8px;transition:transform .45s var(--mk-e)}
+.mk-ig-p:hover{transform:translateY(-3px)}
+.mk-ig-img{display:block;aspect-ratio:1/1;border-radius:8px;margin-bottom:6px}
+.mk-g-a{background:linear-gradient(135deg,#ffe29a,#ffb199)}
+.mk-g-b{background:linear-gradient(135deg,#bfe3d0,#8fc1d4)}
+.mk-g-c{background:linear-gradient(135deg,#d9d2f0,#aab8e6)}
+.mk-g-d{background:linear-gradient(135deg,#f6d5e0,#f3b3a6)}
+.mk-ig-p .mk-it-t{font-size:13px;color:var(--mk-ink)}
+.mk-ig .mk-empty{padding:26px 12px}
+
+.mk-note{margin:0;padding:10px 14px 12px;font-size:12px;color:var(--mk-sub);text-align:center;border-top:1px solid #f0f1f3}
+
+@media (max-width:768px){
+  .mk{margin:16px 0}
+  .mk-body{padding:10px;min-height:240px}
+  .mk-it-t{font-size:14px}
+  .mk-ig-grid{grid-template-columns:repeat(2,1fr);gap:10px;padding:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .mk-in{animation:none}
+  .mk-sw-row::before,.mk-sw,.mk-nv-tab,.mk-it,.mk-hd-on,.mk-ig-p{transition:none}
+  .mk-ig-p:hover{transform:none}
+}

@@ -4,6 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>카페·커뮤니티 169곳 단가표 | (주)강한사람들</title>
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<meta property="og:site_name" content="(주)강한사람들">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://rlwls02145-cell.github.io/Strongpeople-list/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rlwls02145-cell.github.io/Strongpeople-list/assets/og.png">
+<meta name="twitter:title" content="카페·커뮤니티 169곳 단가표 | (주)강한사람들">
+<meta name="twitter:description" content="남들 다 하는 몇 곳 말고, 네이버 카페 49곳과 커뮤니티 120곳, 169개 채널의 실제 단가를 그대로 적었습니다. 원하는 금액대만 골라 담으세요. 표기 단가는 VAT 별도.">
 <meta name="description" content="남들 다 하는 몇 곳 말고, 네이버 카페 49곳과 커뮤니티 120곳, 169개 채널의 실제 단가를 그대로 적었습니다. 원하는 금액대만 골라 담으세요. 표기 단가는 VAT 별도.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="카페·커뮤니티 169곳 단가표 | (주)강한사람들">
@@ -53,6 +65,17 @@
       --shadow:0 1px 2px rgba(0,0,0,.35),0 18px 34px -22px rgba(0,0,0,.85);
     }
   }
+
+  /* 추천 채널 — 각 목록 최상단 고정 + 호박색 하이라이트 */
+  :root{--rec-bg:#FFF4D6;--rec-edge:#D99A12;--rec-ink:#7A4B00;--rec-chip:#FBE3A0}
+  @media (prefers-color-scheme: dark){
+    :root{--rec-bg:rgba(240,176,48,.12);--rec-edge:#E0A832;--rec-ink:#F6D58A;--rec-chip:rgba(240,176,48,.22)}
+  }
+  .row.rec{background:var(--rec-bg);box-shadow:inset 3px 0 0 var(--rec-edge)}
+  .row.rec:hover{background:var(--rec-bg)}
+  .row.rec.sel{background:var(--accent-soft)}
+  .ncell{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;row-gap:2px}
+  .rb{display:inline-block;flex:none;white-space:nowrap;font-size:10.5px;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--rec-ink);background:var(--rec-chip);border-radius:999px;padding:3px 7px}
 
   *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -1085,6 +1108,21 @@ const TAB_ALIASES = {
 
 let STATE = { ch: 'all', band: -1, q: '', sort: 'price_asc' };
 let ROWS = [];
+/* 추천 채널: assets/recommended.json 이름 + 데이터 행의 추천 속성(합집합) */
+let REC = { cafe_hotdeal: new Set(), comm_hotdeal: new Set(), comm_general: new Set() };
+const REC_KEY = { cafe_hotdeal: 'cafe', comm_hotdeal: 'commHotdeal', comm_general: 'commGeneral' };
+const recNorm = s => String(s == null ? '' : s).replace(/\s+/g, '');
+function recFlag(r) {
+  const o = Array.isArray(r) ? r[r.length - 1] : r;
+  if (!o || typeof o !== 'object') return false;
+  const v = o.recommended !== undefined ? o.recommended : o['추천'];
+  return v === true || /^(y|yes|true|o)$/i.test(String(v == null ? '' : v).trim());
+}
+function loadRecommended(j) {
+  Object.keys(REC_KEY).forEach(tab => {
+    REC[tab] = new Set(((j && j[REC_KEY[tab]]) || []).map(recNorm));
+  });
+}
 
 /* PC(≥1024px)에서만 3단 와이드 뷰 — 모바일은 지금의 1열 리스트 그대로 */
 const SECTIONS = ['cafe_hotdeal', 'comm_hotdeal', 'comm_general'];
@@ -1097,7 +1135,8 @@ function buildRows() {
     (DATA[k] || []).forEach(r => {
       ROWS.push({
         tab: k, no: r[0], price: Number(r[2]) || 0, name: r[3],
-        board: (r[4] && r[4] !== '-') ? r[4] : '', url: r[5] || '', members: r[6] || ''
+        board: (r[4] && r[4] !== '-') ? r[4] : '', url: r[5] || '', members: r[6] || '',
+        rec: REC[k].has(recNorm(r[3])) || recFlag(r)
       });
     });
   });
@@ -1171,7 +1210,8 @@ function filtered() {
   if (STATE.sort === 'price_desc') out.sort((a, b) => b.price - a.price || byName(a, b));
   else if (STATE.sort === 'name') out.sort(byName);
   else out.sort((a, b) => a.price - b.price || byName(a, b));
-  return out;
+  /* 추천은 항상 맨 위(같은 묶음 안에서는 위 정렬 순서 유지) */
+  return out.filter(r => r.rec).concat(out.filter(r => !r.rec));
 }
 
 function selMap() {
@@ -1227,9 +1267,10 @@ function rowHtml(r, sel, compact) {
   const act = qty
     ? `<span class="qty"><button type="button" data-act="minus" data-key="${key}" aria-label="빼기">−</button><span>${qty}</span><button type="button" data-act="plus" data-key="${key}" aria-label="더하기">＋</button></span>`
     : `<button class="add" type="button" data-act="add" data-key="${key}">＋ 담기</button>`;
-  return `<div class="row${qty ? ' sel' : ''}" data-key="${key}">
+  const badge = r.rec ? '<span class="rb">⭐ 추천</span>' : '';
+  return `<div class="row${qty ? ' sel' : ''}${r.rec ? ' rec' : ''}" data-key="${key}">
         <div class="pcell"><span class="price">${Number(r.price).toLocaleString('ko-KR')}<span class="u">원</span></span></div>
-        <div class="ncell">${nameHtml}</div>
+        <div class="ncell">${badge}${nameHtml}</div>
         <div class="mcell">${meta}</div>
         <div class="acell">${act}</div>
       </div>`;
@@ -1398,12 +1439,23 @@ const urlCh = TAB_ALIASES[new URLSearchParams(location.search).get('tab')];
 if (urlCh) STATE.ch = urlCh;
 if (window.innerWidth < 600) qInput.placeholder = '채널 이름 검색';
 
-buildRows();
-renderChips();
-renderList();
+function boot() {
+  buildRows();
+  renderChips();
+  renderList();
+}
+/* 추천 목록(작은 정적 파일)을 먼저 받고 그린다. 1.2초 안에 못 받으면 추천 없이 먼저 그린 뒤 도착하면 다시 그린다 */
+let recReady = false;
+const recFetch = fetch('./assets/recommended.json').then(r => r.ok ? r.json() : null).catch(() => null);
+Promise.race([recFetch, new Promise(res => setTimeout(() => res('late'), 1200))]).then(j => {
+  if (j && j !== 'late') loadRecommended(j);
+  recReady = true;
+  boot();
+  if (j === 'late') recFetch.then(x => { if (x) { loadRecommended(x); boot(); } });
+});
 /* 창 폭이 PC 경계(1024px)를 넘나들면 3단 ⇄ 1열을 다시 그림 */
 mqPC.addEventListener('change', e => { WIDE3 = e.matches; renderList(); });
-window.addEventListener('storage', e => { if (e.key === SQ_KEY) { renderList(); } });
+window.addEventListener('storage', e => { if (e.key === SQ_KEY && recReady) { renderList(); } });
 
 /* 최신 data.json 반영 (실패해도 내장 데이터로 동작) */
 if (location.protocol.startsWith('http')) {

@@ -84,11 +84,11 @@
 | `products.html` | 전체상품 안내 카탈로그(브로셔) | 상단 **강점 3**(기획·촬영→확산 / 동시 100업체 정원제 / 실행팀 직접 대면) → **주력 6종** 카드 → **실전 옵션 17행** → **패키지 4종** → 진행 안내·정책 → 상세 시트(한 스크롤) |
 | `index.html` | 핫딜·커뮤니티 단가표 | PC 3단 독립 스크롤(카페 핫딜/커뮤니티 핫딜/일반배포), 등급명 없이 **금액 배지 + 금액 버튼 필터**, `data.json` 사용 |
 | `press.html` | 언론사 매체 단가표 | 11개 업종 탭, 원고 작성 요청 토글(+20,000원), 261개 매체, `press_data.json` 사용 |
-| `cafe.html` | 카페 총정리 리스트 | **PC/모바일 레이아웃 분리**, **36개 제한·더 보기 없음(전체 청크 렌더)**, **업종 11탭 + VIP/VVIP/핫딜 탭(업종과 중복 노출)**, `?tab=vip` · `?tab=vvip` · `?tab=cat-N` 지원, `cafe_data.json` 사용 |
+| `cafe.html` | 카페 총정리 리스트 | **PC/모바일 레이아웃 분리**, **추천 카페 12곳 상단 고정(`assets/recommended.json`) + 지연 렌더(처음 추천 12+일반 100행, 스크롤 시 150행씩 자동 이어붙임·전체 3,076곳 도달 가능)**, **업종 11탭 + VIP/VVIP/핫딜 탭(업종과 중복 노출)**, `?tab=vip` · `?tab=vvip` · `?tab=cat-N` 지원, `cafe_data.json` 사용 |
 | `sns-products.html` | SNS 상품 안내 | 파워페이지 8종 · 188개 채널 탐색기 · SNS 상품 13종. 02~05 카테고리 섹션에 3열 카드(태블릿 2열·모바일 1열)를 두고, 카드를 누르면 products.html 식 가운데 모달이 열린다(핵심·단가 → 절차·조건 → 레퍼런스·문의 · ESC·바깥 클릭·뒤로가기 · `#prod-*` 해시 진입 · 모달 안 링크도 `client=1`). 추가 상품 영역에 products.html 대표 상품군(카페·핫딜·블로그·언론) 교차 링크. 카드 바깥에 대표 레퍼런스 칩(`p.refs` 중 인스타·스레드·캡처·레퍼런스)을 직접 노출하고, `#refglance`에 `references_data.json`의 insta·thread와 인사이트 캡처를 클릭 없이 펼친다 |
 | `references.html` | 대표 레퍼런스 | 카페 356 / 핫딜 124 / 스레드 15, `?tab=cafe|hotdeal|thread`, `?type=정보형|질문형|후기형`, `?group=병의원` |
 | `guide.html` | 가이드·양식·예시 · 선택형 빌더(`#builder`) | `#cafe` `#cafe-sns` `#rank` `#blog` `#press` `#copy` `#report` `#hotdeal` `#danggeun` `#proposal` · **`?product=cafe|cafe-sns|trial|rank|press|hotdeal|sns`**(`cafe-sns` 는 SNS 확산형 `#cafe-sns` 섹션으로 직행) 로 진입하면 해당 상품 빌더·양식이 바로 열린다(products.html 의 `L.gd*` 가 이 키로 연결, sns 는 그느드 카톡 `_xezeMn` · 나머지 `_dMQyG` 로 자동 분기) |
-| `references-extra.html` | 상위노출·블로그·언론 레퍼런스 | `?tab=blogdist|press|jisin|blogrank|danggeun` |
+| `references-extra.html` | (폐지) `references.html?tab=press|blog` 로 넘기는 리디렉션 문서. 지식인·블로그 상위노출 캡처형은 통합하지 않음 | `?tab=` 은 무시하고 `press` 기본 |
 | `package-hotdeal.html` | 핫딜 패키지 안내 | 리뷰 작업 + 사전 배포, 서비스 조건, 진행 조건 |
 | `proposal.html` | 아웃바운드 맞춤 제안서 5종 | `?type=1` 통합 · `2` 핫딜 특가 · `3` 병의원 · `4` 대행사 · `5` 인스타·SNS(기본 `1`). 유형 전환은 `?preview=1`일 때만 **상단바 바로 아래 얇은 서브바**로 노출. 본문은 `<details>` 접이식 — 모바일(≤899px) 기본 접힘 / PC(≥900px) `data-pc-open`는 기본 펼침. 카드 안쪽 `.mini-tg`(자세히)는 PC·모바일 모두 기본 접힘. **사용자가 누른 토글 상태는 `localStorage`(`sp.proposal.toggles.v2`)에 유형별로 저장**해 새로고침·유형 이동 뒤에도 유지. 상단 점프 칩(`#t1-weapon` 등)은 접힌 토글을 열고 이동. 표지 바로 아래 `무료 샘플 1건 받기` 퀵 버튼(type=4는 대행사 테스트 물량 카톡) |
 | `proposal-1~5.html` | 카톡·메일 링크 미리보기 진입점 | 유형별 `title`·`og:title`·`og:description`만 갖는 얇은 페이지. 접속하면 `?client=1`·`?preview=1` 등 쿼리를 그대로 넘겨 `proposal.html?type=N`으로 즉시 이동(JS `location.replace` + meta refresh 폴백). 본문은 갖지 않는다 |
@@ -106,7 +106,7 @@
 - **상단 메뉴**: 9개 페이지 모두 `.spnav` 8칸(핫딜·커뮤니티/언론사/카페 총정리/전체상품/SNS 상품/레퍼런스/가이드/카톡 상담) 고정. 1100px 이하는 4×2. 항목을 바꾸면 9개 파일을 함께 고친다.
 
 - **끝 CTA 는 화면 전체 폭 띠**(`.spband`, `cta.js`가 위치를 맞춘다).
-- **목록을 자르지 않는다**: `더 보기` 버튼·접힌 목록을 넣지 않는다(항목은 261개든 3,076개든 전부 렌더). 세로 스크롤 상자는 원칙적으로 금지하되 **2026-12-14 대표 지시로 `press.html` PC 표 패널(`.table-scroll`)과 `cafe.html` 선택 목록 칩 영역에 한해 허용**한다. 허용 조건: 나란히 놓인 모든 패널에 동일한 `max-height`와 `overflow-y:auto`를 적용해 스크롤 길이를 1:1로 맞춘다. (예외: `proposal.html`의 편집 섹션은 위 표대로 `<details>` 접이식을 쓴다)
+- **목록을 자르지 않는다**: `더 보기` 버튼·접힌 목록을 넣지 않는다(항목은 261개든 3,076개든 끝까지 도달 가능해야 한다). **2026-12-14 대표 지시로 `cafe.html`만 모바일 속도를 위해 지연 렌더(스크롤 자동 이어붙임, 검색·필터는 전체 데이터 기준)를 허용한다.** 세로 스크롤 상자는 원칙적으로 금지하되 **2026-12-14 대표 지시로 `press.html` PC 표 패널(`.table-scroll`)과 `cafe.html` 선택 목록 칩 영역에 한해 허용**한다. 허용 조건: 나란히 놓인 모든 패널에 동일한 `max-height`와 `overflow-y:auto`를 적용해 스크롤 길이를 1:1로 맞춘다. (예외: `proposal.html`의 편집 섹션은 위 표대로 `<details>` 접이식을 쓴다)
 - **분류 줄은 PC·모바일 모두 드롭다운**: `cta.js`의 `TARGETS`에 컨테이너를 등록하면 `<select>`가 붙는다. 가로로 늘어놓는 분류 버튼 줄을 새로 만들면 반드시 등록한다.
 - **카페 표기**: 3,076곳을 하나의 기준으로 보여 준다. `바로 발행`·`요청 시 진입` 같은 구분과 부분 개수(1,090 등)는 화면에 넣지 않는다. 새싹 배지·필터도 쓰지 않는다.
 - **상품 상세 바로 열기**: `products.html#v=상품id` (예: `#v=up_convert`).
@@ -129,7 +129,7 @@
 | 정보공유형 레퍼런스 | `references.html?tab=cafe&type=정보형` |
 | 전환형 레퍼런스 | `references.html?tab=cafe&type=질문형` |
 | 고위험 업종 레퍼런스 | `references.html?tab=cafe&group=병의원` |
-| 블로그 배포 / 언론 / 지식인 / 블로그 상위노출 | `references-extra.html?tab=blogdist|press|jisin|blogrank` |
+| 블로그 배포 / 언론 기사 | `references.html?tab=blog` · `references.html?tab=press` |
 | 가이드라인·작성예시·원고예시·보고서·핫딜예시·당근가능지역·제안서 | `guide.html#해당앵커` |
 | 핫딜 패키지 | `package-hotdeal.html` |
 
@@ -155,8 +155,8 @@
 
 ## 5. 렌더·성능 규칙 (cafe.html)
 
-- 목록은 **처음부터 끝까지 스크롤로 전부** 보여준다. `더 보기` 버튼·페이지 제한을 다시 넣지 않는다.
-- 3,076행을 한 번에 붙이지 않는다. `CHUNK = 120` 단위로 `requestAnimationFrame`에서 이어 붙이고, 재렌더 시 `renderToken`으로 이전 작업을 취소한다.
+- 목록은 **처음부터 끝까지 스크롤로 전부** 도달 가능해야 한다. 처음에는 추천 12곳 + 일반 100행만 그리고 `IntersectionObserver`로 150행씩 자동 이어붙인다(보조 버튼은 센티널이 안 걸릴 때만). 검색·필터·정렬은 항상 전체 데이터 기준.
+- 3,076행을 한 번에 붙이지 않는다. 재렌더 시 이전 작업을 취소한다. 추천 카페는 `assets/recommended.json`의 이름 목록으로 판별한다(`cafe_data.json`·`data.json`은 시트 동기화 Action이 매일 덮어쓰므로 거기에 추천 속성을 직접 넣지 않는다).
 - 표·카드는 동시에 만들지 않는다. 현재 보기 모드 하나만 렌더한다.
 - `content-visibility: auto`를 행/카드에 적용해 스크롤 성능을 유지한다.
 - PC(≥1024px)는 넓은 표, 모바일은 카드. `표/카드` 버튼으로 수동 전환.
@@ -172,7 +172,7 @@
    - 가로 넘침 0 (`document.documentElement.scrollWidth <= innerWidth`)
    - 어색한 2줄 잘림·문장 중간 줄바꿈 0
 4. `products.html`: 주력 6종 카드 / 옵션 17행 / 패키지 4탭 / 상세 시트의 모든 버튼·하위 링크 클릭 → 404·오매칭 확인
-5. `cafe.html`: 표 렌더, 더 보기 없음, 업종 탭·VIP/VVIP 중복, `?tab=vip`·`?tab=vvip` 확인
+5. `cafe.html`: 표 렌더, 추천 12곳 상단 고정, 스크롤 끝까지 3,076곳 도달, 업종 탭·VIP/VVIP 중복, `?tab=vip`·`?tab=vvip` 확인
 6. 스크린샷: `work/shots_products_v8/`, `work/shots_cafe_v8/`
 7. **완료 보고 필수 항목 (고정)**: 모든 검수·수정 작업이 끝날 때마다 사용자가 따로 묻지 않아도 마지막에 **"지금 상태에서 추가 업그레이드·개선할 부분이 더 없는지"**를 객관적으로 점검해, 있으면 우선순위별로 제안하고 없으면 "추가 업그레이드 필요 없음"으로 명시한다.
 
@@ -245,7 +245,9 @@
 - 담당자 명함은 `assets/img/cards/`(.co.kr 교정본). 5종 모두 장지선·박지현 두 장을 함께 보인다(2026-12-14 대표 확정).
 - **인터랙션(2026-12-14)**: 모션은 `assets/fx.css`·`assets/fx.js` 한 곳에서만 만든다(`cta.js` 가 자동으로 불러오며 `?v=` 로 캐시를 갱신). 속도 0.4~0.6s·`transform`/`opacity` 위주·`prefers-reduced-motion` 지원. 무지개 그라데이션·바운스·무한 깜빡임 금지.
   - 마크업 규격: 형광펜 `.fx-hl`(페이지·유형당 1~2곳) · 카운트업 `[data-count]`(**화면에 이미 있는 정적 숫자만**, 최종 텍스트는 원문 그대로. **가격·최소수량·기준 숫자(3,000개+)·할인율·상한은 붙이지 않는다** — 장식용 총 개수(221만·169곳 등)만. `fx.js`도 원·이상·%·+ 가 들어간 값은 건너뜀) · 모바일 스와이프 `.fx-swipe` · PC 호버 `.fx-lift`(+`.fx-badge`) · 전후 비교 `.fx-ba[data-variant=base|clinic]`(내용은 JS 가 만들고 '예시 화면·실제 업체 아님'을 항상 표기).
-  - 조회·공유 배지 숫자는 `assets/img/insights/` 캡처 하단에 **실제로 보이는 값만** 쓴다(읽을 수 없으면 배지 생략). type=3 은 `clinic` 변형만(후기형 화면 금지). 3,066/3,076 처럼 불일치가 확인된 숫자는 카운트업하지 않는다.
+  - 조회·공유 배지 숫자는 `assets/img/insights/` 캡처 하단에 **실제로 보이는 값만** 쓴다(읽을 수 없으면 배지 생략). type=3 은 `clinic` 변형만(후기형 화면 금지). 3,066/3,076 처럼 불일치가 확인된 숫자는 카운트업하지 않는다(카페 수는 **3,076곳**으로 통일).
+  - **가상 검색화면 전후 비교(`.mk`, 2026-12-14)**: `<div class="mk" data-scene="general|hotdeal|clinic|insta" data-brand="가상 브랜드"></div>` 한 줄이면 `assets/mock.css`·`mock.js`가 그린다(`cta.js`가 `.mk`가 있을 때만 주입). 기존 `.fx-ba` 슬라이더를 대체한다. 모든 예시 글은 `references.html?tab=cafe|hotdeal|blog|press|insta&client=1`로 연결되고 하단에 `※ 이해를 돕기 위한 가상 예시 화면입니다`가 자동 표시된다. 가짜 댓글·조회수·구매 인증 금지, 로고·실제 이미지 금지. `clinic` 장면은 후기·전후·효과·할인 표현 금지(안내글·전문의료 기사만).
+  - **공유 미리보기·파비콘**: 전 페이지 `og:title`·`og:description`·`og:image`(`assets/og.png`)와 `favicon.ico`·`assets/favicon.svg`·`apple-touch-icon.png` 선언. 새 페이지를 추가하면 같이 넣는다.
   - CTA 빛 스침은 tally 링크 중 '무료 샘플/무료 기획안/30초 신청' 에만, 상단 2px 읽기 진행 바는 전 페이지 자동이다.
 - `products.html` 의 `작성 예시 보기 ↗` 버튼(`data-ex`)은 작성 예시 박스를 펼치고(박스에 '실제로 진행한 글이 아닙니다' 명시), `예시 보기 ↗` 버튼은 `references.html` 로 바로 보낸다(스레드는 `스레드 예시 보기 ↗`, 모달 안 링크도 `client=1`). 스레드는 `L.refThread`(`references.html?tab=thread`). 체험단·후기·전환 예시에는 광고(대가) 표시를 넣는다.
 - 인스타 토글의 지면 이름에는 팔로워 수를 괄호로 붙인다(표·`followers.json` 값).
