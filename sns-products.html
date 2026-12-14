@@ -1059,7 +1059,7 @@
           <input id="q" type="search" placeholder="상품 검색 — 파워페이지, 릴스, 체험단, 스레드…" autocomplete="off" aria-label="상품 검색">
           <button class="q-clear" id="qClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
         </label>
-        <p class="search-count"><b id="qCount">12</b><span id="qLabel">개 상품 · 3개 분류</span></p>
+        <p class="search-count"><b id="qCount">13</b><span id="qLabel">개 상품 · 3개 분류</span></p>
       </div>
 
       <div id="catalogBody"></div>
@@ -1261,7 +1261,7 @@ const CH = [{"key":"travel","label":"여행 · 핫플 · 숙소","short":"여행
 const CATS = [
   {key:'pp',    no:'02', title:'인스타그램 파워페이지', en:'POWER PAGE', desc:'대표 8개 파워페이지는 직접 운영합니다. 채널은 총 188개예요. 브랜드에 맞는 페이지를 골라 올립니다. 단순 업로드부터 카테고리 패키지·선결제 정액권까지.'},
   {key:'make',  no:'03', title:'콘텐츠 제작 · 배포', en:'CONTENT PRODUCTION', desc:'카드뉴스와 릴스를 기획부터 촬영·편집까지. 유튜브 쇼츠는 30채널 동시 배포로 올립니다.'},
-  {key:'run',   no:'04', title:'운영 · 확산', en:'OPERATION & SPREAD', desc:'계정 자체를 키우는 운영 대행과 상위노출, 체험단, 카페 확산까지. 카페에 올린 글은 네이버 검색에 남습니다.'}
+  {key:'run',   no:'04', title:'운영 · 확산', en:'OPERATION & SPREAD', desc:'계정 자체를 키우는 운영 대행과 상위노출, 체험단, 스레드·카페 확산까지. 카페에 올린 글은 네이버 검색에 남습니다.'}
 ];
 
 const PRODUCTS = [
@@ -1583,6 +1583,45 @@ const PRODUCTS = [
     notion:''
   },
   {
+    id:'thread', cat:'run', name:'스레드 마케팅', price:'20,000원~',
+    tagline:'짧은 글 하나로 · 20,000원',
+    lead:'팔로워 등급이나 추가금 없이 글 단위로 올려요.',
+    meta:['게시 1 + 댓글 1','3일 전 원고','성과 보장 없음'],
+    summary:'단일 상품입니다. 조회수·좋아요·노출 순위는 보장하지 않습니다.',
+    priceNote:'VAT 별도. 원고 제공 여부로만 나뉩니다.',
+    act:['스레드 레퍼런스 보기','./references.html?tab=thread&client=1'],
+    tables:[
+      {title:'단가', head:['구분','단가'], rows:[['원고 직접 제공','20,000원'],['원고 작성 포함','23,000원']],
+       note:'기본 포함: 게시물 1건 + 댓글 1개. 추가 댓글은 별도 문의.'}
+    ],
+    steps:[
+      ['원고 전달','희망 발행일 최소 3일 전에 주세요.'],
+      ['게시 · 댓글 배포','희망일에 게시하고 댓글을 답니다.'],
+      ['링크 전달','발행 링크부터 갑니다.']
+    ],
+    specs:[
+      ['구성','게시 1건 + 댓글 1개'],
+      ['일정','희망일 기준 최소 3일 전 원고 전달'],
+      ['A/S','발행 자체가 안 된 경우만 재진행']
+    ],
+    flow:[
+      {h:'원고는 스레드 말투로 씁니다', p:'원고는 “요즘 이거 쓰는 사람 은근 많던데…” 같은 말투로 씁니다. “저희 제품 정말 좋아요” 같은 광고 문구는 안 씁니다. 정보형·공감형·경험형·의견형 중에서 업종에 맞게 구성합니다.'}
+    ],
+    refs:[
+      ['스레드 발행 레퍼런스 15건','./references.html?tab=thread&client=1','레퍼런스'],
+      ['일반 계정 예시','https://www.threads.com/@ekgm16630/post/DaKfqFkCCc-','스레드'],
+      ['2,000+ 팔로워 예시','https://www.threads.com/@5959999__/post/Db2qPmjAraa','스레드']
+    ],
+    warnings:[
+      '조회수·좋아요·댓글·노출 순위·바이럴은 보장하지 않습니다.',
+      '성과 미달은 A/S 대상이 아닙니다.',
+      '의료·금융·건강기능식품 등 일부 업종은 사전 검토가 필요합니다.',
+      '게시 후 원고 수정·삭제는 어려울 수 있습니다.',
+      '댓글이 앱 환경에 따라 바로 보이지 않을 수 있습니다. 작업 누락으로 보지 않습니다.'
+    ],
+    notion:''
+  },
+  {
     id:'spread', cat:'run', name:'SNS 확산형 카페바이럴', price:'45만원~',
     tagline:'인스타 콘텐츠를 카페 10건에 그대로',
     lead:'인스타 콘텐츠를 카페 톤으로 다듬어 올립니다. 검색하는 사람에게 한 번 더 보여 줘요.',
@@ -1816,7 +1855,7 @@ const GOALS = [
     recs:[
       ['spread','SNS 확산형 카페바이럴','45만원~','인스타 콘텐츠를 카페 10건에'],
       ['review','인스타 체험단·기자단','3.5만원~/인','실사용 후기 콘텐츠'],
-      ['refglance','스레드 마케팅','2만원~','팔로워 등급 없이 콘텐츠로 · 레퍼런스 한눈에 보기']
+      ['thread','스레드 바이럴','2만원~','팔로워 등급 없이 콘텐츠로']
     ]
   },
   {
@@ -2182,13 +2221,13 @@ document.addEventListener('focusin', e => {
     if (shots.length) {
       h += `<div class="rg-g"><h3>조회·공유 캡처<em>${shots.length}건</em></h3><div class="rg-shots fx-swipe">${shots.map(r => `<a class="rg-shot fx-lift" href="${insSrc(r[0])}" target="_blank" rel="noopener"><img src="${insSrc(r[0])}" alt="인스타 게시물 인사이트 캡처 — ${esc(r[1])}" loading="lazy"><span>${esc(r[1])}</span>${SHOTBADGE[r[0]] ? `<span class="fx-badge">${SHOTBADGE[r[0]]}</span>` : ''}</a>`).join('')}</div></div>`;
     }
-    const tp = {name:'스레드 마케팅', price:'20,000원~', lead:'팔로워 등급이나 추가금 없이 글 단위로 올려요.', meta:['게시 1 + 댓글 1','3일 전 원고','성과 보장 없음']}, tpr = [['원고 직접 제공','20,000원'],['원고 작성 포함','23,000원']];
+    const tp = P.thread, tpr = tp.tables[0].rows;
     h += `<div class="rg-g"><h3>스레드 마케팅 상품</h3><div class="rg-th">
       <div class="rg-th-top"><b>${tp.name}</b><span>${tp.price}</span></div>
       <p>${tp.lead}</p>
       <div class="rg-th-price">${tpr.map(r => `<div><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')}</div>
       <p class="rg-th-note">VAT 별도 · ${tp.meta.join(' · ')} · 팔로워 등급 없음</p>
-      <a class="rg-th-link" href="./references.html?tab=thread&client=1">스레드 발행 레퍼런스 보기 →</a>
+      <a class="rg-th-link" href="#prod-thread">스레드 상품 상세 보기 →</a>
     </div></div>`;
     let thN = 0;
     thr.forEach(g => {

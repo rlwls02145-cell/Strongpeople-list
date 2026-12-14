@@ -1132,11 +1132,15 @@ let WIDE3 = mqPC.matches;
 function buildRows() {
   ROWS = [];
   ['cafe_hotdeal', 'comm_hotdeal', 'comm_general'].forEach(k => {
+    const recSeen = new Set(); /* 같은 이름이 게시판별로 여러 행(예: 더쿠 모든게시판·스퀘어)이면 추천은 첫 행만 */
     (DATA[k] || []).forEach(r => {
+      const nm = recNorm(r[3]);
+      const byName = REC[k].has(nm) && !recSeen.has(nm);
+      if (byName) recSeen.add(nm);
       ROWS.push({
         tab: k, no: r[0], price: Number(r[2]) || 0, name: r[3],
         board: (r[4] && r[4] !== '-') ? r[4] : '', url: r[5] || '', members: r[6] || '',
-        rec: REC[k].has(recNorm(r[3])) || recFlag(r)
+        rec: byName || recFlag(r)
       });
     });
   });

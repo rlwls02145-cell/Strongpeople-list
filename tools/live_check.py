@@ -1,0 +1,162 @@
+"""푸시 직후 라이브(또는 로컬) 배포 점검.
+
+쓰는 법 (저장소 폴더에서):
+  python tools/live_check.py                 # 15개 페이지 + 데이터 파일: 응답 200 · 크기 0 초과 · 핵심 표식 (설치 불필요)
+  python tools/live_check.py --wait 15       # 반영될 때까지 최대 15분 기다리며 다시 확인(푸시 직후 권장)
+  python tools/live_check.py --render        # + 브라우저로 열어 가로 넘침·콘솔 에러·가상 검색화면(.mk)·내부 링크 client=1 확인
+  python tools/live_check.py --base http://127.0.0.1:8000/   # 로컬 서버 점검
+
+--render 는 playwright 가 필요하다(없으면 건너뛰고 알려 줌).
+끝나면 PASS/FAIL 한 줄과 종료 코드(0=통과, 1=실패)를 남긴다. 읽기 전용: 서버에 아무것도 쓰지 않는다.
+"""
+import argparse
+import random
+import re
+import sys
+import time
+import urllib.request
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except Exception:
+    pass
+
+BASE = "https://rlwls02145-cell.github.io/Strongpeople-list/"
+PAGES = ["index", "cafe", "press", "products", "sns-products", "references", "references-extra", "guide",
+         "package-hotdeal", "proposal", "proposal-1", "proposal-2", "proposal-3", "proposal-4", "proposal-5"]
+DATA_FILES = ["cafe_data.json", "press_data.json", "references_data.json", "data.json", "assets/recommended.json",
+              "assets/mock.js", "assets/mock.css", "assets/fx.js", "assets/fx.css", "assets/cta.js",
+              "assets/og.png", "favicon.ico"]
+# 페이지에 이 문자열이 있어야 '새 버전이 반영됐다'고 본다
+MARKERS = {
+    "proposal.html": ['class="mk"', "3,076"],
+    "products.html": ['class="mk"'],
+    "cafe.html": ["recommended.json"],
+    "references.html": ['data-tab="press"'],
+    "index.html": ["og:image"],
+    "assets/mock.js": ["mk-"],
+}
+# .mk(가상 검색화면)가 화면에 보여야 하는 곳
+MK_PAGES = ["proposal.html?type=1", "proposal.html?type=2", "proposal.html?type=3", "proposal.html?type=5", "products.html"]
+
+
+def fetch(url, binary=False):
+    sep = "&" if "?" in url else "?"
+    req = urllib.request.Request(f"{url}{sep}_lc={random.randint(10**6, 10**7)}", headers={"Cache-Control": "no-cache"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = r.read()
+        return r.status, data if binary else data.decode("utf-8", "replace")
+
+
+def check_http(base, samples):
+    fails = []
+    targets = [f"{p}.html?client=1" for p in PAGES] + DATA_FILES
+    for t in targets:
+        for _ in range(samples):
+            try:
+                st, body = fetch(base + t, binary=True)
+            except Exception as e:  # noqa: BLE001
+                fails.append(f"{t}: 접속 실패 ({e})")
+                break
+            if st != 200 or len(body) == 0:
+                fails.append(f"{t}: HTTP {st}, {len(body)}바이트")
+                break
+    for path, needles in MARKERS.items():
+        try:
+            st, body = fetch(base + path)
+        except Exception as e:  # noqa: BLE001
+            fails.append(f"{path}: 접속 실패 ({e})")
+            continue
+        for n in needles:
+            if n not in body:
+                fails.append(f"{path}: 표식 없음 → {n}")
+    return fails
+
+
+def check_render(base):
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception:
+        print("  (playwright 가 없어 --render 점검은 건너뜀)")
+        return []
+    fails = []
+    with sync_playwright() as pw:
+        br = pw.chromium.launch()
+        for vw, vh, tag in ((1440, 900, "PC"), (390, 844, "모바일")):
+            ctx = br.new_context(viewport={"width": vw, "height": vh})
+            for p in [f"{x}.html?client=1" for x in PAGES if x != "proposal"] + [f"proposal.html?type={i}&client=1" for i in range(1, 6)]:
+                pg = ctx.new_page()
+                errs, bad = [], []
+                pg.on("pageerror", lambda e, errs=errs: errs.append(str(e)[:80]))
+                pg.on("response", lambda r, bad=bad: bad.append(f"{r.status} {r.url[-40:]}") if r.status >= 400 else None)
+                try:
+                    pg.goto(base + p, wait_until="networkidle", timeout=45000)
+                    pg.wait_for_timeout(1200)
+                    if pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"):
+                        fails.append(f"[{tag}] {p}: 가로 스크롤 발생")
+                    hs = pg.eval_on_selector_all("a[href]", "e => e.map(a => a.getAttribute('href'))")
+                    miss = [h for h in hs if h and re.match(r"^\.?/?[A-Za-z0-9_-]+\.html", h) and "client=1" not in h]
+                    if miss:
+                        fails.append(f"[{tag}] {p}: client=1 없는 내부 링크 {len(miss)}개 (예: {miss[0]})")
+                    if errs:
+                        fails.append(f"[{tag}] {p}: 스크립트 에러 {errs[0]}")
+                    if bad:
+                        fails.append(f"[{tag}] {p}: 요청 실패 {bad[0]}")
+                except Exception as e:  # noqa: BLE001
+                    fails.append(f"[{tag}] {p}: 열기 실패 ({str(e)[:70]})")
+                pg.close()
+            # 가상 검색화면: 보이고, '진행 후'로 바꾸면 references 탭 링크가 나오는지
+            for p in MK_PAGES:
+                pg = ctx.new_page()
+                try:
+                    pg.goto(base + p + ("&" if "?" in p else "?") + "client=1", wait_until="networkidle", timeout=45000)
+                    pg.wait_for_timeout(1200)
+                    mk = pg.locator(".mk:visible").first
+                    if mk.count() == 0:
+                        fails.append(f"[{tag}] {p}: 가상 검색화면(.mk)이 보이지 않음")
+                    else:
+                        mk.locator('[role=tab]:has-text("진행 후"), button:has-text("진행 후")').first.click(timeout=4000)
+                        pg.wait_for_timeout(500)
+                        links = mk.evaluate("e => [...e.querySelectorAll('a[href]')].map(a => a.getAttribute('href'))")
+                        bad_l = [h for h in links if "references.html?tab=" not in h or "client=1" not in h]
+                        if not links or bad_l:
+                            fails.append(f"[{tag}] {p}: 가상 화면 링크 이상 ({len(links)}개, 잘못된 {bad_l[:1]})")
+                except Exception as e:  # noqa: BLE001
+                    fails.append(f"[{tag}] {p}: 가상 화면 점검 실패 ({str(e)[:70]})")
+                pg.close()
+            ctx.close()
+        br.close()
+    return fails
+
+
+def main():
+    ap = argparse.ArgumentParser(description="배포 직후 라이브 점검")
+    ap.add_argument("--base", default=BASE, help="점검할 주소(끝에 /)")
+    ap.add_argument("--samples", type=int, default=3, help="파일마다 반복 요청 횟수(CDN 캐시 편차 확인)")
+    ap.add_argument("--wait", type=float, default=0, help="통과할 때까지 기다릴 최대 분(0=한 번만)")
+    ap.add_argument("--render", action="store_true", help="브라우저 렌더 점검 추가(playwright 필요)")
+    a = ap.parse_args()
+    base = a.base if a.base.endswith("/") else a.base + "/"
+    deadline = time.time() + a.wait * 60
+    n = 0
+    while True:
+        n += 1
+        fails = check_http(base, a.samples)
+        if not fails:
+            if a.render:
+                fails = check_render(base)
+            break
+        print(f"[{n}회차] 아직 반영 전이거나 이상 {len(fails)}건 — 예: {fails[0]}")
+        if time.time() >= deadline:
+            break
+        time.sleep(30)
+    if fails:
+        print(f"FAIL {len(fails)}건")
+        for f in fails[:40]:
+            print(" -", f)
+        sys.exit(1)
+    print(f"PASS · 페이지 {len(PAGES)}개 + 파일 {len(DATA_FILES)}개 {a.samples}회씩 200·0바이트 아님" + (" · 렌더 점검 통과" if a.render else ""))
+
+
+if __name__ == "__main__":
+    main()

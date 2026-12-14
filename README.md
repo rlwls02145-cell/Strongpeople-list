@@ -54,7 +54,7 @@
 | 보고서 양식 문서 | `guide.html#report` |
 | 핫딜 가이드라인 작성예시 노션 | `guide.html#hotdeal` |
 | 당근 가능지역 문서 | `guide.html#danggeun` |
-| 제안서 문서 3종 | `guide.html#proposal` → `assets/proposals/*.pdf` |
+| 제안서 문서 3종 (폐지) | 옛 PDF 카드는 `guide.html`에서 삭제함(2026-12-14). 제안서는 `proposal.html?type=1~5`를 쓴다. `assets/proposals/*.pdf`는 이미 공유된 링크용으로 파일만 둔다 |
 | 핫딜 패키지 노션 | `package-hotdeal.html` |
 
 ---
