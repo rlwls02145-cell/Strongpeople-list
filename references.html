@@ -472,8 +472,8 @@ fetch('./references_data.json', {cache:'no-cache'}).then(function (r) { if (!r.o
 /* 인스타 탭: 직영 8개는 원래 개별 게시물 링크 그대로, 제작 예시는 확정된 대표 게시물 4건, 실측 인사이트 캡처 10장은 공통 토글 */
 (function () {
   var P = 'https://www.instagram.com/';
-  var CARD = [{n:'스탠다드 카드뉴스', k:'제품 단독·정보 전달형', u:P+'p/DTSSmg4lbe_/'}, {n:'디럭스 카드뉴스', k:'소품·배경 연출·기획형', u:P+'p/DcNLBZhDdoE/'}];
-  var REEL = [{n:'스탠다드 릴스', k:'제품 사용컷·핵심 리뷰형', u:P+'reel/DcSpRFqjlJ8/'}, {n:'프리미엄 릴스', k:'모델·인물 출연·스토리형', u:P+'travel_behappyhere/p/Df6YxOclGcF/'}];
+  var CARD = [{n:'스탠다드 카드뉴스', k:'제품 단독·정보 전달형', u:P+'p/DTSSmg4lbe_/'}, {n:'디럭스 카드뉴스', k:'소품·배경 연출·기획형', u:P+'menwgirl/p/DfT3tEaj16i/'}];
+  var REEL = [{n:'스탠다드 릴스', k:'제품 사용컷·핵심 리뷰형', u:P+'reel/DcSpRFqjlJ8/'}, {n:'프리미엄 릴스', k:'모델·인물 출연·스토리형', u:P+'travel_behappyhere/reel/DAQXxdEybHB/'}];
   (DATA.insta || []).forEach(function (g) {
     if (/카드뉴스/.test(g.label)) g.rows = CARD;
     else if (/릴스/.test(g.label)) g.rows = REEL;
@@ -807,7 +807,7 @@ fetch('./followers.json', {cache:'no-cache'}).then(function (r) { return r.ok ? 
 })();
 </script>
 <script src="./assets/cta.js" defer></script>
-<script src="./assets/precision.js?v=1" defer></script>
+<script src="./assets/precision.js?v=3" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 </body>
 </html>

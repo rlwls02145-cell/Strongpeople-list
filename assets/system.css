@@ -1,0 +1,97 @@
+/* 정밀 시스템 레이아웃: 좌측 고정 섹션 번호 + 우측 본문(2열 비대칭) · 헤어라인 그리드 · 티어 매트릭스 · 미디어 킷 인덱스.
+   proposal / products / sns-products 에만 불러온다. 문구·단가·링크는 그대로. */
+:root{--idx-w:128px}
+
+/* ── 섹션 인덱스: 좌측 번호·분류 고정, 우측 상세 (PC) ── */
+@media (min-width:769px){
+  .content>.sec,.content .cat-sec{display:grid;grid-template-columns:var(--idx-w) minmax(0,1fr);column-gap:clamp(20px,2.4vw,36px);align-items:start;border-top:1px solid var(--ink);padding-top:24px!important;margin-top:clamp(36px,4vw,56px)}
+  .content>.sec:first-child,.content .cat-sec:first-child{margin-top:0}
+  .content>.sec>.sec-head,.content .cat-sec>.cat-head{display:contents}
+  .content>.sec>*:not(.sec-head),.content .cat-sec>*:not(.cat-head){grid-column:2;min-width:0}
+  .content>.sec .sec-head>*:not(.kicker),.content .cat-sec .cat-head>*:not(.cat-line){grid-column:2;min-width:0}
+  .content>.sec .sec-head>.kicker,.content .cat-sec .cat-head>.cat-line{grid-column:1;grid-row:1/span 40;position:sticky;top:calc(var(--topbar,60px) + 22px);align-self:start;margin:0;flex-direction:column!important;align-items:flex-start!important;gap:6px!important}
+  .content>.sec .sec-head>.kicker i{display:none}
+  .content>.sec .sec-head>.kicker,.content .cat-sec .cat-line{font-family:var(--mono,"JetBrains Mono",monospace)}
+  .content>.sec .kicker b.kn,.content .cat-sec .cat-no{font-size:44px!important;line-height:1!important;letter-spacing:-.06em!important;color:var(--ink)!important;font-weight:400!important}
+  .content .cat-sec .cat-line .cat-en{font-size:10.5px;letter-spacing:.18em;color:var(--ink-3)}
+  .content .cat-sec .cat-line .cat-count{margin:0;font-size:11.5px;color:var(--ink-3)}
+  .content .cat-sec .cat-head{border:0;padding:0;margin:0}
+  .content .cat-sec .cat-head h2{margin-top:0}
+  .content>.sec h2,.content .cat-sec h2{margin-top:0}
+}
+
+/* ── 헤어라인 그리드: 떠 있는 둥근 카드 대신 선으로 나눈 칸 ── */
+.cards,.mcards{gap:0!important;border-top:1px solid var(--line);border-left:1px solid var(--line);background:transparent}
+.cards>.card,.mcards>.mc{border:0!important;border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important}
+.cards>.card:hover,.mcards>.mc:hover{background:var(--paper-2)!important}
+@media (min-width:769px){.content .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card-price,.mc .mc-start,.prod-price{font-family:var(--mono,"JetBrains Mono",monospace);font-variant-numeric:tabular-nums}
+
+/* ── 8개 파워페이지: 미디어 킷 인덱스 (표) ── */
+.pp8-hd,.pp8-card{display:grid;grid-template-columns:34px minmax(0,1.5fr) 78px minmax(0,1.5fr) minmax(0,1fr) 150px;column-gap:16px;align-items:center}
+.pp8-hd{padding:9px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-family:var(--mono,"JetBrains Mono",monospace);font-size:11px;letter-spacing:.04em;color:var(--ink-3);margin-top:18px}
+.pp8-hd span:nth-child(3){text-align:right}
+.pp8-grid{display:block!important;margin-top:0!important;gap:0!important}
+.pp8-card{padding:14px 0!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important;grid-template-areas:"no n f d r b" "no h f d r b"}
+.pp8-card:hover{background:var(--paper-2)!important}
+.pp8-card .pp8-no{grid-area:no;position:static;font-family:var(--mono,"JetBrains Mono",monospace);font-size:13px;color:var(--ink-3)}
+.pp8-card .pp8-n{grid-area:n;margin:0;font-size:16px}
+.pp8-card .pp8-h{grid-area:h;margin:3px 0 0;font-size:12px}
+.pp8-card .pp8-f{grid-area:f;position:static;text-align:right;font-family:var(--mono,"JetBrains Mono",monospace);font-variant-numeric:tabular-nums;font-size:15px;font-weight:700}
+.pp8-card .pp8-d{grid-area:d;margin:0;font-size:13px;line-height:1.55}
+.pp8-card .pp8-row{grid-area:r;display:flex;flex-direction:column;gap:2px;margin:0;border:0;padding:0}
+.pp8-card .pp8-p{font-family:var(--mono,"JetBrains Mono",monospace);font-variant-numeric:tabular-nums;font-weight:700}
+.pp8-card .pp8-btn{grid-area:b;margin:0;white-space:nowrap}
+.pp8-posts{grid-column:1/-1;margin-top:4px}
+.pp8-posts>summary{cursor:pointer;display:inline-flex;align-items:center;min-height:30px;padding:0 2px;font-size:12.5px;font-weight:700;color:var(--accent-ink);list-style:none}
+.pp8-posts>summary::-webkit-details-marker{display:none}
+.pp8-posts>summary::after{content:" ▾";margin-left:4px}
+.pp8-posts[open]>summary::after{content:" ▴"}
+.pp8-pl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.pp8-pl a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:56px;padding:10px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12.5px;font-weight:600}
+.pp8-pl a span{font-family:var(--mono,"JetBrains Mono",monospace);font-size:11px;font-weight:400;color:var(--ink-3)}
+.pp8-pl a:hover{background:var(--paper-2)}
+@media (max-width:768px){
+  .pp8-hd{display:none}
+  .pp8-card{grid-template-columns:30px minmax(0,1fr) auto;grid-template-areas:"no n f" "no h h" "no d d" "no r r" "b b b";row-gap:4px}
+  .pp8-card .pp8-row{flex-direction:row;gap:12px}
+  .pp8-card .pp8-btn{width:100%;min-height:44px;margin-top:8px}
+  .pp8-pl{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ── 티어 매트릭스 (제안서 패키지 비교) ── */
+.tiermx{margin:18px 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tiermx table{width:100%;min-width:560px;border-collapse:collapse;border-top:1px solid var(--ink);font-variant-numeric:tabular-nums}
+.tiermx th,.tiermx td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle;font-size:14px}
+.tiermx th:first-child,.tiermx td:first-child{text-align:left;color:var(--ink-2);font-weight:500;white-space:nowrap}
+.tiermx thead th{vertical-align:bottom;padding-top:16px;border-bottom:1px solid var(--ink);font-weight:400}
+.tiermx .tmx-p{display:block;font-family:var(--mono,"JetBrains Mono",monospace);font-size:26px;line-height:1.1;letter-spacing:-.04em;color:var(--ink)}
+.tiermx .tmx-p small{font-size:12px;letter-spacing:0;color:var(--ink-3);margin-left:2px}
+.tiermx .tmx-d{display:block;margin-top:4px;font-family:var(--mono,"JetBrains Mono",monospace);font-size:11px;color:var(--accent-ink)}
+.tiermx .tmx-r{display:block;margin-bottom:6px;font-family:var(--mono,"JetBrains Mono",monospace);font-size:10px;letter-spacing:.04em;color:var(--ink-3)}
+.tiermx .tmx-rec{background:var(--paper-2)}
+.tiermx .tmx-rec .tmx-r{color:var(--ink)}
+.tiermx td.tmx-v{font-family:var(--mono,"JetBrains Mono",monospace);font-weight:600}
+.tiermx td.tmx-v.tmx-no{color:var(--ink-3);font-weight:400}
+.tiermx tfoot td{border-bottom:0;color:var(--ink-3);font-size:12.5px;font-family:var(--mono,"JetBrains Mono",monospace)}
+.tiermx tfoot td:first-child{font-family:inherit}
+.tiermx+.tiermx-src{display:none}
+.tiermx-on .ladder,.tiermx-on .reco{display:none}
+@media (max-width:768px){
+  .tiermx th,.tiermx td{padding:12px 10px;font-size:13px}
+  .tiermx .tmx-p{font-size:22px}
+}
+
+/* ── 제안서: 같은 인덱스 구조 ── */
+@media (min-width:769px){
+  article.type .wrap>.sec:has(>.kicker){display:grid;grid-template-columns:var(--idx-w) minmax(0,1fr);column-gap:clamp(20px,3vw,40px);align-items:start;border-top:1px solid var(--ink);padding-top:22px}
+  article.type .wrap>.sec:has(>.kicker)>*{grid-column:2;min-width:0}
+  article.type .wrap>.sec:has(>.kicker)>.kicker{grid-column:1;grid-row:1/span 60;position:sticky;top:calc(var(--topbar,60px) + 24px);align-self:start;margin:0;flex-direction:column!important;align-items:flex-start!important;gap:6px!important}
+  article.type .wrap>.sec:has(>.kicker)>.kicker i{display:none}
+  article.type .wrap>.sec:has(>.kicker)>.kicker b.kn{font-size:44px!important}
+}
+/* 제안서 카드류도 헤어라인 칸으로 */
+article.type .card,article.type .why article,article.type .reco{border-radius:0!important;box-shadow:none!important}
+
+@media (max-width:768px){.pp8-posts>summary{min-height:44px}}
+.pp8-card .pp8-h{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
