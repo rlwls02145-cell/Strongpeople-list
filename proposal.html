@@ -1379,23 +1379,23 @@
     <section class="sec" id="t3-pkg">
       <p class="kicker"><b>03</b> Package <i></i></p>
       <h2>병의원 패키지</h2>
-      <p class="lede">병원은 후기 대신 안내글로 갑니다. 건강정보·병원 안내 글을 채널별로 묶었고, 병의원 카페는 디럭스 35,000원/건 기준입니다. (VAT 별도)</p>
+      <p class="lede">병원은 후기 대신 안내글로 갑니다. 건강정보·병원 안내 글을 채널별로 묶어 개별 진행 합계보다 14~31% 낮추었고, 병의원 카페는 디럭스 35,000원/건 기준입니다. (VAT 별도)</p>
       <div class="reco">
         <p class="reco-k">추천 · 주력 구성</p>
-        <p class="reco-p"><b>150만 원</b><span>채널별 개별 진행 시 합계 1,820,000원</span></p>
+        <p class="reco-p"><b>150만 원</b><span>채널별 개별 진행 시 합계 1,820,000원 · 18% 할인</span></p>
         <p class="reco-d">지역 맘카페 게시 35건 · 스레드 15건 · 당근 동네생활 10건</p>
       </div>
       <div class="ladder">
         <div class="row">
-          <p class="p"><b>50</b><em>만 원</em></p>
+          <p class="p"><b>50</b><em>만 원</em><i>14% ↓</i></p>
           <p class="c">지역 맘카페 게시 10건 · 스레드 10건<span>개별 진행 시 580,000원</span></p>
         </div>
         <div class="row">
-          <p class="p"><b>200</b><em>만 원</em></p>
+          <p class="p"><b>200</b><em>만 원</em><i>27% ↓</i></p>
           <p class="c">지역 맘카페 게시 40건 · 스레드 35건 · 당근 10건 · 네이버 블로그 배포 15건<span>개별 진행 시 2,755,000원</span></p>
         </div>
         <div class="row">
-          <p class="p"><b>500</b><em>만 원</em></p>
+          <p class="p"><b>500</b><em>만 원</em><i>31% ↓</i></p>
           <p class="c">지역 맘카페 게시 105건 · 스레드 95건 · 당근 25건 · 네이버 블로그 배포 25건 · 병원 언론 PR 2건<span>개별 진행 시 7,285,000원</span></p>
         </div>
       </div>
@@ -1411,7 +1411,7 @@
     <div class="hero-in">
       <p class="eyebrow"><i></i>(주)강한사람들 · 대행사·실행사 전용 · B2B 직거래 실행 단가</p>
       <h1>수정 답이 하루씩 밀리는 건<br><em>중간 업체 때문입니다.</em></h1>
-      <p class="hero-lede">저희는 하청 없는 직접 실행사입니다. 외주 실행사와 단가·답장 속도를 비교하는 대행사를 위해 만든 단가표입니다.</p>
+      <p class="hero-lede">저희는 재대행 없는 직접 실행사입니다. 외주 실행사와 단가·답장 속도를 비교하는 대행사를 위해 만든 단가표입니다.</p>
       <div class="nums">
         <div class="num"><b>3,076<small>곳</small></b><span>통합 채널 직통</span></div>
         <div class="num"><b><span>13,000</span><small>원~</small></b><span>카페 1건 시작가 · 최소 10건</span></div>
@@ -2222,8 +2222,10 @@
     }
   }
 
-  /* 타입 5 는 하단 떠 있는 버튼의 카톡을 그느드 채널로 */
+  /* 타입 5 는 상단 헤더와 하단 떠 있는 버튼의 카톡을 그느드 채널로 */
   if (t === '5') {
+    var top = document.querySelector('.topbar a.kakao');
+    if (top) top.setAttribute('href', KAKAO_G);
     addEventListener('load', function () {
       var fab = document.querySelector('.spfab');
       if (!fab) return;
