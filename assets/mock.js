@@ -104,16 +104,24 @@
 
   function insta(S, B) {
     var after = S.st === 'after';
-    var h = step(1, '인스타그램 검색·태그') + '<div class="mk-ig"><div class="mk-ig-head"><b>#' + esc(B.replace(/\s+/g, '')) + '</b><span>' + (after ? '파워페이지 피드' : '인기 게시물') + '</span></div>';
+    var h = step(1, '인스타그램 검색·태그') + '<div class="mk-ig"><div class="mk-ig-head"><b>#' + esc(B.replace(/\s+/g, '')) + '</b><span>' + '인기 게시물' + '</span></div>';
     if (!after) {
       h += '<div class="mk-empty"><b>아직 올라온 게시물이 거의 없습니다</b><span>태그와 피드에서 ‘' + esc(B) + '’ 게시물이 잘 보이지 않는 상태입니다.</span></div>';
     } else {
-      var caps = [B + ' 이렇게 쓰는 중', B + ' 모아보기', B + ' 오늘의 추천', B + ' 궁금한 점 정리'], g = ['a', 'b', 'c', 'd'];
+      var feed = [
+        ['일상의 모든것', '@daily.all_', B + ' 요즘 다들 이거 쓰더라', 'a'],
+        ['남녀생활백서', '@menwgirl', B + ' 쓰는 사람 vs 안 쓰는 사람', 'b'],
+        ['꽃분이', '@kkotbun_beauty', B + ' 써본 사람만 아는 차이', 'c'],
+        ['이슈포인트', '@issue__point', B + ' 요즘 검색 많이 한다는 그 제품', 'd'],
+        ['일상기록', '@rest_behappyhere', B + ' 파우치에 넣고 다니는 것', 'b'],
+        ['오늘밥뭐먹을래', '@5neul.bab', B + ' 한 줄 정리', 'a']
+      ];
       h += '<div class="mk-ig-grid">';
-      caps.forEach(function (c, i) {
-        h += '<a class="mk-ig-p" href="' + href('insta') + '" aria-label="' + esc(c + ' - 가상 예시 인스타 게시물, 누르면 실제 레퍼런스(인스타) 탭으로 이동') + '">' +
-          '<span class="mk-ig-img mk-g-' + g[i] + '" aria-hidden="true"></span><span class="mk-it-src">파워페이지 ○○<em class="mk-ad">광고</em></span>' +
-          '<strong class="mk-it-t">' + esc(c) + '</strong><span class="mk-ref">실제 레퍼런스 보기 ↗</span></a>';
+      feed.forEach(function (f) {
+        h += '<a class="mk-ig-p" href="' + href('insta') + '" aria-label="' + esc(f[2] + ' - ' + f[0] + ' 가상 예시 게시물, 누르면 실제 레퍼런스(인스타) 탭으로 이동') + '">' +
+          '<span class="mk-ig-by"><i class="mk-g-' + f[3] + '" aria-hidden="true"></i><b>' + esc(f[0]) + '</b><em>' + esc(f[1]) + '</em></span>' +
+          '<span class="mk-ig-img mk-g-' + f[3] + '" aria-hidden="true"></span>' +
+          '<strong class="mk-it-t">' + esc(f[2]) + '</strong><span class="mk-ref">실제 레퍼런스 보기 ↗</span></a>';
       });
       h += '</div>';
     }

@@ -258,7 +258,11 @@
   .mc-facts li{white-space:nowrap}
   .mc-facts li:not(:last-child)::after{content:"·";margin:0 6px;color:var(--line);font-weight:700}
   .mc-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-  .mc-link{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);font-size:12px;font-weight:650;color:var(--ink-2);letter-spacing:-.02em;transition:border-color .16s,color .16s,background .16s}
+  .mc:not(:first-child):not(:last-child){display:flex;flex-direction:column}
+  .mc:not(:first-child):not(:last-child) .mc-hook{line-height:1.7;min-height:calc(3 * 1.7em)}
+  .mc:not(:first-child):not(:last-child) .mc-links{margin-top:auto;padding-top:12px}
+  .mc:not(:first-child):not(:last-child) .mc-money{min-height:96px}
+  .mc-link{display:inline-flex;align-items:center;justify-content:center;min-height:40px;box-sizing:border-box;gap:5px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);font-size:12px;font-weight:650;color:var(--ink-2);letter-spacing:-.02em;transition:border-color .16s,color .16s,background .16s}
   .mc-link i{font-style:normal;font-size:11px;opacity:.65}
   .mc-link:hover{border-color:var(--ink-3);color:var(--ink);background:var(--paper-2)}
   .mc-link.gd{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
@@ -776,6 +780,9 @@
   .exbox .exbox-n{color:var(--ink-3);font-size:12px;margin-bottom:0}
   .exbox .exbox-tag{display:inline-block;margin-right:7px;padding:1px 7px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:11px;font-style:normal;font-weight:700;vertical-align:1px}
   .exbox .exbox-warn{margin:8px 0 0;font-size:12px;font-weight:700;color:#B3261E}
+  .expop{position:fixed;inset:0;z-index:300;background:rgba(10,10,10,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+  .expop-box{position:relative;max-width:560px;width:100%;max-height:86vh;overflow:auto;background:var(--card);border-radius:16px;padding:26px 22px 20px;outline:none}
+  .expop-x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;border-radius:50%;background:var(--paper-2);font-size:16px;cursor:pointer}
   .exbox .exbox-go{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;text-decoration:underline}
   .cur-f{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
   .cur-f img{display:block;width:100%;height:170px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line)}
@@ -2307,7 +2314,7 @@ const MAIN_CARDS = [
     facts:['최소 10건','댓글 1+대댓글 1','24시간 삭제 1회 재발행','VIP·VVIP 별도'],
     links:[
       {t:'카페 3,076곳 채널 리스트', h:'./cafe.html?client=1', k:'ch'},
-      {t:'예시 보기', h:L.refCafe}
+      {t:'레퍼런스 보기', h:L.refCafe}
     ]
   },
   {
@@ -2319,7 +2326,7 @@ const MAIN_CARDS = [
     facts:['최저가 노출 필수','2시간 삭제 재진행','커뮤니티는 채널별 단가'],
     links:[
       {t:'핫딜·커뮤니티 단가표', h:'./index.html?client=1', k:'ch'},
-      {t:'예시 보기', h:L.refHotdeal}
+      {t:'레퍼런스 보기', h:L.refHotdeal}
     ]
   },
   {
@@ -2330,7 +2337,7 @@ const MAIN_CARDS = [
     dealLabel:'지면 등급별', deal:'15,000 ~ 60,000원', dealSub:'원고 +10,000',
     facts:['일 5건부터 분할 발행','상위노출 아님','유사문서 미분류가 정상'],
     links:[
-      {t:'예시 보기', h:L.refBlog}
+      {t:'레퍼런스 보기', h:L.refBlog}
     ]
   },
   {
@@ -2353,7 +2360,7 @@ const MAIN_CARDS = [
     dealLabel:'원고 맡기면', deal:'23,000원', dealSub:'게시 1 + 댓글 1 · 성과 보장 없음',
     facts:['희망일 3일 전 원고','팔로워 등급 없음','조회수·좋아요 보장 없음'],
     links:[
-      {t:'스레드 예시 보기', h:L.refThread, k:'ch'}
+      {t:'스레드 레퍼런스 보기', h:L.refThread, k:'ch'}
     ]
   },
   {
@@ -2365,7 +2372,7 @@ const MAIN_CARDS = [
     facts:['포털 기사 노출','광고 포함 문구 자동','수정·삭제 불가'],
     links:[
       {t:'116개 매체 단가표', h:'./press.html?client=1', k:'ch'},
-      {t:'기사 예시 보기', h:L.refPress}
+      {t:'기사 레퍼런스 보기', h:L.refPress}
     ]
   }
 ];
@@ -2408,7 +2415,7 @@ function mcHTML(c){
     + '<ul class="mc-facts">' + c.facts.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul>'
     + '<div class="mc-links">' + c.links.map(l =>
         '<a class="mc-link' + (l.k === 'ch' ? ' ch' : '') + '" href="' + esc(l.h) + '" target="_blank" rel="noopener">' + esc(l.t) + ' <i>↗</i></a>').join('')
-    + (c.gd ? '<a class="mc-link gd" data-gd="' + esc(c.gd) + '" href="' + esc(L[c.gd]) + '" target="_blank" rel="noopener">가이드·양식 <i>↗</i></a>' : '') + '</div>'
+    + '</div>'
     + '<div class="mc-act"><button type="button" class="mc-open" data-open="' + c.id + '">가격 · 진행 · 주의 보기 <i>→</i></button>'
     +   '<button type="button" class="pick" data-pick="' + c.id + '" aria-pressed="false">+ 담기</button></div>'
     + '</article>';
@@ -2580,7 +2587,7 @@ const TYPE_META = {
 
 const SHEET_CTX = {
   cafe:{
-    top:[{t:'카페 3,076곳 채널 리스트', h:'./cafe.html?client=1', main:true},{t:'예시 보기', h:L.refCafe},{t:'가이드 작성 예시·양식', h:L.gdCafe}],
+    top:[{t:'카페 3,076곳 채널 리스트', h:'./cafe.html?client=1', main:true},{t:'레퍼런스 보기', h:L.refCafe},{t:'가이드 작성 예시·양식', h:L.gdCafe}],
     sub:'발행 가능 카페만 골라 보기 · VIP·VVIP 리스트 포함',
     refs:{
       '일반형 단가표':[{t:'후기·질문·정보형 작성 예시 보기', h:L.refCafe, ex:'all'}],
@@ -2596,16 +2603,16 @@ const SHEET_CTX = {
     }
   },
   hotdeal:{
-    top:[{t:'핫딜·커뮤니티 채널 단가표', h:'./index.html?client=1', main:true},{t:'예시 보기', h:L.refHotdeal},{t:'가이드 작성·양식', h:L.gdHotdeal}],
+    top:[{t:'핫딜·커뮤니티 채널 단가표', h:'./index.html?client=1', main:true},{t:'레퍼런스 보기', h:L.refHotdeal},{t:'가이드 작성·양식', h:L.gdHotdeal}],
     sub:'카페 등급별 + 커뮤니티 채널별 단가를 한 표에서',
     refs:{'카페 핫딜 단가':[{t:'카페 채널 리스트 참고', h:L.cafeList}], '커뮤니티 핫딜':[{t:'커뮤니티 단가표 참고', h:L.commuPrice}]}
   },
   blog_general:{
-    top:[{t:'예시 보기', h:L.refBlog, main:true}],
+    top:[{t:'레퍼런스 보기', h:L.refBlog, main:true}],
     sub:'사진 4장 + 300자 · 상위노출 상품은 아닙니다'
   },
   blog_exp:{
-    top:[{t:'블로그 가이드·원고 예시', h:L.guideBlog},{t:'예시 보기', h:L.refBlog},{t:'가이드 작성·양식', h:L.gdTrial}],
+    top:[{t:'블로그 가이드·원고 예시', h:L.guideBlog},{t:'레퍼런스 보기', h:L.refBlog},{t:'가이드 작성·양식', h:L.gdTrial}],
     sub:'가이드에 강조점 3개만 적어 주세요'
   },
   rank_cafe:{
@@ -2625,11 +2632,11 @@ const SHEET_CTX = {
     sub:'브랜드·업종을 보내면 올릴 채널과 단가를 회신합니다.'
   },
   thread:{
-    top:[{t:'스레드 예시 보기', h:L.refThread, main:true},{t:'가이드 작성·양식', h:L.gdSns}],
+    top:[{t:'스레드 레퍼런스 보기', h:L.refThread, main:true},{t:'가이드 작성·양식', h:L.gdSns}],
     sub:'게시 1건 + 댓글 1개 · 성과는 보장하지 않습니다'
   },
   press:{
-    top:[{t:'116개 매체 단가표', h:'./press.html?client=1', main:true},{t:'기사 예시 보기', h:L.refPress},{t:'가이드 작성·양식', h:L.gdPress}],
+    top:[{t:'116개 매체 단가표', h:'./press.html?client=1', main:true},{t:'기사 레퍼런스 보기', h:L.refPress},{t:'가이드 작성·양식', h:L.gdPress}],
     sub:'매체 등급별 단가 · 11개 업종',
     refs:{'단가':[{t:'매체별 단가표', h:L.pressPrice}]}
   }
@@ -2985,24 +2992,26 @@ onScroll();
     const d = X[k], el = document.createElement('div'); el.className = 'exbox';
     el.innerHTML = '<p class="exbox-t"><em class="exbox-tag">예시</em>' + e(d[0]) + '</p>' + d[1].map(r => '<p><b>' + e(r[0]) + '</b>' + e(r[1]) + '</p>').join('') +
       '<p class="exbox-n">' + e(d[2]) + '</p>' + (d[3] ? '<div class="cur-f">' + d[3].map(i => '<a href="' + e(i[0]) + '" target="_blank" rel="noopener"><img src="' + e(i[0]) + '" alt="' + e(i[1]) + '"><span>' + e(i[1]) + '</span></a>').join('') + '</div>' : '') +
-      '<p class="exbox-warn">작성 예시입니다. 실제로 진행한 글이 아닙니다.</p>' +
-      (href ? '<a class="exbox-go" href="' + e(href) + '" target="_blank" rel="noopener">' + e(d[0].split(' · ')[0]) + ' 예시 보기 ↗</a>' : '');
+      '<p class="exbox-warn">작성 예시입니다. 실제로 진행한 글이 아닙니다.</p>';
     return el;
   }
-  /* `예시 보기` 버튼(data-ex)만 예시를 먼저 펼친다. `예시 보기 ↗`(레퍼런스) 링크는 바로 이동한다 */
+  /* 작성 예시 버튼(data-ex)은 레퍼런스 페이지로 보내지 않고, 제안서와 같은 원문을 팝업으로 바로 띄운다 */
+  let pop = null, lastBtn = null;
+  function closePop(){ if (!pop) return; pop.remove(); pop = null; document.body.style.overflow = ''; if (lastBtn) lastBtn.focus(); }
   document.addEventListener('click', ev => {
     const a = ev.target.closest && ev.target.closest('a[data-ex]');
     if (!a || !X[a.dataset.ex]) return;
     ev.preventDefault(); ev.stopPropagation();
-    const next = a.parentElement.nextElementSibling;
-    const open = next && next.classList.contains('exbox') && next.dataset.k === a.dataset.ex;
-    if (next && next.classList.contains('exbox')) next.remove();
-    a.parentElement.querySelectorAll('a[data-ex]').forEach(x => x.setAttribute('aria-expanded', 'false'));
-    if (open) return;
-    const b = box(a.dataset.ex, a.getAttribute('href')); b.dataset.k = a.dataset.ex;
-    a.parentElement.insertAdjacentElement('afterend', b);
-    a.setAttribute('aria-expanded', 'true');
+    closePop(); lastBtn = a;
+    pop = document.createElement('div'); pop.className = 'expop';
+    pop.innerHTML = '<div class="expop-box" role="dialog" aria-modal="true" aria-label="작성 예시" tabindex="-1"><button type="button" class="expop-x" aria-label="닫기">✕</button></div>';
+    const b = box(a.dataset.ex); b.style.margin = '0'; b.style.border = '0'; b.style.padding = '0';
+    pop.firstChild.appendChild(b);
+    document.body.appendChild(pop); document.body.style.overflow = 'hidden';
+    pop.firstChild.focus();
   }, true);
+  document.addEventListener('click', ev => { if (pop && (ev.target === pop || ev.target.closest('.expop-x'))) closePop(); });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && pop) { ev.stopPropagation(); closePop(); } }, true);
   /* 상품 상세를 열면 해당 원고 예시를 설명 바로 아래에 붙인다 */
   const title = document.getElementById('sheetTitle'), lead = document.getElementById('sheetLead');
   const NAME = {'2단계 전환형 카페바이럴':'up_convert','정보공유형 카페바이럴':'up_info','SNS 확산형 카페바이럴':'up_sns'};

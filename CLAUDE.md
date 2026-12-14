@@ -249,6 +249,10 @@
   - **가상 검색화면 전후 비교(`.mk`, 2026-12-14)**: `<div class="mk" data-scene="general|hotdeal|clinic|insta" data-brand="가상 브랜드"></div>` 한 줄이면 `assets/mock.css`·`mock.js`가 그린다(`cta.js`가 `.mk`가 있을 때만 주입). 기존 `.fx-ba` 슬라이더를 대체한다. 모든 예시 글은 `references.html?tab=cafe|hotdeal|blog|press|insta&client=1`로 연결되고 하단에 `※ 이해를 돕기 위한 가상 예시 화면입니다`가 자동 표시된다. 가짜 댓글·조회수·구매 인증 금지, 로고·실제 이미지 금지. `clinic` 장면은 후기·전후·효과·할인 표현 금지(안내글·전문의료 기사만).
   - **배포 직후 점검**: 푸시하면 `python tools/live_check.py --wait 15 --render` 를 돌린다(15개 페이지·데이터 파일 200·0바이트 아님·새 버전 표식, `--render`는 가로 넘침·스크립트 에러·`client=1` 누락·`.mk` 렌더). 통과하면 `PASS`, 아니면 `FAIL` 목록과 종료 코드 1. 읽기 전용이며 설치 없이 기본 점검만도 된다(`--render`만 playwright 필요).
   - **press 단가표**: 이름 끝이 `(중단)`인 매체는 `press.html`이 불러올 때 거른다(`press_data.json`은 시트 동기화로 덮어써지므로 파일을 고치지 않는다). 같은 이름이 게시판별 다른 단가로 여러 행 있는 경우(예: `index` 일반 배포 더쿠 모든게시판·스퀘어)는 **중복이 아니라 별개 상품**이므로 지우지 않고, 추천 표시만 첫 행에 단다.
+  - **추천 채널(2026-12-14 개정)**: `index.html`·`cafe.html`은 추천을 맨 위로 끌어올리지 않는다. 원래 금액대·업종·정렬 순서를 지키고 `assets/recommended.json` 기준으로 ⭐ 뱃지·하이라이트만 단다. `cafe.html`에는 `⭐ 자주 쓰는 카페` 탭(`?tab=rec`)이 따로 있다. 추천 목록은 json만 읽으므로 자동 집계가 json을 덮어쓰면 웹은 그대로 따라간다.
+  - **sns-products**: `직영 8개 지면·카드뉴스·캡처`와 `스레드 레퍼런스`는 기본 접힘 `<details class="rg-fold">`. 대표 파워페이지 8개는 펼침 고정.
+  - **proposal**: 유형 1·2의 인스타 토글은 `open` 기본 펼침. 유형 5는 8채널을 한 그리드로 한 번에 보인다(업종 칩 폐지). 유형 3 푸터는 `(주)강한사람들 · 장지선 팀장`만 쓴다. 인스타 가상 화면은 직영 페이지 피드로 그리고 `광고` 라벨을 붙이지 않는다. 해요체·응대체는 쓰지 않는다(`~합니다`·명사형 단문).
+  - **products**: `레퍼런스 보기`는 references 탭으로, `작성 예시 보기`(`data-ex`)는 제안서와 같은 원문을 팝업으로 띄운다. 바깥 카드에는 `가이드 양식` 버튼을 두지 않고 상세 화면 안에만 둔다.
   - **guide 제안서 섹션 폐지**: `guide.html#proposal`(PDF 3종)은 삭제했다. 제안서는 `proposal.html?type=1~5`만 쓴다.
   - **공유 미리보기·파비콘**: 전 페이지 `og:title`·`og:description`·`og:image`(`assets/og.png`)와 `favicon.ico`·`assets/favicon.svg`·`apple-touch-icon.png` 선언. 새 페이지를 추가하면 같이 넣는다.
   - CTA 빛 스침은 tally 링크 중 '무료 샘플/무료 기획안/30초 신청' 에만, 상단 2px 읽기 진행 바는 전 페이지 자동이다.

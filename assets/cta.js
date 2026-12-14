@@ -9,8 +9,8 @@
 (function () {
   function load() {
     if (!document.querySelector('.mk')) return;
-    if (!document.querySelector('link[href*="assets/mock.css"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = './assets/mock.css?v=1'; document.head.appendChild(l); }
-    if (!document.querySelector('script[src*="assets/mock.js"]')) { var s = document.createElement('script'); s.src = './assets/mock.js?v=1'; s.defer = true; document.head.appendChild(s); }
+    if (!document.querySelector('link[href*="assets/mock.css"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = './assets/mock.css?v=3'; document.head.appendChild(l); }
+    if (!document.querySelector('script[src*="assets/mock.js"]')) { var s = document.createElement('script'); s.src = './assets/mock.js?v=2'; s.defer = true; document.head.appendChild(s); }
     else if (window.mkArm) window.mkArm();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();

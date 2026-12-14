@@ -604,7 +604,8 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
   }
   .pc-table tbody tr { content-visibility: auto; }
 
-  /* 추천 카페 — 최상단 고정 묶음 + 호박색 하이라이트 */
+  /* 추천 카페 — 호박색 하이라이트 + ⭐ 뱃지(위로 고정하지 않음) */
+  .cattab.rec-tab.active { background: #92400e; border-color: #92400e; }
   :root { --rec-bg: #fff4d6; --rec-edge: #d99a12; --rec-ink: #7a4b00; --rec-chip: #fbe3a0; }
   @media (prefers-color-scheme: dark) {
     :root { --rec-bg: rgba(240,176,48,.12); --rec-edge: #e0a832; --rec-ink: #f6d58a; --rec-chip: rgba(240,176,48,.22); }
@@ -663,7 +664,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
     <div class="hero-left">
       <span class="brand-tag">(주)강한사람들 공식 단가표</span>
       <h1>카페 총정리 리스트<span class="client-badge client-only">고객용</span></h1>
-      <p class="hero-sub" id="heroSub"><span class="fx-hl">카페를 처음부터 다 볼 필요 없어요.</span> 등급부터 정하세요.</p>
+      <p class="hero-sub" id="heroSub"><span class="fx-hl">카페를 처음부터 다 볼 필요 없습니다.</span> 등급부터 정하세요.</p>
     </div>
     <div class="hero-links">
       <a class="tally" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 기획안 받기</a>
@@ -992,9 +993,9 @@ const D = {
   flags: { act: false, hd: false },
   special: '', mode: null
 };
-const SPECIAL_LABEL = { vip: 'VIP', vvip: 'VVIP', hot: '핫딜 게시판' };
+const SPECIAL_LABEL = { vip: 'VIP', vvip: 'VVIP', hot: '핫딜 게시판', rec: '자주 쓰는 카페' };
 const IDX = new Map();
-const FIRST_ROWS = 100;   /* 처음 그리는 일반 행 수(추천 묶음은 별도로 항상 먼저) */
+const FIRST_ROWS = 100;   /* 처음 그리는 일반 행 수 */
 const CHUNK = 150;        /* 스크롤로 이어 붙이는 단위 */
 let R = null;             /* 현재 렌더 진행 상태 */
 let moreIO = null;
@@ -1101,6 +1102,7 @@ function buildCatTabs() {
   const vipN = d.cafes.filter(c => c[12]).length;
   const vvipN = d.cafes.filter(c => c[13]).length;
   const hotN = d.cafes.filter(c => c[10]).length;
+  const recN = d.cafes.filter(c => REC_SET.has(c)).length;
   const tabs = [];
   tabs.push('<button class="cattab' + (D.cat === -1 && !D.special ? ' active' : '') + '" data-kind="all" type="button">업종 전체 <small>' + base.length.toLocaleString('ko-KR') + '</small></button>');
   d.c1s.forEach((label, i) => {
@@ -1110,6 +1112,7 @@ function buildCatTabs() {
   tabs.push('<button class="cattab special' + (D.special === 'vip' ? ' active' : '') + '" data-kind="vip" type="button">VIP <small>' + vipN.toLocaleString('ko-KR') + '</small></button>');
   tabs.push('<button class="cattab special-amber' + (D.special === 'vvip' ? ' active' : '') + '" data-kind="vvip" type="button">VVIP <small>' + vvipN.toLocaleString('ko-KR') + '</small></button>');
   tabs.push('<button class="cattab hot' + (D.special === 'hot' ? ' active' : '') + '" data-kind="hot" type="button">핫딜 게시판 <small>' + hotN.toLocaleString('ko-KR') + '</small></button>');
+  if (recN) tabs.push('<button class="cattab rec-tab' + (D.special === 'rec' ? ' active' : '') + '" data-kind="rec" type="button">⭐ 자주 쓰는 카페 <small>' + recN.toLocaleString('ko-KR') + '</small></button>');
   wrap.innerHTML = tabs.join('');
   const hint = document.getElementById('catHint');
   if (hint) hint.textContent = '업종 숫자는 전체 ' + d.cafes.length.toLocaleString('ko-KR') + '곳 기준입니다';
@@ -1180,6 +1183,7 @@ function filteredCafes() {
     if (D.special === 'vip' && !c[12]) return false;
     if (D.special === 'vvip' && !c[13]) return false;
     if (D.special === 'hot' && !c[10]) return false;
+    if (D.special === 'rec' && !REC_SET.has(c)) return false;
     if (D.flags.act && c[8] !== 'O') return false;
     if (D.flags.hd && !c[10]) return false;
     if (D.cat >= 0 && c[2] !== D.cat) return false;
@@ -1310,10 +1314,8 @@ function renderList() {
     return;
   }
 
-  /* 묶음: 추천(최상단 고정) → 업종별. VIP·VVIP·추천은 업종과 중복 노출 */
+  /* 묶음: 업종별. 추천은 위로 올리지 않고 ⭐ 표시만 달며, 모아 보려면 '자주 쓰는 카페' 탭을 쓴다 */
   const groups = [];
-  const recRows = rows.filter(c => REC_SET.has(c));
-  if (recRows.length) groups.push({ rec: true, title: '⭐ 추천 카페', list: recRows, note: '상단 고정' });
   const byCat = new Map();
   rows.forEach(c => {
     const k = c[2] | 0;
@@ -1330,7 +1332,7 @@ function renderList() {
     (rows.length === d.cafes.length ? '전체 ' : '') + '<b>' + rows.length.toLocaleString('ko-KR') + '</b>곳'
     + (rows.length === d.cafes.length ? '' : ' · 전체 ' + d.cafes.length.toLocaleString('ko-KR') + '곳');
 
-  renderMore(recRows.length + FIRST_ROWS);
+  renderMore(FIRST_ROWS);
 }
 
 /* 묶음 하나의 DOM(제목+표/카드 컨테이너)을 처음 필요할 때 만든다 */
@@ -1417,7 +1419,7 @@ function applyStartTab() {
   const t = (new URLSearchParams(location.search).get('tab') || '').trim();
   if (!t) return;
   if (t === 'all') { D.cat = -1; D.special = ''; return; }
-  if (t === 'vip' || t === 'vvip' || t === 'hot') { D.special = t; return; }
+  if (t === 'vip' || t === 'vvip' || t === 'hot' || t === 'rec') { D.special = t; return; }
   const m = t.match(/^cat-(\d+)$/);
   if (m) { D.cat = Number(m[1]); return; }
   if (D.data) {
