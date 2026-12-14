@@ -1,0 +1,66 @@
+/* 모바일(768px 이하) 전용: 숨 쉴 틈 · 컨트롤 규격 통일 · iOS 자동 확대 방지.
+   769px 이상(PC)에는 한 줄도 적용되지 않는다. */
+@media (max-width:768px){
+  html body{line-height:1.8}
+  html body p,html body li,html body dd{line-height:1.8}
+
+  /* 섹션·카드 여백 */
+  html body .sec{padding-top:58px}
+  html body article.type .sec{margin-top:54px;padding-top:0}
+  html body .sec-head{margin-bottom:6px}
+  html body .cards{gap:14px}
+  html body .card{padding:22px 18px 19px}
+  html body .pp8-grid{gap:12px}
+  html body .pp8-card{padding:16px 14px 14px}
+  html body .why{gap:14px}
+  html body .why article{padding:20px 18px}
+  html body .chips,html body .tabs,html body .filter-row{gap:8px}
+  html body .tc,html body .chip{margin:0}
+  html body .rg-list,html body .rg-shots{gap:10px}
+  html body .pcgrid{gap:10px}
+
+  /* 목록 행: 촘촘한 표를 조금 풀어 준다 */
+  html body .row{padding-top:13px;padding-bottom:13px}
+  html body .cards .row{gap:5px 12px}
+
+  /* 입력·선택·버튼 공통 규격: 높이 44 · 글자 16(iOS 확대 방지) · 모서리 3 */
+  html body input[type=search],html body input[type=text],html body input[type=email],html body input[type=tel],html body input:not([type]),html body textarea,html body select{font-size:16px!important}
+  html body input[type=search],html body input[type=text],html body input:not([type]),html body select,html body .csvbtn,html body .sel,html body .sort-sel,html body .sortsel,html body .view-toggle{min-height:44px;border-radius:3px;box-sizing:border-box}
+  html body .csvbtn{font-size:14px;padding:0 14px}
+  html body .sel,html body .sort-sel,html body .sortsel,html body .view-toggle{font-size:14px!important;padding:0 12px}
+  html body select.sel,html body select.sort-sel,html body select.sortsel{font-size:16px!important}
+  html body .search-box,html body .sbox,html body label.search{min-height:44px}
+  html body .search-box input,html body .sbox input,html body label.search input{min-height:44px;height:44px}
+  html body label.search input{min-height:0}
+
+  /* index: 검색 한 줄 · 정렬|CSV 반반 */
+  html body .tools{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  html body .tools .sbox{grid-column:1/-1;width:100%}
+  html body .tools .sortsel,html body .tools .csvbtn{width:100%;margin:0}
+
+  /* cafe · press: 검색 한 줄 · 아래는 반반 */
+  html body .search-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  html body .search-row .search-box{grid-column:1/-1;width:100%}
+  html body .search-row .sel,html body .search-row .sort-sel,html body .search-row .view-toggle{width:100%;max-width:none!important;margin:0}
+  html body .search-row #viewToggle.view-toggle{grid-column:1/-1}
+  html body .summary-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+  html body .summary-bar .csvbtn{flex:1 1 100%;width:100%;margin:0}
+
+  /* references: 검색창 */
+  html body label.search{display:flex;align-items:center;min-height:44px}
+  html body label.search input{height:42px;font-size:16px!important}
+
+  /* cafe: 상세 필터는 기본 접힘. 검색 · 업종 탭 · CSV 만 먼저 보인다 */
+  html body #moreFilterBtn{font-size:0!important;grid-column:1/-1;width:100%;max-width:none!important}
+  html body #moreFilterBtn::after{content:"상세 필터 ▾";font-size:14px}
+  html body #moreFilterBtn.active::after{content:"상세 필터 ▴"}
+  html body #listControls .search-row:not(:has(#moreFilterBtn.active)) #sortSelect,
+  html body #listControls .search-row:not(:has(#moreFilterBtn.active)) #viewToggle{display:none!important}
+  html body #listControls #flagChips{display:none}
+  html body #listControls .search-row:has(#moreFilterBtn.active)~#flagChips{display:flex}
+  html body #filterRow.open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;overflow:visible;margin-top:8px}
+  html body #filterRow.open .sel{width:100%}
+
+  /* 가로로 밀리는 줄: 오른쪽 끝을 흐리게 */
+  html body .fade-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+}

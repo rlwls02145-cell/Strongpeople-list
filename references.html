@@ -325,6 +325,7 @@
 <link rel="stylesheet" href="./assets/editorial.css">
 <link rel="stylesheet" href="./assets/fx.css?v=4">
 <link rel="stylesheet" href="./assets/precision.css?v=1">
+<link rel="stylesheet" href="./assets/mobile.css?v=1">
 </head>
 <body>
 <a class="skip" href="#list">본문으로 바로가기</a>
@@ -426,13 +427,12 @@
 
   <section class="cta">
     <div>
-      <h3>내 업종 원고는<br>어떻게 나올까요?</h3>
+      <h3>내 업종 기획안은<br>어떻게 나올까요?</h3>
       <p>업종과 제품만 알려 주세요.<br>원고 샘플 1건을 먼저 써서 보내요.</p>
     </div>
     <div class="cta-act">
       <a class="p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 기획안 받기 ↗</a>
       <a class="g" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡 상담</a>
-      <a class="g" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">1분 무료 원고 샘플</a>
     </div>
   </section>
 
@@ -737,6 +737,16 @@ $('#clientLink') && ($('#clientLink').onclick = () => {
 syncTabs();
 renderChips();
 render();
+/* 직영 8개 채널명 옆에 현재 팔로워 수 — followers.json 기준 */
+fetch('./followers.json', {cache:'no-cache'}).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+  if (!d || !d.accounts) return;
+  var man = function (n) { return (Math.round(n / 1000) / 10) + '만'; };
+  (DATA.insta || []).forEach(function (g) { g.rows.forEach(function (r) {
+    var a = d.accounts[String(r.k || '').replace('@', '').toLowerCase()];
+    if (a && a.followers && String(r.n).indexOf('팔로워') < 0) r.n = r.n + ' (팔로워 ' + man(a.followers) + ')';
+  }); });
+  render();
+}).catch(function () {});
 }).catch(function () { document.getElementById('empty').innerHTML = '<div class="empty"><b>레퍼런스를 불러오지 못했습니다.</b><span>새로고침해 주세요.</span></div>'; });
 </script>
 <script>

@@ -819,6 +819,7 @@
 <link rel="stylesheet" href="./assets/editorial.css">
 <link rel="stylesheet" href="./assets/fx.css?v=4">
 <link rel="stylesheet" href="./assets/precision.css?v=1">
+<link rel="stylesheet" href="./assets/mobile.css?v=1">
 <style>
   /* ═════ 상품 상세 중앙 모달 (카드 클릭 → 팝업, 안에서는 세로 스크롤 한 번에) ═════ */
   body.locked{overflow:hidden}
@@ -1061,14 +1062,7 @@
       </section>
 
       <!-- ── CATALOG ─────────────────────────────── -->
-      <div class="searchwrap" id="catalog">
-        <label class="search-field" for="q">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-          <input id="q" type="search" placeholder="상품 검색 — 파워페이지, 릴스, 체험단, 스레드…" autocomplete="off" aria-label="상품 검색">
-          <button class="q-clear" id="qClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
-        </label>
-        <p class="search-count"><b id="qCount">13</b><span id="qLabel">개 상품 · 3개 분류</span></p>
-      </div>
+      <div id="catalog"></div>
 
       <div id="catalogBody"></div>
 
@@ -1167,7 +1161,6 @@
         <div class="cta-actions">
           <a class="btn btn-primary" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 기획안 받기</a>
           <a class="btn btn-ghost" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">카카오톡 채널로 상담</a>
-          <a class="btn btn-ghost" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">1분 만에 신청하기</a>
           <small>박지현 팀장 · 010-2878-4616 · qkrwl6309@strongpeople.co.kr</small>
         </div>
       </section>
@@ -2075,7 +2068,7 @@ function prodHTML(p) {
   </article>`;
 }
 
-catalogBody.innerHTML = `<nav class="prodnav" aria-label="상품 바로가기">${PRODUCTS.map(p => `<a href="#prod-${p.id}">${p.name}</a>`).join('')}</nav>` + CATS.map(c => {
+catalogBody.innerHTML = CATS.map(c => {
   const items = PRODUCTS.filter(p => p.cat === c.key);
   return `
     <section class="cat-sec" id="cat-${c.key}">
@@ -2170,8 +2163,6 @@ window.addEventListener('popstate', syncHash);
 setTimeout(syncHash, 60);
 
 catalogBody.addEventListener('click', e => {
-  const nav = e.target.closest('.prodnav a');
-  if (nav) { e.preventDefault(); openModal(nav.getAttribute('href').replace('#prod-', '')); return; }
   if (e.target.closest('a')) return;
   const card = e.target.closest('.card');
   if (card) openModal(card.dataset.id);
@@ -2254,39 +2245,6 @@ document.addEventListener('focusin', e => {
   fetch('./references_data.json').then(r => r.json()).then(paint).catch(() => {});
 })();
 
-/* 검색 */
-const qInput = $('#q'), qClear = $('#qClear'), qCount = $('#qCount'), qLabel = $('#qLabel');
-function applySearch() {
-  const q = qInput.value.trim().toLowerCase();
-  qClear.hidden = !q;
-  let shown = 0;
-  PRODUCTS.forEach(p => {
-    const card = catalogBody.querySelector(`.card[data-id="${p.id}"]`);
-    if (!card) return;
-    const hay = [p.name, p.tagline, p.lead, p.summary, p.meta.join(' '), (p.tables || []).map(t => t.head.join(' ') + t.rows.flat().join(' ')).join(' ')].join(' ').toLowerCase();
-    const hit = !q || hay.includes(q);
-    card.classList.toggle('is-hidden', !hit);
-    if (hit) shown++;
-  });
-  CATS.forEach(c => {
-    const sec = document.getElementById('cat-' + c.key);
-    if (!sec) return;
-    const any = !!sec.querySelector('.card:not(.is-hidden)');
-    sec.classList.toggle('is-hidden', !any);
-  });
-  const xs = document.getElementById('xsell'); if (xs) xs.classList.toggle('is-hidden', !!q);
-  qCount.textContent = shown;
-  qLabel.textContent = q ? (shown ? '개 상품 찾음' : '개 결과 없음') : '개 상품 · 3개 분류';
-  const empty = document.getElementById('catEmpty');
-  if (!shown && !empty) {
-    const d = document.createElement('div');
-    d.id = 'catEmpty'; d.className = 'empty';
-    d.innerHTML = '<b>해당하는 상품이 없습니다.</b><span>“카페”, “릴스”, “스레드”처럼 짧은 단어로 검색하세요.</span>';
-    catalogBody.appendChild(d);
-  } else if (shown && empty) empty.remove();
-}
-qInput.addEventListener('input', applySearch);
-qClear.addEventListener('click', () => { qInput.value = ''; applySearch(); qInput.focus(); });
 
 /* ─────────────────────── 대표 8개 파워페이지 → 채널 탐색기 연결 ─────────────────────── */
 function openExplorer(groupKey, query) {

@@ -41,3 +41,21 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   addEventListener('load', kick);
 })();
+
+/* 모바일: 가로로 밀리는 줄(탭·칩 등)의 오른쪽 끝을 흐리게 — 더 밀 수 있을 때만 */
+(function () {
+  var SEL = '.tabs,.chips,.filter-row,.catbar-in,.chx-groups,.hero-chips,.flow,.fx-swipe,.rg-list,.rg-shots,.preset-list,.mtabs,.modal-tabs,.mobtoc-in,.chapbar-in,.jump,#catTabs';
+  var mq = matchMedia('(max-width:768px)');
+  function upd() {
+    [].forEach.call(document.querySelectorAll(SEL), function (e) {
+      var on = mq.matches && e.offsetParent && /auto|scroll/.test(getComputedStyle(e).overflowX) && e.scrollWidth > e.clientWidth + 4 && e.scrollLeft + e.clientWidth < e.scrollWidth - 4;
+      e.classList.toggle('fade-r', !!on);
+    });
+  }
+  var t;
+  function soon() { clearTimeout(t); t = setTimeout(upd, 80); }
+  document.addEventListener('scroll', soon, true);
+  addEventListener('resize', soon);
+  document.addEventListener('click', function () { setTimeout(upd, 200); });
+  addEventListener('load', function () { upd(); setTimeout(upd, 1200); setTimeout(upd, 3000); });
+})();

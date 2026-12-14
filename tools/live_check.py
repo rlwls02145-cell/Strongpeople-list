@@ -25,7 +25,7 @@ BASE = "https://rlwls02145-cell.github.io/Strongpeople-list/"
 PAGES = ["index", "cafe", "press", "products", "sns-products", "references", "references-extra", "guide",
          "package-hotdeal", "proposal", "proposal-1", "proposal-2", "proposal-3", "proposal-4", "proposal-5"]
 DATA_FILES = ["cafe_data.json", "press_data.json", "references_data.json", "data.json", "assets/recommended.json",
-              "assets/mock.js", "assets/mock.css", "assets/csvdl.js", "assets/precision.css", "assets/precision.js", "assets/fx.js", "assets/fx.css", "assets/cta.js",
+              "assets/mock.js", "assets/mock.css", "assets/csvdl.js", "assets/precision.css", "assets/precision.js", "assets/mobile.css", "assets/fx.js", "assets/fx.css", "assets/cta.js",
               "assets/og.png", "favicon.ico"]
 # 페이지에 이 문자열이 있어야 '새 버전이 반영됐다'고 본다
 MARKERS = {
