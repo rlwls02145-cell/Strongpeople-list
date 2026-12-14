@@ -788,6 +788,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
   <div class="summary-bar">
     <span id="resultCount">불러오는 중...</span>
     <span id="summaryHint">체크한 카페로 문의 문구가 바로 만들어져요</span>
+    <button type="button" class="csvbtn" id="csvBtn" title="지금 화면에 보이는 목록을 엑셀에서 열리는 CSV 파일로 저장합니다">엑셀(CSV) 내려받기</button>
   </div>
 
   <div class="main-layout">
@@ -1805,6 +1806,25 @@ Promise.all([window.__cafeP, window.__recP])
     if (a) patch(a);
   }, true);
 })();
+</script>
+<script src="./assets/csvdl.js?v=1" defer></script>
+<script>
+/* 엑셀(CSV) 내려받기 — 지금 화면에 보이는 목록(업종·탭·필터·검색·정렬 반영 전체) 그대로. 고객용(client=1)에서는 내부 표기를 뺀다 */
+document.getElementById('csvBtn').addEventListener('click', function () {
+  var d = D.data;
+  if (!window.spCsv || !d) return;
+  var rows = filteredCafes().map(function (c) {
+    var f = [];
+    if (c[10]) f.push('핫딜게시판');
+    if (!IS_CLIENT && c[17] === 'O') f.push('비실명 가능');
+    if (!IS_CLIENT && c[17] === 'X') f.push('비실명 불가');
+    if (c[18]) f.push('링크삽입');
+    if (!IS_CLIENT && c[14]) f.push('금지: ' + c[14]);
+    if (!IS_CLIENT && c[15]) f.push('진입불가');
+    return [d.c1s[c[2]], c[0], c[3] || '', c[4] || '', c[6], c[7] >= 0 ? d.ranks[c[7]] : '', c[13] ? 'VVIP' : (c[12] ? 'VIP' : ''), f.join(' / '), REC_SET.has(c) ? '추천' : '', c[1]];
+  });
+  window.spCsv('강한사람들_카페리스트', ['업종', '카페명', '2차', '지역', '회원수', '랭킹', '등급', '게시 조건', '추천', '링크'], rows);
+});
 </script>
 <script src="./assets/cta.js" defer></script>
 <script src="./assets/grades.js"></script>

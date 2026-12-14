@@ -611,6 +611,7 @@
   <div class="summary-bar">
     <span id="resultCount">불러오는 중...</span>
     <span id="summaryHint">매체를 누르거나 + 담기로 견적을 계산해요</span>
+    <button type="button" class="csvbtn" id="csvBtn" title="지금 화면에 보이는 목록을 엑셀에서 열리는 CSV 파일로 저장합니다">엑셀(CSV) 내려받기</button>
   </div>
 
   <div class="main-layout" id="mainLayout">
@@ -1458,6 +1459,16 @@ fetch('./press_data.json?t=' + Date.now())
     if (a) patch(a);
   }, true);
 })();
+</script>
+<script src="./assets/csvdl.js?v=1" defer></script>
+<script>
+/* 엑셀(CSV) 내려받기 — 지금 화면에 보이는 목록(업종·단가대·검색·정렬 반영) 그대로 */
+document.getElementById('csvBtn').addEventListener('click', function () {
+  var d = STATE.data;
+  if (!window.spCsv || !d) return;
+  var rows = filtered().map(function (r) { return [d.cats[r[0]], r[1], r[2]]; });
+  window.spCsv('강한사람들_언론매체_단가표', ['업종', '매체명', '단가(원, VAT 별도)'], rows);
+});
 </script>
 <script src="./assets/cta.js" defer></script>
 </body>
