@@ -13,17 +13,20 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="특가 글 올려도 결제가 안 붙는 이유 | 강한사람들">
 <meta name="twitter:description" content="특가 글만 올리고 끝내면 결제로 안 이어져요. 핫딜 뒤에 카페 후기·스레드·블로그·기사를 붙이고, 패키지는 16~31% 낮아요.">
-<meta http-equiv="refresh" content="0; url=./proposal.html?type=2">
+<meta http-equiv="refresh" content="0; url=./proposal.html?type=2&client=1">
 <script>
 /* 링크 미리보기(title·og)만 이 페이지가 갖고, 본문은 proposal.html?type=N 으로 넘긴다.
    ?client=1, ?preview=1 같은 파라미터는 그대로 넘긴다. */
 (function () {
-  var keep = [];
+  var keep = [], hasClient = false;
   try {
     new URLSearchParams(location.search).forEach(function (v, k) {
-      if (k !== 'type') keep.push(k + '=' + encodeURIComponent(v));
+      if (k === 'type') return;
+      if (k === 'client') hasClient = true;
+      keep.push(k + '=' + encodeURIComponent(v));
     });
   } catch (e) {}
+  if (!hasClient) keep.push('client=1');
   var url = './proposal.html?type=2' + (keep.length ? '&' + keep.join('&') : '');
   location.replace(url);
 })();
@@ -40,7 +43,7 @@
 <body>
 <div class="w">
   <p>특가 글 올려도 결제가 안 붙는 이유 | 강한사람들</p>
-  <a href="./proposal.html?type=2">제안서 열기</a>
+  <a href="./proposal.html?type=2&client=1">제안서 열기</a>
 </div>
 </body>
 </html>

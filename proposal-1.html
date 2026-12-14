@@ -13,17 +13,20 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="인스타 본 사람이 네이버에서 길을 잃습니다 | 강한사람들">
 <meta name="twitter:description" content="촬영부터 기사까지 7단계를 한 팀이 해요. 인스타 8개 페이지(221만), 네이버 카페 3,000개 이상이에요. 고정업체 모집 특가 패키지도 있어요.">
-<meta http-equiv="refresh" content="0; url=./proposal.html?type=1">
+<meta http-equiv="refresh" content="0; url=./proposal.html?type=1&client=1">
 <script>
 /* 링크 미리보기(title·og)만 이 페이지가 갖고, 본문은 proposal.html?type=N 으로 넘긴다.
    ?client=1, ?preview=1 같은 파라미터는 그대로 넘긴다. */
 (function () {
-  var keep = [];
+  var keep = [], hasClient = false;
   try {
     new URLSearchParams(location.search).forEach(function (v, k) {
-      if (k !== 'type') keep.push(k + '=' + encodeURIComponent(v));
+      if (k === 'type') return;
+      if (k === 'client') hasClient = true;
+      keep.push(k + '=' + encodeURIComponent(v));
     });
   } catch (e) {}
+  if (!hasClient) keep.push('client=1');
   var url = './proposal.html?type=1' + (keep.length ? '&' + keep.join('&') : '');
   location.replace(url);
 })();
@@ -40,7 +43,7 @@
 <body>
 <div class="w">
   <p>인스타 본 사람이 네이버에서 길을 잃습니다 | 강한사람들</p>
-  <a href="./proposal.html?type=1">제안서 열기</a>
+  <a href="./proposal.html?type=1&client=1">제안서 열기</a>
 </div>
 </body>
 </html>

@@ -13,17 +13,20 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="대가성 리뷰가 걸리면 병원도 같이 제재받을 수 있어요 | 강한사람들">
 <meta name="twitter:description" content="후기는 만들지 않고, 병원 이름과 광고 표시를 붙인 안내글만 올려요. 원장님 컨펌을 받은 원고만 발행해요.">
-<meta http-equiv="refresh" content="0; url=./proposal.html?type=3">
+<meta http-equiv="refresh" content="0; url=./proposal.html?type=3&client=1">
 <script>
 /* 링크 미리보기(title·og)만 이 페이지가 갖고, 본문은 proposal.html?type=N 으로 넘긴다.
    ?client=1, ?preview=1 같은 파라미터는 그대로 넘긴다. */
 (function () {
-  var keep = [];
+  var keep = [], hasClient = false;
   try {
     new URLSearchParams(location.search).forEach(function (v, k) {
-      if (k !== 'type') keep.push(k + '=' + encodeURIComponent(v));
+      if (k === 'type') return;
+      if (k === 'client') hasClient = true;
+      keep.push(k + '=' + encodeURIComponent(v));
     });
   } catch (e) {}
+  if (!hasClient) keep.push('client=1');
   var url = './proposal.html?type=3' + (keep.length ? '&' + keep.join('&') : '');
   location.replace(url);
 })();
@@ -40,7 +43,7 @@
 <body>
 <div class="w">
   <p>대가성 리뷰가 걸리면 병원도 같이 제재받을 수 있어요 | 강한사람들</p>
-  <a href="./proposal.html?type=3">제안서 열기</a>
+  <a href="./proposal.html?type=3&client=1">제안서 열기</a>
 </div>
 </body>
 </html>
