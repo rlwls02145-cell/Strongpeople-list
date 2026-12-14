@@ -1009,7 +1009,8 @@ function recFlag(c) {
 }
 function buildRec(d, rec) {
   REC_SET.clear();
-  const names = new Set(((rec && rec.cafe) || []).map(recNorm));
+  /* '⭐ 자주 쓰는 카페' 탭: 시트 발행이력 누적 20건 이상(cafeList). 예전 파일(cafe)도 그대로 읽어 준다 */
+  const names = new Set(((rec && (rec.cafeList || rec.cafe)) || []).map(recNorm));
   d.cafes.forEach(c => { if (names.has(recNorm(c[0])) || recFlag(c)) REC_SET.add(c); });
 }
 const REC_BADGE = '<span class="rb">⭐ 추천</span>';

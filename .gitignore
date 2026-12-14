@@ -8,3 +8,4 @@ _unified_index.html
 __pycache__/
 tools/_mosaic_preview/
 mosaic-work/
+tools/_payload.json
