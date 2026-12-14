@@ -71,7 +71,7 @@
   .eyebrow i{width:6px;height:6px;border-radius:50%;background:#7FA8FF;box-shadow:0 0 0 4px rgba(127,168,255,.16)}
   .hero h1{font-size:clamp(25px,3.2vw,38px);line-height:1.26;font-weight:800;letter-spacing:-.05em;color:#fff;max-width:20em}
   .hero h1 em{font-style:normal;color:#9DBCFF}
-  .hero .fx-hl{--fx-hl:rgba(255,210,63,.32)}
+  .hero .fx-hl{--fx-hl:rgba(143,203,210,.32)}
   body .hero h1 span.fx-hl.fx-hl{color:#fff}
   .hero p{margin-top:12px;max-width:44em;font-size:clamp(13px,1.1vw,14.5px);line-height:1.8;color:rgba(243,246,251,.68)}
   .hero-flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
@@ -131,11 +131,11 @@
     .rules li{grid-template-columns:1fr;gap:2px}
   }
 </style>
-<link rel="stylesheet" href="./assets/site.css">
+<link rel="stylesheet" href="./assets/site.css?v=2">
 <link rel="stylesheet" href="./assets/editorial.css">
-<link rel="stylesheet" href="./assets/fx.css?v=4">
+<link rel="stylesheet" href="./assets/fx.css?v=5">
 <link rel="stylesheet" href="./assets/precision.css?v=1">
-<link rel="stylesheet" href="./assets/mobile.css?v=1">
+<link rel="stylesheet" href="./assets/mobile.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
@@ -263,8 +263,8 @@
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (a) patch(a); }, true);
 })();
 </script>
-<script src="./assets/cta.js" defer></script>
-<script src="./assets/precision.js?v=3" defer></script>
+<script src="./assets/cta.js?v=3" defer></script>
+<script src="./assets/precision.js?v=7" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 </body>
 </html>

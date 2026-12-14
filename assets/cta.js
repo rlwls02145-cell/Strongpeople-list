@@ -100,7 +100,7 @@
   
 
   function a(href, label, cls) {
-    return '<a class="' + (cls || '') + '" href="' + href + '" target="_blank" rel="noopener">' + label + '</a>';
+    return '<a class="' + (cls || '') + '" href="' + href + '"' + (/^tel:/.test(href) ? '' : ' target="_blank" rel="noopener"') + '>' + label + '</a>';
   }
   var own = document.querySelector('section.cta');   // 이미 끝 CTA 가 있으면 새로 넣지 않는다
   var end = own || document.createElement('section');
@@ -135,7 +135,7 @@
   if (document.querySelector('.mob-cta')) return;   // 자체 하단 바가 있는 페이지
   var fab = document.createElement('div');
   fab.className = 'spfab off';
-  fab.innerHTML = agency ? a('tel:18009014', '전화 문의', 'p') + a(KAKAO, '단가 비교 카톡') : a(TALLY, /proposal/.test(location.pathname) ? '30초 신청' : '무료 기획안 받기', 'p') + a(KAKAO, '카톡 상담');
+  fab.innerHTML = agency ? a('tel:18009014', '전화 상담', 't') + a(KAKAO, '단가 비교 카톡', 'k') : a('tel:18009014', '전화 상담', 't') + a(KAKAO, '카톡 상담', 'k') + a(TALLY, /proposal/.test(location.pathname) ? '30초 신청' : '무료 기획안 받기', 'p');
   document.body.appendChild(fab);
 
   // 견적함 바·모달처럼 바닥에 붙은 것이 있으면 비켜 준다.
@@ -195,7 +195,7 @@
   function client() { return '?client=1'; }
   function render() {
     var t = +(document.body.getAttribute('data-type') || 1), pr = PRICE[t] || PRICE[1];
-    bar.innerHTML = '<a class="k" href="' + (KAK[t] || DEF_K) + '" target="_blank" rel="noopener">카톡 상담</a>' +
+    bar.innerHTML = '<a class="t" href="tel:18009014">전화 상담</a><a class="k" href="' + (KAK[t] || DEF_K) + '" target="_blank" rel="noopener">카톡 상담</a>' +
       '<a class="p" href="./' + pr[0] + client() + '">' + pr[1] + ' 보기</a>';
   }
   render();

@@ -44,7 +44,7 @@
 
 /* 모바일: 가로로 밀리는 줄(탭·칩 등)의 오른쪽 끝을 흐리게 — 더 밀 수 있을 때만 */
 (function () {
-  var SEL = '.tiermx,.tabs,.chips,.filter-row,.catbar-in,.chx-groups,.hero-chips,.flow,.fx-swipe,.rg-list,.rg-shots,.preset-list,.mtabs,.modal-tabs,.mobtoc-in,.chapbar-in,.jump,#catTabs';
+  var SEL = '.tiermx,.tblwrap,.tabs,.chips,.filter-row,.catbar-in,.chx-groups,.hero-chips,.flow,.fx-swipe,.rg-list,.rg-shots,.preset-list,.mtabs,.modal-tabs,.mobtoc-in,.chapbar-in,.jump,#catTabs';
   var mq = matchMedia('(max-width:768px)');
   function upd() {
     [].forEach.call(document.querySelectorAll(SEL), function (e) {
@@ -125,7 +125,21 @@
     h += '</tbody><tfoot><tr><td></td>';
     cols.forEach(function (c) { h += '<td class="' + (c.rec ? 'tmx-rec' : '') + '">' + esc(c.list0) + '</td>'; });
     h += '</tr></tfoot></table></div>';
-    ladder.insertAdjacentHTML('beforebegin', h + '<p class="tmx-hint" hidden>← 좌우로 밀어 비교 →</p>');
+    ladder.insertAdjacentHTML('beforebegin', h + '<div class="tmx-tabs" role="tablist" aria-label="패키지 금액 선택">' + cols.map(function (c, i) {
+      return '<button type="button" role="tab" class="tmx-tab' + (c.rec ? ' rec' : '') + '" data-i="' + i + '" aria-selected="false">' + esc(c.n) + '만' + (c.rec ? '<em>추천</em>' : '') + '</button>';
+    }).join('') + '</div><div class="tmx-pane" role="tabpanel" aria-live="polite"></div>');
+    var tb = sec.querySelector('.tmx-tabs'), pane = sec.querySelector('.tmx-pane');
+    function paneHTML(c) {
+      var p = '<div class="tmx-ph"><b>' + esc(c.n) + '<small>' + esc(c.u) + '</small></b>' + (c.d ? '<span>' + esc(c.d) + '</span>' : '') + '</div><ul>';
+      rows.forEach(function (r) { var v = c.items[r.k]; p += '<li' + (v ? '' : ' class="no"') + '><span>' + esc(r.l) + '</span><b>' + (v ? esc(v) : '—') + '</b></li>'; });
+      return p + '</ul>' + (c.list0 ? '<p class="tmx-pf">' + esc(c.list0) + '</p>' : '');
+    }
+    function pick(i) {
+      [].forEach.call(tb.children, function (b, j) { b.setAttribute('aria-selected', String(j === i)); });
+      pane.innerHTML = paneHTML(cols[i]);
+    }
+    tb.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) pick(+b.getAttribute('data-i')); });
+    var ri = 0; cols.forEach(function (c, i) { if (c.rec) ri = i; }); pick(ri);
     var recTag = cols.filter(function (c) { return c.rec; })[0];
     if (recTag) { var t = sec.querySelector('.tiermx .tmx-r'); if (t) t.textContent = recTag.tag; }
     sec.classList.add('tiermx-on');
@@ -138,15 +152,16 @@
 /* 파워페이지 8개: 행마다 '대표 게시물 4건' 펼침 (링크는 지정된 게시물 그대로) */
 (function () {
   var D = {
-    'daily.all_': [['p/DgCU9OZmC16/', '좋아요 1.4천'], ['p/DgeHSTwgQQa/', '좋아요 790'], ['reel/DgMoIRoinXh/', '조회 1.6만'], ['reel/Dgy7dCrj0Lr/', '좋아요 529']],
-    'menwgirl': [['p/DfT3tEaj16i/', '좋아요 1.7천'], ['p/Des0UU-gQLX/', '좋아요 1.5천'], ['reel/DcSpRFqjlJ8/', '좋아요 1.5천'], ['reel/DaxHrydgSdY/', '조회 34.7만']],
-    'travel_behappyhere': [['reel/DAvHUUgyztI/', '조회 1007만'], ['reel/DAQXxdEybHB/', '조회 436만'], ['p/Df6mfWWiaBM/', ''], ['p/DfWH5D0j4-f/', '']],
-    'issue__point': [['p/DfbmEuWgMbq/', ''], ['p/DgJg5-woHlX/', ''], ['reel/DaWuhtCDB3q/', ''], ['reel/DgwrS1IEdJ0/', '']],
-    '5neul.bab': [['p/DfbfNmpAZoH/', ''], ['p/Dg7MFm0kQll/', ''], ['reel/Dgy7fDkj-OJ/', ''], ['reel/DgwrOedjOt4/', '']],
-    'rest_behappyhere': [['p/DfWqOumFFwK/', ''], ['p/DfO1CWtFCqy/', ''], ['p/Dg64IiaFPpE/', ''], ['p/Dg1Sg6ClN0M/', '']],
-    'kkotbun_beauty': [['p/DgMFtvcP8o_/', ''], ['reel/Dfq8DtHDwQ1/', ''], ['p/DcNLBZhDdoE/', ''], ['p/Dg1SceCtZpA/', '']],
-    'meogeulkka': [['p/Df3fZAYGkPq/', ''], ['p/DghZPUeD2JN/', ''], ['reel/Dgy7gPGhGmh/', ''], ['reel/DgpKmU9pmTs/', '']]
+    'daily.all_': [['p/DgCU9OZmC16/', '카드뉴스 · 좋아요 1.4천'], ['p/DgeHSTwgQQa/', '카드뉴스 · 좋아요 796'], ['reel/DgMoIRoinXh/', '릴스 · 조회 1.4천'], ['reel/Dgy7dCrj0Lr/', '릴스 · 조회 1.2천']],
+    'menwgirl': [['p/DfT3tEaj16i/', '카드뉴스 · 좋아요 1.7천'], ['p/Des0UU-gQLX/', '카드뉴스 · 좋아요 1.5천 · 댓글 38'], ['reel/DcSpRFqjlJ8/', '릴스 · 조회 5.4만'], ['p/DgzklAii9ZF/', '카드뉴스 · 좋아요 720']],
+    'travel_behappyhere': [['reel/DAvHUUgyztI/', '릴스 · 조회 422만 · 댓글 1.2천'], ['reel/DAQXxdEybHB/', '릴스 · 조회 225만 · 댓글 980'], ['p/Df6mfWWiaBM/', '카드뉴스 · 좋아요 726'], ['p/DguUIlbgvlG/', '카드뉴스 · 좋아요 427']],
+    'issue__point': [['p/DfbmEuWgMbq/', '카드뉴스 · 좋아요 605'], ['p/DgzW6jmEsx4/', '카드뉴스 · 좋아요 461'], ['reel/DaWuhtCDB3q/', '릴스 · 조회 30.5만'], ['reel/DgwrS1IEdJ0/', '릴스 · 조회 2천']],
+    '5neul.bab': [['p/DfbfNmpAZoH/', '카드뉴스 · 좋아요 243'], ['p/Dg7MFm0kQll/', '카드뉴스 · 좋아요 259'], ['reel/Dgy7fDkj-OJ/', '릴스 · 조회 1.7천'], ['reel/DgwrOedjOt4/', '릴스 · 조회 1.8천']],
+    'rest_behappyhere': [['p/DfWqOumFFwK/', '카드뉴스 · 좋아요 327'], ['p/DfO1CWtFCqy/', '카드뉴스 · 좋아요 521'], ['p/Dg64IiaFPpE/', '카드뉴스 · 좋아요 256'], ['p/Dg1Sg6ClN0M/', '카드뉴스 · 좋아요 235']],
+    'kkotbun_beauty': [['p/DgMFtvcP8o_/', '카드뉴스 · 좋아요 3.6천'], ['reel/Dfq8DtHDwQ1/', '릴스 · 조회 5.8만'], ['p/DcNLBZhDdoE/', '카드뉴스 · 좋아요 4.9천'], ['p/Dg1SceCtZpA/', '카드뉴스 · 좋아요 1천']],
+    'meogeulkka': [['p/Df3fZAYGkPq/', '카드뉴스 · 좋아요 2.7천'], ['p/DghZPUeD2JN/', '카드뉴스 · 좋아요 404'], ['reel/Dgy7gPGhGmh/', '릴스 · 조회 772'], ['p/Dg7MGckmq0q/', '카드뉴스 · 좋아요 256']]
   };
+  window.SP_IG_POSTS = D;
   function init() {
     [].forEach.call(document.querySelectorAll('.pp8-card'), function (card) {
       var a = card.querySelector('.pp8-h a'); if (!a || card.querySelector('.pp8-posts')) return;
@@ -156,12 +171,30 @@
       var box = document.createElement('div'); box.className = 'pp8-pl';
       list.forEach(function (x, i) {
         var l = document.createElement('a'); l.href = 'https://www.instagram.com/' + x[0]; l.target = '_blank'; l.rel = 'noopener';
-        l.textContent = (x[0].indexOf('reel/') === 0 ? '릴스 ' : '게시물 ') + (i + 1);
-        if (x[1]) { var sp = document.createElement('span'); sp.textContent = x[1]; l.appendChild(sp); }
+        l.textContent = x[1] || ((x[0].indexOf('reel/') === 0 ? '릴스 ' : '게시물 ') + (i + 1));
         box.appendChild(l);
       });
       d.appendChild(box); card.appendChild(d);
     });
   }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+/* 표 가로 스크롤 안내(모바일) · 진행 구조 01번 토글 모바일 기본 펼침(사용자가 직접 연 상태는 존중) */
+(function () {
+  function hints() {
+    [].forEach.call(document.querySelectorAll('.tblwrap'), function (w) {
+      var n = w.nextElementSibling; if (n && n.classList.contains('tmx-hint')) return;
+      var p = document.createElement('p'); p.className = 'tmx-hint'; p.hidden = true; p.textContent = '← 좌우로 밀어 보세요';
+      w.parentNode.insertBefore(p, w.nextSibling);
+    });
+  }
+  function firstOpen() {
+    if (!matchMedia('(max-width:899px)').matches) return;
+    [].forEach.call(document.querySelectorAll('article.type [id$="-flow"]'), function (sec) {
+      var d = sec.querySelector('details.tg'); if (d && d.getAttribute('data-user') !== '1') d.open = true;
+    });
+  }
+  function init() { hints(); firstOpen(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

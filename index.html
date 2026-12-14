@@ -67,9 +67,9 @@
   }
 
   /* 추천 채널 — 각 목록 최상단 고정 + 호박색 하이라이트 */
-  :root{--rec-bg:#FFF4D6;--rec-edge:#D99A12;--rec-ink:#7A4B00;--rec-chip:#FBE3A0}
+  :root{--rec-bg:#EAF4F5;--rec-edge:#1E6C78;--rec-ink:#1E6C78;--rec-chip:#DDF0F2}
   @media (prefers-color-scheme: dark){
-    :root{--rec-bg:rgba(240,176,48,.12);--rec-edge:#E0A832;--rec-ink:#F6D58A;--rec-chip:rgba(240,176,48,.22)}
+    :root{--rec-bg:rgba(143,203,210,.12);--rec-edge:#8FCBD2;--rec-ink:#8FCBD2;--rec-chip:rgba(143,203,210,.22)}
   }
   .row.rec{background:var(--rec-bg);box-shadow:inset 3px 0 0 var(--rec-edge)}
   .row.rec:hover{background:var(--rec-bg)}
@@ -542,10 +542,10 @@
     .add{font-size:11px;padding:6px 8px}
   }
 </style>
-<link rel="stylesheet" href="./assets/site.css">
+<link rel="stylesheet" href="./assets/site.css?v=2">
 <link rel="stylesheet" href="./assets/editorial.css">
 <link rel="stylesheet" href="./assets/precision.css?v=1">
-<link rel="stylesheet" href="./assets/mobile.css?v=1">
+<link rel="stylesheet" href="./assets/mobile.css?v=2">
 <style>.hero{background:#0B0B0B}.hero::after{display:none}</style>
 </head>
 <body>
@@ -1508,7 +1508,7 @@ if (location.protocol.startsWith('http')) {
   }, true);
 })();
 </script>
-<script src="./assets/csvdl.js?v=1" defer></script>
+<script src="./assets/csvdl.js?v=2" defer></script>
 <script>
 /* 엑셀(CSV) 내려받기 — 지금 화면에 보이는 목록(채널·금액대·검색·정렬 반영) 그대로 */
 document.getElementById('csvBtn').addEventListener('click', function () {
@@ -1519,7 +1519,7 @@ document.getElementById('csvBtn').addEventListener('click', function () {
   window.spCsv('강한사람들_핫딜커뮤니티_단가표', ['구분', '채널명', '게시판', '단가(원, VAT 별도)', '회원수', '링크', '추천'], rows);
 });
 </script>
-<script src="./assets/cta.js" defer></script>
-<script src="./assets/precision.js?v=3" defer></script>
+<script src="./assets/cta.js?v=3" defer></script>
+<script src="./assets/precision.js?v=7" defer></script>
 </body>
 </html>

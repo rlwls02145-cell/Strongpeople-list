@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var st = document.createElement('style');
-  st.textContent = '.csvbtn{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:12.5px;font-weight:650;letter-spacing:-.02em;cursor:pointer;white-space:nowrap;opacity:.82;transition:opacity .2s,transform .2s}.csvbtn:hover{opacity:1}.csvbtn:active{transform:scale(.97)}.csvbtn:focus-visible{outline:3px solid #ffd43b;outline-offset:2px}';
+  st.textContent = '.csvbtn{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:12.5px;font-weight:650;letter-spacing:-.02em;cursor:pointer;white-space:nowrap;opacity:.82;transition:opacity .2s,transform .2s}.csvbtn:hover{opacity:1}.csvbtn:active{transform:scale(.97)}.csvbtn:focus-visible{outline:3px solid #1E6C78;outline-offset:2px}';
   document.head.appendChild(st);
 
   function cell(v) {

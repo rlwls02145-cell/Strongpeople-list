@@ -64,3 +64,18 @@
   /* 가로로 밀리는 줄: 오른쪽 끝을 흐리게 */
   html body .fade-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
 }
+
+@media (max-width:768px){
+  /* v6: 좌우 여백 20px 통일 */
+  html body .wrap,html body main{padding-left:20px!important;padding-right:20px!important}
+  html body .sec{padding-left:0;padding-right:0}
+  html body .card{padding:22px 16px}
+  html body .pp8-card{padding:16px 14px}
+  html body blockquote,html body .bridge,html body .x12-bridge{margin-left:0;margin-right:0}
+  /* v6: 토글 안 표 · 터치 영역 */
+  html body .tg-b table,html body .tblwrap table{font-size:12.5px}
+  html body .tg-b th,html body .tg-b td,html body .tblwrap th,html body .tblwrap td{padding:9px 8px!important}
+  html body .tp-k li{padding:9px 2px}
+  html body .topbar a,html body .mnav a,html body .r-item,html body .rg-item{min-height:40px}
+  html body .chapbar-in,html body .mobtoc-in,html body .catbar-in,html body #catTabs,html body .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+}

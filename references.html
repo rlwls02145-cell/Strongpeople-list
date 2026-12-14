@@ -86,7 +86,7 @@
   .hero-tag{font-size:10.5px;letter-spacing:.14em;color:#9DBCFF;font-weight:650;margin-bottom:8px}
   .hero h1{font-size:clamp(24px,3vw,32px);line-height:1.24;letter-spacing:-.045em;font-weight:800}
   .hero p{margin-top:8px;font-size:13px;line-height:1.6;color:rgba(243,246,251,.66);max-width:46em}
-  .hero .fx-hl{--fx-hl:rgba(255,210,63,.32)}
+  .hero .fx-hl{--fx-hl:rgba(143,203,210,.32)}
   .hero-stats{display:flex;gap:22px;margin-left:auto}
   .hero-stats div{text-align:right}
   .hero-stats b{display:block;font-size:22px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
@@ -170,6 +170,16 @@
   .pc-foot{margin-top:auto;display:flex;align-items:center;gap:6px;min-width:0}
   .pc-go{margin-left:auto;flex:none;font-size:11px;font-weight:700;color:var(--ink-3);white-space:nowrap}
   .pccard:hover .pc-go{color:var(--accent)}
+  .rgw{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .rgw>a{flex:1}
+  .rgp{border:1px solid var(--line);border-radius:3px;background:var(--card)}
+  .rgp summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:40px;padding:0 12px;font-size:12.5px;font-weight:700}
+  .rgp summary::-webkit-details-marker{display:none}
+  .rgp summary::after{content:'▾';color:var(--ink-3)}
+  .rgp[open] summary::after{content:'▴'}
+  .rgp-l{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line)}
+  .rgp-l a{display:flex;align-items:center;min-height:44px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.4}
+  .rgp-l a:last-child{border-bottom:0}
   .igins{margin:18px 0 0;border:1px solid var(--line);border-radius:3px;background:var(--card)}
   .igins summary{cursor:pointer;padding:14px 16px;font-weight:700;font-size:14px;list-style:none}
   .igins summary::-webkit-details-marker{display:none}
@@ -192,13 +202,13 @@
   .r-meta .tb{margin-right:7px}
   .tb.r{--tb-bg:#E2EBFF;--tb-fg:#173C9C;--tb-dot:#2F63E0}
   .tb.q{--tb-bg:#DDF2E4;--tb-fg:#14603A;--tb-dot:#1F9D5C}
-  .tb.i{--tb-bg:#FFE9CF;--tb-fg:#86400A;--tb-dot:#E8800F}
+  .tb.i{--tb-bg:#EAF4F5;--tb-fg:#1E6C78;--tb-dot:#1E6C78}
   .tb.h{--tb-bg:#F8E0E7;--tb-fg:#8A1B38;--tb-dot:#C93A5E}
   @media (prefers-color-scheme:dark){
     .tb{--tb-bg:#1E2B3A;--tb-fg:#B9C5D3;--tb-dot:#8593A5}
     .tb.r{--tb-bg:rgba(110,150,255,.18);--tb-fg:#BCD0FF;--tb-dot:#8AA9FF}
     .tb.q{--tb-bg:rgba(80,200,130,.16);--tb-fg:#A4E6BF;--tb-dot:#4FCB86}
-    .tb.i{--tb-bg:rgba(255,160,60,.16);--tb-fg:#FFCD94;--tb-dot:#FFA03C}
+    .tb.i{--tb-bg:rgba(143,203,210,.16);--tb-fg:#8FCBD2;--tb-dot:#8FCBD2}
     .tb.h{--tb-bg:rgba(255,110,140,.16);--tb-fg:#FFB8C8;--tb-dot:#FF7A98}
   }
   /* ── 중분류 칩 ── */
@@ -302,10 +312,13 @@
       background:color-mix(in srgb,var(--paper) 94%,transparent);
       -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);
     }
-    .mob-cta-txt{flex:1;min-width:0;line-height:1.3}
+    .mob-cta-txt{display:none}
     .mob-cta-txt b{display:block;font-size:12px;font-weight:750;letter-spacing:-.03em}
     .mob-cta-txt span{font-size:10.5px;color:var(--ink-3)}
-    .mob-cta a{flex:none;background:var(--ink);color:var(--paper);padding:10px 15px;border-radius:999px;font-size:12.5px;font-weight:700}
+    .mob-cta{gap:6px}
+    .mob-cta a{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;background:var(--ink);color:var(--paper);border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;text-decoration:none}
+    .mob-cta a.t{background:#8FCBD2;color:#0B0B0B}
+    .mob-cta a.k{background:#FEE500;color:#111}
     .mob-cta a.s{background:var(--card);color:var(--ink);border:1px solid var(--line)}
   }
   @media (max-width:400px){
@@ -332,11 +345,11 @@
     .controls{top:99px}
   }
 </style>
-<link rel="stylesheet" href="./assets/site.css">
+<link rel="stylesheet" href="./assets/site.css?v=2">
 <link rel="stylesheet" href="./assets/editorial.css">
-<link rel="stylesheet" href="./assets/fx.css?v=4">
+<link rel="stylesheet" href="./assets/fx.css?v=5">
 <link rel="stylesheet" href="./assets/precision.css?v=1">
-<link rel="stylesheet" href="./assets/mobile.css?v=1">
+<link rel="stylesheet" href="./assets/mobile.css?v=2">
 </head>
 <body>
 <a class="skip" href="#list">본문으로 바로가기</a>
@@ -458,8 +471,9 @@
 
 <div class="mob-cta">
   <div class="mob-cta-txt"><b>맞춤 레퍼런스 요청</b><span>업종만 알려 주세요. 찾아서 보내요.</span></div>
+  <a class="t" href="tel:18009014">전화 상담</a>
+  <a class="k" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
   <a class="s" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">기획안 받기</a>
-  <a href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
 </div>
 
 <script>
@@ -485,6 +499,18 @@ function insHTML() {
     var s = './assets/img/insights/insight-' + r[0] + '.png';
     return '<a href="' + s + '" target="_blank" rel="noopener"><img src="' + s + '" alt="인스타 게시물 인사이트 캡처 — ' + esc(r[1]) + '" loading="lazy"><span>' + esc(r[1]) + '</span></a>';
   }).join('') + '</div></details>';
+}
+
+/* 직영 8개 행마다 대표 게시물 4건 토글 — 링크·수치 라벨은 assets/precision.js 의 SP_IG_POSTS(sns-products 와 동일 출처) */
+function igPosts() {
+  const P = window.SP_IG_POSTS || {};
+  document.querySelectorAll('a[data-h]').forEach(a => {
+    const list = P[a.dataset.h]; if (!list || a.parentNode.classList.contains('rgw')) return;
+    const w = document.createElement('div'); w.className = 'rgw'; a.parentNode.insertBefore(w, a); w.appendChild(a);
+    const d = document.createElement('details'); d.className = 'rgp';
+    d.innerHTML = '<summary>대표 게시물 ' + list.length + '건</summary><div class="rgp-l">' + list.map(x => '<a href="https://www.instagram.com/' + esc(x[0]) + '" target="_blank" rel="noopener">' + esc(x[1]) + '</a>').join('') + '</div>';
+    w.appendChild(d);
+  });
 }
 
 /* 블로그 배포 = 기존 블로그 행 + 추가 배포 링크, 언론 기사 = 추가 기사 링크(기존 기사 1건 포함) */
@@ -542,7 +568,9 @@ Object.keys(DATA).forEach(k => totals[k] = DATA[k].reduce((a, g) => a + g.rows.l
 $('#cCafe').textContent = totals.cafe;
 $('#cHot').textContent = totals.hotdeal;
 $('#cThread').textContent = totals.thread;
-$('#cInsta').textContent = totals.insta;
+const hOf = r => String(r.k || '').replace('@', '').toLowerCase();
+const igCnt = rows => rows.reduce((a, r) => a + ((window.SP_IG_POSTS || {})[hOf(r)] ? 4 : 1), 0);
+$('#cInsta').textContent = igCnt(DATA.insta.reduce((a, g) => a.concat(g.rows), []));
 $('#cBlog').textContent = totals.blog;
 $('#cPress').textContent = totals.press;
 $('#stCafe').textContent = totals.cafe;
@@ -651,7 +679,7 @@ function render() {
 
   const ng = DATA[state.tab].length;
   $('#listTitle').textContent = S.title;
-  $('#listSub').textContent = (ng > 1 ? `${ng}개 ${state.tab === 'thread' ? '구분' : state.tab === 'insta' ? '형식' : '업종'} · ` : '') + `${all.length}건`
+  $('#listSub').textContent = (ng > 1 ? `${ng}개 ${state.tab === 'thread' ? '구분' : state.tab === 'insta' ? '형식' : '업종'} · ` : '') + `${state.tab === 'insta' ? igCnt(all) : all.length}건`
     + (state.type ? ` · ${state.type} 발행 ${rows.length}건` : '')
     + (state.ind !== -1 || state.k || q ? ` · 지금 ${rows.length}건 표시` : '');
   $('#shown').textContent = rows.length;
@@ -669,7 +697,7 @@ function render() {
       const sub = sc.showSub ? `<div class="msub">${subBadge(it)}<span>${subLabel(it)}</span><span class="n">${it.rows.length}건</span></div>` : '';
       return sub + it.rows.map(r => {
         const meta = [r.k, r.pre].filter(Boolean).join(' · ');
-        return `<a class="row" href="${esc(r.u || '#')}" target="_blank" rel="noopener">
+        return `<a class="row" href="${esc(r.u || '#')}" data-h="${esc(hOf(r))}" target="_blank" rel="noopener">
       <span class="r-main">
         <span class="r-name">${mark(r.n, q)}</span>
         <span class="r-meta">${S.type ? badge(r) : ''}${meta ? `<span>${esc(meta)}</span>` : ''}</span>
@@ -682,6 +710,7 @@ function render() {
   }).join('');
 
   $('#igIns').innerHTML = state.tab === 'insta' ? insHTML() : '';
+  igPosts();
   $('#empty').innerHTML = rows.length ? '' : '<div class="empty"><b>해당하는 레퍼런스가 없습니다.</b><span>업종 칩을 바꾸거나 “치과”, “후기형”처럼 짧게 검색해 보세요.</span></div>';
 }
 
@@ -690,7 +719,7 @@ function pcHTML(secs, q) {
   const S = SECTIONS[state.tab];
   const card = r => {
     const sub = [r.k, r.pre].filter(Boolean).join(' · ');
-    return `<a class="pccard fx-lift" href="${esc(r.u || '#')}" target="_blank" rel="noopener">
+    return `<a class="pccard fx-lift" href="${esc(r.u || '#')}" data-h="${esc(hOf(r))}" target="_blank" rel="noopener">
       <span class="pc-top">${S.type ? badge(r) : ''}<span class="pc-go">원문 보기 ↗</span></span>
       <span class="pc-name">${mark(r.n, q)}</span>
       ${sub ? `<span class="pc-sub">${esc(sub)}</span>` : ''}
@@ -806,8 +835,8 @@ fetch('./followers.json', {cache:'no-cache'}).then(function (r) { return r.ok ? 
   }, true);
 })();
 </script>
-<script src="./assets/cta.js" defer></script>
-<script src="./assets/precision.js?v=3" defer></script>
+<script src="./assets/cta.js?v=3" defer></script>
+<script src="./assets/precision.js?v=7" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 </body>
 </html>
