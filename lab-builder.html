@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>통합 제안서 · 견적 빌더 | (주)강한사람들</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="업종·목표·채널·예산을 고르면 맞춤 견적서와 구성 리포트가 바로 만들어집니다.">
+<style>
+/* 독립 스타일: 공통 CSS를 불러오지 않는다 */
+*,*::before,*::after{box-sizing:border-box}
+:root{--bg:#EDEBE4;--pn:#FBFAF6;--ink:#111;--ink2:#55524b;--ink3:#8a867c;--ln:#d6d2c6;--ac:#0F4C5C;--ac2:#E4F0F1;--warn:#9A3B12;
+  --sans:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Consolas,monospace}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) clamp(16px,3vw,40px) 14px;border-bottom:1px solid var(--ln);background:var(--pn)}
+.hd b{font-size:15px;letter-spacing:-.03em}
+.hd span{font-family:var(--mono);font-size:11px;color:var(--ink3);letter-spacing:.06em}
+.intro{padding:clamp(24px,4vw,48px) clamp(16px,3vw,40px) 8px;max-width:1360px;margin:0 auto}
+.intro h1{margin:0;font-size:clamp(26px,4.2vw,52px);line-height:1.18;letter-spacing:-.05em}
+.intro p{margin:.7em 0 0;color:var(--ink2);font-size:clamp(14px,1.4vw,17px);max-width:38em;line-height:1.6}
+.app{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:1360px;margin:0 auto;padding:20px clamp(16px,3vw,40px) 120px}
+@media(min-width:980px){.app{grid-template-columns:minmax(0,460px) minmax(0,1fr);align-items:start;padding-bottom:60px}.ctrl{position:sticky;top:16px}}
+.step{background:var(--pn);border:1px solid var(--ln);padding:18px 18px 20px;margin-bottom:12px}
+.step h2{margin:0 0 12px;display:flex;align-items:baseline;gap:10px;font-size:15px;letter-spacing:-.03em}
+.step h2 i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ink3)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border:1px solid var(--ln);background:#fff;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:8px;border-radius:2px;transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip .u{font-family:var(--mono);font-size:11px;opacity:.65}
+.chip:focus-visible,.cta:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.rng{width:100%;margin:18px 0 6px;accent-color:var(--ink);height:32px}
+.rl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--ink3)}
+.bud{font-family:var(--mono);font-size:30px;letter-spacing:-.06em;margin:0}
+.bud small{font-size:13px;letter-spacing:0;color:var(--ink3);margin-left:4px}
+.help{font-size:12.5px;color:var(--ink3);margin:8px 0 0;line-height:1.5}
+/* 결과 */
+.out{min-width:0}
+.sheet{background:var(--pn);border:1px solid var(--ink);padding:clamp(18px,3vw,34px)}
+.sh-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:14px}
+.sh-top h2{margin:0;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.05em}
+.sh-top p{margin:4px 0 0;font-size:13px;color:var(--ink2)}
+.badge{font-family:var(--mono);font-size:11px;letter-spacing:.08em;border:1px solid var(--ink);padding:5px 9px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:12px 6px;border-bottom:1px solid var(--ln);text-align:left;font-weight:400;font-size:14px;vertical-align:top}
+thead th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink3)}
+td.r,th.r{text-align:right;white-space:nowrap}
+td small{display:block;font-size:12px;color:var(--ink3);margin-top:3px;line-height:1.45}
+tr.low td{color:var(--warn)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 0 4px}
+.tot span{font-size:13px;color:var(--ink2)}
+.tot b{font-family:var(--mono);font-size:clamp(28px,4vw,44px);letter-spacing:-.06em;font-weight:500}
+.pkg{margin-top:14px;padding:14px;background:var(--ac2);border-left:3px solid var(--ac);font-size:14px;line-height:1.6}
+.pkg b{font-family:var(--mono)}
+.empty{padding:36px 0;text-align:center;color:var(--ink3);font-size:14px}
+.rep{margin-top:16px;background:var(--pn);border:1px solid var(--ln);padding:clamp(18px,3vw,30px)}
+.rep h3{margin:0 0 14px;font-size:15px;letter-spacing:-.03em;display:flex;gap:10px;align-items:baseline}
+.rep h3 i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ink3)}
+.cov{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--ln)}
+.cov div{padding:12px 10px;border-right:1px solid var(--ln);font-size:12.5px;line-height:1.45;min-height:84px}
+.cov div:last-child{border-right:0}
+.cov b{display:block;font-size:14px;margin-bottom:4px;letter-spacing:-.03em}
+.cov em{font-style:normal;font-family:var(--mono);font-size:11px}
+.cov .on{background:var(--ink);color:#fff}
+.cov .off{background:#f3e5dd;color:var(--warn)}
+@media(max-width:560px){.cov{grid-template-columns:1fr 1fr}.cov div:nth-child(2){border-right:0}.cov div:nth-child(-n+2){border-bottom:1px solid var(--ln)}}
+.bars{display:grid;gap:9px;margin-top:18px}
+.bar{display:grid;grid-template-columns:5.6em 1fr 4.4em;gap:10px;align-items:center;font-size:12.5px}
+.bar i{display:block;height:10px;background:var(--ln)}
+.bar i s{display:block;height:100%;background:var(--ink);transition:width .4s cubic-bezier(.2,.7,.2,1)}
+.bar span:last-child{font-family:var(--mono);text-align:right}
+.note{margin:14px 0 0;font-size:12.5px;color:var(--ink3);line-height:1.55}
+/* 가로 스크롤 매거진 */
+.mag{margin:22px 0 0}
+.mag h3{margin:0 0 10px;font-size:15px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;margin:0;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.card{flex:0 0 min(260px,74vw);scroll-snap-align:start;background:var(--pn);border:1px solid var(--ln);padding:16px;display:flex;flex-direction:column;gap:8px}
+.card i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ink3)}
+.card b{font-size:16px;letter-spacing:-.04em}
+.card p{margin:0;font-size:13px;color:var(--ink2);line-height:1.55}
+.card em{font-style:normal;font-family:var(--mono);font-size:13px;margin-top:auto}
+.hint{display:none;font-family:var(--mono);font-size:11px;color:var(--ink3);text-align:center}
+@media(max-width:768px){.hint{display:block}}
+/* 하단 고정바(모바일) */
+.cta{display:flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer;padding:0 20px;border-radius:2px;width:100%}
+.act{display:grid;gap:8px;margin-top:16px}
+.act .ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.dock{display:none}
+@media(max-width:979px){
+  .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:10px;align-items:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--ink);color:#fff}
+  .dock div{flex:1;min-width:0}.dock small{display:block;font-size:11px;opacity:.65}.dock b{font-family:var(--mono);font-size:20px;letter-spacing:-.05em;font-weight:500}
+  .dock a{flex:0 0 auto;min-height:48px;display:flex;align-items:center;padding:0 18px;background:#FFD60A;color:#111;font-weight:700;text-decoration:none;border-radius:2px}
+}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hd"><b>(주)강한사람들 × 그느드컴퍼니</b><span>QUOTE BUILDER · 통합 제안 01</span></header>
+<div class="intro">
+  <h1>조건을 고르면<br>견적서가 바로 짜입니다.</h1>
+  <p>업종과 목표, 채널, 예산을 누르면 오른쪽에 채널별 건수와 금액이 계산됩니다. 모든 금액은 VAT 별도이며, 확정 견적은 상담 뒤에 나갑니다.</p>
+</div>
+
+<main class="app">
+  <section class="ctrl" aria-label="조건 선택">
+    <div class="step"><h2><i>01</i>업종</h2><div class="opts" id="ind" role="group" aria-label="업종"></div><p class="help" id="indHelp"></p></div>
+    <div class="step"><h2><i>02</i>목표</h2><div class="opts" id="goal" role="group" aria-label="목표"></div><p class="help">목표를 누르면 어울리는 채널이 자동으로 켜집니다. 아래에서 다시 바꿀 수 있습니다.</p></div>
+    <div class="step"><h2><i>03</i>채널</h2><div class="opts" id="ch" role="group" aria-label="채널"></div></div>
+    <div class="step"><h2><i>04</i>월 예산</h2>
+      <p class="bud" id="budTxt">150<small>만 원 · VAT 별도</small></p>
+      <input class="rng" id="bud" type="range" min="50" max="500" step="10" value="150" aria-label="월 예산(만 원)">
+      <div class="rl"><span>50만</span><span>150만</span><span>200만</span><span>500만</span></div>
+    </div>
+  </section>
+
+  <section class="out" aria-live="polite" aria-label="맞춤 견적서">
+    <div class="sheet">
+      <div class="sh-top"><div><h2>맞춤 견적서</h2><p id="shSub"></p></div><span class="badge">DRAFT · VAT 별도</span></div>
+      <div id="tbl"></div>
+      <div class="tot"><span>구성 합계 (VAT 별도)</span><b id="tot">0원</b></div>
+      <div class="pkg" id="pkg" hidden></div>
+      <div class="act">
+        <a class="cta" id="kk" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">이 구성으로 카카오톡 상담하기 <span aria-hidden="true">→</span></a>
+        <button class="cta ghost" id="cp" type="button">견적 내용 복사하기</button>
+      </div>
+    </div>
+
+    <div class="rep">
+      <h3><i>REPORT</i>구성 리포트</h3>
+      <div class="cov" id="cov"></div>
+      <div class="bars" id="bars"></div>
+      <p class="note" id="repNote"></p>
+    </div>
+
+    <div class="mag">
+      <h3>채널별 한 장 요약</h3>
+      <div class="strip" id="strip" tabindex="0" aria-label="채널 요약 카드, 좌우로 넘겨 보기"></div>
+      <p class="hint">← 좌우로 밀어 보기 →</p>
+    </div>
+  </section>
+</main>
+<div class="dock"><div><small>구성 합계 · VAT 별도</small><b id="dockT">0원</b></div><a id="dockK" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a></div>
+<div class="toast" id="toast" role="status">복사했습니다</div>
+
+<script>
+(function () {
+  /* 단가: proposal 통합 제안서 기준 시작가(VAT 별도) */
+  var CH = {
+    cafe:   {n:'카페 후기',      unit:13000,  min:10, u:'건', w:3,   stage:2, note:'질문 글로 후기를 쌓는 자연 후기형. 최소 10건.'},
+    hot:    {n:'핫딜·커뮤니티',  unit:29000,  min:1,  u:'건', w:2,   stage:2, note:'핫딜 게시판에 특가를 올립니다. 첫 세 줄에서 끝나는 글.'},
+    blog:   {n:'블로그 배포',    unit:15000,  min:1,  u:'건', w:1.5, stage:3, note:'사진 4장 + 300자 이상, 지도·플레이스 리뷰 포함.'},
+    thread: {n:'스레드',         unit:20000,  min:1,  u:'건', w:1,   stage:1, note:'글 1건 + 댓글 1개. 브랜드명은 마지막 타래까지 숨깁니다.'},
+    insta:  {n:'인스타 대표 8개 페이지', unit:300000, min:1, u:'건', w:3, stage:0, note:'직영 8개 페이지(팔로워 221만) 중 맞는 지면에 게시. 건당 30~60만원.'},
+    press:  {n:'언론 홍보',      unit:74000,  min:1,  u:'건', w:1,   stage:3, note:'116개 매체 중 선택. 건당 74,000원부터.'}
+  };
+  var ORDER = ['insta','thread','cafe','hot','blog','press'];
+  var STAGES = [['발견','인스타 221만'],['확산','인플루언서·스레드'],['검증','네이버 카페·핫딜'],['구매 직전','블로그·언론 PR']];
+  var IND = {
+    beauty:{n:'뷰티·건강',h:'후기 신뢰가 구매를 좌우하는 업종입니다.'},
+    food:{n:'식품·생활',h:'핫딜 반응이 빠른 업종입니다.'},
+    clinic:{n:'병의원',h:'의료광고 규정 때문에 원고 방식이 달라집니다. 채널 구성은 상담에서 먼저 확인합니다.'},
+    service:{n:'서비스·교육',h:'지역·상담 문의형 구성이 어울립니다.'},
+    etc:{n:'기타',h:''}
+  };
+  var GOAL = {
+    aware:{n:'인지도',ch:['insta','thread','press']},
+    review:{n:'후기·신뢰',ch:['cafe','blog','thread']},
+    sales:{n:'바로 매출',ch:['hot','cafe','insta']},
+    full:{n:'통합 풀사이클',ch:['insta','thread','cafe','hot','blog']}
+  };
+  var PK = [[50,595000],[150,1890000],[200,2745000],[500,7220000]];
+  var st = {ind:'beauty', goal:'full', ch:{}, bud:150};
+  GOAL.full.ch.forEach(function (k) { st.ch[k] = 1; });
+
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) { return n.toLocaleString('ko-KR') + '원'; };
+  function chips(box, items, isOn, onClick) {
+    box.innerHTML = '';
+    items.forEach(function (it) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
+      b.setAttribute('aria-pressed', isOn(it[0]) ? 'true' : 'false'); b.innerHTML = it[1];
+      b.addEventListener('click', function () { onClick(it[0]); }); box.appendChild(b);
+    });
+  }
+  function calc() {
+    var budget = st.bud * 10000, sel = ORDER.filter(function (k) { return st.ch[k]; }), res = {}, tw = 0, used = 0;
+    sel.forEach(function (k) { tw += CH[k].w; res[k] = {q: 0, low: false}; });
+    sel.forEach(function (k) {
+      var c = CH[k], share = budget * c.w / tw, q = Math.floor(share / c.unit);
+      if (q < c.min) { res[k].low = true; q = 0; }
+      res[k].q = q; used += q * c.unit;
+    });
+    /* 남은 예산은 이미 건수가 잡힌 채널 중 비중이 큰 곳부터 채운다 */
+    var act = sel.filter(function (k) { return res[k].q > 0; }).sort(function (a, b) { return CH[b].w - CH[a].w; });
+    var guard = 0;
+    while (act.length && guard++ < 400) {
+      var moved = false;
+      for (var i = 0; i < act.length; i++) { var c = CH[act[i]]; if (budget - used >= c.unit) { res[act[i]].q++; used += c.unit; moved = true; break; } }
+      if (!moved) break;
+    }
+    /* 최소 단위에 못 미친 채널은 남은 예산으로 최소 건수를 시도 */
+    sel.forEach(function (k) { var c = CH[k]; if (res[k].q === 0 && budget - used >= c.unit * c.min) { res[k].q = c.min; res[k].low = false; used += c.unit * c.min; } });
+    return {sel: sel, res: res, used: used, budget: budget};
+  }
+  function render() {
+    chips($('ind'), Object.keys(IND).map(function (k) { return [k, IND[k].n]; }), function (k) { return st.ind === k; }, function (k) { st.ind = k; render(); });
+    chips($('goal'), Object.keys(GOAL).map(function (k) { return [k, GOAL[k].n]; }), function (k) { return st.goal === k; }, function (k) { st.goal = k; st.ch = {}; GOAL[k].ch.forEach(function (c) { st.ch[c] = 1; }); render(); });
+    chips($('ch'), ORDER.map(function (k) { return [k, CH[k].n + ' <span class="u">' + won(CH[k].unit) + '~</span>']; }), function (k) { return !!st.ch[k]; }, function (k) { if (st.ch[k]) delete st.ch[k]; else st.ch[k] = 1; render(); });
+    $('indHelp').textContent = IND[st.ind].h;
+    $('budTxt').innerHTML = st.bud + '<small>만 원 · VAT 별도</small>';
+    var r = calc(), html = '', n = 0;
+    $('shSub').textContent = IND[st.ind].n + ' · ' + GOAL[st.goal].n + ' · 월 예산 ' + st.bud + '만 원';
+    if (!r.sel.length) html = '<p class="empty">채널을 하나 이상 선택해 주세요.</p>';
+    else {
+      html = '<table><thead><tr><th>채널</th><th class="r">건수</th><th class="r">금액</th></tr></thead><tbody>';
+      r.sel.forEach(function (k) {
+        var c = CH[k], q = r.res[k].q;
+        html += '<tr' + (q ? '' : ' class="low"') + '><td>' + c.n + '<small>' + (q ? c.note : '이 예산에서는 최소 단위(' + c.min + c.u + ', ' + won(c.unit * c.min) + ')를 채우지 못합니다. 예산을 올리거나 다른 채널을 줄여 보세요.') + '</small></td><td class="r">' + q + c.u + '</td><td class="r">' + won(q * c.unit) + '</td></tr>';
+        n += q;
+      });
+      html += '</tbody></table>';
+    }
+    $('tbl').innerHTML = html; $('tot').textContent = won(r.used); $('dockT').textContent = won(r.used);
+    /* 패키지 비교 */
+    var pk = $('pkg'), best = null;
+    PK.forEach(function (p) { if (p[0] * 10000 <= r.budget) best = p; });
+    if (best && r.sel.length) { var off = Math.round((1 - best[0] * 10000 / best[1]) * 100); pk.hidden = false; pk.innerHTML = '같은 예산대의 <b>' + best[0] + '만 원 패키지</b>는 정가 ' + won(best[1]) + ' 구성을 약 <b>' + off + '%</b> 낮춘 금액입니다. 채널을 자유롭게 고른 위 견적과 별개로, 패키지 구성은 상담 때 같이 비교합니다.'; }
+    else pk.hidden = true;
+    /* 리포트: 4단계 커버리지 */
+    var cov = [0, 0, 0, 0], names = [[], [], [], []];
+    r.sel.forEach(function (k) { if (r.res[k].q) { cov[CH[k].stage]++; names[CH[k].stage].push(CH[k].n); } });
+    /* 스레드는 확산(1), 카페·핫딜은 검증(2)에 해당 */
+    $('cov').innerHTML = STAGES.map(function (s, i) { var on = cov[i] > 0; return '<div class="' + (on ? 'on' : 'off') + '"><b>' + (i + 1) + ' · ' + s[0] + '</b>' + (on ? names[i].join(' · ') : '비어 있음') + '<br><em>' + (on ? 'COVERED' : 'GAP') + '</em></div>'; }).join('');
+    var mx = 0; r.sel.forEach(function (k) { mx = Math.max(mx, r.res[k].q * CH[k].unit); });
+    $('bars').innerHTML = r.sel.map(function (k) { var v = r.res[k].q * CH[k].unit; return '<div class="bar"><span>' + CH[k].n.split(' ')[0] + '</span><i><s style="width:' + (mx ? Math.round(v / mx * 100) : 0) + '%"></s></i><span>' + Math.round(r.used ? v / r.used * 100 : 0) + '%</span></div>'; }).join('');
+    var gaps = cov.reduce(function (a, v, i) { return v ? a : a.concat(STAGES[i][0]); }, []);
+    $('repNote').textContent = (r.sel.length ? (gaps.length ? '비어 있는 단계: ' + gaps.join(', ') + '. 한 군데만 비어도 광고비만 나가는 구조라, 이 단계는 상담에서 먼저 짚어 드립니다. ' : '네 단계가 모두 채워진 구성입니다. ') : '') + '이 리포트는 선택한 구성의 건수·비중이며, 노출·매출 같은 성과를 약속하는 수치가 아닙니다.';
+    /* 가로 스크롤 카드 */
+    $('strip').innerHTML = r.sel.map(function (k, i) { var c = CH[k]; return '<article class="card"><i>0' + (i + 1) + ' · ' + STAGES[c.stage][0] + '</i><b>' + c.n + '</b><p>' + c.note + '</p><em>' + won(c.unit) + '~ / ' + c.u + '</em></article>'; }).join('') || '<article class="card"><b>채널을 선택하세요</b><p>선택한 채널이 이곳에 카드로 쌓입니다.</p></article>';
+    r._n = n; window.__q = r;
+  }
+  $('bud').addEventListener('input', function (e) { st.bud = +e.target.value; render(); });
+  $('cp').addEventListener('click', function () {
+    var r = window.__q, t = '[맞춤 견적 · VAT 별도]\n업종: ' + IND[st.ind].n + ' / 목표: ' + GOAL[st.goal].n + ' / 월 예산 ' + st.bud + '만 원\n';
+    r.sel.forEach(function (k) { t += '- ' + CH[k].n + ' ' + r.res[k].q + CH[k].u + ' · ' + won(r.res[k].q * CH[k].unit) + '\n'; });
+    t += '합계 ' + won(r.used) + '\n카카오톡 상담: https://pf.kakao.com/_dMQyG';
+    function done() { var el = $('toast'); el.classList.add('on'); setTimeout(function () { el.classList.remove('on'); }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, done); else done();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

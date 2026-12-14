@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>통합 제안서 · 포스터 | (주)강한사람들</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="인스타에서 본 사람이 네이버에서 길을 잃습니다. 통합 풀사이클 제안.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* 독립 스타일: 공통 CSS를 불러오지 않는다 */
+*,*::before,*::after{box-sizing:border-box}
+:root{--k:#0A0A0A;--w:#FAFAF7;--g:#8C8C86;--y:#FFD60A;--pad:clamp(20px,6vw,96px);
+  --sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--k);color:var(--w);font-family:var(--sans);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden}
+a{color:inherit}
+.bar{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) var(--pad) 14px;mix-blend-mode:difference;color:#fff;font-family:var(--mono);font-size:12px;letter-spacing:.08em;pointer-events:none}
+.bar a{pointer-events:auto;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.sec{min-height:100svh;padding:clamp(88px,14vh,160px) var(--pad);display:flex;flex-direction:column;justify-content:center;position:relative}
+.dark{background:var(--k);color:var(--w)}
+.light{background:var(--w);color:var(--k)}
+.yel{background:var(--y);color:var(--k)}
+.tiny{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--g)}
+.light .tiny{color:#77776f}.yel .tiny{color:rgba(0,0,0,.6)}
+.huge{font-weight:900;font-size:clamp(48px,11.5vw,120px);line-height:1.02;letter-spacing:-.055em;margin:.25em 0 0}
+.mega{font-weight:900;font-size:clamp(88px,26vw,120px);line-height:.9;letter-spacing:-.08em;margin:0}
+.lead{font-size:clamp(17px,2vw,24px);line-height:1.6;max-width:30em;margin:1.4em 0 0;color:inherit;opacity:.82}
+/* 스크롤 등장 */
+.rv{opacity:0;transform:translateY(60px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+.line{display:block;overflow:hidden}
+.line>span{display:block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.in .line>span,.line.in>span{transform:none}
+.line:nth-child(2)>span{transition-delay:.12s}.line:nth-child(3)>span{transition-delay:.24s}
+/* 숫자 섹션 */
+.nums{display:grid;gap:clamp(36px,8vh,90px)}
+.num .mega{display:flex;align-items:baseline;gap:.08em;flex-wrap:wrap}
+.num .mega small{font-size:.26em;letter-spacing:-.03em;font-weight:700}
+.num p{margin:.6em 0 0;font-size:clamp(16px,1.8vw,22px);opacity:.8}
+@media(min-width:900px){.nums{grid-template-columns:1fr 1fr;column-gap:8vw}}
+/* 패키지: 박스 없이 줄과 여백 */
+.pks{margin-top:clamp(28px,6vh,72px)}
+.pk{display:grid;grid-template-columns:1fr;gap:6px 24px;padding:clamp(22px,4vh,44px) 0;border-top:1px solid rgba(0,0,0,.9)}
+.pk:last-child{border-bottom:1px solid rgba(0,0,0,.9)}
+.pk .pr{font-weight:900;font-size:clamp(48px,9vw,120px);line-height:1;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.pk .pr small{font-size:.28em;letter-spacing:-.02em;margin-left:.12em;font-weight:700}
+.pk .off{font-family:var(--mono);font-size:13px;letter-spacing:.06em;margin-top:8px}
+.pk .cm{font-size:clamp(15px,1.5vw,19px);line-height:1.65;max-width:34em}
+.pk .cm s{display:block;margin-top:6px;opacity:.55;font-family:var(--mono);font-size:.85em;text-decoration:none}
+.pk .rec{display:inline-block;background:var(--k);color:var(--w);font-family:var(--mono);font-size:11px;letter-spacing:.1em;padding:4px 9px;margin-bottom:8px}
+@media(min-width:900px){.pk{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end}}
+/* 단가표 */
+.unit{margin-top:clamp(28px,6vh,64px);border-top:1px solid rgba(250,250,247,.5)}
+.unit div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:clamp(14px,2.4vh,24px) 0;border-bottom:1px solid rgba(250,250,247,.18);font-size:clamp(16px,2.4vw,30px);font-weight:500;letter-spacing:-.03em}
+.unit b{font-family:var(--mono);font-weight:500;white-space:nowrap;font-size:.85em}
+.note{margin-top:28px;font-size:14px;opacity:.6}
+/* 흐름 */
+.flow{display:grid;gap:0;margin-top:clamp(28px,6vh,60px)}
+.flow div{display:flex;gap:clamp(14px,3vw,40px);align-items:baseline;padding:clamp(16px,3vh,32px) 0;border-top:1px solid rgba(250,250,247,.3)}
+.flow i{font-family:var(--mono);font-style:normal;font-size:13px;color:var(--g);min-width:2.2em}
+.flow strong{font-size:clamp(30px,6vw,72px);font-weight:900;letter-spacing:-.05em;line-height:1.1;flex:1}
+.flow span{font-size:clamp(13px,1.4vw,18px);opacity:.7;text-align:right;max-width:12em}
+@media(max-width:560px){.flow div{flex-wrap:wrap}.flow span{width:100%;text-align:left;margin-left:calc(2.2em + 14px)}}
+/* CTA */
+.cta{display:inline-flex;align-items:center;gap:.6em;min-height:56px;margin-top:clamp(28px,5vh,56px);padding:0 28px;background:var(--k);color:var(--w);font-weight:700;font-size:clamp(16px,1.6vw,20px);text-decoration:none;align-self:flex-start;transition:transform .2s}
+.cta:hover{transform:translateX(6px)}
+.cta:focus-visible,.bar a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.sub{margin-top:18px;font-size:15px}
+.sub a{display:inline-block;min-height:44px;line-height:44px}
+footer{padding:28px var(--pad) calc(36px + env(safe-area-inset-bottom));background:var(--k);color:var(--g);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.rv,.line>span{transition:none;opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar"><span>SP × GNEUD</span><a href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담 →</a></div>
+
+<section class="sec dark" id="s1">
+  <p class="tiny rv">(주)강한사람들 × 그느드컴퍼니 · 통합 풀사이클 제안</p>
+  <h1 class="huge">
+    <span class="line"><span>인스타에서 본 사람이</span></span>
+    <span class="line"><span>네이버에서</span></span>
+    <span class="line"><span>길을 잃습니다.</span></span>
+  </h1>
+  <p class="lead rv d2">인스타에서 보고, 네이버에서 검색하고, 후기를 본 뒤 결제합니다. 한 군데만 비어도 광고비만 나갑니다.</p>
+</section>
+
+<section class="sec light" id="s2">
+  <p class="tiny rv">01 · 숫자</p>
+  <div class="nums">
+    <div class="num rv"><p class="mega"><span data-n="221">221</span><small>만</small></p><p>직영 인스타 8개 페이지 팔로워</p></div>
+    <div class="num rv d1"><p class="mega"><span data-n="3000">3,000</span><small>개+</small></p><p>자체 네이버 카페</p></div>
+    <div class="num rv d2"><p class="mega"><span data-n="7">7</span><small>단계</small></p><p>촬영부터 언론 PR까지 한 팀</p></div>
+    <div class="num rv d3"><p class="mega"><span data-n="31">31</span><small>%</small></p><p>패키지 최대 할인</p></div>
+  </div>
+</section>
+
+<section class="sec dark" id="s3">
+  <p class="tiny rv">02 · 구조</p>
+  <h2 class="huge rv">발견부터<br>결제 직전까지.</h2>
+  <div class="flow">
+    <div class="rv"><i>01</i><strong>발견</strong><span>인스타 221만</span></div>
+    <div class="rv"><i>02</i><strong>확산</strong><span>인플루언서 · 스레드</span></div>
+    <div class="rv"><i>03</i><strong>검증</strong><span>네이버 카페 · 핫딜</span></div>
+    <div class="rv"><i>04</i><strong>구매 직전</strong><span>블로그 · 언론 PR</span></div>
+  </div>
+</section>
+
+<section class="sec yel" id="s4">
+  <p class="tiny rv">03 · 패키지 (VAT 별도)</p>
+  <h2 class="huge rv">정가보다<br>16~31% 낮게.</h2>
+  <div class="pks">
+    <div class="pk rv"><div><div class="pr">50<small>만 원</small></div><div class="off">16% ↓</div></div><p class="cm">카페 바이럴 20건 · 블로그 5건 · 스레드·당근 6건<s>정가 595,000원</s></p></div>
+    <div class="pk rv"><div><span class="rec">추천 · 주력 구성</span><div class="pr">150<small>만 원</small></div><div class="off">21% 할인</div></div><p class="cm">카페 바이럴 50건 · 블로그 배포 10건 · 카페 핫딜 10건 · 스레드·당근 10건<s>정가 1,890,000원</s></p></div>
+    <div class="pk rv"><div><div class="pr">200<small>만 원</small></div><div class="off">27% ↓</div></div><p class="cm">카페 바이럴 80건 · 블로그 20건 · 카페 핫딜 10건 · 스레드·당근 15건<s>정가 2,745,000원</s></p></div>
+    <div class="pk rv"><div><div class="pr">500<small>만 원</small></div><div class="off">31% ↓</div></div><p class="cm">카페 바이럴 200건 · 블로그 50건 · 핫딜 30건 · 스레드·당근 40건 · 언론 PR·인스타 연계 협의<s>정가 7,220,000원</s></p></div>
+  </div>
+  <p class="note">위 구성은 예시입니다. 같은 예산에서 카페·핫딜·스레드 비중을 바꿔 다시 짤 수 있습니다.</p>
+</section>
+
+<section class="sec dark" id="s5">
+  <p class="tiny rv">04 · 채널별 시작가 (VAT 별도)</p>
+  <h2 class="huge rv">건 단위로<br>따로도 됩니다.</h2>
+  <div class="unit">
+    <div class="rv"><span>카페 후기 (최소 10건)</span><b>13,000원~</b></div>
+    <div class="rv"><span>핫딜 · 커뮤니티</span><b>29,000원~</b></div>
+    <div class="rv"><span>블로그 배포</span><b>15,000원~</b></div>
+    <div class="rv"><span>스레드 (글 1건 + 댓글 1개)</span><b>20,000원</b></div>
+    <div class="rv"><span>인스타 대표 8개 페이지 (건당)</span><b>30~60만원</b></div>
+    <div class="rv"><span>언론 홍보 (116개 매체)</span><b>74,000원~</b></div>
+  </div>
+  <p class="note">24시간 이내 삭제된 카페 글은 1회 무상 A/S로 재발행합니다.</p>
+</section>
+
+<section class="sec light" id="s6">
+  <p class="tiny rv">05 · 시작</p>
+  <h2 class="huge rv">계약 얘기 없이<br>샘플 1건부터.</h2>
+  <p class="lead rv">원고·기획 샘플 1건을 먼저 만들어 보냅니다. 방향이 정해지면 서울 당산역·수도권 방문 또는 비대면 줌 30분 미팅으로 이어갑니다.</p>
+  <a class="cta rv" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡으로 상담하기 <span aria-hidden="true">→</span></a>
+  <p class="sub rv"><a href="./products.html?client=1">전체 상품 단가표 보기 ↗</a></p>
+</section>
+<footer><span>(주)강한사람들 × 그느드컴퍼니</span><span>월 100곳 한정 접수 · 모든 단가 VAT 별도</span></footer>
+
+<script>
+(function () {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); count(e.target); } });
+  }, {threshold: .18});
+  [].forEach.call(document.querySelectorAll('.rv,.line'), function (e) { io.observe(e); });
+  function count(root) {
+    [].forEach.call(root.querySelectorAll('[data-n]'), function (el) {
+      var to = +el.dataset.n, t0 = null, dur = 1100;
+      if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - p, 3))); el.textContent = v.toLocaleString('ko-KR'); if (p < 1) requestAnimationFrame(step); }
+      el.textContent = '0'; requestAnimationFrame(step);
+    });
+  }
+})();
+</script>
+</body>
+</html>
