@@ -78,6 +78,7 @@
 
 - **자동 반영**: GitHub Actions `sync-sheets`(매일 12:00 KST, Actions 탭에서 수동 실행 가능). 시트에서 바뀐 칸만 웹에 옮긴다.
 - **시트 수정 즉시 반영**: 두 시트(`카페리스트`·`언론사`)를 고치면 Apps Script(`apps_script_Code.gs`, 독립형 프로젝트 「강한사람들 단가표 자동 동기화」)의 installable `onEdit` 트리거가 90초 디바운스 후 `sync-sheets.yml`을 `workflow_dispatch`로 실행한다. 토큰은 그 프로젝트의 스크립트 속성 `GH_TOKEN`(대상 저장소 한정 fine-grained PAT, Actions: Read and write)에만 둔다.
+- **추천 자동 집계**: 실집행 시트 2종(카페 `발행이력` D열 · 핫딜 `핫딜 일자별 정리` L열)에서 **누적 20건 이상** 채널을 같은 Apps Script가 집계해 `sync-recommended.yml`을 부르고, 워크플로가 `assets/recommended.json`에 **추가만** 한다(한 번 들어간 추천은 빠지지 않음). 카페→`cafe.html` `⭐ 자주 쓰는 카페`(`cafeList`), 핫딜→`index.html` 추천 뱃지(`cafe`·`commHotdeal`·`commGeneral`). 앱스크립트가 90초 디바운스 `onEdit` + **매일 12:20 KST**에 돌린다(패킷 소모 0원).
 - **인스타 팔로워**: 같은 워크플로가 `followers.json`을 갱신. 저장소 Settings → Secrets에 `IG_ACCESS_TOKEN`, `IG_USER_ID`를 넣어야 동작(없으면 건너뜀).
 - **레퍼런스**: `references_data.json` (자동 동기화 대상 아님, 새 건은 덧붙이기만).
 
@@ -86,6 +87,7 @@
 | `data.json` | `index.html` | `tools/refresh.py` (sync-sheets 워크플로) |
 | `press_data.json` | `press.html` | `tools/refresh.py` |
 | `cafe_data.json` | `cafe.html` | `tools/refresh.py` |
+| `assets/recommended.json` | `index.html`·`cafe.html` | `tools/sync_recommended.py` (sync-recommended 워크플로, 앱스크립트 집계) |
 
 ```bash
 python3 tools/refresh.py          # press_data.json / cafe_data.json 재생성
