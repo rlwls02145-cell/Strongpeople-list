@@ -71,32 +71,48 @@ function onSpreadsheetEdit(e) {
   }
 }
 
+/** 동시에 들어온 편집이 트리거를 겹쳐 만들지 않도록 '삭제 → 생성 → ID 저장'을 한 번에 하나만 실행한다.
+ *  잠금이 없으면 ID 를 덮어써 지워지지 않는 1회용 트리거가 쌓인다(프로젝트 한도 20개). */
+function withLock_(fn) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    return fn();
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 /** 90초 뒤 triggerSyncSheets 실행 예약 (기존 대기 트리거는 삭제 후 재예약) */
 function scheduleSync_(reason) {
-  var props = PropertiesService.getScriptProperties();
-  deletePending_(PENDING_KEY);
+  withLock_(function () {
+    var props = PropertiesService.getScriptProperties();
+    deletePending_(PENDING_KEY);
 
-  var trig = ScriptApp.newTrigger('triggerSyncSheets')
-    .timeBased()
-    .after(DEBOUNCE_MS)
-    .create();
-  props.setProperty(PENDING_KEY, trig.getUniqueId());
-  props.setProperty('PENDING_REASON', String(reason || ''));
-  console.log('동기화 예약: ' + reason + ' / ' + trig.getUniqueId());
+    var trig = ScriptApp.newTrigger('triggerSyncSheets')
+      .timeBased()
+      .after(DEBOUNCE_MS)
+      .create();
+    props.setProperty(PENDING_KEY, trig.getUniqueId());
+    props.setProperty('PENDING_REASON', String(reason || ''));
+    console.log('동기화 예약: ' + reason + ' / ' + trig.getUniqueId());
+  });
 }
 
 /** 90초 뒤 pushRecommended 실행 예약 (연속 편집은 마지막 기준) */
 function scheduleRecommended_(reason) {
-  var props = PropertiesService.getScriptProperties();
-  deletePending_(REC_PENDING_KEY);
+  withLock_(function () {
+    var props = PropertiesService.getScriptProperties();
+    deletePending_(REC_PENDING_KEY);
 
-  var trig = ScriptApp.newTrigger('pushRecommended')
-    .timeBased()
-    .after(DEBOUNCE_MS)
-    .create();
-  props.setProperty(REC_PENDING_KEY, trig.getUniqueId());
-  props.setProperty('PENDING_REC_REASON', String(reason || ''));
-  console.log('추천 집계 예약: ' + reason + ' / ' + trig.getUniqueId());
+    var trig = ScriptApp.newTrigger('pushRecommended')
+      .timeBased()
+      .after(DEBOUNCE_MS)
+      .create();
+    props.setProperty(REC_PENDING_KEY, trig.getUniqueId());
+    props.setProperty('PENDING_REC_REASON', String(reason || ''));
+    console.log('추천 집계 예약: ' + reason + ' / ' + trig.getUniqueId());
+  });
 }
 
 /** 예약된 대기 트리거가 있으면 삭제 (중복 실행 방지) */
@@ -118,7 +134,7 @@ function deletePending_(key) {
 /** GitHub Actions sync-sheets 워크플로우를 workflow_dispatch 로 실행 */
 function triggerSyncSheets() {
   var props = PropertiesService.getScriptProperties();
-  deletePending_(PENDING_KEY);
+  withLock_(function () { deletePending_(PENDING_KEY); });
 
   var token = props.getProperty('GH_TOKEN') || props.getProperty('GITHUB_TOKEN');
   if (!token) throw new Error('스크립트 속성에 GH_TOKEN 이 없습니다.');
@@ -202,7 +218,7 @@ function collectRecommended() {
  *  workflow_dispatch 는 Actions:write 면 되고, 집계 결과는 inputs.payload 로 넘긴다. */
 function pushRecommended() {
   var props = PropertiesService.getScriptProperties();
-  deletePending_(REC_PENDING_KEY);
+  withLock_(function () { deletePending_(REC_PENDING_KEY); });
 
   var token = props.getProperty('GH_TOKEN') || props.getProperty('GITHUB_TOKEN');
   if (!token) throw new Error('스크립트 속성에 GH_TOKEN 이 없습니다.');
@@ -279,6 +295,29 @@ function setupRecommendedTriggers() {
   console.log('매일 추천 집계 트리거: ' + t.getUniqueId() + ' | ' + t.getTriggerSource() +
               ' | 시간대 ' + Session.getScriptTimeZone());
   return t.getUniqueId();
+}
+
+/** 쌓인 1회용 트리거 정리: 예약용 시간 트리거를 모두 지우고 매일 12:20 집계 1개만 다시 만든다.
+ *  시트 편집 감시(onSpreadsheetEdit)는 건드리지 않는다. */
+function cleanupTriggers() {
+  return withLock_(function () {
+    var triggers = ScriptApp.getProjectTriggers();
+    var removed = 0;
+    for (var i = 0; i < triggers.length; i++) {
+      var fn = triggers[i].getHandlerFunction();
+      if (fn === 'triggerSyncSheets' || fn === 'pushRecommended') {
+        ScriptApp.deleteTrigger(triggers[i]);
+        removed++;
+      }
+    }
+    var props = PropertiesService.getScriptProperties();
+    props.deleteProperty(PENDING_KEY);
+    props.deleteProperty(REC_PENDING_KEY);
+    setupRecommendedTriggers();
+    console.log('정리: 삭제 ' + removed + '개 · 현재 ' + listTriggers().length + '개');
+    console.log(listTriggers().join('\n'));
+    return removed;
+  });
 }
 
 /** 트리거 목록 확인용 (실행 로그 확인) */
