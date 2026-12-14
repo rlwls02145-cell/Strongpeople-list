@@ -519,7 +519,7 @@
   <div class="hero">
     <div class="hero-left">
       <span class="brand-tag">(주)강한사람들 공식 단가표</span>
-      <h1>언론사 매체 단가표 <span class="hero-pill" data-count>원고 작성 시 +20,000원/건</span><span class="client-badge client-only">고객용</span></h1>
+      <h1>언론사 매체 단가표 <span class="hero-pill">원고 작성 시 +20,000원/건</span><span class="client-badge client-only">고객용</span></h1>
       <p class="hero-sub">회사 이름을 검색했는데 기사가 한 건도 안 나와요.<br>업종(지면)별 단가 · VAT 별도 · 상시 변동<br>업종 탭에서 매체를 고르고, <span class="fx-hl">원고까지 맡기면 건당 +20,000원</span>이에요.</p>
     </div>
     <div class="hero-links">
@@ -1193,7 +1193,7 @@ function render() {
         if (others.length) {
           const also = document.createElement('span');
           also.className = 'also';
-          also.textContent = `타업종 ${others.length}`;
+          also.textContent = `다른 업종 ${others.length}곳에도 등재`;
           nameEl.appendChild(also);
         }
         if (isSel) {

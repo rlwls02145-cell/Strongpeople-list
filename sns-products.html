@@ -797,7 +797,7 @@
 </style>
 <link rel="stylesheet" href="./assets/site.css">
 <link rel="stylesheet" href="./assets/editorial.css">
-<link rel="stylesheet" href="./assets/fx.css?v=3">
+<link rel="stylesheet" href="./assets/fx.css?v=4">
 <style>
   /* ═════ 상품 상세 중앙 모달 (카드 클릭 → 팝업, 안에서는 세로 스크롤 한 번에) ═════ */
   body.locked{overflow:hidden}
@@ -1289,7 +1289,7 @@ const PRODUCTS = [
       {h:'DM 자동 답변 양식', p:'“립스틱”이라고 댓글을 달면 DM으로 정보를 보내는 방식입니다. 키워드를 정해 주세요. 메시지 텍스트(이미지 가능)도 주세요. 버튼 문구와 링크도 필요해요. 버튼은 구매하기형과 랜딩 링크형 중에 고르면 돼요.'}
     ],
     refs:[
-      ['인스타그램 발행 레퍼런스','./sns-products.html?client=1#pp8','노션'],
+      ['인스타그램 발행 레퍼런스','./sns-products.html?client=1#pp8','레퍼런스'],
       ['파워페이지 8개 페이지 인기 게시물','https://www.instagram.com/p/DTSSmg4lbe_/','인스타'],
       ['카페 바이럴 레퍼런스','./references.html?tab=cafe&client=1','레퍼런스'],
       ['더 많은 광고 보기','./products.html?client=1','안내']
@@ -1396,7 +1396,7 @@ const PRODUCTS = [
       {h:'처음이시라면', p:'도달은 일상의모든것, 비교는 남녀생활백서. 저장은 일상기록, 타겟은 꽃분이·오늘밥뭐먹을래를 묶으세요. 피드에서 놓친 고객을 스토리로 한 번 더 연결하는 구성입니다.'}
     ],
     refs:[
-      ['인스타그램 발행 레퍼런스','./sns-products.html?client=1#pp8','노션'],
+      ['인스타그램 발행 레퍼런스','./sns-products.html?client=1#pp8','레퍼런스'],
       ['인스타 상품 단가 안내','./products.html?client=1','안내'],
       ['인기 게시물 (남녀생활백서)','https://www.instagram.com/reel/DcSpRFqjlJ8/','인스타']
     ],
@@ -2016,7 +2016,7 @@ function prodHTML(p) {
   const flow = (p.flow || []).map(f => `<div class="sheet-block"><h4>${esc(f.h)}</h4><p class="sheet-lead" style="margin-top:0">${esc(f.p)}</p></div>`).join('');
   const refs = (p.refs || []).map(r => {
     const ext = /^https?:/.test(r[1]) || /\.png$/.test(r[1]);
-    return `<li><a href="${esc(r[1])}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="rk">${esc(r[2])}</span><span class="rn">${esc(r[0])}</span><span class="rx">↗</span></a></li>`;
+    return `<li><a href="${esc(r[1])}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="rk">${esc(r[2] === '노션' ? '레퍼런스' : r[2])}</span><span class="rn">${esc(r[0])}</span><span class="rx">↗</span></a></li>`;
   }).join('');
   const act = p.act ? `<div class="prod-act"><a href="${esc(p.act[1])}">${esc(p.act[0])} →</a></div>` : '';
   return `
@@ -2332,6 +2332,6 @@ onScroll();
 })();
 </script>
 <script src="./assets/cta.js" defer></script>
-<script src="./assets/fx.js?v=3" defer></script>
+<script src="./assets/fx.js?v=4" defer></script>
 </body>
 </html>

@@ -66,6 +66,8 @@
     });
     $$('[data-count]:not([data-fx])').forEach(function (el) {
       el.setAttribute('data-fx', '1');
+      /* 거래 조건 숫자(가격·최소수량·기준·할인율)는 처음부터 최종값으로 고정 */
+      if (/원|이상|이하|최소|\/건|\+|%|시간/.test(el.textContent)) return;
       el.setAttribute('data-fx-final', el.textContent);
       if (io && !reduce) io.observe(el);
     });
