@@ -197,7 +197,9 @@ function collectRecommended() {
   return out;
 }
 
-/** 집계 → repository_dispatch(sync-recommended) 로 GitHub 에 넘긴다 */
+/** 집계 → workflow_dispatch(sync-recommended) 로 GitHub 에 넘긴다
+ *  GH_TOKEN 은 Actions 전용이라 repository_dispatch(Contents 권한 필요) 는 403 이 난다.
+ *  workflow_dispatch 는 Actions:write 면 되고, 집계 결과는 inputs.payload 로 넘긴다. */
 function pushRecommended() {
   var props = PropertiesService.getScriptProperties();
   deletePending_(REC_PENDING_KEY);
@@ -207,11 +209,11 @@ function pushRecommended() {
 
   var payload = collectRecommended();
   var cafe = payload.cafe, hotdeal = payload.hotdeal;
+  var payloadText = JSON.stringify(payload);
+  if (payloadText.length > 60000) throw new Error('payload 이 너무 큽니다: ' + payloadText.length + ' bytes');
 
-  var body = JSON.stringify({ event_type: 'recommended', client_payload: payload });
-  if (body.length > 60000) throw new Error('payload 이 너무 큽니다: ' + body.length + ' bytes');
-
-  var url = 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/dispatches';
+  var url = 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO +
+            '/actions/workflows/' + REC_WORKFLOW + '/dispatches';
   var res = UrlFetchApp.fetch(url, {
     method: 'post',
     contentType: 'application/json',
@@ -220,7 +222,7 @@ function pushRecommended() {
       Accept: 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28'
     },
-    payload: body,
+    payload: JSON.stringify({ ref: GH_REF, inputs: { payload: payloadText } }),
     muteHttpExceptions: true
   });
 
