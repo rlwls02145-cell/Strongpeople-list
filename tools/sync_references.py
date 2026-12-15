@@ -298,7 +298,8 @@ def build_row(c, u, r, v, cm):
         row["v"] = v
     if cm and tab != "blog":
         row["c"] = cm
-    m = metric_text(v, 0 if tab == "blog" else cm)
+    show_cm = 0 if (tab == "blog" or (tab == "thread" and (cm or 0) < MIN_COMMENTS)) else cm
+    m = metric_text(v, show_cm)
     if m:
         row["m"] = m
     return row
