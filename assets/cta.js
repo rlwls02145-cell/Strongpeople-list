@@ -154,12 +154,14 @@
     var r = end.getBoundingClientRect();
     var endSeen = r.top < innerHeight && r.bottom > 0;
     var scroller = [].some.call(document.querySelectorAll('*[data-spscroll]'), function (s) { return s.scrollTop > 500; });
-    fab.classList.toggle('off', !(scrollY > 500 || scroller) || endSeen || bottomBusy());
+    fab.classList.toggle('off', endSeen || bottomBusy());
   }
   function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
   addEventListener('scroll', queue, { passive: true, capture: true });
   addEventListener('resize', queue);
   document.addEventListener('click', function () { setTimeout(queue, 60); });
+  update();
+  addEventListener('load', function () { setTimeout(update, 200); });
 })();
 
 /* 하단 담당자 명함 2장(전 페이지 공통). proposal.html 은 유형별로 숨기는 자체 .bc 가 있어 건너뛴다. */

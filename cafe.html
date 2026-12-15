@@ -254,15 +254,17 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
   @media (min-width: 1024px) and (max-width: 1279px) {
     .main-layout.has-rec { grid-template-columns: minmax(0, 1fr) 272px; gap: 16px; }
     .main-layout.has-rec .pc-table th, .main-layout.has-rec .pc-table td { padding-left: 5px; padding-right: 5px; font-size: 11.5px; }
-    .main-layout.has-rec .pc-table th:nth-child(2), .main-layout.has-rec .pc-table td:nth-child(2) { width: 88px !important; }
-    .main-layout.has-rec .pc-table th:nth-child(4), .main-layout.has-rec .pc-table td:nth-child(4) { width: 70px !important; }
-    .main-layout.has-rec .pc-table th:nth-child(5), .main-layout.has-rec .pc-table td:nth-child(5) { width: 52px !important; }
-    .main-layout.has-rec .pc-table th:nth-child(6), .main-layout.has-rec .pc-table td:nth-child(6) { width: 62px !important; }
-    .main-layout.has-rec .pc-table th:nth-child(7), .main-layout.has-rec .pc-table td:nth-child(7) { width: 48px !important; }
-    .main-layout.has-rec .pc-table th:nth-child(8), .main-layout.has-rec .pc-table td:nth-child(8) { width: 46px !important; }
+    .main-layout.has-rec .pc-table th:nth-child(3), .main-layout.has-rec .pc-table td:nth-child(3) { width: 84px !important; }
+    .main-layout.has-rec .pc-table th:nth-child(5), .main-layout.has-rec .pc-table td:nth-child(5) { width: 62px !important; }
+    .main-layout.has-rec .pc-table th:nth-child(6), .main-layout.has-rec .pc-table td:nth-child(6) { width: 52px !important; }
+    .main-layout.has-rec .pc-table th:nth-child(7), .main-layout.has-rec .pc-table td:nth-child(7) { width: 58px !important; }
+    .main-layout.has-rec .pc-table th:nth-child(8), .main-layout.has-rec .pc-table td:nth-child(8) { width: 70px !important; }
     .main-layout.has-rec .pc-table th:nth-child(9), .main-layout.has-rec .pc-table td:nth-child(9) { width: 38px !important; }
   }
   @media (max-width: 760px) { a.tally { display: none !important; } }
+  .pc-table .flag.grade { background: #1E6C78; color: #fff; border-color: #1E6C78; font-weight: 800; }
+  .pc-table .flag.grade.vvip { background: #B26A00; border-color: #B26A00; }
+  body:has(#selBar:not([hidden])) .spquick, body:has(#selBar:not([hidden])) .sptop { display: none !important; }
   .pc-table .nm-flags { margin-top: 4px; line-height: 1.5; white-space: normal; }
   .pc-table .nm-flags .flag { margin: 1px 4px 1px 0; }
   .pc-table .td-cond { line-height: 1.5; }
@@ -655,7 +657,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
 </style>
 <link rel="stylesheet" href="./assets/site.css?v=2">
 <link rel="stylesheet" href="./assets/editorial.css">
-<link rel="stylesheet" href="./assets/precision.css?v=7">
+<link rel="stylesheet" href="./assets/precision.css?v=8">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <style>.hero{background:#0B0B0B}.hero::after{display:none}
 /* 모바일: 첫 카페가 바로 보이도록 상단을 한 줄씩으로 */
@@ -1302,7 +1304,6 @@ function rowTr(c, n) {
   const isRec = REC_SET.has(c);
   tr.className = (on ? 'picked' : '') + (isRec ? ' rec' : '');
   tr.setAttribute('data-row', String(idx));
-  const grade = c[13] ? 'VVIP' : (c[12] ? 'VIP' : '-');
   tr.innerHTML = '<td class="td-chk">' + chkHtml(idx) + '</td>'
     + '<td class="td-no">' + n + '</td>'
     + '<td class="td-dim td-cat"></td>'
@@ -1311,14 +1312,14 @@ function rowTr(c, n) {
     + '<td class="td-dim td-region"></td>'
     + '<td class="td-num">' + compact(c[6]) + '</td>'
     + '<td class="td-dim">' + (c[7] >= 0 ? esc(d.ranks[c[7]]) : '-') + '</td>'
-    + '<td class="td-dim">' + grade + '</td>'
     + '<td class="td-act"><a class="link-btn" href="' + esc(c[1]) + '" target="_blank" rel="noopener">↗</a></td>';
   tr.querySelector('.td-cat').textContent = d.c1s[c[2]];
   tr.querySelector('.td-cat').title = d.c1s[c[2]];
   const tn = tr.querySelector('.td-name');
   if (isRec) tn.innerHTML = REC_BADGE;
   const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = c[0]; tn.appendChild(nm);
-  const fl = flagsHtml(c);
+  const gchip = c[13] ? '<span class="flag grade vvip">VVIP</span>' : (c[12] ? '<span class="flag grade vip">VIP</span>' : '');
+  const fl = gchip + flagsHtml(c);
   if (fl) { const fd = document.createElement('div'); fd.className = 'nm-flags'; fd.innerHTML = fl; tn.appendChild(fd); }
   tn.title = c[0];
   tr.querySelector('.td-sub').textContent = c[3] || '-';
@@ -1360,7 +1361,6 @@ const HEAD_HTML = '<thead><tr>'
   + '<th style="width:86px">지역</th>'
   + '<th style="width:86px;text-align:right">회원수</th>'
   + '<th style="width:104px">랭킹</th>'
-  + '<th style="width:56px">등급</th>'
   + '<th style="width:48px;text-align:right">링크</th>'
   + '</tr></thead>';
 
@@ -1896,7 +1896,7 @@ document.getElementById('csvBtn').addEventListener('click', function () {
   window.spCsv('강한사람들_카페리스트', ['업종', '카페명', '2차', '지역', '회원수', '랭킹', '등급', '게시 조건', '추천', '링크'], rows);
 });
 </script>
-<script src="./assets/cta.js?v=8" defer></script>
+<script src="./assets/cta.js?v=10" defer></script>
 <script src="./assets/precision.js?v=12" defer></script>
 <script src="./assets/grades.js"></script>
 <script>[].forEach.call(document.querySelectorAll('[data-gsample]'),function(b){b.innerHTML=gradeSampleHTML(b.dataset.gsample);});</script>

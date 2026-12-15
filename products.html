@@ -731,7 +731,13 @@
   .upg-item i{font-style:normal;font-size:11.5px;color:var(--ink-3);float:right}
   /* 카페 바이럴 하위 옵션 · 묶음 패키지 카드 */
 
-  /* 카페 바이럴 진행 유형 5가지: 기본 접힘 · 1줄 리스트 */
+  /* 카페 바이럴 진행 유형 5가지: 처음부터 펼친 채 고정 */
+  details.mc-variants.is-fixed>summary{cursor:default;padding:20px 24px 6px}
+  details.mc-variants.is-fixed .mcv-p{padding:0 24px 4px}
+  details.mc-variants.is-fixed .upg-list{margin:14px 24px 12px}
+  details.mc-variants.is-fixed .upg-row{padding:17px 8px;border-bottom:1px solid var(--line);gap:6px 18px}
+  details.mc-variants.is-fixed .upg-row:last-child{border-bottom:0}
+  @media (max-width:767px){details.mc-variants.is-fixed>summary{padding:16px 16px 4px}details.mc-variants.is-fixed .mcv-p{padding:0 16px 4px}details.mc-variants.is-fixed .upg-list{margin:10px 16px 8px}details.mc-variants.is-fixed .upg-row{padding:15px 4px}}
   details.mc-variants{padding:0}
   details.mc-variants>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:15px 20px;min-height:52px}
   details.mc-variants>summary::-webkit-details-marker{display:none}
@@ -793,7 +799,7 @@
 </style>
 <link rel="stylesheet" href="./assets/site.css?v=2">
 <link rel="stylesheet" href="./assets/editorial.css">
-<link rel="stylesheet" href="./assets/precision.css?v=7">
+<link rel="stylesheet" href="./assets/precision.css?v=8">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <link rel="stylesheet" href="./assets/system.css?v=7">
 <style>
@@ -1198,7 +1204,7 @@ const L = {
   draft1:'./guide.html?client=1#copy',
   draft2:'./guide.html?client=1#copy',
   draft3:'./guide.html?client=1#copy',
-  danggeunArea:'./guide.html?item=hotdeal&client=1#danggeun',
+  danggeunArea:'./guide.html?item=danggeun&client=1#danggeun-guide',
   /* 레퍼런스 */
   refCafe:'./references.html?tab=cafe&client=1',
   refCafeHigh:'./references.html?tab=cafe&group=병의원&client=1',
@@ -1210,7 +1216,7 @@ const L = {
   refUp:'./references.html?tab=blog&client=1',
   refUpPremium:'./references.html?tab=blog&client=1',
   refPress:'./references.html?tab=press&client=1',
-  refDanggeun:'./guide.html?item=hotdeal&client=1#danggeun',
+  refDanggeun:'./guide.html?item=danggeun&client=1#danggeun-guide',
   refPremium1:'https://m.blog.naver.com/mntbwele204/224298124457',
   refPremium2:'https://m.blog.naver.com/PostView.naver?blogId=sungen22946&logNo=224276681184&navType=by',
   exampleHotdeal:'./guide.html?item=hotdeal&client=1#hotdeal',
@@ -2025,7 +2031,7 @@ const PRODUCTS = [
       '희망 동네·카페는 저희가 통제할 수 없어, 계정·등업 문제로 지연되면 다른 곳으로 진행될 수 있습니다.',
       '단골·후기 수치는 초기화되지 않습니다.'
     ],
-    notion:'./guide.html?item=hotdeal&client=1#danggeun'
+    notion:'./guide.html?item=danggeun&client=1#danggeun-guide'
   },
   {
     id:'thread', cat:'sns', name:'스레드 마케팅', price:'20,000원~',
@@ -2457,8 +2463,8 @@ const CAFE_TYPES = [
   ['up_bulk','막배포형','댓글 없이 안내 글만 올립니다.','10건 10만원']
 ];
 function variantsHTML(){
-  return '<details class="mc-variants" id="viral-upgrade">'
-    + '<summary><span class="mcv-tag">카페 바이럴 하위 옵션</span><b>카페 바이럴 진행 유형 5가지</b><i aria-hidden="true">▾</i></summary>'
+  return '<details class="mc-variants is-fixed" id="viral-upgrade" open>'
+    + '<summary onclick="return false"><span class="mcv-tag">카페 바이럴 하위 옵션</span><b>카페 바이럴 진행 유형 5가지</b></summary>'
     + '<p class="mcv-p">같은 카페 바이럴을 올리는 방식별로 나눴습니다. 눌러서 단가와 조건 확인.</p>'
     + '<div class="upg-list">' + CAFE_TYPES.map(t =>
         '<button type="button" class="upg-row" data-open="' + t[0] + '"><b>' + esc(t[1]) + '</b><span>' + esc(t[2]) + '</span><em>' + esc(t[3]) + '</em><i>자세히 ↗</i></button>').join('')
@@ -3012,7 +3018,7 @@ onScroll();
   });
 })();
 </script>
-<script src="./assets/cta.js?v=8" defer></script>
+<script src="./assets/cta.js?v=10" defer></script>
 <script src="./assets/precision.js?v=12" defer></script>
 <script>
 /* `예시 보기` 버튼은 바로 이동하지 않고 작성 예시를 먼저 펼친다 */
