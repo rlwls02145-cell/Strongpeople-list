@@ -172,6 +172,8 @@
   .pccard:hover .pc-go{color:var(--accent)}
   .rgw{display:flex;flex-direction:column;gap:6px;min-width:0}
   .rgw>a{flex:1}
+  .pc-m,.r-m{display:block;margin-top:6px;font-size:12px;font-weight:800;letter-spacing:-.02em;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+  .r-m{margin-top:3px}
   .rgp{border:1px solid var(--line);border-radius:3px;background:var(--card)}
   .rgp summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:40px;padding:0 12px;font-size:12.5px;font-weight:700}
   .rgp summary::-webkit-details-marker{display:none}
@@ -348,7 +350,7 @@
 <link rel="stylesheet" href="./assets/site.css?v=2">
 <link rel="stylesheet" href="./assets/editorial.css">
 <link rel="stylesheet" href="./assets/fx.css?v=5">
-<link rel="stylesheet" href="./assets/precision.css?v=1">
+<link rel="stylesheet" href="./assets/precision.css?v=2">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 </head>
 <body>
@@ -385,8 +387,8 @@
       <p id="heroLead">원문을 열어 볼 수 있어요.<br><span class="fx-hl">우리 업종 글이 있는지부터 보세요.</span></p>
     </div>
     <div class="hero-stats" aria-label="레퍼런스 건수">
-      <div><b id="stCafe">356</b><span>카페 레퍼런스</span></div>
-      <div><b id="stHot">124</b><span>핫딜 레퍼런스</span></div>
+      <div><b id="stCafe">346</b><span>카페 레퍼런스</span></div>
+      <div><b id="stHot">112</b><span>핫딜 레퍼런스</span></div>
       <div><b data-count>15</b><span>스레드 레퍼런스</span></div>
     </div>
   </div>
@@ -398,8 +400,8 @@
   <div class="side-in">
   <div class="controls">
     <div class="tabs" role="tablist" aria-label="레퍼런스 구분">
-      <button class="tab on" role="tab" data-tab="cafe" aria-selected="true">☕ 카페 <b id="cCafe">356</b></button>
-      <button class="tab" role="tab" data-tab="hotdeal" aria-selected="false">🔥 핫딜 <b id="cHot">124</b></button>
+      <button class="tab on" role="tab" data-tab="cafe" aria-selected="true">☕ 카페 <b id="cCafe">346</b></button>
+      <button class="tab" role="tab" data-tab="hotdeal" aria-selected="false">🔥 핫딜 <b id="cHot">112</b></button>
       <button class="tab" role="tab" data-tab="thread" aria-selected="false">🧵 스레드 <b id="cThread">15</b></button>
       <button class="tab" role="tab" data-tab="insta" aria-selected="false">📸 인스타그램 <b id="cInsta">8</b></button>
       <button class="tab" role="tab" data-tab="blog" aria-selected="false">✍️ 블로그 배포 <b id="cBlog">25</b></button>
@@ -411,7 +413,7 @@
         <input id="q" type="search" placeholder="브랜드·업종·글 유형으로 검색" autocomplete="off" aria-label="레퍼런스 검색">
         <button class="clr" id="clr" type="button" aria-label="검색어 지우기" hidden>✕</button>
       </label>
-      <p class="cnt"><b id="shown">356</b><span id="unit">건</span></p>
+      <p class="cnt"><b id="shown">346</b><span id="unit">건</span></p>
     </div>
   </div>
 
@@ -434,7 +436,7 @@
   <section id="list">
     <div class="list-head">
       <h2 id="listTitle">카페 진행 레퍼런스</h2>
-      <span id="listSub">18개 업종 · 356건</span>
+      <span id="listSub">18개 업종 · 346건</span>
       <a class="lnk" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">업종별 추가 레퍼런스 요청 →</a>
     </div>
     <div class="topchips" id="topchips" hidden>
@@ -703,6 +705,7 @@ function render() {
       <span class="r-main">
         <span class="r-name">${mark(r.n, q)}</span>
         <span class="r-meta">${S.type ? badge(r) : ''}${meta ? `<span>${esc(meta)}</span>` : ''}</span>
+        ${r.m ? `<span class="r-m">${esc(r.m)}</span>` : ''}
       </span>
       <span class="r-go">보기 <i>↗</i></span>
     </a>`;
@@ -725,6 +728,7 @@ function pcHTML(secs, q) {
       <span class="pc-top">${S.type ? badge(r) : ''}<span class="pc-go">원문 보기 ↗</span></span>
       <span class="pc-name">${mark(r.n, q)}</span>
       ${sub ? `<span class="pc-sub">${esc(sub)}</span>` : ''}
+      ${r.m ? `<span class="pc-m">${esc(r.m)}</span>` : ''}
     </a>`;
   };
   return secs.map(sc => `<section class="pcsec">
@@ -837,8 +841,8 @@ fetch('./followers.json', {cache:'no-cache'}).then(function (r) { return r.ok ? 
   }, true);
 })();
 </script>
-<script src="./assets/cta.js?v=4" defer></script>
-<script src="./assets/precision.js?v=8" defer></script>
+<script src="./assets/cta.js?v=6" defer></script>
+<script src="./assets/precision.js?v=9" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 </body>
 </html>

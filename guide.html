@@ -255,9 +255,59 @@
 <link rel="stylesheet" href="./assets/site.css?v=2">
 <link rel="stylesheet" href="./assets/editorial.css">
 <link rel="stylesheet" href="./assets/fx.css?v=5">
-<link rel="stylesheet" href="./assets/precision.css?v=1">
+<link rel="stylesheet" href="./assets/precision.css?v=2">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <style>.tbl-req{min-width:640px}.tbl-req th,.tbl-req td{white-space:nowrap}</style>
+<style id="itemLock">
+/* ?item= 단독 뷰: 숨긴 섹션은 목차·칩에서도 숨김 */
+html[data-item="cafe"] #cafe-sns,html[data-item="cafe"] a[href="#cafe-sns"]{display:none!important}
+html[data-item="cafe"] #rank,html[data-item="cafe"] a[href="#rank"]{display:none!important}
+html[data-item="cafe"] #blog,html[data-item="cafe"] a[href="#blog"]{display:none!important}
+html[data-item="cafe"] #press,html[data-item="cafe"] a[href="#press"]{display:none!important}
+html[data-item="cafe"] #hotdeal,html[data-item="cafe"] a[href="#hotdeal"]{display:none!important}
+html[data-item="cafe"] #danggeun,html[data-item="cafe"] a[href="#danggeun"]{display:none!important}
+html[data-item="cafe-sns"] #cafe,html[data-item="cafe-sns"] a[href="#cafe"]{display:none!important}
+html[data-item="cafe-sns"] #rank,html[data-item="cafe-sns"] a[href="#rank"]{display:none!important}
+html[data-item="cafe-sns"] #blog,html[data-item="cafe-sns"] a[href="#blog"]{display:none!important}
+html[data-item="cafe-sns"] #press,html[data-item="cafe-sns"] a[href="#press"]{display:none!important}
+html[data-item="cafe-sns"] #hotdeal,html[data-item="cafe-sns"] a[href="#hotdeal"]{display:none!important}
+html[data-item="cafe-sns"] #danggeun,html[data-item="cafe-sns"] a[href="#danggeun"]{display:none!important}
+html[data-item="rank"] #cafe,html[data-item="rank"] a[href="#cafe"]{display:none!important}
+html[data-item="rank"] #cafe-sns,html[data-item="rank"] a[href="#cafe-sns"]{display:none!important}
+html[data-item="rank"] #blog,html[data-item="rank"] a[href="#blog"]{display:none!important}
+html[data-item="rank"] #press,html[data-item="rank"] a[href="#press"]{display:none!important}
+html[data-item="rank"] #hotdeal,html[data-item="rank"] a[href="#hotdeal"]{display:none!important}
+html[data-item="rank"] #danggeun,html[data-item="rank"] a[href="#danggeun"]{display:none!important}
+html[data-item="blog"] #cafe,html[data-item="blog"] a[href="#cafe"]{display:none!important}
+html[data-item="blog"] #cafe-sns,html[data-item="blog"] a[href="#cafe-sns"]{display:none!important}
+html[data-item="blog"] #rank,html[data-item="blog"] a[href="#rank"]{display:none!important}
+html[data-item="blog"] #press,html[data-item="blog"] a[href="#press"]{display:none!important}
+html[data-item="blog"] #hotdeal,html[data-item="blog"] a[href="#hotdeal"]{display:none!important}
+html[data-item="blog"] #danggeun,html[data-item="blog"] a[href="#danggeun"]{display:none!important}
+html[data-item="press"] #cafe,html[data-item="press"] a[href="#cafe"]{display:none!important}
+html[data-item="press"] #cafe-sns,html[data-item="press"] a[href="#cafe-sns"]{display:none!important}
+html[data-item="press"] #rank,html[data-item="press"] a[href="#rank"]{display:none!important}
+html[data-item="press"] #blog,html[data-item="press"] a[href="#blog"]{display:none!important}
+html[data-item="press"] #hotdeal,html[data-item="press"] a[href="#hotdeal"]{display:none!important}
+html[data-item="press"] #danggeun,html[data-item="press"] a[href="#danggeun"]{display:none!important}
+html[data-item="hotdeal"] #cafe,html[data-item="hotdeal"] a[href="#cafe"]{display:none!important}
+html[data-item="hotdeal"] #cafe-sns,html[data-item="hotdeal"] a[href="#cafe-sns"]{display:none!important}
+html[data-item="hotdeal"] #rank,html[data-item="hotdeal"] a[href="#rank"]{display:none!important}
+html[data-item="hotdeal"] #blog,html[data-item="hotdeal"] a[href="#blog"]{display:none!important}
+html[data-item="hotdeal"] #press,html[data-item="hotdeal"] a[href="#press"]{display:none!important}
+html:not([data-item="all"]) .fb-fs:has(#fbProd){display:none!important}
+</style>
+<script>
+(function(){
+  var MAP={cafe:'cafe','cafe-sns':'cafe-sns',cafesns:'cafe-sns',sns:'cafe-sns',rank:'rank',blog:'blog',trial:'blog',press:'press',hotdeal:'hotdeal',danggeun:'hotdeal',all:'all'};
+  var q=new URLSearchParams(location.search),v=q.get('item')||q.get('product')||q.get('p'),h='';
+  try{h=decodeURIComponent(location.hash.replace(/^#/,''));}catch(e){}
+  function norm(x){return x?MAP[String(x).trim().toLowerCase().replace(/[_.]/g,'-')]||null:null;}
+  var it=norm(v);
+  if(!it&&!q.get('item')){it=norm(h);}
+  document.documentElement.setAttribute('data-item',it||'cafe');
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#content">본문으로 바로가기</a>
@@ -1513,17 +1563,26 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
       window.addEventListener('load',function(){setTimeout(again,60);});
     }else if(hp){apply(hp);}
   }
+  var LOCK=document.documentElement.getAttribute('data-item')||'cafe';
+  var LOCK2PROD={cafe:'cafe','cafe-sns':'sns',rank:'rank',blog:'blog',press:'press',hotdeal:'hotdeal'};
+  if(LOCK!=='all'&&LOCK2PROD[LOCK]){
+    apply(LOCK2PROD[LOCK]);openFor(LOCK2PROD[LOCK]);
+    var go=function(){var h=hashId(),t=h&&document.getElementById(h);if(t&&t.offsetParent!==null)t.scrollIntoView({block:'start'});};
+    go();window.addEventListener('load',function(){setTimeout(go,60);});
+    window.addEventListener('hashchange',go);
+  }else{
   route(true);
   window.addEventListener('hashchange',function(){
     var m=/^(?:product|p)=(.+)$/.exec(hashId());
     if(m){var k=normKey(m[1]);if(k){apply(KEY2PROD[k]);if(k==='cafe-sns'){var cs=document.getElementById('cafe-sns');if(cs)cs.scrollIntoView({block:'start'});}else goBuilder();}return;}
     route(false);
   });
+  }
 })();
 
 </script>
-<script src="./assets/cta.js?v=4" defer></script>
-<script src="./assets/precision.js?v=8" defer></script>
+<script src="./assets/cta.js?v=6" defer></script>
+<script src="./assets/precision.js?v=9" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 </body>
 </html>

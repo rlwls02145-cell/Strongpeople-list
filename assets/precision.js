@@ -175,6 +175,17 @@
         box.appendChild(l);
       });
       d.appendChild(box); card.appendChild(d);
+      /* 토글 버튼은 채널명과 같은 줄에 둔다 (펼침 목록은 아래 전체 폭) */
+      var h3 = card.querySelector('.pp8-n');
+      if (h3) {
+        var row = document.createElement('div'); row.className = 'pp8-nl';
+        h3.parentNode.insertBefore(row, h3); row.appendChild(h3);
+        var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pp8-pt';
+        bt.setAttribute('aria-expanded', 'false'); bt.innerHTML = '대표 게시물 4건<i aria-hidden="true">▾</i>';
+        bt.addEventListener('click', function () { d.open = !d.open; });
+        d.addEventListener('toggle', function () { bt.setAttribute('aria-expanded', d.open ? 'true' : 'false'); });
+        row.appendChild(bt); d.classList.add('pp8-posts-x');
+      }
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

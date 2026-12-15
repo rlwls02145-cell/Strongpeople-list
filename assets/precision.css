@@ -339,3 +339,51 @@ a{border-radius:3px!important}
 .toast,
 .x12-big a,
 .x12-big a.alt{box-shadow:none!important}
+
+/* 8개 지면: 누르면 대표 게시물 4건이 펼쳐지는 폴드 */
+html body .ig8d{border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);min-width:0}
+html body .ig8d[open]{grid-column:1/-1;border-color:var(--ink)}
+html body .ig8d>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:62px;padding:10px 12px;min-width:0}
+html body .ig8d>summary::-webkit-details-marker{display:none}
+html body .ig8d>summary b{display:block;font-size:13px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .ig8d>summary span{display:flex;align-items:center;justify-content:space-between;gap:6px;font-family:var(--mono,"JetBrains Mono",monospace);font-size:12px;font-weight:500;color:var(--ink-3)}
+html body .ig8d>summary span i{font-style:normal;flex:none;color:var(--ink);transition:transform .15s}
+html body .ig8d[open]>summary span i{transform:rotate(180deg)}
+html body .ig8 .ig8l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+html body .ig8 .ig8l a{display:flex;flex-direction:row;justify-content:flex-start;text-align:left;align-items:center;min-height:44px;padding:8px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:12.5px;font-weight:600;line-height:1.4}
+html body .ig8 .ig8l a:nth-child(odd){border-right:1px solid var(--line)}
+html body .ig8 .ig8l a:nth-last-child(-n+2){border-bottom:0}
+@media (max-width:767px){html body .ig8 .ig8l{grid-template-columns:1fr}html body .ig8 .ig8l a:nth-child(odd){border-right:0}html body .ig8 .ig8l a:nth-last-child(2){border-bottom:1px solid var(--line)}html body .ig8d>summary b{font-size:11.5px;letter-spacing:-.04em}}
+
+/* 대표 게시물 4건 토글: 채널명과 같은 줄 */
+html body .pp8-nl{grid-area:n;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-width:0}
+html body .pp8-nl .pp8-n{margin:0}
+html body .pp8-pt{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:0 10px;border:1px solid var(--line);border-radius:3px;background:var(--card,#fff);font:inherit;font-size:12px;font-weight:700;color:var(--accent-ink);cursor:pointer}
+html body .pp8-pt:hover{border-color:var(--accent)}
+html body .pp8-pt i{font-style:normal;transition:transform .15s}
+html body .pp8-pt[aria-expanded="true"] i{transform:rotate(180deg)}
+html body .pp8-posts-x>summary{display:none}
+html body .pp8-posts-x{margin-top:8px}
+@media (max-width:768px){html body .pp8-pt{min-height:36px}}
+@media (min-width:1024px){html body .pp8-nl{flex-wrap:nowrap}html body .pp8-nl .pp8-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* ── PC(1024px 이상) 전용: 본문 폭·카드 안쪽 여백·카드/섹션 간격을 넓힌다. 모바일(768px 이하)은 그대로. ── */
+@media (min-width:1024px){
+  html body:not(.p-cafe):not(.p-proposal):not(.p-package-hotdeal) :is(.topbar-in,.hero-in,.fxba-in,.why-in,.shell,.wrap){max-width:1320px}
+  html body.p-package-hotdeal :is(.topbar-in,.hero-in,.wrap){max-width:1160px}
+  html body.p-proposal .wrap{max-width:1120px}
+  html body.p-proposal .hero-in{max-width:1120px}
+  html body :is(.sec){scroll-margin-top:84px}
+  html body.p-products .mcards{gap:20px}
+  html body.p-products .mc:not(:first-child):not(:last-child){padding:26px 28px 20px}
+  html body.p-products .mc:first-child,html body.p-products .mc:last-child{padding:30px 32px 22px}
+  html body.p-guide .block{padding:clamp(24px,2.4vw,32px)}
+  html body.p-guide .sec{padding-top:clamp(52px,4.4vw,72px)}
+  html body.p-guide .fb-wrap{gap:28px}
+  html body.p-references .pcgrid{gap:12px}
+  html body.p-references .pccard{padding-top:15px;padding-bottom:15px}
+  html body.p-references .pcsec{margin-top:30px}
+  html body.p-sns-products :is(.pp8-card){padding-top:18px!important;padding-bottom:18px!important}
+  html body.p-sns-products .sec,html body.p-products .sec,html body.p-index .sec{padding-top:clamp(52px,4.6vw,76px)}
+  html body.p-proposal .sec{padding-top:clamp(50px,4.4vw,70px)}
+}

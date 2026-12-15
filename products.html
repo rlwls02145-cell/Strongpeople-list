@@ -226,10 +226,9 @@
     border-color:color-mix(in srgb,var(--accent) 22%,var(--line));
   }
   .mc:first-child .mc-head,.mc:last-child .mc-head{grid-area:head}
-  .mc:first-child .mc-hook,.mc:last-child .mc-hook{grid-area:hook;font-size:clamp(15.5px,1.5vw,18.5px);line-height:1.6;margin-top:14px;max-width:30em}
+  .mc:first-child .mc-hook,.mc:last-child .mc-hook{grid-area:hook;font-size:14px;line-height:1.7;margin-top:14px;max-width:34em}
   .mc:first-child .mc-money,.mc:last-child .mc-money{grid-area:money;grid-template-columns:1fr;margin-top:0;align-self:start}
-  .mc:first-child .mc-start b,.mc:last-child .mc-start b{font-size:30px}
-  .mc:first-child .mc-facts,.mc:last-child .mc-facts{grid-area:facts;margin-top:14px}
+    .mc:first-child .mc-facts,.mc:last-child .mc-facts{grid-area:facts;margin-top:14px}
   .mc:first-child .mc-links,.mc:last-child .mc-links{grid-area:links;margin-top:12px}
   .mc:first-child .mc-act,.mc:last-child .mc-act{grid-area:act;margin-top:16px}
 
@@ -576,7 +575,6 @@
     .hero-facts{max-width:420px}
     .mc:first-child,.mc:last-child{grid-template-columns:1fr;grid-template-areas:"head" "hook" "money" "facts" "links" "act"}
     .mc:first-child .mc-money,.mc:last-child .mc-money{grid-template-columns:1fr 1fr;margin-top:14px}
-    .mc:first-child .mc-hook,.mc:last-child .mc-hook{font-size:15.5px}
     .why-grid{grid-template-columns:1fr;border-top:0}
     .why-item,.why-item:not(:first-child){padding:16px 0 18px;border-right:0;border-top:1px solid var(--line)}
   }
@@ -633,12 +631,11 @@
     .mc:first-child,.mc:last-child{padding:19px 17px 15px}
     .mc-tt h3{font-size:16px}
     .mc-hook{font-size:13px;margin-top:10px;line-height:1.6}
-    .mc:first-child .mc-hook,.mc:last-child .mc-hook{font-size:14px;margin-top:11px}
+    .mc:first-child .mc-hook,.mc:last-child .mc-hook{margin-top:11px}
     .mc-money{grid-template-columns:1fr 1fr;margin-top:12px}
     .mc:first-child .mc-money,.mc:last-child .mc-money{grid-template-columns:1fr 1fr}
     .mc-start,.mc-deal{padding:10px 11px 9px}
     .mc-start b{font-size:20px}
-    .mc:first-child .mc-start b,.mc:last-child .mc-start b{font-size:24px}
     .mc-deal b{font-size:12px}
     .mc-start small,.mc-deal small{font-size:10px}
     .mc-facts{font-size:11px;margin-top:10px;gap:3px 0}
@@ -733,6 +730,35 @@
   .upg-item em{font-style:normal;font-size:13px;font-weight:700;color:var(--accent-ink)}
   .upg-item i{font-style:normal;font-size:11.5px;color:var(--ink-3);float:right}
   /* 카페 바이럴 하위 옵션 · 묶음 패키지 카드 */
+
+  /* 카페 바이럴 진행 유형 5가지: 기본 접힘 · 1줄 리스트 */
+  details.mc-variants{padding:0}
+  details.mc-variants>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:15px 20px;min-height:52px}
+  details.mc-variants>summary::-webkit-details-marker{display:none}
+  details.mc-variants>summary b{flex:1;min-width:0;font-size:16px;font-weight:800;letter-spacing:-.04em}
+  details.mc-variants>summary i{font-style:normal;color:var(--ink-3);transition:transform .15s}
+  details.mc-variants[open]>summary i{transform:rotate(180deg)}
+  .mcv-p{padding:0 20px;font-size:12.5px;color:var(--ink-2);line-height:1.6}
+  .upg-list{margin:10px 20px 6px;border-top:1px solid var(--line)}
+  .upg-row{display:grid;grid-template-columns:minmax(96px,.55fr) minmax(0,2fr) auto auto;align-items:center;gap:6px 14px;width:100%;text-align:left;font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:13px 2px;cursor:pointer;min-width:0}
+  .upg-row:hover{background:var(--accent-soft)}
+  .upg-row b{font-size:14.5px}
+  .upg-row span{font-size:12.5px;color:var(--ink-2);line-height:1.55}
+  .upg-row em{font-style:normal;font-size:13px;font-weight:700;color:var(--accent-ink);white-space:nowrap}
+  .upg-row i{font-style:normal;font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+  @media (max-width:767px){
+    details.mc-variants>summary{padding:13px 14px}
+    .mcv-p{padding:0 14px}
+    .upg-list{margin:8px 14px 4px}
+    .upg-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n p" "d d";gap:3px 10px;padding:11px 0}
+    .upg-row b{grid-area:n}.upg-row em{grid-area:p}.upg-row span{grid-area:d}.upg-row i{display:none}
+  }
+  /* 02~05 카드 가격 박스: 구겨지지 않게 여백 확대 */
+  .mc:not(:first-child):not(:last-child) .mc-money{grid-template-columns:1fr}
+  .mc:not(:first-child):not(:last-child) .mc-start,.mc:not(:first-child):not(:last-child) .mc-deal{padding:15px 16px 14px}
+  .mc:not(:first-child):not(:last-child) .mc-deal b{margin-top:5px;line-height:1.5}
+  .mc:not(:first-child):not(:last-child) .mc-deal small,.mc:not(:first-child):not(:last-child) .mc-start small{margin-top:5px}
+  @media (max-width:767px){.mc:not(:first-child):not(:last-child) .mc-money{grid-template-columns:1fr 1fr}.mc:not(:first-child):not(:last-child) .mc-start,.mc:not(:first-child):not(:last-child) .mc-deal{padding:11px 12px 10px}}
   .mc-variants{grid-column:1/-1;margin:-4px 0 6px;padding:18px 20px 20px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:14px;background:var(--paper-2)}
   .mcv-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:5px}
   .mcv-head h3{margin-top:8px;font-size:17px;font-weight:800;letter-spacing:-.04em;line-height:1.35}
@@ -767,7 +793,7 @@
 </style>
 <link rel="stylesheet" href="./assets/site.css?v=2">
 <link rel="stylesheet" href="./assets/editorial.css">
-<link rel="stylesheet" href="./assets/precision.css?v=1">
+<link rel="stylesheet" href="./assets/precision.css?v=2">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <link rel="stylesheet" href="./assets/system.css?v=7">
 <style>
@@ -1157,22 +1183,22 @@ const L = {
   pressList:'./press.html?client=1',
   instaPage:'./sns-products.html?client=1',
   /* 가이드 · 양식 · 예시 (guide.html) */
-  guideCafe:'./guide.html?client=1#cafe',
-  guideCafeAlt:'./guide.html?client=1#cafe-sns',
-  guideUp:'./guide.html?client=1#rank',
-  guideBlog:'./guide.html?client=1#blog',
-  guidePress:'./guide.html?client=1#press',
-  exampleCafe:'./guide.html?client=1#cafe',
-  exampleUp:'./guide.html?client=1#rank',
+  guideCafe:'./guide.html?item=cafe&client=1#cafe',
+  guideCafeAlt:'./guide.html?item=cafe-sns&client=1#cafe-sns',
+  guideUp:'./guide.html?item=rank&client=1#rank',
+  guideBlog:'./guide.html?item=blog&client=1#blog',
+  guidePress:'./guide.html?item=press&client=1#press',
+  exampleCafe:'./guide.html?item=cafe&client=1#cafe',
+  exampleUp:'./guide.html?item=rank&client=1#rank',
   examplePremium:'./guide.html?client=1#copy',
   exampleBlog:'./guide.html?client=1#copy',
-  exampleBlog2:'./guide.html?client=1#blog',
-  examplePress:'./guide.html?client=1#press',
+  exampleBlog2:'./guide.html?item=blog&client=1#blog',
+  examplePress:'./guide.html?item=press&client=1#press',
   reportForm:'./guide.html?client=1#report',
   draft1:'./guide.html?client=1#copy',
   draft2:'./guide.html?client=1#copy',
   draft3:'./guide.html?client=1#copy',
-  danggeunArea:'./guide.html?client=1#danggeun',
+  danggeunArea:'./guide.html?item=hotdeal&client=1#danggeun',
   /* 레퍼런스 */
   refCafe:'./references.html?tab=cafe&client=1',
   refCafeHigh:'./references.html?tab=cafe&group=병의원&client=1',
@@ -1184,19 +1210,19 @@ const L = {
   refUp:'./references.html?tab=blog&client=1',
   refUpPremium:'./references.html?tab=blog&client=1',
   refPress:'./references.html?tab=press&client=1',
-  refDanggeun:'./guide.html?client=1#danggeun',
+  refDanggeun:'./guide.html?item=hotdeal&client=1#danggeun',
   refPremium1:'https://m.blog.naver.com/mntbwele204/224298124457',
   refPremium2:'https://m.blog.naver.com/PostView.naver?blogId=sungen22946&logNo=224276681184&navType=by',
-  exampleHotdeal:'./guide.html?client=1#hotdeal',
+  exampleHotdeal:'./guide.html?item=hotdeal&client=1#hotdeal',
   hotdealPkg:'./package-hotdeal.html?client=1',
   refThread:'./references.html?tab=thread&client=1',
   /* 가이드 직통 (guide.html?product=키) */
-  gdCafe:'./guide.html?product=cafe&client=1',
-  gdTrial:'./guide.html?product=trial&client=1',
-  gdRank:'./guide.html?product=rank&client=1',
-  gdPress:'./guide.html?product=press&client=1',
-  gdHotdeal:'./guide.html?product=hotdeal&client=1',
-  gdSns:'./guide.html?product=sns&client=1',
+  gdCafe:'./guide.html?item=cafe&client=1',
+  gdTrial:'./guide.html?item=blog&client=1',
+  gdRank:'./guide.html?item=rank&client=1',
+  gdPress:'./guide.html?item=press&client=1',
+  gdHotdeal:'./guide.html?item=hotdeal&client=1',
+  gdSns:'./guide.html?item=cafe-sns&client=1',
   /* 담당자 카톡 */
   kakaoSns:'https://pf.kakao.com/_xezeMn'
 };
@@ -1284,7 +1310,7 @@ const PRODUCTS = [
       '카페 회원 수·활성도는 실제 진행 가능 여부를 확인하는 과정에서 검토합니다.',
       '모든 표기 단가는 VAT 별도입니다.'
     ],
-    notion:'./guide.html?client=1#cafe'
+    notion:'./guide.html?item=cafe&client=1#cafe'
   },
   {
     id:'cafe_comment', cat:'nc', name:'네이버 댓글 마케팅', price:'3,000원~',
@@ -1383,7 +1409,7 @@ const PRODUCTS = [
       '커뮤니티 A/S는 24시간 게시 기준입니다(야간 발행 시 다음날 처리).',
       '핫딜이 아닌 일반 배포도 대부분 가능하지만, 커뮤니티별 기준이 다릅니다.'
     ],
-    notion:'./guide.html?client=1#hotdeal'
+    notion:'./guide.html?item=hotdeal&client=1#hotdeal'
   },
   {
     id:'traffic', cat:'nc', name:'트래픽 작업 (조회수)', price:'2,000원~',
@@ -1453,7 +1479,7 @@ const PRODUCTS = [
       '허위·과장 광고 문구, 플랫폼 정책 위반 콘텐츠는 올릴 수 없습니다.',
       '의료·금융·건강기능식품은 사전 검토가 필요합니다.'
     ],
-    notion:'./guide.html?client=1#cafe'
+    notion:'./guide.html?item=cafe&client=1#cafe'
   },
   {
     id:'cafe_active', cat:'nc', name:'카페 활성화 관리', price:'200,000원~',
@@ -1568,7 +1594,7 @@ const PRODUCTS = [
       '의료·건강기능식품·금융 등 심의 업종은 심의가 끝난 뒤에 진행합니다.',
       '발행 후 수정 여부는 블로거 정책에 따라 다릅니다.'
     ],
-    notion:'./guide.html?client=1#blog'
+    notion:'./guide.html?item=blog&client=1#blog'
   },
   {
     id:'blog_exp', cat:'blog', name:'블로그 체험단', price:'35,000원~',
@@ -1605,7 +1631,7 @@ const PRODUCTS = [
       '상위노출용이 아닌 리뷰성 게시글입니다.',
       '개인 취향 사유로는 수정·A/S가 안 됩니다.'
     ],
-    notion:'./guide.html?client=1#blog'
+    notion:'./guide.html?item=blog&client=1#blog'
   },
   {
     id:'blog_brand', cat:'blog', name:'브랜드 블로그 대행', price:'400,000원~',
@@ -1643,7 +1669,7 @@ const PRODUCTS = [
       '3개월 미만 계약은 진행하지 않습니다.',
       '방문자·조회수·노출 성과는 키워드 난이도와 시장 경쟁도에 따라 달라집니다.'
     ],
-    notion:'./guide.html?client=1#rank'
+    notion:'./guide.html?item=rank&client=1#rank'
   },
   {
     id:'blog_comment', cat:'blog', name:'블로그 댓글 크롤링', price:'2,500원~',
@@ -1719,7 +1745,7 @@ const PRODUCTS = [
       '답변은 1개만 올립니다. 2개 이상이면 삭제 확률이 높아집니다.',
       '바이럴 의심이 커지면 계정 위험이 생겨 대량 댓글은 제한됩니다.'
     ],
-    notion:'./guide.html?client=1#rank'
+    notion:'./guide.html?item=rank&client=1#rank'
   },
 
   /* ── 04 상위노출 ── */
@@ -1762,7 +1788,7 @@ const PRODUCTS = [
       '기간이 끝나도 게시글은 삭제하지 않습니다.',
       '당일 요청은 당일 작업, 링크까지 당일입니다.'
     ],
-    notion:'./guide.html?client=1#rank'
+    notion:'./guide.html?item=rank&client=1#rank'
   },
   {
     id:'rank_blog', cat:'rank', name:'블로그 상위노출', price:'200,000원~',
@@ -1804,7 +1830,7 @@ const PRODUCTS = [
       '기간 종료 후에도 게시글은 유지되고 별도 삭제는 하지 않습니다.',
       '마감일이 다가오면 연장 여부를 따로 확인합니다.'
     ],
-    notion:'./guide.html?client=1#rank'
+    notion:'./guide.html?item=rank&client=1#rank'
   },
   {
     id:'rank_blog_premium', cat:'rank', name:'프리미엄 블로그 상위노출', price:'120,000원~',
@@ -1849,7 +1875,7 @@ const PRODUCTS = [
       '발행 이후에는 수정 범위가 제한됩니다.',
       '업종에 따라 진행 가능 여부가 달라집니다.'
     ],
-    notion:'./guide.html?client=1#rank'
+    notion:'./guide.html?item=rank&client=1#rank'
   },
   {
     id:'rank_jisin', cat:'rank', name:'지식인 상위노출', price:'200,000원~',
@@ -1892,7 +1918,7 @@ const PRODUCTS = [
       '당일 요청은 당일 작업, 링크까지 당일입니다.',
       '마감일이 다가오면 연장 여부를 따로 확인합니다.'
     ],
-    notion:'./guide.html?client=1#rank'
+    notion:'./guide.html?item=rank&client=1#rank'
   },
   {
     id:'rank_place', cat:'rank', name:'플레이스 상위노출', price:'200,000원~',
@@ -1922,7 +1948,7 @@ const PRODUCTS = [
     warnings:[
       '네이버 지도 영역은 업체 정보·리뷰 상태에 영향을 받습니다. 리뷰 수가 적으면 리뷰부터 채우세요.'
     ],
-    notion:'./guide.html?client=1#rank'
+    notion:'./guide.html?item=rank&client=1#rank'
   },
   {
     id:'rank_web', cat:'rank', name:'웹 영역 상위노출', price:'200,000원~',
@@ -1952,7 +1978,7 @@ const PRODUCTS = [
     warnings:[
       '씨랭크급 경쟁 키워드도 상담은 가능하지만, 견적과 기간이 달라집니다.'
     ],
-    notion:'./guide.html?client=1#rank'
+    notion:'./guide.html?item=rank&client=1#rank'
   },
 
   /* ── 05 SNS ── */
@@ -1999,7 +2025,7 @@ const PRODUCTS = [
       '희망 동네·카페는 저희가 통제할 수 없어, 계정·등업 문제로 지연되면 다른 곳으로 진행될 수 있습니다.',
       '단골·후기 수치는 초기화되지 않습니다.'
     ],
-    notion:'./guide.html?client=1#danggeun'
+    notion:'./guide.html?item=hotdeal&client=1#danggeun'
   },
   {
     id:'thread', cat:'sns', name:'스레드 마케팅', price:'20,000원~',
@@ -2119,7 +2145,7 @@ const PRODUCTS = [
       '일부 매체 기사에는 중간 광고가 삽입될 수 있습니다.',
       'PR 매체의 내부 가이드는 비공개라 상세 기준을 확인하기 어렵습니다.'
     ],
-    notion:'./guide.html?client=1#press'
+    notion:'./guide.html?item=press&client=1#press'
   },
   {
     id:'delete', cat:'etc', name:'비방글 삭제', price:'150,000원~',
@@ -2157,10 +2183,10 @@ const PRODUCTS = [
     ],
     notion:''
   },
-  {"id": "up_convert", "cat": "nc", "name": "2단계 전환형 카페바이럴", "price": "250,000원~", "tagline": "처음엔 일상 글, 7~14일 뒤 추천·검색형 글", "lead": "고등급 카페에 일상 글로 먼저 올려 반응을 쌓고, 7~14일 뒤 추천·검색형 원고로 고쳐 네이버 검색 노출을 노리는 두 단계 방식입니다.", "meta": ["최소 10건", "7~14일 뒤 수정", "24시간 A/S 1회"], "summary": "1단계는 제품 이야기 없이 고민·질문 글로 올립니다. 댓글과 공감이 쌓일 때까지 둡니다. 7~14일 뒤 제목과 본문을 추천·검색형으로 수정하고 키워드를 넣습니다. 수정한 글에는 광고 표시도 함께 넣습니다.", "priceNote": "VAT 별도.", "tables": [{"title": "단가", "head": ["수량", "댓글 1 + 대댓글 1", "댓글 2 + 대댓글 2"], "rows": [["10건", "250,000", "270,000"], ["20건", "450,000", "490,000"]]}], "steps": [["1단계 업로드", "일상 질문·고민 글로 먼저 올립니다."], ["7~14일 대기", "댓글과 공감이 쌓이는 동안 기다립니다. 시점은 7일·10일·14일 중에서 잡습니다."], ["2단계 수정", "제목·본문을 추천·검색형 원고로 고치고 키워드를 넣습니다. 광고 표시를 함께 넣습니다."]], "specs": [["최소 수량", "10건"], ["수정 시점", "7~14일 (7일 · 10일 · 14일 중 선택)"], ["A/S", "24시간 안에 삭제되면 1회 무상 A/S"]], "options": [], "refs": [["질문형 실제 글 레퍼런스", "./references.html?tab=cafe&type=질문형&client=1", "레퍼런스"], ["가이드라인 양식", "./guide.html?client=1#cafe", "가이드"]], "guide": "", "refund": [], "warnings": ["카페 정책에 따라 수정한 글이 삭제될 수 있습니다."], "notion": ""},
-  {"id": "up_info", "cat": "nc", "name": "정보공유형 카페바이럴", "price": "300,000원~", "tagline": "후기 톤도 홍보 톤도 뺀 정리 글", "lead": "후기보다 정보 정리 글이 필요한 업종용입니다.", "meta": ["최소 10건", "플레이스 캡처·링크", "24시간 A/S 1회"], "summary": "후기 톤이나 홍보 톤을 빼고, 정보를 정리해서 나누는 말투로 씁니다. 플레이스 캡처와 링크를 함께 넣습니다.", "priceNote": "VAT 별도.", "tables": [{"title": "단가", "head": ["수량", "댓글 1 + 대댓글 1", "댓글 2 + 대댓글 2"], "rows": [["10건", "300,000", "350,000"], ["20건", "550,000", "650,000"]]}], "steps": [["자료 전달", "플레이스 주소와 알리고 싶은 내용을 주세요."], ["원고 작성", "정리·공유 말투로 씁니다."], ["발행", "링크를 정리해 넘깁니다."]], "specs": [["최소 수량", "10건"], ["포함", "플레이스 캡처 · 링크"], ["A/S", "24시간 안에 삭제되면 1회 무상 A/S"]], "options": [], "refs": [["정보형 실제 글 레퍼런스", "./references.html?tab=cafe&type=정보형&client=1", "레퍼런스"], ["가이드라인 양식", "./guide.html?client=1#cafe", "가이드"]], "guide": "", "refund": [], "warnings": ["기본 카페바이럴과 마찬가지로 링크가 있는 글은 삭제될 수 있습니다."], "notion": ""},
-  {"id": "up_sns", "cat": "nc", "name": "SNS 확산형 카페바이럴", "price": "450,000원~", "tagline": "Top N 큐레이션 카드뉴스에 제품 1개를 넣습니다", "lead": "올리브영·다이소 같은 리스트형 카드뉴스 안에 제품을 자연스럽게 넣어 인스타 지면과 카페 정보공유형에 함께 올립니다.", "meta": ["최소 10건", "맞춤 이미지", "인스타 업로드 선택"], "summary": "\"올리브영에서 지금 사야 하는 10종\" 같은 카드뉴스 1세트를 제작합니다. 목록 중 1개가 제품입니다. 같은 세트를 인스타와 카페 정보공유형 글에 올립니다. 두 곳 모두 광고 표시를 넣습니다.", "priceNote": "VAT 별도. 3번·4번은 고르신 인스타 페이지 금액이 더해집니다.", "tables": [{"title": "세트 구성", "head": ["세트", "구성", "10건"], "rows": [["1번 · 디럭스", "댓글 1 + 대댓글 1", "450,000"], ["2번 · 프리미엄", "댓글 2 + 대댓글 2", "500,000"], ["3번 · 디럭스 + 인스타", "1번 + 인스타 업로드", "450,000 + 페이지 금액"], ["4번 · 프리미엄 + 인스타", "2번 + 인스타 업로드", "500,000 + 페이지 금액"]]}], "steps": [["세트 선택", "인스타까지 올릴지 먼저 고릅니다."], ["카드뉴스·원고", "큐레이션 카드뉴스와 카페 정보공유형 원고를 만들어 확인받습니다."], ["발행", "카페에 순서대로 올립니다."]], "specs": [["최소 수량", "10건"], ["A/S", "24시간 안에 삭제되면 1회 무상 A/S"]], "options": [], "refs": [["인스타 페이지 보기", "./sns-products.html?client=1", "안내"], ["가이드라인 양식", "./guide.html?client=1#cafe-sns", "가이드"]], "guide": "", "refund": [], "warnings": ["같은 이미지를 반복해서 올리면 삭제될 가능성이 커집니다."], "notion": ""},
-  {"id": "up_story", "cat": "nc", "name": "스토리텔링형 카페바이럴", "price": "견적 상담", "tagline": "전후 과정을 그림으로", "lead": "브랜드를 앞세우지 않고, 겪은 이야기처럼 추천합니다.", "meta": ["최소 5건", "기획 1회 수정", "문구 1회 수정"], "summary": "바뀌기 전과 후를 이야기 흐름으로 쓰고 그림체 디자인을 붙입니다. 브랜드를 드러내지 않고 추천하는 방식입니다.", "priceNote": "VAT 별도. 스탠다드·디럭스 중에서 고르고, 카페 바이럴 비용은 따로입니다.", "tables": [{"title": "구성", "head": ["항목", "내용"], "rows": [["디자인", "스탠다드 · 디럭스 중 선택"], ["카페 발행", "카페바이럴 단가 별도"], ["최소 수량", "5건"]]}], "steps": [["기획", "전후 흐름을 잡습니다. 수정 1회."], ["문구·그림", "문구 수정 1회. 그림체는 바꿀 수 없습니다."], ["발행", "카페바이럴로 올립니다."]], "specs": [["최소 수량", "5건"], ["수정", "기획 1회 · 문구 1회"], ["불가", "그림체 수정"]], "options": [], "refs": [["카페 레퍼런스", "./references.html?tab=cafe&client=1", "레퍼런스"], ["가이드라인 양식", "./guide.html?client=1#cafe", "가이드"]], "guide": "", "refund": [], "warnings": ["그림체는 시작 전에 예시로 확인해 주세요."], "notion": ""},
+  {"id": "up_convert", "cat": "nc", "name": "2단계 전환형 카페바이럴", "price": "250,000원~", "tagline": "처음엔 일상 글, 7~14일 뒤 추천·검색형 글", "lead": "고등급 카페에 일상 글로 먼저 올려 반응을 쌓고, 7~14일 뒤 추천·검색형 원고로 고쳐 네이버 검색 노출을 노리는 두 단계 방식입니다.", "meta": ["최소 10건", "7~14일 뒤 수정", "24시간 A/S 1회"], "summary": "1단계는 제품 이야기 없이 고민·질문 글로 올립니다. 댓글과 공감이 쌓일 때까지 둡니다. 7~14일 뒤 제목과 본문을 추천·검색형으로 수정하고 키워드를 넣습니다. 수정한 글에는 광고 표시도 함께 넣습니다.", "priceNote": "VAT 별도.", "tables": [{"title": "단가", "head": ["수량", "댓글 1 + 대댓글 1", "댓글 2 + 대댓글 2"], "rows": [["10건", "250,000", "270,000"], ["20건", "450,000", "490,000"]]}], "steps": [["1단계 업로드", "일상 질문·고민 글로 먼저 올립니다."], ["7~14일 대기", "댓글과 공감이 쌓이는 동안 기다립니다. 시점은 7일·10일·14일 중에서 잡습니다."], ["2단계 수정", "제목·본문을 추천·검색형 원고로 고치고 키워드를 넣습니다. 광고 표시를 함께 넣습니다."]], "specs": [["최소 수량", "10건"], ["수정 시점", "7~14일 (7일 · 10일 · 14일 중 선택)"], ["A/S", "24시간 안에 삭제되면 1회 무상 A/S"]], "options": [], "refs": [["질문형 실제 글 레퍼런스", "./references.html?tab=cafe&type=질문형&client=1", "레퍼런스"], ["가이드라인 양식", "./guide.html?item=cafe&client=1#cafe", "가이드"]], "guide": "", "refund": [], "warnings": ["카페 정책에 따라 수정한 글이 삭제될 수 있습니다."], "notion": ""},
+  {"id": "up_info", "cat": "nc", "name": "정보공유형 카페바이럴", "price": "300,000원~", "tagline": "후기 톤도 홍보 톤도 뺀 정리 글", "lead": "후기보다 정보 정리 글이 필요한 업종용입니다.", "meta": ["최소 10건", "플레이스 캡처·링크", "24시간 A/S 1회"], "summary": "후기 톤이나 홍보 톤을 빼고, 정보를 정리해서 나누는 말투로 씁니다. 플레이스 캡처와 링크를 함께 넣습니다.", "priceNote": "VAT 별도.", "tables": [{"title": "단가", "head": ["수량", "댓글 1 + 대댓글 1", "댓글 2 + 대댓글 2"], "rows": [["10건", "300,000", "350,000"], ["20건", "550,000", "650,000"]]}], "steps": [["자료 전달", "플레이스 주소와 알리고 싶은 내용을 주세요."], ["원고 작성", "정리·공유 말투로 씁니다."], ["발행", "링크를 정리해 넘깁니다."]], "specs": [["최소 수량", "10건"], ["포함", "플레이스 캡처 · 링크"], ["A/S", "24시간 안에 삭제되면 1회 무상 A/S"]], "options": [], "refs": [["정보형 실제 글 레퍼런스", "./references.html?tab=cafe&type=정보형&client=1", "레퍼런스"], ["가이드라인 양식", "./guide.html?item=cafe&client=1#cafe", "가이드"]], "guide": "", "refund": [], "warnings": ["기본 카페바이럴과 마찬가지로 링크가 있는 글은 삭제될 수 있습니다."], "notion": ""},
+  {"id": "up_sns", "cat": "nc", "name": "SNS 확산형 카페바이럴", "price": "450,000원~", "tagline": "Top N 큐레이션 카드뉴스에 제품 1개를 넣습니다", "lead": "올리브영·다이소 같은 리스트형 카드뉴스 안에 제품을 자연스럽게 넣어 인스타 지면과 카페 정보공유형에 함께 올립니다.", "meta": ["최소 10건", "맞춤 이미지", "인스타 업로드 선택"], "summary": "\"올리브영에서 지금 사야 하는 10종\" 같은 카드뉴스 1세트를 제작합니다. 목록 중 1개가 제품입니다. 같은 세트를 인스타와 카페 정보공유형 글에 올립니다. 두 곳 모두 광고 표시를 넣습니다.", "priceNote": "VAT 별도. 3번·4번은 고르신 인스타 페이지 금액이 더해집니다.", "tables": [{"title": "세트 구성", "head": ["세트", "구성", "10건"], "rows": [["1번 · 디럭스", "댓글 1 + 대댓글 1", "450,000"], ["2번 · 프리미엄", "댓글 2 + 대댓글 2", "500,000"], ["3번 · 디럭스 + 인스타", "1번 + 인스타 업로드", "450,000 + 페이지 금액"], ["4번 · 프리미엄 + 인스타", "2번 + 인스타 업로드", "500,000 + 페이지 금액"]]}], "steps": [["세트 선택", "인스타까지 올릴지 먼저 고릅니다."], ["카드뉴스·원고", "큐레이션 카드뉴스와 카페 정보공유형 원고를 만들어 확인받습니다."], ["발행", "카페에 순서대로 올립니다."]], "specs": [["최소 수량", "10건"], ["A/S", "24시간 안에 삭제되면 1회 무상 A/S"]], "options": [], "refs": [["인스타 페이지 보기", "./sns-products.html?client=1", "안내"], ["가이드라인 양식", "./guide.html?item=cafe-sns&client=1#cafe-sns", "가이드"]], "guide": "", "refund": [], "warnings": ["같은 이미지를 반복해서 올리면 삭제될 가능성이 커집니다."], "notion": ""},
+  {"id": "up_story", "cat": "nc", "name": "스토리텔링형 카페바이럴", "price": "견적 상담", "tagline": "전후 과정을 그림으로", "lead": "브랜드를 앞세우지 않고, 겪은 이야기처럼 추천합니다.", "meta": ["최소 5건", "기획 1회 수정", "문구 1회 수정"], "summary": "바뀌기 전과 후를 이야기 흐름으로 쓰고 그림체 디자인을 붙입니다. 브랜드를 드러내지 않고 추천하는 방식입니다.", "priceNote": "VAT 별도. 스탠다드·디럭스 중에서 고르고, 카페 바이럴 비용은 따로입니다.", "tables": [{"title": "구성", "head": ["항목", "내용"], "rows": [["디자인", "스탠다드 · 디럭스 중 선택"], ["카페 발행", "카페바이럴 단가 별도"], ["최소 수량", "5건"]]}], "steps": [["기획", "전후 흐름을 잡습니다. 수정 1회."], ["문구·그림", "문구 수정 1회. 그림체는 바꿀 수 없습니다."], ["발행", "카페바이럴로 올립니다."]], "specs": [["최소 수량", "5건"], ["수정", "기획 1회 · 문구 1회"], ["불가", "그림체 수정"]], "options": [], "refs": [["카페 레퍼런스", "./references.html?tab=cafe&client=1", "레퍼런스"], ["가이드라인 양식", "./guide.html?item=cafe&client=1#cafe", "가이드"]], "guide": "", "refund": [], "warnings": ["그림체는 시작 전에 예시로 확인해 주세요."], "notion": ""},
   {"id": "up_bulk", "cat": "nc", "name": "막배포형", "price": "100,000원~", "tagline": "댓글 없이, 안내 글만", "lead": "댓글 반응 없이 안내만 필요하실 때 쓰는 상품입니다.", "meta": ["최소 10건", "링크 삽입 가능", "A/S 없음"], "summary": "안내성 글만 올립니다. 댓글은 달지 않고, 링크는 넣을 수 있습니다. 원고는 보내 주셔야 합니다.", "priceNote": "VAT 별도. 건당 10,000원.", "tables": [{"title": "단가", "head": ["항목", "금액"], "rows": [["기본 (원고 제공 시)", "건당 10,000 (10건 100,000)"], ["이미지 캡처 대행", "+5,000 / 건"], ["18:00 이후 발행", "+10,000 / 건"]]}], "steps": [["원고·링크 전달", "올릴 글을 보내 주세요."], ["발행", "순서대로 올립니다."]], "specs": [["최소 수량", "10건"], ["댓글", "없음"], ["A/S", "불가"]], "options": [], "refs": [], "guide": "", "refund": [], "warnings": ["삭제돼도 다시 올려 드리지 않습니다."], "notion": ""},
   {"id": "sub", "cat": "nc", "name": "월 구독 관리 (고품질)", "price": "월 2,000,000원~", "tagline": "월 단위 관리형", "lead": "매달 진행하시는 업체에 관리 혜택이 붙어요.", "meta": ["월 200만원 이상", "최소 2개월", "월 선결제"], "summary": "월 200만원 이상 진행하시고 월 선결제로 2개월 이상 함께하실 때 적용됩니다.", "priceNote": "VAT 별도.", "tables": [{"title": "구독 혜택", "head": ["혜택", "내용"], "rows": [["A/S", "2회"], ["보고서", "노션형 월간 보고서"], ["쪽지·대댓글", "24시간 이후에도 제한 없이"], ["상담", "전용 상담 우선 배정"], ["추가 제공 (택 1)", "카페 핫딜 5건 또는 바이럴 5건"], ["리포트", "경쟁사 활동 · 키워드"]]}], "steps": [["상담", "월 예산과 목표를 정합니다."], ["월 선결제", "최소 2개월입니다."], ["진행·보고", "달마다 노션 보고서로 보내요."]], "specs": [["조건", "월 200만원 이상 · 월 선결제 · 최소 2개월"]], "options": [], "refs": [["혜택표 보기", "./guide.html?client=1#subscribe", "가이드"]], "guide": "", "refund": [], "warnings": ["혜택은 조건을 채운 달에 적용됩니다."], "notion": ""},
   {"id": "receipt", "cat": "nc", "name": "네이버 영수증&방문자 리뷰", "price": "5,000원~", "tagline": "플레이스 리뷰 채우기", "lead": "네이버 플레이스에 영수증·방문자 리뷰를 쌓는 상품입니다.", "meta": ["원고 포함·미포함", "1건부터", "수량 할인"], "summary": "영수증 리뷰와 방문자 리뷰를 진행합니다. 원고를 주시면 미포함 단가, 저희가 쓰면 포함 단가입니다.", "priceNote": "VAT 별도.", "tables": [{"title": "단가", "head": ["수량", "원고 미포함", "원고 포함"], "rows": [["1건", "5,000", "7,000"], ["10건", "45,000", "65,000"], ["30건", "120,000", "180,000"], ["50건", "200,000", "255,000"]]}], "steps": [["정보 전달", "플레이스 주소와 진행 수량을 주세요."], ["원고 확인", "원고 포함이면 먼저 확인받습니다."], ["진행", "나눠서 올립니다."]], "specs": [["수량", "1 · 10 · 30 · 50건"]], "options": [], "refs": [], "guide": "", "refund": [], "warnings": ["플랫폼 정책에 따라 리뷰가 가려지거나 제재를 받을 수 있습니다. 진행 전에 업종과 상황을 확인합니다."], "notion": ""}
@@ -2432,11 +2458,12 @@ const CAFE_TYPES = [
   ['up_bulk','막배포형','댓글 없이 안내 글만 올립니다.','10건 10만원']
 ];
 function variantsHTML(){
-  return '<div class="mc-variants" id="viral-upgrade">'
-    + '<div class="mcv-head"><span class="mcv-tag">카페 바이럴 하위 옵션</span><h3>카페 바이럴 진행 유형 5가지</h3><p>같은 카페 바이럴을 올리는 방식별로 나눴습니다. 눌러서 단가와 조건 확인.</p></div>'
-    + '<div class="upg-grid">' + CAFE_TYPES.map(t =>
-        '<button type="button" class="upg-item" data-open="' + t[0] + '"><b>' + esc(t[1]) + '</b><span>' + esc(t[2]) + '</span><em>' + esc(t[3]) + ' <i>자세히 ↗</i></em></button>').join('')
-    + '</div></div>';
+  return '<details class="mc-variants" id="viral-upgrade">'
+    + '<summary><span class="mcv-tag">카페 바이럴 하위 옵션</span><b>카페 바이럴 진행 유형 5가지</b><i aria-hidden="true">▾</i></summary>'
+    + '<p class="mcv-p">같은 카페 바이럴을 올리는 방식별로 나눴습니다. 눌러서 단가와 조건 확인.</p>'
+    + '<div class="upg-list">' + CAFE_TYPES.map(t =>
+        '<button type="button" class="upg-row" data-open="' + t[0] + '"><b>' + esc(t[1]) + '</b><span>' + esc(t[2]) + '</span><em>' + esc(t[3]) + '</em><i>자세히 ↗</i></button>').join('')
+    + '</div></details>';
 }
 $('#mainCards').innerHTML = MAIN_CARDS.map(c => mcHTML(c) + (c.id === 'cafe' ? variantsHTML() : '')).join('');
 
@@ -2986,8 +3013,8 @@ onScroll();
   });
 })();
 </script>
-<script src="./assets/cta.js?v=5" defer></script>
-<script src="./assets/precision.js?v=8" defer></script>
+<script src="./assets/cta.js?v=6" defer></script>
+<script src="./assets/precision.js?v=9" defer></script>
 <script>
 /* `예시 보기` 버튼은 바로 이동하지 않고 작성 예시를 먼저 펼친다 */
 (function(){

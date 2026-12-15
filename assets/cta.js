@@ -56,7 +56,7 @@
     box.classList.add('mdrop-src');
     var items = [], head = 0;
     function sync() {
-      items = [].slice.call(box.querySelectorAll('button, a'));
+      items = [].slice.call(box.querySelectorAll('button, a')).filter(function (it) { return getComputedStyle(it).display !== 'none'; });
       var on = -1;
       items.forEach(function (it, i) {
         if (it.classList.contains('on') || it.classList.contains('active') || it.getAttribute('aria-selected') === 'true' || it.getAttribute('aria-pressed') === 'true') on = i;
@@ -186,7 +186,21 @@
 
 /* 제안서 모바일(768px 이하) 하단 고정 퀵 바: 카톡 상담 · 전체 단가표. 유형별로 도착 링크를 바꾼다. */
 (function () {
-  if (!/proposal/.test(location.pathname)) return;
+  var isProp = /proposal/.test(location.pathname);
+  if (!isProp && document.querySelector('.mob-cta')) return;   // products·sns-products·references 는 자체 하단 바가 있다
+  if (!isProp) {
+    /* 그 밖의 모든 페이지: 제안서와 같은 하단 바 (전화 상담 · 카톡 상담 · 신청) — 모바일 768px 이하에서 늘 보인다 */
+    var gf = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
+    var gb = document.createElement('nav');
+    gb.className = 'spquick';
+    gb.setAttribute('aria-label', '빠른 문의');
+    var gk = gf === 'sns-products' ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';
+    gb.innerHTML = '<a class="t" href="tel:18009014">전화 상담</a><a class="k" href="' + gk + '" target="_blank" rel="noopener">카톡 상담</a>' +
+      '<a class="p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 기획안 받기</a>';
+    document.body.appendChild(gb);
+    document.body.classList.add('has-spquick');
+    return;
+  }
   var bar = document.createElement('nav');
   bar.className = 'spquick';
   bar.setAttribute('aria-label', '빠른 문의');

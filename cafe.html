@@ -74,7 +74,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
   html, body {
     margin: 0; padding: 0; background: var(--bg); color: var(--ink);
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-    line-height: 1.45; overflow-x: hidden;
+    line-height: 1.45; overflow-x: clip;
   }
   .wrap { max-width: 100%; margin: 0 auto; padding: 12px 14px calc(120px + env(safe-area-inset-bottom)); }
 
@@ -503,12 +503,28 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
   .sel-items .rm:hover { background: var(--accent); color: #fff; }
   body.has-sel .wrap { padding-bottom: calc(var(--selh, 190px) + 20px); }
   body.has-sel .toast { bottom: calc(var(--selh, 190px) + 12px); }
+  body.has-sel .spquick { display: none !important; }
 
   /* 표는 항상 100% 너비 (우측 사이드바 없음) */
   .main-layout { display: block; width: 100%; }
   .table-panel { width: 100%; }
   .wrap { max-width: 100%; }
 
+  .rec-panel { display: none; }
+  @media (min-width: 1024px) {
+    .main-layout.has-rec { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 22px; align-items: start; }
+    .main-layout.has-rec .rec-panel { display: block; position: sticky; top: 64px; max-height: calc(100vh - 84px); overflow: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card, #fff); padding: 14px 14px 8px; }
+    .rp-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 6px; }
+    .rp-h b { font-size: 15px; letter-spacing: -.03em; }
+    .rp-h span { font-size: 12px; color: var(--ink-3); font-weight: 700; }
+    .rp-s { margin: 0 0 8px; font-size: 11.5px; line-height: 1.5; color: var(--ink-3); }
+    .rp-l { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .rp-l li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto 26px; align-items: center; gap: 8px; min-height: 40px; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+    .rp-l li.picked { background: var(--accent-soft); }
+    .rp-l .rn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+    .rp-l .rm { font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    .rp-l .rl { text-align: center; color: var(--ink-2); text-decoration: none; }
+  }
   .cat-hint { max-width: 1400px; margin: 0 auto; padding: 0 16px 8px; font-size: 11.5px; color: var(--ink-2); word-break: keep-all; }
   .pc-table th.th-name, .pc-table .td-name { max-width: 250px; }
   .pc-table .td-name { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.35; }
@@ -620,7 +636,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
 </style>
 <link rel="stylesheet" href="./assets/site.css?v=2">
 <link rel="stylesheet" href="./assets/editorial.css">
-<link rel="stylesheet" href="./assets/precision.css?v=1">
+<link rel="stylesheet" href="./assets/precision.css?v=2">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <style>.hero{background:#0B0B0B}.hero::after{display:none}
 /* 모바일: 첫 카페가 바로 보이도록 상단을 한 줄씩으로 */
@@ -795,8 +811,15 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
   </div>
 
   <div class="main-layout">
-    <div id="listBody"></div>
-    <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button"></button></div>
+    <div class="list-col">
+      <div id="listBody"></div>
+      <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button"></button></div>
+    </div>
+    <aside class="rec-panel" id="recPanel" aria-label="자주 쓰는 카페 바로가기" hidden>
+      <div class="rp-h"><b>⭐ 자주 쓰는 카페</b><span id="recPanelN"></span></div>
+      <p class="rp-s">발행 이력이 쌓인 카페입니다. 체크하면 왼쪽 표와 같이 선택됩니다.</p>
+      <ul class="rp-l" id="recPanelList"></ul>
+    </aside>
   </div>
 
   <footer class="site-foot">
@@ -1098,6 +1121,26 @@ function applyData(d, rec) {
   renderSel();
 }
 
+function buildRecPanel() {
+  const ml = document.querySelector('.main-layout'), ul = document.getElementById('recPanelList');
+  if (!ml || !ul || !D.data) return;
+  const list = D.data.cafes.filter(c => REC_SET.has(c)).sort((a, b) => (b[6] || 0) - (a[6] || 0));
+  ml.classList.toggle('has-rec', list.length > 0);
+  document.getElementById('recPanel').hidden = !list.length;
+  document.getElementById('recPanelN').textContent = list.length.toLocaleString('ko-KR') + '곳';
+  ul.innerHTML = '';
+  list.forEach(c => {
+    const idx = IDX.get(c);
+    const li = document.createElement('li');
+    li.setAttribute('data-row', String(idx));
+    if (SEL.rows.indexOf(idx) >= 0) li.className = 'picked';
+    li.innerHTML = chkHtml(idx) + '<span class="rn"></span><span class="rm">' + compact(c[6]) + '</span><a class="rl" target="_blank" rel="noopener" aria-label="카페 열기">↗</a>';
+    li.querySelector('.rn').textContent = c[0];
+    li.querySelector('.rn').title = c[0];
+    li.querySelector('.rl').href = c[1];
+    ul.appendChild(li);
+  });
+}
 function buildCatTabs() {
   const d = D.data;
   const wrap = document.getElementById('catTabs');
@@ -1119,6 +1162,7 @@ function buildCatTabs() {
   tabs.push('<button class="cattab hot' + (D.special === 'hot' ? ' active' : '') + '" data-kind="hot" type="button">핫딜 게시판 <small>' + hotN.toLocaleString('ko-KR') + '</small></button>');
   if (recN) tabs.push('<button class="cattab rec-tab' + (D.special === 'rec' ? ' active' : '') + '" data-kind="rec" type="button">⭐ 자주 쓰는 카페 <small>' + recN.toLocaleString('ko-KR') + '</small></button>');
   wrap.innerHTML = tabs.join('');
+  buildRecPanel();
   const hint = document.getElementById('catHint');
   if (hint) hint.textContent = '업종 숫자는 전체 ' + d.cafes.length.toLocaleString('ko-KR') + '곳 기준입니다';
   wrap.querySelectorAll('.cattab').forEach(b => {
@@ -1327,7 +1371,10 @@ function renderList() {
     if (!byCat.has(k)) byCat.set(k, []);
     byCat.get(k).push(c);
   });
-  Array.from(byCat.keys()).sort((a, b) => a - b).forEach(k => {
+  if (D.cat === -1 && !D.special) {
+    /* 전체 탭: 업종 묶음 없이 통합 표 하나로 (정렬은 위 선택 그대로) */
+    groups.push({ rec: false, title: '전체 카페', cat: -1, list: rows, note: '업종은 표의 업종 열에서 확인하세요' });
+  } else Array.from(byCat.keys()).sort((a, b) => a - b).forEach(k => {
     groups.push({ rec: false, title: d.c1s[k] || '기타', cat: k, list: byCat.get(k), note: D.special ? SPECIAL_LABEL[D.special] : '' });
   });
 
@@ -1680,6 +1727,7 @@ function bind() {
     toggleSel(Number(cb.dataset.i), cb.checked);
   };
   document.getElementById('listBody').addEventListener('change', onChk);
+  document.getElementById('recPanelList').addEventListener('change', onChk);
   document.getElementById('selItems').addEventListener('click', (e) => {
     const st = e.target.closest('button[data-st]');
     if (st) { stepCafe(Number(st.dataset.i), Number(st.dataset.st)); return; }
@@ -1829,8 +1877,8 @@ document.getElementById('csvBtn').addEventListener('click', function () {
   window.spCsv('강한사람들_카페리스트', ['업종', '카페명', '2차', '지역', '회원수', '랭킹', '등급', '게시 조건', '추천', '링크'], rows);
 });
 </script>
-<script src="./assets/cta.js?v=4" defer></script>
-<script src="./assets/precision.js?v=8" defer></script>
+<script src="./assets/cta.js?v=6" defer></script>
+<script src="./assets/precision.js?v=9" defer></script>
 <script src="./assets/grades.js"></script>
 <script>[].forEach.call(document.querySelectorAll('[data-gsample]'),function(b){b.innerHTML=gradeSampleHTML(b.dataset.gsample);});</script>
 </body>

@@ -4,18 +4,6 @@
    "label": "🏥 병의원",
    "rows": [
     {
-     "n": "고덕퍼스트치과",
-     "k": "치과",
-     "t": "후기형",
-     "u": "https://cafe.naver.com/15668981/4629418"
-    },
-    {
-     "n": "서울니어치과",
-     "k": "치과",
-     "t": "질문형",
-     "u": "https://cafe.naver.com/cafebeautyup/153448"
-    },
-    {
      "n": "광명리더스치과",
      "k": "치과",
      "t": "질문형",
@@ -31,7 +19,8 @@
      "n": "서울열린치과",
      "k": "치과",
      "t": "질문형",
-     "u": "https://cafe.naver.com/starkart/2599908"
+     "u": "https://cafe.naver.com/starkart/2599908",
+     "m": "조회 253 · 댓글 10"
     },
     {
      "n": "연세구치과",
@@ -43,7 +32,8 @@
      "n": "노블 성형외과",
      "k": "피부·성형",
      "t": "질문형",
-     "u": "https://cafe.naver.com/lovesiheunggunja/448930"
+     "u": "https://cafe.naver.com/lovesiheunggunja/448930",
+     "m": "조회 832 · 댓글 15"
     },
     {
      "n": "닥터쁘띠의원",
@@ -73,7 +63,8 @@
      "n": "청주탑병원",
      "k": "정형외과",
      "t": "질문형",
-     "u": "https://cafe.naver.com/cjcjmom/3467189"
+     "u": "https://cafe.naver.com/cjcjmom/3467189",
+     "m": "조회 1,955 · 댓글 5"
     },
     {
      "n": "위라이브병원",
@@ -112,12 +103,6 @@
      "u": "https://cafe.naver.com/tpmom/1251037"
     },
     {
-     "n": "광안자모",
-     "k": "여성병원",
-     "t": "질문형",
-     "u": "https://cafe.naver.com/fox5282/4705070"
-    },
-    {
      "n": "천우약국",
      "k": "약국",
      "t": "정보형",
@@ -151,7 +136,8 @@
      "n": "명성요양병원",
      "k": "요양병원",
      "t": "질문형",
-     "u": "https://cafe.naver.com/richman1001/443159"
+     "u": "https://cafe.naver.com/richman1001/443159",
+     "m": "조회 549 · 댓글 15"
     }
    ]
   },
@@ -225,12 +211,6 @@
      "u": "https://cafe.naver.com/joshuasky/39809"
     },
     {
-     "n": "진율담",
-     "k": "",
-     "t": "후기형",
-     "u": "https://cafe.naver.com/shopjirmsin/10863325"
-    },
-    {
      "n": "노궁하초",
      "k": "",
      "t": "후기형",
@@ -270,7 +250,8 @@
      "n": "엘포비 키즈",
      "k": "",
      "t": "질문형",
-     "u": "https://cafe.naver.com/townmoim/530857"
+     "u": "https://cafe.naver.com/townmoim/530857",
+     "m": "조회 586 · 댓글 10"
     },
     {
      "n": "노즈업",
@@ -341,7 +322,8 @@
      "n": "모아림",
      "k": "",
      "t": "답례품 · 후기형",
-     "u": "https://cafe.naver.com/directwedding/7803569"
+     "u": "https://cafe.naver.com/directwedding/7803569",
+     "m": "조회 589 · 댓글 26"
     },
     {
      "n": "담은가게",
@@ -388,25 +370,29 @@
      "n": "베베쿡",
      "k": "",
      "t": "이유식 · 질문형",
-     "u": "https://cafe.naver.com/kyungmammo/6498918"
+     "u": "https://cafe.naver.com/kyungmammo/6498918",
+     "m": "조회 394 · 댓글 11"
     },
     {
      "n": "달용이챌린지카프",
      "k": "",
      "t": "놀이동산 · 질문형",
-     "u": "https://cafe.naver.com/dgmom365/7179054"
+     "u": "https://cafe.naver.com/dgmom365/7179054",
+     "m": "조회 1,265 · 댓글 13"
     },
     {
      "n": "멕시코시",
      "k": "",
      "t": "육아 카시트 · 질문형",
-     "u": "https://cafe.naver.com/esyori/2753007"
+     "u": "https://cafe.naver.com/esyori/2753007",
+     "m": "조회 318 · 댓글 14"
     },
     {
      "n": "챔푸",
      "k": "",
      "t": "약품 · 후기형",
-     "u": "https://cafe.naver.com/wowlze/128791"
+     "u": "https://cafe.naver.com/wowlze/128791",
+     "m": "조회 4,190"
     },
     {
      "n": "메르베르",
@@ -424,7 +410,8 @@
      "n": "비바3D",
      "k": "",
      "t": "교정헬멧 · 후기형",
-     "u": "https://cafe.naver.com/esyori/2720181"
+     "u": "https://cafe.naver.com/esyori/2720181",
+     "m": "조회 257 · 댓글 10"
     },
     {
      "n": "이도문구",
@@ -483,19 +470,15 @@
      "n": "나이몰리",
      "k": "",
      "t": "탄소매트 · 후기형",
-     "u": "https://cafe.naver.com/campingfirst/3242252"
+     "u": "https://cafe.naver.com/campingfirst/3242252",
+     "m": "조회 1,413"
     },
     {
      "n": "인더마켓 온누리몰",
      "k": "",
      "t": "상생페이백 · 후기형",
-     "u": "https://cafe.naver.com/cafe1535/1685404"
-    },
-    {
-     "n": "써모스",
-     "k": "",
-     "t": "프라이팬 · 후기형",
-     "u": "https://cafe.naver.com/15668981/4555535"
+     "u": "https://cafe.naver.com/cafe1535/1685404",
+     "m": "조회 1,002 · 댓글 8"
     },
     {
      "n": "얼풍기",
@@ -513,19 +496,22 @@
      "n": "칸토",
      "k": "",
      "t": "섬유유연제 · 후기형",
-     "u": "https://cafe.naver.com/busanmam/673627"
+     "u": "https://cafe.naver.com/busanmam/673627",
+     "m": "조회 410 · 댓글 10"
     },
     {
      "n": "살림백서",
      "k": "",
      "t": "디퓨저 · 후기형",
-     "u": "https://cafe.naver.com/ionemom/705197"
+     "u": "https://cafe.naver.com/ionemom/705197",
+     "m": "조회 369 · 댓글 11"
     },
     {
      "n": "아우케",
      "k": "",
      "t": "택배박스홀더 · 후기형",
-     "u": "https://cafe.naver.com/overseer/1398371"
+     "u": "https://cafe.naver.com/overseer/1398371",
+     "m": "조회 4,186 · 댓글 44"
     },
     {
      "n": "라덴스",
@@ -538,12 +524,6 @@
      "k": "",
      "t": "샴푸 · 후기형",
      "u": "https://cafe.naver.com/juliett00/1465172"
-    },
-    {
-     "n": "슬립퍼",
-     "k": "",
-     "t": "매트리스 · 후기형",
-     "u": "https://cafe.naver.com/directwedding/8244777"
     },
     {
      "n": "에어로",
@@ -592,12 +572,6 @@
      "k": "",
      "t": "가습기 · 후기형",
      "u": "https://cafe.naver.com/appletreecafe/5399366"
-    },
-    {
-     "n": "새사래",
-     "k": "",
-     "t": "연고 밴드 · 질문형",
-     "u": "https://cafe.naver.com/wphonew/573266"
     },
     {
      "n": "해밀턴비치",
@@ -686,19 +660,22 @@
      "n": "프랭크",
      "k": "",
      "t": "햄버거 · 후기형",
-     "u": "https://cafe.naver.com/1msanbu/3163116"
+     "u": "https://cafe.naver.com/1msanbu/3163116",
+     "m": "조회 1,006"
     },
     {
      "n": "빵백화점",
      "k": "",
      "t": "카페 · 후기형",
-     "u": "https://cafe.naver.com/directwedding/7532745"
+     "u": "https://cafe.naver.com/directwedding/7532745",
+     "m": "조회 1,575 · 댓글 21"
     },
     {
      "n": "고옥희",
      "k": "",
      "t": "식당 · 후기형",
-     "u": "https://cafe.naver.com/appletreecafe/5401620"
+     "u": "https://cafe.naver.com/appletreecafe/5401620",
+     "m": "조회 272 · 댓글 10"
     },
     {
      "n": "미담향",
@@ -710,7 +687,8 @@
      "n": "디저트 39",
      "k": "",
      "t": "디저트 · 후기형",
-     "u": "https://cafe.naver.com/directwedding/7992111"
+     "u": "https://cafe.naver.com/directwedding/7992111",
+     "m": "조회 6,913 · 댓글 47"
     },
     {
      "n": "빅토리아베이커리",
@@ -722,7 +700,8 @@
      "n": "디저트39",
      "k": "",
      "t": "후레쉬베리 케이크 · 후기형",
-     "u": "https://cafe.naver.com/cosmania/38274257"
+     "u": "https://cafe.naver.com/cosmania/38274257",
+     "m": "조회 1,609"
     },
     {
      "n": "트리플에이치커피",
@@ -770,19 +749,14 @@
      "n": "부산댁일광점",
      "k": "",
      "t": "고깃집 · 후기형",
-     "u": "https://cafe.naver.com/joshuasky/39731"
+     "u": "https://cafe.naver.com/joshuasky/39731",
+     "m": "조회 3,252 · 댓글 8"
     },
     {
      "n": "까사부사노",
      "k": "",
      "t": "카페 · 후기형",
      "u": "https://cafe.naver.com/busanzumma/464955"
-    },
-    {
-     "n": "바베큐 팩토리",
-     "k": "",
-     "t": "한식당 · 후기형",
-     "u": "https://cafe.naver.com/happyibook/5471626"
     },
     {
      "n": "공룡쭈꾸미",
@@ -812,7 +786,8 @@
      "n": "쿠우쿠우",
      "k": "",
      "t": "뷔페 · 질문형",
-     "u": "https://cafe.naver.com/homaesilville/903781"
+     "u": "https://cafe.naver.com/homaesilville/903781",
+     "m": "조회 1,123"
     },
     {
      "n": "북새통",
@@ -835,7 +810,8 @@
      "n": "널담",
      "k": "",
      "t": "널담식빵 · 후기형",
-     "u": "https://cafe.naver.com/busanmam/680381"
+     "u": "https://cafe.naver.com/busanmam/680381",
+     "m": "조회 5,285"
     },
     {
      "n": "히밥 돈까스",
@@ -865,19 +841,22 @@
      "n": "부산댁 일광점",
      "k": "",
      "t": "식당 · 후기형",
-     "u": "https://cafe.naver.com/igmom/205922"
+     "u": "https://cafe.naver.com/igmom/205922",
+     "m": "조회 1,187"
     },
     {
      "n": "차전자피",
      "k": "",
      "t": "쉐이크 · 후기형",
-     "u": "https://cafe.naver.com/cosmania/38127460"
+     "u": "https://cafe.naver.com/cosmania/38127460",
+     "m": "조회 1,004"
     },
     {
      "n": "세이브존",
      "k": "",
      "t": "할인 행사 · 후기형",
-     "u": "https://cafe.naver.com/gongganforum/245504"
+     "u": "https://cafe.naver.com/gongganforum/245504",
+     "m": "조회 401 · 댓글 10"
     },
     {
      "n": "백설",
@@ -895,19 +874,22 @@
      "n": "아리향",
      "k": "",
      "t": "밀키트 · 질문형",
-     "u": "https://cafe.naver.com/joycamping/923921"
+     "u": "https://cafe.naver.com/joycamping/923921",
+     "m": "조회 550 · 댓글 10"
     },
     {
      "n": "애담정",
      "k": "",
      "t": "간장게장 · 질문형",
-     "u": "https://cafe.naver.com/esyori/2712518"
+     "u": "https://cafe.naver.com/esyori/2712518",
+     "m": "조회 253 · 댓글 12"
     },
     {
      "n": "시하네 곰탕",
      "k": "",
      "t": "밀키트 · 질문형",
-     "u": "https://cafe.naver.com/campingfirst/3262164"
+     "u": "https://cafe.naver.com/campingfirst/3262164",
+     "m": "조회 1,456 · 댓글 37"
     },
     {
      "n": "울릉원",
@@ -948,31 +930,36 @@
      "n": "시슬리",
      "k": "",
      "t": "롱패딩 · 질문형",
-     "u": "https://cafe.naver.com/parisienlook/5545519"
+     "u": "https://cafe.naver.com/parisienlook/5545519",
+     "m": "조회 2,930 · 댓글 4"
     },
     {
      "n": "리즈로즈",
      "k": "",
      "t": "거들 · 질문형",
-     "u": "https://cafe.naver.com/makemywedding/584218"
+     "u": "https://cafe.naver.com/makemywedding/584218",
+     "m": "조회 710 · 댓글 15"
     },
     {
      "n": "듀베티카",
      "k": "",
      "t": "패딩 · 질문형",
-     "u": "https://cafe.naver.com/ofad/3300207"
+     "u": "https://cafe.naver.com/ofad/3300207",
+     "m": "조회 1,517 · 댓글 24"
     },
     {
      "n": "베네통",
      "k": "",
      "t": "블프 · 정보형",
-     "u": "https://cafe.naver.com/shopjirmsin/10795178"
+     "u": "https://cafe.naver.com/shopjirmsin/10795178",
+     "m": "조회 2,294 · 댓글 4"
     },
     {
      "n": "jins안경",
      "k": "",
      "t": "안경점 · 질문형",
-     "u": "https://cafe.naver.com/casuallydressed/860324"
+     "u": "https://cafe.naver.com/casuallydressed/860324",
+     "m": "조회 3,088 · 댓글 7"
     },
     {
      "n": "ABC마트",
@@ -984,7 +971,8 @@
      "n": "백투백",
      "k": "",
      "t": "가방 리폼 · 후기형",
-     "u": "https://cafe.naver.com/lnf/386111"
+     "u": "https://cafe.naver.com/lnf/386111",
+     "m": "조회 1,915 · 댓글 10"
     },
     {
      "n": "베네통",
@@ -1031,13 +1019,15 @@
      "n": "노일리",
      "k": "",
      "t": "클렌져 · 후기형",
-     "u": "https://cafe.naver.com/mamstudio/278734"
+     "u": "https://cafe.naver.com/mamstudio/278734",
+     "m": "조회 1,526 · 댓글 10"
     },
     {
      "n": "디어달리아",
      "k": "",
      "t": "쿠션 · 후기형",
-     "u": "https://cafe.naver.com/feko/10083934"
+     "u": "https://cafe.naver.com/feko/10083934",
+     "m": "조회 1,268 · 댓글 8"
     },
     {
      "n": "스킨온도",
@@ -1049,19 +1039,22 @@
      "n": "디어달리아",
      "k": "",
      "t": "실키 쿠션 · 질문형",
-     "u": "https://cafe.naver.com/cosmania/38266134"
+     "u": "https://cafe.naver.com/cosmania/38266134",
+     "m": "조회 1,426"
     },
     {
      "n": "티핏",
      "k": "",
      "t": "비비크림 · 질문형",
-     "u": "https://cafe.naver.com/feko/10096900"
+     "u": "https://cafe.naver.com/feko/10096900",
+     "m": "조회 1,081"
     },
     {
      "n": "바디트레인",
      "k": "",
      "t": "EMS · 질문형",
-     "u": "https://cafe.naver.com/7to5/321927"
+     "u": "https://cafe.naver.com/7to5/321927",
+     "m": "조회 1,374 · 댓글 8"
     },
     {
      "n": "맥스클리닉",
@@ -1073,7 +1066,8 @@
      "n": "렌시스",
      "k": "",
      "t": "렌즈 · 질문형",
-     "u": "https://cafe.naver.com/cosmania/38389726"
+     "u": "https://cafe.naver.com/cosmania/38389726",
+     "m": "조회 4,576"
     },
     {
      "n": "이든뷰티",
@@ -1121,7 +1115,8 @@
      "n": "지엘핏",
      "k": "",
      "t": "다이어트 보조제 · 후기형",
-     "u": "https://cafe.naver.com/cantsb/2874700"
+     "u": "https://cafe.naver.com/cantsb/2874700",
+     "m": "조회 325 · 댓글 15"
     },
     {
      "n": "파솝",
@@ -1157,7 +1152,8 @@
      "n": "세로랩스",
      "k": "",
      "t": "수분크림 · 질문형",
-     "u": "https://cafe.naver.com/fox5282/4477703"
+     "u": "https://cafe.naver.com/fox5282/4477703",
+     "m": "조회 362 · 댓글 12"
     },
     {
      "n": "메르베르",
@@ -1240,13 +1236,15 @@
      "n": "디커빈",
      "k": "",
      "t": "캐리어 · 후기형",
-     "u": "https://cafe.naver.com/20daelee/891556"
+     "u": "https://cafe.naver.com/20daelee/891556",
+     "m": "조회 339 · 댓글 28"
     },
     {
      "n": "도깨비",
      "k": "",
      "t": "트래블 카드 · 후기형",
-     "u": "https://cafe.naver.com/loyaltylife/270316"
+     "u": "https://cafe.naver.com/loyaltylife/270316",
+     "m": "조회 1,824 · 댓글 9"
     },
     {
      "n": "호이아나",
@@ -1258,7 +1256,8 @@
      "n": "에어로케이",
      "k": "",
      "t": "에어로위크 · 후기형",
-     "u": "https://cafe.naver.com/loyaltylife/290403"
+     "u": "https://cafe.naver.com/loyaltylife/290403",
+     "m": "조회 2,013"
     },
     {
      "n": "까사32",
@@ -1288,7 +1287,8 @@
      "n": "더마크",
      "k": "",
      "t": "리조트 · 질문형",
-     "u": "https://cafe.naver.com/cebu100x/1672764"
+     "u": "https://cafe.naver.com/cebu100x/1672764",
+     "m": "조회 1,379"
     },
     {
      "n": "쿠우쿠우 나트랑",
@@ -1364,13 +1364,15 @@
      "n": "비기즈",
      "k": "",
      "t": "강아지 매트 · 질문형",
-     "u": "https://cafe.naver.com/dogpalza/18906512"
+     "u": "https://cafe.naver.com/dogpalza/18906512",
+     "m": "조회 1,324 · 댓글 23"
     },
     {
      "n": "닥터블랭크",
      "k": "",
      "t": "샴푸 · 질문형",
-     "u": "https://cafe.naver.com/dogpalza/18686848"
+     "u": "https://cafe.naver.com/dogpalza/18686848",
+     "m": "조회 721 · 댓글 17"
     },
     {
      "n": "마이베프",
@@ -1424,7 +1426,8 @@
      "n": "울애기쌩쌩",
      "k": "",
      "t": "종합영양제 · 질문형",
-     "u": "https://cafe.naver.com/dogpalza/18938886"
+     "u": "https://cafe.naver.com/dogpalza/18938886",
+     "m": "조회 474 · 댓글 12"
     },
     {
      "n": "스페시픽",
@@ -1465,7 +1468,8 @@
      "n": "컴활의정석",
      "k": "",
      "t": "자격증 · 질문형",
-     "u": "https://cafe.naver.com/dakchi/3003435"
+     "u": "https://cafe.naver.com/dakchi/3003435",
+     "m": "조회 1,080"
     },
     {
      "n": "PandaLearn",
@@ -1501,7 +1505,8 @@
      "n": "웅진 씽크빅",
      "k": "",
      "t": "교육 · 질문형",
-     "u": "https://cafe.naver.com/skybluezw4rh/13992470"
+     "u": "https://cafe.naver.com/skybluezw4rh/13992470",
+     "m": "조회 784 · 댓글 14"
     },
     {
      "n": "시계토끼",
@@ -1528,12 +1533,6 @@
      "u": "https://cafe.naver.com/rumorxfile/1283019"
     },
     {
-     "n": "수만휘",
-     "k": "",
-     "t": "재수 학원 · 질문형",
-     "u": "https://cafe.naver.com/momspanggju/4339449"
-    },
-    {
      "n": "전일학원",
      "k": "",
      "t": "학원 · 후기형",
@@ -1548,7 +1547,8 @@
      "n": "하임랩",
      "k": "",
      "t": "인테리어 · 후기형",
-     "u": "https://cafe.naver.com/ilovegm1/2573739"
+     "u": "https://cafe.naver.com/ilovegm1/2573739",
+     "m": "조회 1,084"
     },
     {
      "n": "베이크아웃키트",
@@ -1578,19 +1578,22 @@
      "n": "아르빙",
      "k": "",
      "t": "데코 타일 · 질문형",
-     "u": "https://cafe.naver.com/overseer/1417230"
+     "u": "https://cafe.naver.com/overseer/1417230",
+     "m": "조회 524 · 댓글 17"
     },
     {
      "n": "헨더슨",
      "k": "",
      "t": "사각싱크볼 · 질문형",
-     "u": "https://cafe.naver.com/overseer/1542299"
+     "u": "https://cafe.naver.com/overseer/1542299",
+     "m": "조회 405 · 댓글 15"
     },
     {
      "n": "디자인새로",
      "k": "",
      "t": "인테리어 · 후기형",
-     "u": "https://cafe.naver.com/dongtantwomom/2542768"
+     "u": "https://cafe.naver.com/dongtantwomom/2542768",
+     "m": "조회 4,491"
     },
     {
      "n": "청소 맛집",
@@ -1602,7 +1605,8 @@
      "n": "코지애드",
      "k": "",
      "t": "소파 · 후기형",
-     "u": "https://cafe.naver.com/overseer/1462287"
+     "u": "https://cafe.naver.com/overseer/1462287",
+     "m": "조회 506 · 댓글 14"
     },
     {
      "n": "클린턴",
@@ -1662,7 +1666,8 @@
      "n": "케미아웃",
      "k": "",
      "t": "셀프 베이크아웃 · 질문형",
-     "u": "https://cafe.naver.com/overseer/1474536"
+     "u": "https://cafe.naver.com/overseer/1474536",
+     "m": "조회 461 · 댓글 11"
     },
     {
      "n": "모헤세",
@@ -1697,7 +1702,8 @@
      "n": "아트나이트워크",
      "k": "",
      "t": "축제 · 후기형",
-     "u": "https://cafe.naver.com/ksn82599/304722"
+     "u": "https://cafe.naver.com/ksn82599/304722",
+     "m": "조회 1,052 · 댓글 17"
     },
     {
      "n": "인더마켓",
@@ -1733,13 +1739,15 @@
      "n": "써모스",
      "k": "",
      "t": "블프 · 정보형",
-     "u": "https://cafe.naver.com/joshuasky/39727"
+     "u": "https://cafe.naver.com/joshuasky/39727",
+     "m": "조회 1,083"
     },
     {
      "n": "여수마라톤",
      "k": "",
      "t": "마라톤대회 · 정보형",
-     "u": "https://cafe.naver.com/yeosumam/1671886"
+     "u": "https://cafe.naver.com/yeosumam/1671886",
+     "m": "조회 2,041"
     },
     {
      "n": "제주러닝대회",
@@ -1799,13 +1807,15 @@
      "n": "세이브존",
      "k": "",
      "t": "릴레이 이벤트 · 후기형",
-     "u": "https://cafe.naver.com/centumom/126936"
+     "u": "https://cafe.naver.com/centumom/126936",
+     "m": "조회 377 · 댓글 16"
     },
     {
      "n": "월드콘",
      "k": "",
      "t": "응모 이벤트 · 후기형",
-     "u": "https://cafe.naver.com/re4mo/2549205"
+     "u": "https://cafe.naver.com/re4mo/2549205",
+     "m": "조회 1,069 · 댓글 6"
     },
     {
      "n": "양봉요리경연대회",
@@ -1883,7 +1893,8 @@
      "n": "세이브존",
      "k": "",
      "t": "마트 행사 · 정보형",
-     "u": "https://cafe.naver.com/gongganforum/247146"
+     "u": "https://cafe.naver.com/gongganforum/247146",
+     "m": "조회 468 · 댓글 10"
     },
     {
      "n": "상록수약국",
@@ -1936,7 +1947,8 @@
      "n": "하이커스",
      "k": "",
      "t": "TV · 질문형",
-     "u": "https://cafe.naver.com/dlxogns01/309093"
+     "u": "https://cafe.naver.com/dlxogns01/309093",
+     "m": "조회 2,370"
     },
     {
      "n": "블랙홀더킹",
@@ -1948,7 +1960,8 @@
      "n": "바로랩",
      "k": "",
      "t": "마사지기 · 질문형",
-     "u": "https://cafe.naver.com/m2school/5072020"
+     "u": "https://cafe.naver.com/m2school/5072020",
+     "m": "조회 381 · 댓글 12"
     },
     {
      "n": "브라더",
@@ -1960,7 +1973,8 @@
      "n": "지넷 사이드캠",
      "k": "",
      "t": "블랙박스 · 후기형",
-     "u": "https://cafe.naver.com/reviewnpreview/585426"
+     "u": "https://cafe.naver.com/reviewnpreview/585426",
+     "m": "조회 564 · 댓글 19"
     },
     {
      "n": "아쿠아스팀",
@@ -2071,12 +2085,6 @@
      "u": "https://cafe.naver.com/wjd1109/320642"
     },
     {
-     "n": "블랙홀더킹",
-     "k": "",
-     "t": "음식물처리기 · 후기형",
-     "u": "https://cafe.naver.com/nawayo/1928486"
-    },
-    {
      "n": "모야렌탈",
      "k": "",
      "t": "정수기 · 질문형",
@@ -2121,13 +2129,15 @@
      "n": "제미나이",
      "k": "",
      "t": "AI · 질문형",
-     "u": "https://cafe.naver.com/endudfun/224420"
+     "u": "https://cafe.naver.com/endudfun/224420",
+     "m": "조회 1,325"
     },
     {
      "n": "기그",
      "k": "",
      "t": "어플 · 질문형",
-     "u": "https://cafe.naver.com/barman/1305812"
+     "u": "https://cafe.naver.com/barman/1305812",
+     "m": "조회 471 · 댓글 15"
     },
     {
      "n": "경기기후플랫폼",
@@ -2210,7 +2220,8 @@
      "n": "브이쿨",
      "k": "",
      "t": "선팅 · 질문형",
-     "u": "https://cafe.naver.com/suddenattackskincafe/5105562"
+     "u": "https://cafe.naver.com/suddenattackskincafe/5105562",
+     "m": "조회 3,837 · 댓글 17"
     },
     {
      "n": "에이체스 성남점",
@@ -2235,13 +2246,15 @@
      "n": "얼라이브",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/malltail/7223702"
+     "u": "https://cafe.naver.com/malltail/7223702",
+     "m": "조회 1,380"
     },
     {
      "n": "얼라이브 포우먼",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/imsanbu/75101825"
+     "u": "https://cafe.naver.com/imsanbu/75101825",
+     "m": "조회 1,247"
     },
     {
      "n": "뉴온 키앤조이",
@@ -2253,7 +2266,8 @@
      "n": "올키 비타젤리",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/imsanbu/77114535"
+     "u": "https://cafe.naver.com/imsanbu/77114535",
+     "m": "조회 1,015"
     },
     {
      "n": "올키 비타젤리",
@@ -2277,7 +2291,8 @@
      "n": "푸딜라이트",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/1msanbu/3139638"
+     "u": "https://cafe.naver.com/1msanbu/3139638",
+     "m": "조회 1,005"
     },
     {
      "n": "키즈텐",
@@ -2300,19 +2315,22 @@
      "n": "베네통 키즈",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/skybluezw4rh/13767689"
+     "u": "https://cafe.naver.com/skybluezw4rh/13767689",
+     "m": "조회 1,759"
     },
     {
      "n": "베네통 키즈",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/skybluezw4rh/14067601"
+     "u": "https://cafe.naver.com/skybluezw4rh/14067601",
+     "m": "조회 1,683"
     },
     {
      "n": "몽구 문구세트",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/skybluezw4rh/13337427"
+     "u": "https://cafe.naver.com/skybluezw4rh/13337427",
+     "m": "조회 1,081"
     },
     {
      "n": "슈슈비 클립매트",
@@ -2324,7 +2342,8 @@
      "n": "라비킷 침대가드",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/imsanbu/76778628"
+     "u": "https://cafe.naver.com/imsanbu/76778628",
+     "m": "조회 1,005"
     },
     {
      "n": "BYC 아동복",
@@ -2342,7 +2361,8 @@
      "n": "두리 물티슈",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/imsanbu/75799833"
+     "u": "https://cafe.naver.com/imsanbu/75799833",
+     "m": "조회 1,339"
     },
     {
      "n": "딸깍매트",
@@ -2354,13 +2374,15 @@
      "n": "라비킷 분유포트",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/imsanbu/76308226"
+     "u": "https://cafe.naver.com/imsanbu/76308226",
+     "m": "조회 1,583"
     },
     {
      "n": "라비킷 옆잠베개",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/imsanbu/76112028"
+     "u": "https://cafe.naver.com/imsanbu/76112028",
+     "m": "조회 1,184"
     },
     {
      "n": "라비킷 경추베개",
@@ -2399,12 +2421,6 @@
      "u": "https://cafe.naver.com/15668981/4579563"
     },
     {
-     "n": "튼튼영어 유교전",
-     "k": "",
-     "t": "일반 침투",
-     "u": "https://cafe.naver.com/pusanmommy/1271792?tc=shared_link"
-    },
-    {
      "n": "그린핑거 선크림",
      "k": "",
      "t": "핫딜형",
@@ -2425,19 +2441,22 @@
      "n": "쉬즈홈 이불",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/skybluezw4rh/13366935"
+     "u": "https://cafe.naver.com/skybluezw4rh/13366935",
+     "m": "조회 1,037"
     },
     {
      "n": "미닉스 음식물처리기",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/skybluezw4rh/13558047"
+     "u": "https://cafe.naver.com/skybluezw4rh/13558047",
+     "m": "조회 1,637 · 댓글 12"
     },
     {
      "n": "덴비 브랜드데이",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/imsanbu/77253755"
+     "u": "https://cafe.naver.com/imsanbu/77253755",
+     "m": "조회 1,098"
     },
     {
      "n": "미닉스 음식물처리기",
@@ -2461,7 +2480,8 @@
      "n": "닥터치카 칫솔세트",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/imsanbu/76749208"
+     "u": "https://cafe.naver.com/imsanbu/76749208",
+     "m": "조회 1,031"
     },
     {
      "n": "노도르",
@@ -2473,7 +2493,8 @@
      "n": "디자인앤쿠 모음전",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/imsanbu/76942157"
+     "u": "https://cafe.naver.com/imsanbu/76942157",
+     "m": "조회 1,281"
     },
     {
      "n": "라비켓 캡슐표백제",
@@ -2491,31 +2512,21 @@
      "n": "미닉스 음식물처리기",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/overseer/1421901"
+     "u": "https://cafe.naver.com/overseer/1421901",
+     "m": "조회 609 · 댓글 19"
     },
     {
      "n": "즈윌링 주방용품",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/15668981/4484018"
+     "u": "https://cafe.naver.com/15668981/4484018",
+     "m": "조회 1,240"
     },
     {
      "n": "즈윌링 주방용품",
      "k": "",
      "t": "핫딜형",
      "u": "https://cafe.naver.com/pusanmommy/1264935"
-    },
-    {
-     "n": "한샘 빨래건조대",
-     "k": "",
-     "t": "핫딜형",
-     "u": "https://cafe.naver.com/15668981/4604046"
-    },
-    {
-     "n": "까사미아",
-     "k": "",
-     "t": "핫딜형",
-     "u": "https://cafe.naver.com/llchyll/2319390"
     },
     {
      "n": "레인보우샵 워싱소다",
@@ -2527,19 +2538,14 @@
      "n": "포포팬시",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/skybluezw4rh/14157100"
+     "u": "https://cafe.naver.com/skybluezw4rh/14157100",
+     "m": "조회 1,270"
     },
     {
      "n": "슬룸",
      "k": "",
      "t": "핫딜형",
      "u": "https://cafe.naver.com/imsanbu/79250310"
-    },
-    {
-     "n": "글라스락",
-     "k": "",
-     "t": "핫딜형",
-     "u": "https://cafe.naver.com/imsanbu/79209259"
     },
     {
      "n": "리앤델",
@@ -2556,25 +2562,21 @@
      "n": "미림통통 백순대",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/skybluezw4rh/13374271"
+     "u": "https://cafe.naver.com/skybluezw4rh/13374271",
+     "m": "조회 1,358"
     },
     {
      "n": "보리담은 경주빵",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/skybluezw4rh/13515233"
+     "u": "https://cafe.naver.com/skybluezw4rh/13515233",
+     "m": "조회 1,141"
     },
     {
      "n": "고려인삼 꿀",
      "k": "",
      "t": "핫딜형",
      "u": "https://cafe.naver.com/skybluezw4rh/13511767"
-    },
-    {
-     "n": "세미네 샤브샤브육수",
-     "k": "",
-     "t": "핫딜형",
-     "u": "https://cafe.naver.com/skybluezw4rh/14132777?tc=shared_link"
     },
     {
      "n": "신라명과 치즈니쿠키",
@@ -2586,7 +2588,8 @@
      "n": "탬봉봉마켓 닭갈비",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/imsanbu/75495477"
+     "u": "https://cafe.naver.com/imsanbu/75495477",
+     "m": "조회 1,295"
     },
     {
      "n": "육류도가 불고기",
@@ -2604,7 +2607,8 @@
      "n": "애담정 간장게장",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/15668981/4575279"
+     "u": "https://cafe.naver.com/15668981/4575279",
+     "m": "조회 1,181"
     },
     {
      "n": "어부의그물질 김자반",
@@ -2625,12 +2629,6 @@
      "u": "https://cafe.naver.com/kakaogamehappy/462614"
     },
     {
-     "n": "샘표 닭강정",
-     "k": "",
-     "t": "핫딜형",
-     "u": "https://cafe.naver.com/imsanbu/78015195"
-    },
-    {
      "n": "석이네밥상 파김치",
      "k": "",
      "t": "핫딜형",
@@ -2649,16 +2647,11 @@
      "u": "https://cafe.naver.com/imsanbu/79361803"
     },
     {
-     "n": "마그네슘 워터",
-     "k": "",
-     "t": "핫딜형",
-     "u": "https://cafe.naver.com/imsanbu/79260848"
-    },
-    {
      "n": "파스퇴르 바른목장 우유",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/skybluezw4rh/14602346"
+     "u": "https://cafe.naver.com/skybluezw4rh/14602346",
+     "m": "조회 1,689"
     }
    ]
   },
@@ -2669,25 +2662,29 @@
      "n": "베네통키즈 원피스",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/skybluezw4rh/13590224"
+     "u": "https://cafe.naver.com/skybluezw4rh/13590224",
+     "m": "조회 2,225"
     },
     {
      "n": "베네통키즈 점퍼",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/skybluezw4rh/13800272"
+     "u": "https://cafe.naver.com/skybluezw4rh/13800272",
+     "m": "조회 2,598"
     },
     {
      "n": "베네통키즈 맨투맨",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/skybluezw4rh/13884195"
+     "u": "https://cafe.naver.com/skybluezw4rh/13884195",
+     "m": "조회 3,144"
     },
     {
      "n": "비비드솔리드 머플러",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/imsanbu/77251995"
+     "u": "https://cafe.naver.com/imsanbu/77251995",
+     "m": "조회 1,268"
     },
     {
      "n": "메트로시티 가방",
@@ -2720,22 +2717,11 @@
      "u": "https://cafe.naver.com/pumasi0065/214644"
     },
     {
-     "n": "데이지 브라탑",
-     "k": "",
-     "t": "핫딜형",
-     "u": "https://cafe.naver.com/feko/9845863"
-    },
-    {
-     "n": "베네통 키즈",
-     "k": "",
-     "t": "핫딜형",
-     "u": "https://cafe.naver.com/skybluezw4rh/14661041"
-    },
-    {
      "n": "압소바",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/imsanbu/80274740"
+     "u": "https://cafe.naver.com/imsanbu/80274740",
+     "m": "조회 1,329"
     }
    ]
   },
@@ -2746,13 +2732,15 @@
      "n": "AHC 가정의달 세트",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/skybluezw4rh/13378350"
+     "u": "https://cafe.naver.com/skybluezw4rh/13378350",
+     "m": "조회 1,272"
     },
     {
      "n": "체킷 질검사 키트",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/imsanbu/75875910"
+     "u": "https://cafe.naver.com/imsanbu/75875910",
+     "m": "조회 1,204"
     },
     {
      "n": "라비오뜨 톤업크림",
@@ -2782,19 +2770,15 @@
      "n": "맥스클리닉 선세럼",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/15668981/4557671"
+     "u": "https://cafe.naver.com/15668981/4557671",
+     "m": "조회 1,377"
     },
     {
      "n": "플루 바디스크럽",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/15668981/4578369"
-    },
-    {
-     "n": "코링코 속눈썹",
-     "k": "",
-     "t": "핫딜형",
-     "u": "https://cafe.naver.com/worrytodream/950034"
+     "u": "https://cafe.naver.com/15668981/4578369",
+     "m": "조회 1,141"
     },
     {
      "n": "퓨어그램",
@@ -2830,7 +2814,8 @@
      "n": "지엠지엔르코스 클렌저",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/cosmania/38060634"
+     "u": "https://cafe.naver.com/cosmania/38060634",
+     "m": "조회 1,455"
     },
     {
      "n": "셀퓨전씨 스킨 세트",
@@ -2886,12 +2871,6 @@
      "u": "https://cafe.naver.com/imsanbu/76335715"
     },
     {
-     "n": "오쿠 인덕션",
-     "k": "",
-     "t": "핫딜형",
-     "u": "https://cafe.naver.com/imsanbu/77077157"
-    },
-    {
      "n": "슬룸 목마사지기",
      "k": "",
      "t": "핫딜형",
@@ -2907,43 +2886,42 @@
      "n": "돌체클래식 탄소매트",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/imsanbu/77362898"
+     "u": "https://cafe.naver.com/imsanbu/77362898",
+     "m": "조회 1,656"
     },
     {
      "n": "휴고스 캠핑에어컨",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/15668981/4566799"
+     "u": "https://cafe.naver.com/15668981/4566799",
+     "m": "조회 1,072"
     },
     {
      "n": "휴고스 에어프라이기",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/15668981/4583497"
+     "u": "https://cafe.naver.com/15668981/4583497",
+     "m": "조회 1,138"
     },
     {
      "n": "휴고스 이동식에어컨",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/1msanbu/3199235"
+     "u": "https://cafe.naver.com/1msanbu/3199235",
+     "m": "조회 1,247"
     },
     {
      "n": "휴고스 족욕기",
      "k": "",
      "t": "핫딜형",
-     "u": "https://cafe.naver.com/1msanbu/3221715"
+     "u": "https://cafe.naver.com/1msanbu/3221715",
+     "m": "조회 1,158"
     },
     {
      "n": "비쏄 스팀청소기",
      "k": "",
      "t": "핫딜형",
      "u": "https://cafe.naver.com/seondan63/34160"
-    },
-    {
-     "n": "디엠케이 라벨프린터",
-     "k": "",
-     "t": "핫딜형",
-     "u": "https://cafe.naver.com/imsanbu/79183430"
     }
    ]
   },
@@ -3018,43 +2996,47 @@
    "label": "📌 팔로워 일반",
    "rows": [
     {
-     "n": "예시 ①",
-     "u": "https://www.threads.com/@ekgm16630/post/DaKfqFkCCc-"
+     "n": "약사들만 아는 다리붓기 비밀",
+     "u": "https://www.threads.com/@ekgm16630/post/DaKfqFkCCc-",
+     "m": "조회 1.1천"
     },
     {
-     "n": "예시 ②",
+     "n": "(⚠️사진 주의) 아니 나 건조한거 때문에…",
      "u": "https://www.threads.com/@skttyie_/post/DY6rcMOFEE4"
     },
     {
-     "n": "예시 ③",
-     "u": "https://www.threads.com/@hn__gim/post/DYUIh_smO88"
+     "n": "아 진짜 속건조 심한 사람들은 화장 어떻게…",
+     "u": "https://www.threads.com/@hn__gim/post/DYUIh_smO88",
+     "m": "조회 3.2만"
     },
     {
-     "n": "예시 ④",
+     "n": "순수한 질문. 여름에 땀나서 머리 떡지고,…",
      "u": "https://www.threads.com/@hwangmijeong347/post/DaPfWDfjwao"
     },
     {
-     "n": "예시 ⑤",
+     "n": "여름에 여드름 특히 심해지는 사람",
      "u": "https://www.threads.com/@hwangmijeong347/post/DahxtFXkj3j"
     },
     {
-     "n": "예시 ⑥",
-     "u": "https://www.threads.com/@ekgm16630/post/DacoFtQglHW"
+     "n": "요즘 운동 끝나고 다리 쥐 나는 거",
+     "u": "https://www.threads.com/@ekgm16630/post/DacoFtQglHW",
+     "m": "조회 1.1천"
     },
     {
-     "n": "예시 ⑦",
+     "n": "인터넷에서 멜라토닝크림 치면 나오는거 다 약…",
      "u": "https://www.threads.com/@_kim__ji_h/post/Dachg-JAVuq"
     },
     {
-     "n": "예시 ⑧",
+     "n": "나처럼 겉은 번들거리고 속은 찢어지게 건조한…",
      "u": "https://www.threads.com/share/Ghl4wnxBn/"
     },
     {
-     "n": "예시 ⑨",
-     "u": "https://www.threads.com/share/GZQERk_zo/"
+     "n": "울쎄라피프라임 전후 비교",
+     "u": "https://www.threads.com/share/GZQERk_zo/",
+     "m": "조회 2천"
     },
     {
-     "n": "예시 ⑩",
+     "n": "킴카다시안 때 봤던 이름인데",
      "u": "https://www.threads.com/@nayanaya7631/post/DdoB9zwj9vm?xmt=AQG070hLqbZe0x0gWyR5w-1sM6Xjrrcx0DJSSjGamFDah66pLvBQAtY8RQMK26X0tHId7fg"
     }
    ]
@@ -3063,24 +3045,26 @@
    "label": "⭐ 팔로워 2,000 이상",
    "rows": [
     {
-     "n": "예시 ①",
-     "u": "https://www.threads.com/share/Ecks9LgYe/"
+     "n": "우리 엄마 발각질 심해지는거같아서",
+     "u": "https://www.threads.com/share/Ecks9LgYe/",
+     "m": "조회 1.2천"
     },
     {
-     "n": "예시 ②",
+     "n": "일본 여행 가면 파브론 하나씩 사온다는 사람…",
      "u": "https://www.threads.com/share/HldgZ6Db9/"
     },
     {
-     "n": "예시 ③",
+     "n": "피부과 다녀온 날 특 관리해봐야지 싶어서 열…",
      "u": "https://www.threads.com/@5959999__/post/Db2qPmjAraa"
     },
     {
-     "n": "예시 ④",
+     "n": "겨드랑이 미백 때문에 안해본게 없었음",
      "u": "https://www.threads.com/share/BAWS63V6WZ/"
     },
     {
-     "n": "예시 ⑤",
-     "u": "https://www.threads.com/@5959999__/post/DahxsreADJ7"
+     "n": "중학생인데 여드름약 먹는게 어때 ..?",
+     "u": "https://www.threads.com/@5959999__/post/DahxsreADJ7",
+     "m": "조회 1.0만"
     }
    ],
    "note": "팔로워 2,000명 이상 계정은 스레드 검색 노출용으로 써요."
