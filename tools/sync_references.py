@@ -258,7 +258,7 @@ def regroup(data, tab):
     base = DEFAULT_GROUP[tab]
     for r in sorted(auto, key=score, reverse=True):
         lbl = rc.label_for([g for g in groups if g["rows"] or g["label"] != base], r["cat"])
-        if lbl is None and r["cat"] != rc.OTHER_KEY and count.get(r["cat"], 0) >= CAT_CAP:
+        if lbl is None and r["cat"] != rc.OTHER_KEY and (tab == "thread" or count.get(r["cat"], 0) >= CAT_CAP):
             lbl = "🗂️ " + r["cat"]
         lbl = lbl or base
         g = next((x for x in groups if x["label"] == lbl), None)
@@ -279,7 +279,11 @@ def build_row(c, u, r, v, cm):
         title = re.sub(r"\s*\|\s*[^|]*$", "", title)
     if tab == "blog":
         n = "%s 블로그 글" % (c.get("blogcat") or c["cat"])
-    elif tab in ("thread", "danggeun"):
+    elif tab == "thread":
+        kw = re.sub(r"[^\w가-힣\s]", " ", title or c.get("name", "")).strip()
+        kw = re.sub(r"\s+", " ", kw)[:12].strip()
+        n = ("%s · %s 스레드" % (c["cat"], kw)) if kw else ("%s 스레드" % c["cat"])
+    elif tab == "danggeun":
         n = (title[:40] + ("…" if len(title) > 40 else "")) or c.get("name", "")
     else:
         n = c.get("name") or title[:30]
