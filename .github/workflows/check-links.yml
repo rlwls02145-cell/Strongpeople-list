@@ -36,4 +36,4 @@ jobs:
         if: always()
         with:
           name: link-report
-          path:
+          path: data/link_report.json

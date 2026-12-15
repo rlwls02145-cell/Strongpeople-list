@@ -10,6 +10,7 @@
 끝나면 PASS/FAIL 한 줄과 종료 코드(0=통과, 1=실패)를 남긴다. 읽기 전용: 서버에 아무것도 쓰지 않는다.
 """
 import argparse
+import os
 import random
 import re
 import sys
@@ -21,7 +22,9 @@ try:
 except Exception:
     pass
 
-BASE = "https://rlwls02145-cell.github.io/Strongpeople-list/"
+# 커스텀 도메인(CNAME)이 열리면 그쪽, 아직 인증서 발급 전이면 github.io 로 점검한다(환경변수 LIVE_BASE 로 강제 가능).
+BASE = os.environ.get("LIVE_BASE") or "https://proposal.strongpeople-ad.com/"
+FALLBACK_BASE = "https://rlwls02145-cell.github.io/Strongpeople-list/"
 PAGES = ["index", "cafe", "press", "products", "sns-products", "references", "references-extra", "guide",
          "package-hotdeal", "proposal", "proposal-1", "proposal-2", "proposal-3", "proposal-4", "proposal-5", "proposal-in-1", "proposal-in-2", "proposal-in-3", "proposal-in-4"]
 DATA_FILES = ["cafe_data.json", "press_data.json", "references_data.json", "data.json", "assets/recommended.json",
@@ -160,6 +163,12 @@ def main():
     ap.add_argument("--render", action="store_true", help="브라우저 렌더 점검 추가(playwright 필요)")
     a = ap.parse_args()
     base = a.base if a.base.endswith("/") else a.base + "/"
+    if a.base == BASE and not os.environ.get("LIVE_BASE"):
+        try:  # 커스텀 도메인이 아직 응답하지 않으면 github.io 주소로 점검
+            urllib.request.urlopen(urllib.request.Request(base + "index.html", method="HEAD"), timeout=10).close()
+        except Exception:
+            print("[알림] 커스텀 도메인 미응답 → github.io 로 점검: " + FALLBACK_BASE)
+            base = FALLBACK_BASE
     deadline = time.time() + a.wait * 60
     n = 0
     while True:

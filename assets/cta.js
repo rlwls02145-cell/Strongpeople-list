@@ -1,3 +1,9 @@
+/* 무료 샘플 신청 모달(Tally 임베드). ?apply=1 또는 #sample-form 으로 바로 열린다. */
+(function () {
+  if (window.SPApply || document.querySelector('script[src*="assets/apply.js"]')) return;
+  var s = document.createElement('script'); s.src = './assets/apply.js?v=2'; document.head.appendChild(s);
+})();
+
 /* 절제된 인터랙션(읽기 진행 바·형광펜·카운트업·스와이프·빛 스침·비포애프터) 공통 파일을 한 번만 불러온다. */
 (function () {
   if (document.getElementById('fx-css') || document.querySelector('link[href*="assets/fx.css"]')) return;
