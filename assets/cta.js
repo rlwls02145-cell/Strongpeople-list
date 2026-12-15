@@ -36,7 +36,7 @@
 /* 모바일: 가로 스크롤 분류 줄 → 눌러서 내려 고르는 드롭다운 (원래 버튼을 대신 눌러 준다) */
 (function () {
   var TARGETS = [['#catTabs', '업종 고르기'], ['#tabs', '분류 고르기'], ['#chips', '업종 고르기'], ['#chChips', '채널 고르기'],
-    ['#bdChips', '금액대 고르기'], ['#goalTabs', '목적 고르기'], ['.chapbar-in', '바로가기'], ['.mobtoc-in', '바로가기'], ['.chx-groups', '분류 고르기'],
+    ['#bdChips', '금액대 고르기'], ['.chapbar-in', '바로가기'], ['.mobtoc-in', '바로가기'], ['.chx-groups', '분류 고르기'],
     ['#priceChips', '단가대 고르기'], ['#dtabs', '보고 싶은 항목'], ['.tabs', '분류 고르기'], ['.mtabs', '분류 고르기'],
     ['.modal-tabs', '보기 고르기'], ['.hero-chips', '바로가기'], ['#pbChips', '담은 상품 (고르면 빠집니다)']];
   function label(el) {

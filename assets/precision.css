@@ -403,3 +403,32 @@ html body .pp8-pt{min-height:28px;padding:0 8px;font-size:11.5px;gap:3px;white-s
   html body .pp8-nl{gap:5px}
 }
 @media (min-width:1024px){html body .ig8 .ig8l{grid-template-columns:repeat(4,minmax(0,1fr))}html body .ig8 .ig8l a:nth-child(odd){border-right:0}html body .ig8 .ig8l a{border-right:1px solid var(--line);border-bottom:0}html body .ig8 .ig8l a:last-child{border-right:0}}
+
+/* sns-products: 대표 8개 — 게시물 토글은 인스타 아이디 아래 줄, 8행 모두 같은 왼쪽 선 */
+html body .pp8-card .pp8-h{display:block;line-height:1.5}
+html body .pp8-card .pp8-h>a{display:inline-block}
+html body .pp8-card .pp8-h .pp8-pt{display:flex;margin:8px 0 0;width:max-content}
+
+/* sns-products: 여백·줄간격·문장 줄바꿈 */
+html body.p-sns-products .sec-head{margin-bottom:34px}
+html body.p-sns-products .sec-head .sec-lede,html body.p-sns-products .cat-desc{line-height:1.8;max-width:none;word-break:keep-all}
+html body.p-sns-products .cat-head{padding-bottom:28px;margin-bottom:34px}
+html body.p-sns-products .cat-desc{margin-top:14px}
+html body.p-sns-products .cards{gap:22px}
+html body.p-sns-products .card{padding:26px 24px 24px}
+html body.p-sns-products .card-tag,html body.p-sns-products .card-lead{line-height:1.7}
+html body.p-sns-products .card-lead{margin-top:10px}
+html body.p-sns-products .goals{margin-top:32px;gap:14px}
+html body.p-sns-products .goal-panel{margin-top:30px;gap:24px}
+html body.p-sns-products .pkg{padding:28px 26px;line-height:1.7}
+html body.p-sns-products .steps li p{line-height:1.7}
+html body.p-sns-products .policy li{line-height:1.7}
+@media (max-width:768px){
+  html body.p-sns-products .sec-head{margin-bottom:28px}
+  html body.p-sns-products .cards{gap:20px}
+  html body.p-sns-products .card{padding:24px 20px}
+  html body.p-sns-products .goals{gap:10px}
+  html body.p-sns-products .goal{padding:14px;min-height:92px}
+  html body.p-sns-products .goal-panel{margin-top:24px}
+  html body.p-sns-products .pkg{padding:24px 20px}
+}

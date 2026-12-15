@@ -249,6 +249,9 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
   }
   .pc-table .td-price { font-weight: 800; color: var(--accent-ink); }
   .pc-table .td-act { text-align: right; white-space: nowrap; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .main-layout.has-rec .pc-table th:nth-child(5), .main-layout.has-rec .pc-table td:nth-child(5), .main-layout.has-rec .pc-table th:nth-child(6), .main-layout.has-rec .pc-table td:nth-child(6) { display: none; } }
+  .pc-table .nm-flags { margin-top: 4px; line-height: 1.5; white-space: normal; }
+  .pc-table .nm-flags .flag { margin: 1px 4px 1px 0; }
   .pc-table .td-cond { line-height: 1.5; }
   .pc-table .td-cond .flag { margin: 1px 3px 1px 0; }
   .pc-table .link-btn, .pc-table .pick-btn { padding: 3px 6px; font-size: 11px; border-radius: 5px; }
@@ -520,14 +523,16 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
     .rp-h span { font-size: 12px; color: var(--ink-3); font-weight: 700; }
     .rp-s { margin: 0 0 8px; font-size: 11.5px; line-height: 1.5; color: var(--ink-3); }
     .rp-l { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-    .rp-l li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto 26px; align-items: center; gap: 8px; min-height: 40px; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+    .rp-l li { display: grid; grid-template-columns: 22px minmax(0, 1fr) 40px auto 22px; align-items: center; gap: 8px; min-height: 40px; border-bottom: 1px solid var(--line); font-size: 12.5px; }
     .rp-l li.picked { background: var(--accent-soft); }
     .rp-l .rn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
     .rp-l .rm { font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    .rp-l .rg { font-size: 10.5px; font-weight: 800; text-align: center; color: #1E6C78; }
+    .rp-l .rg.vvip { color: #B26A00; }
     .rp-l .rl { text-align: center; color: var(--ink-2); text-decoration: none; }
   }
   .cat-hint { max-width: 1400px; margin: 0 auto; padding: 0 16px 8px; font-size: 11.5px; color: var(--ink-2); word-break: keep-all; }
-  .pc-table th.th-name, .pc-table .td-name { max-width: 250px; }
+  .pc-table th.th-name, .pc-table .td-name { max-width: none; min-width: 240px; }
   .pc-table .td-name { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.35; }
   .pc-table td.td-dim { text-overflow: clip; }
   /* 모바일: 검색·정렬·보기·필터를 한 줄로 */
@@ -637,7 +642,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
 </style>
 <link rel="stylesheet" href="./assets/site.css?v=2">
 <link rel="stylesheet" href="./assets/editorial.css">
-<link rel="stylesheet" href="./assets/precision.css?v=3">
+<link rel="stylesheet" href="./assets/precision.css?v=4">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <style>.hero{background:#0B0B0B}.hero::after{display:none}
 /* 모바일: 첫 카페가 바로 보이도록 상단을 한 줄씩으로 */
@@ -1135,7 +1140,8 @@ function buildRecPanel() {
     const li = document.createElement('li');
     li.setAttribute('data-row', String(idx));
     if (SEL.rows.indexOf(idx) >= 0) li.className = 'picked';
-    li.innerHTML = chkHtml(idx) + '<span class="rn"></span><span class="rm">' + compact(c[6]) + '</span><a class="rl" target="_blank" rel="noopener" aria-label="카페 열기">↗</a>';
+    const gb = c[13] ? '<span class="rg vvip">VVIP</span>' : (c[12] ? '<span class="rg vip">VIP</span>' : '<span class="rg"></span>');
+    li.innerHTML = chkHtml(idx) + '<span class="rn"></span>' + gb + '<span class="rm">' + compact(c[6]) + '</span><a class="rl" target="_blank" rel="noopener" aria-label="카페 열기">↗</a>';
     li.querySelector('.rn').textContent = c[0];
     li.querySelector('.rn').title = c[0];
     li.querySelector('.rl').href = c[1];
@@ -1293,13 +1299,14 @@ function rowTr(c, n) {
     + '<td class="td-num">' + compact(c[6]) + '</td>'
     + '<td class="td-dim">' + (c[7] >= 0 ? esc(d.ranks[c[7]]) : '-') + '</td>'
     + '<td class="td-dim">' + grade + '</td>'
-    + '<td class="td-cond">' + flagsHtml(c) + '</td>'
     + '<td class="td-act"><a class="link-btn" href="' + esc(c[1]) + '" target="_blank" rel="noopener">↗</a></td>';
   tr.querySelector('.td-cat').textContent = d.c1s[c[2]];
   tr.querySelector('.td-cat').title = d.c1s[c[2]];
   const tn = tr.querySelector('.td-name');
   if (isRec) tn.innerHTML = REC_BADGE;
-  tn.appendChild(document.createTextNode(c[0]));
+  const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = c[0]; tn.appendChild(nm);
+  const fl = flagsHtml(c);
+  if (fl) { const fd = document.createElement('div'); fd.className = 'nm-flags'; fd.innerHTML = fl; tn.appendChild(fd); }
   tn.title = c[0];
   tr.querySelector('.td-sub').textContent = c[3] || '-';
   tr.querySelector('.td-region').textContent = c[4] || '-';
@@ -1335,13 +1342,12 @@ const HEAD_HTML = '<thead><tr>'
   + '<th class="th-chk"><input type="checkbox" class="chk chk-all" aria-label="이 업종 보이는 카페 전체 선택"></th>'
   + '<th style="width:34px;text-align:center">#</th>'
   + '<th style="width:120px">업종</th>'
-  + '<th style="width:250px">카페명</th>'
+  + '<th class="th-name" style="width:auto">카페명</th>'
   + '<th style="width:110px">2차</th>'
   + '<th style="width:86px">지역</th>'
   + '<th style="width:86px;text-align:right">회원수</th>'
   + '<th style="width:104px">랭킹</th>'
   + '<th style="width:56px">등급</th>'
-  + '<th>게시 조건</th>'
   + '<th style="width:48px;text-align:right">링크</th>'
   + '</tr></thead>';
 
@@ -1716,7 +1722,6 @@ function cafeQuoteText() {
   L.push('');
   L.push(`■ 예상 합계 ${nf(q.total)}원 (VAT 별도)`);
   if (q.N > 0 && q.N < MIN_QTY) L.push(`※ 최소 진행 ${MIN_QTY}건부터입니다.`);
-  L.push('※ 선택한 카페 중 발행이 막힌 곳은 비슷한 카페로 바꿔 제안합니다.');
   return L.join('\n');
 }
 
@@ -1878,8 +1883,8 @@ document.getElementById('csvBtn').addEventListener('click', function () {
   window.spCsv('강한사람들_카페리스트', ['업종', '카페명', '2차', '지역', '회원수', '랭킹', '등급', '게시 조건', '추천', '링크'], rows);
 });
 </script>
-<script src="./assets/cta.js?v=7" defer></script>
-<script src="./assets/precision.js?v=10" defer></script>
+<script src="./assets/cta.js?v=8" defer></script>
+<script src="./assets/precision.js?v=11" defer></script>
 <script src="./assets/grades.js"></script>
 <script>[].forEach.call(document.querySelectorAll('[data-gsample]'),function(b){b.innerHTML=gradeSampleHTML(b.dataset.gsample);});</script>
 </body>

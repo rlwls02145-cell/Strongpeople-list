@@ -350,7 +350,7 @@
 <link rel="stylesheet" href="./assets/site.css?v=2">
 <link rel="stylesheet" href="./assets/editorial.css">
 <link rel="stylesheet" href="./assets/fx.css?v=5">
-<link rel="stylesheet" href="./assets/precision.css?v=3">
+<link rel="stylesheet" href="./assets/precision.css?v=4">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 </head>
 <body>
@@ -639,16 +639,20 @@ function sectionsOf(rows) {
     const rs = rows.filter(r => r.gi === gi);
     if (!rs.length) return;
     const items = [];
+    /* 조회·댓글 수치가 적힌 우수 사례는 업종 맨 위로 (별도 분류 없이 수치 큰 순) */
+    const mv = r => { const m = /조회\s*([\d.,]+)([천만]?)/.exec(r.m || ''); return m ? parseFloat(m[1].replace(/,/g, '')) * ({'': 1, '천': 1e3, '만': 1e4})[m[2]] : -1; };
+    const top = rs.filter(r => r.m).sort((a, b) => mv(b) - mv(a));
     if (S.type) {
+      if (top.length) items.push({bk: -1, rows: top});
       [0, 1, 2, 3].forEach(bk => {
-        const x = rs.filter(r => r.bk === bk);
+        const x = rs.filter(r => r.bk === bk && !r.m);
         if (x.length) items.push({bk, rows: x});
       });
     } else {
-      items.push({bk: -1, rows: rs});
+      items.push({bk: -1, rows: top.concat(rs.filter(r => !r.m))});
     }
     /* 소제목은 질문형·정보형·후기형이 하나라도 있는 업종에만. 핫딜처럼 유형이 하나뿐이면 생략 */
-    const showSub = S.type && items.some(it => it.bk < 3);
+    const showSub = S.type && items.some(it => it.bk >= 0 && it.bk < 3);
     secs.push({gi, label: g.label, note: g.note, n: rs.length, items, showSub});
   });
   return secs;
@@ -692,7 +696,7 @@ function render() {
   $('#cards').innerHTML = secs.map(sc => {
     const head = `<div class="msec"><span>${esc(sc.label)}</span><span class="n">${sc.n}건</span></div>`;
     const body = sc.items.map(it => {
-      const sub = sc.showSub ? `<div class="msub">${subBadge(it)}<span>${subLabel(it)}</span><span class="n">${it.rows.length}건</span></div>` : '';
+      const sub = sc.showSub && it.bk >= 0 ? `<div class="msub">${subBadge(it)}<span>${subLabel(it)}</span><span class="n">${it.rows.length}건</span></div>` : '';
       return sub + it.rows.map(r => {
         const meta = [r.k, r.pre].filter(Boolean).join(' · ');
         return `<a class="row" href="${esc(r.u || '#')}" data-h="${esc(hOf(r))}" target="_blank" rel="noopener">
@@ -727,7 +731,7 @@ function pcHTML(secs, q) {
   };
   return secs.map(sc => `<section class="pcsec">
     <header class="pcsec-h"><span class="t">${esc(sc.label)}</span><span class="n">${sc.n}건</span></header>
-    ${sc.items.map(it => (sc.showSub ? `<h3 class="pcsub">${subBadge(it)}<span>${subLabel(it)}</span><span class="n">${it.rows.length}건</span></h3>` : '')
+    ${sc.items.map(it => (sc.showSub && it.bk >= 0 ? `<h3 class="pcsub">${subBadge(it)}<span>${subLabel(it)}</span><span class="n">${it.rows.length}건</span></h3>` : '')
       + `<div class="pcgrid">${it.rows.map(card).join('')}</div>`).join('')}
     ${sc.note ? `<p class="pcmore">${esc(sc.note)}</p>` : ''}
   </section>`).join('');
@@ -835,8 +839,8 @@ fetch('./followers.json', {cache:'no-cache'}).then(function (r) { return r.ok ? 
   }, true);
 })();
 </script>
-<script src="./assets/cta.js?v=7" defer></script>
-<script src="./assets/precision.js?v=10" defer></script>
+<script src="./assets/cta.js?v=8" defer></script>
+<script src="./assets/precision.js?v=11" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 </body>
 </html>
