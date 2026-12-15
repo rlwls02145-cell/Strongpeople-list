@@ -163,20 +163,29 @@ function feedContentsUrl_() {
   return 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + FEED_PATH;
 }
 
-/** 저장소에 있는 현재 feed (없으면 빈 뼈대) */
+/** 저장소에 있는 현재 feed (없으면 빈 뼈대)
+ *  Contents API 는 1MB 넘는 파일의 본문을 주지 않는다(content=''/encoding=none).
+ *  그래서 sha 는 API 에서, 본문은 raw 에서 받는다. 본문을 못 읽으면 덮어쓰지 않고 멈춘다. */
 function feedGetRemote_(token) {
-  var res = UrlFetchApp.fetch(feedContentsUrl_() + '?ref=' + GH_REF, {
+  var meta = UrlFetchApp.fetch(feedContentsUrl_() + '?ref=' + GH_REF, {
     method: 'get', headers: feedHeaders_(token), muteHttpExceptions: true
   });
-  var code = res.getResponseCode();
+  var code = meta.getResponseCode();
   if (code === 404) return { sha: '', payload: { items: [] } };
-  if (code !== 200) throw new Error('feed 조회 실패 (' + code + '): ' + res.getContentText());
-  var body = JSON.parse(res.getContentText());
-  var text = Utilities.newBlob(Utilities.base64Decode(body.content.replace(/\s/g, ''))).getDataAsString('UTF-8');
+  if (code !== 200) throw new Error('feed 조회 실패 (' + code + '): ' + meta.getContentText());
+  var sha = JSON.parse(meta.getContentText()).sha;
+
+  var rawUrl = 'https://raw.githubusercontent.com/' + GH_OWNER + '/' + GH_REPO + '/' + GH_REF + '/' + FEED_PATH;
+  var raw = UrlFetchApp.fetch(rawUrl, { method: 'get', headers: feedHeaders_(token), muteHttpExceptions: true });
+  if (raw.getResponseCode() !== 200) {
+    throw new Error('feed 본문 조회 실패 (' + raw.getResponseCode() + ') — 덮어쓰지 않고 중단');
+  }
   var payload;
-  try { payload = JSON.parse(text); } catch (e) { payload = { items: [] }; }
-  if (!payload.items) payload.items = [];
-  return { sha: body.sha, payload: payload };
+  try { payload = JSON.parse(raw.getContentText()); } catch (e) {
+    throw new Error('feed 본문 JSON 해석 실패 — 덮어쓰지 않고 중단: ' + e);
+  }
+  if (!payload || !payload.items) throw new Error('feed 본문에 items 가 없습니다 — 덮어쓰지 않고 중단');
+  return { sha: sha, payload: payload };
 }
 
 /** 30일 구간만 새 값으로 바꾸고 3개월 밖은 덜어낸 항목 목록 */
@@ -220,6 +229,10 @@ function syncCafeFeedToGitHub() {
 
   var merged = feedMerge_(oldItems, fresh, feedShift_(0));
   if (!merged.items.length) throw new Error('합칠 항목이 없습니다. 중단.');
+  if (oldItems.length > 1000 && merged.items.length < oldItems.length * 0.75) {
+    throw new Error('합친 결과가 기존(' + oldItems.length + '건)의 75% 미만(' + merged.items.length +
+                    '건) — 이상 징후라 커밋하지 않고 중단');
+  }
 
   var dates = merged.items.map(function (x) { return x.date; }).sort();
   var payload = {
