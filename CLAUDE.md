@@ -10,7 +10,8 @@
 (주)강한사람들의 단가표·채널 리스트·상품 안내·레퍼런스·가이드를 **고정 링크 GitHub Pages 웹**으로 제공한다.
 원본 구글시트·노션은 내부 관리용으로만 쓰고, **고객·아웃바운드에 보내는 링크는 이 저장소의 페이지만** 쓴다.
 
-- 배포: `https://rlwls02145-cell.github.io/Strongpeople-list/`
+- 배포: 커스텀 도메인 `https://proposal.strongpeople-ad.com/` (저장소 루트 `CNAME` 한 줄, Cloudflare DNS → `rlwls02145-cell.github.io`). 기존 `https://rlwls02145-cell.github.io/Strongpeople-list/` 는 자동 301. 경로에 `/Strongpeople-list/` 를 하드코딩하지 말고 `./` 상대경로를 쓴다(og:image 만 절대 주소). `tools/live_check.py` 기본 점검 주소도 이 도메인이며, 인증서 발급 전 미응답이면 github.io 로 대체한다. 이 도메인(`-ad.com`)은 대표 지시(2026-12-15)로 웹 호스팅에만 허용 — 메일 본문·서명·발송 계정은 계속 `@strongpeople.co.kr`.
+- 무료 샘플 신청: 모든 `tally.so/r/GezMLZ` 링크는 `assets/apply.js` 가 페이지 안 모달(Tally 임베드)로 연다. 고정 진입은 `?apply=1` 또는 `#sample-form`(1호기 메일 CTA용 · 예: `proposal.html?type=3&apply=1`). 안내 문구는 "신청 후 24시간 내 맞춤 원고·기획 샘플 1건 무료 · 계약 의무 없음"으로 통일(type 4 대행사 제외).
 - 브랜치: `main` push → Pages 자동 빌드
 
 ---
@@ -149,7 +150,7 @@
 ### 그 외
 - `data.json`: `cafe_hotdeal` 49 / `comm_hotdeal` 81 / `comm_general` 39 (합 169채널)
 - `press_data.json`: `cats` 11 / `rows` 261
-- `references_data.json`: 탭 `cafe`·`hotdeal`·`thread`·`danggeun`·`blog`·`insta`. 자동 수집은 `tools/sync_references.py`(주 1회 `sync-references.yml`, 소스 `data/cafe_feed.json` + 공개 시트 5종, 한 회차 약 17분·0.6초 간격, 진행 상태 `data/sync_state.json`)가 **덧붙이기만** 한다 — 기존 행은 지우지 않고 자동 행에는 `a:1`이 붙는다. 선정: 3개월 내 살아 있는 글 중 조회 1,000+ 또는 댓글 10+, 카테고리당 최대 50건, 같은 카테고리가 50건이면 독립 그룹으로 자동 분리, 10건 미만이면 3개월 이전 우수 건으로 보충. 스레드는 `threads.com/share/…`를 최종 주소로 바꿔 `/@아이디/post/코드` 기준으로 중복을 막는다. 인스타는 누적 데이터 `data/insta_posts.json`에 매달 쌓고 `tools/build_insta_top4.py`가 계정당 카드뉴스 Top 2 + 릴스 Top 2만 제안서(`proposal.html`)·`precision.js`에 반영한다.
+- `references_data.json`: 탭 `cafe`·`hotdeal`·`thread`·`danggeun`·`blog`·`insta`. 자동 수집은 `tools/sync_references.py`(주 1회 `sync-references.yml`, 소스 `data/cafe_feed.json` + 공개 시트 5종, 한 회차 약 17분·0.6초 간격, 진행 상태 `data/sync_state.json`)가 **덧붙이기만** 한다 — 기존 행은 지우지 않고 자동 행에는 `a:1`이 붙는다. 선정: 3개월 내 살아 있는 글 중 조회 1,000+ 또는 댓글 10+, 카테고리당 최대 50건, 같은 카테고리가 50건이면 독립 그룹으로 자동 분리, 10건 미만이면 3개월 이전 우수 건으로 보충. 스레드는 `threads.com/share/…`를 최종 주소로 바꿔 `/@아이디/post/코드` 기준으로 중복을 막는다. 인스타는 누적 데이터 `data/insta_posts.json`에 매달 쌓고 `tools/build_insta_top4.py`가 계정당 카드뉴스 Top 2 + 릴스 Top 2만 제안서(`proposal.html`)·`precision.js`에 반영한다. **당근마켓은 조회수 100 미만 글을 수록하지 않는다**(`sync_references.py`의 `DG_MIN_VIEWS=100`, 정본 `references_data.json` 동일 적용 · 2026-12-15 대표 지시).
 - **시트 자동 반영**: `.github/workflows/sync-sheets.yml`(매일 12:00 KST + 수동)이 `tools/sync_sheets.py`를 실행한다. `tools/sheet_snapshot.json`과 비교해 시트에서 바뀐 칸만 반영하므로 웹에서 손으로 고친 값은 남는다.
 - **시트 수정 즉시 실행**: 두 시트의 installable `onEdit` 트리거(Apps Script 독립형 「강한사람들 단가표 자동 동기화」, 코드는 `apps_script_Code.gs`)가 90초 디바운스 뒤 `sync-sheets.yml`을 `workflow_dispatch`로 부른다. 새 시트를 추가하거나 트리거를 다시 걸 때는 그 프로젝트에서 `setupTriggers()`를 실행한다. 레퍼런스 시트는 `apps_script_Code.gs`의 `REF_ID`에 ID를 넣은 뒤 같은 방식으로 건다.
 - **카페 발행 피드(2026-12-15)**: `data/cafe_feed.json`은 주간 `발행이력`(`1_mxwQuog…`) + 야간 담당자 8탭(`1XKOiH_1…`)에서 최근 30일 유효 URL(삭제 제외·`cafe.naver.com` 게시글만·URL 중복 제거)을 뽑아 **3개월(92일) 창**으로 유지하는 파일이다. 생성·커밋은 같은 앱스크립트의 `CafeFeed.gs`/`syncCafeFeedToGitHub`가 **매주 월요일 09시대**(트리거 1건)에 한다. 30일 구간만 새 값으로 갈아끼우고, 변경이 없거나 합친 결과가 기존 75% 미만이면 커밋하지 않는다. 이 경로가 Contents API로 직접 쓰므로 `GH_TOKEN`에 **Contents: Read and write**가 있다(추천 집계는 계속 `workflow_dispatch`만 사용). 시트를 읽는 것이라 GitHub Actions(공개 CSV)로는 불가능하다 — 두 시트가 비공개다.
