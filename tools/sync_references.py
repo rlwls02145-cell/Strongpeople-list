@@ -12,7 +12,7 @@
   - 신규 후보는 비로그인 방문자처럼 열어 '살아 있는 글'만, 조회수·댓글을 읽어 기준을 넘길 때만 넣는다.
       카페·핫딜·스레드 : 최근 3개월 글 중 조회 1,000+ 또는 댓글 10+ . 카테고리당 최대 50건(초과 시 조회·댓글 높은 순).
                         카테고리가 10건 미만이면 3개월 이전 우수 건·조회 500+ 로 10건까지 보충한다.
-      당근            : 살아 있는 글 전부(1,000+/10+ 우선). 카테고리당 50건.
+      당근            : 살아 있는 글 중 조회 100 이상만(1,000+/10+ 우선). 카테고리당 50건.
       블로그          : 비로그인으로는 조회수가 안 보이므로 살아 있는 글을 그대로 반영.
   - 카테고리는 시트 분류·업체명·제목 키워드로 자동 매핑. 기존 그룹이 있으면 거기에, 없으면 '기타'(탭 기본 그룹)에 묶고,
     같은 카테고리가 50건에 닿으면 독립 그룹으로 자동 분리한다.
@@ -48,6 +48,7 @@ WINDOW_DAYS = 92
 CAT_CAP = 50
 CAT_MIN = 10
 MIN_VIEWS, MIN_COMMENTS, B_VIEWS = 1000, 10, 500
+DG_MIN_VIEWS = 100  # 당근은 조회 100 미만 글은 수록하지 않는다(2026-12-15 대표 지시)
 WORKERS = 2
 PENDING_DAYS = 3  # 글이 올라온 지 이 일수가 지나야 조회수를 믿는다
 DEFAULT_GROUP = {"cafe": "📦 기타", "hotdeal": "📦 기타", "danggeun": "📦 기타",
@@ -403,6 +404,9 @@ async def run(a):
                     return
                 v = r["views"] if r["views"] is not None else c.get("v")
                 cm = r["comments"] if r["comments"] is not None else c.get("c")
+                if c["tab"] == "danggeun" and (v or 0) < DG_MIN_VIEWS:
+                    seen[hk] = ["L", v or 0, cm or 0]
+                    return
                 row = build_row(c, u, r, v, cm)
                 recent = (not c["date"]) or c["date"] >= cutoff
                 good = (v or 0) >= MIN_VIEWS or (cm or 0) >= MIN_COMMENTS

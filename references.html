@@ -151,6 +151,15 @@
   .layout{display:block}
   .side-in{min-width:0}
   #pcgroups{display:none}
+  #best{margin:0 0 26px;padding:18px 18px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  .best-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 2px 12px}
+  .best-h b{font-size:16px;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+  .best-h span{font-size:12.5px;color:var(--ink-3);line-height:1.5}
+  .bestgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .bestgrid .pccard{position:relative}
+  .bestgrid .bno{position:absolute;top:10px;left:12px;font:800 11px/1 var(--mono,monospace);color:var(--accent)}
+  @media (max-width:900px){.bestgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:560px){.bestgrid{grid-template-columns:minmax(0,1fr)}#best{padding:14px 12px}}
   .pcsec{margin-bottom:22px}
   .pcsec:last-child{margin-bottom:4px}
   .pcsec-h{display:flex;align-items:baseline;gap:8px;margin:0 2px 9px}
@@ -354,7 +363,7 @@
 <link rel="stylesheet" href="./assets/site.css?v=2">
 <link rel="stylesheet" href="./assets/editorial.css">
 <link rel="stylesheet" href="./assets/fx.css?v=5">
-<link rel="stylesheet" href="./assets/precision.css?v=8">
+<link rel="stylesheet" href="./assets/precision.css?v=9">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 </head>
 <body>
@@ -431,13 +440,17 @@
     </div>
   </details>
   <a class="side-cta" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">
-    <b>무료 기획안 받기 <i>↗</i></b>
+    <b>무료 샘플 받기 <i>↗</i></b>
     <span>업종·제품만 보내면 맞는 레퍼런스와 견적을 보내요</span>
   </a>
   </div>
   </aside>
 
   <main class="main">
+  <section id="best" hidden aria-label="대표 베스트 사례">
+    <div class="best-h"><b>대표 베스트 사례</b><span>업종 구분 없이 조회수가 가장 높았던 글입니다. 아래에서 우리 업종 글을 이어서 찾아보세요.</span></div>
+    <div class="bestgrid" id="bestGrid"></div>
+  </section>
   <section id="list">
     <div class="list-head">
       <h2 id="listTitle">카페 진행 레퍼런스</h2>
@@ -463,7 +476,7 @@
       <p>업종과 제품만 알려 주세요.<br>원고 샘플 1건을 먼저 써서 보내요.</p>
     </div>
     <div class="cta-act">
-      <a class="p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 기획안 받기 ↗</a>
+      <a class="p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기 ↗</a>
       <a class="g" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡 상담</a>
     </div>
   </section>
@@ -671,7 +684,27 @@ function subBadge(it) {
   return it.bk < 3 ? `<span class="tb ${TB_CLASS[TYPE_ORDER[it.bk]]}">${TYPE_ORDER[it.bk]}</span>` : '';
 }
 
+/* 대표 베스트 사례: 카페·핫딜 전체 업종에서 조회수 상위 6건(데이터가 늘면 자동으로 바뀐다) */
+function viewsOf(r) {
+  const m = /조회\s*([\d.,]+)([천만]?)/.exec(r.m || '');
+  return m ? parseFloat(m[1].replace(/,/g, '')) * ({'': 1, '천': 1e3, '만': 1e4})[m[2]] : 0;
+}
+function renderBest() {
+  const all = [];
+  ['cafe', 'hotdeal'].forEach(t => (DATA[t] || []).forEach(g => g.rows.forEach(r => { const v = viewsOf(r); if (v > 0) all.push({r, v, g: g.label, t}); })));
+  all.sort((a, b) => b.v - a.v);
+  $('#bestGrid').innerHTML = all.slice(0, 6).map((x, i) => {
+    const sub = [x.g.replace(/^[^\w가-힣]+/, ''), x.r.t].filter(Boolean).join(' · ');
+    return `<a class="pccard fx-lift" href="${esc(x.r.u || '#')}" target="_blank" rel="noopener">
+      <span class="pc-top"><span class="bno">BEST ${i + 1}</span><span class="pc-go">원문 보기 ↗</span></span>
+      <span class="pc-name" style="margin-top:6px">${esc(x.r.n)}</span>
+      <span class="pc-sub">${esc(sub)}</span>
+      <span class="pc-m">${esc(x.r.m)}</span>
+    </a>`;
+  }).join('');
+}
 function render() {
+  $('#best').hidden = !(['cafe', 'hotdeal'].includes(state.tab) && !state.q.trim() && state.ind === -1 && !state.k && !state.type);
   const S = SECTIONS[state.tab];
   const q = state.q.trim().toLowerCase();
   const all = rowsOf(state.tab);
@@ -805,6 +838,7 @@ $('#clientLink') && ($('#clientLink').onclick = () => {
 });
 
 syncTabs();
+renderBest();
 renderChips();
 render();
 /* 직영 8개 채널명 옆에 현재 팔로워 수 — followers.json 기준 */

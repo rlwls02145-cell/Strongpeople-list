@@ -70,13 +70,49 @@
   .hero{background:#0B0B0B;color:var(--hero-ink);padding:clamp(30px,4vw,54px) 0 clamp(28px,3.4vw,44px)}
   .hero-in{max-width:var(--wrap);margin:0 auto;padding:0 clamp(18px,3.4vw,28px)}
   .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--serif,"JetBrains Mono",monospace);font-size:11px;letter-spacing:.12em;color:var(--hero-dim);margin-bottom:14px}
-  .eyebrow i{width:5px;height:5px;border-radius:50%;background:#8FCBD2;box-shadow:0 0 0 4px rgba(143,203,210,.18)}
+  .eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--hc,#8FCBD2);box-shadow:0 0 0 4px color-mix(in srgb,var(--hc,#8FCBD2) 20%,transparent)}
   .hero h1{font-family:var(--display,"Noto Serif KR",serif);font-weight:500;font-size:clamp(24px,3.3vw,38px);line-height:1.34;letter-spacing:-.03em;color:#fff}
-  .hero h1 em{font-style:normal;color:#8FCBD2;font-weight:700}
+  .hero h1 em{font-style:normal;color:var(--hc,#8FCBD2);font-weight:700}
   .hero-lede{margin-top:14px;max-width:48em;font-size:clamp(13.5px,1.15vw,15px);line-height:1.85;color:var(--hero-dim);white-space:pre-line}
   .flow{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
   .flow span{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font-size:12px;color:rgba(255,255,255,.84)}
-  .flow b{font-family:var(--serif,"JetBrains Mono",monospace);font-size:9.5px;letter-spacing:.1em;color:#8FCBD2;font-weight:400}
+  .flow b{font-family:var(--serif,"JetBrains Mono",monospace);font-size:9.5px;letter-spacing:.1em;color:var(--hc,#8FCBD2);font-weight:400}
+
+  /* ── 타입별 표지 차별화: 포인트 컬러·배지·목업 ── */
+  article.type[data-type="1"] .hero{--hc:#8FCBD2}
+  article.type[data-type="2"] .hero{--hc:#FFB26B}
+  article.type[data-type="3"] .hero{--hc:#8ED3AE}
+  article.type[data-type="4"] .hero{--hc:#A9BCFF}
+  article.type[data-type="5"] .hero{--hc:#F59BC3}
+  .hero-act .hero-cta:hover{background:color-mix(in srgb,var(--hc,#A9DAE0) 70%,#fff);border-color:color-mix(in srgb,var(--hc,#A9DAE0) 70%,#fff)}
+  .tbadge{display:block;margin:0 0 10px;padding:4px 11px;border-radius:999px;background:var(--hc);color:#111;font-size:11.5px;font-weight:850;letter-spacing:-.01em}
+  body .hero h1 em{color:var(--hc,#8FCBD2)!important}
+  .hero .num{border-color:color-mix(in srgb,var(--hc,#8FCBD2) 30%,transparent)}
+  .hero .num b{color:var(--hc,#8FCBD2)}
+  .hero .x12-cyc li{border-color:color-mix(in srgb,var(--hc,#8FCBD2) 45%,transparent)}
+  .hero .x12-cyc li b{color:var(--hc,#8FCBD2)}
+  .tbadge{width:fit-content;justify-self:start;align-self:start}
+  .hero-in>.tbadge+br{display:none}
+  html body .hero h1 em{color:var(--hc,#8FCBD2)!important;background:none!important;-webkit-text-fill-color:var(--hc,#8FCBD2)!important}
+  html body .hm-cap{background:#111!important;color:#fff!important}
+  html body .hm-cap em{background:transparent;color:rgba(255,255,255,.92)}
+  .hm-ig{align-content:start}
+  .hm-ig span{align-self:start}
+  .hm{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .hm>*{border:1px solid color-mix(in srgb,var(--hc) 45%,transparent);border-radius:12px;background:rgba(255,255,255,.05);padding:10px 13px;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.88)}
+  .hm b{color:var(--hc);font-weight:800}
+  .hm-search{flex:1 1 100%;display:flex;align-items:center;gap:10px;border-radius:999px!important;padding:11px 16px!important;background:#fff!important;color:#222!important;max-width:520px}
+  .hm-search i{font-style:normal;color:#03a94d;font-weight:900}
+  .hm-search span{margin-left:auto;font-size:11.5px;color:#888}
+  .hm-t5{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:14px;align-items:stretch;margin-top:20px}
+  .hm-ig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+  .hm-ig span{border:1px solid color-mix(in srgb,var(--hc) 45%,transparent);border-radius:11px;background:rgba(255,255,255,.05);padding:8px 9px;font-size:11.5px;line-height:1.35;color:rgba(255,255,255,.85);min-width:0}
+  .hm-ig span b{display:block;font-size:14px;color:var(--hc);font-weight:800;margin-top:2px}
+  .hm-cap{display:block;align-self:start;border:1px solid color-mix(in srgb,var(--hc) 55%,transparent);border-radius:12px;overflow:hidden;background:#111;padding:0;cursor:zoom-in;position:relative;text-align:left;color:#fff}
+  .hm-cap img{display:block;width:100%;height:112px;object-fit:cover;object-position:top}
+  .hm-cap em{display:block;font-style:normal;font-size:11px;line-height:1.4;padding:7px 9px;color:rgba(255,255,255,.9)}
+  .hm-cap em b{color:var(--hc)}
+  @media (max-width:640px){.hm-t5{grid-template-columns:minmax(0,1fr)}.hm-ig{grid-template-columns:repeat(2,minmax(0,1fr))}.hm-cap{display:grid;grid-template-columns:96px minmax(0,1fr)}.hm-cap img{height:100%;min-height:78px}}
   .hero-cta{display:inline-flex;align-items:center;gap:9px;margin-top:22px;min-height:46px;padding:0 22px;border-radius:999px;
     background:#F2EFE9;border:1px solid #F2EFE9;color:#0B0B0B;font-size:13.5px;font-weight:750;letter-spacing:-.02em;
     transition:transform .15s ease,background .15s ease}
@@ -317,7 +353,7 @@
   .num small{font-size:.48em;font-weight:800;letter-spacing:-.02em;margin-left:2px}
   .num > span{display:block;margin-top:7px;font-size:12.5px;font-weight:650;line-height:1.45;color:#fff;word-break:keep-all}
   .hero-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
-  .hero-act .hero-cta{margin-top:0;min-height:56px;padding:0 28px;font-size:16px;font-weight:850;background:#8FCBD2;border-color:#8FCBD2;color:#111}
+  .hero-act .hero-cta{margin-top:0;min-height:56px;padding:0 28px;font-size:16px;font-weight:850;background:var(--hc,#8FCBD2);border-color:var(--hc,#8FCBD2);color:#111}
   .hero-act .hero-cta:hover{background:#A9DAE0;border-color:#A9DAE0}
   .hero-alt{display:inline-flex;align-items:center;min-height:50px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:#fff;font-size:14px;font-weight:700}
   .hero-sub{flex-basis:100%;margin:0;font-size:12px;color:rgba(255,255,255,.78);word-break:keep-all}
@@ -557,7 +593,7 @@
 <link rel="stylesheet" href="./assets/site.css?v=2">
 <link rel="stylesheet" href="./assets/editorial.css">
 <link rel="stylesheet" href="./assets/fx.css?v=5">
-<link rel="stylesheet" href="./assets/precision.css?v=8">
+<link rel="stylesheet" href="./assets/precision.css?v=9">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <link rel="stylesheet" href="./assets/system.css?v=7">
 </head>
@@ -581,7 +617,7 @@
 <article class="type" data-type="1">
   <section class="hero">
     <div class="hero-in">
-      <p class="eyebrow"><i></i>(주)강한사람들 × 그느드컴퍼니 · 통합 풀사이클 제안</p>
+      <span class="tbadge">통합 풀사이클</span><br><p class="eyebrow"><i></i>(주)강한사람들 × 그느드컴퍼니 · 통합 풀사이클 제안</p>
       <h1>인스타에서 본 사람이 <br><em>네이버에서 길을 잃습니다.</em></h1>
       <p class="hero-lede">인스타에서 보고, 네이버에서 검색하고, 후기를 본 뒤 결제합니다.
 한 군데만 비어도 광고비만 나갑니다.
@@ -923,7 +959,7 @@
 <article class="type" data-type="2" hidden>
   <section class="hero">
     <div class="hero-in">
-      <p class="eyebrow"><i></i>(주)강한사람들 · 핫딜·특가 업체 제안</p>
+      <span class="tbadge">핫딜 · 특가 전용</span><br><p class="eyebrow"><i></i>(주)강한사람들 · 핫딜·특가 업체 제안</p>
       <h1>특가 글만 뿌리고 끝내면 <br><em>최저가를 걸어도</em><br>결제로 안 이어집니다.</h1>
       <p class="hero-lede">링크를 누른 사람은 결제 직전에 네이버부터 쳐 봅니다.
 그때 후기가 비어 있으면 그대로 나갑니다.
@@ -934,6 +970,7 @@
         <div class="num"><b><span data-count>221</span><small>만</small></b><span>직영 인스타 8개 페이지 팔로워</span></div>
         <div class="num"><b><span>31</span><small>%</small></b><span>패키지 최대 할인</span></div>
       </div>
+      <div class="hm" aria-label="핫딜 후 네이버 검색 예시"><div class="hm-search"><i>N</i>브랜드명 후기<span>링크 클릭 → 결제 전 검색</span></div><div><b>핫딜 글</b> 유입 → <b>카페 후기</b> 노출 → 결제</div></div>
       <div class="hero-act">
         <a class="hero-cta" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">30초 신청하고 무료 샘플 받기 <i aria-hidden="true">→</i></a>
         <a class="hero-alt" href="./index.html?client=1" target="_blank" rel="noopener">핫딜 169곳 단가표 ↗</a>
@@ -1203,7 +1240,7 @@
 <article class="type" data-type="3" hidden>
   <section class="hero">
     <div class="hero-in">
-      <p class="eyebrow"><i></i>(주)강한사람들 · 병의원 전용 제안</p>
+      <span class="tbadge">병의원 · 광고 표시 준수</span><br><p class="eyebrow"><i></i>(주)강한사람들 · 병의원 전용 제안</p>
       <h1>대가성 리뷰는 적발되면 <br><em>병원도 같이 제재</em>받을 수 있습니다.</h1>
       <p class="hero-lede">그래서 후기는 만들지 않고, 병원 이름과 광고 표시를 붙인 안내글만 올립니다.
 병원 위치·진료 안내·건강정보를 동네 카페·스레드·당근·병원 PR로 전합니다.</p>
@@ -1213,6 +1250,7 @@
         <div class="num"><b>50~500<small>만 원</small></b><span>병의원 패키지 구성</span></div>
         <div class="num"><b>0<small>건</small></b><span>효과 보장 · 전후 사진</span></div>
       </div>
+      <div class="hm" aria-label="병의원 게시 기준"><div><b>✓</b> 병원명·광고 표시 명시</div><div><b>✓</b> 진료 안내·위치·건강정보</div><div><b>✕</b> 대가성 리뷰 · 전후 사진</div></div>
       <div class="hero-act">
         <a class="hero-cta" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">30초 신청하고 무료 샘플 받기 <i aria-hidden="true">→</i></a>
         <p class="hero-sub">칸 3개 + 채널 선택. '아직 잘 모르겠어요'를 고르면 가장 빠릅니다.</p>
@@ -1411,7 +1449,7 @@
 <article class="type" data-type="4" hidden>
   <section class="hero">
     <div class="hero-in">
-      <p class="eyebrow"><i></i>(주)강한사람들 · 대행사·실행사 전용 · B2B 직거래 실행 단가</p>
+      <span class="tbadge">대행사 B2B 직거래</span><br><p class="eyebrow"><i></i>(주)강한사람들 · 대행사·실행사 전용 · B2B 직거래 실행 단가</p>
       <h1>수정 답이 하루씩 밀리는 건 <br><em>중간 업체 때문입니다.</em></h1>
       <p class="hero-lede">저희는 재대행 없는 직접 실행사입니다. 외주 실행사와 단가·답장 속도를 비교하는 대행사를 위해 만든 단가표입니다.</p>
       <div class="nums">
@@ -1420,6 +1458,7 @@
         <div class="num"><b><span>24</span><small>시간</small></b><span>안에 삭제되면 1회 재진행</span></div>
         <div class="num"><b>당일</b><span>수정 요청 답변</span></div>
       </div>
+      <div class="hm" aria-label="대행사 단가 요약"><div><b>카페</b> 13,000원~ · 최소 10건</div><div><b>삭제</b> 24시간 내 1회 재진행</div><div><b>수정</b> 당일 답변 · 재대행 없음</div></div>
       <div class="hero-act">
         <a class="hero-cta" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오 채널로 문의 <i aria-hidden="true">→</i></a>
         <a class="hero-alt" href="tel:18009014">미팅·전화 1800-9014</a>
@@ -1767,7 +1806,7 @@
 <article class="type" data-type="5" hidden>
   <section class="hero">
     <div class="hero-in">
-      <p class="eyebrow"><i></i>그느드컴퍼니 × (주)강한사람들 · 인스타·메타 광고 집행 브랜드용</p>
+      <span class="tbadge">SNS 확산 · 직영 221만</span><br><p class="eyebrow"><i></i>그느드컴퍼니 × (주)강한사람들 · 인스타·메타 광고 집행 브랜드용</p>
       <h1 class="h1-t5">인스타에서 본 브랜드를 <br><em>사람들은 네이버에서</em><br><em>다시 찾아봅니다.</em></h1>
       <p class="hero-lede">직영 인스타 8개 페이지에 먼저 올리고, 네이버 검색에는 후기를 맞춰 둡니다.</p>
       <div class="nums">
@@ -1776,6 +1815,7 @@
         <div class="num"><b>1<small>팀</small></b><span>기획 → 확산 → 입소문 → 네이버 검색</span></div>
         <div class="num"><b><span>20</span><small>%</small></b><span>다중 게재 최대 할인</span></div>
       </div>
+      <div class="hm-t5" aria-label="직영 인스타 8개 지면과 실제 인사이트"><div class="hm-ig"><span>일상의 모든것<b>64.6만</b></span><span>남녀생활백서<b>39.4만</b></span><span>여행, 여기서 행복할 것<b>33.2만</b></span><span>이슈포인트<b>25.3만</b></span><span>오늘밥뭐먹을래<b>18.9만</b></span><span>일상기록<b>16.7만</b></span><span>꽃분이<b>13.7만</b></span><span>먹을까<b>9.2만</b></span></div><button type="button" class="hm-cap gal-i" data-src="./assets/img/insights/insight-02.png" data-cap="조회 13.2만 · 공유 4천 · 저장 679"><img src="./assets/img/insights/insight-02.png" alt="인스타 인사이트 캡처: 조회 13.2만, 공유 4천" loading="lazy"><em><b>실제 인사이트</b> 조회 13.2만 · 공유 4천</em></button></div>
       <div class="hero-act">
         <a class="hero-cta" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">30초 신청하고 무료 샘플 받기 <i aria-hidden="true">→</i></a>
         <a class="hero-alt" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">카톡 직통 · 맞춤 견적</a>
@@ -2053,7 +2093,7 @@
     <div class="cta-act">
       <a class="p" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">30초 신청하기</a>
       <a href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡으로 문의</a>
-      <p class="cta-n">칸 3개 · 비용 없음 · 표기 금액은 <b>VAT 별도</b></p>
+      <p class="cta-n">신청 후 24시간 내 맞춤 원고·기획 샘플 1건 무료 · 계약 의무 없음 · 표기 금액은 <b>VAT 별도</b></p>
     </div>
   </div>
 </section>
@@ -2140,7 +2180,7 @@
       h: '무료 원고·기획 샘플 1건을<br>먼저 보냅니다.',
       s: '필요한 건 업종과 예산, 두 가지입니다. 채널과 수량을 맞춰 다시 짜서 보냅니다.\n계약 얘기 없이 받아 보고 정하면 됩니다.',
       b: [[TALLY, '30초 신청하기', 'p'], [KAKAO, '카카오톡으로 문의', '']],
-      n: '칸 3개 · 비용 없음 · 표기 금액은 <b>VAT 별도</b>'
+      n: '신청 후 24시간 내 맞춤 원고·기획 샘플 1건 무료 · 계약 의무 없음 · 표기 금액은 <b>VAT 별도</b>'
     },
     2: {
       k: 'FREE SAMPLE',
@@ -2164,8 +2204,8 @@
       n: '담당자 직통 <b>wkdwltjs26@strongpeople.co.kr</b>'
     },
     5: {
-      k: 'FREE PLAN',
-      h: '인스타 무료 기획안과<br>원고 샘플을 같이 보냅니다.',
+      k: 'FREE SAMPLE',
+      h: '인스타 맞춤 원고·기획 샘플 1건을<br>무료로 보냅니다.',
       s: '제품 링크나 인스타 계정 하나면 됩니다.\n어느 지면에 어떤 구도로 올릴지 먼저 그려서 보냅니다. 맞춤 견적은 카톡이 가장 빠릅니다.',
       b: [[TALLY, '30초 신청하기', 'p'], [KAKAO_G, '그느드 카카오톡', '']],
       n: '박지현 팀장 · <b>010-2878-4616</b> · <b>qkrwl6309@strongpeople.co.kr</b>'

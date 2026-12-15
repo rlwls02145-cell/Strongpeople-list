@@ -90,7 +90,8 @@ def main():
                 open(path, "w", encoding="utf-8", newline="").write(new)
     path = os.path.join(ROOT, "assets", "precision.js")
     s = open(path, encoding="utf-8", newline="").read()
-    new, n = re.subn(r"  var D = \{\n.*?\n  \};", lambda m: d_js(accts), s, count=1, flags=re.S)
+    crlf = "\r\n" in s
+    new, n = re.subn(r"  var D = \{\r?\n.*?\r?\n  \};", lambda m: d_js(accts).replace("\n", "\r\n") if crlf else d_js(accts), s, count=1, flags=re.S)
     if n == 0:
         sys.exit("precision.js 에서 SP_IG_POSTS 데이터를 찾지 못함")
     if new != s:

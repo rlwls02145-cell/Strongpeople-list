@@ -107,11 +107,11 @@
   if (!own) {
   if (!c) return;
   end.className = 'spcta';
-  end.setAttribute('aria-label', '무료 기획안 · 상담');
-  end.innerHTML = '<p class="spcta-k">FREE PLAN</p><h2>' + c[0].replace('\n', '<br>') + '</h2>'
+  end.setAttribute('aria-label', '무료 샘플 · 상담');
+  end.innerHTML = '<p class="spcta-k">FREE SAMPLE</p><h2>' + c[0].replace('\n', '<br>') + '</h2>'
     + '<p class="spcta-s">' + c[1] + '</p>'
-    + '<div class="spcta-btns">' + a(TALLY, /proposal/.test(location.pathname) ? '30초 신청' : '무료 기획안 받기', 'p') + a(KAKAO, '카톡으로 물어보기') + '</div>'
-    + '<p class="spcta-n">작성 1분 · 기획안 비용 없음 · 진행은 받아 보고 정하세요</p>';
+    + '<div class="spcta-btns">' + a(TALLY, /proposal/.test(location.pathname) ? '30초 신청' : '무료 샘플 받기', 'p') + a(KAKAO, '카톡으로 물어보기') + '</div>'
+    + '<p class="spcta-n">신청 후 24시간 내 맞춤 원고·기획 샘플 1건 무료 · 계약 의무 없음</p>';
   var foot = document.querySelector('footer');
   if (foot && foot.parentNode) foot.parentNode.insertBefore(end, foot);
   else document.body.appendChild(end);
@@ -134,7 +134,7 @@
 
   var fab = document.createElement('div');
   fab.className = 'spfab off';
-  fab.innerHTML = agency ? a('tel:18009014', '전화 상담', 't') + a(KAKAO, '단가 비교 카톡', 'k') : a('tel:18009014', '전화 상담', 't') + a(KAKAO, '카톡 상담', 'k') + a(TALLY, /proposal/.test(location.pathname) ? '30초 신청' : '무료 기획안 받기', 'p');
+  fab.innerHTML = agency ? a('tel:18009014', '전화 상담', 't') + a(KAKAO, '단가 비교 카톡', 'k') : a('tel:18009014', '전화 상담', 't') + a(KAKAO, '카톡 상담', 'k') + a(TALLY, /proposal/.test(location.pathname) ? '30초 신청' : '무료 샘플 받기', 'p');
   document.body.appendChild(fab);
 
   // 견적함 바·모달처럼 바닥에 붙은 것이 있으면 비켜 준다.
@@ -197,7 +197,7 @@
     gb.setAttribute('aria-label', '빠른 문의');
     var gk = gf === 'sns-products' ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';
     gb.innerHTML = '<a class="t" href="tel:18009014">전화 상담</a><a class="k" href="' + gk + '" target="_blank" rel="noopener">카톡 상담</a>' +
-      '<a class="p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 기획안 받기</a>';
+      '<a class="p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a>';
     document.body.appendChild(gb);
     document.body.classList.add('has-spquick');
     return;
