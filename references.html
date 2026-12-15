@@ -133,8 +133,8 @@
   .cards{display:grid;grid-template-columns:1fr;gap:7px}
   .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 13px}
   .row:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}
-  .r-main{min-width:0}
-  .r-name{font-size:14px;font-weight:700;letter-spacing:-.03em;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .r-main{display:block;min-width:0}
+  .r-name{display:block;font-size:14px;font-weight:700;letter-spacing:-.03em;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .r-meta{margin-top:3px;display:flex;align-items:center;gap:0;flex-wrap:wrap;font-size:11px;color:var(--ink-3);line-height:1.45}
   .r-meta span{white-space:nowrap}
   .r-meta span:not(:last-child)::after{content:"·";margin:0 6px;color:var(--line);font-weight:700}
@@ -407,6 +407,7 @@
       <button class="tab on" role="tab" data-tab="cafe" aria-selected="true">☕ 카페 <b id="cCafe">346</b></button>
       <button class="tab" role="tab" data-tab="hotdeal" aria-selected="false">🔥 핫딜 <b id="cHot">112</b></button>
       <button class="tab" role="tab" data-tab="thread" aria-selected="false">🧵 스레드 <b id="cThread">15</b></button>
+      <button class="tab" role="tab" data-tab="danggeun" aria-selected="false">🥕 당근마켓 <b id="cDang">0</b></button>
       <button class="tab" role="tab" data-tab="insta" aria-selected="false">📸 인스타그램 <b id="cInsta">8</b></button>
       <button class="tab" role="tab" data-tab="blog" aria-selected="false">✍️ 블로그 배포 <b id="cBlog">25</b></button>
       <button class="tab" role="tab" data-tab="press" aria-selected="false">📰 언론 기사 <b id="cPress">21</b></button>
@@ -480,7 +481,7 @@
 /* 블로그 배포·언론 기사 — 기존 references-extra.html 에서 링크가 열리는 것만 옮김(중복 제거). 이 두 탭은 references_data.json 이 아니라 여기서 관리한다. */
 const EXTRA = {"blog": ["https://blog.naver.com/l8nhbttc/223850847173", "https://blog.naver.com/e5sbq24l/223849887318", "https://blog.naver.com/w486svqa/223832408077", "https://blog.naver.com/cr987d6z/223829677767", "https://blog.naver.com/xsuz8kd0/223829674386", "https://blog.naver.com/lady30792/223821052211", "https://blog.naver.com/slow1437/223819531518", "https://blog.naver.com/y1svgh2n/223819545576", "https://m.blog.naver.com/oarpa8cw/223810311172", "https://blog.naver.com/uhfxb6qe/223879314570", "https://blog.naver.com/53alrdku/223879496699", "https://blog.naver.com/ey6bm3so/223880464588", "https://blog.naver.com/iv0ucq1y/223881796742", "https://blog.naver.com/rwverlyc/223882875364", "https://blog.naver.com/fikg03gd/223879637179", "https://blog.naver.com/xsuz8kd0/223882879244", "https://blog.naver.com/iv0ucq1y/223882886937", "https://blog.naver.com/rwverlyc/223889415193", "https://blog.naver.com/ynjxa590t2/223890744776", "https://blog.naver.com/ln836qso/223897848498", "https://blog.naver.com/kyp04q4o/223896717064", "https://blog.naver.com/xsuz8kd0/223902405914"], "press": [["어린이동아", "https://kids.donga.com/news/articleView.html?idxno=166025"], ["국민일보", "https://www.kmib.co.kr/article/view.asp?arcid=0028161131&code=61171811&cp=nv"], ["패션비즈", "https://fashionbiz.co.kr/article/216539"], ["전민일보", "https://www.jeonmin.co.kr/news/articleView.html?idxno=418415"], ["한경매거진", "https://magazine.hankyung.com/business/article/202505229385b"], ["한경매거진", "https://magazine.hankyung.com/business/article/202505229381b"], ["스타데일리뉴스", "https://www.stardailynews.co.kr/news/articleView.html?idxno=488094"], ["매일신문", "https://www.imaeil.com/page/view/2025052211245441422"], ["전민일보", "https://www.jeonmin.co.kr/news/articleView.html?idxno=418270"], ["경향신문", "https://www.khan.co.kr/article/202505221615018"], ["뉴스1", "https://www.news1.kr/industry/general-industry/5790972"], ["한국경제", "https://www.hankyung.com/article/202505217492O"], ["동아일보", "https://www.donga.com/news/Economy/article/all/20250521/131655107/1"], ["스타데일리뉴스", "https://www.stardailynews.co.kr/news/articleView.html?idxno=487953"], ["전민일보", "https://www.jeonmin.co.kr/news/articleView.html?idxno=418237"], ["새전북신문", "http://sjbnews.com/news/news.php?number=850603"], ["스타데일리뉴스", "https://www.stardailynews.co.kr/news/articleView.html?idxno=487935"], ["시선뉴스", "https://www.sisunnews.co.kr/news/articleView.html?idxno=224750"], ["경도신문", "http://www.kdpress.co.kr/news/articleView.html?idxno=137963"], ["IT비즈", "https://www.it-b.co.kr/news/articleView.html?idxno=81872"]]};
 
-/* 레퍼런스 데이터는 references_data.json. 새 건은 tools/merge_references.py 나 Apps Script 가 덧붙이기만 한다. */
+/* 레퍼런스 데이터는 references_data.json. 새 건은 tools/sync_references.py(주 1회)가 덧붙이고, tools/check_links.py(매일)가 확실히 사라진 글만 지운다. */
 fetch('./references_data.json', {cache:'no-cache'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (DATA) {
 
 /* 인스타 탭: 직영 8개는 원래 개별 게시물 링크 그대로, 제작 예시는 확정된 대표 게시물 4건, 실측 인사이트 캡처 10장은 공통 토글 */
@@ -515,8 +516,10 @@ function igPosts() {
 
 /* 블로그 배포 = 기존 블로그 행 + 추가 배포 링크, 언론 기사 = 추가 기사 링크(기존 기사 1건 포함) */
 (function () {
-  const oldBlog = (DATA.blog[0] && DATA.blog[0].rows) || [];
-  const oldPress = (DATA.blog[1] && DATA.blog[1].rows) || [];
+  DATA.danggeun = DATA.danggeun || [];
+  const isPress = g => /언론/.test(g.label || '');
+  const oldBlog = DATA.blog.filter(g => !isPress(g)).reduce((a, g) => a.concat(g.rows), []);
+  const oldPress = DATA.blog.filter(isPress).reduce((a, g) => a.concat(g.rows), []);
   const blogRows = oldBlog.map(r => Object.assign({}, r, {k: r.k || '네이버 블로그'})).concat(EXTRA.blog.map((u, i) => ({n: '블로그 배포 예시 ' + (i + 1), k: '네이버 블로그', t: '', u})));
   const pressRows = oldPress.map(r => ({n: r.n, k: r.k || '언론 송출', t: '', u: r.u}))
     .concat(EXTRA.press.map(p => ({n: p[0] + ' 기사', k: '언론 송출', t: '', u: p[1]})));
@@ -528,6 +531,7 @@ const SECTIONS = {
   cafe:    {title:'카페 진행 레퍼런스', unit:'건', indCol:'업종', nameCol:'브랜드 / 카페', note:'카페 진행 건은 실제 발행 링크 기준입니다. 24시간 내 삭제된 글은 1회 무상 A/S로 재발행합니다.', type:true},
   hotdeal: {title:'핫딜 레퍼런스', unit:'건', indCol:'업종', nameCol:'브랜드 / 품목', note:'핫딜형은 특가·구매 전환 목적의 글입니다. 최소 10건부터 진행합니다.', type:true},
   thread:  {title:'스레드 레퍼런스', unit:'건', indCol:'구분', nameCol:'레퍼런스 예시', note:'스레드는 팔로워 등급 없이 콘텐츠 기준으로 진행합니다. 조회수·노출은 보장하지 않습니다.', type:false},
+  danggeun:{title:'당근마켓 레퍼런스', unit:'건', indCol:'업종', nameCol:'동네생활 글', note:'당근 동네생활에 올라간 실제 글입니다. 누르면 원문이 열립니다.', type:false},
   insta:   {title:'인스타그램 콘텐츠 레퍼런스', unit:'건', indCol:'형식', nameCol:'콘텐츠', note:'직영 지면 게시물과 직접 만든 카드뉴스·릴스입니다. 누르면 인스타 원문이 열립니다.', type:false},
   blog:    {title:'블로그 배포 레퍼런스', unit:'건', indCol:'구분', nameCol:'레퍼런스', note:'실제 게시된 블로그 글입니다. 누르면 원문이 열립니다.', type:false},
   press:   {title:'언론 기사 레퍼런스', unit:'건', indCol:'구분', nameCol:'기사', note:'실제 송출된 기사입니다. 누르면 원문이 열립니다.', type:false}
@@ -544,7 +548,7 @@ function mark(t, q) {
 
 const state = {tab: 'cafe', ind: -1, q: '', type: '', k: ''};
 /* ?tab=cafe|hotdeal|thread — 링크로 바로 해당 탭 열기 */
-const TAB_ALIASES = {cafe: 'cafe', hotdeal: 'hotdeal', hot: 'hotdeal', thread: 'thread', threads: 'thread', insta: 'insta', instagram: 'insta', blog: 'blog', press: 'press', news: 'press'};
+const TAB_ALIASES = {cafe: 'cafe', hotdeal: 'hotdeal', hot: 'hotdeal', thread: 'thread', threads: 'thread', danggeun: 'danggeun', daangn: 'danggeun', carrot: 'danggeun', insta: 'insta', instagram: 'insta', blog: 'blog', press: 'press', news: 'press'};
 const START_TAB = TAB_ALIASES[(new URLSearchParams(location.search).get('tab') || '').toLowerCase()];
 if (START_TAB) state.tab = START_TAB;
 /* ?type=정보형|질문형|후기형 · ?group=병의원 — 상품 상세에서 특정 레퍼런스로 바로 연결 */
@@ -568,6 +572,7 @@ Object.keys(DATA).forEach(k => totals[k] = DATA[k].reduce((a, g) => a + g.rows.l
 $('#cCafe').textContent = totals.cafe;
 $('#cHot').textContent = totals.hotdeal;
 $('#cThread').textContent = totals.thread;
+$('#cDang').textContent = totals.danggeun;
 const hOf = r => String(r.k || '').replace('@', '').toLowerCase();
 const igCnt = rows => rows.reduce((a, r) => a + ((window.SP_IG_POSTS || {})[hOf(r)] ? 4 : 1), 0);
 $('#cInsta').textContent = igCnt(DATA.insta.reduce((a, g) => a.concat(g.rows), []));
@@ -840,7 +845,7 @@ fetch('./followers.json', {cache:'no-cache'}).then(function (r) { return r.ok ? 
 })();
 </script>
 <script src="./assets/cta.js?v=10" defer></script>
-<script src="./assets/precision.js?v=12" defer></script>
+<script src="./assets/precision.js?v=13" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 </body>
 </html>

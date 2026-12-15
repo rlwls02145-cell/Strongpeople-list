@@ -1,90 +1,472 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""구글시트 → references_data.json 자동 반영 (덧붙이기 전용).
+"""레퍼런스 자동 수집 — 피드·공개 시트에서 새 후보를 찾아 살아 있는 우수 글만 references_data.json 에 덧붙인다.
 
-원칙 (CLAUDE.md): 이미 있는 레퍼런스는 고치지도 지우지도 않는다. 시트에서 새로 생긴 URL 만
-tools/merge_references.py 의 merge() 로 덧붙인다. 시트에서 행이 사라져도 웹에서는 지우지 않는다.
-시트 ID 가 비어 있으면(미설정) 아무것도 하지 않고 건너뛴다.
+데이터 소스
+  (a) data/cafe_feed.json            비공개 카페 시트에서 피클·Apps Script 가 넣어 주는 최근 3개월 URL 피드
+  (b) 공개 시트 CSV 5종              핫딜 · 스레드(내부) · 블로그(내부) · 외부실행사 당근 · 외부실행사 스레드
 
-설정
-  REFERENCES_SHEET_ID  환경변수(워크플로 Variables) 또는 아래 REF_SHEET_ID 상수. 시트는 다른 시트처럼 '링크가 있는 모든 사용자 읽기'.
-  탭 이름 → references_data.json 키:  REF_TABS
-  각 탭 1행은 머리글, 2행부터 데이터. 열 순서(A~E):
-    A 그룹(예: 🏥 병의원 · 📌 직영 8개 지면)  B 이름(업체명/콘텐츠명)  C 품목·부가(없어도 됨)  D 유형(없어도 됨)  E URL(필수)
-  이름·그룹·URL 중 하나라도 비면 그 행은 건너뛴다.
+원칙
+  - 기존 references_data.json 의 레퍼런스는 지우지도 고치지도 않는다(스레드 주소 형식 정규화·중복 정리 제외).
+    자동으로 넣은 행에는 a:1 이 붙고, 상한 때문에 밀려나는 것도 자동 행뿐이다.
+  - 신규 후보는 비로그인 방문자처럼 열어 '살아 있는 글'만, 조회수·댓글을 읽어 기준을 넘길 때만 넣는다.
+      카페·핫딜·스레드 : 최근 3개월 글 중 조회 1,000+ 또는 댓글 10+ . 카테고리당 최대 50건(초과 시 조회·댓글 높은 순).
+                        카테고리가 10건 미만이면 3개월 이전 우수 건·조회 500+ 로 10건까지 보충한다.
+      당근            : 살아 있는 글 전부(1,000+/10+ 우선). 카테고리당 50건.
+      블로그          : 비로그인으로는 조회수가 안 보이므로 살아 있는 글을 그대로 반영.
+  - 카테고리는 시트 분류·업체명·제목 키워드로 자동 매핑. 기존 그룹이 있으면 거기에, 없으면 '기타'(탭 기본 그룹)에 묶고,
+    같은 카테고리가 50건에 닿으면 독립 그룹으로 자동 분리한다.
+  - 스레드는 threads.com/share/… 단축 주소를 최종 주소로 바꿔 /@아이디/post/코드 기준으로 중복을 막는다.
+  - 한 번에 처리하는 양은 --budget-min(기본 17분)으로 자르고, 못 다 본 후보는 data/sync_state.json 에 기록해 다음 회차에 이어 간다.
+    요청 사이 0.6초, 2병렬. 네이버 내부 API는 쓰지 않는다.
+
+사용
+  python tools/sync_references.py --dry-run --budget-min 2     # 시험(파일을 쓰지 않음)
+  python tools/sync_references.py                               # 한 회차 실행
+  python tools/sync_references.py --sources dg,blog,thr_ext     # 일부 소스만
 """
-import csv, io, os, sys, time, urllib.parse, urllib.request
+import argparse, asyncio, csv, datetime, io, os, re, sys, time, urllib.request
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-import merge_references  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ref_common as rc  # noqa: E402
 
-REF_SHEET_ID = ''  # 레퍼런스 시트 ID — 대표가 시트를 만든 뒤 채운다(환경변수 REFERENCES_SHEET_ID 가 우선)
-REF_TABS = {'카페': 'cafe', '핫딜': 'hotdeal', '스레드': 'thread', '인스타': 'insta'}  # blog 는 시트 없음
+FEED = os.path.join(rc.ROOT, "data", "cafe_feed.json")
+STATE = os.path.join(rc.ROOT, "data", "sync_state.json")
+POOL = os.path.join(rc.ROOT, "data", "sync_pool.json")
+
+SHEETS = {  # 키: (시트 ID, gid)
+    "hotdeal": ("1NDx6HP1--5dGO6VqYIpbHZBzDCmOJxinOYFXdoHSpFM", "1830988991"),
+    "thr_int": ("1WiBsUL2osVH_LD5JJf60SNJ9TDTPZzvDtcYT-O1xFIo", "1260403939"),
+    "blog": ("1WiBsUL2osVH_LD5JJf60SNJ9TDTPZzvDtcYT-O1xFIo", "413861998"),
+    "dg": ("1dny6NO-ldAKyFriEmnFgBFkBW8QIusiHve2cqjENr3c", "1370610480"),
+    "thr_ext": ("1dny6NO-ldAKyFriEmnFgBFkBW8QIusiHve2cqjENr3c", "1260403939"),
+}
+ALL_SOURCES = ["feed"] + list(SHEETS)
+SHEET_TAB = {"hotdeal": "hotdeal", "thr_int": "thread", "thr_ext": "thread", "blog": "blog", "dg": "danggeun"}
+
+WINDOW_DAYS = 92
+CAT_CAP = 50
+CAT_MIN = 10
+MIN_VIEWS, MIN_COMMENTS, B_VIEWS = 1000, 10, 500
+WORKERS = 2
+PENDING_DAYS = 3  # 글이 올라온 지 이 일수가 지나야 조회수를 믿는다
+DEFAULT_GROUP = {"cafe": "📦 기타", "hotdeal": "📦 기타", "danggeun": "📦 기타",
+                 "thread": "📌 팔로워 일반", "blog": "✍️ 네이버 블로그"}
+HOT_RX = re.compile(r"핫딜|특가|할인|\d[\d,]{2,}\s*원|무료배송|무배|\d\+\d|%|쿠폰|공구|세일|최저가|증정")
 
 
-def sheet_id():
-    return (os.environ.get('REFERENCES_SHEET_ID') or REF_SHEET_ID or '').strip()
-
-
-def fetch_tab(sid, name, tries=3):
-    url = 'https://docs.google.com/spreadsheets/d/%s/gviz/tq?tqx=out:csv&sheet=%s' % (sid, urllib.parse.quote(name))
+# ───────────────────────── 소스 읽기 ─────────────────────────
+def fetch_csv(sid, gid, tries=3):
+    url = "https://docs.google.com/spreadsheets/d/%s/export?format=csv&gid=%s" % (sid, gid)
     last = None
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-            with urllib.request.urlopen(req, timeout=60) as r:
-                return r.read().decode('utf-8')
+            req = urllib.request.Request(url, headers={"User-Agent": rc.UA})
+            with urllib.request.urlopen(req, timeout=90) as r:
+                return r.read().decode("utf-8")
         except Exception as e:  # noqa: BLE001
             last = e
-            time.sleep(2 * (i + 1))
-    raise RuntimeError('탭 "%s" 읽기 실패: %s' % (name, last))
+            time.sleep(3 * (i + 1))
+    raise RuntimeError("시트 읽기 실패 %s/%s: %s" % (sid[:6], gid, last))
 
 
-def parse_rows(text, tab):
-    """CSV 본문 → merge_references 입력 형식 목록. 머리글(1행)은 버린다."""
-    items = []
-    for i, row in enumerate(csv.reader(io.StringIO(text))):
-        if i == 0:
+def to_iso(s):
+    m = re.search(r"(\d{4})\D+(\d{1,2})\D+(\d{1,2})", s or "")
+    if not m:
+        return ""
+    try:
+        return datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3))).isoformat()
+    except ValueError:
+        return ""
+
+
+def to_int(s):
+    s = re.sub(r"[^\d]", "", s or "")
+    return int(s) if s else None
+
+
+def parse_sheet(text, src):
+    """CSV → 후보 목록. 머리글 행('게시 URL' 이 든 행)을 찾아 열 이름으로 읽는다."""
+    rows = list(csv.reader(io.StringIO(text)))
+    hi = next((i for i, r in enumerate(rows) if any(c.strip() == "게시 URL" for c in r)), None)
+    if hi is None:
+        raise RuntimeError("머리글('게시 URL')을 찾지 못함: " + src)
+    hdr = {}
+    for j, c in enumerate(rows[hi]):
+        c = c.strip()
+        if c and c not in hdr:
+            hdr[c] = j
+
+    def get(r, name):
+        return r[hdr[name]].strip() if name in hdr and hdr[name] < len(r) else ""
+    date_col = "게시일" if "게시일" in hdr else "일자"
+    out = []
+    for r in rows[hi + 1:]:
+        raw = get(r, "게시 URL").split()
+        u = raw[0] if raw else ""
+        if not u.startswith("http"):
             continue
-        row = [c.strip() for c in row] + [''] * 5
-        group, name, kind, typ, url = row[:5]
-        if not (group and name and url.startswith('http')):
+        tab = SHEET_TAB[src]
+        c = {"tab": tab, "u": u, "date": to_iso(get(r, date_col)), "src": src}
+        if src == "hotdeal":
+            c["name"] = re.sub(r"\s*_\s*", " ", get(r, "업체명_품목명")).strip()
+            c["cat_raw"] = c["name"]
+        elif src in ("thr_int", "thr_ext"):
+            if "threads" not in u:
+                continue
+            c["name"] = ""
+            c["cat_raw"] = get(r, "업체명")
+            c["v"], c["c"] = to_int(get(r, "조회수")), to_int(get(r, "댓글"))
+        elif src == "blog":
+            c["name"] = ""
+            c["cat_raw"] = get(r, "카테고리")
+            c["blogcat"] = get(r, "카테고리")
+        elif src == "dg":
+            c["name"] = ""
+            c["cat_raw"] = get(r, "업체명")
+            c["kind"] = get(r, "구분")
+        out.append(c)
+    return out
+
+
+def feed_candidates():
+    d = rc.load_json(FEED, None)
+    if not d:
+        return []
+    out = []
+    for it in d.get("items", []):
+        u = (it.get("url") or "").strip()
+        if not u.startswith("http"):
             continue
-        items.append({'tab': tab, 'group': group, 'n': name, 'k': kind, 't': typ, 'u': url})
-    return items
+        title = it.get("title", "")
+        out.append({"tab": "hotdeal" if HOT_RX.search(title) else "cafe", "u": u, "date": it.get("date", ""), "src": "feed",
+                    "name": (it.get("brand") or "").strip() or title[:30],
+                    "cat_raw": (it.get("category_raw") or "") + " " + (it.get("brand") or "") + " " + title,
+                    "title": title})
+    return out
 
 
-def collect(sid, fetch=fetch_tab):
-    items = []
-    for name, tab in REF_TABS.items():
-        items += parse_rows(fetch(sid, name), tab)
-    return items
+def cafe_type(title):
+    if re.search(r"\?|추천|궁금|있을까|어떻|알려|고민", title or ""):
+        return "질문형"
+    if re.search(r"후기|써보|사용|써 보|리뷰|다녀", title or ""):
+        return "후기형"
+    return "정보형"
 
 
-def url_key(u):
-    return str(u).strip().rstrip('/')
+# ───────────────────────── 데이터 조작 ─────────────────────────
+def existing_keys(data):
+    return {rc.dedupe_key(r["u"]) for groups in data.values() for g in groups for r in g.get("rows", []) if r.get("u")}
 
 
-def run(data, snap_refs, fetch=fetch_tab):
-    """data(references_data.json 내용)에 새 URL 만 덧붙인다.
-    snap_refs: 지난 동기화 때 시트에 있던 URL 목록(없으면 None). 돌려주는 값: (추가 건수, 새 스냅숏 URL 목록) / 미설정이면 None.
-    스냅숏에 있던 URL 은 웹에서 손으로 지웠더라도 되살리지 않는다(덧붙이기 전용 + 변경 칸만 반영)."""
-    sid = sheet_id()
-    if not sid:
-        print('references: 시트 ID 미설정 — 건너뜀')
-        return None
-    items = collect(sid, fetch)
-    if not items:
-        print('references: 시트에서 읽은 행 0건 — 아무것도 쓰지 않음')
-        return 0, list(snap_refs or [])
-    known = {url_key(u) for u in (snap_refs or [])}
-    fresh = [it for it in items if url_key(it['u']) not in known]
-    added = merge_references.merge(data, fresh)
-    return added, sorted({url_key(it['u']) for it in items})
+def normalize_existing(data, cache):
+    """스레드 기존 행: share 단축 주소는 최종 주소로, 같은 글이 겹치면 먼저 있던 행만 남긴다. 바꾼 건수를 돌려준다."""
+    changed, seen = 0, set()
+    for g in data.get("thread", []):
+        keep = []
+        for r in g["rows"]:
+            u = r["u"]
+            if rc.is_share(u):
+                res = rc.resolve_threads(u, cache)
+                time.sleep(rc.MIN_DELAY)
+                if res:
+                    r["u"] = u = res
+                    changed += 1
+            else:
+                cu = rc.canon_url(u)
+                if cu != u:
+                    r["u"] = u = cu
+                    changed += 1
+            k = rc.dedupe_key(u)
+            if k in seen:
+                changed += 1
+                continue
+            seen.add(k)
+            keep.append(r)
+        g["rows"] = keep
+    return changed
 
 
-def save(path, data):
-    import json
-    with open(path, 'w', encoding='utf-8', newline='\n') as f:
-        json.dump(data, f, ensure_ascii=False, indent=1)
+def metric_text(v, c):
+    p = []
+    if v:
+        p.append("조회 {:,}".format(v))
+    if c:
+        p.append("댓글 {:,}".format(c))
+    return " · ".join(p)
+
+
+def score(r):
+    return ((r.get("v") or 0) >= MIN_VIEWS or (r.get("c") or 0) >= MIN_COMMENTS, r.get("v") or 0, r.get("c") or 0)
+
+
+def tab_cat_count(data, tab):
+    c = {}
+    for g in data.get(tab, []):
+        for r in g["rows"]:
+            k = r.get("cat") or rc.strip_emoji(g["label"])
+            c[k] = c.get(k, 0) + 1
+    return c
+
+
+def data_add(data, row):
+    """새 행을 탭 기본 그룹에 임시로 넣는다. 실제 배치는 regroup() 이 한다."""
+    tab = row["_tab"]
+    data.setdefault(tab, [])
+    base = DEFAULT_GROUP[tab]
+    g = next((x for x in data[tab] if x["label"] == base), None)
+    if g is None:
+        g = {"label": base, "rows": []}
+        data[tab].append(g)
+    g["rows"].append(row)
+
+
+def trim_caps(data, tab):
+    """카테고리당 최대 50건. 넘으면 자동 행 중 조회·댓글이 낮은 것부터 뺀다(기존 행은 건드리지 않음)."""
+    by = {}
+    for g in data.get(tab, []):
+        for r in g["rows"]:
+            by.setdefault(r.get("cat") or rc.strip_emoji(g["label"]), []).append(r)
+    dropped = 0
+    for rows in by.values():
+        over = len(rows) - CAT_CAP
+        if over <= 0:
+            continue
+        kill = {id(r) for r in sorted([r for r in rows if r.get("a")], key=score)[:over]}
+        for g in data[tab]:
+            n0 = len(g["rows"])
+            g["rows"] = [r for r in g["rows"] if id(r) not in kill]
+            dropped += n0 - len(g["rows"])
+    return dropped
+
+
+def regroup(data, tab):
+    """자동으로 넣은 행(a:1)을 카테고리 규칙에 맞는 그룹으로 다시 배치한다.
+    기존 그룹 있음 → 거기 / 같은 카테고리 50건 이상 → 독립 그룹 / 그 밖 → 탭 기본 그룹('기타' 등)."""
+    groups = data.setdefault(tab, [])
+    auto = []
+    for g in groups:
+        auto += [r for r in g["rows"] if r.get("a")]
+        g["rows"] = [r for r in g["rows"] if not r.get("a")]
+    count = {}
+    for g in groups:
+        k = rc.strip_emoji(g["label"])
+        count[k] = count.get(k, 0) + len(g["rows"])
+    for r in auto:
+        count[r["cat"]] = count.get(r["cat"], 0) + 1
+    base = DEFAULT_GROUP[tab]
+    for r in sorted(auto, key=score, reverse=True):
+        lbl = rc.label_for([g for g in groups if g["rows"] or g["label"] != base], r["cat"])
+        if lbl is None and r["cat"] != rc.OTHER_KEY and count.get(r["cat"], 0) >= CAT_CAP:
+            lbl = "🗂️ " + r["cat"]
+        lbl = lbl or base
+        g = next((x for x in groups if x["label"] == lbl), None)
+        if g is None:
+            g = {"label": lbl, "rows": []}
+            groups.append(g)
+        g["rows"].append(r)
+    groups = [g for g in groups if g["rows"]]
+    if tab in ("cafe", "hotdeal", "danggeun"):  # '기타' 는 늘 맨 뒤
+        groups.sort(key=lambda g: g["label"] == base)
+    data[tab] = groups
+
+
+def build_row(c, u, r, v, cm):
+    tab = c["tab"]
+    title = rc.clean_title(r["title"]) or c.get("title", "")
+    if tab == "danggeun":
+        title = re.sub(r"\s*\|\s*[^|]*$", "", title)
+    if tab == "blog":
+        n = "%s 블로그 글" % (c.get("blogcat") or c["cat"])
+    elif tab in ("thread", "danggeun"):
+        n = (title[:40] + ("…" if len(title) > 40 else "")) or c.get("name", "")
+    else:
+        n = c.get("name") or title[:30]
+    if tab == "thread":  # 스레드는 업체명만으로는 엉뚱하게 분류되므로 본문 첫 줄을 함께 본다
+        c["cat"] = rc.categorize(title, c.get("cat_raw", ""))
+    t = {"cafe": cafe_type(c.get("title", "") or title), "hotdeal": "핫딜형",
+         "danggeun": c.get("kind") or "동네생활 바이럴"}.get(tab, "")
+    row = {"n": n, "k": c["cat"], "t": t, "u": u, "a": 1, "cat": c["cat"], "_tab": tab}
+    if c.get("date"):
+        row["d"] = c["date"]
+    if v:
+        row["v"] = v
+    if cm:
+        row["c"] = cm
+    m = metric_text(v, cm)
+    if m:
+        row["m"] = m
+    return row
+
+
+# ───────────────────────── 한 회차 ─────────────────────────
+async def run(a):
+    from playwright.async_api import async_playwright
+    today = datetime.date.today()
+    cutoff = (today - datetime.timedelta(days=WINDOW_DAYS)).isoformat()
+    fresh_until = (today - datetime.timedelta(days=PENDING_DAYS)).isoformat()
+    data = rc.load_data()
+    for t in rc.TABS:
+        data.setdefault(t, [])
+    state = rc.load_json(STATE, {"seen": {}, "resolved": {}})
+    seen, resolved = state.setdefault("seen", {}), state.setdefault("resolved", {})
+    pool = rc.load_json(POOL, [])
+    srcs = a.sources.split(",") if a.sources else ALL_SOURCES
+    log = rc.log
+
+    log("소스: " + ", ".join(srcs))
+    norm = normalize_existing(data, resolved)
+    cands = feed_candidates() if "feed" in srcs else []
+    for s in SHEETS:
+        if s in srcs:
+            got = parse_sheet(fetch_csv(*SHEETS[s]), s)
+            log("  %s: %d건" % (s, len(got)))
+            cands += got
+            time.sleep(1)
+    keys = existing_keys(data)
+    tabcount = {t: tab_cat_count(data, t) for t in rc.TABS}
+
+    pre, dup = [], set()
+    for c in cands:
+        share = rc.is_share(c["u"])
+        k = None if share else rc.dedupe_key(c["u"])
+        if k and (k in keys or k in dup):
+            continue
+        if k:
+            dup.add(k)
+        hk = rc.h(c["u"])
+        st = seen.get(hk)
+        if st and st[0] in ("D", "A", "L", "X"):
+            continue
+        if c["tab"] in ("cafe", "hotdeal", "thread") and c.get("v") is not None \
+                and (c["v"] or 0) < B_VIEWS and (c.get("c") or 0) < MIN_COMMENTS:
+            seen[hk] = ["L", c["v"], c.get("c") or 0]  # 시트에 수치가 있고 어느 기준도 못 미침 → 열어 볼 필요 없음
+            continue
+        c["cat"] = rc.categorize(c.get("blogcat", ""), c.get("cat_raw", "")) if c["tab"] == "blog" else rc.categorize(c.get("cat_raw", ""))
+        pre.append(c)
+    log("후보 %d건 중 새로 열어 볼 것 %d건" % (len(cands), len(pre)))
+
+    def prio(c):
+        recent = (c["date"] >= cutoff) if c["date"] else True
+        ripe = (c["date"] <= fresh_until) if c["date"] else True
+        return (0 if c["tab"] in ("danggeun", "blog") else 1, 0 if (recent and ripe) else (2 if recent else 1), c["date"] or "")
+    buckets = {}
+    for c in sorted(pre, key=prio):
+        buckets.setdefault((prio(c)[0], c["tab"], c["cat"]), []).append(c)
+    queue = []
+    while buckets:  # 카테고리 건수가 적은 곳부터 돌려 가며 하나씩
+        for key in sorted(buckets, key=lambda k: (k[0], tabcount.get(k[1], {}).get(k[2], 0))):
+            queue.append(buckets[key].pop(0))
+            if not buckets[key]:
+                del buckets[key]
+    if a.max_probe:
+        queue = queue[:a.max_probe]
+
+    adds, probed, deadn = [], 0, 0
+    add_keys = set()
+    deadline = time.time() + a.budget_min * 60
+    sem = asyncio.Semaphore(WORKERS)
+
+    def unknown(hk):
+        n = (seen.get(hk) or ["U", 0])[1] + 1
+        seen[hk] = ["X" if n >= 3 else "U", n]
+
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        ctx = await b.new_context(**rc.new_context_args())
+
+        async def work(c):
+            nonlocal probed, deadn
+            async with sem:
+                if time.time() > deadline:
+                    return
+                hk, u = rc.h(c["u"]), c["u"]
+                if rc.is_share(u):
+                    res_u = await asyncio.to_thread(rc.resolve_threads, u, resolved)
+                    await asyncio.sleep(rc.MIN_DELAY)
+                    if not res_u:
+                        return unknown(hk)
+                    kk = rc.dedupe_key(res_u)
+                    if kk in keys or kk in add_keys:
+                        seen[hk] = ["A", 0, 0]
+                        return
+                    u = res_u
+                u = rc.canon_url(u)
+                r = await rc.probe(ctx, u)
+                probed += 1
+                await asyncio.sleep(rc.MIN_DELAY)
+                if r["alive"] is None or (r["alive"] is False and not r["strong"]):
+                    return unknown(hk)
+                if r["alive"] is False:
+                    seen[hk] = ["D", 0, 0]
+                    deadn += 1
+                    return
+                v = r["views"] if r["views"] is not None else c.get("v")
+                cm = r["comments"] if r["comments"] is not None else c.get("c")
+                row = build_row(c, u, r, v, cm)
+                recent = (not c["date"]) or c["date"] >= cutoff
+                good = (v or 0) >= MIN_VIEWS or (cm or 0) >= MIN_COMMENTS
+                if c["tab"] in ("danggeun", "blog") or (recent and good):
+                    adds.append(row)
+                    add_keys.add(rc.dedupe_key(u))
+                    seen[hk] = ["A", v or 0, cm or 0]
+                else:
+                    if good or (v or 0) >= B_VIEWS:
+                        pool.append(row)
+                    seen[hk] = ["L", v or 0, cm or 0]
+        await asyncio.gather(*[work(c) for c in queue])
+        await b.close()
+
+    # ── 반영 ──
+    keys_now, added, supp = set(keys), 0, 0
+    for row in sorted(adds, key=score, reverse=True):
+        k = rc.dedupe_key(row["u"])
+        if k not in keys_now:
+            keys_now.add(k)
+            data_add(data, row)
+            added += 1
+    pool = [r for r in pool if rc.dedupe_key(r["u"]) not in keys_now]
+    for tab in ("cafe", "hotdeal", "thread"):  # 3개월 밖 보충: 카테고리가 10건 미만인 곳만
+        cnt = tab_cat_count(data, tab)
+        for r in sorted([x for x in pool if x["_tab"] == tab], key=score, reverse=True):
+            k = rc.dedupe_key(r["u"])
+            if cnt.get(r["cat"], 0) >= CAT_MIN or k in keys_now:
+                continue
+            data_add(data, r)
+            keys_now.add(k)
+            cnt[r["cat"]] = cnt.get(r["cat"], 0) + 1
+            supp += 1
+    pool = [r for r in pool if rc.dedupe_key(r["u"]) not in keys_now][-600:]
+    dropped = 0
+    for tab in rc.TABS:
+        dropped += trim_caps(data, tab)
+        regroup(data, tab)
+    left = sum(1 for c in queue if rc.h(c["u"]) not in seen)
+    msg = ["열어 본 글 %d건 · 사라짐 %d건 · 새로 반영 %d건 · 보충 %d건 · 상한으로 밀려남 %d건 · 스레드 주소 정리 %d건 · 이번 회차에 못 본 후보 %d건"
+           % (probed, deadn, added, supp, dropped, norm, left)]
+    for tab in rc.TABS:
+        msg.append("  %s: %d건 (그룹 %d개)" % (tab, sum(len(g["rows"]) for g in data[tab]), len(data[tab])))
+    print("\n".join(msg))
+    summ = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summ:
+        with open(summ, "a", encoding="utf-8") as f:
+            f.write("### 레퍼런스 동기화\n" + "\n".join(msg) + "\n")
+    if a.dry_run:
+        print("(dry-run: 파일을 쓰지 않음)")
+        return
+    for tab in rc.TABS:
+        for g in data[tab]:
+            for r in g["rows"]:
+                r.pop("_tab", None)
+    rc.save_data(data)
+    rc.save_json(STATE, state)
+    rc.save_json(POOL, pool)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--sources", default="")
+    ap.add_argument("--budget-min", type=float, default=17)
+    ap.add_argument("--max-probe", type=int, default=0)
+    ap.add_argument("--dry-run", action="store_true")
+    asyncio.run(run(ap.parse_args()))

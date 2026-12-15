@@ -153,13 +153,13 @@
 (function () {
   var D = {
     'daily.all_': [['p/DgCU9OZmC16/', '카드뉴스 · 좋아요 1.4천'], ['p/DgeHSTwgQQa/', '카드뉴스 · 좋아요 796'], ['reel/DgMoIRoinXh/', '릴스 · 조회 1.4천'], ['reel/Dgy7dCrj0Lr/', '릴스 · 조회 1.2천']],
-    'menwgirl': [['p/DfT3tEaj16i/', '카드뉴스 · 좋아요 1.7천'], ['p/Des0UU-gQLX/', '카드뉴스 · 좋아요 1.5천 · 댓글 38'], ['reel/DcSpRFqjlJ8/', '릴스 · 조회 5.4만'], ['p/DgzklAii9ZF/', '카드뉴스 · 좋아요 720']],
-    'travel_behappyhere': [['reel/DAvHUUgyztI/', '릴스 · 조회 422만 · 댓글 1.2천'], ['reel/DAQXxdEybHB/', '릴스 · 조회 225만 · 댓글 980'], ['p/Df6mfWWiaBM/', '카드뉴스 · 좋아요 726'], ['p/DguUIlbgvlG/', '카드뉴스 · 좋아요 427']],
+    'menwgirl': [['p/DfT3tEaj16i/', '카드뉴스 · 좋아요 1.7천'], ['p/Des0UU-gQLX/', '카드뉴스 · 좋아요 1.5천 · 댓글 38'], ['p/DgzklAii9ZF/', '카드뉴스 · 좋아요 720'], ['reel/DcSpRFqjlJ8/', '릴스 · 조회 5.4만']],
+    'travel_behappyhere': [['p/Df6mfWWiaBM/', '카드뉴스 · 좋아요 726'], ['p/DguUIlbgvlG/', '카드뉴스 · 좋아요 427'], ['reel/DAvHUUgyztI/', '릴스 · 조회 422만 · 댓글 1.2천'], ['reel/DAQXxdEybHB/', '릴스 · 조회 225만 · 댓글 980']],
     'issue__point': [['p/DfbmEuWgMbq/', '카드뉴스 · 좋아요 605'], ['p/DgzW6jmEsx4/', '카드뉴스 · 좋아요 461'], ['reel/DaWuhtCDB3q/', '릴스 · 조회 30.5만'], ['reel/DgwrS1IEdJ0/', '릴스 · 조회 2천']],
-    '5neul.bab': [['p/DfbfNmpAZoH/', '카드뉴스 · 좋아요 243'], ['p/Dg7MFm0kQll/', '카드뉴스 · 좋아요 259'], ['reel/Dgy7fDkj-OJ/', '릴스 · 조회 1.7천'], ['reel/DgwrOedjOt4/', '릴스 · 조회 1.8천']],
-    'rest_behappyhere': [['p/DfWqOumFFwK/', '카드뉴스 · 좋아요 327'], ['p/DfO1CWtFCqy/', '카드뉴스 · 좋아요 521'], ['p/Dg64IiaFPpE/', '카드뉴스 · 좋아요 256'], ['p/Dg1Sg6ClN0M/', '카드뉴스 · 좋아요 235']],
-    'kkotbun_beauty': [['p/DgMFtvcP8o_/', '카드뉴스 · 좋아요 3.6천'], ['reel/Dfq8DtHDwQ1/', '릴스 · 조회 5.8만'], ['p/DcNLBZhDdoE/', '카드뉴스 · 좋아요 4.9천'], ['p/Dg1SceCtZpA/', '카드뉴스 · 좋아요 1천']],
-    'meogeulkka': [['p/Df3fZAYGkPq/', '카드뉴스 · 좋아요 2.7천'], ['p/DghZPUeD2JN/', '카드뉴스 · 좋아요 404'], ['reel/Dgy7gPGhGmh/', '릴스 · 조회 772'], ['p/Dg7MGckmq0q/', '카드뉴스 · 좋아요 256']]
+    '5neul.bab': [['p/Dg7MFm0kQll/', '카드뉴스 · 좋아요 259'], ['p/DfbfNmpAZoH/', '카드뉴스 · 좋아요 243'], ['reel/DgwrOedjOt4/', '릴스 · 조회 1.8천'], ['reel/Dgy7fDkj-OJ/', '릴스 · 조회 1.7천']],
+    'rest_behappyhere': [['p/DfO1CWtFCqy/', '카드뉴스 · 좋아요 521'], ['p/DfWqOumFFwK/', '카드뉴스 · 좋아요 327'], ['p/Dg64IiaFPpE/', '카드뉴스 · 좋아요 256'], ['p/Dg1Sg6ClN0M/', '카드뉴스 · 좋아요 235']],
+    'kkotbun_beauty': [['p/DcNLBZhDdoE/', '카드뉴스 · 좋아요 4.9천'], ['p/DgMFtvcP8o_/', '카드뉴스 · 좋아요 3.6천'], ['p/Dg1SceCtZpA/', '카드뉴스 · 좋아요 1천'], ['reel/Dfq8DtHDwQ1/', '릴스 · 조회 5.8만']],
+    'meogeulkka': [['p/Df3fZAYGkPq/', '카드뉴스 · 좋아요 2.7천'], ['p/DghZPUeD2JN/', '카드뉴스 · 좋아요 404'], ['p/Dg7MGckmq0q/', '카드뉴스 · 좋아요 256'], ['reel/Dgy7gPGhGmh/', '릴스 · 조회 772']]
   };
   window.SP_IG_POSTS = D;
   function init() {

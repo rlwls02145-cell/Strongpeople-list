@@ -1,0 +1,44 @@
+name: sync-references
+# 주 1회(월 06:00 KST) + 수동 실행: 카페 피드(data/cafe_feed.json)와 공개 시트 5종에서 새 레퍼런스 후보를 찾아
+# 살아 있는 우수 글만 references_data.json 에 덧붙인다. 한 회차는 약 17분 분량만 처리하고, 못 본 후보는 data/sync_state.json 에 남겨 다음 회차에 이어 간다.
+on:
+  schedule:
+    - cron: '0 21 * * 0'
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: '소스 일부만(쉼표): feed,hotdeal,thr_int,blog,dg,thr_ext (비우면 전체)'
+        required: false
+        default: ''
+      budget_min:
+        description: '처리 시간 상한(분)'
+        required: false
+        default: '17'
+permissions:
+  contents: write
+concurrency:
+  group: references-data
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install --with-deps chromium
+      - name: 후보 열람·선별·반영
+        run: python tools/sync_references.py --sources "${{ github.event.inputs.sources }}" --budget-min "${{ github.event.inputs.budget_min || '17' }}"
+      - name: 변경분 커밋·푸시
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add references_data.json data/sync_state.json data/sync_pool.json
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "chore: 레퍼런스 자동 동기화 반영 (신규 우수 글 덧붙임)"
+          git pull --rebase origin main
+          git push
