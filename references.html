@@ -684,15 +684,19 @@ function subBadge(it) {
   return it.bk < 3 ? `<span class="tb ${TB_CLASS[TYPE_ORDER[it.bk]]}">${TYPE_ORDER[it.bk]}</span>` : '';
 }
 
-/* 대표 베스트 사례: 카페·핫딜 전체 업종에서 조회수 상위 6건(데이터가 늘면 자동으로 바뀐다) */
+/* 대표 베스트 사례: 현재 탭(블로그 제외)에서 조회수 상위 6건(데이터가 늘면 자동으로 바뀐다) */
 function viewsOf(r) {
   const m = /조회\s*([\d.,]+)([천만]?)/.exec(r.m || '');
   return m ? parseFloat(m[1].replace(/,/g, '')) * ({'': 1, '천': 1e3, '만': 1e4})[m[2]] : 0;
 }
 function renderBest() {
+  const t = state.tab;
   const all = [];
-  ['cafe', 'hotdeal'].forEach(t => (DATA[t] || []).forEach(g => g.rows.forEach(r => { const v = viewsOf(r); if (v > 0) all.push({r, v, g: g.label, t}); })));
+  (DATA[t] || []).forEach(g => g.rows.forEach(r => { const v = viewsOf(r); if (v > 0) all.push({r, v, g: g.label, t}); }));
   all.sort((a, b) => b.v - a.v);
+  if (all.length < 3) { $('#bestGrid').innerHTML = ''; return false; }
+  const tabLabel = (SECTIONS[t] && SECTIONS[t].short) || t;
+  $('#best .best-h b').textContent = `${tabLabel} 대표 베스트`;
   $('#bestGrid').innerHTML = all.slice(0, 6).map((x, i) => {
     const sub = [x.g.replace(/^[^\w가-힣]+/, ''), x.r.t].filter(Boolean).join(' · ');
     return `<a class="pccard fx-lift" href="${esc(x.r.u || '#')}" target="_blank" rel="noopener">
@@ -702,9 +706,11 @@ function renderBest() {
       <span class="pc-m">${esc(x.r.m)}</span>
     </a>`;
   }).join('');
+  return true;
 }
 function render() {
-  $('#best').hidden = !(['cafe', 'hotdeal'].includes(state.tab) && !state.q.trim() && state.ind === -1 && !state.k && !state.type);
+  const hasBest = !state.q.trim() && state.ind === -1 && !state.k && !state.type && renderBest();
+  $('#best').hidden = !hasBest;
   const S = SECTIONS[state.tab];
   const q = state.q.trim().toLowerCase();
   const all = rowsOf(state.tab);
