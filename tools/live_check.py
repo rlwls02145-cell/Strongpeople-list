@@ -29,7 +29,7 @@ DATA_FILES = ["cafe_data.json", "press_data.json", "references_data.json", "data
               "assets/og.png", "favicon.ico"]
 # 페이지에 이 문자열이 있어야 '새 버전이 반영됐다'고 본다
 MARKERS = {
-    "proposal.html": ['class="mk"', "3,076"],
+    "proposal.html": ['class="mk"', "3,079"],
     "products.html": ['class="mk"'],
     "cafe.html": ["recommended.json"],
     "references.html": ['data-tab="press"'],

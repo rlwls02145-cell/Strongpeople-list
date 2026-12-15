@@ -181,7 +181,7 @@
         var row = document.createElement('div'); row.className = 'pp8-nl';
         h3.parentNode.insertBefore(row, h3); row.appendChild(h3);
         var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pp8-pt';
-        bt.setAttribute('aria-expanded', 'false'); bt.innerHTML = '대표 게시물 4건<i aria-hidden="true">▾</i>';
+        bt.setAttribute('aria-expanded', 'false'); bt.innerHTML = '게시물 4건<i aria-hidden="true">▾</i>';
         bt.addEventListener('click', function () { d.open = !d.open; });
         d.addEventListener('toggle', function () { bt.setAttribute('aria-expanded', d.open ? 'true' : 'false'); });
         row.appendChild(bt); d.classList.add('pp8-posts-x');

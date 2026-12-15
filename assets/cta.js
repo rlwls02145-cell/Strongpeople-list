@@ -132,7 +132,6 @@
   addEventListener('resize', bleed);
   addEventListener('load', bleed);
 
-  if (document.querySelector('.mob-cta')) return;   // 자체 하단 바가 있는 페이지
   var fab = document.createElement('div');
   fab.className = 'spfab off';
   fab.innerHTML = agency ? a('tel:18009014', '전화 상담', 't') + a(KAKAO, '단가 비교 카톡', 'k') : a('tel:18009014', '전화 상담', 't') + a(KAKAO, '카톡 상담', 'k') + a(TALLY, /proposal/.test(location.pathname) ? '30초 신청' : '무료 기획안 받기', 'p');
@@ -187,7 +186,7 @@
 /* 제안서 모바일(768px 이하) 하단 고정 퀵 바: 카톡 상담 · 전체 단가표. 유형별로 도착 링크를 바꾼다. */
 (function () {
   var isProp = /proposal/.test(location.pathname);
-  if (!isProp && document.querySelector('.mob-cta')) return;   // products·sns-products·references 는 자체 하단 바가 있다
+  if (!isProp && document.querySelector('.spquick')) return;   // products·sns-products·references 는 자체 하단 바가 있다
   if (!isProp) {
     /* 그 밖의 모든 페이지: 제안서와 같은 하단 바 (전화 상담 · 카톡 상담 · 신청) — 모바일 768px 이하에서 늘 보인다 */
     var gf = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';

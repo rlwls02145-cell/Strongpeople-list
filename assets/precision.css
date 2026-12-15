@@ -387,3 +387,19 @@ html body .pp8-posts-x{margin-top:8px}
   html body.p-sns-products .sec,html body.p-products .sec,html body.p-index .sec{padding-top:clamp(52px,4.6vw,76px)}
   html body.p-proposal .sec{padding-top:clamp(50px,4.4vw,70px)}
 }
+
+/* sns-products: 채널명은 절대 자르지 않는다. 토글은 컴팩트하게 같은 줄에 */
+html body .pp8-nl{flex-wrap:nowrap;gap:8px}
+html body .pp8-nl .pp8-n{flex:none;overflow:visible;text-overflow:clip;white-space:nowrap;min-width:0}
+html body .pp8-pt{min-height:28px;padding:0 8px;font-size:11.5px;gap:3px;white-space:nowrap}
+@media (min-width:1024px){
+  html body .pp8-hd,html body .pp8-card{grid-template-columns:34px minmax(250px,1.7fr) 72px minmax(0,1.3fr) minmax(0,.9fr) 140px;column-gap:14px}
+  html body .pp8-nl .pp8-n{overflow:visible;text-overflow:clip}
+}
+@media (max-width:768px){
+  html body .pp8-nl{gap:6px}
+  html body .pp8-nl .pp8-n{font-size:13.5px;letter-spacing:-.05em}
+  html body .pp8-pt{min-height:32px;padding:0 6px;font-size:10.5px;gap:2px}
+  html body .pp8-nl{gap:5px}
+}
+@media (min-width:1024px){html body .ig8 .ig8l{grid-template-columns:repeat(4,minmax(0,1fr))}html body .ig8 .ig8l a:nth-child(odd){border-right:0}html body .ig8 .ig8l a{border-right:1px solid var(--line);border-bottom:0}html body .ig8 .ig8l a:last-child{border-right:0}}

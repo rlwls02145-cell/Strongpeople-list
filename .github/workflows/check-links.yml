@@ -1,0 +1,24 @@
+name: check-links
+# 레퍼런스 원문 링크를 주 1회(월요일 09:00 KST) 비로그인으로 열어 접근 불가 글을 알린다. 읽기 전용 — 파일을 고치지 않는다.
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: python tools/check_links.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: link-report
+          path: data/link_report.json
