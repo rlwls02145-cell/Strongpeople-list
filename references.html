@@ -255,8 +255,12 @@
   .foot .nb{white-space:nowrap}
   .mob-cta{display:none}
 
+  .pcgrid>.pccard:last-child:nth-child(odd){grid-column:1/-1}
   @media (min-width:1240px){
-    .pcgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .pcgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+    .pcgrid>*{grid-column:span 2}
+    .pcgrid>.pccard:last-child:nth-child(3n+1){grid-column:1/-1}
+    .pcgrid>.pccard:nth-last-child(2):nth-child(3n+1),.pcgrid>.pccard:last-child:nth-child(3n+2){grid-column:span 3}
   }
   @media (min-width:1024px){
     .layout{display:grid;grid-template-columns:266px minmax(0,1fr);gap:28px;align-items:start;margin-top:20px}
@@ -350,7 +354,7 @@
 <link rel="stylesheet" href="./assets/site.css?v=2">
 <link rel="stylesheet" href="./assets/editorial.css">
 <link rel="stylesheet" href="./assets/fx.css?v=5">
-<link rel="stylesheet" href="./assets/precision.css?v=4">
+<link rel="stylesheet" href="./assets/precision.css?v=7">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 </head>
 <body>
@@ -642,15 +646,11 @@ function sectionsOf(rows) {
     /* 조회·댓글 수치가 적힌 우수 사례는 업종 맨 위로 (별도 분류 없이 수치 큰 순) */
     const mv = r => { const m = /조회\s*([\d.,]+)([천만]?)/.exec(r.m || ''); return m ? parseFloat(m[1].replace(/,/g, '')) * ({'': 1, '천': 1e3, '만': 1e4})[m[2]] : -1; };
     const top = rs.filter(r => r.m).sort((a, b) => mv(b) - mv(a));
-    if (S.type) {
-      if (top.length) items.push({bk: -1, rows: top});
-      [0, 1, 2, 3].forEach(bk => {
-        const x = rs.filter(r => r.bk === bk && !r.m);
-        if (x.length) items.push({bk, rows: x});
-      });
-    } else {
-      items.push({bk: -1, rows: top.concat(rs.filter(r => !r.m))});
-    }
+    /* 한 업종 = 하나의 연속 그리드. 수치 사례가 맨 앞, 나머지는 유형 순서 */
+    const rest = [];
+    if (S.type) { [0, 1, 2, 3].forEach(bk => rs.filter(r => r.bk === bk && !r.m).forEach(r => rest.push(r))); }
+    else { rs.filter(r => !r.m).forEach(r => rest.push(r)); }
+    items.push({bk: -1, rows: top.concat(rest)});
     /* 소제목은 질문형·정보형·후기형이 하나라도 있는 업종에만. 핫딜처럼 유형이 하나뿐이면 생략 */
     const showSub = S.type && items.some(it => it.bk >= 0 && it.bk < 3);
     secs.push({gi, label: g.label, note: g.note, n: rs.length, items, showSub});
@@ -840,7 +840,7 @@ fetch('./followers.json', {cache:'no-cache'}).then(function (r) { return r.ok ? 
 })();
 </script>
 <script src="./assets/cta.js?v=8" defer></script>
-<script src="./assets/precision.js?v=11" defer></script>
+<script src="./assets/precision.js?v=12" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 </body>
 </html>

@@ -11,7 +11,7 @@
     if (!hin || !h1 || hin.querySelector('.bk')) return;
     var n = ('0' + (art.getAttribute('data-cover') || art.getAttribute('data-type') || '')).slice(-2);
     var title = '';
-    [].forEach.call(h1.childNodes, function (c) { title += c.nodeName === 'BR' ? '\n' : c.textContent; });
+    [].forEach.call(h1.childNodes, function (c) { title += c.nodeName === 'BR' ? ' \n' : c.textContent; });
     var wrap = el('div', 'bk'); wrap.setAttribute('aria-hidden', 'true');
     var b3 = el('div', 'bk-3d'); wrap.appendChild(b3);
     var f = el('div', 'bk-f'); b3.appendChild(f);

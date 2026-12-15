@@ -432,3 +432,14 @@ html body.p-sns-products .policy li{line-height:1.7}
   html body.p-sns-products .goal-panel{margin-top:24px}
   html body.p-sns-products .pkg{padding:24px 20px}
 }
+
+/* sns-products: system.css의 .cards gap:0!important 를 이기고 카드 사이를 띄운다 */
+html body.p-sns-products .content .cards{gap:22px!important;border:0!important;background:transparent!important}
+html body.p-sns-products .content .cards>.card{border:1px solid var(--line)!important;border-radius:14px!important;background:var(--paper,#fff)!important;padding:26px 24px 24px!important;line-height:1.7}
+html body.p-sns-products .content .cards>.card .card-lead,html body.p-sns-products .content .cards>.card p,html body.p-sns-products .content .cards>.card li{line-height:1.7}
+@media (max-width:768px){html body.p-sns-products .content .cards{gap:20px!important}html body.p-sns-products .content .cards>.card{padding:24px 20px!important}}
+
+/* 전 페이지: 하단 고정 바에 마지막 줄이 가리지 않게 */
+html body{padding-bottom:96px}
+@media (max-width:768px){html body{padding-bottom:112px}}
+@media (max-width:768px){html body.has-spquick{padding-bottom:calc(112px + env(safe-area-inset-bottom))}}

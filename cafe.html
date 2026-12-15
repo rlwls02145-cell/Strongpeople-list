@@ -249,7 +249,20 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
   }
   .pc-table .td-price { font-weight: 800; color: var(--accent-ink); }
   .pc-table .td-act { text-align: right; white-space: nowrap; }
-  @media (min-width: 1024px) and (max-width: 1279px) { .main-layout.has-rec .pc-table th:nth-child(5), .main-layout.has-rec .pc-table td:nth-child(5), .main-layout.has-rec .pc-table th:nth-child(6), .main-layout.has-rec .pc-table td:nth-child(6) { display: none; } }
+  .pc-table td.td-cat { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.35; text-overflow: clip; min-width: 96px; }
+  .pc-table td.td-sub, .pc-table td.td-region { white-space: normal; word-break: keep-all; line-height: 1.35; }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .main-layout.has-rec { grid-template-columns: minmax(0, 1fr) 272px; gap: 16px; }
+    .main-layout.has-rec .pc-table th, .main-layout.has-rec .pc-table td { padding-left: 5px; padding-right: 5px; font-size: 11.5px; }
+    .main-layout.has-rec .pc-table th:nth-child(2), .main-layout.has-rec .pc-table td:nth-child(2) { width: 88px !important; }
+    .main-layout.has-rec .pc-table th:nth-child(4), .main-layout.has-rec .pc-table td:nth-child(4) { width: 70px !important; }
+    .main-layout.has-rec .pc-table th:nth-child(5), .main-layout.has-rec .pc-table td:nth-child(5) { width: 52px !important; }
+    .main-layout.has-rec .pc-table th:nth-child(6), .main-layout.has-rec .pc-table td:nth-child(6) { width: 62px !important; }
+    .main-layout.has-rec .pc-table th:nth-child(7), .main-layout.has-rec .pc-table td:nth-child(7) { width: 48px !important; }
+    .main-layout.has-rec .pc-table th:nth-child(8), .main-layout.has-rec .pc-table td:nth-child(8) { width: 46px !important; }
+    .main-layout.has-rec .pc-table th:nth-child(9), .main-layout.has-rec .pc-table td:nth-child(9) { width: 38px !important; }
+  }
+  @media (max-width: 760px) { a.tally { display: none !important; } }
   .pc-table .nm-flags { margin-top: 4px; line-height: 1.5; white-space: normal; }
   .pc-table .nm-flags .flag { margin: 1px 4px 1px 0; }
   .pc-table .td-cond { line-height: 1.5; }
@@ -642,7 +655,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
 </style>
 <link rel="stylesheet" href="./assets/site.css?v=2">
 <link rel="stylesheet" href="./assets/editorial.css">
-<link rel="stylesheet" href="./assets/precision.css?v=4">
+<link rel="stylesheet" href="./assets/precision.css?v=7">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <style>.hero{background:#0B0B0B}.hero::after{display:none}
 /* 모바일: 첫 카페가 바로 보이도록 상단을 한 줄씩으로 */
@@ -1884,7 +1897,7 @@ document.getElementById('csvBtn').addEventListener('click', function () {
 });
 </script>
 <script src="./assets/cta.js?v=8" defer></script>
-<script src="./assets/precision.js?v=11" defer></script>
+<script src="./assets/precision.js?v=12" defer></script>
 <script src="./assets/grades.js"></script>
 <script>[].forEach.call(document.querySelectorAll('[data-gsample]'),function(b){b.innerHTML=gradeSampleHTML(b.dataset.gsample);});</script>
 </body>
