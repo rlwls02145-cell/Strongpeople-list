@@ -7,7 +7,7 @@
   (b) 공개 시트 CSV 5종              핫딜 · 스레드(내부) · 블로그(내부) · 외부실행사 당근 · 외부실행사 스레드
 
 원칙
-  - 기존 references_data.json 의 레퍼런스는 지우지도 고치지도 않는다(스레드 주소 형식 정규화·중복 정리 제외).
+  - 기존 references_data.json 의 레퍼런스는 지우지도 고치지도 않는다(스레드 주소 형식 정규화·중복 정리, 카페·스레드 병의원 제외 처리만 예외).
     자동으로 넣은 행에는 a:1 이 붙고, 상한 때문에 밀려나는 것도 자동 행뿐이다.
   - 신규 후보는 비로그인 방문자처럼 열어 '살아 있는 글'만, 조회수·댓글을 읽어 기준을 넘길 때만 넣는다.
       카페·핫딜·스레드 : 최근 3개월 글 중 조회 1,000+ 또는 댓글 10+ . 카테고리당 최대 50건(초과 시 조회·댓글 높은 순).
@@ -54,6 +54,9 @@ PENDING_DAYS = 3  # 글이 올라온 지 이 일수가 지나야 조회수를 �
 DEFAULT_GROUP = {"cafe": "📦 기타", "hotdeal": "📦 기타", "danggeun": "📦 기타",
                  "thread": "📌 팔로워 일반", "blog": "✍️ 네이버 블로그"}
 HOT_RX = re.compile(r"핫딜|특가|할인|\d[\d,]{2,}\s*원|무료배송|무배|\d\+\d|%|쿠폰|공구|세일|최저가|증정")
+
+# 2026-12-16 대표 지시: 카페·스레드의 병의원 레퍼런스는 수록하지 않는다(당근 병의원은 유지).
+BLOCKED_CATS = {"cafe": {"병의원"}, "thread": {"병의원"}}
 
 
 # ───────────────────────── 소스 읽기 ─────────────────────────
@@ -188,6 +191,27 @@ def normalize_existing(data, cache):
     return changed
 
 
+def is_blocked(tab, cat):
+    return cat in BLOCKED_CATS.get(tab, ())
+
+
+def drop_blocked(data):
+    """카페·스레드의 병의원 행(수동 행 포함)을 제거한다. 지운 건수를 돌려준다."""
+    removed = 0
+    for tab, cats in BLOCKED_CATS.items():
+        keep = []
+        for g in data.get(tab, []):
+            gl = rc.strip_emoji(g["label"])
+            n0 = len(g["rows"])
+            g["rows"] = [r for r in g["rows"]
+                         if not (gl in cats or (r.get("cat") or gl) in cats)]
+            removed += n0 - len(g["rows"])
+            if g["rows"]:
+                keep.append(g)
+        data[tab] = keep
+    return removed
+
+
 def metric_text(v, c):
     p = []
     if v:
@@ -314,6 +338,7 @@ async def run(a):
     data = rc.load_data()
     for t in rc.TABS:
         data.setdefault(t, [])
+    blocked_dropped = drop_blocked(data)
     state = rc.load_json(STATE, {"seen": {}, "resolved": {}})
     seen, resolved = state.setdefault("seen", {}), state.setdefault("resolved", {})
     pool = rc.load_json(POOL, [])
@@ -353,6 +378,9 @@ async def run(a):
             seen[hk] = ["L", c["v"], c.get("c") or 0]  # 시트에 수치가 있고 어느 기준도 못 미침 → 열어 볼 필요 없음
             continue
         c["cat"] = rc.categorize(c.get("blogcat", ""), c.get("cat_raw", "")) if c["tab"] == "blog" else rc.categorize(c.get("cat_raw", ""))
+        if is_blocked(c["tab"], c["cat"]):
+            seen[hk] = ["X", 0, 0]  # 수록 제외 업종(카페·스레드 병의원) — 다시 열지 않음
+            continue
         pre.append(c)
     log("후보 %d건 중 새로 열어 볼 것 %d건" % (len(cands), len(pre)))
 
@@ -417,6 +445,9 @@ async def run(a):
                     seen[hk] = ["L", v or 0, cm or 0]
                     return
                 row = build_row(c, u, r, v, cm)
+                if is_blocked(c["tab"], row.get("cat")):
+                    seen[hk] = ["X", v or 0, cm or 0]  # 본문 제목으로 분류한 결과도 제외 업종이면 넣지 않음
+                    return
                 recent = (not c["date"]) or c["date"] >= cutoff
                 good = (v or 0) >= MIN_VIEWS or (cm or 0) >= MIN_COMMENTS
                 if c["tab"] in ("danggeun", "blog") or (c["tab"] in ("hotdeal", "thread") and good) or (recent and good):
@@ -443,20 +474,22 @@ async def run(a):
         cnt = tab_cat_count(data, tab)
         for r in sorted([x for x in pool if x["_tab"] == tab], key=score, reverse=True):
             k = rc.dedupe_key(r["u"])
-            if cnt.get(r["cat"], 0) >= CAT_MIN or k in keys_now:
+            if is_blocked(tab, r.get("cat")) or cnt.get(r["cat"], 0) >= CAT_MIN or k in keys_now:
                 continue
             data_add(data, r)
             keys_now.add(k)
             cnt[r["cat"]] = cnt.get(r["cat"], 0) + 1
             supp += 1
-    pool = [r for r in pool if rc.dedupe_key(r["u"]) not in keys_now][-600:]
+    pool = [r for r in pool if rc.dedupe_key(r["u"]) not in keys_now
+            and not is_blocked(r.get("_tab"), r.get("cat"))][-600:]
     dropped = 0
     for tab in rc.TABS:
         dropped += trim_caps(data, tab)
         regroup(data, tab)
+    blocked_dropped += drop_blocked(data)
     left = sum(1 for c in queue if rc.h(c["u"]) not in seen)
-    msg = ["열어 본 글 %d건 · 사라짐 %d건 · 새로 반영 %d건 · 보충 %d건 · 상한으로 밀려남 %d건 · 스레드 주소 정리 %d건 · 이번 회차에 못 본 후보 %d건"
-           % (probed, deadn, added, supp, dropped, norm, left)]
+    msg = ["열어 본 글 %d건 · 사라짐 %d건 · 새로 반영 %d건 · 보충 %d건 · 상한으로 밀려남 %d건 · 스레드 주소 정리 %d건 · 제외 업종 정리 %d건 · 이번 회차에 못 본 후보 %d건"
+           % (probed, deadn, added, supp, dropped, norm, blocked_dropped, left)]
     for tab in rc.TABS:
         msg.append("  %s: %d건 (그룹 %d개)" % (tab, sum(len(g["rows"]) for g in data[tab]), len(data[tab])))
     print("\n".join(msg))
