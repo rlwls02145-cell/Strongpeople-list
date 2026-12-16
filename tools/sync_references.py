@@ -25,7 +25,7 @@
   python tools/sync_references.py                               # 한 회차 실행
   python tools/sync_references.py --sources dg,blog,thr_ext     # 일부 소스만
 """
-import argparse, asyncio, csv, datetime, io, os, re, sys, time, urllib.parse, urllib.request
+import argparse, asyncio, csv, datetime, html, io, os, re, sys, time, urllib.parse, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ref_common as rc  # noqa: E402
@@ -55,6 +55,16 @@ HOT_TIER_CAP = {"mega": 30, "niche": 15, "open": 15}                      # 카�
 HOT_TIER_FLOOR = {"niche": 10, "open": 10}                                 # 2·3군은 각 10건 우선 확보
 THREAD_SPARSE_TH = (300, 3)                                               # 스레드 10건 미만 카테고리 부족분 보충 기준
 MEGA_CAFES = {"imsanbu", "15668981", "malltail", "sanmoschool", "skybluezw4rh", "wowlze", "1msanbu"}  # 1군 메가 맘·생활 카페
+# 카페·커뮤니티 한글 이름 — 실제 페이지 제목(네이버/다음 카페) 또는 정확한 도메인 매핑에서만 가져온다(추측 금지)
+CAFE_NAMES = os.path.join(rc.ROOT, "tools", "cafe_names.json")
+COMMUNITY_NAMES = [
+    ("ppomppu.co.kr", "뽐뿌"), ("fmkorea.com", "에펨코리아"), ("theqoo.net", "더쿠"),
+    ("dcinside.com", "디시인사이드"), ("dealbada.com", "딜바다"), ("instiz.net", "인스티즈"),
+    ("quasarzone.com", "퀘이사존"), ("dmitory.com", "디미토리"), ("inven.co.kr", "인벤"),
+    ("mimint.co.kr", "마이민트"), ("82cook.com", "82쿡"), ("slrclub.com", "SLR클럽"),
+    ("bobaedream.co.kr", "보배드림"), ("arca.live", "아카라이브"),
+]
+_CNAME_CACHE, _CNAME_DIRTY = None, False
 WORKERS = 2
 PENDING_DAYS = 3  # 글이 올라온 지 이 일수가 지나야 조회수를 믿는다
 DEFAULT_GROUP = {"cafe": "📦 기타", "hotdeal": "📦 기타", "danggeun": "📦 기타",
@@ -216,6 +226,108 @@ def drop_blocked(data):
                 keep.append(g)
         data[tab] = keep
     return removed
+
+
+def load_cname_cache():
+    global _CNAME_CACHE
+    if _CNAME_CACHE is None:
+        _CNAME_CACHE = rc.load_json(CAFE_NAMES, {}) or {}
+        _CNAME_CACHE.setdefault("naver", {})
+        _CNAME_CACHE.setdefault("daum", {})
+    return _CNAME_CACHE
+
+
+def save_cname_cache():
+    global _CNAME_DIRTY
+    if _CNAME_DIRTY and _CNAME_CACHE is not None:
+        rc.save_json(CAFE_NAMES, _CNAME_CACHE, indent=1)
+        _CNAME_DIRTY = False
+
+
+def _http_get(url, timeout=12):
+    req = urllib.request.Request(url, headers={"User-Agent": rc.UA})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read(400000), r.geturl()
+
+
+def _title_from_raw(raw):
+    txt = ""
+    for enc in ("utf-8", "euc-kr", "cp949"):
+        try:
+            txt = raw.decode(enc)
+            break
+        except Exception:  # noqa: BLE001
+            continue
+    if not txt:
+        txt = raw.decode("utf-8", "ignore")
+    m = re.search(r"<title[^>]*>(.*?)</title>", txt, re.S | re.I)
+    return (html.unescape(m.group(1)).strip() if m else ""), txt
+
+
+def _clean_naver_title(t):
+    t = html.unescape(t or "")
+    t = re.sub(r"\s*:\s*네이버\s*카페\s*$", "", t).strip()
+    t = re.sub(r"^[^\w가-힣]+|[^\w가-힣]+$", "", t).strip()
+    t = re.split(r"\s*[\(\[]", t)[0].strip()
+    t = re.split(r"\s*[-–|｜:]\s*", t)[0].strip()
+    t = re.split(r"[♥★]", t)[0].strip() or t
+    return re.sub(r"\s+", " ", t).strip()[:40]
+
+
+def resolve_cname(u):
+    """URL → 한글 카페명·커뮤니티명. 모르면 빈 문자열(추측해서 짓지 않는다)."""
+    global _CNAME_DIRTY
+    cache = load_cname_cache()
+    p = urllib.parse.urlsplit(u or "")
+    host = (p.netloc or "").lower()
+    if host in ("naver.me", "www.naver.me"):
+        try:
+            _, final = _http_get(u)
+            return resolve_cname(final)
+        except Exception:  # noqa: BLE001
+            return ""
+    if host.endswith("cafe.naver.com"):
+        cid = p.path.strip("/").split("/")[0]
+        if not cid:
+            return ""
+        key = cid.lower()
+        nv = cache["naver"]
+        if nv.get(key):
+            return nv[key]
+        try:
+            raw, _ = _http_get("https://cafe.naver.com/" + cid)
+            name = _clean_naver_title(_title_from_raw(raw)[0])
+            if name and name != "네이버 카페":
+                nv[key] = name
+                _CNAME_DIRTY = True
+                return name
+        except Exception:  # noqa: BLE001
+            pass
+        return ""
+    if host.endswith("cafe.daum.net"):
+        cid = p.path.strip("/").split("/")[0]
+        if not cid:
+            return ""
+        key = cid.lower()
+        dm = cache["daum"]
+        if dm.get(key):
+            return dm[key]
+        try:
+            raw, _ = _http_get(u)
+            title = html.unescape(_title_from_raw(raw)[0])
+            part = title.split(" - ")[-1] if " - " in title else title
+            name = re.split(r"\s*[:：]\s*", part)[0].strip()
+            if name and name != "Daum 카페":
+                dm[key] = name[:40]
+                _CNAME_DIRTY = True
+                return dm[key]
+        except Exception:  # noqa: BLE001
+            pass
+        return ""
+    for dom, name in COMMUNITY_NAMES:
+        if host == dom or host.endswith("." + dom):
+            return name
+    return ""
 
 
 def tier_of_url(u):
@@ -381,6 +493,7 @@ def build_row(c, u, r, v, cm):
     row = {"n": n, "k": c["cat"], "t": t, "u": u, "a": 1, "cat": c["cat"], "_tab": tab}
     if tab == "hotdeal":
         row["tier"] = tier_of_url(u)
+        row["cname"] = resolve_cname(u)
     if c.get("date"):
         row["d"] = c["date"]
     if v:
@@ -565,6 +678,7 @@ async def run(a):
                 continue
             if tab == "hotdeal":
                 r["tier"] = r.get("tier") or tier_of_url(r.get("u", ""))
+                r["cname"] = r.get("cname") or resolve_cname(r.get("u", ""))
             data_add(data, r)
             keys_now.add(k)
             cnt[r["cat"]] = cnt.get(r["cat"], 0) + 1
@@ -597,6 +711,7 @@ async def run(a):
     for r in pool:
         r.pop("_tab", None)
         r.pop("_hk", None)
+    save_cname_cache()
     rc.save_data(data)
     rc.save_json(STATE, state)
     rc.save_json(POOL, pool)

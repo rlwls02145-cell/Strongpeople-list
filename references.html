@@ -796,7 +796,7 @@ function renderBest() {
   const tabLabel = (SECTIONS[t] && SECTIONS[t].short) || t;
   $('#best .best-h b').textContent = `${tabLabel} 대표 베스트`;
   $('#bestGrid').innerHTML = all.slice(0, 6).map((x, i) => {
-    const sub = [x.g.replace(/^[^\w가-힣]+/, ''), x.r.t].filter(Boolean).join(' · ');
+    const sub = [x.r.cname, x.g.replace(/^[^\w가-힣]+/, ''), x.r.t].filter(Boolean).join(' · ');
     return `<a class="pccard fx-lift" href="${esc(x.r.u || '#')}" target="_blank" rel="noopener">
       <span class="pc-top"><span class="bno">BEST ${i + 1}</span><span class="pc-go">원문 보기 ↗</span></span>
       <span class="pc-name" style="margin-top:6px">${esc(x.r.n)}</span>
@@ -873,7 +873,7 @@ function renderIndChips() {
 function indRowHTML(it, i, key, ch) {
   const r = it.r;
   const typeCore = splitType(r.t).core;
-  const sub = [indChanName(ch.label), (r.k && r.k !== key ? r.k : ''), (it.tab === 'hotdeal' ? '' : typeCore)].filter(Boolean).join(' · ');
+  const sub = [indChanName(ch.label), r.cname, (r.k && r.k !== key ? r.k : ''), (it.tab === 'hotdeal' ? '' : typeCore)].filter(Boolean).join(' · ');
   const metric = r.m || (it.v ? `조회 ${it.v.toLocaleString('ko-KR')}` : '조회수 미표시');
   return `<a class="indrow fx-lift" href="${esc(r.u || '#')}" target="_blank" rel="noopener">
     <span class="rk">${i + 1}</span>
@@ -921,7 +921,7 @@ function indCopyText() {
     lines.push(`■ ${indChanName(ch.label)} (전체 ${x.byTab[ch.tab]}건)`);
     list.forEach((it, i) => {
       const r = it.r;
-      lines.push(`${i + 1}. ${r.n || ''}${r.m ? ' — ' + r.m : ''}`);
+      lines.push(`${i + 1}. ${r.n || ''}${r.cname ? ' · ' + r.cname : ''}${r.m ? ' — ' + r.m : ''}`);
       lines.push(`   ${r.u || ''}`);
     });
     lines.push('');
@@ -985,7 +985,7 @@ function render() {
     const body = sc.items.map(it => {
       const sub = sc.showSub && it.bk >= 0 ? `<div class="msub">${subBadge(it)}<span>${subLabel(it)}</span><span class="n">${it.rows.length}건</span></div>` : '';
       return sub + it.rows.map(r => {
-        const meta = [r.k, r.pre].filter(Boolean).join(' · ');
+        const meta = [r.cname, r.k, r.pre].filter(Boolean).join(' · ');
         return `<a class="row" href="${esc(r.u || '#')}" data-h="${esc(hOf(r))}" target="_blank" rel="noopener">
       <span class="r-main">
         <span class="r-name">${mark(r.n, q)}</span>
@@ -1008,7 +1008,7 @@ function render() {
 function pcHTML(secs, q) {
   const S = SECTIONS[state.tab];
   const card = r => {
-    const sub = [r.k, r.pre].filter(Boolean).join(' · ');
+    const sub = [r.cname, r.k, r.pre].filter(Boolean).join(' · ');
     return `<a class="pccard fx-lift" href="${esc(r.u || '#')}" data-h="${esc(hOf(r))}" target="_blank" rel="noopener">
       <span class="pc-top">${S.type ? badge(r) : ''}<span class="pc-go">원문 보기 ↗</span></span>
       <span class="pc-name">${mark(r.n, q)}</span>
