@@ -342,8 +342,12 @@ async def run(a):
             dup.add(k)
         hk = rc.h(c["u"])
         st = seen.get(hk)
-        if st and st[0] in ("D", "A", "L", "X"):
+        if st and st[0] in ("D", "A", "X"):
             continue
+        if st and st[0] == "L":
+            # hotdeal·thread 는 3개월 제약 해제로 기존에 날짜 밖으로 탈락했던 우수글("L")을 재확인할 수 있게 1회 허용
+            if not (c["tab"] in ("hotdeal", "thread") and ((st[1] or 0) >= MIN_VIEWS or (st[2] or 0) >= MIN_COMMENTS)):
+                continue
         if c["tab"] in ("cafe", "hotdeal", "thread") and c.get("v") is not None \
                 and (c["v"] or 0) < B_VIEWS and (c.get("c") or 0) < MIN_COMMENTS:
             seen[hk] = ["L", c["v"], c.get("c") or 0]  # 시트에 수치가 있고 어느 기준도 못 미침 → 열어 볼 필요 없음
@@ -415,7 +419,7 @@ async def run(a):
                 row = build_row(c, u, r, v, cm)
                 recent = (not c["date"]) or c["date"] >= cutoff
                 good = (v or 0) >= MIN_VIEWS or (cm or 0) >= MIN_COMMENTS
-                if c["tab"] in ("danggeun", "blog") or (recent and good):
+                if c["tab"] in ("danggeun", "blog") or (c["tab"] in ("hotdeal", "thread") and good) or (recent and good):
                     adds.append(row)
                     add_keys.add(rc.dedupe_key(u))
                     seen[hk] = ["A", v or 0, cm or 0]
