@@ -522,6 +522,10 @@ async def run(a):
     state = rc.load_json(STATE, {"seen": {}, "resolved": {}})
     seen, resolved = state.setdefault("seen", {}), state.setdefault("resolved", {})
     pool = rc.load_json(POOL, [])
+    for r in pool:
+        if "_tab" not in r:
+            u0 = r.get("u", "")
+            r["_tab"] = "hotdeal" if r.get("t") == "핫딜형" else ("thread" if "threads." in u0 else "cafe")
     srcs = a.sources.split(",") if a.sources else ALL_SOURCES
     log = rc.log
 
@@ -674,7 +678,7 @@ async def run(a):
     pool = [r for r in pool if rc.dedupe_key(r["u"]) not in keys_now]
     for tab in ("cafe", "hotdeal", "thread"):  # 3개월 밖 보충: 카테고리가 10건 미만인 곳만
         cnt = tab_cat_count(data, tab)
-        for r in sorted([x for x in pool if x["_tab"] == tab], key=score, reverse=True):
+        for r in sorted([x for x in pool if x.get("_tab") == tab], key=score, reverse=True):
             k = rc.dedupe_key(r["u"])
             if is_blocked(tab, r.get("cat")) or cnt.get(r["cat"], 0) >= CAT_MIN or k in keys_now:
                 continue
