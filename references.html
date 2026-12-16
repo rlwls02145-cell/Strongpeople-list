@@ -490,7 +490,7 @@
       <button class="tab" role="tab" data-tab="danggeun" aria-selected="false">🥕 당근마켓 <b id="cDang">0</b></button>
       <button class="tab" role="tab" data-tab="insta" aria-selected="false">📸 인스타그램 <b id="cInsta">8</b></button>
       <button class="tab" role="tab" data-tab="blog" aria-selected="false">✍️ 블로그 배포 <b id="cBlog">25</b></button>
-      <button class="tab" role="tab" data-tab="press" aria-selected="false">📰 언론 기사 <b id="cPress">843</b></button>
+      <button class="tab" role="tab" data-tab="press" aria-selected="false">📰 언론 기사 <b id="cPress">156</b></button>
     </div>
     <div class="srow">
       <label class="search" for="q">
@@ -619,15 +619,14 @@ function igPosts() {
   const pressRows = oldPress.map(r => ({n: r.n, k: r.k || '언론 송출', t: '', u: r.u}))
     .concat(EXTRA.press.map(p => ({n: p[0] + ' 기사', k: '언론 송출', t: '', u: p[1]})));
   DATA.blog = [{label: '✍️ 블로그 배포', rows: blogRows, note: '사진과 가이드만 받아 블로거가 쓴 글이에요. 상위노출은 따로 진행해요.'}];
-  const months = {}, have = {};
+  const months = {};
   NEWS.forEach(a => {
-    have[a.u] = 1;
     const m = /^(\d{4})-(\d{2})/.exec(a.d || '');
     const key = m ? m[1] + '-' + m[2] : '0000-00';
     (months[key] = months[key] || []).push({n: a.n, k: a.p, t: '', u: a.u});
   });
   DATA.press = Object.keys(months).sort().reverse().map(k => ({label: k === '0000-00' ? '📰 게시일 미기재' : '📰 ' + k.slice(0, 4) + '년 ' + Number(k.slice(5)) + '월', rows: months[k]}));
-  const rest = pressRows.filter(r => !have[r.u]);
+  const rest = NEWS.length ? [] : pressRows;  // 매체당 1건 목록이 있으면 예전 고정 링크는 섞지 않는다
   if (rest.length) DATA.press.push({label: '📰 이전 기사', rows: rest});
   if (DATA.press.length) DATA.press[DATA.press.length - 1].note = '제휴 매체에 송출되어 포털에 노출된 기사예요. 단가는 매체와 업종에 따라 정해져요.';
 })();
@@ -687,7 +686,7 @@ $('#stCafe').textContent = totals.cafe;
 $('#stHot').textContent = totals.hotdeal;
 $('#stThread').textContent = totals.thread;
 ['#stCafe', '#stHot', '#stThread'].forEach(id => $(id).setAttribute('data-count', '')); /* 값이 채워진 뒤에만 카운트업 대상으로 */
-$('#heroLead').innerHTML = `카페 ${totals.cafe}건, 핫딜 ${totals.hotdeal}건 포함, 모두 원문을 열어 볼 수 있어요.<br><span class="fx-hl">우리 업종 글이 있는지부터 보세요.</span>`;
+$('#heroLead').innerHTML = `카페 ${totals.cafe}건, 핫딜 ${totals.hotdeal}건. 원문 링크를 눌러 확인하세요.<br><span class="fx-hl">우리 업종 글이 있는지부터 보세요.</span>`;
 
 const TYPE_ORDER = ['질문형', '후기형', '정보형'];
 const TB_CLASS = {'후기형': 'r', '질문형': 'q', '정보형': 'i', '핫딜형': 'h'};
@@ -834,7 +833,7 @@ function renderBest() {
   (DATA[t] || []).forEach(g => !g.label.includes('일반 배포') && g.rows.forEach(r => { const v = viewsOf(r); if (v > 0) all.push({r, v, g: g.label, t}); }));
   all.sort((a, b) => b.v - a.v);
   if (all.length < 3) { $('#bestGrid').innerHTML = ''; return false; }
-  const tabLabel = (SECTIONS[t] && SECTIONS[t].short) || t;
+  const tabLabel = (SECTIONS[t] && SECTIONS[t].short) || {cafe:'카페', hotdeal:'핫딜', thread:'스레드', danggeun:'당근마켓', insta:'인스타', press:'언론 기사'}[t] || t;
   $('#best .best-h b').textContent = `${tabLabel} 대표 베스트`;
   $('#bestGrid').innerHTML = all.slice(0, 6).map((x, i) => {
     const sub = [x.r.cname, x.g.replace(/^[^\w가-힣]+/, ''), x.r.t].filter(Boolean).join(' · ');
@@ -1021,7 +1020,7 @@ function render() {
   const ng = viewGroups().length;
   $('#listTitle').textContent = S.title;
   const ngWord = state.tab === 'thread' ? '구분' : state.tab === 'insta' ? '형식' : (state.tab === 'hotdeal' && state.hotView === 'tier') ? '채널' : '업종';
-  $('#listSub').textContent = (ng > 1 ? `${ng}개 ${ngWord} · ` : '') + (state.tab === 'insta' ? `${all.length}개 채널(${igCnt(all)}건)` : `${all.length}건`)
+  $('#listSub').textContent = (ng > 1 && state.tab !== 'press' ? `${ng}개 ${ngWord} · ` : '') + (state.tab === 'insta' ? `${all.length}개 채널(${igCnt(all)}건)` : `${all.length}건`)
     + (state.type ? ` · ${state.type} 발행 ${rows.length}건` : '')
     + (state.ind !== -1 || state.k || q ? ` · 지금 ${rows.length}건 표시` : '');
   $('#shown').textContent = rows.length;

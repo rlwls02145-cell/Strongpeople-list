@@ -267,6 +267,8 @@ def _title_from_raw(raw):
 
 def _clean_naver_title(t):
     t = html.unescape(t or "")
+    if rc.is_blocked_title(t):
+        return ""
     t = re.sub(r"\s*:\s*네이버\s*카페\s*$", "", t).strip()
     t = re.sub(r"^[^\w가-힣]+|[^\w가-힣]+$", "", t).strip()
     t = re.split(r"\s*[\(\[]", t)[0].strip()
@@ -352,6 +354,8 @@ def resolve_cname(u):
         try:
             raw, _ = _http_get(u)
             title = html.unescape(_title_from_raw(raw)[0])
+            if rc.is_blocked_title(title):
+                return ""
             part = title.split(" - ")[-1] if " - " in title else title
             name = re.split(r"\s*[:：]\s*", part)[0].strip()
             if name and name != "Daum 카페":
@@ -514,7 +518,7 @@ def build_row(c, u, r, v, cm):
     title = rc.clean_title(r["title"]) or c.get("title", "")
     if tab == "danggeun":
         title = re.sub(r"\s*\|\s*[^|]*$", "", title)
-    full = c.get("title") or title  # 카페·핫딜은 업체명이 아니라 원문 글 제목을 싣는다(업체명은 b 에 남겨 검색에 쓴다)
+    full = ("" if rc.is_blocked_title(c.get("title")) else c.get("title")) or title  # 카페·핫딜은 업체명이 아니라 원문 글 제목을 싣는다(업체명은 b 에 남겨 검색에 쓴다)
     if tab == "blog":
         n = "%s 블로그 글" % (c.get("blogcat") or c["cat"])
     elif tab == "thread":

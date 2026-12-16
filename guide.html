@@ -267,6 +267,7 @@ html[data-item="press"] [data-for]:not([data-for~="press"]),
 html[data-item="hotdeal"] [data-for]:not([data-for~="hotdeal"]),
 html[data-item="danggeun"] [data-for]:not([data-for~="danggeun"]){display:none!important}
 html:not([data-item="all"]) #fbTypeBox{display:none!important}
+.dg-tg{width:100%;margin-top:10px}.dg-tg[hidden]{display:none}#dgTable tr[hidden]{display:none}
 .w-form{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.2vw,24px)}
 .w-h{margin:20px 0 10px;font-size:14px;font-weight:800;display:flex;gap:8px;align-items:center}
 .w-h:first-child{margin-top:0}
@@ -391,7 +392,7 @@ body{padding-bottom:74px}
     <!-- 00 -->
     <section class="sec" id="write">
       <p class="kicker"><b>00</b>Order Form <i></i></p>
-      <h2>필수 칸만 채우면 접수됩니다</h2>
+      <h2>필수 칸만 채워 단톡방에 보내 주세요</h2>
       <p class="sec-lede">작성 후 아래 [작성 내용 복사]를 눌러 카톡 단톡방에 붙여 주세요.</p>
       <form class="w-form" id="wForm" onsubmit="return false" autocomplete="off">
         <div id="fbTypeBox" class="w-f"><span class="l">상품</span><div class="fb-chips" id="wType"></div></div>
@@ -439,7 +440,7 @@ body{padding-bottom:74px}
           <li><b>진행 건수<i>필수</i></b><span>질문형 몇 건, 후기형 몇 건인지 따로 적어 주세요. 합계가 총 진행 건수입니다.</span></li>
           <li><b>형태<i>필수</i></b><span>디럭스 = 가이드 기반 원고 작성·발행 (댓글 1 + 대댓글 1)<br>프리미엄 = 가이드 기반 원고 작성·발행 (댓글 2 + 대댓글 2)</span></li>
           <li><b>참고 URL</b><span>자사 홈페이지나 참고할 수 있는 링크</span></li>
-          <li><b>강조 키워드·소구점<i>필수</i></b><span>가벼운 착용감, 세련된 디자인처럼 강조할 점. 많을수록 원고가 좋아집니다.</span></li>
+          <li><b>강조 키워드·소구점<i>필수</i></b><span>가벼운 착용감, 세련된 디자인처럼 강조할 점. 아는 대로 모두 적어 주세요.</span></li>
           <li><b>희망 카페</b><span>카페명과 URL을 함께 적어 주세요. 리스트에 없어도 회원 수 기준을 넘으면 추가금 없이 진행됩니다.</span></li>
           <li><b>브랜드·상품 설명<i>필수</i></b><span>차별점, 이벤트·할인 내용까지 적어 주시면 원고에 그대로 반영됩니다.</span></li>
           <li><b>원고 예시·어투</b><span>원하는 방향이 있으면 작성해 주세요. 어투를 정해 주시면 수정이 줄어듭니다.</span></li>
@@ -452,7 +453,7 @@ body{padding-bottom:74px}
         <h3>이렇게 채우시면 됩니다 <span>Example</span></h3>
         <div class="ex">
           <div class="ex-h">작성 예시 · 건강기능식품 <em>Sample</em></div>
-          <div class="ex-b">브랜드명 : 가든오브라이프
+          <div class="ex-b">브랜드명 : ○○
 제품명 : 유기농 종합영양제
 진행 건수 : 질문형 5건 · 후기형 5건 (총 10건)
 형태 : 프리미엄
@@ -591,7 +592,7 @@ body{padding-bottom:74px}
         <details class="fb-d"><summary>병의원 정보형 · 의료광고법 유의</summary><div class="ex"><div class="ex-b">의료기관명 : ○○의원 (글에 기관명과 광고임을 밝힙니다)
 진료과 / 주제 : 피부과 · 여름철 자외선과 피부 관리 상식
 업종 / 목적 : 병의원·의료 / 정보 제공, 문의 유입
-진행 건수 : 정보형 3건 (질문형 2건 병행 가능)
+진행 건수 : 정보형 10건 (질문형 병행 가능)
 형태 : 디럭스
 
 [진행 전제]
@@ -990,12 +991,15 @@ body{padding-bottom:74px}
       <p class="sec-lede">대한민국이면 리스트에 없어도 진행됩니다. 표는 인구수 순이에요.</p>
       <div class="block">
         <h3>지역 목록 <span id="dgCount">173개</span></h3>
+        <div class="w-f"><input type="text" id="dgQ" inputmode="search" placeholder="지역명 검색 (예: 당산, 분당)" aria-label="당근 가능지역 검색" autocomplete="off"></div>
         <div class="scroll-x dg-box" id="dgBox">
           <table class="tbl" id="dgTable">
             <thead><tr><th>지역명</th><th class="num">인구수</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
+        <p class="m-more" id="dgNone" aria-live="polite" hidden>검색 결과가 없습니다. 목록에 없어도 진행되니 동네 이름을 적어 주세요.</p>
+        <button type="button" class="fb-btn dg-tg" id="dgTg" aria-expanded="false" aria-controls="dgTable"></button>
         <div class="note">인구수는 원본 자료 기준입니다. 목록에 없는 동네는 상담 때 바로 확인합니다.</div>
       </div>
     </section>
@@ -1016,7 +1020,7 @@ body{padding-bottom:74px}
       <div class="foot-grid">
         <div>
           <b>(주)강한사람들</b>
-          <p>카페·핫딜·블로그·언론·스레드를 직접 집행해요. 마케팅 실행사입니다.<br>
+          <p>카페·핫딜·블로그·언론·스레드를 직접 집행하는 마케팅 실행사입니다.<br>
           서울 영등포구 당산로 49길 22 현대리버사이드 2층 (당산역 도보 3분)</p>
           <p>대표번호 <a href="tel:18009014">1800-9014</a> · <a href="mailto:wkdwltjs26@strongpeople.co.kr">wkdwltjs26@strongpeople.co.kr</a><br>
           인스타·SNS <a href="mailto:qkrwl6309@strongpeople.co.kr">qkrwl6309@strongpeople.co.kr</a></p>
@@ -1057,6 +1061,25 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   });
   tb.appendChild(frag);
   document.getElementById('dgCount').textContent = DANGGEUN.length + '개';
+  /* 기본 상위 10곳만. 검색 중에는 전체에서 찾는다 */
+  const q = document.getElementById('dgQ'), tg = document.getElementById('dgTg'), none = document.getElementById('dgNone');
+  const rows = Array.from(tb.children);
+  let open = false;
+  function paint(){
+    const key = q.value.replace(/\s/g, '');
+    let hit = 0;
+    rows.forEach((tr, i) => {
+      const on = key ? tr.firstChild.textContent.replace(/\s/g, '').includes(key) : (open || i < 10);
+      tr.hidden = !on; if (on) hit++;
+    });
+    none.hidden = hit > 0;
+    tg.hidden = !!key;
+    tg.textContent = open ? '접기 (상위 10개만 보기)' : '전체 ' + rows.length + '개 지역 펼치기';
+    tg.setAttribute('aria-expanded', String(open));
+  }
+  q.addEventListener('input', paint);
+  tg.addEventListener('click', () => { open = !open; paint(); if (!open) document.getElementById('danggeun').scrollIntoView({block:'start'}); });
+  paint();
 })();
 
 /* 목차 스크롤 상태 */
@@ -1110,7 +1133,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   var F={
     cafe:{label:'카페 바이럴',req:[
       {id:'name',l:'브랜드·제품명',t:'text',ph:'예) 청담 선케어 · 순한 무기자차 선크림'},
-      {id:'grade',l:'카페 바이럴 등급',t:'radio',o:['디럭스','프리미엄','로얄'],hint:'디럭스 = 댓글1+대댓1 · 프리미엄 = 댓글2+대댓2 · 로얄 = 댓글5+대댓5'},
+      {id:'grade',l:'카페 바이럴 등급',t:'radio',o:['디럭스','프리미엄','로얄'],hint:'디럭스 = 댓글 1 + 대댓글 1 · 프리미엄 = 댓글 2 + 대댓글 2 · 로얄 = 댓글 5 + 대댓글 5'},
       {id:'cnt',l:'유형별 건수',t:'nums',o:[['q','질문형'],['r','후기형'],['i','정보형']],hint:'숫자만 적어 주세요. 최소 10건부터 진행합니다.'},
       {id:'kw',l:'강조 키워드·소구점',t:'text',ph:'예) 지성 피부 / 덜 번들거림 / 눈 시림 적음'},
       {id:'desc',l:'브랜드·상품 설명',t:'area',ph:'차별점, 가격, 이벤트·할인 내용'}],
@@ -1307,7 +1330,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   /* ---------- 매체 리스트 ---------- */
   var mode='cafe',cache={},q=$('#mQ'),box=$('#mList'),more=$('#mMore');
   var SRC={cafe:'./cafe_data.json',hotdeal:'./data.json',press:'./press_data.json'};
-  var PAGE={cafe:['cafe.html','카페 전체 리스트'],hotdeal:['index.html','핫딜·커뮤니티 단가표'],press:['press.html','언론 매체 단가표']};
+  var PAGE={cafe:['cafe.html','카페 리스트'],hotdeal:['index.html','핫딜·커뮤니티 단가표'],press:['press.html','언론 매체 단가표']};
   function rowsOf(m,d){
     if(m==='cafe')return d.cafes.slice().sort(function(a,b){return (b[6]||0)-(a[6]||0);}).map(function(c){return {n:c[0],r:d.c1s[c[2]]||'',u:c[1]};});
     if(m==='hotdeal')return d.cafe_hotdeal.concat(d.comm_hotdeal).map(function(r){return {n:String(r[3]),r:r[2]?Number(r[2]).toLocaleString('ko-KR')+'원':'',u:r[5]||''};});

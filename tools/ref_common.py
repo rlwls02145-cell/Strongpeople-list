@@ -279,7 +279,18 @@ async def probe(ctx, url):
         await pg.close()
 
 
+# 차단·오류 화면의 <title>. '429,000원' 같은 가격은 걸리지 않도록 숫자만으로는 판정하지 않는다
+BLOCK_TITLE = re.compile(r"Too Many Requests|^\s*(?:Error\s*)?429\s*$|잠시만 기다리|Just a moment|Access Denied|403 Forbidden"
+                         r"|^\s*403\s*$|Attention Required|Service Unavailable|Bad Gateway", re.I)
+
+
+def is_blocked_title(t):
+    return bool(BLOCK_TITLE.search(t or ""))
+
+
 def clean_title(t):
+    if is_blocked_title(t):
+        return ""
     t = re.sub(r"\s*[:|•·-]\s*(네이버 카페|네이버 블로그|Threads|당근|당근마켓).*$", "", t or "").strip()
     return re.sub(r"\s+", " ", t)
 

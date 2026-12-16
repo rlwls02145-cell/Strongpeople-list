@@ -6,7 +6,7 @@
                    공개 금액은 press.html 이 press_data.json(고객 단가)에서 붙인다.
   시트 ID        : 저장소에 적지 않는다. 환경변수 PRESS_SHEET_ID (GitHub Secrets) 로 받고, 없으면 건너뛴다.
   스케줄 및 정산 : '게시 링크'·'게시언론사'·'제목' 세 열만 읽는다. 업체명·담당자·충전·사용·잔여 금액은 읽지 않는다.
-  기사는 HTTP 200 이고 본문에서 제목 낱말이 확인되는 것만 싣는다. 한 번 확인한 주소는 data/press_state.json 에 남긴다.
+  기사는 HTTP 200 이고 본문에서 제목 낱말이 확인되는 것 중 매체당 최신 1건만 싣는다. 한 번 확인한 주소는 data/press_state.json 에 남긴다.
 
     python tools/sync_press.py            # 새 주소만 확인
     python tools/sync_press.py --recheck  # 전부 다시 확인
@@ -86,6 +86,15 @@ def alive(a):
     return False
 
 
+def latest_per_media(rows):
+    """매체마다 게시일이 가장 늦은 기사 1건만 남긴다(게시일이 없으면 가장 뒤)."""
+    best = {}
+    for a in rows:
+        if a["p"] not in best or a["d"] > best[a["p"]]["d"]:
+            best[a["p"]] = a
+    return sorted(best.values(), key=lambda a: a["d"], reverse=True)
+
+
 def main():
     if not SHEET:
         print("PRESS_SHEET_ID 가 없어 건너뜁니다(기존 파일 유지)")
@@ -101,10 +110,11 @@ def main():
     good = [a for a in items if state.get(rc.h(a["u"])) == 1]
     if len(good) < len(items) * 0.5:
         raise SystemExit("[sync_press] 확인된 기사가 %d/%d 뿐이라 파일을 바꾸지 않습니다" % (len(good), len(items)))
-    good.sort(key=lambda a: a["d"], reverse=True)
+    n_good = len(good)
+    good = latest_per_media(good)
     rc.save_json(OUT_NEWS, {"updated": datetime.date.today().isoformat(), "rows": good}, indent=1)
     rc.save_json(STATE, state)
-    print("단가표 %d개 업종 %d행 · 기사 %d건 중 확인 %d건" % (len(cats), sum(len(c["items"]) for c in cats), len(items), len(good)))
+    print("단가표 %d개 업종 %d행 · 기사 %d건 중 확인 %d건 → 매체당 최신 %d건" % (len(cats), sum(len(c["items"]) for c in cats), len(items), n_good, len(good)))
 
 
 if __name__ == "__main__":
