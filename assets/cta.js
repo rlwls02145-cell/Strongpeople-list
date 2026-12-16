@@ -43,7 +43,7 @@
 (function () {
   var TARGETS = [['#catTabs', '업종 고르기'], ['#tabs', '분류 고르기'], ['#chips', '업종 고르기'], ['#chChips', '채널 고르기'],
     ['#bdChips', '금액대 고르기'], ['.chapbar-in', '바로가기'], ['.mobtoc-in', '바로가기'], ['.chx-groups', '분류 고르기'],
-    ['#priceChips', '단가대 고르기'], ['#dtabs', '보고 싶은 항목'], ['.tabs', '분류 고르기'], ['.mtabs', '분류 고르기'],
+    ['#priceChips', '단가대 고르기'], ['#dtabs', '보고 싶은 항목'], ['.tabs', '분류 고르기'], ['#indchips', '업종 고르기'], ['.mtabs', '분류 고르기'],
     ['.modal-tabs', '보기 고르기'], ['.hero-chips', '바로가기'], ['#pbChips', '담은 상품 (고르면 빠집니다)']];
   function label(el) {
     if (el.getAttribute('aria-label')) return el.getAttribute('aria-label');
