@@ -68,7 +68,7 @@ _CNAME_CACHE, _CNAME_DIRTY = None, False
 WORKERS = 2
 PENDING_DAYS = 3  # 글이 올라온 지 이 일수가 지나야 조회수를 믿는다
 DEFAULT_GROUP = {"cafe": "📦 기타", "hotdeal": "📦 기타", "danggeun": "📦 기타",
-                 "thread": "📌 팔로워 일반", "blog": "✍️ 네이버 블로그"}
+                 "thread": "📦 기타", "blog": "✍️ 네이버 블로그"}
 HOT_RX = re.compile(r"핫딜|특가|할인|\d[\d,]{2,}\s*원|무료배송|무배|\d\+\d|%|쿠폰|공구|세일|최저가|증정")
 
 # 2026-12-16 대표 지시: 카페·스레드·핫딜의 병의원 레퍼런스는 수록하지 않는다(당근 병의원은 유지).

@@ -86,6 +86,11 @@ def alive(a):
     return False
 
 
+def is_own(title):
+    """자사 홍보 기사는 레퍼런스에 싣지 않는다."""
+    return "강한사람들" in (title or "")
+
+
 def latest_per_media(rows):
     """매체마다 게시일이 가장 늦은 기사 1건만 남긴다(게시일이 없으면 가장 뒤)."""
     best = {}
@@ -107,7 +112,7 @@ def main():
     with cf.ThreadPoolExecutor(8) as ex:
         for a, ok in zip(todo, ex.map(alive, todo)):
             state[rc.h(a["u"])] = 1 if ok else 0
-    good = [a for a in items if state.get(rc.h(a["u"])) == 1]
+    good = [a for a in items if state.get(rc.h(a["u"])) == 1 and not is_own(a["n"])]
     if len(good) < len(items) * 0.5:
         raise SystemExit("[sync_press] 확인된 기사가 %d/%d 뿐이라 파일을 바꾸지 않습니다" % (len(good), len(items)))
     n_good = len(good)

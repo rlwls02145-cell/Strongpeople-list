@@ -704,7 +704,7 @@ function splitType(t) {
 const HOT_MAIN_MIN = 5;
 const HOT_REGION = /맘$|맘카페|부산맘|강원맘|파워부산맘|은평|일산|송파|분당|세종|불당|아리맘|운정|시흥|노원|고양|전주|대전|천안|천아|구미|원주|강릉|연제구|대구|서초|마곡|강남|관금동|안시/;
 const HOT_COMM = /82쿡|디시|인스티즈|SLR|여성시대|정가거부|스마트바겐|핫딜언니|타이거즈|디젤|크르|아우디|렉서스|코반|페이트|뉴스사사|성예사|피커투|밀토피아|소주담|뉴빵|방석|기타 커뮤니티/;
-const HOT_BUNDLES = ['📍 지역 맘카페 모음', '🛍️ 쇼핑·라이프·육아 카페 모음', '🔥 기타 핫딜 커뮤니티'];
+const HOT_BUNDLES = ['📍 지역 맘카페', '🛍️ 쇼핑·육아 카페', '🔥 기타 핫딜'];
 function hotCnameGroups() {
   const map = {};
   (DATA.hotdeal || []).forEach(g => g.rows.forEach((r, i) => {

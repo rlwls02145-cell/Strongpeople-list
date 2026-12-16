@@ -1171,9 +1171,7 @@ function render() {
         </div>`;
       card.querySelector('.cat-tag').textContent = d.cats[r[0]];
       setName(card.querySelector('.card-name'), r[1]);
-      const note = card.querySelector('.members');
-      const others = d.rows.filter(x => x[1] === r[1] && x[0] !== r[0]).length;
-      note.textContent = others > 0 ? `📰 다른 업종 ${others}곳에도 등재` : '📰 단일 업종 등재';
+      card.querySelector('.members')?.remove();
       if (isSel) {
         card.querySelector('.q-minus').onclick = (e) => { e.stopPropagation(); changeQty(key, -1); };
         card.querySelector('.q-plus').onclick = (e) => { e.stopPropagation(); changeQty(key, 1); };
@@ -1228,7 +1226,6 @@ function render() {
         const act = isSel
           ? `<span class="qty-ctrl"><button type="button" class="q-minus">-</button><span>${qty}</span><button type="button" class="q-plus">+</button></span>`
           : `<button type="button" class="pick-btn">+</button>`;
-        const others = (mediaMap.get(r[1]) || []).filter(x => x.ci !== r[0]);
         tr.innerHTML = `
           <td class="td-no">${idx + 1}</td>
           <td class="td-cat"></td>
@@ -1239,12 +1236,6 @@ function render() {
         tr.querySelector('.td-cat').textContent = d.cats[r[0]];
         const nameEl = tr.querySelector('.td-name');
         setName(nameEl, r[1]);
-        if (others.length) {
-          const also = document.createElement('span');
-          also.className = 'also';
-          also.textContent = `다른 업종 ${others.length}곳에도 등재`;
-          nameEl.appendChild(also);
-        }
         if (isSel) {
           tr.querySelector('.q-minus').onclick = (e) => { e.stopPropagation(); changeQty(key, -1); };
           tr.querySelector('.q-plus').onclick = (e) => { e.stopPropagation(); changeQty(key, 1); };

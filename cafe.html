@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>강한사람들 카페 총정리 리스트</title>
-<meta name="description" content="네이버 카페 3,079곳을 등급·업종별로 정리했어요. 카페 바이럴 1건 13,000원부터예요.">
+<meta name="description" content="네이버 카페 3,081곳을 등급·업종별로 정리했어요. 카페 바이럴 1건 13,000원부터예요.">
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
@@ -12,14 +12,14 @@
 <meta property="og:site_name" content="(주)강한사람들">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="강한사람들 카페 총정리 리스트">
-<meta property="og:description" content="네이버 카페 3,079곳을 등급·업종별로 정리했어요. 카페 바이럴 1건 13,000원부터예요.">
+<meta property="og:description" content="네이버 카페 3,081곳을 등급·업종별로 정리했어요. 카페 바이럴 1건 13,000원부터예요.">
 <meta property="og:image" content="https://proposal.strongpeople-ad.com/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://proposal.strongpeople-ad.com/assets/og.png">
 <meta name="twitter:title" content="강한사람들 카페 총정리 리스트">
-<meta name="twitter:description" content="네이버 카페 3,079곳을 등급·업종별로 정리했어요. 카페 바이럴 1건 13,000원부터예요.">
+<meta name="twitter:description" content="네이버 카페 3,081곳을 등급·업종별로 정리했어요. 카페 바이럴 1건 13,000원부터예요.">
 <script>
 /* 데이터 요청을 큰 스크립트보다 먼저 시작 — 매일 시트 동기화되므로 매번 최신 여부만 확인(no-cache) */
 window.__cafeP = fetch('./cafe_data.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
@@ -629,7 +629,6 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
     .pc-table tbody tr { content-visibility: auto; contain-intrinsic-size: 38px; }
     .grp-h h3 { font-size: 18px; }
     .grp-h h3 span { font-size: 13px; }
-    .grp-body .grid { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
     .card { content-visibility: auto; contain-intrinsic-size: 118px; }
   }
   @media (max-width: 1023px) {
@@ -704,7 +703,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
     <div class="hero-left">
       <span class="brand-tag">(주)강한사람들 공식 단가표</span>
       <h1>카페 총정리 리스트<span class="client-badge client-only">고객용</span></h1>
-      <p class="hero-sub" id="heroSub"><span class="fx-hl">카페 3,079곳을 처음부터 다 볼 필요 없습니다.</span> 등급부터 정하세요.</p>
+      <p class="hero-sub" id="heroSub"><span class="fx-hl">카페 3,081곳을 처음부터 다 볼 필요 없습니다.</span> 등급부터 정하세요.</p>
     </div>
     <div class="hero-links">
       <a class="tally" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener" title="신청 후 24시간 내 맞춤 원고·기획 샘플 1건 무료 · 계약 의무 없음">무료 샘플 받기</a>
@@ -1287,7 +1286,7 @@ function flagsHtml(c) {
 }
 
 function applyView() {
-  const auto = 'card';   /* PC·모바일 모두 카드 그리드가 기본. 표는 버튼으로 전환 */
+  const auto = window.innerWidth >= 1024 ? 'table' : 'card';   /* PC 는 표, 모바일은 한 줄에 하나씩 */
   const mode = D.mode || auto;
   document.body.classList.toggle('mode-table', mode === 'table');
   document.body.classList.toggle('mode-card', mode === 'card');
@@ -1721,8 +1720,8 @@ function cafeQuoteText() {
   q.cafes.forEach((x, j) => {
     const lab = { vvip: 'VVIP', vip: 'VIP', norm: '일반' }[x.k];
     const add = x.fee ? ` · ${lab} 가산 ${nf(x.k === 'vvip' ? FEE.vvip : FEE.vip)}원×${x.n} = +${nf(x.fee)}원` : '';
-    L.push(`${j + 1}. ${x.c[0]} (${lab}) · ${x.n}건${add} · 발행 ${pubText(x.c)}`);
-    if (x.c[1]) L.push(`   ${x.c[1]}`);
+    L.push(`${j + 1}. ${x.c[0]}${x.c[1] ? ' (' + x.c[1] + ')' : ''}`);
+    L.push(`   ${lab} · ${x.n}건${add} · 발행 ${pubText(x.c)}`);
   });
   L.push('');
   L.push('■ 등급별 건수');
@@ -1840,7 +1839,7 @@ function bind() {
       name: `카페 바이럴 ${q.N}건 · ${gl} (${q.cafes.length ? '희망 카페 ' + q.cafes.length + '곳' : '카페 미지정'})`,
       sub: opt.length ? opt.join(' · ') : '',
       price: q.total, qty: 1,
-      links: q.cafes.map(x => x.c[0] + ' ' + x.c[1])
+      links: q.cafes.map(x => x.c[0] + ' (' + x.c[1] + ')')
     });
     sqToast(`견적함에 담았습니다 · 카페 바이럴 ${q.N}건 (${q.cafes.length ? '희망 카페 ' + q.cafes.length + '곳' : '카페 미지정'})`);
   };

@@ -2238,7 +2238,7 @@ document.addEventListener('focusin', e => {
       thN += g.rows.length;
       thH += `<div class="rg-g"><h3>스레드 · ${esc(g.label.replace(/^\S+\s/, ''))}<em>${g.rows.length}건</em></h3><div class="rg-list fx-swipe">${g.rows.map(r => item(r.n, '', r.u)).join('')}</div></div>`;
     });
-    if (thN) h += `<details class="rg-fold"><summary>스레드 레퍼런스 · 팔로워 1만 · 2천 이상 <em>${thN}건</em></summary>${thH}<p class="rg-more"><a href="./references.html?tab=thread&client=1">스레드 발행 레퍼런스 ${thN}건 전체 보기</a></p></details>`;
+    if (thN) h += `<details class="rg-fold"><summary>스레드 레퍼런스 <em>${thN}건</em></summary>${thH}<p class="rg-more"><a href="./references.html?tab=thread&client=1">스레드 발행 레퍼런스 ${thN}건 전체 보기</a></p></details>`;
     h += '<p class="rg-more">카페·핫딜·블로그 레퍼런스는 <a href="./references.html?client=1">발행 레퍼런스 전체</a>에 있습니다.</p>';
     box.innerHTML = h;
     if (window.spPatchAll) window.spPatchAll(box);
