@@ -275,6 +275,42 @@ def _clean_naver_title(t):
     return re.sub(r"\s+", " ", t).strip()[:40]
 
 
+SHORT_NAMES = rc.load_json(os.path.join(rc.ROOT, "tools", "cafe_short.json"), {}) or {}
+# 핫딜 안의 '커뮤니티 일반 배포' — 특가·가격 말이 없는 일반 커뮤니티 홍보글
+GENERAL_HOSTS = ("instiz.net", "slrclub.com", "theqoo.net", "dcinside.com", "dmitory.com", "82cook.com", "bobaedream.co.kr", "arca.live", "subdued20club")
+GENERAL_LABEL = "📣 커뮤니티 일반 배포"
+SMALL_MERGE = {"hotdeal": {"주식/부동산/코인/어플", "이벤트/공모전", "여행"}, "thread": {"F&B", "리빙", "웨딩"}}
+
+
+def is_general_post(u, title):
+    return any(h in (u or "") for h in GENERAL_HOSTS) and not HOT_RX.search(title or "")
+
+
+def merge_groups(data):
+    """10건 미만 소수 카테고리는 '📦 기타'로, 핫딜의 비핫딜 커뮤니티 글은 '커뮤니티 일반 배포'로 모은다."""
+    for tab, cats in SMALL_MERGE.items():
+        groups = data.get(tab, [])
+        other = next((g for g in groups if g["label"] == "📦 기타"), {"label": "📦 기타", "rows": []})
+        general = next((g for g in groups if g["label"] == GENERAL_LABEL), {"label": GENERAL_LABEL, "rows": []})
+        keep = []
+        for g in groups:
+            if g is other or g is general:
+                continue
+            if rc.strip_emoji(g["label"]) in cats and len(g["rows"]) < CAT_MIN:
+                for r in g["rows"]:
+                    r.setdefault("k", rc.strip_emoji(g["label"]))
+                other["rows"] += g["rows"]
+            else:
+                keep.append(g)
+        if tab == "hotdeal":
+            for g in keep + [other]:
+                move = [r for r in g["rows"] if is_general_post(r.get("u"), r.get("n"))]
+                if move:
+                    general["rows"] += move
+                    g["rows"] = [r for r in g["rows"] if r not in move]
+        data[tab] = [g for g in keep + [other, general] if g["rows"]]
+
+
 def resolve_cname(u):
     """URL → 한글 카페명·커뮤니티명. 모르면 빈 문자열(추측해서 짓지 않는다)."""
     global _CNAME_DIRTY
@@ -478,6 +514,7 @@ def build_row(c, u, r, v, cm):
     title = rc.clean_title(r["title"]) or c.get("title", "")
     if tab == "danggeun":
         title = re.sub(r"\s*\|\s*[^|]*$", "", title)
+    full = c.get("title") or title  # 카페·핫딜은 업체명이 아니라 원문 글 제목을 싣는다(업체명은 b 에 남겨 검색에 쓴다)
     if tab == "blog":
         n = "%s 블로그 글" % (c.get("blogcat") or c["cat"])
     elif tab == "thread":
@@ -487,7 +524,7 @@ def build_row(c, u, r, v, cm):
     elif tab == "danggeun":
         n = (title[:40] + ("…" if len(title) > 40 else "")) or c.get("name", "")
     else:
-        n = c.get("name") or title[:30]
+        n = full or c.get("name", "")
     if tab == "thread":  # 스레드는 업체명만으로는 엉뚱하게 분류되므로 본문 첫 줄을 함께 본다
         c["cat"] = rc.categorize(title, c.get("cat_raw", ""))
     t = {"cafe": cafe_type(c.get("title", "") or title), "hotdeal": "핫딜형",
@@ -495,7 +532,10 @@ def build_row(c, u, r, v, cm):
     row = {"n": n, "k": c["cat"], "t": t, "u": u, "a": 1, "cat": c["cat"], "_tab": tab}
     if tab == "hotdeal":
         row["tier"] = tier_of_url(u)
-        row["cname"] = resolve_cname(u)
+        cn = resolve_cname(u)
+        row["cname"] = SHORT_NAMES.get(cn, cn)
+    if tab in ("cafe", "hotdeal") and c.get("name") and c["name"] != n:
+        row["b"] = c["name"]
     if c.get("date"):
         row["d"] = c["date"]
     if v:
@@ -695,6 +735,7 @@ async def run(a):
     for tab in rc.TABS:
         dropped += trim_caps(data, tab)
         regroup(data, tab)
+    merge_groups(data)
     blocked_dropped += drop_blocked(data)
     left = sum(1 for c in queue if rc.h(c["u"]) not in seen)
     msg = ["열어 본 글 %d건 · 사라짐 %d건 · 새로 반영 %d건 · 보충 %d건 · 상한으로 밀려남 %d건 · 스레드 주소 정리 %d건 · 제외 업종 정리 %d건 · 이번 회차에 못 본 후보 %d건"

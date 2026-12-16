@@ -943,7 +943,7 @@ const SQ = {
     else list.push({
       id: id, src: item.src, key: item.key, name: item.name,
       sub: item.sub || '', price: Number(item.price) || 0, qty: Number(item.qty) || 1,
-      base: item.base, script: item.script, media: item.media, cat: item.cat
+      base: item.base, script: item.script, media: item.media, cat: item.cat, links: item.links
     });
     SQ.write(list);
   },
@@ -955,7 +955,7 @@ const SQ = {
     else list.push({
       id: id, src: item.src, key: item.key, name: item.name,
       sub: item.sub || '', price: Number(item.price) || 0, qty: Number(item.qty) || 1,
-      base: item.base, script: item.script, media: item.media, cat: item.cat
+      base: item.base, script: item.script, media: item.media, cat: item.cat, links: item.links
     });
     SQ.write(list);
   },
@@ -1271,6 +1271,10 @@ function filteredCafes() {
   return rows;
 }
 
+/* 발행 가능 여부: 시트 'O' → 가능, 그 밖(X·빈 값) → 별도 문의 */
+function pubText(c) { return c[9] === 'O' ? '가능' : '별도 문의'; }
+function pubHtml(c) { return '<span class="' + (c[9] === 'O' ? 'pub-yes' : 'pub-wait') + '">' + pubText(c) + '</span>'; }
+
 function flagsHtml(c) {
   const out = [];
   if (c[10]) out.push('<span class="flag">핫딜게시판</span>');
@@ -1283,7 +1287,7 @@ function flagsHtml(c) {
 }
 
 function applyView() {
-  const auto = window.innerWidth >= 1024 ? 'table' : 'card';
+  const auto = 'card';   /* PC·모바일 모두 카드 그리드가 기본. 표는 버튼으로 전환 */
   const mode = D.mode || auto;
   document.body.classList.toggle('mode-table', mode === 'table');
   document.body.classList.toggle('mode-card', mode === 'card');
@@ -1311,6 +1315,7 @@ function rowTr(c, n) {
     + '<td class="td-dim td-sub"></td>'
     + '<td class="td-dim td-region"></td>'
     + '<td class="td-num">' + compact(c[6]) + '</td>'
+    + '<td class="td-pub">' + pubHtml(c) + '</td>'
     + '<td class="td-dim">' + (c[7] >= 0 ? esc(d.ranks[c[7]]) : '-') + '</td>'
     + '<td class="td-act"><a class="link-btn" href="' + esc(c[1]) + '" target="_blank" rel="noopener">↗</a></td>';
   tr.querySelector('.td-cat').textContent = d.c1s[c[2]];
@@ -1345,7 +1350,7 @@ function rowCard(c, n) {
     + '<div class="flags">' + flagsHtml(c) + '</div></div></div>'
     + '<div class="card-foot"><span class="meta">👥 <b>' + compact(c[6]) + '</b>'
     + (c[7] >= 0 ? ' · ' + esc(d.ranks[c[7]]) : '')
-    + (c[8] === 'O' ? ' · 활성' : '') + '</span>'
+    + (c[8] === 'O' ? ' · 활성' : '') + ' · 발행 ' + pubHtml(c) + '</span>'
     + '<div class="card-actions"><a class="link-btn" href="' + esc(c[1]) + '" target="_blank" rel="noopener">카페 ↗</a></div></div>';
   card.querySelector('.card-name').textContent = c[0];
   card.querySelector('.card-sub').textContent = where || '지역 정보 없음';
@@ -1360,6 +1365,7 @@ const HEAD_HTML = '<thead><tr>'
   + '<th style="width:110px">2차</th>'
   + '<th style="width:86px">지역</th>'
   + '<th style="width:86px;text-align:right">회원수</th>'
+  + '<th style="width:74px">발행</th>'
   + '<th style="width:104px">랭킹</th>'
   + '<th style="width:48px;text-align:right">링크</th>'
   + '</tr></thead>';
@@ -1715,7 +1721,8 @@ function cafeQuoteText() {
   q.cafes.forEach((x, j) => {
     const lab = { vvip: 'VVIP', vip: 'VIP', norm: '일반' }[x.k];
     const add = x.fee ? ` · ${lab} 가산 ${nf(x.k === 'vvip' ? FEE.vvip : FEE.vip)}원×${x.n} = +${nf(x.fee)}원` : '';
-    L.push(`${j + 1}. ${x.c[0]} (${lab}) · ${x.n}건${add}`);
+    L.push(`${j + 1}. ${x.c[0]} (${lab}) · ${x.n}건${add} · 발행 ${pubText(x.c)}`);
+    if (x.c[1]) L.push(`   ${x.c[1]}`);
   });
   L.push('');
   L.push('■ 등급별 건수');
@@ -1832,7 +1839,8 @@ function bind() {
       src: 'cafe', key: 'mix:' + (h >>> 0).toString(36) + ':' + q.N + ':' + q.cafes.length,
       name: `카페 바이럴 ${q.N}건 · ${gl} (${q.cafes.length ? '희망 카페 ' + q.cafes.length + '곳' : '카페 미지정'})`,
       sub: opt.length ? opt.join(' · ') : '',
-      price: q.total, qty: 1
+      price: q.total, qty: 1,
+      links: q.cafes.map(x => x.c[0] + ' ' + x.c[1])
     });
     sqToast(`견적함에 담았습니다 · 카페 바이럴 ${q.N}건 (${q.cafes.length ? '희망 카페 ' + q.cafes.length + '곳' : '카페 미지정'})`);
   };
@@ -1891,12 +1899,12 @@ document.getElementById('csvBtn').addEventListener('click', function () {
     if (c[18]) f.push('링크삽입');
     if (!IS_CLIENT && c[14]) f.push('금지: ' + c[14]);
     if (!IS_CLIENT && c[15]) f.push('진입불가');
-    return [d.c1s[c[2]], c[0], c[3] || '', c[4] || '', c[6], c[7] >= 0 ? d.ranks[c[7]] : '', c[13] ? 'VVIP' : (c[12] ? 'VIP' : ''), f.join(' / '), REC_SET.has(c) ? '추천' : '', c[1]];
+    return [d.c1s[c[2]], c[0], c[3] || '', c[4] || '', c[6], c[9] === 'O' ? '가능' : '별도 문의', c[7] >= 0 ? d.ranks[c[7]] : '', c[13] ? 'VVIP' : (c[12] ? 'VIP' : ''), f.join(' / '), REC_SET.has(c) ? '추천' : '', c[1]];
   });
-  window.spCsv('강한사람들_카페리스트', ['업종', '카페명', '2차', '지역', '회원수', '랭킹', '등급', '게시 조건', '추천', '링크'], rows);
+  window.spCsv('강한사람들_카페리스트', ['업종', '카페명', '2차', '지역', '회원수', '발행', '랭킹', '등급', '게시 조건', '추천', '링크'], rows);
 });
 </script>
-<script src="./assets/cta.js?v=12" defer></script>
+<script src="./assets/cta.js?v=13" defer></script>
 <script src="./assets/precision.js?v=13" defer></script>
 <script src="./assets/grades.js"></script>
 <script>[].forEach.call(document.querySelectorAll('[data-gsample]'),function(b){b.innerHTML=gradeSampleHTML(b.dataset.gsample);});</script>

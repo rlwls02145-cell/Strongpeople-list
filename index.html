@@ -783,7 +783,7 @@ const SQ = {
     else list.push({
       id: id, src: item.src, key: item.key, name: item.name,
       sub: item.sub || '', price: Number(item.price) || 0, qty: Number(item.qty) || 1,
-      base: item.base, script: item.script, media: item.media, cat: item.cat
+      base: item.base, script: item.script, media: item.media, cat: item.cat, links: item.links
     });
     SQ.write(list);
   },
@@ -795,7 +795,7 @@ const SQ = {
     else list.push({
       id: id, src: item.src, key: item.key, name: item.name,
       sub: item.sub || '', price: Number(item.price) || 0, qty: Number(item.qty) || 1,
-      base: item.base, script: item.script, media: item.media, cat: item.cat
+      base: item.base, script: item.script, media: item.media, cat: item.cat, links: item.links
     });
     SQ.write(list);
   },
@@ -1351,7 +1351,7 @@ function quoteText(items, client) {
   const { qty, base, night, extra, sum, vat } = totals();
   const lines = items.map(it => {
     const q = qtyOf(it), p = priceOf(it);
-    return `- ${it.name}${it.sub ? ' (' + it.sub + ')' : ''} / 단가 ${won(p)} × ${q}건 = ${won(p * q)}`;
+    return `- ${it.name}${it.sub ? ' (' + it.sub + ')' : ''} / 단가 ${won(p)} × ${q}건 = ${won(p * q)}` + (it.links || []).map(l => '\n    ' + l).join('');
   });
   const head = client ? `[강한사람들 채널 견적 문의 - ${client}]` : '[강한사람들 채널 견적 문의]';
   const opt = night
@@ -1530,7 +1530,7 @@ document.getElementById('csvBtn').addEventListener('click', function () {
   window.spCsv('강한사람들_핫딜커뮤니티_단가표', ['구분', '채널명', '게시판', '단가(원, VAT 별도)', '회원수', '링크', '추천'], rows);
 });
 </script>
-<script src="./assets/cta.js?v=12" defer></script>
+<script src="./assets/cta.js?v=13" defer></script>
 <script src="./assets/precision.js?v=13" defer></script>
 </body>
 </html>

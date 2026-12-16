@@ -614,7 +614,7 @@
   <div class="summary-bar">
     <span id="resultCount">불러오는 중...</span>
     <span id="summaryHint">매체를 누르거나 + 담기로 견적을 계산해요</span>
-    <button type="button" class="csvbtn" id="csvBtn" title="지금 화면에 보이는 목록을 엑셀에서 열리는 CSV 파일로 저장합니다">엑셀(CSV) 내려받기</button>
+    <button type="button" class="csvbtn" id="csvBtn" title="업종별 언론사·금액 단가표를 엑셀에서 열리는 CSV 파일로 저장합니다">단가표 엑셀(CSV) 내려받기</button>
   </div>
 
   <div class="main-layout" id="mainLayout">
@@ -1467,13 +1467,25 @@ fetch('./press_data.json?t=' + Date.now())
 <script>
 /* 엑셀(CSV) 내려받기 — 지금 화면에 보이는 목록(업종·단가대·검색·정렬 반영) 그대로 */
 document.getElementById('csvBtn').addEventListener('click', function () {
-  var d = STATE.data;
-  if (!window.spCsv || !d) return;
-  var rows = filtered().map(function (r) { return [d.cats[r[0]], r[1], r[2]]; });
-  window.spCsv('강한사람들_언론매체_단가표', ['업종', '매체명', '단가(원, VAT 별도)'], rows);
+  /* 내려받기는 시트 '단가표' 탭 구성 그대로: 업종별 (언론사명 · 금액) 열 묶음. press_sheet.json 은 tools/sync_press.py 가 만든다 */
+  if (!window.spCsv) return;
+  fetch('./press_sheet.json', {cache: 'no-cache'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+    var head = [], sub = [], rows = [], pub = {}, P = STATE.data;
+    /* 금액은 화면과 같은 고객 단가(press_data.json). 공개 단가가 없는 매체는 '문의' */
+    if (P) P.rows.forEach(function (r) { pub[P.cats[r[0]] + '|' + r[1]] = r[2]; });
+    function price(cat, name) { var v = pub[cat.replace('창업/프랜차이즈', '창업') + '|' + name]; return v == null ? '문의' : v; }
+    d.cats.forEach(function (c) { head.push(c.cat, ''); sub.push('언론사명', '금액(VAT별도)'); });
+    var n = Math.max.apply(null, d.cats.map(function (c) { return c.items.length; }));
+    for (var i = 0; i < n; i++) {
+      var row = [];
+      d.cats.forEach(function (c) { var x = c.items[i]; row.push(x || '', x ? price(c.cat, x) : ''); });
+      rows.push(row);
+    }
+    window.spCsv('강한사람들_언론매체_단가표', head, [sub].concat(rows));
+  }).catch(function () { alert('단가표를 불러오지 못했습니다. 새로고침 후 다시 눌러 주세요.'); });
 });
 </script>
-<script src="./assets/cta.js?v=12" defer></script>
+<script src="./assets/cta.js?v=13" defer></script>
 <script src="./assets/precision.js?v=13" defer></script>
 </body>
 </html>

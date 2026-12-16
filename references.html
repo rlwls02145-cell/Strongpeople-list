@@ -174,7 +174,8 @@
   }
   .pccard:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));transform:translateY(-1px);box-shadow:var(--shadow)}
   .pc-top{display:flex;align-items:center;gap:6px;min-height:18px}
-  .pc-name{font-size:14px;font-weight:750;letter-spacing:-.03em;line-height:1.4;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+  .pc-name{display:block;min-width:0;font-size:14px;font-weight:750;letter-spacing:-.03em;line-height:1.4;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row,.pccard{content-visibility:auto;contain-intrinsic-size:auto 76px}
   .pc-sub{font-size:11.5px;color:var(--ink-3);line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .pc-foot{margin-top:auto;display:flex;align-items:center;gap:6px;min-width:0}
   .pc-go{margin-left:auto;flex:none;font-size:11px;font-weight:700;color:var(--ink-3);white-space:nowrap}
@@ -489,7 +490,7 @@
       <button class="tab" role="tab" data-tab="danggeun" aria-selected="false">🥕 당근마켓 <b id="cDang">0</b></button>
       <button class="tab" role="tab" data-tab="insta" aria-selected="false">📸 인스타그램 <b id="cInsta">8</b></button>
       <button class="tab" role="tab" data-tab="blog" aria-selected="false">✍️ 블로그 배포 <b id="cBlog">25</b></button>
-      <button class="tab" role="tab" data-tab="press" aria-selected="false">📰 언론 기사 <b id="cPress">21</b></button>
+      <button class="tab" role="tab" data-tab="press" aria-selected="false">📰 언론 기사 <b id="cPress">843</b></button>
     </div>
     <div class="srow">
       <label class="search" for="q">
@@ -571,10 +572,12 @@ const EXTRA = {"blog": [["홈트·다이어트 블로그 글", "홈트·다이�
 /* 레퍼런스 데이터는 references_data.json. 새 건은 tools/sync_references.py(주 1회)가 덧붙이고, tools/check_links.py(매일)가 확실히 사라진 글만 지운다. */
 Promise.all([
   fetch('./references_data.json', {cache:'no-cache'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
-  fetch('./data.json?t=' + Date.now(), {cache:'no-cache'}).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  fetch('./data.json?t=' + Date.now(), {cache:'no-cache'}).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+  fetch('./press_articles.json', {cache:'no-cache'}).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
 ]).then(function (res) {
 var DATA = res[0];
 var HOT_RATE = res[1];
+var NEWS = (res[2] && res[2].rows) || [];
 
 /* 인스타 탭: 직영 8개는 원래 개별 게시물 링크 그대로, 제작 예시는 확정된 대표 게시물 4건, 실측 인사이트 캡처 10장은 공통 토글 */
 (function () {
@@ -616,7 +619,17 @@ function igPosts() {
   const pressRows = oldPress.map(r => ({n: r.n, k: r.k || '언론 송출', t: '', u: r.u}))
     .concat(EXTRA.press.map(p => ({n: p[0] + ' 기사', k: '언론 송출', t: '', u: p[1]})));
   DATA.blog = [{label: '✍️ 블로그 배포', rows: blogRows, note: '사진과 가이드만 받아 블로거가 쓴 글이에요. 상위노출은 따로 진행해요.'}];
-  DATA.press = [{label: '📰 언론 기사', rows: pressRows, note: '제휴 매체에 송출되어 포털에 노출된 기사예요. 단가는 매체와 업종에 따라 정해져요.'}];
+  const months = {}, have = {};
+  NEWS.forEach(a => {
+    have[a.u] = 1;
+    const m = /^(\d{4})-(\d{2})/.exec(a.d || '');
+    const key = m ? m[1] + '-' + m[2] : '0000-00';
+    (months[key] = months[key] || []).push({n: a.n, k: a.p, t: '', u: a.u});
+  });
+  DATA.press = Object.keys(months).sort().reverse().map(k => ({label: k === '0000-00' ? '📰 게시일 미기재' : '📰 ' + k.slice(0, 4) + '년 ' + Number(k.slice(5)) + '월', rows: months[k]}));
+  const rest = pressRows.filter(r => !have[r.u]);
+  if (rest.length) DATA.press.push({label: '📰 이전 기사', rows: rest});
+  if (DATA.press.length) DATA.press[DATA.press.length - 1].note = '제휴 매체에 송출되어 포털에 노출된 기사예요. 단가는 매체와 업종에 따라 정해져요.';
 })();
 
 const SECTIONS = {
@@ -626,7 +639,7 @@ const SECTIONS = {
   danggeun:{title:'당근마켓 레퍼런스', unit:'건', indCol:'업종', nameCol:'동네생활 글', note:'당근 동네생활에 올라간 실제 글입니다. 누르면 원문이 열립니다.', type:false},
   insta:   {title:'인스타그램 콘텐츠 레퍼런스', unit:'건', indCol:'형식', nameCol:'콘텐츠', note:'직영 지면 게시물과 직접 만든 카드뉴스·릴스입니다. 누르면 인스타 원문이 열립니다.', type:false},
   blog:    {title:'블로그 배포 레퍼런스', unit:'건', indCol:'구분', nameCol:'레퍼런스', note:'실제 게시된 블로그 글입니다. 누르면 원문이 열립니다.', type:false},
-  press:   {title:'언론 기사 레퍼런스', unit:'건', indCol:'구분', nameCol:'기사', note:'실제 송출된 기사입니다. 누르면 원문이 열립니다.', type:false}
+  press:   {title:'언론 기사 레퍼런스', unit:'건', indCol:'게시월', nameCol:'기사', note:'실제 송출된 기사입니다. 누르면 원문이 열립니다.', type:false}
 };
 
 const $ = s => document.querySelector(s);
@@ -676,82 +689,37 @@ $('#stThread').textContent = totals.thread;
 ['#stCafe', '#stHot', '#stThread'].forEach(id => $(id).setAttribute('data-count', '')); /* 값이 채워진 뒤에만 카운트업 대상으로 */
 $('#heroLead').innerHTML = `카페 ${totals.cafe}건, 핫딜 ${totals.hotdeal}건 포함, 모두 원문을 열어 볼 수 있어요.<br><span class="fx-hl">우리 업종 글이 있는지부터 보세요.</span>`;
 
-const TYPE_ORDER = ['질문형', '정보형', '후기형'];
+const TYPE_ORDER = ['질문형', '후기형', '정보형'];
 const TB_CLASS = {'후기형': 'r', '질문형': 'q', '정보형': 'i', '핫딜형': 'h'};
 /* 데이터 t 는 "매트리스 · 질문형" 처럼 품목이 앞에 붙기도 한다. 마지막 조각이 글 유형. */
 function splitType(t) {
   const parts = String(t || '').split('·').map(x => x.trim()).filter(Boolean);
   return {core: parts.length ? parts[parts.length - 1] : '', pre: parts.slice(0, -1).join(' · ')};
 }
-/* 핫딜 채널별 보기: 실제 카페·커뮤니티명(cname)별로 묶고, data.json 핫딜 단가표와 매칭되면 단가를 함께 보여준다 */
-const HOT_PRICE_ALIAS = {'82쿡': '82kook', '정가를 거부하는 사람들': '정가거부', '셀프 인테리어 My Home': '셀프인테리어', '핫딜언니 육아마미': '핫딜언니', '몰테일 스토리': '몰테일'};
-function hotKeyOf(u) {
-  if (!u) return '';
-  try {
-    const p = new URL(u, location.href);
-    const host = p.hostname.replace(/^(www|m)\./i, '');
-    const parts = p.pathname.split('/').filter(Boolean);
-    if (host === 'cafe.naver.com') {
-      if (parts[0] === 'f-e' && parts[1] === 'cafes' && parts[2]) return 'naver:' + parts[2];
-      return parts[0] ? 'naver:' + parts[0] : '';
-    }
-    if (host === 'cafe.daum.net') return parts[0] ? 'daum:' + parts[0] : '';
-    return 'host:' + host;
-  } catch (e) { return ''; }
-}
-function hotNormName(s) { return String(s || '').replace(/[\s·\-_()\[\],./]+/g, '').toLowerCase(); }
-function buildHotPriceMap(rate) {
-  const entries = [];
-  if (rate) ['cafe_hotdeal', 'comm_hotdeal'].forEach(k => (rate[k] || []).forEach(r => {
-    if (r && r[3] && r[2]) entries.push({name: String(r[3]), price: Number(r[2]), key: hotKeyOf(r[5])});
-  }));
-  const byKey = {}, byName = {};
-  entries.forEach(e => {
-    if (e.key) (byKey[e.key] = byKey[e.key] || []).push(e);
-    const n = hotNormName(e.name);
-    (byName[n] = byName[n] || []).push(e);
-  });
-  const pick = list => {
-    if (!list || !list.length) return null;
-    const p = list[0].price;
-    return list.every(e => e.price === p) ? p : null;
-  };
-  const rowKeys = {};
-  (DATA.hotdeal || []).forEach(g => g.rows.forEach(r => {
-    const cn = r.cname; if (!cn) return;
-    const k = hotKeyOf(r.u);
-    if (k && !(rowKeys[cn] = rowKeys[cn] || []).includes(k)) rowKeys[cn].push(k);
-  }));
-  const out = {};
-  Object.keys(rowKeys).forEach(cn => {
-    let p = null;
-    for (const k of rowKeys[cn]) { p = pick(byKey[k]); if (p != null) break; }
-    if (p == null) p = pick(byName[hotNormName(HOT_PRICE_ALIAS[cn] || cn)]);
-    if (p != null) out[cn] = p;
-  });
-  return out;
-}
-const HOT_PRICE = buildHotPriceMap(HOT_RATE);
+/* 핫딜 채널별 보기: 카페·커뮤니티명(cname)별 — 5건 이상은 채널 그대로, 4건 이하는 성격별 3개 묶음(각 카드에 실제 카페명 표시). 금액은 적지 않는다 */
+const HOT_MAIN_MIN = 5;
+const HOT_REGION = /맘$|맘카페|부산맘|강원맘|파워부산맘|은평|일산|송파|분당|세종|불당|아리맘|운정|시흥|노원|고양|전주|대전|천안|천아|구미|원주|강릉|연제구|대구|서초|마곡|강남|관금동|안시/;
+const HOT_COMM = /82쿡|디시|인스티즈|SLR|여성시대|정가거부|스마트바겐|핫딜언니|타이거즈|디젤|크르|아우디|렉서스|코반|페이트|뉴스사사|성예사|피커투|밀토피아|소주담|뉴빵|방석|기타 커뮤니티/;
+const HOT_BUNDLES = ['📍 지역 맘카페 모음', '🛍️ 쇼핑·라이프·육아 카페 모음', '🔥 기타 핫딜 커뮤니티'];
 function hotCnameGroups() {
   const map = {};
   (DATA.hotdeal || []).forEach(g => g.rows.forEach((r, i) => {
-    const cn = String(r.cname || '기타').trim();
+    const cn = String(r.cname || '기타 커뮤니티').trim();
     const x = map[cn] || (map[cn] = {name: cn, rows: [], order: i});
     x.rows.push(r);
   }));
-  const groups = Object.keys(map).map(k => {
-    const x = map[k];
-    x.rows = x.rows.slice().sort((a, b) => viewsOf(b) - viewsOf(a));
-    return x;
+  const list = Object.keys(map).map(k => map[k]);
+  const byViews = a => a.slice().sort((x, y) => viewsOf(y) - viewsOf(x));
+  const main = list.filter(x => x.rows.length >= HOT_MAIN_MIN)
+    .sort((a, b) => (b.rows.length - a.rows.length) || (a.order - b.order))
+    .map(x => ({label: x.name, rows: byViews(x.rows)}));
+  const bundles = HOT_BUNDLES.map(label => ({label, rows: []}));
+  list.filter(x => x.rows.length < HOT_MAIN_MIN).forEach(x => {
+    const n = HOT_COMM.test(x.name) ? 2 : (HOT_REGION.test(x.name) ? 0 : 1);
+    bundles[n].rows.push(...x.rows);
   });
-  groups.sort((a, b) => (b.rows.length - a.rows.length) || (viewsOf(b.rows[0]) - viewsOf(a.rows[0])) || (a.order - b.order));
-  return groups.map(x => {
-    const p = HOT_PRICE[x.name];
-    return {
-      label: x.name + (p != null ? ' ' + p.toLocaleString('ko-KR') + '원' : ''),
-      cname: x.name, price: p, rows: x.rows
-    };
-  });
+  bundles.forEach(b => { b.rows = byViews(b.rows); });
+  return main.concat(bundles.filter(b => b.rows.length));
 }
 function viewGroups() {
   if (state.tab === 'hotdeal' && state.hotView === 'tier') return hotCnameGroups();
@@ -825,6 +793,14 @@ function sectionsOf(rows) {
     const rs = rows.filter(r => r.gi === gi);
     if (!rs.length) return;
     const items = [];
+    if (state.tab === 'cafe') {
+      [0, 1, 2, 3].forEach(bk => {
+        const part = rs.filter(r => r.bk === bk).sort((a, b) => viewsOf(b) - viewsOf(a));
+        if (part.length) items.push({bk, rows: part});
+      });
+      secs.push({gi, label: g.label, note: g.note, n: rs.length, items, showSub: true});
+      return;
+    }
     /* 조회·댓글 수치가 적힌 우수 사례는 업종 맨 위로 (별도 분류 없이 수치 큰 순) */
     const mv = r => { const m = /조회\s*([\d.,]+)([천만]?)/.exec(r.m || ''); return m ? parseFloat(m[1].replace(/,/g, '')) * ({'': 1, '천': 1e3, '만': 1e4})[m[2]] : -1; };
     const top = rs.filter(r => r.m).sort((a, b) => mv(b) - mv(a));
@@ -840,11 +816,11 @@ function sectionsOf(rows) {
   return secs;
 }
 function subLabel(it) {
-  if (it.bk < 3) return '모음';
+  if (it.bk < 3) return TYPE_ORDER[it.bk];
   return '그 밖의 유형';
 }
 function subBadge(it) {
-  return it.bk < 3 ? `<span class="tb ${TB_CLASS[TYPE_ORDER[it.bk]]}">${TYPE_ORDER[it.bk]}</span>` : '';
+  return it.bk < 3 ? `<span class="tb ${TB_CLASS[TYPE_ORDER[it.bk]]}" aria-hidden="true"></span>` : '';
 }
 
 /* 대표 베스트 사례: 현재 탭(블로그 제외)에서 조회수 상위 6건(데이터가 늘면 자동으로 바뀐다) */
@@ -855,14 +831,14 @@ function viewsOf(r) {
 function renderBest() {
   const t = state.tab;
   const all = [];
-  (DATA[t] || []).forEach(g => g.rows.forEach(r => { const v = viewsOf(r); if (v > 0) all.push({r, v, g: g.label, t}); }));
+  (DATA[t] || []).forEach(g => !g.label.includes('일반 배포') && g.rows.forEach(r => { const v = viewsOf(r); if (v > 0) all.push({r, v, g: g.label, t}); }));
   all.sort((a, b) => b.v - a.v);
   if (all.length < 3) { $('#bestGrid').innerHTML = ''; return false; }
   const tabLabel = (SECTIONS[t] && SECTIONS[t].short) || t;
   $('#best .best-h b').textContent = `${tabLabel} 대표 베스트`;
   $('#bestGrid').innerHTML = all.slice(0, 6).map((x, i) => {
     const sub = [x.r.cname, x.g.replace(/^[^\w가-힣]+/, ''), x.r.t].filter(Boolean).join(' · ');
-    return `<a class="pccard fx-lift" href="${esc(x.r.u || '#')}" target="_blank" rel="noopener">
+    return `<a class="pccard fx-lift" href="${esc(x.r.u || '#')}" title="${esc(x.r.n)}" target="_blank" rel="noopener">
       <span class="pc-top"><span class="bno">BEST ${i + 1}</span><span class="pc-go">원문 보기 ↗</span></span>
       <span class="pc-name" style="margin-top:6px">${esc(x.r.n)}</span>
       <span class="pc-sub">${esc(sub)}</span>
@@ -940,7 +916,7 @@ function indRowHTML(it, i, key, ch) {
   const typeCore = splitType(r.t).core;
   const sub = [indChanName(ch.label), r.cname, (r.k && r.k !== key ? r.k : ''), (it.tab === 'hotdeal' ? '' : typeCore)].filter(Boolean).join(' · ');
   const metric = r.m || (it.v ? `조회 ${it.v.toLocaleString('ko-KR')}` : '');
-  return `<a class="indrow fx-lift" href="${esc(r.u || '#')}" target="_blank" rel="noopener">
+  return `<a class="indrow fx-lift" href="${esc(r.u || '#')}" title="${esc(r.n || '')}" target="_blank" rel="noopener">
     <span class="rk">${i + 1}</span>
     <span class="rm"><span class="rn">${esc(r.n || '')}</span><span class="rs">${esc(sub)}</span></span>
     <span class="rv">${esc(metric)}<small>원문 보기 ↗</small></span>
@@ -1039,7 +1015,7 @@ function render() {
     if (state.k && r.k !== state.k) return false;
     if (state.type && String(r.t || '').indexOf(state.type) < 0) return false;
     if (!q) return true;
-    return [r.n, r.k, r.t, r.group].filter(Boolean).join(' ').toLowerCase().includes(q);
+    return [r.n, r.b, r.k, r.t, r.cname, r.group].filter(Boolean).join(' ').toLowerCase().includes(q);
   });
 
   const ng = viewGroups().length;
@@ -1065,10 +1041,10 @@ function render() {
       const sub = sc.showSub && it.bk >= 0 ? `<div class="msub">${subBadge(it)}<span>${subLabel(it)}</span><span class="n">${it.rows.length}건</span></div>` : '';
       return sub + it.rows.map(r => {
         const meta = [r.cname, r.k, r.pre].filter(Boolean).join(' · ');
-        return `<a class="row" href="${esc(r.u || '#')}" data-h="${esc(hOf(r))}" target="_blank" rel="noopener">
+        return `<a class="row" href="${esc(r.u || '#')}" data-h="${esc(hOf(r))}" title="${esc(r.n)}" target="_blank" rel="noopener">
       <span class="r-main">
         <span class="r-name">${mark(r.n, q)}</span>
-        <span class="r-meta">${S.type ? badge(r) : ''}${meta ? `<span>${esc(meta)}</span>` : ''}</span>
+        <span class="r-meta">${S.type && state.tab !== 'cafe' ? badge(r) : ''}${meta ? `<span>${esc(meta)}</span>` : ''}</span>
         ${r.m ? `<span class="r-m">${esc(r.m)}</span>` : ''}
       </span>
       <span class="r-go">보기 <i>↗</i></span>
@@ -1088,8 +1064,8 @@ function pcHTML(secs, q) {
   const S = SECTIONS[state.tab];
   const card = r => {
     const sub = [r.cname, r.k, r.pre].filter(Boolean).join(' · ');
-    return `<a class="pccard fx-lift" href="${esc(r.u || '#')}" data-h="${esc(hOf(r))}" target="_blank" rel="noopener">
-      <span class="pc-top">${S.type ? badge(r) : ''}<span class="pc-go">원문 보기 ↗</span></span>
+    return `<a class="pccard fx-lift" href="${esc(r.u || '#')}" data-h="${esc(hOf(r))}" title="${esc(r.n)}" target="_blank" rel="noopener">
+      <span class="pc-top">${S.type && state.tab !== 'cafe' ? badge(r) : ''}<span class="pc-go">원문 보기 ↗</span></span>
       <span class="pc-name">${mark(r.n, q)}</span>
       ${sub ? `<span class="pc-sub">${esc(sub)}</span>` : ''}
       ${r.m ? `<span class="pc-m">${esc(r.m)}</span>` : ''}
@@ -1231,7 +1207,7 @@ fetch('./followers.json', {cache:'no-cache'}).then(function (r) { return r.ok ? 
   }, true);
 })();
 </script>
-<script src="./assets/cta.js?v=12" defer></script>
+<script src="./assets/cta.js?v=13" defer></script>
 <script src="./assets/precision.js?v=13" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 </body>

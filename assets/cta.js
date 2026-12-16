@@ -1,3 +1,9 @@
+/* 담당자별 전화·카톡 분기(?m=)와 직원용 링크 모음(?staff=1) */
+(function () {
+  if (document.querySelector('script[src*="assets/member.js"]')) return;
+  var s = document.createElement('script'); s.src = './assets/member.js?v=1'; document.head.appendChild(s);
+})();
+
 /* 무료 샘플 신청 모달(Tally 임베드). ?apply=1 또는 #sample-form 으로 바로 열린다. */
 (function () {
   if (window.SPApply || document.querySelector('script[src*="assets/apply.js"]')) return;
@@ -138,6 +144,7 @@
   addEventListener('resize', bleed);
   addEventListener('load', bleed);
 
+  if (file === 'guide') return;   // 가이드는 자체 [작성 내용 복사] 바를 쓴다(카톡 채널 버튼 없음)
   var fab = document.createElement('div');
   fab.className = 'spfab off';
   fab.innerHTML = agency ? a('tel:18009014', '전화 상담', 't') + a(KAKAO, '단가 비교 카톡', 'k') : a('tel:18009014', '전화 상담', 't') + a(KAKAO, '카톡 상담', 'k') + a(TALLY, /proposal/.test(location.pathname) ? '30초 신청' : '무료 샘플 받기', 'p');
@@ -194,6 +201,7 @@
 /* 제안서 모바일(768px 이하) 하단 고정 퀵 바: 카톡 상담 · 전체 단가표. 유형별로 도착 링크를 바꾼다. */
 (function () {
   var isProp = /proposal/.test(location.pathname);
+  if (/guide\.html/.test(location.pathname) || document.querySelector('.gbar')) return;
   if (!isProp && document.querySelector('.spquick')) return;   // products·sns-products·references 는 자체 하단 바가 있다
   if (!isProp) {
     /* 그 밖의 모든 페이지: 제안서와 같은 하단 바 (전화 상담 · 카톡 상담 · 신청) — 모바일 768px 이하에서 늘 보인다 */
@@ -243,7 +251,7 @@
     queued = false;
     b.classList.toggle('on', scrollY > 600);
     var base = 16;
-    [].forEach.call(document.querySelectorAll('.spfab:not(.off), .spquick, .mob-cta, .pickbar, .dock, .cartbar, .quote-bar, #selBar, #cartBar'), function (e) {
+    [].forEach.call(document.querySelectorAll('.spfab:not(.off), .spquick, .mob-cta, .pickbar, .dock, .cartbar, .quote-bar, .gbar, #selBar, #cartBar'), function (e) {
       var st = getComputedStyle(e), r = e.getBoundingClientRect();
       if (st.position !== 'fixed' || st.display === 'none' || st.visibility === 'hidden' || +st.opacity === 0) return;
       if (r.height && r.right > innerWidth - 64 && r.top < innerHeight && r.bottom > innerHeight - 140) base = Math.max(base, innerHeight - r.top + 10);

@@ -556,8 +556,8 @@
   }
   @media (max-width:1023px){
     .chapbar{display:block;position:sticky;top:var(--topbar);z-index:60;background:color-mix(in srgb,var(--paper) 97%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-    .chapbar-in{display:flex;overflow-x:auto;padding:0 8px;scrollbar-width:none}
-    .chapbar-in::-webkit-scrollbar{display:none}
+    .chtab-in{display:flex;overflow-x:auto;padding:0 8px;scrollbar-width:none}
+    .chtab-in::-webkit-scrollbar{display:none}
     .chapbar a{flex:none;position:relative;padding:12px 11px 11px;font-size:12.5px;color:var(--ink-3);white-space:nowrap;letter-spacing:-.02em;transition:color .18s}
     .chapbar a b{font-family:var(--serif);font-size:9.5px;font-weight:400;opacity:.55;margin-right:4px}
     .chapbar a.on{color:var(--ink);font-weight:700}
@@ -824,6 +824,17 @@
   .cur-f img{display:block;width:100%;height:170px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line)}
   .cur-f span{display:block;margin-top:4px;font-size:11.5px;line-height:1.5;color:var(--ink-3)}
 </style>
+<style id="secTabs">
+.chapbar{display:block!important;position:sticky;top:var(--topbar);z-index:76;background:var(--paper);border-bottom:1px solid var(--line)}
+.chtab-in{display:flex;gap:6px;max-width:var(--wrap);margin:0 auto;padding:9px clamp(10px,4vw,32px);overflow-x:auto;scrollbar-width:none}
+.chtab-in a{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 8px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13.5px;font-weight:700;white-space:nowrap}
+.chtab-in a.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chtab-in a.on b{color:inherit}
+@media (max-width:480px){.chtab-in a{font-size:12px;gap:0;padding:0 4px}.chtab-in a b{display:none}}
+html.tabbed .content>.sec{display:none}
+html.tabbed .content>.sec.tab-on{display:block;padding-top:clamp(20px,3vw,34px)}
+@media print{html.tabbed .content>.sec{display:block}.chapbar{display:none!important}}
+</style>
 </head>
 <body class="has-spquick">
 <a class="skip" href="#main-products">본문으로 바로가기</a>
@@ -850,7 +861,7 @@
 
 
 <nav class="chapbar" id="chapbar" aria-label="챕터 이동">
-  <div class="chapbar-in">
+  <div class="chtab-in">
     <a href="#main-products" class="on"><b>01</b>주력 6종</a>
     <a href="#options"><b>02</b>추가 옵션</a>
     <a href="#packages"><b>03</b>묶음 패키지</a>
@@ -1192,15 +1203,13 @@ const L = {
   /* 가이드 · 양식 · 예시 (guide.html) */
   guideCafe:'./guide.html?item=cafe&client=1#cafe',
   guideCafeAlt:'./guide.html?item=cafe-sns&client=1#cafe-sns',
-  guideUp:'./guide.html?item=rank&client=1#rank',
   guideBlog:'./guide.html?item=blog&client=1#blog',
-  guidePress:'./guide.html?item=press&client=1#press',
+  guidePress:'./guide.html?item=press&client=1#write',
   exampleCafe:'./guide.html?item=cafe&client=1#cafe',
-  exampleUp:'./guide.html?item=rank&client=1#rank',
   examplePremium:'./guide.html?client=1#copy',
   exampleBlog:'./guide.html?client=1#copy',
   exampleBlog2:'./guide.html?item=blog&client=1#blog',
-  examplePress:'./guide.html?item=press&client=1#press',
+  examplePress:'./guide.html?item=press&client=1#write',
   reportForm:'./guide.html?client=1#report',
   draft1:'./guide.html?client=1#copy',
   draft2:'./guide.html?client=1#copy',
@@ -1228,7 +1237,6 @@ const L = {
   /* 가이드 직통 (guide.html?product=키) */
   gdCafe:'./guide.html?item=cafe&client=1',
   gdTrial:'./guide.html?item=blog&client=1',
-  gdRank:'./guide.html?item=rank&client=1',
   gdPress:'./guide.html?item=press&client=1',
   gdHotdeal:'./guide.html?item=hotdeal&client=1',
   gdSns:'./guide.html?item=cafe-sns&client=1',
@@ -1554,8 +1562,8 @@ const PRODUCTS = [
       ['원고 추가','+10,000원/건','원고 없이 사진·가이드만 주실 때']
     ],
     refs:[
-      ['가이드라인 양식', L.guideUp, '가이드'],
-      ['가이드라인 작성 예시', L.exampleUp, '가이드'],
+      ['가이드라인 양식', L.guideBlog, '가이드'],
+      ['가이드라인 작성 예시', L.exampleBlog2, '가이드'],
       ['레퍼런스', L.refBlog, '레퍼런스']
     ],
     guide:'가이드에 강조점 3개를 적으면 원고에 그대로 반영합니다. 대가를 받은 글에는 공정위 문구를 넣습니다.',
@@ -1602,8 +1610,7 @@ const PRODUCTS = [
     warnings:[
       '의료·건강기능식품·금융 등 심의 업종은 심의가 끝난 뒤에 진행합니다.',
       '발행 후 수정 여부는 블로거 정책에 따라 다릅니다.'
-    ],
-    notion:'./guide.html?item=blog&client=1#blog'
+    ]
   },
   {
     id:'blog_exp', cat:'blog', name:'블로그 체험단', price:'35,000원~',
@@ -1631,16 +1638,13 @@ const PRODUCTS = [
     ],
     options:[],
     refs:[
-      ['가이드라인 양식', L.guideBlog, '가이드'],
-      ['가이드라인 작성 예시', L.exampleBlog2, '가이드'],
     ],
     guide:'',
     refund:[],
     warnings:[
       '상위노출용이 아닌 리뷰성 게시글입니다.',
       '개인 취향 사유로는 수정·A/S가 안 됩니다.'
-    ],
-    notion:'./guide.html?item=blog&client=1#blog'
+    ]
   },
   {
     id:'blog_brand', cat:'blog', name:'브랜드 블로그 대행', price:'400,000원~',
@@ -1670,7 +1674,7 @@ const PRODUCTS = [
       ['홈페이지형 스킨','원가 300,000원 → 4개월 이상 무상','맞춤 디자인·버튼·위젯·SNS 연동 포함']
     ],
     refs:[
-      ['가이드라인 양식', L.guideUp, '가이드'],
+      ['가이드라인 양식', L.guideBlog, '가이드'],
     ],
     guide:'키워드는 자사 분석 후 효율이 좋은 것 위주로 잡습니다. 일반형과 디자인형은 내용이 같고 시각적 퀄리티만 다릅니다.',
     refund:[],
@@ -1678,7 +1682,7 @@ const PRODUCTS = [
       '3개월 미만 계약은 진행하지 않습니다.',
       '방문자·조회수·노출 성과는 키워드 난이도와 시장 경쟁도에 따라 달라집니다.'
     ],
-    notion:'./guide.html?item=rank&client=1#rank'
+    notion:'./guide.html?item=blog&client=1#blog'
   },
   {
     id:'blog_comment', cat:'blog', name:'블로그 댓글 크롤링', price:'2,500원~',
@@ -1705,7 +1709,7 @@ const PRODUCTS = [
     ],
     options:[],
     refs:[
-      ['가이드라인 양식', L.guideUp, '가이드'],
+      ['가이드라인 양식', L.guideBlog, '가이드'],
       ['레퍼런스', L.refBlog, '레퍼런스']
     ],
     guide:'',
@@ -1745,16 +1749,13 @@ const PRODUCTS = [
     ],
     refs:[
       ['지식인 상위노출 레퍼런스', L.refUp, '레퍼런스'],
-      ['가이드라인 양식', L.guideUp, '가이드'],
-      ['가이드라인 작성 예시', L.exampleUp, '가이드']
     ],
     guide:'',
     refund:[],
     warnings:[
       '답변은 1개만 올립니다. 2개 이상이면 삭제 확률이 높아집니다.',
       '바이럴 의심이 커지면 계정 위험이 생겨 대량 댓글은 제한됩니다.'
-    ],
-    notion:'./guide.html?item=rank&client=1#rank'
+    ]
   },
 
   /* ── 04 상위노출 ── */
@@ -1787,8 +1788,6 @@ const PRODUCTS = [
       ['원고 대행','+10,000원/건','']
     ],
     refs:[
-      ['가이드라인 양식', L.guideUp, '가이드'],
-      ['가이드라인 작성 예시', L.exampleUp, '가이드'],
     ],
     guide:'',
     refund:['1페이지 노출 확인 후 결제하는 구조입니다.'],
@@ -1796,8 +1795,7 @@ const PRODUCTS = [
       '댓글(답변)은 1개만 등록합니다. 2개 이상은 삭제 확률이 높습니다.',
       '기간이 끝나도 게시글은 삭제하지 않습니다.',
       '당일 요청은 당일 작업, 링크까지 당일입니다.'
-    ],
-    notion:'./guide.html?item=rank&client=1#rank'
+    ]
   },
   {
     id:'rank_blog', cat:'rank', name:'블로그 상위노출', price:'200,000원~',
@@ -1829,8 +1827,6 @@ const PRODUCTS = [
     ],
     refs:[
       ['레퍼런스', L.refUpPremium, '레퍼런스'],
-      ['가이드라인 양식', L.guideUp, '가이드'],
-      ['가이드라인 작성 예시', L.exampleUp, '가이드'],
     ],
     guide:'',
     refund:['1페이지 상위노출 확인 후 링크 전달 → 입금 → 마감일 안내 순서입니다.'],
@@ -1838,8 +1834,7 @@ const PRODUCTS = [
       '답변은 1개로 제한됩니다. 2개 이상이면 삭제 확률이 급격히 높아집니다.',
       '기간 종료 후에도 게시글은 유지되고 별도 삭제는 하지 않습니다.',
       '마감일이 다가오면 연장 여부를 따로 확인합니다.'
-    ],
-    notion:'./guide.html?item=rank&client=1#rank'
+    ]
   },
   {
     id:'rank_blog_premium', cat:'rank', name:'프리미엄 블로그 상위노출', price:'120,000원~',
@@ -1871,8 +1866,6 @@ const PRODUCTS = [
       ['맞춤 원고 작성','+30,000원/건','작성자 상황·업종에 맞춰 제작']
     ],
     refs:[
-      ['가이드라인 양식', L.guideUp, '가이드'],
-      ['가이드라인 작성 예시', L.examplePremium, '가이드'],
       ['레퍼런스 1', L.refPremium1, '레퍼런스'],
       ['레퍼런스 2', L.refPremium2, '레퍼런스']
     ],
@@ -1883,8 +1876,7 @@ const PRODUCTS = [
       '실제 촬영 사진을 권장합니다. 사진이 다양할수록 완성도가 높아집니다.',
       '발행 이후에는 수정 범위가 제한됩니다.',
       '업종에 따라 진행 가능 여부가 달라집니다.'
-    ],
-    notion:'./guide.html?item=rank&client=1#rank'
+    ]
   },
   {
     id:'rank_jisin', cat:'rank', name:'지식인 상위노출', price:'200,000원~',
@@ -1917,8 +1909,6 @@ const PRODUCTS = [
     ],
     refs:[
       ['레퍼런스', L.refUp, '레퍼런스'],
-      ['가이드라인 양식', L.guideUp, '가이드'],
-      ['가이드라인 작성 예시', L.exampleUp, '가이드']
     ],
     guide:'',
     refund:['1페이지 상위노출 확인 후 링크 전달 → 입금 → 마감일 안내 순서입니다.'],
@@ -1926,8 +1916,7 @@ const PRODUCTS = [
       '답변은 1개만 가능합니다. 2개 이상이면 삭제 위험이 커집니다.',
       '당일 요청은 당일 작업, 링크까지 당일입니다.',
       '마감일이 다가오면 연장 여부를 따로 확인합니다.'
-    ],
-    notion:'./guide.html?item=rank&client=1#rank'
+    ]
   },
   {
     id:'rank_place', cat:'rank', name:'플레이스 상위노출', price:'200,000원~',
@@ -1956,8 +1945,7 @@ const PRODUCTS = [
     refund:[],
     warnings:[
       '네이버 지도 영역은 업체 정보·리뷰 상태에 영향을 받습니다. 리뷰 수가 적으면 리뷰부터 채우세요.'
-    ],
-    notion:'./guide.html?item=rank&client=1#rank'
+    ]
   },
   {
     id:'rank_web', cat:'rank', name:'웹 영역 상위노출', price:'200,000원~',
@@ -1986,8 +1974,7 @@ const PRODUCTS = [
     refund:[],
     warnings:[
       '씨랭크급 경쟁 키워드도 상담은 가능하지만, 견적과 기간이 달라집니다.'
-    ],
-    notion:'./guide.html?item=rank&client=1#rank'
+    ]
   },
 
   /* ── 05 SNS ── */
@@ -2155,7 +2142,7 @@ const PRODUCTS = [
       '일부 매체 기사에는 중간 광고가 삽입될 수 있습니다.',
       'PR 매체의 내부 가이드는 비공개라 상세 기준을 확인하기 어렵습니다.'
     ],
-    notion:'./guide.html?item=press&client=1#press'
+    notion:'./guide.html?item=press&client=1#write'
   },
   {
     id:'delete', cat:'etc', name:'비방글 삭제', price:'150,000원~',
@@ -2370,7 +2357,7 @@ const MAIN_CARDS = [
     ]
   },
   {
-    id:'blog_general', gd:'gdRank', no:'03', name:'블로그 배포', ch:'사진 4장 + 300자 · 지도·플레이스\u00a0리뷰',
+    id:'blog_general', gd:'gdTrial', no:'03', name:'블로그 배포', ch:'사진 4장 + 300자 · 지도·플레이스\u00a0리뷰',
     flag:'제일 싸게 깔기',
     hook:'체험단까지 갈 필요 없습니다.\n사진 몇 장만 넘기면 블로거가 300자 써서 올려둡니다.',
     start:'15,000', startUnit:'원~', startSub:'1건 · 사진 4장·300자 · 원고 미포함',
@@ -2658,19 +2645,19 @@ const SHEET_CTX = {
     sub:'사진 4장 + 300자 · 상위노출 상품은 아닙니다'
   },
   blog_exp:{
-    top:[{t:'블로그 가이드·원고 예시', h:L.guideBlog},{t:'레퍼런스 보기', h:L.refBlog},{t:'가이드 작성·양식', h:L.gdTrial}],
-    sub:'가이드에 강조점 3개만 적어 주세요'
+    top:[{t:'레퍼런스 보기', h:L.refBlog, main:true}],
+    sub:'강조점 3개만 알려 주세요'
   },
   rank_cafe:{
-    top:[{t:'키워드 단가 가이드', h:L.guideUp, main:true},{t:'가이드 작성·양식', h:L.gdRank}],
+    top:[],
     sub:'1페이지 노출 확인 후 결제 · 24시간 또는 25일 보장'
   },
   rank_blog:{
-    top:[{t:'상위노출 레퍼런스', h:L.refUpPremium, main:true},{t:'키워드 단가 가이드', h:L.guideUp},{t:'가이드 작성·양식', h:L.gdRank}],
+    top:[{t:'상위노출 레퍼런스', h:L.refUpPremium, main:true}],
     sub:'검색 5위 이내 보장 · 노출 확인 후 결제'
   },
   rank_place:{
-    top:[{t:'플레이스 진행 기준', h:L.guideUp},{t:'가이드 작성·양식', h:L.gdRank}],
+    top:[],
     sub:'키워드·지역 난이도에 따라 개별 견적'
   },
   insta:{
@@ -2747,9 +2734,7 @@ function vipHTML(v){
 const GUIDE_KEY = {
   cafe:'gdCafe', cafe_comment:'gdCafe', traffic:'gdCafe', daum:'gdCafe', cafe_active:'gdCafe',
   hotdeal:'gdHotdeal',
-  blog_exp:'gdTrial', blog_influ:'gdTrial',
-  blog_general:'gdRank', blog_brand:'gdRank', blog_comment:'gdRank', jisin:'gdRank',
-  rank_cafe:'gdRank', rank_blog:'gdRank', rank_blog_premium:'gdRank', rank_jisin:'gdRank', rank_place:'gdRank', rank_web:'gdRank',
+  blog_general:'gdTrial', blog_brand:'gdTrial', blog_comment:'gdTrial',
   danggeun:'gdSns', insta:'gdSns', thread:'gdSns',
   press:'gdPress'
 };
@@ -3028,7 +3013,7 @@ onScroll();
   });
 })();
 </script>
-<script src="./assets/cta.js?v=12" defer></script>
+<script src="./assets/cta.js?v=13" defer></script>
 <script src="./assets/precision.js?v=13" defer></script>
 <script>
 /* `예시 보기` 버튼은 바로 이동하지 않고 작성 예시를 먼저 펼친다 */
@@ -3067,6 +3052,36 @@ onScroll();
     const k = NAME[title.textContent.trim()]; if (!k) return;
     const b = box(k); b.id = 'sheetEx'; lead.insertAdjacentElement('afterend', b);
   }).observe(title, {childList:true});
+})();
+</script>
+<script>
+/* 섹션 가로 탭: 한 번에 한 섹션만 보여 세로 스크롤을 줄인다 */
+(function(){
+  var secs=[].slice.call(document.querySelectorAll('.content>.sec'));
+  if(!secs.length)return;
+  document.documentElement.classList.add('tabbed');
+  function show(id,jump){
+    var t=document.getElementById(id),sec=t&&t.closest('.content>.sec');
+    if(!sec)return false;
+    secs.forEach(function(x){x.classList.toggle('tab-on',x===sec);});
+    [].forEach.call(document.querySelectorAll('.chtab-in a,.toc-link'),function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+sec.id);});
+    if(jump){
+      var bar=document.getElementById('chapbar');
+      var y=t.getBoundingClientRect().top+window.scrollY-(bar?bar.offsetHeight:0)-70;
+      window.scrollTo({top:Math.max(0,y),behavior:'auto'});
+    }
+    return true;
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(!a)return;
+    var id=a.getAttribute('href').slice(1);
+    if(id&&show(id,true)){e.preventDefault();history.replaceState(null,'',location.pathname+location.search+'#'+id);}
+  },true);
+  function fromHash(jump){return show(location.hash.slice(1),jump);}
+  if(!fromHash(false))show(secs[0].id,false);
+  else window.addEventListener('load',function(){setTimeout(function(){fromHash(true);},60);});
+  window.addEventListener('hashchange',function(){fromHash(true);});
 })();
 </script>
 </body>

@@ -24,6 +24,11 @@ jobs:
           python-version: '3.12'
       - name: 시트 읽어 반영
         run: python tools/sync_sheets.py
+      - name: 언론 단가표·게시 기사 반영 (실패하면 기존 파일 유지)
+        continue-on-error: true
+        env:
+          PRESS_SHEET_ID: ${{ secrets.PRESS_SHEET_ID }}
+        run: python tools/sync_press.py
       - name: 인스타 팔로워 반영 (공식 API, 실패하면 기존 숫자 유지)
         continue-on-error: true
         env:
@@ -34,7 +39,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add data.json press_data.json cafe_data.json tools/sheet_snapshot.json followers.json
+          git add data.json press_data.json cafe_data.json tools/sheet_snapshot.json followers.json press_sheet.json press_articles.json data/press_state.json
           git diff --cached --quiet && { echo "변경 없음"; exit 0; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
