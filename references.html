@@ -569,7 +569,12 @@
 const EXTRA = {"blog": [["홈트·다이어트 블로그 글", "홈트·다이어트", "https://blog.naver.com/l8nhbttc/223850847173"], ["홈트·다이어트 블로그 글", "홈트·다이어트", "https://blog.naver.com/e5sbq24l/223849887318"], ["리빙 블로그 글", "리빙", "https://blog.naver.com/w486svqa/223832408077"], ["리빙 블로그 글", "리빙", "https://blog.naver.com/cr987d6z/223829677767"], ["리빙 블로그 글", "리빙", "https://blog.naver.com/xsuz8kd0/223829674386"], ["생활가전 블로그 글", "생활가전", "https://blog.naver.com/lady30792/223821052211"], ["생활가전 블로그 글", "생활가전", "https://blog.naver.com/slow1437/223819531518"], ["홈트·다이어트 블로그 글", "홈트·다이어트", "https://blog.naver.com/y1svgh2n/223819545576"], ["홈트·다이어트 블로그 글", "홈트·다이어트", "https://m.blog.naver.com/oarpa8cw/223810311172"], ["리빙 블로그 글", "리빙", "https://blog.naver.com/uhfxb6qe/223879314570"], ["리빙 블로그 글", "리빙", "https://blog.naver.com/53alrdku/223879496699"], ["리빙 블로그 글", "리빙", "https://blog.naver.com/ey6bm3so/223880464588"], ["리빙 블로그 글", "리빙", "https://blog.naver.com/iv0ucq1y/223881796742"], ["리빙 블로그 글", "리빙", "https://blog.naver.com/rwverlyc/223882875364"], ["건기식 블로그 글", "건기식", "https://blog.naver.com/fikg03gd/223879637179"], ["리빙 블로그 글", "리빙", "https://blog.naver.com/xsuz8kd0/223882879244"], ["홈트·다이어트 블로그 글", "홈트·다이어트", "https://blog.naver.com/iv0ucq1y/223882886937"], ["리빙 블로그 글", "리빙", "https://blog.naver.com/rwverlyc/223889415193"], ["병의원·요양 블로그 글", "병의원", "https://blog.naver.com/ynjxa590t2/223890744776"], ["생활가전 블로그 글", "생활가전", "https://blog.naver.com/ln836qso/223897848498"], ["생활가전 블로그 글", "생활가전", "https://blog.naver.com/kyp04q4o/223896717064"], ["리빙 블로그 글", "리빙", "https://blog.naver.com/xsuz8kd0/223902405914"]], "press": [["어린이동아", "https://kids.donga.com/news/articleView.html?idxno=166025"], ["국민일보", "https://www.kmib.co.kr/article/view.asp?arcid=0028161131&code=61171811&cp=nv"], ["패션비즈", "https://fashionbiz.co.kr/article/216539"], ["전민일보", "https://www.jeonmin.co.kr/news/articleView.html?idxno=418415"], ["한경매거진", "https://magazine.hankyung.com/business/article/202505229385b"], ["한경매거진", "https://magazine.hankyung.com/business/article/202505229381b"], ["스타데일리뉴스", "https://www.stardailynews.co.kr/news/articleView.html?idxno=488094"], ["매일신문", "https://www.imaeil.com/page/view/2025052211245441422"], ["전민일보", "https://www.jeonmin.co.kr/news/articleView.html?idxno=418270"], ["경향신문", "https://www.khan.co.kr/article/202505221615018"], ["뉴스1", "https://www.news1.kr/industry/general-industry/5790972"], ["한국경제", "https://www.hankyung.com/article/202505217492O"], ["동아일보", "https://www.donga.com/news/Economy/article/all/20250521/131655107/1"], ["스타데일리뉴스", "https://www.stardailynews.co.kr/news/articleView.html?idxno=487953"], ["전민일보", "https://www.jeonmin.co.kr/news/articleView.html?idxno=418237"], ["새전북신문", "http://sjbnews.com/news/news.php?number=850603"], ["스타데일리뉴스", "https://www.stardailynews.co.kr/news/articleView.html?idxno=487935"], ["시선뉴스", "https://www.sisunnews.co.kr/news/articleView.html?idxno=224750"], ["경도신문", "http://www.kdpress.co.kr/news/articleView.html?idxno=137963"], ["IT비즈", "https://www.it-b.co.kr/news/articleView.html?idxno=81872"]]};
 
 /* 레퍼런스 데이터는 references_data.json. 새 건은 tools/sync_references.py(주 1회)가 덧붙이고, tools/check_links.py(매일)가 확실히 사라진 글만 지운다. */
-fetch('./references_data.json', {cache:'no-cache'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (DATA) {
+Promise.all([
+  fetch('./references_data.json', {cache:'no-cache'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+  fetch('./data.json?t=' + Date.now(), {cache:'no-cache'}).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+]).then(function (res) {
+var DATA = res[0];
+var HOT_RATE = res[1];
 
 /* 인스타 탭: 직영 8개는 원래 개별 게시물 링크 그대로, 제작 예시는 확정된 대표 게시물 4건, 실측 인사이트 캡처 10장은 공통 토글 */
 (function () {
@@ -678,18 +683,78 @@ function splitType(t) {
   const parts = String(t || '').split('·').map(x => x.trim()).filter(Boolean);
   return {core: parts.length ? parts[parts.length - 1] : '', pre: parts.slice(0, -1).join(' · ')};
 }
-/* 핫딜 채널별 보기: tier 기준 3개 그룹(메가 맘·생활 카페 / 타겟·전문 카페 / 오픈 커뮤니티)으로 묶어 조회수 순 */
-const HOT_TIER_GROUPS = [['mega', '메가 맘·생활 카페'], ['niche', '타겟·전문 카페'], ['open', '오픈 커뮤니티']];
-function hotTierGroups() {
-  const all = [];
-  (DATA.hotdeal || []).forEach(g => g.rows.forEach(r => all.push(r)));
-  return HOT_TIER_GROUPS.map(([tier, label]) => ({
-    label,
-    rows: all.filter(r => (r.tier || 'open') === tier).sort((a, b) => viewsOf(b) - viewsOf(a))
-  })).filter(g => g.rows.length);
+/* 핫딜 채널별 보기: 실제 카페·커뮤니티명(cname)별로 묶고, data.json 핫딜 단가표와 매칭되면 단가를 함께 보여준다 */
+const HOT_PRICE_ALIAS = {'82쿡': '82kook', '정가를 거부하는 사람들': '정가거부', '셀프 인테리어 My Home': '셀프인테리어', '핫딜언니 육아마미': '핫딜언니', '몰테일 스토리': '몰테일'};
+function hotKeyOf(u) {
+  if (!u) return '';
+  try {
+    const p = new URL(u, location.href);
+    const host = p.hostname.replace(/^(www|m)\./i, '');
+    const parts = p.pathname.split('/').filter(Boolean);
+    if (host === 'cafe.naver.com') {
+      if (parts[0] === 'f-e' && parts[1] === 'cafes' && parts[2]) return 'naver:' + parts[2];
+      return parts[0] ? 'naver:' + parts[0] : '';
+    }
+    if (host === 'cafe.daum.net') return parts[0] ? 'daum:' + parts[0] : '';
+    return 'host:' + host;
+  } catch (e) { return ''; }
+}
+function hotNormName(s) { return String(s || '').replace(/[\s·\-_()\[\],./]+/g, '').toLowerCase(); }
+function buildHotPriceMap(rate) {
+  const entries = [];
+  if (rate) ['cafe_hotdeal', 'comm_hotdeal'].forEach(k => (rate[k] || []).forEach(r => {
+    if (r && r[3] && r[2]) entries.push({name: String(r[3]), price: Number(r[2]), key: hotKeyOf(r[5])});
+  }));
+  const byKey = {}, byName = {};
+  entries.forEach(e => {
+    if (e.key) (byKey[e.key] = byKey[e.key] || []).push(e);
+    const n = hotNormName(e.name);
+    (byName[n] = byName[n] || []).push(e);
+  });
+  const pick = list => {
+    if (!list || !list.length) return null;
+    const p = list[0].price;
+    return list.every(e => e.price === p) ? p : null;
+  };
+  const rowKeys = {};
+  (DATA.hotdeal || []).forEach(g => g.rows.forEach(r => {
+    const cn = r.cname; if (!cn) return;
+    const k = hotKeyOf(r.u);
+    if (k && !(rowKeys[cn] = rowKeys[cn] || []).includes(k)) rowKeys[cn].push(k);
+  }));
+  const out = {};
+  Object.keys(rowKeys).forEach(cn => {
+    let p = null;
+    for (const k of rowKeys[cn]) { p = pick(byKey[k]); if (p != null) break; }
+    if (p == null) p = pick(byName[hotNormName(HOT_PRICE_ALIAS[cn] || cn)]);
+    if (p != null) out[cn] = p;
+  });
+  return out;
+}
+const HOT_PRICE = buildHotPriceMap(HOT_RATE);
+function hotCnameGroups() {
+  const map = {};
+  (DATA.hotdeal || []).forEach(g => g.rows.forEach((r, i) => {
+    const cn = String(r.cname || '기타').trim();
+    const x = map[cn] || (map[cn] = {name: cn, rows: [], order: i});
+    x.rows.push(r);
+  }));
+  const groups = Object.keys(map).map(k => {
+    const x = map[k];
+    x.rows = x.rows.slice().sort((a, b) => viewsOf(b) - viewsOf(a));
+    return x;
+  });
+  groups.sort((a, b) => (b.rows.length - a.rows.length) || (viewsOf(b.rows[0]) - viewsOf(a.rows[0])) || (a.order - b.order));
+  return groups.map(x => {
+    const p = HOT_PRICE[x.name];
+    return {
+      label: x.name + (p != null ? ' ' + p.toLocaleString('ko-KR') + '원' : ''),
+      cname: x.name, price: p, rows: x.rows
+    };
+  });
 }
 function viewGroups() {
-  if (state.tab === 'hotdeal' && state.hotView === 'tier') return hotTierGroups();
+  if (state.tab === 'hotdeal' && state.hotView === 'tier') return hotCnameGroups();
   return DATA[state.tab];
 }
 function syncHotView() {
@@ -874,7 +939,7 @@ function indRowHTML(it, i, key, ch) {
   const r = it.r;
   const typeCore = splitType(r.t).core;
   const sub = [indChanName(ch.label), r.cname, (r.k && r.k !== key ? r.k : ''), (it.tab === 'hotdeal' ? '' : typeCore)].filter(Boolean).join(' · ');
-  const metric = r.m || (it.v ? `조회 ${it.v.toLocaleString('ko-KR')}` : '조회수 미표시');
+  const metric = r.m || (it.v ? `조회 ${it.v.toLocaleString('ko-KR')}` : '');
   return `<a class="indrow fx-lift" href="${esc(r.u || '#')}" target="_blank" rel="noopener">
     <span class="rk">${i + 1}</span>
     <span class="rm"><span class="rn">${esc(r.n || '')}</span><span class="rs">${esc(sub)}</span></span>
@@ -966,7 +1031,8 @@ function render() {
 
   const ng = viewGroups().length;
   $('#listTitle').textContent = S.title;
-  $('#listSub').textContent = (ng > 1 ? `${ng}개 ${state.tab === 'thread' ? '구분' : state.tab === 'insta' ? '형식' : '업종'} · ` : '') + (state.tab === 'insta' ? `${all.length}개 채널(${igCnt(all)}건)` : `${all.length}건`)
+  const ngWord = state.tab === 'thread' ? '구분' : state.tab === 'insta' ? '형식' : (state.tab === 'hotdeal' && state.hotView === 'tier') ? '채널' : '업종';
+  $('#listSub').textContent = (ng > 1 ? `${ng}개 ${ngWord} · ` : '') + (state.tab === 'insta' ? `${all.length}개 채널(${igCnt(all)}건)` : `${all.length}건`)
     + (state.type ? ` · ${state.type} 발행 ${rows.length}건` : '')
     + (state.ind !== -1 || state.k || q ? ` · 지금 ${rows.length}건 표시` : '');
   $('#shown').textContent = rows.length;
