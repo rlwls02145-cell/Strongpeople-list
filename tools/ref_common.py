@@ -159,8 +159,18 @@ def label_for(tab_groups, key):
 
 # ───────────────────────── 방문자 수준 열람 ─────────────────────────
 GONE = re.compile(r"Sorry, this page|page isn.t available|페이지를 찾을 수 없|존재하지 않는 (?:포스트|게시|페이지|글)|삭제된 게시물|게시글을 찾을 수 없|없는 게시글|삭제되었거나 존재하지")
+# 데이터센터 IP·봇을 403/430·보안 확인 화면으로 막는 곳 — HTTP 404/410 만 '확실히 사라짐'으로 본다(그 밖은 판단 보류, 자동 삭제 안 함)
+BOT_BLOCK_HOSTS = ("ppomppu.co.kr", "fmkorea.com", "quasarzone.com")
+
+
+def is_bot_block_host(u):
+    host = urlsplit(u or "").netloc.lower()
+    return any(host == d or host.endswith("." + d) for d in BOT_BLOCK_HOSTS)
+
+
 RX_VIEWS = re.compile(r"조회(?:수)?[\s\xa0]*([\d,]+(?:\.\d+)?)\s*([만천]?)")
 RX_COMM = re.compile(r"댓글[\s\xa0:]*([\d,]+)")
+RX_SITE_VIEWS = re.compile(r"조회(?:\s*수)?\s*:?\s*([\d,]+)")  # 뽐뿌 '조회 : 3008' · 펨코 '조회 수 8494' · 퀘이사존 '조회 2,375'
 
 
 def _num(s, unit=""):
@@ -193,6 +203,19 @@ async def probe(ctx, url):
             return res
         if status >= 400:
             res["why"] = "HTTP %d" % status
+            return res
+        if is_bot_block_host(url) and "fmkorea.com" in url and title.startswith("삭제된 글"):
+            res.update(alive=False, strong=True, why="삭제된 글 안내(펨코)")
+            return res
+        if is_bot_block_host(url):
+            await pg.wait_for_timeout(2500)
+            body = await pg.inner_text("body")
+            m = RX_SITE_VIEWS.search(body)
+            if not m:
+                res["why"] = "본문을 읽지 못함(차단·삭제 여부 판단 보류)"
+            else:
+                res["alive"] = True
+                res["views"], res["comments"] = _num(m.group(1)), read_metrics(body)[1]
             return res
         if "cafe.naver.com" in url:
             m = re.search(r"/(\d+)(?:\?.*)?$", url)

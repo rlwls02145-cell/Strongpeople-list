@@ -430,7 +430,8 @@ def trim_caps(data, tab):
                     continue
                 kept.add(id(r))
                 cnt[t] = cnt.get(t, 0) + 1
-            kill = {id(r) for r in autos if id(r) not in kept}
+            # 50건을 넘긴 만큼만 뺀다(tier 상한은 무엇부터 뺄지 정하는 순서). 상한 밖 행을 한꺼번에 지우지 않는다
+            kill = {id(r) for r in sorted([r for r in autos if id(r) not in kept], key=score)[:over]}
         else:
             kill = {id(r) for r in sorted([r for r in rows if r.get("a")], key=score)[:over]}
         for g in data[tab]:

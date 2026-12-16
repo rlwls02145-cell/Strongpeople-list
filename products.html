@@ -292,6 +292,7 @@
   .ogo i{font-style:normal;transition:transform .18s}
   .orow:hover .ogo i{transform:translateX(3px)}
   .orow .pick{justify-self:end}
+  .oref{font-size:11px;font-weight:700;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;margin-left:4px;padding:4px 2px;letter-spacing:0}
   .olist-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin-top:12px;padding:13px 16px;border:1px dashed var(--line);border-radius:12px;background:var(--paper-2)}
   .olist-foot p{font-size:12.5px;color:var(--ink-2);line-height:1.55}
   .olist-foot b{font-weight:750;color:var(--ink)}
@@ -1222,6 +1223,8 @@ const L = {
   exampleHotdeal:'./guide.html?item=hotdeal&client=1#hotdeal',
   hotdealPkg:'./package-hotdeal.html?client=1',
   refThread:'./references.html?tab=thread&client=1',
+  refInsta:'./references.html?tab=insta&client=1',
+  refDanggeunPosts:'./references.html?tab=danggeun&client=1',
   /* 가이드 직통 (guide.html?product=키) */
   gdCafe:'./guide.html?item=cafe&client=1',
   gdTrial:'./guide.html?item=blog&client=1',
@@ -2022,6 +2025,7 @@ const PRODUCTS = [
     refs:[
       ['당근 가능지역', L.danggeunArea, '안내'],
       ['당근 가능 지역', L.danggeunArea, '가이드'],
+      ['당근 레퍼런스', L.refDanggeunPosts, '레퍼런스'],
       ['당근 가능 지역', L.refDanggeun, '지역 목록']
     ],
     guide:'질문형은 댓글로 브랜드를 추천하고, 후기형은 사용 후기 중심으로 씁니다. 대한민국이면 리스트에 없어도 모든 지역이 가능합니다.',
@@ -2055,7 +2059,7 @@ const PRODUCTS = [
       ['A/S','발행 자체가 안 된 경우만 재진행']
     ],
     options:[],
-    refs:[],
+    refs:[['스레드 레퍼런스', L.refThread, '레퍼런스']],
     guide:'',
     refund:[],
     warnings:[
@@ -2094,6 +2098,7 @@ const PRODUCTS = [
       ['콘텐츠 제작','스탠다드·디럭스·프리미엄','카드뉴스·릴스·방문 촬영']
     ],
     refs:[
+      ['인스타 레퍼런스', L.refInsta, '레퍼런스'],
       ['채널리스트 · 콘텐츠 레퍼런스 · 상품 소개서', L.instaPage, '가이드']
     ],
     guide:'브랜드·업종을 보내면 올릴 채널과 단가를 회신합니다.',
@@ -2384,7 +2389,8 @@ const MAIN_CARDS = [
     facts:['체험단 35,000 · 기자단 35,000','월 25일 상위노출','콘텐츠 제작 가능'],
     links:[
       {t:'채널 리스트 · 콘텐츠 레퍼런스', h:L.instaPage, k:'ch'},
-      {t:'SNS 담당자 카톡 안내', h:L.kakaoSns}
+      {t:'SNS 담당자 카톡 안내', h:L.kakaoSns},
+      {t:'인스타 레퍼런스 보기', h:L.refInsta}
     ]
   },
   {
@@ -2472,11 +2478,15 @@ function variantsHTML(){
 }
 $('#mainCards').innerHTML = MAIN_CARDS.map(c => mcHTML(c) + (c.id === 'cafe' ? variantsHTML() : '')).join('');
 
+function orefHTML(p){
+  const ref = (p.refs || []).find(x => String(x[1]).indexOf('./references.html') === 0);
+  return ref ? ' <a class="oref" href="' + esc(ref[1]) + '" target="_blank" rel="noopener" aria-label="' + esc(p.name) + ' 레퍼런스 보기">레퍼런스 ↗</a>' : '';
+}
 function orowHTML(r){
   const p = P[r[0]];
   return '<div class="orow" data-id="' + p.id + '" role="button" tabindex="0" aria-label="' + esc(p.name) + ' 상세 보기">'
     + '<span class="ogroup">' + esc(r[2]) + '</span>'
-    + '<span class="oname">' + esc(p.name) + '</span>'
+    + '<span class="oname">' + esc(p.name) + orefHTML(p) + '</span>'
     + '<span class="otag">' + esc(r[1]) + '</span>'
     + '<span class="oprice">' + esc(p.price) + '</span>'
     + '<span class="ogo">상세 <i>→</i></span>'
