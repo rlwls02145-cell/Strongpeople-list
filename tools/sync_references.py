@@ -25,7 +25,7 @@
   python tools/sync_references.py                               # 한 회차 실행
   python tools/sync_references.py --sources dg,blog,thr_ext     # 일부 소스만
 """
-import argparse, asyncio, csv, datetime, io, os, re, sys, time, urllib.request
+import argparse, asyncio, csv, datetime, io, os, re, sys, time, urllib.parse, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ref_common as rc  # noqa: E402
@@ -49,6 +49,12 @@ CAT_CAP = 50
 CAT_MIN = 10
 MIN_VIEWS, MIN_COMMENTS, B_VIEWS = 1000, 10, 500
 DG_MIN_VIEWS = 100  # 당근은 조회 100 미만 글은 수록하지 않는다(2026-12-15 대표 지시)
+# 2026-12-16 대표 지시: 핫딜 커뮤니티 3군 차등 기준 · tier별 쿼터 · 스레드 빈 칸 완화
+HOT_TIER_TH = {"mega": (1000, 10), "niche": (500, 5), "open": (300, 3)}  # (조회 하한, 댓글 하한)
+HOT_TIER_CAP = {"mega": 30, "niche": 15, "open": 15}                      # 카테고리 50건 초과 시 tier별 상한(1군은 최대 25~30)
+HOT_TIER_FLOOR = {"niche": 10, "open": 10}                                 # 2·3군은 각 10건 우선 확보
+THREAD_SPARSE_TH = (300, 3)                                               # 스레드 10건 미만 카테고리 부족분 보충 기준
+MEGA_CAFES = {"imsanbu", "15668981", "malltail", "sanmoschool", "skybluezw4rh", "wowlze", "1msanbu"}  # 1군 메가 맘·생활 카페
 WORKERS = 2
 PENDING_DAYS = 3  # 글이 올라온 지 이 일수가 지나야 조회수를 믿는다
 DEFAULT_GROUP = {"cafe": "📦 기타", "hotdeal": "📦 기타", "danggeun": "📦 기타",
@@ -212,6 +218,31 @@ def drop_blocked(data):
     return removed
 
 
+def tier_of_url(u):
+    """핫딜 커뮤니티 3군 분류 — mega(메가 맘·생활 카페) / niche(타겟·전문 카페) / open(오픈 커뮤니티)."""
+    p = urllib.parse.urlsplit(u or "")
+    host = (p.netloc or "").lower()
+    if host.endswith("cafe.naver.com"):
+        cid = p.path.strip("/").split("/")[0].lower()
+        return "mega" if cid in MEGA_CAFES else "niche"
+    if host.endswith("cafe.daum.net"):
+        return "niche"
+    return "open"
+
+
+def tier_of_row(r):
+    return r.get("tier") or tier_of_url(r.get("u", ""))
+
+
+def thresholds_for(tab, cat, tier=None, sparse_thread=()):
+    """(조회 하한, 댓글 하한). 핫딜은 3군별, 스레드는 10건 미만 카테고리만 300+/3+."""
+    if tab == "hotdeal":
+        return HOT_TIER_TH.get(tier or "open", (MIN_VIEWS, MIN_COMMENTS))
+    if tab == "thread" and cat in sparse_thread:
+        return THREAD_SPARSE_TH
+    return (MIN_VIEWS, MIN_COMMENTS)
+
+
 def metric_text(v, c):
     p = []
     if v:
@@ -247,7 +278,8 @@ def data_add(data, row):
 
 
 def trim_caps(data, tab):
-    """카테고리당 최대 50건. 넘으면 자동 행 중 조회·댓글이 낮은 것부터 뺀다(기존 행은 건드리지 않음)."""
+    """카테고리당 최대 50건. 넘으면 자동 행 중 조회·댓글이 낮은 것부터 뺀다(기존 행은 건드리지 않음).
+    핫딜은 1군(mega) 대형 카페가 독식하지 않도록 tier별 상한(mega 25 · niche 15 · open 15)을 둔다."""
     by = {}
     for g in data.get(tab, []):
         for r in g["rows"]:
@@ -257,7 +289,38 @@ def trim_caps(data, tab):
         over = len(rows) - CAT_CAP
         if over <= 0:
             continue
-        kill = {id(r) for r in sorted([r for r in rows if r.get("a")], key=score)[:over]}
+        if tab == "hotdeal":
+            manual = [r for r in rows if not r.get("a")]
+            autos = [r for r in rows if r.get("a")]
+            cnt = {t: 0 for t in HOT_TIER_CAP}
+            for r in manual:
+                t = tier_of_row(r)
+                cnt[t] = cnt.get(t, 0) + 1
+            kept, room = {id(r) for r in manual}, max(0, CAT_CAP - len(manual))
+            ranked = sorted(autos, key=score, reverse=True)
+            # 1) 2·3군(niche·open)은 각 10건까지 점수와 무관하게 먼저 확보
+            for t, floor in HOT_TIER_FLOOR.items():
+                for r in ranked:
+                    if id(r) in kept or tier_of_row(r) != t:
+                        continue
+                    if len(kept) - len(manual) >= room or cnt.get(t, 0) >= min(floor, HOT_TIER_CAP[t]):
+                        break
+                    kept.add(id(r))
+                    cnt[t] = cnt.get(t, 0) + 1
+            # 2) 남은 자리는 점수 높은 순으로, tier 상한(mega 30 · niche 15 · open 15) 안에서 채운다
+            for r in ranked:
+                if id(r) in kept:
+                    continue
+                if len(kept) - len(manual) >= room:
+                    break
+                t = tier_of_row(r)
+                if cnt.get(t, 0) >= HOT_TIER_CAP.get(t, HOT_TIER_CAP["open"]):
+                    continue
+                kept.add(id(r))
+                cnt[t] = cnt.get(t, 0) + 1
+            kill = {id(r) for r in autos if id(r) not in kept}
+        else:
+            kill = {id(r) for r in sorted([r for r in rows if r.get("a")], key=score)[:over]}
         for g in data[tab]:
             n0 = len(g["rows"])
             g["rows"] = [r for r in g["rows"] if id(r) not in kill]
@@ -316,6 +379,8 @@ def build_row(c, u, r, v, cm):
     t = {"cafe": cafe_type(c.get("title", "") or title), "hotdeal": "핫딜형",
          "danggeun": c.get("kind") or "동네생활 바이럴"}.get(tab, "")
     row = {"n": n, "k": c["cat"], "t": t, "u": u, "a": 1, "cat": c["cat"], "_tab": tab}
+    if tab == "hotdeal":
+        row["tier"] = tier_of_url(u)
     if c.get("date"):
         row["d"] = c["date"]
     if v:
@@ -356,6 +421,9 @@ async def run(a):
             time.sleep(1)
     keys = existing_keys(data)
     tabcount = {t: tab_cat_count(data, t) for t in rc.TABS}
+    sparse_thread = {cat for cat, n in tabcount.get("thread", {}).items() if n < CAT_MIN}
+    if sparse_thread:
+        log("스레드 10건 미만 카테고리(부족분 300+/3+ 허용): " + ", ".join(sorted(sparse_thread)))
 
     pre, dup = [], set()
     for c in cands:
@@ -369,18 +437,25 @@ async def run(a):
         st = seen.get(hk)
         if st and st[0] in ("D", "A", "X"):
             continue
-        if st and st[0] == "L":
-            # hotdeal·thread 는 3개월 제약 해제로 기존에 날짜 밖으로 탈락했던 우수글("L")을 재확인할 수 있게 1회 허용
-            if not (c["tab"] in ("hotdeal", "thread") and ((st[1] or 0) >= MIN_VIEWS or (st[2] or 0) >= MIN_COMMENTS)):
-                continue
-        if c["tab"] in ("cafe", "hotdeal", "thread") and c.get("v") is not None \
-                and (c["v"] or 0) < B_VIEWS and (c.get("c") or 0) < MIN_COMMENTS:
-            seen[hk] = ["L", c["v"], c.get("c") or 0]  # 시트에 수치가 있고 어느 기준도 못 미침 → 열어 볼 필요 없음
-            continue
         c["cat"] = rc.categorize(c.get("blogcat", ""), c.get("cat_raw", "")) if c["tab"] == "blog" else rc.categorize(c.get("cat_raw", ""))
         if is_blocked(c["tab"], c["cat"]):
             seen[hk] = ["X", 0, 0]  # 수록 제외 업종(카페·스레드 병의원) — 다시 열지 않음
             continue
+        tier = tier_of_url(c["u"]) if c["tab"] == "hotdeal" else None
+        th = thresholds_for(c["tab"], c["cat"], tier, sparse_thread)
+        if c["tab"] == "thread" and c["cat"] == rc.OTHER_KEY:
+            th = THREAD_SPARSE_TH  # 스레드 제목 분류 전에는 빈 칸 카테고리일 수 있어 일단 넓게(300+/3+) 본다
+        if st and st[0] == "L":
+            # 새 기준(핫딜 3군·스레드 빈 칸 300+/3+)을 저장된 수치가 통과하면 재확인 대상으로 연다
+            st_cat = st[3] if len(st) > 3 and st[3] else c["cat"]
+            th_l = THREAD_SPARSE_TH if (c["tab"] == "thread" and st_cat == rc.OTHER_KEY) else thresholds_for(c["tab"], st_cat, tier, sparse_thread)
+            if not (c["tab"] in ("hotdeal", "thread") and ((st[1] or 0) >= th_l[0] or (st[2] or 0) >= th_l[1])):
+                continue
+        if c["tab"] in ("cafe", "hotdeal", "thread") and c.get("v") is not None:
+            probe_v, probe_c = min(B_VIEWS, th[0]), min(MIN_COMMENTS, th[1])
+            if (c["v"] or 0) < probe_v and (c.get("c") or 0) < probe_c:
+                seen[hk] = ["L", c["v"], c.get("c") or 0] + ([c["cat"]] if c["tab"] == "thread" else [])
+                continue  # 시트에 수치가 있고 어느 기준도 못 미침 → 열어 볼 필요 없음
         pre.append(c)
     log("후보 %d건 중 새로 열어 볼 것 %d건" % (len(cands), len(pre)))
 
@@ -448,8 +523,10 @@ async def run(a):
                 if is_blocked(c["tab"], row.get("cat")):
                     seen[hk] = ["X", v or 0, cm or 0]  # 본문 제목으로 분류한 결과도 제외 업종이면 넣지 않음
                     return
+                row["_hk"] = hk
                 recent = (not c["date"]) or c["date"] >= cutoff
-                good = (v or 0) >= MIN_VIEWS or (cm or 0) >= MIN_COMMENTS
+                th = thresholds_for(c["tab"], row.get("cat") or c["cat"], row.get("tier"), sparse_thread)
+                good = (v or 0) >= th[0] or (cm or 0) >= th[1]
                 if c["tab"] in ("danggeun", "blog") or (c["tab"] in ("hotdeal", "thread") and good) or (recent and good):
                     adds.append(row)
                     add_keys.add(rc.dedupe_key(u))
@@ -457,18 +534,28 @@ async def run(a):
                 else:
                     if good or (v or 0) >= B_VIEWS:
                         pool.append(row)
-                    seen[hk] = ["L", v or 0, cm or 0]
+                    seen[hk] = ["L", v or 0, cm or 0] + ([row.get("cat") or rc.OTHER_KEY] if c["tab"] == "thread" else [])
         await asyncio.gather(*[work(c) for c in queue])
         await b.close()
 
     # ── 반영 ──
     keys_now, added, supp = set(keys), 0, 0
+    tcnt = tab_cat_count(data, "thread")
     for row in sorted(adds, key=score, reverse=True):
         k = rc.dedupe_key(row["u"])
-        if k not in keys_now:
-            keys_now.add(k)
-            data_add(data, row)
-            added += 1
+        if k in keys_now:
+            continue
+        if row["_tab"] == "thread" and row.get("cat") in sparse_thread:
+            cat = row.get("cat")
+            # 완화 기준(300+/3+)은 10건 미만인 카테고리의 부족분까지만 — 이미 10건이 찼으면 기존 기준 통과 행만 넣는다
+            if tcnt.get(cat, 0) >= CAT_MIN and not ((row.get("v") or 0) >= MIN_VIEWS or (row.get("c") or 0) >= MIN_COMMENTS):
+                if row.get("_hk"):
+                    seen[row["_hk"]] = ["L", row.get("v") or 0, row.get("c") or 0, cat]
+                continue
+            tcnt[cat] = tcnt.get(cat, 0) + 1
+        keys_now.add(k)
+        data_add(data, row)
+        added += 1
     pool = [r for r in pool if rc.dedupe_key(r["u"]) not in keys_now]
     for tab in ("cafe", "hotdeal", "thread"):  # 3개월 밖 보충: 카테고리가 10건 미만인 곳만
         cnt = tab_cat_count(data, tab)
@@ -476,6 +563,8 @@ async def run(a):
             k = rc.dedupe_key(r["u"])
             if is_blocked(tab, r.get("cat")) or cnt.get(r["cat"], 0) >= CAT_MIN or k in keys_now:
                 continue
+            if tab == "hotdeal":
+                r["tier"] = r.get("tier") or tier_of_url(r.get("u", ""))
             data_add(data, r)
             keys_now.add(k)
             cnt[r["cat"]] = cnt.get(r["cat"], 0) + 1
@@ -504,6 +593,10 @@ async def run(a):
         for g in data[tab]:
             for r in g["rows"]:
                 r.pop("_tab", None)
+                r.pop("_hk", None)
+    for r in pool:
+        r.pop("_tab", None)
+        r.pop("_hk", None)
     rc.save_data(data)
     rc.save_json(STATE, state)
     rc.save_json(POOL, pool)

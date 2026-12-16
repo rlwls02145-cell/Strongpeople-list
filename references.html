@@ -390,6 +390,16 @@
     .indrow{grid-template-columns:24px minmax(0,1fr) auto;padding:10px}
     .indhead h2{font-size:18px}
   }
+  /* ── 핫딜 보기 전환: 업종별 보기 / 채널별 보기(tier) ── */
+  .hotview{display:inline-flex;align-items:center;gap:2px;padding:3px;margin:0 2px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper-2)}
+  .hotview[hidden]{display:none}
+  .hotview .hv{min-height:34px;padding:0 14px;border-radius:999px;font-size:12.5px;font-weight:650;color:var(--ink-2);white-space:nowrap}
+  .hotview .hv.on{background:var(--ink);color:var(--paper)}
+  .hotview .hv:not(.on):hover{color:var(--ink)}
+  @media (max-width:760px){
+    .hotview{display:flex;width:100%;margin:0 0 10px}
+    .hotview .hv{flex:1;min-height:44px;font-size:13px}
+  }
 </style>
 <style>
   /* 모바일 페이지 전환 바 (6종 공통) */
@@ -512,6 +522,10 @@
     <div class="bestgrid" id="bestGrid"></div>
   </section>
   <section id="list">
+    <div class="hotview" id="hotview" role="group" aria-label="핫딜 보기 방식" hidden>
+      <button type="button" class="hv on" data-hv="cat" aria-pressed="true">업종별 보기</button>
+      <button type="button" class="hv" data-hv="tier" aria-pressed="false">채널별 보기</button>
+    </div>
     <div class="list-head">
       <h2 id="listTitle">카페 진행 레퍼런스</h2>
       <span id="listSub">18개 업종 · 346건</span>
@@ -619,7 +633,7 @@ function mark(t, q) {
   return e.replace(re, '<mark>$1</mark>');
 }
 
-const state = {tab: 'cafe', ind: -1, q: '', type: '', k: '', indView: ''};
+const state = {tab: 'cafe', ind: -1, q: '', type: '', k: '', indView: '', hotView: 'cat'};
 /* ?tab=cafe|hotdeal|thread — 링크로 바로 해당 탭 열기 */
 const TAB_ALIASES = {cafe: 'cafe', hotdeal: 'hotdeal', hot: 'hotdeal', thread: 'thread', threads: 'thread', danggeun: 'danggeun', daangn: 'danggeun', carrot: 'danggeun', insta: 'insta', instagram: 'insta', blog: 'blog', press: 'press', news: 'press'};
 const START_TAB = TAB_ALIASES[(new URLSearchParams(location.search).get('tab') || '').toLowerCase()];
@@ -664,9 +678,33 @@ function splitType(t) {
   const parts = String(t || '').split('·').map(x => x.trim()).filter(Boolean);
   return {core: parts.length ? parts[parts.length - 1] : '', pre: parts.slice(0, -1).join(' · ')};
 }
+/* 핫딜 채널별 보기: tier 기준 3개 그룹(메가 맘·생활 카페 / 타겟·전문 카페 / 오픈 커뮤니티)으로 묶어 조회수 순 */
+const HOT_TIER_GROUPS = [['mega', '메가 맘·생활 카페'], ['niche', '타겟·전문 카페'], ['open', '오픈 커뮤니티']];
+function hotTierGroups() {
+  const all = [];
+  (DATA.hotdeal || []).forEach(g => g.rows.forEach(r => all.push(r)));
+  return HOT_TIER_GROUPS.map(([tier, label]) => ({
+    label,
+    rows: all.filter(r => (r.tier || 'open') === tier).sort((a, b) => viewsOf(b) - viewsOf(a))
+  })).filter(g => g.rows.length);
+}
+function viewGroups() {
+  if (state.tab === 'hotdeal' && state.hotView === 'tier') return hotTierGroups();
+  return DATA[state.tab];
+}
+function syncHotView() {
+  const box = $('#hotview');
+  if (!box) return;
+  box.hidden = state.tab !== 'hotdeal';
+  box.querySelectorAll('.hv').forEach(b => {
+    const on = b.dataset.hv === 'tier' ? state.hotView === 'tier' : state.hotView !== 'tier';
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+}
 function rowsOf(tab) {
   const out = [];
-  DATA[tab].forEach((g, gi) => g.rows.forEach(r => {
+  viewGroups().forEach((g, gi) => g.rows.forEach(r => {
     const t = splitType(r.t);
     const bk = TYPE_ORDER.indexOf(t.core);
     out.push(Object.assign({gi, group: g.label}, r, {core: t.core, pre: t.pre, bk: bk < 0 ? 3 : bk}));
@@ -679,11 +717,11 @@ function badge(r) {
 
 function ksOf(gi) {
   const c = {};
-  DATA[state.tab][gi].rows.forEach(r => { if (r.k) c[r.k] = (c[r.k] || 0) + 1; });
+  viewGroups()[gi].rows.forEach(r => { if (r.k) c[r.k] = (c[r.k] || 0) + 1; });
   return Object.keys(c).length > 1 ? c : null;
 }
 function renderChips() {
-  const groups = DATA[state.tab];
+  const groups = viewGroups();
   const rows = rowsOf(state.tab);
   const bar = $('#topchips');
   const kbar = $('#kchips');
@@ -718,7 +756,7 @@ function renderChips() {
 function sectionsOf(rows) {
   const S = SECTIONS[state.tab];
   const secs = [];
-  DATA[state.tab].forEach((g, gi) => {
+  viewGroups().forEach((g, gi) => {
     const rs = rows.filter(r => r.gi === gi);
     if (!rs.length) return;
     const items = [];
@@ -926,7 +964,7 @@ function render() {
     return [r.n, r.k, r.t, r.group].filter(Boolean).join(' ').toLowerCase().includes(q);
   });
 
-  const ng = DATA[state.tab].length;
+  const ng = viewGroups().length;
   $('#listTitle').textContent = S.title;
   $('#listSub').textContent = (ng > 1 ? `${ng}개 ${state.tab === 'thread' ? '구분' : state.tab === 'insta' ? '형식' : '업종'} · ` : '') + (state.tab === 'insta' ? `${all.length}개 채널(${igCnt(all)}건)` : `${all.length}건`)
     + (state.type ? ` · ${state.type} 발행 ${rows.length}건` : '')
@@ -1008,8 +1046,22 @@ document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   state.ind = -1;
   state.k = '';
   state.type = '';
+  state.hotView = 'cat';
   syncTabs();
+  syncHotView();
   syncURL();
+  renderChips();
+  render();
+  window.scrollTo({top: 0, behavior: 'auto'});
+});
+document.querySelectorAll('#hotview .hv').forEach(b => b.onclick = () => {
+  const v = b.dataset.hv === 'tier' ? 'tier' : 'cat';
+  if (state.hotView === v) return;
+  state.hotView = v;
+  state.ind = -1;
+  state.k = '';
+  state.type = '';
+  syncHotView();
   renderChips();
   render();
   window.scrollTo({top: 0, behavior: 'auto'});
@@ -1056,6 +1108,7 @@ INDUSTRIES = buildIndustries();
   if (INDUSTRIES[k]) state.indView = k;
 })();
 syncTabs();
+syncHotView();
 renderBest();
 renderChips();
 renderIndChips();
