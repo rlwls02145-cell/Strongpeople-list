@@ -506,7 +506,7 @@ body{padding-bottom:74px}
 [꼭 넣을 내용]
 무기자차 / 덧바름 / 오후 밀림
 [빼 주세요]
-효과 단정, '100%', 최상급 표현, 경쟁사 언급
+효과 단정, '100%', 최상급 표현
 
 [확인 요청]
 초안 확인 단계에서 수정 요청을 한 번에 모아 주세요. 발행 후에는 게시글 URL을 보고서로 넘겨요.</div></div></details>
@@ -637,7 +637,7 @@ body{padding-bottom:74px}
           <li><b>링크</b><span>제품 URL</span></li>
           <li><b>소구점·컨셉</b><span>가성비 / 효과 / 감성 / 편리성 / 안전성 중 무엇을 앞세울지</span></li>
           <li><b>어투 설정</b><span>종결어미(~음 / ~요 / ~입니다), 무드(부드러운·후킹·공감형·유쾌한)</span></li>
-          <li><b>참고·주의사항</b><span>경쟁사 언급 금지, 의학적 효능 표현 금지, “100% 효과” 같은 과장 금지 등</span></li>
+          <li><b>참고·주의사항</b><span>의학적 효능 표현 금지, “100% 효과” 같은 과장 금지 등</span></li>
           <li><b>스토리텔링 방향</b><span>변화 중심 / 문제 해결 중심 / 감성 중심 / 현실공감형 / 자아성장형</span></li>
           <li><b>타깃 페르소나</b><span>예) 20대 자취생 여성, 아이 있는 30대 엄마, 은퇴 후 건강관리에 관심 많은 50대</span></li>
         </ul>
@@ -708,7 +708,7 @@ body{padding-bottom:74px}
 인스타와 카페 두 곳 모두 광고 표시를 함께 넣습니다.
 
 [참고·주의]
-경쟁사 언급 금지, 의학적 효능 표현 금지, '100%' 같은 과장 금지</div></div></details>
+의학적 효능 표현 금지, '100%' 같은 과장 금지</div></div></details>
       </div>
     </section>
 
@@ -726,6 +726,7 @@ body{padding-bottom:74px}
           <tr><td>최상위</td><td>최블</td><td class="num">60,000원</td></tr>
         </tbody></table>
         <p class="note">원고 대필 +10,000원/건 · VAT 별도 · 광고(대가) 표시는 모든 글에 넣습니다.</p>
+        <p class="note">블로그 체험단 진행 시 인원 모집에 시간이 소요될 수 있습니다.</p>
       </div>
     </section>
 
@@ -835,7 +836,7 @@ body{padding-bottom:74px}
         <h3>실제 작성 예시 <span>Samples</span></h3>
         <div class="ex">
           <div class="ex-h">예시 1 · 맘스홀릭 <em>Sample</em></div>
-          <div class="ex-b">상품 링크 : https://store.kakao.com/cheongsum/products/226119935
+          <div class="ex-b">상품 링크 : https://…
 메인 상품 : 유자
 최종가 : 16,000원
 희망 매체 : 맘스홀릭
@@ -844,7 +845,7 @@ body{padding-bottom:74px}
         </div>
         <div class="ex">
           <div class="ex-h">예시 2 · 에펨코리아 <em>Sample</em></div>
-          <div class="ex-b">상품 링크 : http://itempage3.auction.co.kr/DetailView.aspx?itemno=E307418255
+          <div class="ex-b">상품 링크 : https://…
 메인 상품 : 상품 링크와 동일
 최종가 : 480,000원
 희망 매체 : 에펨코리아
@@ -982,7 +983,7 @@ body{padding-bottom:74px}
 
 ※ 효과 단정·전후 비교 표현은 쓰지 않습니다.</div></div></details>
       </div>
-      <div class="note">게시 24시간 안에 삭제된 건은 기존 원고로 1회 무상 재발행합니다. 발행 시간대는 오전 10~12시 · 오후 3~4시 · 오후 6~7시입니다. 보고 양식과 월 구독 혜택은 아래에서 같이 확인하세요.</div>
+      <div class="note">게시 24시간 안에 삭제된 건은 기존 원고로 1회 무상 재발행합니다. 보고 양식과 월 구독 혜택은 아래에서 같이 확인하세요.</div>
     </section>
 
     <section class="sec" id="danggeun" data-for="danggeun">
@@ -1141,7 +1142,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     'cafe-sns':{label:'카페 SNS확장형',req:[
       {id:'name',l:'제품명',t:'text'},{id:'kw',l:'업종·키워드',t:'text',ph:'예) 화장품 / 기초케어 / 저자극'},
       {id:'target',l:'주 타겟',t:'text',ph:'예) 20~30대 여성, 민감성'},{id:'point',l:'핵심 포인트',t:'area'},{id:'url',l:'제품 링크',t:'text'}],
-     opt:[{id:'concept',l:'소구점·컨셉',t:'text'},{id:'tone',l:'어투 설정',t:'text'},{id:'caution',l:'참고·주의사항 (쓰면 안 되는 표현)',t:'area'}]},
+     opt:[{id:'goal',l:'목적 (여러 개 선택)',t:'check',o:['인지도·브랜딩','구매 전환·유입','신뢰·후기 확보','이벤트·프로모션']},{id:'concept',l:'소구점·컨셉',t:'text'},{id:'tone',l:'어투 설정',t:'text'},{id:'caution',l:'참고·주의사항 (쓰면 안 되는 표현)',t:'area'}]},
     blog:{label:'블로그 배포',req:[
       {id:'name',l:'브랜드·제품명',t:'text'},
       {id:'grade',l:'블로그 등급별 건수',t:'nums',o:[['g1','1등급(30~50) 15,000'],['g2','2등급(50~80) 25,000'],['g3','3등급(80~100) 35,000']],hint:'등급별 포스팅 건수를 숫자로. 최상위(최블 60,000원/건)는 요청사항에 적어 주세요.'},
@@ -1161,7 +1162,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
       {id:'name',l:'브랜드·제품(서비스)명',t:'text'},{id:'town',l:'희망 동네 (시·구·동)',t:'text'},
       {id:'cnt',l:'유형별 건수',t:'nums',o:[['q','질문형'],['r','후기형']],hint:'최소 5건'},
       {id:'kw',l:'강조 키워드·소구점',t:'text'},{id:'desc',l:'브랜드·상품 설명',t:'area'}],
-     opt:[{id:'url',l:'참고 URL',t:'text'},{id:'tone',l:'원고 예시·어투',t:'area'}]}
+     opt:[{id:'goal',l:'목적 (여러 개 선택)',t:'check',o:['인지도·브랜딩','구매 전환·유입','신뢰·후기 확보','이벤트·프로모션']},{id:'url',l:'참고 URL',t:'text'},{id:'tone',l:'원고 예시·어투',t:'area'}]}
   };
   var REVIEW={id:'review',l:'실제 소비자 후기 붙여넣기 (선택)',t:'area',hint:'판매 페이지 주소가 막혀 있을 때 후기를 그대로 붙여 주세요. 작성자 이름·연락처는 지워 주세요.'};
   /* 추가금: 건수를 적으면 합계를 함께 출력한다 */
@@ -1175,7 +1176,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
 
   var EX={
     cafe:'브랜드·제품명 : ○○ 순한 선크림 (무기자차 50ml)\n카페 바이럴 등급 : 프리미엄\n유형별 건수 : 질문형 5건 · 후기형 3건 · 정보형 2건 (합계 10건)\n강조 키워드·소구점 : 지성 피부 / 오후 번들거림 / 눈 시림 적음 / 덧발라도 안 밀림\n브랜드·상품 설명 : 무기자차인데 백탁이 옅은 편. 정가 18,000원, 12월 31일까지 1+1.\n희망 카페 : 파우더룸, 맘스홀릭 베이비 (URL 함께)\n원고 어투 : 30대 직장인, ~요체. 점심 뒤 번들거림 고민으로 시작\n\n좋은 점 : 상황(점심 뒤), 비교 기준(눈 시림·밀림), 가격·행사가 숫자로 있습니다.',
-    'cafe-sns':'제품명 : ○○ 선크림\n업종·키워드 : 뷰티 / 선케어 / 지성 피부\n주 타겟 : 20~30대 지성 피부 직장인\n핵심 포인트 : 무기자차, 산뜻한 마무리 (자사몰 표기 기준)\n제품 링크 : https://…\n어투 : ~요체, 공감형\n주의 : 경쟁사 언급 금지, 의학적 효능·"100%" 표현 금지',
+    'cafe-sns':'제품명 : ○○ 선크림\n업종·키워드 : 뷰티 / 선케어 / 지성 피부\n주 타겟 : 20~30대 지성 피부 직장인\n핵심 포인트 : 무기자차, 산뜻한 마무리 (자사몰 표기 기준)\n제품 링크 : https://…\n어투 : ~요체, 공감형\n주의 : 의학적 효능·"100%" 표현 금지',
     blog:'브랜드·제품명 : ○○ 필라테스 당산점\n블로그 등급별 건수 : 1등급 10건 · 2등급 5건\n키워드 : 당산 필라테스 / 당산역 필라테스 / 직장인 저녁반\n설명 : 당산역 도보 3분, 6:1 소그룹, 첫 체험 1만 원, 평일 22시까지\n원고 작성 : 대필 요청\n꼭 넣기 : 주차 가능 여부, 예약 방법 · 꼭 빼기 : 감량 수치 약속',
     press:'의뢰 업체명 : (주)○○\n송출 희망일 : 12월 22일 오전\n노출 키워드 : ○○ 선크림 / 무기자차 / 지성 피부\n기사 컨셉 : 겨울에도 자외선 차단을 찾는 수요에 맞춘 신제품 출시\n기사 팩트 : 12월 15일 출시, 50ml 18,000원, 자사몰·올리브영 판매, 인체적용시험 완료(보고서 첨부)',
     hotdeal:'상품 링크 : https://… (네이버 쇼핑 최저가 노출 중)\n메인 상품 : ○○ 국산 유자청 1kg 2병\n최종가 : 16,000원 (쿠폰 2,000원 적용, 무료배송)\n희망 매체 : 맘스홀릭 / 맘이베베\n희망 일시 : 12월 22일 17시 30분\n\n좋은 점 : 첫 줄에 올릴 최종가와 구성이 바로 보입니다.',
@@ -1200,7 +1201,11 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   function field(f,required){
     var h='<div class="w-f" data-f="'+f.id+'">';
     var fid='w_'+f.id;
-    if(f.t==='radio'){
+    if(f.t==='check'){
+      var picked=String(val(f.id)).split(', ');
+      h+='<span class="l">'+esc(f.l)+'</span><div class="fb-chips">'+f.o.map(function(o){
+        return '<label class="fb-chip"><input type="checkbox" data-multi="'+f.id+'" value="'+esc(o)+'"'+(picked.indexOf(o)>-1?' checked':'')+'><span>'+esc(o)+'</span></label>';}).join('')+'</div>';
+    }else if(f.t==='radio'){
       h+='<span class="l">'+esc(f.l)+'</span><div class="fb-chips">'+f.o.map(function(o){
         return '<label class="fb-chip"><input type="radio" name="'+fid+'" data-k="'+f.id+'" value="'+esc(o)+'"'+(val(f.id)===o?' checked':'')+'><span>'+esc(o)+'</span></label>';}).join('')+'</div>';
     }else if(f.t==='nums'){
@@ -1294,6 +1299,8 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   });
   form.addEventListener('change',function(e){
     if(e.target.name==='wtype'){type=e.target.value;render();return;}
+    var m=e.target.getAttribute('data-multi');
+    if(m){set(m,$$('[data-multi="'+m+'"]:checked',form).map(function(x){return x.value;}).join(', '));update();return;}
     var k=e.target.getAttribute('data-k');if(!k)return;
     set(k,e.target.type==='checkbox'?(e.target.checked?'1':''):e.target.value);
     if(k==='clinic')lockClinic();

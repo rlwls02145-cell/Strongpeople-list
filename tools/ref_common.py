@@ -198,6 +198,8 @@ async def probe(ctx, url):
         status = resp.status if resp else 0
         title = (await pg.title()).strip()
         res["title"], res["final"] = title, pg.url
+        desc = await pg.evaluate("""() => (document.querySelector('meta[property="og:description"]') || {}).content || ''""")
+        res["desc"] = "" if is_blocked_title(desc) else desc
         if status in (404, 410):
             res.update(alive=False, strong=True, why="HTTP %d" % status)
             return res

@@ -281,7 +281,7 @@ SHORT_NAMES = rc.load_json(os.path.join(rc.ROOT, "tools", "cafe_short.json"), {}
 # 핫딜 안의 '커뮤니티 일반 배포' — 특가·가격 말이 없는 일반 커뮤니티 홍보글
 GENERAL_HOSTS = ("instiz.net", "slrclub.com", "theqoo.net", "dcinside.com", "dmitory.com", "82cook.com", "bobaedream.co.kr", "arca.live", "subdued20club")
 GENERAL_LABEL = "📣 커뮤니티 일반 배포"
-SMALL_MERGE = {"hotdeal": {"주식/부동산/코인/어플", "이벤트/공모전", "여행"}, "thread": {"F&B", "리빙", "웨딩"}}
+SMALL_MERGE = {"hotdeal": {"주식/부동산/코인/어플", "이벤트/공모전", "여행", "청소/이사/인테리어"}, "thread": {"F&B", "리빙", "웨딩"}}
 
 
 def is_general_post(u, title):
@@ -313,6 +313,35 @@ def merge_groups(data):
         data[tab] = [g for g in keep + [other, general] if g["rows"]]
 
 
+_CAFE_LIST = None
+
+
+def cafe_list_names():
+    """cafe_data.json 의 카페 ID → 카페명."""
+    global _CAFE_LIST
+    if _CAFE_LIST is None:
+        _CAFE_LIST = {}
+        for c in (rc.load_json(os.path.join(rc.ROOT, "cafe_data.json"), {}) or {}).get("cafes", []):
+            m = re.search(r"cafe\.naver\.com/([^/?#]+)", c[1] or "")
+            if m:
+                _CAFE_LIST.setdefault(m.group(1).lower(), c[0])
+    return _CAFE_LIST
+
+
+def short_cname(n):
+    """업계 약칭(tools/cafe_short.json). 없으면 설명 꼬리를 떼고 쓴다."""
+    if n in SHORT_NAMES:
+        return SHORT_NAMES[n]
+    s = re.split(r"\s*(?:\[|::|』| - )", n)[0].strip()
+    return SHORT_NAMES.get(s, s)
+
+
+def snippet_title(t, n=44):
+    """스레드 본문 앞부분 한 줄. 넘치면 …"""
+    t = re.sub(r"\s+", " ", t or "").strip()
+    return t if len(t) <= n else t[:n].rstrip() + "…"
+
+
 def resolve_cname(u):
     """URL → 한글 카페명·커뮤니티명. 모르면 빈 문자열(추측해서 짓지 않는다)."""
     global _CNAME_DIRTY
@@ -333,6 +362,8 @@ def resolve_cname(u):
         nv = cache["naver"]
         if nv.get(key):
             return nv[key]
+        if cafe_list_names().get(key):  # cafe.html 매체 리스트에 있으면 그 이름
+            return cafe_list_names()[key]
         try:
             raw, _ = _http_get("https://cafe.naver.com/" + cid)
             name = _clean_naver_title(_title_from_raw(raw)[0])
@@ -520,11 +551,10 @@ def build_row(c, u, r, v, cm):
         title = re.sub(r"\s*\|\s*[^|]*$", "", title)
     full = ("" if rc.is_blocked_title(c.get("title")) else c.get("title")) or title  # 카페·핫딜은 업체명이 아니라 원문 글 제목을 싣는다(업체명은 b 에 남겨 검색에 쓴다)
     if tab == "blog":
-        n = "%s 블로그 글" % (c.get("blogcat") or c["cat"])
+        post = re.sub(r"\s*:\s*네이버\s*블로그\s*$", "", title or "").strip()  # 실제 글 제목을 싣는다(임의 요약 금지)
+        n = post if post and post != "네이버 블로그" else "%s 블로그 글" % (c.get("blogcat") or c["cat"])
     elif tab == "thread":
-        kw = re.sub(r"[^\w가-힣\s]", " ", title or c.get("name", "")).strip()
-        kw = re.sub(r"\s+", " ", kw)[:12].strip()
-        n = ("%s · %s 스레드" % (c["cat"], kw)) if kw else ("%s 스레드" % c["cat"])
+        n = snippet_title(r.get("desc") or title) or ("%s 스레드" % c["cat"])  # 원문 본문 앞부분
     elif tab == "danggeun":
         n = (title[:40] + ("…" if len(title) > 40 else "")) or c.get("name", "")
     else:
@@ -537,7 +567,9 @@ def build_row(c, u, r, v, cm):
     if tab == "hotdeal":
         row["tier"] = tier_of_url(u)
         cn = resolve_cname(u)
-        row["cname"] = SHORT_NAMES.get(cn, cn)
+        row["cname"] = short_cname(cn)
+    if tab == "cafe":
+        row["cname"] = short_cname(resolve_cname(u))
     if tab in ("cafe", "hotdeal") and c.get("name") and c["name"] != n:
         row["b"] = c["name"]
     if c.get("date"):

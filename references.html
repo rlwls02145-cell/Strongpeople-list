@@ -244,6 +244,11 @@
   .msec .n{font-size:11.5px;font-weight:600;color:var(--ink-3)}
   .msub{margin:6px 2px 0;font-size:12px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:7px}
   .msub .n{font-weight:600;color:var(--ink-3)}
+  #kchips[hidden]{display:none}
+  /* 질문형·후기형·정보형 묶음 구분: 색 가로줄 + 색 띠 */
+  .pcsub,.msub{--k:#7B8899;margin:26px 0 10px;padding:9px 12px;border-top:3px solid var(--k);border-left:6px solid var(--k);background:color-mix(in srgb,var(--k) 12%,transparent);border-radius:4px;font-size:14px;font-weight:800;color:var(--ink)}
+  .pcsub:first-of-type{margin-top:4px}
+  .k-q{--k:#1F9D5C}.k-r{--k:#2F63E0}.k-i{--k:#D9822B}
   .cards .msec:first-child{margin-top:2px}
   @media (max-width:1023px){
     .chiprow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px 2px}
@@ -567,7 +572,7 @@
 
 <script>
 /* 블로그 배포·언론 기사 — 기존 references-extra.html 에서 링크가 열리는 것만 옮김(중복 제거). 이 두 탭은 references_data.json 이 아니라 여기서 관리한다. */
-const EXTRA = {"blog": [["홈트·다이어트 블로그 글", "홈트·다이어트", "https://blog.naver.com/l8nhbttc/223850847173"], ["홈트·다이어트 블로그 글", "홈트·다이어트", "https://blog.naver.com/e5sbq24l/223849887318"], ["리빙 블로그 글", "리빙", "https://blog.naver.com/w486svqa/223832408077"], ["리빙 블로그 글", "리빙", "https://blog.naver.com/cr987d6z/223829677767"], ["리빙 블로그 글", "리빙", "https://blog.naver.com/xsuz8kd0/223829674386"], ["생활가전 블로그 글", "생활가전", "https://blog.naver.com/lady30792/223821052211"], ["생활가전 블로그 글", "생활가전", "https://blog.naver.com/slow1437/223819531518"], ["홈트·다이어트 블로그 글", "홈트·다이어트", "https://blog.naver.com/y1svgh2n/223819545576"], ["홈트·다이어트 블로그 글", "홈트·다이어트", "https://m.blog.naver.com/oarpa8cw/223810311172"], ["리빙 블로그 글", "리빙", "https://blog.naver.com/uhfxb6qe/223879314570"], ["리빙 블로그 글", "리빙", "https://blog.naver.com/53alrdku/223879496699"], ["리빙 블로그 글", "리빙", "https://blog.naver.com/ey6bm3so/223880464588"], ["리빙 블로그 글", "리빙", "https://blog.naver.com/iv0ucq1y/223881796742"], ["리빙 블로그 글", "리빙", "https://blog.naver.com/rwverlyc/223882875364"], ["건기식 블로그 글", "건기식", "https://blog.naver.com/fikg03gd/223879637179"], ["리빙 블로그 글", "리빙", "https://blog.naver.com/xsuz8kd0/223882879244"], ["홈트·다이어트 블로그 글", "홈트·다이어트", "https://blog.naver.com/iv0ucq1y/223882886937"], ["리빙 블로그 글", "리빙", "https://blog.naver.com/rwverlyc/223889415193"], ["생활가전 블로그 글", "생활가전", "https://blog.naver.com/ln836qso/223897848498"], ["생활가전 블로그 글", "생활가전", "https://blog.naver.com/kyp04q4o/223896717064"], ["리빙 블로그 글", "리빙", "https://blog.naver.com/xsuz8kd0/223902405914"]], "press": [["어린이동아", "https://kids.donga.com/news/articleView.html?idxno=166025"], ["국민일보", "https://www.kmib.co.kr/article/view.asp?arcid=0028161131&code=61171811&cp=nv"], ["패션비즈", "https://fashionbiz.co.kr/article/216539"], ["전민일보", "https://www.jeonmin.co.kr/news/articleView.html?idxno=418415"], ["한경매거진", "https://magazine.hankyung.com/business/article/202505229385b"], ["한경매거진", "https://magazine.hankyung.com/business/article/202505229381b"], ["스타데일리뉴스", "https://www.stardailynews.co.kr/news/articleView.html?idxno=488094"], ["매일신문", "https://www.imaeil.com/page/view/2025052211245441422"], ["전민일보", "https://www.jeonmin.co.kr/news/articleView.html?idxno=418270"], ["경향신문", "https://www.khan.co.kr/article/202505221615018"], ["뉴스1", "https://www.news1.kr/industry/general-industry/5790972"], ["한국경제", "https://www.hankyung.com/article/202505217492O"], ["동아일보", "https://www.donga.com/news/Economy/article/all/20250521/131655107/1"], ["스타데일리뉴스", "https://www.stardailynews.co.kr/news/articleView.html?idxno=487953"], ["전민일보", "https://www.jeonmin.co.kr/news/articleView.html?idxno=418237"], ["새전북신문", "http://sjbnews.com/news/news.php?number=850603"], ["스타데일리뉴스", "https://www.stardailynews.co.kr/news/articleView.html?idxno=487935"], ["시선뉴스", "https://www.sisunnews.co.kr/news/articleView.html?idxno=224750"], ["경도신문", "http://www.kdpress.co.kr/news/articleView.html?idxno=137963"], ["IT비즈", "https://www.it-b.co.kr/news/articleView.html?idxno=81872"]]};
+const EXTRA = {"blog": [["[내돈내산] 헝그리볼로 간식 폭식 줄인 3주 사용 후기", "홈트·다이어트", "https://blog.naver.com/l8nhbttc/223850847173"], ["내돈내산 : 샐러드나 오트밀 담기 좋은 헝그리볼 후기", "홈트·다이어트", "https://blog.naver.com/e5sbq24l/223849887318"], ["통잠자고 싶으신분 추천 : 잠비에 리모드 매트리스 내돈내산 실사용 후기", "리빙", "https://blog.naver.com/w486svqa/223832408077"], ["6가지 모드로 변신하는 잠비에 리모드 매트리스 사용 후기 (내돈내산)", "리빙", "https://blog.naver.com/cr987d6z/223829677767"], ["[스피드 턴볼] 키친타월 안 써도 되는 주방 혁명템! 내돈내산 후기", "리빙", "https://blog.naver.com/xsuz8kd0/223829674386"], ["스트롱 제습서버, 집 안 여기저기 써보는 중!", "생활가전", "https://blog.naver.com/lady30792/223821052211"], ["스트롱 제습서버, 그냥 하나씩 놔봤는데 꽤 괜찮아요", "생활가전", "https://blog.naver.com/slow1437/223819531518"], ["다이어트 도시락통 내돈내산 리뷰 (글로리핏 커팅박스)", "홈트·다이어트", "https://blog.naver.com/y1svgh2n/223819545576"], ["글로리핏 커팅박스로 한달 -6kg 감량 후기 : 내돈내산", "홈트·다이어트", "https://m.blog.naver.com/oarpa8cw/223810311172"], ["닿자마자 시원한 미니멀룸 알래스카 쿨링 토퍼_ 내돈내산 찐후기", "리빙", "https://blog.naver.com/uhfxb6qe/223879314570"], ["잠비에 토퍼 리모드 매트리스 (내돈내산) ㅣ 장, 단점", "리빙", "https://blog.naver.com/53alrdku/223879496699"], ["잠비에 리모드 토퍼 매트리스 1달 실사용 후기 (내돈내산!)", "리빙", "https://blog.naver.com/ey6bm3so/223880464588"], ["여름 침구 추천_ 미니멀룸 알래스카 쿨링 토퍼 내돈내산 후기", "리빙", "https://blog.naver.com/iv0ucq1y/223881796742"], ["다 죽어가는 매트리스 환생시키는 잠비에 토퍼 내돈내산 ㅣ리모드 매트리스 리얼 사용 후기", "리빙", "https://blog.naver.com/rwverlyc/223882875364"], ["내 남자의 건강을 위한 전립선영양제로 관리하세요", "건기식", "https://blog.naver.com/fikg03gd/223879637179"], ["미니멀룸 : 여름 필수템 알래스카 쿨링 토퍼 (내돈내산)", "리빙", "https://blog.naver.com/xsuz8kd0/223882879244"], ["남친한테 차이고 -7kg 성공후기. 글로리핏 커팅박스 내돈내산", "홈트·다이어트", "https://blog.naver.com/iv0ucq1y/223882886937"], ["[내돈내산] 미니멀룸 알래스카 쿨링 토퍼 한달 사용 찐후기", "리빙", "https://blog.naver.com/rwverlyc/223889415193"], ["영구 사용 가능한 제습제 추천 : 스트롱 제습서버 v2 내돈내산", "생활가전", "https://blog.naver.com/ln836qso/223897848498"], ["[스트롱 제습서버 V2] (내돈내산)ㅣ습기 완벽 해결", "생활가전", "https://blog.naver.com/kyp04q4o/223896717064"], ["잠비에 토퍼 리모드 매트리스 (내돈내산) 1달 사용 후기", "리빙", "https://blog.naver.com/xsuz8kd0/223902405914"]], "press": [["어린이동아", "https://kids.donga.com/news/articleView.html?idxno=166025"], ["국민일보", "https://www.kmib.co.kr/article/view.asp?arcid=0028161131&code=61171811&cp=nv"], ["패션비즈", "https://fashionbiz.co.kr/article/216539"], ["전민일보", "https://www.jeonmin.co.kr/news/articleView.html?idxno=418415"], ["한경매거진", "https://magazine.hankyung.com/business/article/202505229385b"], ["한경매거진", "https://magazine.hankyung.com/business/article/202505229381b"], ["스타데일리뉴스", "https://www.stardailynews.co.kr/news/articleView.html?idxno=488094"], ["매일신문", "https://www.imaeil.com/page/view/2025052211245441422"], ["전민일보", "https://www.jeonmin.co.kr/news/articleView.html?idxno=418270"], ["경향신문", "https://www.khan.co.kr/article/202505221615018"], ["뉴스1", "https://www.news1.kr/industry/general-industry/5790972"], ["한국경제", "https://www.hankyung.com/article/202505217492O"], ["동아일보", "https://www.donga.com/news/Economy/article/all/20250521/131655107/1"], ["스타데일리뉴스", "https://www.stardailynews.co.kr/news/articleView.html?idxno=487953"], ["전민일보", "https://www.jeonmin.co.kr/news/articleView.html?idxno=418237"], ["새전북신문", "http://sjbnews.com/news/news.php?number=850603"], ["스타데일리뉴스", "https://www.stardailynews.co.kr/news/articleView.html?idxno=487935"], ["시선뉴스", "https://www.sisunnews.co.kr/news/articleView.html?idxno=224750"], ["경도신문", "http://www.kdpress.co.kr/news/articleView.html?idxno=137963"], ["IT비즈", "https://www.it-b.co.kr/news/articleView.html?idxno=81872"]]};
 
 /* 레퍼런스 데이터는 references_data.json. 새 건은 tools/sync_references.py(주 1회)가 덧붙이고, tools/check_links.py(매일)가 확실히 사라진 글만 지운다. */
 Promise.all([
@@ -744,7 +749,7 @@ function rowsOf(tab) {
   return out;
 }
 function badge(r) {
-  return r.core ? `<span class="tb ${TB_CLASS[r.core] || ''}">${esc(r.core)}</span>` : '';
+  return r.core && r.core !== '핫딜형' ? `<span class="tb ${TB_CLASS[r.core] || ''}">${esc(r.core)}</span>` : '';
 }
 
 function ksOf(gi) {
@@ -771,7 +776,7 @@ function renderChips() {
     renderChips();
     render();
   });
-  const ks = state.ind > -1 ? ksOf(state.ind) : null;
+  const ks = state.ind > -1 && state.tab !== 'hotdeal' ? ksOf(state.ind) : null;
   kbar.hidden = !ks;
   if (ks) {
     kbar.innerHTML = '<span class="chiplabel">세부</span>' + Object.keys(ks).map(k =>
@@ -818,8 +823,8 @@ function subLabel(it) {
   if (it.bk < 3) return TYPE_ORDER[it.bk];
   return '그 밖의 유형';
 }
-function subBadge(it) {
-  return it.bk < 3 ? `<span class="tb ${TB_CLASS[TYPE_ORDER[it.bk]]}" aria-hidden="true"></span>` : '';
+function subCls(it) {
+  return it.bk < 3 ? 'k-' + TB_CLASS[TYPE_ORDER[it.bk]] : 'k-x';
 }
 
 /* 대표 베스트 사례: 현재 탭(블로그 제외)에서 조회수 상위 6건(데이터가 늘면 자동으로 바뀐다) */
@@ -836,7 +841,7 @@ function renderBest() {
   const tabLabel = (SECTIONS[t] && SECTIONS[t].short) || {cafe:'카페', hotdeal:'핫딜', thread:'스레드', danggeun:'당근마켓', insta:'인스타', press:'언론 기사'}[t] || t;
   $('#best .best-h b').textContent = `${tabLabel} 대표 베스트`;
   $('#bestGrid').innerHTML = all.slice(0, 6).map((x, i) => {
-    const sub = [x.r.cname, x.g.replace(/^[^\w가-힣]+/, ''), x.r.t].filter(Boolean).join(' · ');
+    const sub = [x.r.cname, x.g.replace(/^[^\w가-힣]+/, ''), x.r.t === '핫딜형' ? '' : x.r.t].filter(Boolean).join(' · ');
     return `<a class="pccard fx-lift" href="${esc(x.r.u || '#')}" title="${esc(x.r.n)}" target="_blank" rel="noopener">
       <span class="pc-top"><span class="bno">BEST ${i + 1}</span><span class="pc-go">원문 보기 ↗</span></span>
       <span class="pc-name" style="margin-top:6px">${esc(x.r.n)}</span>
@@ -1037,7 +1042,7 @@ function render() {
   $('#cards').innerHTML = secs.map(sc => {
     const head = `<div class="msec"><span>${esc(sc.label)}</span><span class="n">${sc.n}건</span></div>`;
     const body = sc.items.map(it => {
-      const sub = sc.showSub && it.bk >= 0 ? `<div class="msub">${subBadge(it)}<span>${subLabel(it)}</span><span class="n">${it.rows.length}건</span></div>` : '';
+      const sub = sc.showSub && it.bk >= 0 ? `<div class="msub ${subCls(it)}"><span>${subLabel(it)}</span><span class="n">${it.rows.length}건</span></div>` : '';
       return sub + it.rows.map(r => {
         const meta = [r.cname, r.k, r.pre].filter(Boolean).join(' · ');
         return `<a class="row" href="${esc(r.u || '#')}" data-h="${esc(hOf(r))}" title="${esc(r.n)}" target="_blank" rel="noopener">
@@ -1072,7 +1077,7 @@ function pcHTML(secs, q) {
   };
   return secs.map(sc => `<section class="pcsec">
     <header class="pcsec-h"><span class="t">${esc(sc.label)}</span><span class="n">${sc.n}건</span></header>
-    ${sc.items.map(it => (sc.showSub && it.bk >= 0 ? `<h3 class="pcsub">${subBadge(it)}<span>${subLabel(it)}</span><span class="n">${it.rows.length}건</span></h3>` : '')
+    ${sc.items.map(it => (sc.showSub && it.bk >= 0 ? `<h3 class="pcsub ${subCls(it)}"><span>${subLabel(it)}</span><span class="n">${it.rows.length}건</span></h3>` : '')
       + `<div class="pcgrid">${it.rows.map(card).join('')}</div>`).join('')}
     ${sc.note ? `<p class="pcmore">${esc(sc.note)}</p>` : ''}
   </section>`).join('');

@@ -508,7 +508,7 @@
     .mobnav a { flex: none; font-size: 11px; font-weight: 600; color: var(--ink-2); border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 10px; white-space: nowrap; letter-spacing: -.02em; text-decoration: none; }
     .mobnav a.on { background: var(--accent); border-color: var(--accent); color: #fff; }
     .mobnav a.k { background: var(--accent-soft); border-color: transparent; color: var(--accent-ink); font-weight: 700; }
-    .hero-links > a[href*=".html"] { display: none; }
+    .hero-links > a[href*=".html"]:not(.newslink) { display: none; }
     .sf-in { grid-template-columns: 1fr 1fr; gap: 14px; }
     .sf-brand { grid-column: 1 / -1; }
   }
@@ -518,6 +518,7 @@
 <link rel="stylesheet" href="./assets/precision.css?v=9">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <style>.hero{background:#0B0B0B}.hero::after{display:none}</style>
+<style>.smp{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;text-decoration:underline;white-space:nowrap;color:inherit;opacity:.75;padding:4px 0}</style>
 </head>
 <body>
 
@@ -544,6 +545,7 @@
       <p class="hero-sub">업종(지면)별 단가 · VAT 별도 · 상시 변동</p>
     </div>
     <div class="hero-links">
+      <a class="tally newslink" href="./references.html?tab=press&client=1" target="_blank" rel="noopener">최신 언론 기사 보기 ↗</a>
       <a class="tally" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener" title="신청 후 24시간 내 맞춤 원고·기획 샘플 1건 무료 · 계약 의무 없음">무료 샘플 받기</a>
       <button class="client-link internal" id="clientLink" type="button">고객용 링크</button>
     </div>
@@ -884,8 +886,17 @@ const STOP_RE = /\s*\(중단\)\s*$/;
 function dispName(n) { return String(n).replace(STOP_RE, ''); }
 function isStopped(n) { return STOP_RE.test(String(n)); }
 function plainName(n) { return isStopped(n) ? dispName(n) + ' (발행 중단)' : String(n); }
+var PRESS_NEWS = {};   // 매체명 → 최신 기사(press_articles.json)
 function setName(el, n) {
   el.textContent = dispName(n);
+  var news = PRESS_NEWS[String(n).replace(/\s/g, '')];
+  if (news && !el.classList.contains('cmp-name')) {
+    var a = document.createElement('a');
+    a.className = 'smp'; a.href = news.u; a.target = '_blank'; a.rel = 'noopener'; a.title = news.n;
+    a.textContent = '기사 샘플 ↗';
+    a.addEventListener('click', function (e) { e.stopPropagation(); });
+    el.appendChild(a);
+  }
   if (isStopped(n)) {
     const b = document.createElement('span');
     b.className = 'stop-badge';
@@ -1429,6 +1440,10 @@ function bind() {
 /* ---------- 시작 ---------- */
 applyView();
 bind();
+fetch('./press_articles.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(d => {
+  ((d && d.rows) || []).forEach(a => { PRESS_NEWS[a.p.replace(/\s/g, '')] = a; });
+  if (STATE.data) { renderCompare(); render(); }
+}).catch(() => {});
 fetch('./press_data.json?t=' + Date.now())
   .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
   .then(applyData)
