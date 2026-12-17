@@ -52,7 +52,7 @@ html body{--accent-soft:#F2EFE9;--shadow:none}
 @media (prefers-color-scheme: dark){html body{--accent-soft:#1D1C1A}}
 
 /* 1) 카드·박스: 14~18px → 6px, 그림자 대신 1px 선 */
-html body :is(.block,.chnl,.controls,.disc,.ex,.exbox,.expop-box,.fb-d,.fb-fb,.fb-form,.fb-result,.gcard,.goal,.indbar,.indrow,.infos,.list,.mc,.mc-money,.mc-variants,.meeting,.mini,.n4c,.note,.dnote,.olist,.olist-foot,.pk,.pk-list,.pk-price,.pk-save,.pkg,.policy,.receipt,.receipt-box,.refbanner,.sheet-diff,.side-cta,.toc-cta,.upg-item,.empty,.qrow,.qtext,.pdf,.colcard,.card,.pccard,.pp8-card,.proof .proof-img,.spcards img,.bc img,.modal,.sheet,.mdl,.pickbar,.fx-ba-sec .fx-ba,#best,#mQ){border-radius:6px!important}
+html body :is(.block,.chnl,.controls,.disc,.ex,.exbox,.expop-box,.fb-d,.fb-fb,.fb-form,.fb-result,.gcard,.goal,.indbar,.indrow,.infos,.list,.mc,.mc-money,.mc-variants,.meeting,.mini,.n4c,.note,.dnote,.olist,.olist-foot,.pk,.pk-list,.pk-price,.pk-save,.pkg,.policy,.receipt,.receipt-box,.refbanner,.sheet-diff,.side-cta,.toc-cta,.upg-item,.empty,.qrow,.qtext,.pdf,.colcard,.card,.pccard,.pp8-card,.proof .proof-img,.spcards img,.bc img,.modal,.sheet,.mdl,.pickbar,.fx-ba-sec .fx-ba,#best){border-radius:6px!important}
 html body :is(.cta,.hero,.fb-toast,.fb-row select,.fb-in input,.fb-in textarea,.fb-fb textarea,.fb-out,.sbox input,.sortsel,.tab,.typebar,.row,.scroll-x,.ig8 a,.indcopy,.qcopy,.qi,.more-btn,.rec-cta,.t3-kv li,.live a,.ch-btns a,.spquick a,.hm-search){border-radius:4px!important}
 
 /* 2) 그림자 제거: 호버 띄우기·블러 그림자·오프셋 그림자 → 선 */
@@ -74,4 +74,4 @@ html body :is(.note,.dnote,.fb-d[open]>summary,.card.picked,.card.selected,.row.
 html body :is(.note,.dnote){background:var(--paper-2,#F2EFE9)!important;border:1px solid var(--line,#E0DCD4)!important;border-left:3px solid var(--ink,#101010)!important}
 html body :is(.w-form,.rec-panel,.w-file,.ig8d){border-radius:6px!important}
 html body :is(.w-form input,.w-form textarea,.w-form select){border-radius:4px!important}
-html body :is(#mQ,#pkQ,#dgQ,.pk input,.fb-in input,.w-f input,.w-f textarea){border-radius:4px!important}
+html body :is(#pkQ,#dgQ,.pk input,.fb-in input,.w-f input,.w-f textarea){border-radius:4px!important}
