@@ -551,7 +551,7 @@
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <style>.hero{background:#0B0B0B}.hero::after{display:none}</style>
 <link rel="stylesheet" href="./assets/unify.css?v=7">
-<script src="./assets/guidepick.js?v=1"></script>
+<script src="./assets/guidepick.js?v=2"></script>
 <script src="./assets/unify.js?v=1" defer></script>
 </head>
 <body>
@@ -1457,7 +1457,7 @@ function gpInit() {
   if (gpReady || !window.GP) return;
   gpReady = true;
   GP.init({
-    key: 'sp_guide_hotdeal_v1', product: 'hotdeal', from: 'hotdeal', noun: '채널', other: '#qbar',
+    key: 'sp_guide_hotdeal_v1', product: 'hotdeal', from: 'hotdeal', noun: '채널', other: '#qbar', showTotal: true, bannerAnchor: '.tools',
     item: k => {
       const r = findRow(k); if (!r) return null;
       return { k: k, n: r.name, b: r.board || '', p: r.price, t: SECTION_TITLE[r.tab] };

@@ -17,8 +17,12 @@
     '#selBar .gp-clear{border:1px solid var(--line,#ddd);background:transparent;color:var(--ink-2,#555);border-radius:8px;min-height:36px;padding:0 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}' +
     '#selBar .gp-go{border:0;background:var(--accent,#1E4FD8);color:#fff;border-radius:10px;min-height:44px;padding:0 18px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;flex:0 0 auto}' +
     '@media (max-width:640px){#selBar .gp-go{flex:1 1 100%}}' +
+    '#selBar .gp-tot{font-size:13px;color:var(--ink-2,#555);white-space:nowrap}#selBar .gp-tot b{color:var(--ink,#111);font-weight:800}' +
     'body:has(#selBar:not([hidden])) .spquick,body:has(#selBar:not([hidden])) .sptop{display:none!important}';
 
+  var BCSS = '#gpBanner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0;padding:10px 14px;border:1px solid var(--accent,#1E4FD8);background:var(--paper-2,#F2EFE9);border-radius:10px;font-size:13.5px;color:var(--ink,#111)}' +
+    '#gpBanner b{font-weight:800}' +
+    '#gpBanner a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;background:var(--accent,#1E4FD8);color:#fff;font-weight:800;font-size:13.5px;text-decoration:none}';
   function readRaw(key) {
     var raw = null;
     try { raw = sessionStorage.getItem(key); } catch (e) {}
@@ -61,16 +65,48 @@
     document.getElementById('gpN').textContent = n;
     var names = Array.from(sel.values()).map(function (x) { return x.n; });
     document.getElementById('gpNames').textContent = names.length > 3 ? names.slice(0, 3).join(' · ') + ' 외 ' + (names.length - 3) + '곳' : names.join(' · ');
+    var tot = document.getElementById('gpTot');
+    if (tot) {
+      var sum = 0; sel.forEach(function (x) { sum += Number(x.p) || 0; });
+      tot.innerHTML = n && sum ? '예상 합계 <b>' + sum.toLocaleString('ko-KR') + '원</b>' : '';
+    }
+    bannerUpdate();
     Array.prototype.forEach.call(document.querySelectorAll('input.gp-chk'), function (c) { c.checked = sel.has(c.getAttribute('data-gp')); });
     place();
   }
 
+  var FROM_GUIDE = new URLSearchParams(location.search).get('from') === 'guide';
+  var ban = null, banCfg = null;
+  /* 상단 복귀 배너: ?from=guide 로 들어오면 하단 선택 바가 숨겨져도 가이드로 돌아갈 수 있다 */
+  function banner(o) {
+    if (!FROM_GUIDE || ban) return;
+    banCfg = o;
+    var q = new URLSearchParams(location.search);
+    var cl = q.get('client') === '1' ? '&client=1' : '';
+    var prod = o.product + (o.backSuffix ? o.backSuffix() : '');
+    ban = document.createElement('div'); ban.id = 'gpBanner'; ban.setAttribute('role', 'status');
+    ban.innerHTML = '<span>작성 중인 가이드와 연결됨 · 현재 <b id="gpBanN">0</b>곳 선택</span>' +
+      '<a href="./guide.html?product=' + encodeURIComponent(prod) + cl + '&from=' + encodeURIComponent(o.from) + '" id="gpBack">← 가이드로 돌아가기</a>';
+    var a = document.querySelector(o.anchor);
+    if (a && o.where === 'after') a.insertAdjacentElement('afterend', ban);
+    else if (a) a.parentNode.insertBefore(ban, a);
+    else document.body.insertBefore(ban, document.body.firstChild);
+    var st = document.createElement('style'); st.textContent = BCSS; document.head.appendChild(st);
+    document.getElementById('gpBack').addEventListener('click', function () { if (o.save) o.save(); });
+    bannerUpdate();
+  }
+  function bannerUpdate() {
+    var el = document.getElementById('gpBanN');
+    if (el && banCfg) el.textContent = banCfg.getN();
+  }
+
   var GP = {
+    banner: banner, bannerUpdate: bannerUpdate, fromGuide: FROM_GUIDE,
     init: function (c) {
       cfg = c;
       var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
       bar = document.createElement('div'); bar.id = 'selBar'; bar.hidden = true;
-      bar.innerHTML = '<div class="gp-in"><div class="gp-sum"><div class="gp-top"><b>선택한 ' + esc(cfg.noun) + ' <span id="gpN">0</span>곳</b>' +
+      bar.innerHTML = '<div class="gp-in"><div class="gp-sum"><div class="gp-top"><b>선택한 ' + esc(cfg.noun) + ' <span id="gpN">0</span>곳</b>' + (cfg.showTotal ? '<span class="gp-tot" id="gpTot"></span>' : '') +
         '<button type="button" class="gp-clear" id="selClear">선택 비우기</button></div><div class="gp-names" id="gpNames"></div></div>' +
         '<button type="button" class="gp-go" id="selGuide">선택한 ' + esc(cfg.noun) + '로 가이드 작성</button></div>';
       document.body.appendChild(bar);
@@ -84,17 +120,19 @@
         if (c.checked) { var it = cfg.item(k); if (!it) { c.checked = false; return; } it.k = k; sel.set(k, it); }
         else sel.delete(k);
         paint();
+        if (FROM_GUIDE) save();
       });
       document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.gp-wrap')) e.stopPropagation(); }, true);
-      document.getElementById('selClear').onclick = function () { sel.clear(); paint(); };
+      document.getElementById('selClear').onclick = function () { sel.clear(); paint(); if (FROM_GUIDE) save(); };
       document.getElementById('selGuide').onclick = function () {
         if (!sel.size) { toast('가이드에 넣을 ' + cfg.noun + '을 먼저 체크해 주세요'); return; }
         save();
         var cl = new URLSearchParams(location.search).get('client') === '1' ? '&client=1' : '';
         location.href = './guide.html?product=' + cfg.product + cl + '&from=' + cfg.from;
       };
+      banner({ product: cfg.product, from: cfg.from, anchor: cfg.bannerAnchor, where: cfg.bannerWhere, getN: function () { return sel.size; }, save: save });
       /* guide.html 에서 돌아온 경우: 저장된 선택을 그대로 복원 (guide 에서 × 로 지운 것은 이미 저장소에서 빠져 있다) */
-      if (new URLSearchParams(location.search).get('from') === 'guide') {
+      if (FROM_GUIDE) {
         var list = readRaw(cfg.key) || [];
         list.forEach(function (x) { if (x && x.n) { var k = (cfg.resolve ? cfg.resolve(x) : null) || x.k || x.n; x.k = k; sel.set(k, x); } });
       }

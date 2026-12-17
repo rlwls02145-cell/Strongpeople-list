@@ -1109,7 +1109,16 @@ const SEL = { rows: [], cnt: {}, q: { std: 0, dlx: 0, prm: 0, royal: 0 }, night:
     if (o && GRADES.indexOf(o.last) >= 0) SEL.last = o.last;
   } catch (e) {}
 })();
-function saveSel() { try { localStorage.setItem(SEL_KEY, JSON.stringify(SEL)); } catch (e) {} }
+function saveSel() { try { localStorage.setItem(SEL_KEY, JSON.stringify(SEL)); } catch (e) {} syncGuideCafes(); }
+/* ?from=guide 로 들어온 동안만: 체크·해제·선택 비우기를 즉시 sp_guide_cafes_v1 에 맞춘다(브라우저 뒤로 가기 보호).
+   일반 견적 탐색 중에는 기존 가이드 작성본을 덮어쓰지 않는다. 복원이 끝난 뒤(GUIDE_RESTORED)부터만 쓴다 */
+function syncGuideCafes() {
+  if (!GUIDE_RESTORED || !D.data || new URLSearchParams(location.search).get('from') !== 'guide') return;
+  const list = SEL.rows.map(i => D.data.cafes[i]).filter(Boolean).map(c => ({ n: c[0], u: c[1] || '' }));
+  const payload = JSON.stringify({ t: Date.now(), list });
+  try { sessionStorage.setItem('sp_guide_cafes_v1', payload); } catch (e) {}
+  try { localStorage.setItem('sp_guide_cafes_v1', payload); } catch (e) {}
+}
 
 function won(n) { return '₩' + Number(n).toLocaleString('ko-KR'); }
 function compact(n) {
@@ -1161,6 +1170,8 @@ function applyData(d, rec) {
   Object.keys(SEL.cnt).forEach(k => { if (SEL.rows.indexOf(Number(k)) < 0) delete SEL.cnt[k]; });
   if (SEL.rows.length) { if (cafeSum() > CAP_T) fitCafesToCap(); syncFromCafes(); saveSel(); }
   restoreFromGuide(d);
+  if (window.GP) GP.banner({ product: 'cafe', from: 'cafe', anchor: '.toptools', where: 'after', getN: () => SEL.rows.length,
+    backSuffix: () => new URLSearchParams(location.search).get('gp') === 'cafe-sns' ? '-sns' : '', save: syncGuideCafes });
   applyStartTab();
   buildCatTabs();
   buildSelects();
@@ -1655,6 +1666,7 @@ function renderSel() {
   document.body.classList.toggle('has-sel', show);
   bar.hidden = !show;
   document.getElementById('selCount').textContent = n;
+  if (window.GP) GP.bannerUpdate();
   syncQInputs();
   document.getElementById('selNight').checked = SEL.night;
   renderSelItems();
@@ -1943,6 +1955,7 @@ document.getElementById('csvBtn').addEventListener('click', function () {
 </script>
 <script src="./assets/cta.js?v=13" defer></script>
 <script src="./assets/precision.js?v=14" defer></script>
+<script src="./assets/guidepick.js?v=2"></script>
 <script src="./assets/grades.js"></script>
 <script>[].forEach.call(document.querySelectorAll('[data-gsample]'),function(b){b.innerHTML=gradeSampleHTML(b.dataset.gsample);});</script>
 </body>
