@@ -201,6 +201,13 @@
   .fb-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
   .fb-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13.5px;font-weight:650;letter-spacing:-.02em;cursor:pointer;text-align:center}
   .fb-btn:hover{border-color:var(--accent);color:var(--accent-ink)}
+  .g-pick{margin-top:8px}
+  .g-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .g-chip{display:inline-flex;align-items:center;gap:2px;max-width:100%;min-height:36px;padding:0 4px 0 12px;border:1px solid var(--line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:13px;font-weight:650}
+  .g-chip span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .g-chip button{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--ink-2,#555);font-size:18px;line-height:1;cursor:pointer}
+  .g-chip button:hover{color:var(--accent-ink)}
+  .g-pick .fb-btn{min-height:40px;font-size:12.5px;padding:0 14px}
   .fb-btn.p{background:var(--accent);border-color:var(--accent);color:#fff}
   .fb-btn.p:hover{background:var(--accent-ink);color:#fff}
   .ex-fill{padding:12px 0 2px}
@@ -407,26 +414,34 @@ html:not([data-item="all"]) body{padding-bottom:74px}
     <section class="sec" id="gChan" data-for="cafe cafe-sns">
       <h2>희망 카페 불러오기</h2>
       <div class="block">
-        <p class="desc">cafe.html에서 카페를 체크하고 [선택한 카페로 가이드 작성]을 누르면 위 ‘희망 카페’ 칸에 바로 채워집니다.</p>
+        <p class="desc">cafe.html에서 카페를 체크하고 [선택한 카페로 가이드 작성]을 누르면 위 ‘희망 카페’ 칸에 채워집니다. 이미 고른 카페는 [리스트에서 추가·수정]으로 다시 열어 더하거나 뺄 수 있고, 작성 중인 내용은 그대로 남습니다.</p>
         <p class="g-saved" id="gSaved" hidden></p>
         <div class="g-acts">
-          <a class="fb-btn p" href="./cafe.html">카페 리스트에서 고르기</a>
-          <button type="button" class="fb-btn" id="gLoad" hidden>고른 카페 불러오기</button>
+          <a class="fb-btn p g-edit" href="./cafe.html?from=guide">리스트에서 추가·수정</a>
+          <button type="button" class="fb-btn g-load" id="gLoad" hidden>고른 카페 불러오기</button>
         </div>
       </div>
     </section>
     <section class="sec" id="gChanHot" data-for="hotdeal">
-      <h2>희망 매체 확인</h2>
+      <h2>희망 매체 불러오기</h2>
       <div class="block">
-        <p class="desc">채널별 단가와 게시판은 핫딜·커뮤니티 표에서 확인한 뒤 위 ‘희망 매체’ 칸에 적습니다.</p>
-        <div class="g-acts"><a class="fb-btn p" href="./index.html">핫딜 채널 리스트 보기</a></div>
+        <p class="desc">index.html 핫딜·커뮤니티 표에서 채널을 체크하고 [선택한 채널로 가이드 작성]을 누르면 위 ‘희망 매체’ 칸에 채워집니다. 이미 고른 채널은 [리스트에서 추가·수정]으로 다시 열어 더하거나 뺄 수 있고, 작성 중인 내용은 그대로 남습니다.</p>
+        <p class="g-saved" hidden></p>
+        <div class="g-acts">
+          <a class="fb-btn p g-edit" href="./index.html?from=guide">리스트에서 추가·수정</a>
+          <button type="button" class="fb-btn g-load" hidden>고른 채널 불러오기</button>
+        </div>
       </div>
     </section>
     <section class="sec" id="gChanPress" data-for="press">
-      <h2>희망 매체 확인</h2>
+      <h2>희망 매체 불러오기</h2>
       <div class="block">
-        <p class="desc">업종별 매체와 단가는 언론사 표에서 확인한 뒤 위 ‘희망 매체’ 칸에 적습니다.</p>
-        <div class="g-acts"><a class="fb-btn p" href="./press.html">언론사 매체 리스트 보기</a></div>
+        <p class="desc">press.html 언론사 표에서 매체를 체크하고 [선택한 매체로 가이드 작성]을 누르면 위 ‘희망 매체’ 칸에 채워집니다. 이미 고른 매체는 [리스트에서 추가·수정]으로 다시 열어 더하거나 뺄 수 있고, 작성 중인 내용은 그대로 남습니다.</p>
+        <p class="g-saved" hidden></p>
+        <div class="g-acts">
+          <a class="fb-btn p g-edit" href="./press.html?from=guide">리스트에서 추가·수정</a>
+          <button type="button" class="fb-btn g-load" hidden>고른 매체 불러오기</button>
+        </div>
       </div>
     </section>
     <section class="sec" id="danggeun" data-for="danggeun">
@@ -1174,6 +1189,10 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   var form=$('#wForm');
   if(!form)return;
   var type=ITEM,store={};
+  /* 입력 중인 값은 탭을 닫을 때까지 sessionStorage 에 둔다: 리스트 페이지로 갔다 와도 칸·체크 상태가 남는다 */
+  var FKEY='sp_guide_form_v1',meta={loaded:{}};
+  try{var fo=JSON.parse(sessionStorage.getItem(FKEY)||'null');if(fo&&fo.store&&typeof fo.store==='object'){store=fo.store;meta.loaded=fo.loaded||{};}}catch(e){}
+  function persist(){try{sessionStorage.setItem(FKEY,JSON.stringify({store:store,loaded:meta.loaded,t:Date.now()}));}catch(e){}}
   var h1=$('#gH1');if(h1)h1.textContent=F[type].label+' 가이드';
   document.title=F[type].label+' 가이드 | (주)강한사람들';
 
@@ -1229,7 +1248,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     var ref=$('#wRef');if(ref)ref.setAttribute('href','./references.html?tab='+REFTAB[type]+(CLIENT?'&client=1':''));
     lockClinic();
     update();
-    cafeUi();
+    chanUi();
   }
 
   function lockClinic(){
@@ -1287,10 +1306,12 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     $('#gFill').style.width=(p[0]/p[1]*100)+'%';
     F[type].req.forEach(function(f){var el=$('.w-f[data-f="'+f.id+'"]',form);if(el)el.classList.toggle('done',filled(f));});
     $('#wOut').value=compose();
+    persist();
   }
   form.addEventListener('input',function(e){
     var k=e.target.getAttribute('data-k');if(!k)return;
     set(k,e.target.type==='checkbox'?(e.target.checked?'1':''):e.target.value);
+    if(CFG&&k===CFG.fid)reconcile();
     update();
   });
   form.addEventListener('change',function(e){
@@ -1299,7 +1320,12 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     var k=e.target.getAttribute('data-k');if(!k)return;
     set(k,e.target.type==='checkbox'?(e.target.checked?'1':''):e.target.value);
     if(k==='clinic')lockClinic();
+    if(CFG&&k===CFG.fid)reconcile();
     update();
+  });
+  form.addEventListener('click',function(e){
+    var x=e.target.closest&&e.target.closest('.g-x');if(!x)return;
+    removeItem(x.getAttribute('data-id'));
   });
   /* 추가금 설명 토글 */
   form.addEventListener('click',function(e){
@@ -1328,7 +1354,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('[data-fill]');if(!b||type!=='cafe')return;
     var d;try{d=JSON.parse(b.getAttribute('data-fill'));}catch(x){return;}
-    var cur=store.cafe||{},keep=function(k){return k==='risk'||k==='riskauto'||k==='clinic'||k.indexOf('fee_')===0;};
+    var cur=store.cafe||{},keep=function(k){return k==='risk'||k==='riskauto'||k==='clinic'||k==='cafes'||k.indexOf('fee_')===0;};
     var has=Object.keys(cur).some(function(k){return !keep(k)&&String(cur[k]).trim()!=='';});
     if(has&&!window.confirm('작성 칸에 적어 둔 내용이 있습니다. 이 예시로 바꿀까요?\n(고위험 업종·병의원 체크와 추가금 입력은 그대로 유지됩니다.)'))return;
     var nx={};Object.keys(d).forEach(function(k){nx[k]=d[k];});
@@ -1338,37 +1364,100 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     toast('○○ 부분을 실제 브랜드명으로 바꿔 주세요.');
   });
 
-  /* ---------- 채널 리스트 연동: cafe.html [선택한 카페로 가이드 작성] ---------- */
-  var CKEY='sp_guide_cafes_v1';
-  function savedCafes(){
+  /* ---------- 채널 리스트 연동: cafe.html · index.html · press.html ↔ 희망 카페/매체 칸 ---------- */
+  var CH={
+    cafe:{key:'sp_guide_cafes_v1',fid:'cafes',page:'cafe.html',from:'cafe',sep:'\n',noun:'카페',
+      line:function(x){return x.u?x.n+' ('+x.u+')':x.n;},id:function(x){return x.u||x.n;},label:function(x){return x.n;}},
+    hotdeal:{key:'sp_guide_hotdeal_v1',fid:'media',page:'index.html',from:'hotdeal',sep:' / ',noun:'채널',
+      line:function(x){var m=[x.t,x.b,x.p?won(Number(x.p)):''].filter(Boolean).join(' · ');return m?x.n+' ('+m+')':x.n;},
+      id:function(x){return x.k||x.n;},label:function(x){return x.n+(x.b?' · '+x.b:'');}},
+    press:{key:'sp_guide_press_v1',fid:'media',page:'press.html',from:'press',sep:' / ',noun:'매체',
+      line:function(x){return x.n;},id:function(x){return x.k||x.n;},label:function(x){return x.n;}}
+  };
+  CH['cafe-sns']=CH.cafe;
+  var CFG=CH[type];
+  function readList(){
     var raw=null;
-    try{raw=sessionStorage.getItem(CKEY);}catch(e){}
-    if(!raw){try{raw=localStorage.getItem(CKEY);}catch(e){}}
+    try{raw=sessionStorage.getItem(CFG.key);}catch(e){}
+    if(!raw){try{raw=localStorage.getItem(CFG.key);}catch(e){}}
     if(!raw)return null;
-    try{var o=JSON.parse(raw);if(o&&Array.isArray(o.list)&&o.list.length&&(Date.now()-(o.t||0))<7*864e5)return o.list;}catch(e){}
+    try{var o=JSON.parse(raw);if(o&&Array.isArray(o.list)&&(Date.now()-(o.t||0))<7*864e5)return o.list.filter(function(x){return x&&x.n;});}catch(e){}
     return null;
   }
-  function cafeUi(){
-    var s=$('#gSaved'),b=$('#gLoad');if(!s||!b)return;
-    var l=savedCafes();
-    s.hidden=!l;b.hidden=!l;
-    if(l){s.textContent='cafe.html에서 고른 카페 '+l.length+'곳이 저장되어 있습니다.';b.textContent='고른 카페 '+l.length+'곳 불러오기';}
+  function writeList(l){
+    var p=JSON.stringify({t:Date.now(),list:l});
+    try{sessionStorage.setItem(CFG.key,p);}catch(e){}
+    try{localStorage.setItem(CFG.key,p);}catch(e){}
   }
-  function loadCafes(auto){
-    var l=savedCafes();
-    if(!l){toast('불러올 카페가 없습니다. cafe.html에서 먼저 고르세요.');return;}
-    var cur=String(val('cafes')).split('\n').map(function(x){return x.trim();}).filter(Boolean),added=0;
-    l.forEach(function(c){var line=c.u?c.n+' ('+c.u+')':c.n;if(cur.indexOf(line)<0){cur.push(line);added++;}});
-    set('cafes',cur.join('\n'));
-    var el=$('[data-k="cafes"]',form);if(el)el.value=val('cafes');
-    update();
-    toast('희망 카페 칸에 '+l.length+'곳을 채웠습니다.');
-    if(auto){var w=$('.w-f[data-f="cafes"]',form);if(w)w.scrollIntoView({block:'center'});}
+  function splitTxt(v){return String(v).split(CFG.sep).map(function(x){return x.trim();}).filter(Boolean);}
+  function loadedLines(){return meta.loaded[type]||[];}
+  function setText(lines){
+    set(CFG.fid,lines.join(CFG.sep));
+    var el=$('[data-k="'+CFG.fid+'"]',form);if(el)el.value=val(CFG.fid);
   }
-  var gl=$('#gLoad');if(gl)gl.addEventListener('click',function(){loadCafes(false);});
+  function chanUi(){
+    if(!CFG)return;
+    var l=readList()||[];
+    var s=$('.g-saved'),b=$('.g-load'),e=$('.g-edit'),href=cl(CFG.page+'?from=guide'+(type==='cafe-sns'?'&gp=cafe-sns':''));
+    if(s){s.hidden=!l.length;s.textContent='리스트에서 고른 '+CFG.noun+' '+l.length+'곳이 저장되어 있습니다.';}
+    if(b){b.hidden=!l.length;b.textContent='고른 '+CFG.noun+' '+l.length+'곳 불러오기';}
+    if(e)e.setAttribute('href',href);
+    var w=$('.w-f[data-f="'+CFG.fid+'"]',form);if(!w)return;
+    var box=$('.g-pick',w);
+    if(!box){box=document.createElement('div');box.className='g-pick';w.appendChild(box);}
+    box.innerHTML=(l.length?'<div class="g-chips" role="list">'+l.map(function(x){
+      var lb=CFG.label(x);
+      return '<span class="g-chip" role="listitem"><span>'+esc(lb)+'</span><button type="button" class="g-x" data-id="'+esc(CFG.id(x))+'" aria-label="'+esc(lb)+' 삭제">×</button></span>';}).join('')+'</div>':'')
+      +'<a class="fb-btn g-edit-in" href="'+esc(href)+'">리스트에서 추가·수정</a>';
+  }
+  /* 리스트의 선택을 칸에 반영: 이번 목록에서 빠진 옛 자동 줄은 지우고 새 줄만 더한다(손으로 적은 줄은 그대로) */
+  function syncFromList(auto){
+    var l=readList();
+    if(!l||!l.length){if(!auto)toast('불러올 '+CFG.noun+'이 없습니다. 리스트에서 먼저 고르세요.');if(auto&&l){syncEmpty();}return;}
+    var want=l.map(CFG.line),old=loadedLines();
+    var cur=splitTxt(val(CFG.fid)).filter(function(x){return old.indexOf(x)<0||want.indexOf(x)>-1;});
+    want.forEach(function(x){if(cur.indexOf(x)<0)cur.push(x);});
+    meta.loaded[type]=want;setText(cur);chanUi();update();
+    toast(CFG.noun+' '+l.length+'곳을 ‘'+(type==='hotdeal'||type==='press'?'희망 매체':'희망 카페')+'’ 칸에 채웠습니다.');
+    if(auto){var w=$('.w-f[data-f="'+CFG.fid+'"]',form);if(w)w.scrollIntoView({block:'center'});}
+  }
+  function syncEmpty(){
+    var old=loadedLines();
+    setText(splitTxt(val(CFG.fid)).filter(function(x){return old.indexOf(x)<0;}));
+    meta.loaded[type]=[];chanUi();update();
+  }
+  function removeItem(id){
+    var l=readList()||[],it=l.filter(function(x){return CFG.id(x)===id;})[0];
+    if(!it)return;
+    var ln=CFG.line(it);
+    writeList(l.filter(function(x){return CFG.id(x)!==id;}));
+    meta.loaded[type]=loadedLines().filter(function(x){return x!==ln;});
+    setText(splitTxt(val(CFG.fid)).filter(function(x){return x!==ln;}));
+    chanUi();update();
+    toast(CFG.label(it)+' 1곳을 뺐습니다.');
+  }
+  /* 칸에서 자동으로 들어온 줄을 손으로 지우면 저장소 목록에서도 뺀다 */
+  function reconcile(){
+    var l=readList();if(!l||!l.length)return;
+    var cur=splitTxt(val(CFG.fid)),old=loadedLines();
+    var gone=l.filter(function(x){var ln=CFG.line(x);return old.indexOf(ln)>-1&&cur.indexOf(ln)<0;});
+    if(!gone.length)return;
+    var gl=gone.map(CFG.line);
+    writeList(l.filter(function(x){return gl.indexOf(CFG.line(x))<0;}));
+    meta.loaded[type]=old.filter(function(x){return gl.indexOf(x)<0;});
+    chanUi();
+  }
+  var gl=$('.g-load');if(gl)gl.addEventListener('click',function(){syncFromList(false);});
 
   render();
-  if((type==='cafe'||type==='cafe-sns')&&new URLSearchParams(location.search).get('from')==='cafe'&&savedCafes())loadCafes(true);
+  if(CFG){
+    var sp=new URLSearchParams(location.search);
+    if(sp.get('from')===CFG.from){
+      syncFromList(true);
+      sp.delete('from');
+      try{history.replaceState(null,'',location.pathname+(sp.toString()?'?'+sp.toString():'')+location.hash);}catch(e){}
+    }
+  }
   /* 옛 앵커: 원고 예시·보고 양식·당근 지역만 해당 자리로 이동 (그 밖의 앵커는 맨 위에서 시작) */
   var hh='';try{hh=decodeURIComponent(location.hash.slice(1));}catch(e){}
   if(hh==='copy'||hh==='report'||hh==='danggeun'){var tg=document.getElementById(hh);if(tg)window.addEventListener('load',function(){setTimeout(function(){tg.scrollIntoView({block:'start'});},60);});}

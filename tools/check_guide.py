@@ -161,6 +161,21 @@ def main():
             errs.append(f"[cafe 연동] cafe.html 에 '{w}' 없음")
     if "sp_guide_cafes_v1" not in text:
         errs.append("[cafe 연동] guide.html 에 sp_guide_cafes_v1 읽기 없음")
+    # 양방향 이어달리기: 리스트 3종(from=guide 복원·체크박스·선택 바) + guide 칩·폼 유지
+    if "from') !== 'guide'" not in cafe:
+        errs.append("[양방향] cafe.html 에 ?from=guide 복원 없음")
+    gp = (ROOT / "assets" / "guidepick.js").read_text(encoding="utf-8")
+    for w in ("selBar", "selGuide", "from') === 'guide'", "gp-chk"):
+        if w not in gp:
+            errs.append(f"[양방향] assets/guidepick.js 에 '{w}' 없음")
+    for page, key, prod in (("index.html", "sp_guide_hotdeal_v1", "hotdeal"), ("press.html", "sp_guide_press_v1", "press")):
+        t = (ROOT / page).read_text(encoding="utf-8")
+        for w in ("guidepick.js", key, f"product: '{prod}'", "GP.chk"):
+            if w not in t:
+                errs.append(f"[양방향] {page} 에 '{w}' 없음")
+    for w in ("sp_guide_form_v1", "sp_guide_hotdeal_v1", "sp_guide_press_v1", "from=guide", "g-x", "리스트에서 추가·수정"):
+        if w not in text:
+            errs.append(f"[양방향] guide.html 에 '{w}' 없음")
     hero = re.search(r'<div class="hero">(.*?)<div class="toptools">', cafe, re.S)
     if not hero or re.search(r"공식 단가표|고객용(?! 링크)|처음부터|기준|hero-sub|brand-tag", hero.group(1)):
         errs.append("[cafe 히어로] 부제·태그·기준일 문구가 남아 있음")

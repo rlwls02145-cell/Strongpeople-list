@@ -17,3 +17,4 @@
 - 2026-12-17 전 페이지 폭 1320·메뉴 위치 통일·Wanted Sans 단일·밝은 헤더(assets/unify.css), 매체 116곳/264지면 기준(2026-12-17 정정, 시트 연동 동적 표기), 카페 수는 cafe_data.json 자동 연동(assets/unify.js). 공정위 문구 미표기 +20,000원/건 옵션은 가능(위 추가금 확정 줄 기준).
 - 2026-12-17 (정정, 대표 지시): 언론 매체 수는 114곳/260지면이 아니라 press_data.json 기준 116곳/264지면(동적 표기). 위 "114곳/260지면 기준" 줄은 폐기. products·CLAUDE.md·README 반영, 레퍼런스 초기 숫자 555/410/48 일치, proposal-in 재빌드 재개(위 "더 손대지 않음" 폐기).
 - 2026-12-17 방침: 인바운드 4종(proposal-in-1~4.html)은 삭제하지 않고 유지하되, 일반 웹 수정 시 함께 재빌드·수정하는 대상에서 제외(매체 수 등 일반 수정에 따라가지 않음).
+- 2026-12-17 (대표 지시): cafe·index(핫딜)·press ↔ guide 양방향 선택·추가·삭제 연동(`assets/guidepick.js`, `sp_guide_hotdeal_v1`·`sp_guide_press_v1`), guide 폼 값 sessionStorage 유지, 칸 아래 칩 ×·`리스트에서 추가·수정`. proposal-in 은 제외.

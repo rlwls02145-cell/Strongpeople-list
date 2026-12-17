@@ -1119,6 +1119,33 @@ function compact(n) {
 }
 function esc(t) { return String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
+/* guide.html 에서 [리스트에서 추가·수정]으로 돌아온 경우(?from=guide): sp_guide_cafes_v1 의 목록(guide 에서 × 로 지운 것 반영)을 선택 상태로 그대로 복원 */
+let GUIDE_RESTORED = false;
+function restoreFromGuide(d) {
+  if (GUIDE_RESTORED || new URLSearchParams(location.search).get('from') !== 'guide') return;
+  GUIDE_RESTORED = true;
+  let raw = null;
+  try { raw = sessionStorage.getItem('sp_guide_cafes_v1'); } catch (e) {}
+  if (!raw) { try { raw = localStorage.getItem('sp_guide_cafes_v1'); } catch (e) {} }
+  let list = null;
+  try { const o = JSON.parse(raw); if (o && Array.isArray(o.list) && (Date.now() - (o.t || 0)) < 7 * 864e5) list = o.list; } catch (e) {}
+  if (!list) return;
+  const want = [];
+  list.forEach(x => {
+    if (!x || !x.n) return;
+    let i = d.cafes.findIndex(c => c[1] === (x.u || '') && c[0] === x.n);
+    if (i < 0 && x.u) i = d.cafes.findIndex(c => c[1] === x.u);
+    if (i < 0) i = d.cafes.findIndex(c => c[0] === x.n);
+    if (i >= 0 && want.indexOf(i) < 0) want.push(i);
+  });
+  const oldCnt = SEL.cnt;
+  SEL.rows = want;
+  SEL.cnt = {};
+  want.forEach(i => { SEL.cnt[i] = oldCnt[i] === undefined ? 1 : oldCnt[i]; });
+  if (SEL.rows.length) { if (cafeSum() > CAP_T) fitCafesToCap(); syncFromCafes(); }
+  saveSel();
+}
+
 /* ---------- 초기 ---------- */
 function applyData(d, rec) {
   D.data = d;
@@ -1133,6 +1160,7 @@ function applyData(d, rec) {
   SEL.rows = SEL.rows.filter(i => i < d.cafes.length);
   Object.keys(SEL.cnt).forEach(k => { if (SEL.rows.indexOf(Number(k)) < 0) delete SEL.cnt[k]; });
   if (SEL.rows.length) { if (cafeSum() > CAP_T) fitCafesToCap(); syncFromCafes(); saveSel(); }
+  restoreFromGuide(d);
   applyStartTab();
   buildCatTabs();
   buildSelects();
@@ -1833,7 +1861,8 @@ function bind() {
     try { sessionStorage.setItem('sp_guide_cafes_v1', payload); } catch (e) {}
     try { localStorage.setItem('sp_guide_cafes_v1', payload); } catch (e) {}
     const cl = new URLSearchParams(location.search).get('client') === '1' ? '&client=1' : '';
-    location.href = './guide.html?product=cafe' + cl + '&from=cafe';
+    const back = new URLSearchParams(location.search).get('gp') === 'cafe-sns' ? '-sns' : '';   /* SNS확장형에서 왔으면 그 가이드로 되돌린다 */
+    location.href = './guide.html?product=cafe' + back + cl + '&from=cafe';
   };
   document.getElementById('selCart').onclick = () => {
     const q = calcQuote();

@@ -295,6 +295,11 @@
 - 언론: `tools/sync_press.py`가 `press_sheet.json`(업종별 매체 구성)·`press_articles.json`(열리는 기사만)을 만든다. **시트의 금액·충전·사용·잔여액·거래처명은 저장소에 넣지 않는다**(CSV 금액은 `press_data.json` 공개가). 시트 ID는 `PRESS_SHEET_ID` 환경변수(Actions Secret)로만.
 - `products.html`은 4개 섹션을 가로 탭으로 전환한다(분류 드롭다운 규칙의 예외).
 
+## 리스트 ↔ guide 양방향 선택 (2026-12-17 대표 지시)
+- `cafe.html`(`sp_guide_cafes_v1`) · `index.html`(`sp_guide_hotdeal_v1`) · `press.html`(`sp_guide_press_v1`)에서 체크 → 하단 선택 바 `[선택한 … 로 가이드 작성]` → `guide.html?product=…&from=…`(`client=1` 유지)로 `희망 카페`·`희망 매체` 칸 자동 채움. 저장 형식 `{t, list}`(7일), index·press 공통 로직은 `assets/guidepick.js`(`window.GP`).
+- guide 칸 바로 아래 칩 `이름 ×`(1곳 삭제 → 칸·저장소 동시 반영)와 `[리스트에서 추가·수정]`(`?from=guide`, SNS확장형은 `&gp=cafe-sns`로 되돌아옴). 리스트는 `?from=guide`면 저장 목록을 체크박스·선택 바로 복원한다. press 의 `(중단)` 매체는 체크 불가. proposal-in-1~4 는 건드리지 않는다.
+- guide 폼 값·체크는 `sp_guide_form_v1`(sessionStorage)에 임시 저장, 예시 채우기는 덮어쓰되 고른 카페·고위험·병의원·추가금은 유지. 검사: `tools/check_guide.py`.
+
 ## 공통 마감 (2026-12-17 대표 지시)
 - 전 페이지 히어로는 제목(+버튼·지표)만 둔다. `공식 단가표`·`(고객용)`·기준일·`+20,000원/건 · VAT 별도` 같은 부제·태그는 쓰지 않고, VAT 별도는 하단 유의사항·견적 영역에만 둔다.
 - 카드·지표 배경은 순백(#fff) 대신 `--paper`(#FBFAF7)·`--paper-2`(#F2EFE9)·`--line`(#E0DCD4). 제안서 히어로 `h1 em`은 `#1E6C78`(타입 색은 배지·선에만, 글자색 파스텔·`-webkit-text-fill-color` 강제 금지).

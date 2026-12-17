@@ -521,6 +521,7 @@
 <style>.smp{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;text-decoration:underline;white-space:nowrap;color:inherit;opacity:.75;padding:4px 0}</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="./assets/unify.css?v=7">
+<script src="./assets/guidepick.js?v=1"></script>
 <script src="./assets/unify.js?v=1" defer></script>
 <style>
 /* 2026-12-17 컨트롤 줄맞춤·펼침 폭 통일 */
@@ -944,10 +945,25 @@ function rowKey(r) { return r[0] + ':' + r[1]; }
 function mediaCount(d) { return new Set(d.rows.map(r => r[1])).size; }
 
 /* ---------- 데이터 ---------- */
+/* 가이드 연동: 매체명 앞 체크박스. 발행 중단 매체는 넣지 않는다 */
+let gpReady = false;
+function gpBox(el, media) {
+  if (!window.GP || isStopped(media)) return;
+  el.insertAdjacentHTML('afterbegin', GP.chk(media, dispName(media) + ' 가이드에 넣기'));
+}
+function gpInit() {
+  if (gpReady || !window.GP) return;
+  gpReady = true;
+  GP.init({
+    key: 'sp_guide_press_v1', product: 'press', from: 'press', noun: '매체', other: '#cartBar',
+    item: k => isStopped(k) ? null : { k: k, n: dispName(k) }
+  });
+}
 function applyData(d) {
   /* 발행이 끝난 매체(이름 끝에 '(중단)')는 단가표에서 뺀다. 데이터 파일은 시트 동기화로 덮어써지므로 불러올 때 거른다 */
   d.rows = d.rows.filter(r => !/\(중단\)\s*$/.test(String(r[1])));
   STATE.data = d;
+  gpInit();
   STATE.script = SQ.bySrc('press').some(it => it.script);
   document.getElementById('noticeBody').textContent =
     '· 원고 작성 요청 시 건당 +20,000원이 추가됩니다 (원고 없이 진행 시 단가 그대로).\n' + d.notice +
@@ -1206,6 +1222,7 @@ function render() {
         </div>`;
       card.querySelector('.cat-tag').textContent = d.cats[r[0]];
       setName(card.querySelector('.card-name'), r[1]);
+      gpBox(card.querySelector('.card-name'), r[1]);
       card.querySelector('.members')?.remove();
       if (isSel) {
         card.querySelector('.q-minus').onclick = (e) => { e.stopPropagation(); changeQty(key, -1); };
@@ -1271,6 +1288,7 @@ function render() {
         tr.querySelector('.td-cat').textContent = d.cats[r[0]];
         const nameEl = tr.querySelector('.td-name');
         setName(nameEl, r[1]);
+        gpBox(nameEl, r[1]);
         if (isSel) {
           tr.querySelector('.q-minus').onclick = (e) => { e.stopPropagation(); changeQty(key, -1); };
           tr.querySelector('.q-plus').onclick = (e) => { e.stopPropagation(); changeQty(key, 1); };

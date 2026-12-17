@@ -551,6 +551,7 @@
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <style>.hero{background:#0B0B0B}.hero::after{display:none}</style>
 <link rel="stylesheet" href="./assets/unify.css?v=7">
+<script src="./assets/guidepick.js?v=1"></script>
 <script src="./assets/unify.js?v=1" defer></script>
 </head>
 <body>
@@ -1282,7 +1283,7 @@ function rowHtml(r, sel, compact) {
   const badge = r.rec ? '<span class="rb">⭐ 추천</span>' : '';
   return `<div class="row${qty ? ' sel' : ''}${r.rec ? ' rec' : ''}" data-key="${key}">
         <div class="pcell"><span class="price">${Number(r.price).toLocaleString('ko-KR')}<span class="u">원</span></span></div>
-        <div class="ncell">${badge}${nameHtml}</div>
+        <div class="ncell">${window.GP ? GP.chk(key, r.name + ' 가이드에 넣기') : ''}${badge}${nameHtml}</div>
         <div class="mcell">${meta}</div>
         <div class="acell">${act}</div>
       </div>`;
@@ -1451,7 +1452,26 @@ const urlCh = TAB_ALIASES[new URLSearchParams(location.search).get('tab')];
 if (urlCh) STATE.ch = urlCh;
 if (window.innerWidth < 600) qInput.placeholder = '채널 이름 검색';
 
+let gpReady = false;
+function gpInit() {
+  if (gpReady || !window.GP) return;
+  gpReady = true;
+  GP.init({
+    key: 'sp_guide_hotdeal_v1', product: 'hotdeal', from: 'hotdeal', noun: '채널', other: '#qbar',
+    item: k => {
+      const r = findRow(k); if (!r) return null;
+      return { k: k, n: r.name, b: r.board || '', p: r.price, t: SECTION_TITLE[r.tab] };
+    },
+    /* 시트 동기화로 번호가 바뀌어도 이름(+게시판)으로 현재 행을 찾아 붙인다 */
+    resolve: x => {
+      const hit = ROWS.find(r => (r.tab + ':' + r.no) === x.k && r.name === x.n) ||
+        ROWS.find(r => r.name === x.n && (r.board || '') === (x.b || '') && SECTION_TITLE[r.tab] === x.t);
+      return hit ? hit.tab + ':' + hit.no : x.k;
+    }
+  });
+}
 function boot() {
+  if (!gpReady && window.GP) { buildRows(); gpInit(); }
   buildRows();
   renderChips();
   renderList();
