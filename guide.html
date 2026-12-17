@@ -280,7 +280,7 @@ html:not([data-item="all"]) #fbTypeBox{display:none!important}
 .w-h i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border-radius:4px;padding:1px 6px}
 .w-f{margin-bottom:14px}
 .w-f>label,.w-f>span.l{display:block;margin-bottom:6px;font-size:13px;font-weight:750}
-.w-f input[type=text],.w-f input[type=number],.w-f textarea{width:100%;min-height:46px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.w-f input[type=text],.w-f input[type=number],.w-f textarea{width:100%;min-height:46px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px}
 .w-f textarea{min-height:92px;resize:vertical;line-height:1.6}
 .w-f small{display:block;margin-top:5px;font-size:11.8px;color:var(--ink-3)}
 .w-f.done>label::after,.w-f.done>span.l::after{content:" ✓";color:#1F9D5C}
@@ -299,7 +299,7 @@ body{padding-bottom:74px}
 .m-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .m-tabs button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:700}
 .m-tabs button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-#mQ{width:100%;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px}
+#mQ{width:100%;min-height:44px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px}
 .m-list{margin-top:8px;border-top:1px solid var(--line-2)}
 .m-list a,.m-list div{display:flex;justify-content:space-between;gap:10px;min-height:40px;align-items:center;border-bottom:1px solid var(--line-2);font-size:13px}
 .m-list span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -327,7 +327,7 @@ body{padding-bottom:74px}
   document.documentElement.setAttribute('data-item',it||'all');
 })();
 </script>
-<link rel="stylesheet" href="./assets/unify.css?v=5">
+<link rel="stylesheet" href="./assets/unify.css?v=6">
 <script src="./assets/unify.js?v=1" defer></script>
 </head>
 <body>
@@ -1530,13 +1530,13 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   var FEEHELP={vip:'진입이 제한된 카페',vvip:'VIP보다 제한이 센 카페 · 사전 확인 필요',nodisclosure:'필수 안내 문구 없이 일반 후기형으로 진행할 때',night:'토·일 또는 18:00 이후 발행',script:'기사 원고까지 맡길 때'};
 
   var EX={
-    cafe:'브랜드·제품명 : ○○ 순한 선크림 (무기자차 50ml)\n카페 바이럴 등급 : 프리미엄\n유형별 건수 : 질문형 5건 · 후기형 3건 · 정보형 2건 (합계 10건)\n강조 키워드·소구점 : 지성 피부 / 오후 번들거림 / 눈 시림 적음 / 덧발라도 안 밀림\n브랜드·상품 설명 : 무기자차인데 백탁이 옅은 편.\n희망 카페 : 파우더룸, 맘스홀릭 베이비 (URL 함께)\n원고 어투 : 30대 직장인, ~요체. 점심 뒤 번들거림 고민으로 시작\n\n좋은 점 : 상황(점심 뒤)과 비교 기준(눈 시림·밀림)이 구체적으로 적혀 있습니다.',
-    'cafe-sns':'제품명 : ○○ 선크림\n업종·키워드 : 뷰티 / 선케어 / 지성 피부\n주 타겟 : 20~30대 지성 피부 직장인\n핵심 포인트 : 무기자차, 산뜻한 마무리 (자사몰 표기 기준)\n제품 링크 : https://…\n어투 : ~요체, 공감형\n주의 : 의학적 효능·"100%" 표현 금지',
-    blog:'브랜드·제품명 : ○○ 필라테스 당산점\n내부 블로그 등급별 건수 : 1등급 10건 · 2등급 5건\n키워드 : 당산 필라테스 / 당산역 필라테스 / 직장인 저녁반\n설명 : 당산역 도보 3분, 6:1 소그룹, 첫 체험 1만 원, 평일 22시까지\n원고 작성 : 대필 요청\n꼭 넣기 : 주차 가능 여부, 예약 방법 · 꼭 빼기 : 감량 수치 약속',
+    cafe:'브랜드·제품명 : ○○ 순한 선크림 (무기자차 50ml)\n카페 바이럴 등급 : 프리미엄\n유형별 건수 : 질문형 5건 · 후기형 3건 · 정보형 2건 (합계 10건)\n강조 키워드·소구점 : 지성 피부 / 오후 번들거림 / 눈 시림 적음 / 덧발라도 안 밀림\n브랜드·상품 설명 : 무기자차인데 백탁이 옅은 편.\n희망 카페 : 파우더룸, 맘스홀릭 베이비 (URL 함께)\n원고 예시·어투 : 30대 직장인, ~요체. 점심 뒤 번들거림 고민으로 시작\n\n좋은 점 : 상황(점심 뒤)과 비교 기준(눈 시림·밀림)이 구체적으로 적혀 있습니다.',
+    'cafe-sns':'제품명 : ○○ 선크림\n업종·키워드 : 뷰티 / 선케어 / 지성 피부\n주 타겟 : 20~30대 지성 피부 직장인\n핵심 포인트 : 무기자차, 산뜻한 마무리 (자사몰 표기 기준)\n제품 링크 : https://…\n어투 설정 : ~요체, 공감형\n참고·주의사항 : 의학적 효능·"100%" 표현 금지',
+    blog:'브랜드·제품명 : ○○ 필라테스 당산점\n내부 블로그 등급별 건수 : 1등급 10건 · 2등급 5건\n키워드 : 당산 필라테스 / 당산역 필라테스 / 직장인 저녁반\n제품·업체 설명 : 당산역 도보 3분, 6:1 소그룹, 첫 체험 1만 원, 평일 22시까지\n원고 작성 : 대필 요청\n꼭 넣을 내용 : 주차 가능 여부, 예약 방법\n꼭 뺄 내용 : 감량 수치 약속',
     press:'의뢰 업체명 : (주)○○\n송출 희망일 : 12월 22일 오전\n노출 키워드 : ○○ 선크림 / 무기자차 / 지성 피부\n기사 컨셉 : 겨울에도 자외선 차단을 찾는 수요에 맞춘 신제품 출시\n기사 팩트 : 12월 15일 출시, 50ml 18,000원, 자사몰·올리브영 판매, 인체적용시험 완료(보고서 첨부)',
     hotdeal:'상품 링크 : https://… (네이버 쇼핑 최저가 노출 중)\n메인 상품 : ○○ 국산 유자청 1kg 2병\n최종가 : 16,000원 (쿠폰 2,000원 적용, 무료배송)\n희망 매체 : 맘스홀릭 / 맘이베베\n희망 일시 : 12월 22일 17시 30분\n\n좋은 점 : 첫 줄에 올릴 최종가와 구성이 바로 보입니다.',
-    thread:'브랜드·제품명 : ○○ 리커버리 잠옷\n유형별 건수 : 질문형 2건 · 후기형 2건 · 정보형 1건\n원고 방식 : 작성 포함\n강조 : 편한 착용감, 출장용, 가벼운 부피',
-    danggeun:'브랜드·제품명 : ○○ 에어컨 청소\n희망 동네 : 영등포구 당산동, 양평동\n유형별 건수 : 질문형 3건 · 후기형 2건\n강조 : 벽걸이 1대 45,000원, 주말 방문 가능\n설명 : 분해 세척 전후 사진 안내, 당일 예약 가능'
+    thread:'브랜드·제품명 : ○○ 리커버리 잠옷\n유형별 건수 : 질문형 2건 · 후기형 2건 · 정보형 1건\n원고 방식 : 작성 포함\n강조 키워드·소구점 : 편한 착용감, 출장용, 가벼운 부피',
+    danggeun:'브랜드·제품(서비스)명 : ○○ 에어컨 청소\n희망 동네 (시·구·동) : 영등포구 당산동, 양평동\n유형별 건수 : 질문형 3건 · 후기형 2건\n강조 키워드·소구점 : 벽걸이 1대 45,000원, 주말 방문 가능\n브랜드·상품 설명 : 분해 세척 전후 사진 안내, 당일 예약 가능'
   };
 
   var form=$('#wForm');

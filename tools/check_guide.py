@@ -73,6 +73,30 @@ def danggeun_form_labels(text):
     return pick(m.group(1)), pick(m.group(2))
 
 
+def form_types(text):
+    """작성 폼 JS F 의 상품별 라벨 전체(필수+선택) {타입: [라벨]}"""
+    heads = list(re.finditer(r"(?m)^    '?([a-z-]+)'?:\{label:'", text))
+    out = {}
+    for i, h in enumerate(heads):
+        end = heads[i + 1].start() if i + 1 < len(heads) else text.index("var REVIEW=", h.start())
+        out[h.group(1)] = re.findall(r"\bl:'([^']*)'", text[h.start():end])
+    return out
+
+
+def ex_strings(text):
+    """'잘된 가이드 예시' JS 문자열 EX 의 상품별 줄 목록 {타입: [줄]}"""
+    a = text.index("var EX={")
+    blk = text[a:text.index("\n  };", a)]
+    out = {}
+    for m in re.finditer(r"(?m)^\s*'?([a-z-]+)'?:'(.*)',?$", blk):
+        out[m.group(1)] = m.group(2).rstrip("'").split("\\n")
+    return out
+
+
+def strip_paren(s):
+    return re.sub(r"\s*\(.*\)\s*$", "", s).strip()
+
+
 def static_labels(sec):
     """#cafe '필수 기재 항목' 블록 첫 ul 의 라벨 목록 [(라벨, 필수여부)]"""
     ul = re.search(r'<ul class="fields">(.*?)</ul>', sec, re.S).group(1)
@@ -151,6 +175,20 @@ def main():
             for old in OLD_LABELS:
                 for lm in re.finditer(r"(?m)^" + re.escape(old) + r" :", body):
                     errs.append(f"[옛 라벨] '{old} :' (줄 {line_of(text, base + m.start() + head + lm.start())})")
+
+    # ⑦ EX(잘된 가이드 예시) 라벨 = 작성 폼 F 라벨 (괄호 부연은 생략 가능, '좋은 점'은 해설이라 제외)
+    ft, ex = form_types(text), ex_strings(text)
+    for typ, ls in ex.items():
+        if typ not in ft:
+            errs.append(f"[EX] 폼에 없는 상품 '{typ}'")
+            continue
+        ok = {strip_paren(x) for x in ft[typ]}
+        for ln in ls:
+            m = re.match(r"^([^:]{1,40}?) : ", ln)
+            if not m or m.group(1) == "좋은 점":
+                continue
+            if strip_paren(m.group(1)) not in ok:
+                errs.append(f"[EX 라벨] {typ}: '{m.group(1)}' 은(는) 폼 라벨 {sorted(ok)} 에 없음")
 
     # ③ 중복 id·미닫힘 태그
     sc = Scan()

@@ -74,3 +74,4 @@ html body :is(.note,.dnote,.fb-d[open]>summary,.card.picked,.card.selected,.row.
 html body :is(.note,.dnote){background:var(--paper-2,#F2EFE9)!important;border:1px solid var(--line,#E0DCD4)!important;border-left:3px solid var(--ink,#101010)!important}
 html body :is(.w-form,.rec-panel,.w-file,.ig8d){border-radius:6px!important}
 html body :is(.w-form input,.w-form textarea,.w-form select){border-radius:4px!important}
+html body :is(#mQ,#pkQ,#dgQ,.pk input,.fb-in input,.w-f input,.w-f textarea){border-radius:4px!important}
