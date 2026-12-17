@@ -903,10 +903,10 @@ html body .mc-act .pick[aria-pressed="true"]{background:var(--accent);border-col
           </div>
           <div class="hero-tables">
             <span class="lbl">단가표</span>
-            <a href="./index.html?client=1">핫딜·커뮤니티 <i>↗</i></a>
-            <a href="./press.html?client=1">언론사 <i>↗</i></a>
-            <a href="./cafe.html?client=1">카페 총정리 <i>↗</i></a>
-            <a href="./guide.html?client=1">가이드·양식 <i>↗</i></a>
+            <a href="./index.html?client=1">핫딜 리스트 <i>↗</i></a>
+            <a href="./press.html?client=1">언론사 리스트 <i>↗</i></a>
+            <a href="./cafe.html?client=1">카페 리스트 <i>↗</i></a>
+            <a href="./guide.html?client=1">작성 가이드 <i>↗</i></a>
           </div>
         </div>
         <aside class="hero-facts" aria-label="메인 상품 시작가">
@@ -1023,7 +1023,7 @@ html body .mc-act .pick[aria-pressed="true"]{background:var(--accent);border-col
           <p class="sec-lede">단품 정가 합과 패키지가를 비교한 금액입니다.</p>
         </div>
         <div class="pkcards" id="pkCards"></div>
-        <p class="pk-note">금액은 구성·수량에 따라 달라집니다. 빼거나 늘려서 다시 짤 수 있습니다. <a href="./guide.html?client=1" target="_blank" rel="noopener">가이드 · 작성 양식 보기 ↗</a></p>
+        <p class="pk-note">금액은 구성·수량에 따라 달라집니다. 빼거나 늘려서 다시 짤 수 있습니다. <a href="./guide.html?client=1" target="_blank" rel="noopener">작성 가이드 보기 ↗</a></p>
       </section>
 
       <!-- ── 04 진행 안내 ─────────────────────────── -->
@@ -1116,7 +1116,7 @@ html body .mc-act .pick[aria-pressed="true"]{background:var(--accent);border-col
         <div class="cta-actions">
           <a class="btn btn-primary" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a>
           <a class="btn btn-ghost" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡 채널로 상담하기</a>
-          <a class="btn btn-ghost" href="./guide.html?client=1" target="_blank" rel="noopener">가이드 · 작성 양식 보기 ↗</a>
+          <a class="btn btn-ghost" href="./guide.html?client=1" target="_blank" rel="noopener">작성 가이드 보기 ↗</a>
           <small>평일 10:00–18:00 · 1:1 전담 카카오톡 진행</small>
         </div>
       </section>
@@ -1132,17 +1132,17 @@ html body .mc-act .pick[aria-pressed="true"]{background:var(--accent);border-col
           <div>
             <h4>단가표</h4>
             <ul>
-              <li><a href="./index.html?client=1">핫딜 · 커뮤니티 단가표</a></li>
-              <li><a href="./press.html?client=1">언론사 매체 단가표</a></li>
-              <li><a href="./cafe.html?client=1">카페 총정리</a></li>
+              <li><a href="./index.html?client=1">핫딜 리스트</a></li>
+              <li><a href="./press.html?client=1">언론사 리스트</a></li>
+              <li><a href="./cafe.html?client=1">카페 리스트</a></li>
             </ul>
           </div>
           <div>
             <h4>바로가기</h4>
             <ul>
               <li><a href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡 채널</a></li>
-              <li><a href="./references.html?client=1">대표 레퍼런스</a></li>
-              <li><a href="./guide.html?client=1">가이드 · 작성 양식</a></li>
+              <li><a href="./references.html?client=1">진행 사례</a></li>
+              <li><a href="./guide.html?client=1">작성 가이드</a></li>
             </ul>
           </div>
         </div>
@@ -2371,7 +2371,7 @@ const MAIN_CARDS = [
     dealLabel:'등급별 단가', deal:'29,000 ~ 89,000원', dealSub:'맘이베베 로얄 89,000 · 조회수 기본 포함',
     facts:['최저가 노출 필수','2시간 삭제 재진행','커뮤니티는 채널별 단가'],
     links:[
-      {t:'핫딜·커뮤니티 단가표', h:'./index.html?client=1', k:'ch'},
+      {t:'핫딜 리스트', h:'./index.html?client=1', k:'ch'},
       {t:'레퍼런스 보기', h:L.refHotdeal}
     ]
   },
@@ -2652,7 +2652,7 @@ const SHEET_CTX = {
     }
   },
   hotdeal:{
-    top:[{t:'핫딜·커뮤니티 채널 단가표', h:'./index.html?client=1', main:true},{t:'레퍼런스 보기', h:L.refHotdeal},{t:'가이드 작성·양식', h:L.gdHotdeal}],
+    top:[{t:'핫딜 리스트', h:'./index.html?client=1', main:true},{t:'레퍼런스 보기', h:L.refHotdeal},{t:'작성 가이드', h:L.gdHotdeal}],
     sub:'카페 등급별 + 커뮤니티 채널별 단가를 한 표에서',
     refs:{'카페 핫딜 단가':[{t:'카페 채널 리스트 참고', h:L.cafeList}], '커뮤니티 핫딜':[{t:'커뮤니티 단가표 참고', h:L.commuPrice}]}
   },
@@ -2677,15 +2677,15 @@ const SHEET_CTX = {
     sub:'키워드·지역 난이도에 따라 개별 견적'
   },
   insta:{
-    top:[{t:'채널 리스트 · 콘텐츠 레퍼런스', h:L.instaPage, main:true},{t:'인스타 레퍼런스 보기', h:L.refInsta},{t:'SNS 담당자 카톡 안내', h:L.kakaoSns},{t:'가이드 작성·양식', h:L.gdSns}],
+    top:[{t:'채널 리스트 · 콘텐츠 레퍼런스', h:L.instaPage, main:true},{t:'인스타 레퍼런스 보기', h:L.refInsta},{t:'SNS 담당자 카톡 안내', h:L.kakaoSns},{t:'작성 가이드', h:L.gdSns}],
     sub:'브랜드·업종을 보내면 올릴 채널과 단가를 회신합니다.'
   },
   thread:{
-    top:[{t:'스레드 레퍼런스 보기', h:L.refThread, main:true},{t:'가이드 작성·양식', h:L.gdSns}],
+    top:[{t:'스레드 레퍼런스 보기', h:L.refThread, main:true},{t:'작성 가이드', h:L.gdSns}],
     sub:'게시 1건 + 댓글 1개'
   },
   press:{
-    top:[{t:'116개 매체 단가표', h:'./press.html?client=1', main:true},{t:'기사 레퍼런스 보기', h:L.refPress},{t:'가이드 작성·양식', h:L.gdPress}],
+    top:[{t:'116개 매체 단가표', h:'./press.html?client=1', main:true},{t:'기사 레퍼런스 보기', h:L.refPress},{t:'작성 가이드', h:L.gdPress}],
     sub:'매체 등급별 단가 · 11개 업종',
     refs:{'단가':[{t:'매체별 단가표', h:L.pressPrice}]}
   }
@@ -2746,7 +2746,7 @@ function vipHTML(v){
     + '<div class="vip-links">' + v.links.map(l => '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + ' <i>↗</i></a>').join('') + '</div></div>';
 }
 
-/* 상품별 가이드 키 (guide.html?product=키) · 상세의 바로 확인 줄에 `가이드 작성·양식` 버튼으로 붙는다 */
+/* 상품별 가이드 키 (guide.html?product=키) · 상세의 바로 확인 줄에 `작성 가이드` 버튼으로 붙는다 */
 const GUIDE_KEY = {
   cafe:'gdCafe', cafe_comment:'gdCafe', traffic:'gdCafe', daum:'gdCafe', cafe_active:'gdCafe',
   hotdeal:'gdHotdeal',
@@ -2769,7 +2769,7 @@ function sheetCtx(p){
   const g = GUIDE_KEY[p.id];
   if (!g) return base;
   const top = (base.top || []).slice();
-  if (!top.some(l => l.h === L[g])) top.push({t:'가이드 작성·양식', h:L[g]});
+  if (!top.some(l => l.h === L[g])) top.push({t:'작성 가이드', h:L[g]});
   return Object.assign({}, base, {top:top});
 }
 function buildSheet(p){

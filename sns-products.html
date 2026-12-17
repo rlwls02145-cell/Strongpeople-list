@@ -880,13 +880,14 @@
 
 <nav class="chapbar" id="chapbar" aria-label="챕터 이동">
   <div class="chapbar-in">
-    <a href="#pp8" class="on"><b>★</b>대표 8</a>
-    <a href="#refglance"><b>R</b>레퍼런스</a>
+    <a href="#pp8" class="on"><b>★</b>인스타 파워페이지</a>
+    <a href="#refglance"><b>R</b>진행 사례</a>
     <a href="#goals"><b>01</b>목적별 추천</a>
-    <a href="#cat-pp"><b>02</b>인스타 파워페이지</a>
+    <a href="#cat-pp"><b>02</b>파워페이지 상품</a>
     <a href="#cat-make"><b>03</b>콘텐츠 제작</a>
     <a href="#cat-run"><b>04</b>운영·확산</a>
-    <a href="#process"><b>05</b>진행 안내</a>
+    <a href="#process"><b>05</b>진행 절차</a>
+    <a href="#policy"><b>06</b>운영 원칙</a>
   </div>
 </nav>
 
@@ -940,7 +941,8 @@
         <a class="toc-link" href="#cat-pp"><b>02</b>파워페이지</a>
         <a class="toc-link" href="#cat-make"><b>03</b>콘텐츠 제작</a>
         <a class="toc-link" href="#cat-run"><b>04</b>운영·확산</a>
-        <a class="toc-link" href="#process"><b>05</b>진행 안내</a>
+        <a class="toc-link" href="#process"><b>05</b>진행 절차</a>
+        <a class="toc-link" href="#policy"><b>06</b>운영 원칙</a>
       </nav>
       <div class="toc-cta">
         <p>채널이 너무 많아<br>고르기 어렵다면</p>
@@ -2270,6 +2272,11 @@ const links = $$('.toc-link'), chapLinks = $$('.chapbar a');
 const targets = [...$$('.sec[id], .cat-sec[id]')];
 function setActive(id) {
   [...links, ...chapLinks].forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+  const on = chapLinks.find(a => a.getAttribute('href') === '#' + id), box = on && on.parentElement;
+  if (box && box.scrollWidth > box.clientWidth) {
+    const left = on.offsetLeft - (box.clientWidth - on.offsetWidth) / 2;
+    if (Math.abs(box.scrollLeft - left) > 40) box.scrollTo({left: Math.max(0, left), behavior: 'smooth'});
+  }
 }
 function onScroll() {
   const st = window.scrollY + 200;
