@@ -22,7 +22,7 @@
 <meta property="og:description" content="카페·핫딜·스레드·인스타·블로그·언론 기사의 원문 링크를 업종별로 모았어요. 오래된 글은 삭제돼 안 열릴 수 있어요.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <style>
   :root{
     --paper:#F7F4EE; --paper-2:#EFEAE1; --paper-3:#E8E2D7;
@@ -30,7 +30,7 @@
     --line:#E1DACE; --line-2:#EDE8DF;
     --accent:#1E4FD8; --accent-ink:#163EA8; --accent-soft:#EBF0FC;
     --navy:#07172A;
-    --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    --sans:"Wanted Sans Variable","Wanted Sans Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
     --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
     --shadow:0 1px 2px rgba(12,26,43,.04),0 12px 28px -20px rgba(12,26,43,.22);
     --topbar:58px;
@@ -427,6 +427,8 @@
 <link rel="stylesheet" href="./assets/fx.css?v=5">
 <link rel="stylesheet" href="./assets/precision.css?v=9">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
+<link rel="stylesheet" href="./assets/unify.css?v=3">
+<script src="./assets/unify.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" href="#list">본문으로 바로가기</a>
@@ -495,7 +497,7 @@
       <button class="tab" role="tab" data-tab="danggeun" aria-selected="false">🥕 당근마켓 <b id="cDang">0</b></button>
       <button class="tab" role="tab" data-tab="insta" aria-selected="false">📸 인스타그램 <b id="cInsta">8</b></button>
       <button class="tab" role="tab" data-tab="blog" aria-selected="false">✍️ 블로그 배포 <b id="cBlog">25</b></button>
-      <button class="tab" role="tab" data-tab="press" aria-selected="false">📰 언론 기사 <b id="cPress">156</b></button>
+      <button class="tab" role="tab" data-tab="press" aria-selected="false">📰 언론 기사 <b id="cPress">150</b></button>
     </div>
     <div class="srow">
       <label class="search" for="q">
@@ -623,7 +625,20 @@ function igPosts() {
   const blogRows = oldBlog.map(r => Object.assign({}, r, {k: r.k || '네이버 블로그'})).concat(EXTRA.blog.map(b => ({n: b[0], k: b[1], t: '', u: b[2]})));
   const pressRows = oldPress.map(r => ({n: r.n, k: r.k || '언론 송출', t: '', u: r.u}))
     .concat(EXTRA.press.map(p => ({n: p[0] + ' 기사', k: '언론 송출', t: '', u: p[1]})));
-  DATA.blog = [{label: '✍️ 블로그 배포', rows: blogRows, note: '사진과 가이드만 받아 블로거가 쓴 글이에요. 상위노출은 따로 진행해요.'}];
+  /* 업종별로 묶고, 같은 브랜드 글이 연달아 나오지 않게 번갈아 놓는다 */
+  const BRAND = /라비업|쿼드세이|온풍기|파자마|잠옷|레떼|토퍼|매트리스|커팅박스|제습|헝그리볼/;
+  const spread = rows => {
+    const q = {};
+    rows.forEach(r => { const m = BRAND.exec(r.n || ''); const k = m ? m[0] : r.u; (q[k] = q[k] || []).push(r); });
+    const lists = Object.values(q), out = [];
+    for (let i = 0; out.length < rows.length; i++) lists.forEach(l => { if (l[i]) out.push(l[i]); });
+    return out;
+  };
+  const byInd = {};
+  blogRows.forEach(r => { const k = String(r.k || '기타').split('/')[0]; (byInd[k] = byInd[k] || []).push(r); });
+  Object.keys(byInd).forEach(k => { if (k !== '기타' && byInd[k].length < 3) { byInd['기타'] = (byInd['기타'] || []).concat(byInd[k]); delete byInd[k]; } });
+  DATA.blog = Object.keys(byInd).sort((a, b) => (a === '기타') - (b === '기타') || byInd[b].length - byInd[a].length).map(k => ({label: k, rows: spread(byInd[k])}));
+  DATA.blog[DATA.blog.length - 1].note = '사진과 가이드만 받아 블로거가 쓴 글이에요. 상위노출은 따로 진행해요.';
   const months = {};
   NEWS.forEach(a => {
     const m = /^(\d{4})-(\d{2})/.exec(a.d || '');

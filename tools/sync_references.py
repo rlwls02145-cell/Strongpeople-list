@@ -556,6 +556,8 @@ def build_row(c, u, r, v, cm):
     elif tab == "thread":
         n = snippet_title(r.get("desc") or title) or ("%s 스레드" % c["cat"])  # 원문 본문 앞부분
     elif tab == "danggeun":
+        if len(title) < 6 and r.get("desc"):  # '치과'처럼 내용 없는 제목은 본문 앞부분으로
+            title = r["desc"]
         n = (title[:40] + ("…" if len(title) > 40 else "")) or c.get("name", "")
     else:
         n = full or c.get("name", "")

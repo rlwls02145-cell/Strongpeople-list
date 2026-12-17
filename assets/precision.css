@@ -1,6 +1,6 @@
 /* 정밀 시스템 레이어: 1px 헤어라인 · 모서리 3px · 그림자 없음 · 숫자 고정폭.
    문구·데이터·링크·스크립트는 건드리지 않고 겉 형태만 덮는다. 맨 마지막에 불러온다. */
-:root{--hair:1px solid var(--line);--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+:root{--hair:1px solid var(--line);--mono:"Wanted Sans Variable",ui-monospace,Consolas,monospace}
 body{font-variant-numeric:tabular-nums}
 .price,.prod-price,.num b,.fact b,td,th{font-variant-numeric:tabular-nums}
 html body .hero,html body .cta,html body .refbanner,html body .chnl,html body .side-cta{background:#0B0B0B!important}
@@ -49,7 +49,7 @@ button,.btn,input,select,textarea{border-radius:3px}
 .bk-f::before{content:"";position:absolute;inset:.7em .7em .7em 1.4em;border:1px solid rgba(16,16,16,.22);pointer-events:none}
 .bk-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.62em;letter-spacing:.14em;color:#4A4742;text-transform:uppercase;position:relative}
 .bk-no{font-family:var(--mono);font-size:3.1em;line-height:1;letter-spacing:-.06em;margin:.55em 0 .1em;font-weight:400;position:relative}
-.bk-t{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-weight:500;font-size:1.02em;line-height:1.5;letter-spacing:-.03em;white-space:pre-line;position:relative}
+.bk-t{font-family:"Wanted Sans Variable","Wanted Sans Variable",serif;font-weight:500;font-size:1.02em;line-height:1.5;letter-spacing:-.03em;white-space:pre-line;position:relative}
 .bk-c{margin:auto 0 0;padding:.7em 0 0;border-top:1px solid #101010;position:relative;display:grid;gap:.18em}
 .bk-c li{display:flex;gap:.7em;font-size:.68em;line-height:1.45;color:#2c2a27;opacity:0;transform:translateX(-.4em);animation:bkin .5s ease forwards}
 .bk-c li b{font-family:var(--mono);font-weight:400;color:#716C65;flex:none}
@@ -346,7 +346,7 @@ html body .ig8d[open]{grid-column:1/-1;border-color:var(--ink)}
 html body .ig8d>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:62px;padding:10px 12px;min-width:0}
 html body .ig8d>summary::-webkit-details-marker{display:none}
 html body .ig8d>summary b{display:block;font-size:13px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html body .ig8d>summary span{display:flex;align-items:center;justify-content:space-between;gap:6px;font-family:var(--mono,"JetBrains Mono",monospace);font-size:12px;font-weight:500;color:var(--ink-3)}
+html body .ig8d>summary span{display:flex;align-items:center;justify-content:space-between;gap:6px;font-family:var(--mono,"Wanted Sans Variable",monospace);font-size:12px;font-weight:500;color:var(--ink-3)}
 html body .ig8d>summary span i{font-style:normal;flex:none;color:var(--ink);transition:transform .15s}
 html body .ig8d[open]>summary span i{transform:rotate(180deg)}
 html body .ig8 .ig8l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
@@ -371,8 +371,8 @@ html body .pp8-posts-x{margin-top:8px}
 @media (min-width:1024px){
   html body:not(.p-cafe):not(.p-proposal):not(.p-package-hotdeal) :is(.topbar-in,.hero-in,.fxba-in,.why-in,.shell,.wrap){max-width:1320px}
   html body.p-package-hotdeal :is(.topbar-in,.hero-in,.wrap){max-width:1160px}
-  html body.p-proposal .wrap{max-width:1120px}
-  html body.p-proposal .hero-in{max-width:1120px}
+  html body.p-proposal .wrap{max-width:1320px}
+  html body.p-proposal .hero-in{max-width:1320px}
   html body :is(.sec){scroll-margin-top:84px}
   html body.p-products .mcards{gap:20px}
   html body.p-products .mc:not(:first-child):not(:last-child){padding:26px 28px 20px}

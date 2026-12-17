@@ -1,0 +1,46 @@
+/* 전 페이지 공통 마감(2026-12-17 대표 지시): 글꼴 한 가지 · 폭 1320 · 메뉴 위치 고정 · 밝은 헤더 · 장식 줄이기 */
+html{scrollbar-gutter:stable}
+:root,html body{--serif:"Wanted Sans Variable","Wanted Sans",sans-serif;--display:var(--serif);--mono:var(--serif)}
+html body,html body :is(h1,h2,h3,h4,h5,p,li,a,span,b,strong,em,small,i,td,th,div,dt,dd,label,summary,button,input,select,textarea){font-family:"Wanted Sans Variable","Wanted Sans",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif!important}
+html body :is(td,th,.num,.meta b,.side-total,.cart-total,.td-price,.price){font-variant-numeric:tabular-nums}
+
+/* 폭: 헤더·본문 1320 */
+html body :is(.topbar-in,.spbar-in,.hero-in,.fxba-in,.why-in,.shell,.wrap,.proof-in,.cta-in,.pv-in){max-width:1320px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+@media (min-width:1024px){
+  html body :is(.shell,.wrap,.hero-in){padding-left:24px!important;padding-right:24px!important;width:100%}
+  html body:is(.p-products,.p-sns-products,.p-guide,.p-uni-toc) .shell{grid-template-columns:200px minmax(0,1fr)!important;column-gap:48px!important}
+}
+
+/* 상단 메뉴: 모든 페이지 같은 자리·같은 크기 (제안서는 로고+상담만 유지) */
+html body:not(.p-proposal) .topbar .brand{display:none!important}
+html body:not(.p-proposal) :is(.topbar,.spbar){position:static!important;height:auto!important;margin:0!important;padding:0!important;background:var(--bg,#fff)!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+html body:not(.p-proposal) :is(.topbar-in,.spbar-in){display:block!important;height:auto!important;padding:8px 10px!important;width:100%}
+html body:not(.p-proposal) .spnav{margin:0 auto!important;justify-content:center!important}
+@media (min-width:1101px){
+  /* 가이드는 카톡 칸이 없어도(상담 중 업체용) 메뉴 시작점이 같아야 한다 */
+  html body:not(.p-proposal) .spnav{display:flex!important;gap:2px!important;width:583px;justify-content:flex-start!important}
+  html body:not(.p-proposal) .spnav a{height:34px!important;min-height:34px!important;display:inline-flex!important;align-items:center;padding:0 12px!important;margin:0!important;font-size:13px!important;font-weight:700!important;border:0!important;border-radius:6px!important}
+}
+html:has(body:not(.p-proposal)){--topbar:0px!important}
+
+/* 밝은 실무 헤더 */
+html body .hero{background:color-mix(in srgb,#8FCBD2 14%,var(--bg,#fff))!important;color:var(--ink,#111)!important;border-bottom:1px solid color-mix(in srgb,#1E6C78 22%,transparent)!important}
+html body .hero :is(h1,h2,h3,p,li,span,b,strong,em,small,i,summary,div,dt,dd){color:inherit!important;text-shadow:none!important}
+html body .hero h1 :is(em,b,span.hl,.fx-hl),html body .hero .fx-hl{color:#1E6C78!important;background:none!important}
+html body .hero .eyebrow{color:#1E6C78!important}
+html body .hero .nums .num,html body .hero .fact,html body .hero .flow span,html body .hero .why>div,html body .hero .hero-facts{background:var(--card,#fff)!important;border-color:color-mix(in srgb,#1E6C78 20%,transparent)!important;color:var(--ink,#111)!important}
+html body .hero a:not([class*="btn"]):not(.tally):not(.cta):not(.newslink){color:var(--ink,#111)!important;border-color:color-mix(in srgb,var(--ink,#111) 25%,transparent)!important;background:transparent!important}
+html body .hero .client-badge{color:#1E6C78!important;background:var(--card,#fff)!important}
+html body .hero .hero-pill{color:#1E6C78!important;background:var(--card,#fff)!important}
+
+/* 장식 번호·표지 그래픽·알약 배지 줄이기 */
+html body .hero-in>.bk{display:none!important}
+html body .hero-in.has-bk{display:block!important}
+html body :is(.kicker b,.toc a b,.toc-link b,.hero-chips a b,.card .no){display:none!important}
+html body :is(.tag,.chip,.hero-chips a,.tc,.cattab,.badge,.hero-pill,.client-badge,.flag,.tb,.fb-chip,.mdrop){border-radius:6px!important}
+
+/* 밝은 헤더 위 버튼·단계 카드 대비 */
+html body .hero a:is(.hbtn,.btn-ghost,.btn-primary){border:1px solid #1E6C78!important;background:var(--card,#fff)!important;color:#1E6C78!important}
+html body .hero a:is(.hbtn.p,.btn-primary,.cta){background:#1E6C78!important;color:#fff!important;border-color:#1E6C78!important}
+html body .hero a:is(.hbtn.p,.btn-primary,.cta) *{color:#fff!important}
+html body .hero .x12-cyc :is(li,div,a,span){background:var(--card,#fff)!important;color:var(--ink,#111)!important;border-color:color-mix(in srgb,#1E6C78 20%,transparent)!important}

@@ -58,7 +58,7 @@ def plan_rows(rows):
         u, p, t = r[iu].strip(), r[ip].strip(), re.sub(r"\s+", " ", r[it]).strip()
         if u.startswith("http") and p and t and u not in seen:
             seen.add(u)
-            out.append({"u": u, "p": p, "n": t, "d": r[id_].strip()})
+            out.append({"u": u, "p": clean_media(p), "n": t, "d": r[id_].strip()})
     return out
 
 
@@ -84,6 +84,11 @@ def alive(a):
         if need and sum(1 for w in words if w in page) >= need:
             return True
     return False
+
+
+def clean_media(name):
+    """매체명 뒤 지면 분류 꼬리표((뷰티)·(의료))와 'A 또는 B' 표기를 정리한다."""
+    return re.sub(r"\s*\([^)]*\)\s*$", "", name.split(" 또는 ")[0]).strip()
 
 
 def is_own(title):

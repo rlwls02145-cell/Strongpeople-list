@@ -22,7 +22,7 @@
 <meta property="og:description" content="필수 칸만 채우고 [작성 내용 복사]를 눌러 단톡방에 올려 주세요.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <style>
   :root{
     --paper:#F7F4EE; --paper-2:#EFEAE1; --paper-3:#E8E2D7;
@@ -31,7 +31,7 @@
     --accent:#1E4FD8; --accent-ink:#163EA8; --accent-soft:#EBF0FC;
     --navy:#07172A; --navy-2:#0E2A4A; --hero-ink:#F3F6FB;
     --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-    --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    --sans:"Wanted Sans Variable","Wanted Sans Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
     --shadow:0 1px 2px rgba(12,26,43,.04),0 12px 28px -20px rgba(12,26,43,.22);
     --topbar:60px; --wrap:1240px;
   }
@@ -302,7 +302,7 @@ body{padding-bottom:74px}
 .m-list em{font-style:normal;color:var(--ink-3);font-size:12px;white-space:nowrap}
 .m-more{margin-top:10px;font-size:12.5px;color:var(--ink-3)}
 .m-more a{color:var(--accent-ink);font-weight:700;text-decoration:underline}
-.pk{margin-top:14px}.pk[hidden]{display:none!important}.pk input{width:100%}.pk-list{max-height:300px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;margin-top:8px}
+.ref-go{margin:14px 0 0}.ref-go a{display:inline-flex;align-items:center;min-height:44px}.pk{margin-top:14px}.pk[hidden]{display:none!important}.pk input{width:100%}.pk-list{max-height:300px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;margin-top:8px}
 .pk-list button{display:flex;width:100%;align-items:center;gap:8px;padding:10px 12px;border:0;border-bottom:1px solid var(--line-2);background:none;color:inherit;font:inherit;font-size:13px;text-align:left;cursor:pointer}
 .pk-list button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pk-list button em{font-style:normal;color:var(--ink-3);font-size:11.5px;white-space:nowrap}
@@ -323,6 +323,8 @@ body{padding-bottom:74px}
   document.documentElement.setAttribute('data-item',it||'all');
 })();
 </script>
+<link rel="stylesheet" href="./assets/unify.css?v=3">
+<script src="./assets/unify.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" href="#content">본문으로 바로가기</a>
@@ -361,8 +363,8 @@ body{padding-bottom:74px}
 <section class="hero">
   <div class="hero-in">
     <p class="eyebrow"><i></i>(주)강한사람들 · 가이드·작성 양식</p>
-    <h1>원고 쓰다 막히면<br><em>시간만 갑니다.</em></h1>
-    <p>필수 칸부터 채우세요. <span class="fx-hl">[작성 내용 복사]를 눌러 카톡 단톡방에 붙여 주시면 됩니다.</span></p>
+    <h1>제작 가이드와<br><em>원고 작성 양식</em></h1>
+    <p>진행 전 확인하실 제작 가이드와 원고 작성 양식입니다. <span class="fx-hl">[작성 내용 복사]를 눌러 카톡 단톡방에 붙여 주시면 됩니다.</span></p>
     <div class="hero-chips">
       <a href="#write"><b>00</b>작성하기</a>
       <a href="#cafe"><b>01</b>카페 바이럴</a>
@@ -420,6 +422,7 @@ body{padding-bottom:74px}
       <div class="block w-ex">
         <h3>잘된 가이드 예시 <span>Good Example</span></h3>
         <div class="ex"><div class="ex-b" id="wExample"></div></div>
+        <p class="ref-go"><a class="fb-btn" id="wRef" href="./references.html?tab=cafe&client=1">실제 레퍼런스 보러 가기 →</a></p>
       </div>
       <details class="block"><summary>복사될 내용 미리보기</summary><textarea class="fb-out" id="wOut" readonly aria-label="복사될 작성 내용"></textarea></details>
     </section>
@@ -628,6 +631,7 @@ body{padding-bottom:74px}
 [확인 요청]
 의료기관명·진료과목·의료인 정보는 신고된 내용 그대로 주세요.</div></div></details>
       </div>
+      <p class="ref-go"><a class="fb-btn" href="./references.html?tab=cafe&client=1">실제 레퍼런스 보러 가기 →</a></p>
     </section>
 
     <!-- 02 -->
@@ -729,6 +733,7 @@ body{padding-bottom:74px}
 [참고·주의]
 의학적 효능 표현 금지, '100%' 같은 과장 금지</div></div></details>
       </div>
+      <p class="ref-go"><a class="fb-btn" href="./references.html?tab=cafe&client=1">실제 레퍼런스 보러 가기 →</a></p>
     </section>
 
     <section class="sec" id="thread" data-for="thread">
@@ -741,7 +746,8 @@ body{padding-bottom:74px}
         <ul class="fields">
           <li><b>원고 직접 제공 20,000원</b><span>희망 발행일 3일 전까지 원고를 보내 주세요.</span></li>
           <li><b>원고 작성 포함 23,000원</b><span>아래 항목을 채워 주시면 원고를 씁니다.</span></li>
-          <li><b>추가금</b><span>팔로워 등급이나 추가금은 없습니다. 고위험 업종(병의원·코인·금융 등) 진행 가능 여부와 추가 댓글은 상담 때 확인해 주세요.</span></li>
+          <li><b>주말·야간 발행 +10,000원/건</b><span>토·일 또는 18:00 이후에 올리는 발행입니다. 팔로워 등급 추가금은 없습니다.</span></li>
+          <li><b>병의원·고위험 업종</b><span>병의원·코인·주식·금융·보험·법률·창업·부업은 진행 가능 여부를 접수 전에 먼저 확인합니다. 추가 댓글도 상담 때 확인해 주세요.</span></li>
         </ul>
       </div>
       <div class="block">
@@ -785,6 +791,7 @@ body{padding-bottom:74px}
 
 ※ 대가를 받은 글에는 광고 표시를 넣습니다. 조회수·좋아요는 보장하지 않습니다.</div></div></details>
       </div>
+      <p class="ref-go"><a class="fb-btn" href="./references.html?tab=thread&client=1">실제 레퍼런스 보러 가기 →</a></p>
     </section>
 
     <!-- 04 -->
@@ -792,8 +799,9 @@ body{padding-bottom:74px}
       <p class="kicker"><b>04</b>Blog <i></i></p>
       <h2>블로그 배포 가이드</h2>
       <p class="sec-lede">사진과 가이드를 주시면 블로거가 올립니다. 등급은 블로그의 누적 포스팅 수로 나눕니다.</p>
+      <div class="fb-bar"><a class="fb-btn p" href="#write" data-pick="blog">이 상품 작성하기 ↑</a></div>
       <div class="block">
-        <h3>블로그 등급과 단가 <span>Price</span></h3>
+        <h3>내부 블로그 등급과 단가 <span>Price</span></h3>
         <table class="tbl"><thead><tr><th>등급</th><th>기준</th><th class="num">1건</th></tr></thead><tbody>
           <tr><td>1등급</td><td>포스팅 개수 30~50개</td><td class="num">15,000원</td></tr>
           <tr><td>2등급</td><td>포스팅 개수 50~80개</td><td class="num">25,000원</td></tr>
@@ -813,7 +821,7 @@ body{padding-bottom:74px}
         <h3>필수 기재 항목 <span>Required</span></h3>
         <ul class="fields">
           <li><b>브랜드·제품명<i>필수</i></b><span>브랜드 또는 업체명과 홍보할 제품·서비스</span></li>
-          <li><b>블로그 등급별 건수<i>필수</i></b><span>1등급·2등급·3등급·최블 중 몇 건씩인지</span></li>
+          <li><b>내부 블로그 등급별 건수<i>필수</i></b><span>1등급·2등급·3등급·최블 중 몇 건씩인지</span></li>
           <li><b>키워드<i>필수</i></b><span>메인 1개와 서브·지역명</span></li>
           <li><b>제품·업체 설명<i>필수</i></b><span>특징, 가격, 이벤트, 위치 등</span></li>
           <li><b>원고 작성<i>필수</i></b><span>직접 전달 또는 대필 요청(+10,000원/건)</span></li>
@@ -825,7 +833,7 @@ body{padding-bottom:74px}
         <summary>간단 예시</summary>
         <div class="ex"><div class="ex-h">작성 예시 · 필라테스 센터 <em>Sample</em></div>
           <div class="ex-b">브랜드·제품명 : ○○ 필라테스 당산점
-블로그 등급별 건수 : 1등급 10건 · 2등급 5건
+내부 블로그 등급별 건수 : 1등급 10건 · 2등급 5건
 키워드 : 당산 필라테스 / 직장인 저녁반
 제품·업체 설명 : 당산역 도보 3분, 6:1 소그룹, 첫 체험 가능
 원고 작성 : 원고 대필 요청</div></div>
@@ -833,7 +841,7 @@ body{padding-bottom:74px}
       <div class="block">
         <h3>풀버전 작성 예시 <span>Full Example</span></h3>
         <details class="fb-d"><summary>블로그 배포 요청서 풀버전</summary><div class="ex"><div class="ex-b">브랜드·제품명 : ○○ 필라테스 당산점
-블로그 등급별 건수 : 1등급 10건 · 2등급 5건 (총 15건)
+내부 블로그 등급별 건수 : 1등급 10건 · 2등급 5건 (총 15건)
 키워드 : 메인 당산 필라테스 / 서브 당산역 필라테스, 직장인 저녁반
 제품·업체 설명 : 당산역 도보 3분. 6:1 소그룹 수업, 평일 밤 10시까지 운영. 첫 방문자 체험 수업 가능.
 원고 작성 : 원고 대필 요청 (+10,000원/건)
@@ -850,6 +858,7 @@ body{padding-bottom:74px}
 
 ※ 광고(대가) 표시는 모든 글에 넣습니다.</div></div></details>
       </div>
+      <p class="ref-go"><a class="fb-btn" href="./references.html?tab=blog&client=1">실제 레퍼런스 보러 가기 →</a></p>
     </section>
 
     <!-- 06 -->
@@ -862,17 +871,15 @@ body{padding-bottom:74px}
         <h3>400~500자 <span>프리미엄</span></h3>
         <div class="ex">
           <div class="ex-h">웨딩반지 후기 <em>400~500자</em></div>
-          <div class="ex-b">제목 : [광고] 기부반지 ㅇㅇㅇ에서 웨딩반지 계약 후기!!
+          <div class="ex-b">제목 : [광고] ○○에서 웨딩밴드 계약한 후기
 
-웨딩촬영을 앞두고 웨딩밴드를 맞추러 여기저기 엄청 돌아다녔는데요, 드디어 결정하고 후기 남겨요!
+촬영 날짜가 잡혀서 웨딩밴드를 먼저 알아봤어요. 매일 끼는 거라 장식이 많지 않은 디자인을 찾았고요.
 
-사실 저는 화려하고 번잡한 디자인은 별로라서 처음부터 무조건 심플한 거 사야지 생각했거든요. 근데 막상 돌아다녀보니까 심플한 디자인이 생각보다 많지도 않고, 딱 원하는 느낌이 잘 없었어요ㅠㅠ
+몇 군데 돌아본 뒤 지인 소개로 ○○에 갔어요. 손에 끼워 보니 두께와 착용감 차이가 커서, 사진만 보고 정하지 않길 잘했다 싶었어요.
 
-그러다 친구 추천으로 ㅇㅇㅇ을 알게 됐는데, 일단 디자인이 너무 예뻐서 놀랐어요. 심플한데 그냥 밋밋한 느낌 아니고, 딱 포인트 있는 세련된 느낌으로 완전 제 취향…!
+<span class="dim">(이하 생략) 상담에서 들은 제작 방식, 사이즈 수정 조건, 받은 날의 느낌 순으로 이어집니다.</span>
 
-<span class="dim">(이하 생략) 거기다 대표님이랑 디자이너분이 직접 디자인하고 제작까지 다 하는 곳이라, 금은방 도매 사입 상품이 아닌 점도 맘에 들었고, 가격도 프로모션 혜택을 다 챙기니 최종 122만원에 계약!</span>
-
-<span class="dim">댓1 : 혹시 리사이징도 가능한가요? / 작성자 : 네네! 사이즈 수정이랑 A/S도 무기한으로 가능해요!</span></div>
+<span class="dim">댓1 : 사이즈 수정도 되나요? / 작성자 : 상담 때 조건을 안내받았어요.</span></div>
         </div>
       </div>
 
@@ -881,15 +888,15 @@ body{padding-bottom:74px}
         <div class="ex">
           <div class="ex-h">셀프 시공 후기 <em>1,000~1,100자</em></div>
           <div class="ex-b">[광고] 업체에서 제품을 제공받아 작성했습니다.
-제목 : 강아지매트시공 직접 셀프로 했어요!
+제목 : 강아지 매트, 거실에 직접 깔아 본 후기
 
-저희 집 강아지가 워낙 뛰는 걸 좋아해서 맨날 거실에서 미끄러질 때마다 얼마나 조마조마했는지 몰라요ㅠㅠ 관절 다칠까 봐 걱정돼서 강아지매트시공 전문업체 견적 받아봤는데, 와.. 비용 듣고 기절초풍 할 뻔 했잖아요.
+강아지가 거실에서 자주 미끄러져서 매트를 알아봤어요. 시공을 맡길지 직접 깔지 고민하다가 퍼즐형으로 골랐습니다.
 
-<span class="dim">(중략) 50cm 퍼즐 조각이라 퍼즐 맞추듯 쉽게 할 수 있고, 업체 시공의 1/3도 안 되는 비용. 쿠키베이지·크림그레이로 컬러를 맞추니 인테리어도 깔끔해지고, 생활방수라 물걸레 한 번이면 끝.</span>
+<span class="dim">(중략) 치수 재는 방법, 조각 맞추는 순서, 가장자리 자르는 법, 색상 고른 이유를 사진과 함께 적습니다.</span>
 
-이제 강아지가 신나게 뛰어다녀도 안심되고, 층간소음도 덜 걱정돼서 정말 만족합니다.
+깔고 나서 강아지가 덜 미끄러지는 것 같아 마음이 놓였어요. 처음 하시는 분은 가구를 먼저 옮기고 시작하시는 게 편합니다.
 
-<span class="dim">댓1 : 손재주 없어도 돼요? / 작성자 : 저도 완전 똥손인데 퍼즐 맞추듯이 하는 거라 금방 끝났어요ㅎㅎ</span></div>
+<span class="dim">댓1 : 혼자서도 할 수 있나요? / 작성자 : 저는 혼자 했고, 자를 때만 시간이 걸렸어요.</span></div>
         </div>
         <div class="note"><b>분량별 옵션</b> — 기본형 200~300자(포함) · 프리미엄 400~500자(+5,000원) · 프로페셔널 1,000~1,100자(+10,000원) · 엘리트 5,000자 이상(+100,000원). 건당 금액입니다.</div>
       </div>
@@ -970,13 +977,14 @@ body{padding-bottom:74px}
 효과를 단정하거나 근거 없는 최상급 표현은 싣지 않습니다.
 원고 작성을 맡기면 +20,000원/건입니다.</div></div></details>
       </div>
+      <p class="ref-go"><a class="fb-btn" href="./references.html?tab=press&client=1">실제 레퍼런스 보러 가기 →</a></p>
     </section>
 
     <!-- 08 -->
     <section class="sec" id="hotdeal" data-for="hotdeal">
       <p class="kicker"><b>08</b>Hotdeal <i></i></p>
       <h2>핫딜 가이드라인 작성 예시</h2>
-      <p class="sec-lede">핫딜은 아래 여섯 줄만 채워 주세요.</p>
+      <p class="sec-lede">필수 3칸(상품 링크·메인 상품·최종가)만 채우면 접수할 수 있습니다. 나머지는 선택입니다.</p>
 
       <div class="fb-bar"><a class="fb-btn p" href="#write" data-pick="hotdeal">이 상품 작성하기 ↑</a></div>
       <div class="block">
@@ -987,6 +995,7 @@ body{padding-bottom:74px}
           <li><b>최종가<i>필수</i></b><span>실제 결제 금액</span></li>
           <li><b>희망 매체</b><span>맘스홀릭, 에펨코리아, 맘이베베, 뽐뿌 등</span></li>
           <li><b>희망 일시</b><span>날짜와 시간대</span></li>
+          <li><b>배송비·쿠폰 적용 방법</b><span>최종가가 되는 조건</span></li>
           <li><b>게시 경험 여부</b><span>해당 매체에 올려 본 적이 있는지</span></li>
         </ul>
       </div>
@@ -1039,6 +1048,7 @@ body{padding-bottom:74px}
 [함께 보내 주세요]
 상품 이미지, 쿠폰·할인 조건이 있다면 적용 방법</div></div></details>
       </div>
+      <p class="ref-go"><a class="fb-btn" href="./references.html?tab=hotdeal&client=1">실제 레퍼런스 보러 가기 →</a></p>
     </section>
 
     <!-- 09 -->
@@ -1156,6 +1166,7 @@ body{padding-bottom:74px}
 ※ 효과 단정·전후 비교 표현은 쓰지 않습니다.</div></div></details>
       </div>
       <div class="note">게시 24시간 안에 삭제된 건은 기존 원고로 1회 무상 재발행합니다.</div>
+      <p class="ref-go"><a class="fb-btn" href="./references.html?tab=danggeun&client=1">실제 레퍼런스 보러 가기 →</a></p>
     </section>
 
     <section class="sec" id="danggeun" data-for="danggeun">
@@ -1323,7 +1334,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
      opt:[{id:'goal',l:'목적 (여러 개 선택)',t:'check',o:['인지도·브랜딩','구매 전환·유입','신뢰·후기 확보','이벤트·프로모션']},{id:'url',l:'참고 URL',t:'text'},{id:'tone',l:'원고 예시·어투',t:'area'}]},
     blog:{label:'블로그 배포',req:[
       {id:'name',l:'브랜드·제품명',t:'text'},
-      {id:'grade',l:'블로그 등급별 건수',t:'nums',o:[['g1','1등급 (포스팅 개수 30~50개) · 15,000원','1등급(30~50)'],['g2','2등급 (포스팅 개수 50~80개) · 25,000원','2등급(50~80)'],['g3','3등급 (포스팅 개수 80~100개) · 35,000원','3등급(80~100)'],['g4','최블 · 60,000원','최블']],hint:'등급별 건수를 숫자로 적어 주세요. 최블은 최상위 블로그입니다.'},
+      {id:'grade',l:'내부 블로그 등급별 건수',t:'nums',o:[['g1','1등급 (포스팅 개수 30~50개) · 15,000원','1등급(30~50)'],['g2','2등급 (포스팅 개수 50~80개) · 25,000원','2등급(50~80)'],['g3','3등급 (포스팅 개수 80~100개) · 35,000원','3등급(80~100)'],['g4','최블 · 60,000원','최블']],hint:'등급별 건수를 숫자로 적어 주세요. 최블은 최상위 블로그입니다.'},
       {id:'kw',l:'키워드',t:'text',ph:'메인 1개 + 서브·지역명'},
       {id:'desc',l:'제품·업체 설명',t:'area'},
       {id:'writer',l:'원고 작성',t:'radio',o:['원고 전달 (직접 작성)','원고 대필 요청 (+10,000원/건)']}],
@@ -1346,7 +1357,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   /* 추가금: 건수를 적으면 합계를 함께 출력한다 */
   var FEE={
     cafe:[['vip','VIP 카페',18000],['vvip','VVIP 카페',50000],['night','주말·야간 발행',10000]],
-    'cafe-sns':[['vip','VIP 카페',18000],['vvip','VVIP 카페',50000],['night','주말·야간 발행',10000]],thread:[],blog:[['night','주말·야간 발행',10000]],
+    'cafe-sns':[['vip','VIP 카페',18000],['vvip','VVIP 카페',50000],['night','주말·야간 발행',10000]],thread:[['night','주말·야간 발행',10000]],blog:[['night','주말·야간 발행',10000]],
     hotdeal:[['night','주말·야간 발행',10000]],danggeun:[['night','주말·야간 발행',10000]],press:[['script','원고 작성 요청',20000]]
   };
   var RISK='고위험 업종 (병의원·코인·주식·금융·보험·법률·창업·부업)';
@@ -1356,7 +1367,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   var EX={
     cafe:'브랜드·제품명 : ○○ 순한 선크림 (무기자차 50ml)\n카페 바이럴 등급 : 프리미엄\n유형별 건수 : 질문형 5건 · 후기형 3건 · 정보형 2건 (합계 10건)\n강조 키워드·소구점 : 지성 피부 / 오후 번들거림 / 눈 시림 적음 / 덧발라도 안 밀림\n브랜드·상품 설명 : 무기자차인데 백탁이 옅은 편. 정가 18,000원, 12월 31일까지 1+1.\n희망 카페 : 파우더룸, 맘스홀릭 베이비 (URL 함께)\n원고 어투 : 30대 직장인, ~요체. 점심 뒤 번들거림 고민으로 시작\n\n좋은 점 : 상황(점심 뒤), 비교 기준(눈 시림·밀림), 가격·행사가 숫자로 있습니다.',
     'cafe-sns':'제품명 : ○○ 선크림\n업종·키워드 : 뷰티 / 선케어 / 지성 피부\n주 타겟 : 20~30대 지성 피부 직장인\n핵심 포인트 : 무기자차, 산뜻한 마무리 (자사몰 표기 기준)\n제품 링크 : https://…\n어투 : ~요체, 공감형\n주의 : 의학적 효능·"100%" 표현 금지',
-    blog:'브랜드·제품명 : ○○ 필라테스 당산점\n블로그 등급별 건수 : 1등급 10건 · 2등급 5건\n키워드 : 당산 필라테스 / 당산역 필라테스 / 직장인 저녁반\n설명 : 당산역 도보 3분, 6:1 소그룹, 첫 체험 1만 원, 평일 22시까지\n원고 작성 : 대필 요청\n꼭 넣기 : 주차 가능 여부, 예약 방법 · 꼭 빼기 : 감량 수치 약속',
+    blog:'브랜드·제품명 : ○○ 필라테스 당산점\n내부 블로그 등급별 건수 : 1등급 10건 · 2등급 5건\n키워드 : 당산 필라테스 / 당산역 필라테스 / 직장인 저녁반\n설명 : 당산역 도보 3분, 6:1 소그룹, 첫 체험 1만 원, 평일 22시까지\n원고 작성 : 대필 요청\n꼭 넣기 : 주차 가능 여부, 예약 방법 · 꼭 빼기 : 감량 수치 약속',
     press:'의뢰 업체명 : (주)○○\n송출 희망일 : 12월 22일 오전\n노출 키워드 : ○○ 선크림 / 무기자차 / 지성 피부\n기사 컨셉 : 겨울에도 자외선 차단을 찾는 수요에 맞춘 신제품 출시\n기사 팩트 : 12월 15일 출시, 50ml 18,000원, 자사몰·올리브영 판매, 인체적용시험 완료(보고서 첨부)',
     hotdeal:'상품 링크 : https://… (네이버 쇼핑 최저가 노출 중)\n메인 상품 : ○○ 국산 유자청 1kg 2병\n최종가 : 16,000원 (쿠폰 2,000원 적용, 무료배송)\n희망 매체 : 맘스홀릭 / 맘이베베\n희망 일시 : 12월 22일 17시 30분\n\n좋은 점 : 첫 줄에 올릴 최종가와 구성이 바로 보입니다.',
     thread:'브랜드·제품명 : ○○ 리커버리 잠옷\n유형별 건수 : 질문형 2건 · 후기형 2건 · 정보형 1건\n원고 방식 : 작성 포함\n강조 : 편한 착용감, 출장용, 가벼운 부피',
@@ -1367,7 +1378,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   if(!form)return;
   var store={},type='cafe',cache={};
   var cafeCfg={title:'카페 리스트',label:'희망 카페',field:'cafes',src:'./cafe_data.json',page:'cafe.html',ph:'카페명·업종 검색 (예: 맘, 부산, VIP)',
-    rows:function(d){return d.cafes.filter(function(c){return !c[15];}).sort(function(a,b){return (b[6]||0)-(a[6]||0);}).map(function(c){return {n:c[0],u:c[1],r:(d.c1s[c[2]]||'')+' · '+(c[9]==='O'?'발행 가능':'별도 문의'),g:c[13]?'VVIP':(c[12]?'VIP':'')};});}};
+    rows:function(d){return d.cafes.slice().sort(function(a,b){return (b[6]||0)-(a[6]||0);}).map(function(c){return {n:c[0],u:c[1],r:(d.c1s[c[2]]||'')+' · '+(c[9]==='O'&&!c[15]?'발행 가능':'별도 문의'),g:c[13]?'VVIP':(c[12]?'VIP':'')};});}};
   var PK={cafe:cafeCfg,'cafe-sns':cafeCfg,
     hotdeal:{title:'핫딜 채널 리스트',label:'희망 매체',field:'media',src:'./data.json',page:'index.html',ph:'채널명 검색 (예: 맘스홀릭, 뽐뿌)',
       rows:function(d){return d.cafe_hotdeal.concat(d.comm_hotdeal).map(function(r){return {n:String(r[3]),r:r[2]?Number(r[2]).toLocaleString('ko-KR')+'원':'',g:''};});}},
@@ -1423,6 +1434,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     }
     $('#wOpt').innerHTML=h;
     $('#wExample').textContent=EX[type];
+    $('#wRef').setAttribute('href','./references.html?tab='+(type==='cafe-sns'?'cafe':type)+'&client=1');
     lockClinic();
     update();
     picker();

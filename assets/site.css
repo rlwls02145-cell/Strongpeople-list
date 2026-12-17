@@ -5,8 +5,8 @@ p,li,dd,figcaption{text-wrap:pretty}
 .nb{display:inline-block}
 
 .spcta{margin:56px auto 24px;padding:44px 24px;max-width:1152px;width:calc(100% - 32px);box-sizing:border-box;background:#0B0B0B;color:#F2EFE9;border-radius:4px;text-align:center}
-.spcta-k{margin:0 0 14px;font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;font-size:11px;letter-spacing:.14em;color:rgba(242,239,233,.6)}
-.spcta h2{margin:0;font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-weight:500;font-size:clamp(23px,3.6vw,34px);line-height:1.4;letter-spacing:-.02em;color:#fff}
+.spcta-k{margin:0 0 14px;font-family:ui-monospace,"Wanted Sans Variable",Consolas,monospace;font-size:11px;letter-spacing:.14em;color:rgba(242,239,233,.6)}
+.spcta h2{margin:0;font-family:"Wanted Sans Variable","Wanted Sans Variable",serif;font-weight:500;font-size:clamp(23px,3.6vw,34px);line-height:1.4;letter-spacing:-.02em;color:#fff}
 .spcta p.spcta-s{margin:14px auto 0;max-width:34em;font-size:14.5px;line-height:1.75;color:rgba(242,239,233,.78);white-space:pre-line}
 .spcta-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
 .spcta-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.32);color:#fff}
