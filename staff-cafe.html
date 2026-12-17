@@ -76,6 +76,8 @@ td.n,th.n{text-align:right}
     <div class="card">
       <h2>2. 지역·키워드 검색 <span class="note">(쉼표로 여러 개 · 지역·상세지역·카페명 중 하나라도 맞으면 포함)</span></h2>
       <div class="row"><input type="text" id="q" class="grow" placeholder="예) 고양, 일산  /  파주  /  강원도  /  서울  /  양산"></div>
+      <div class="row"><span class="lbl">제외</span><input type="text" id="ex" class="grow" placeholder="제외 키워드 / 특정 카페 제외 (예: 레몬테라스, 중고나라, cafe.naver.com/imsanbu, 폭스바겐)"></div>
+      <p class="note" style="margin:6px 0 0">쉼표로 여러 개 · 카페명·카페 URL(슬러그 포함)·지역·상세지역 중 하나라도 맞으면 결과와 .xlsx에서 모두 뺍니다.</p>
     </div>
 
     <div class="card">
@@ -105,9 +107,10 @@ td.n,th.n{text-align:right}
     <div class="card">
       <h2>4. 결과 <span class="cnt" id="resCnt"></span></h2>
       <p class="note" id="resMeta"></p>
-      <div class="row"><button class="btn" id="dl" disabled>.xlsx 다운로드</button><span class="note" id="fname"></span></div>
+      <div class="row"><button class="btn" id="dl" disabled>.xlsx 다운로드</button><button class="btn sec hide" id="excReset" type="button">제외 초기화</button><span class="note" id="fname"></span></div>
       <div class="tw" style="margin-top:10px;max-height:420px"><table id="prev"><thead></thead><tbody></tbody></table></div>
       <p class="note" id="prevNote"></p>
+      <p class="note">표 맨 앞 체크를 해제하면 그 카페만 결과·.xlsx에서 빠집니다(상위 N곳은 먼저 자른 뒤 빼므로 N곳보다 줄어듭니다). 조건을 바꿔도 해제한 카페는 유지되고, [자동 세팅]·프리셋을 누르거나 [제외 초기화]를 누르면 풀립니다. 체크 열은 .xlsx에 들어가지 않습니다.</p>
     </div>
   </section>
 
@@ -171,13 +174,13 @@ td.n,th.n{text-align:right}
   var HAS_H = 0;
 
   /* ── 프리셋(실제 요청 빈도 기반 · 바꾸려면 여기만 고친다) ──
-     c1: 대카테고리 번호(c1s) · subs: 세부(c[3]) 값 · kw: 카페명 키워드(정규식 조각, 하나라도 맞으면 포함) */
+     c1: 대카테고리 번호(c1s) · subs: 세부(c[3]) 값 · kw: 카페명 키워드(정규식 조각, 하나라도 맞으면 포함) · ex: 프리셋 선택 시 제외어 칸에 자동으로 넣을 말(선택) */
   var PRESETS = [
     { n: '맘카페', c1: [2], subs: ['맘카페'], kw: [] },
     { n: '맘+뷰티+여성', c1: [2, 1], subs: ['맘카페', '교육/학습맘', '뷰티/미용', '뷰티/성형', '뷰티/피부', '뷰티/헤어', '패션/쇼핑', '결혼', '요리'], kw: ['여성'] },
     { n: '2030+신혼', c1: [1], subs: ['결혼', '패션/쇼핑', '뷰티/미용', '뷰티/피부', '요리'], kw: ['신혼', '2030', '20대', '30대', '웨딩', '혼수'] },
-    { n: '시니어', c1: [0, 6, 8, 10], subs: ['건강', '친목', '문화/예술', '코인/재테크', '부동산', '스포츠', '여행', '여행/국내', '캠핑'],
-      kw: ['시니어', '5060', '4050', '6070', '50대', '60대', '중장년', '장년', '실버', '은퇴', '퇴직', '노후', '인생2막', '100세', '백세', '어르신', '효도', '연금', '액티브', '황혼', '귀농', '귀촌'] },
+    { n: '시니어', c1: [], subs: ['건강', '운동', '부동산', '여행/국내', '캠핑'], ex: ['폭스바겐'],
+      kw: ['시니어', '5060', '4050', '6070', '50대', '60대', '중장년', '장년', '실버', '은퇴', '퇴직', '노후', '인생2막', '100세', '백세', '어르신', '효도', '연금', '액티브', '황혼', '귀농', '귀촌', '골프', '등산', '산악', '건강', '갱년기', '당뇨'] },
     { n: '쥬얼리', c1: [1], subs: ['결혼', '패션/쇼핑', '뷰티/미용'],
       kw: ['주얼리', '쥬얼리', '쥬엘리', '보석', '귀금속', '예물', '예단', '다이아', '반지', '커플링', '혼수', '웨딩', '신혼', '시계', '명품', '악세사리', '액세서리'] },
     { n: '여행+결혼', c1: [10, 1], subs: ['여행', '여행/국내', '결혼'], kw: [] },
@@ -185,7 +188,8 @@ td.n,th.n{text-align:right}
     { n: '병의원', c1: [0, 1], subs: ['건강', '건강/아이', '건강/헤어', '뷰티/성형', '뷰티/피부'], kw: ['병원', '의원', '치과', '한의', '요양', '병의원'] }
   ];
 
-  var S = { c1: new Set(), subs: new Set(), preset: '' };
+  var S = { c1: new Set(), subs: new Set(), preset: '', cl: null, autoEx: [] };   // cl: 복합 선택 묶음 [{c1:[],subs:[]}] (묶음 안은 AND · 묶음끼리는 OR), null 이면 c1·subs 전체 AND
+var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없으면 카페명)
   var list = [];   // 현재 결과(정렬·N곳 적용 전 단계는 내부에서 처리)
 
   var num = function (v) { return typeof v === 'number' ? v : (parseInt(String(v || '').replace(/,/g, ''), 10) || 0); };
@@ -233,26 +237,38 @@ td.n,th.n{text-align:right}
     $('c1box').addEventListener('click', function (e) {
       var b = e.target.closest('.chip'); if (!b) return;
       var i = +b.getAttribute('data-c'); if (S.c1.has(i)) S.c1.delete(i); else S.c1.add(i);
-      S.preset = ''; renderSel(); run();
+      S.preset = ''; S.cl = null; renderSel(); run();
     });
     $('subbox').addEventListener('click', function (e) {
       var b = e.target.closest('.chip'); if (!b) return;
       var v = b.getAttribute('data-s'); if (S.subs.has(v)) S.subs.delete(v); else S.subs.add(v);
-      S.preset = ''; renderSel(); run();
+      S.preset = ''; S.cl = null; renderSel(); run();
     });
     $('kw').addEventListener('input', function () { S.preset = ''; markPreset(); run(); });
-    ['q'].forEach(function (id) { $(id).addEventListener('input', run); });
+    ['q', 'ex'].forEach(function (id) { $(id).addEventListener('input', run); });
     ['fOk', 'fBlock', 'fLater', 'fVip', 'fMin', 'fTop', 'fSort', 'fSplit'].forEach(function (id) { $(id).addEventListener('change', run); });
     $('dl').addEventListener('click', download);
+    $('excReset').addEventListener('click', function () { EXC = new Set(); run(); });
+    $('prev').addEventListener('change', function (e) {
+      var cb = e.target.closest('input[data-k]'); if (!cb) return;
+      var k = cb.getAttribute('data-k'); if (cb.checked) EXC.delete(k); else EXC.add(k);
+      run();
+    });
     $('autoSet').addEventListener('click', function () { autoSet($('reqRaw').value); });
     renderSel(); run();
   }
   function setPreset(list, label) {
-    S.c1 = new Set(); S.subs = new Set(); var kws = [];
-    list.forEach(function (p) { p.c1.forEach(function (x) { S.c1.add(x); }); p.subs.forEach(function (x) { S.subs.add(x); }); kws = kws.concat(p.kw); });
+    S.c1 = new Set(); S.subs = new Set(); var kws = [], exs = [];
+    list.forEach(function (p) { p.c1.forEach(function (x) { S.c1.add(x); }); p.subs.forEach(function (x) { S.subs.add(x); }); kws = kws.concat(p.kw); exs = exs.concat(p.ex || []); });
+    S.cl = list.map(function (p) { return { c1: p.c1.slice(), subs: p.subs.slice() }; });
     S.preset = label; $('kw').value = kws.filter(function (v, i, a) { return a.indexOf(v) === i; }).join(', ');
+    /* 이전 프리셋이 자동으로 넣은 제외어는 빼고, 이번 프리셋 제외어를 합친다(직접 쓴 제외어는 그대로) */
+    var cur = terms($('ex').value).filter(function (t) { return S.autoEx.indexOf(t) < 0; });
+    S.autoEx = exs.filter(function (v, i, a) { return a.indexOf(v) === i; });
+    S.autoEx.forEach(function (t) { if (cur.indexOf(t) < 0) cur.push(t); });
+    $('ex').value = cur.join(', ');
   }
-  function applyPreset(i) { setPreset([PRESETS[i]], PRESETS[i].n); renderSel(); run(); }
+  function applyPreset(i) { EXC = new Set(); setPreset([PRESETS[i]], PRESETS[i].n); renderSel(); run(); }
   function markPreset() {
     document.querySelectorAll('#presets .pre').forEach(function (b) { b.setAttribute('aria-pressed', PRESETS[+b.getAttribute('data-i')].n === S.preset ? 'true' : 'false'); });
   }
@@ -272,7 +288,11 @@ td.n,th.n{text-align:right}
   /* 발행 구분 외 조건(카테고리·키워드·지역·VIP·3계정)을 모두 만족하는지 */
   function matchBase(c, ctx) {
     if (ctx.catOn || ctx.re) {
-      var hitCat = ctx.catOn && (!S.c1.size || S.c1.has(c[2])) && (!S.subs.size || S.subs.has(c[3]));
+      var hitCat = false;
+      if (ctx.catOn) {
+        if (S.cl) hitCat = S.cl.some(function (g) { return (g.c1.length || g.subs.length) && (!g.c1.length || g.c1.indexOf(c[2]) >= 0) && (!g.subs.length || g.subs.indexOf(c[3]) >= 0); });
+        else hitCat = (!S.c1.size || S.c1.has(c[2])) && (!S.subs.size || S.subs.has(c[3]));
+      }
       var hitKw = !!ctx.re && ctx.re.test(c[0]);
       if (!(hitCat || hitKw)) return false;
     }
@@ -289,21 +309,32 @@ td.n,th.n{text-align:right}
     }
     return true;
   }
+  /* 제외어(쉼표 구분): 카페명·카페 URL(슬러그 포함)·지역·상세지역 중 하나라도 포함하면 제외 */
+  function exTerms() {
+    return terms($('ex').value).map(function (t) { return norm(t.replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/+$/, '')); }).filter(Boolean);
+  }
+  function isExcluded(c, ex) {
+    if (!ex.length) return false;
+    var hay = [norm(c[0]), norm(String(c[1] || '').replace(/^https?:\/\//i, '')), norm(c[4]), norm(c[5])];
+    return ex.some(function (t) { return hay.some(function (h) { return h && h.indexOf(t) >= 0; }); });
+  }
+  var keyOf = function (c) { return String(c[1] || c[0] || ''); };
   /* 상단(발행 당장 가능 c[9]==='O') / 하단(발행 추후 가능 c[9]!=='O' && !c[15]) 분리 */
   function filtered() {
-    var ctx = { re: kwRe(), qs: terms($('q').value).map(regionTerm).map(norm), vip: $('fVip').value, noH: 0 };
+    var ctx = { re: kwRe(), qs: terms($('q').value).map(regionTerm).map(norm), vip: $('fVip').value, noH: 0 }, ex = exTerms(), exN = 0;
     ctx.catOn = S.c1.size > 0 || S.subs.size > 0;
     ctx.minAcc = +$('fMin').value;
     var okOnly = $('fOk').checked, later = $('fLater').checked, blk = $('fBlock').checked;
     var upper = [], lower = [];
     CAFES.forEach(function (c) {
       if (!matchBase(c, ctx)) return;
-      if (c[9] === 'O') { if (blk && c[15]) return; upper.push(c); return; }
+      if (c[9] === 'O') { if (blk && c[15]) return; if (isExcluded(c, ex)) { exN++; return; } upper.push(c); return; }
       if (okOnly && !later) return;
       if (c[15] && blk) return;   // 진입불가는 '진입불가 제외'를 끈 경우에만 하단에 들어간다
+      if (isExcluded(c, ex)) { exN++; return; }
       lower.push(c);
     });
-    run.stat = { noH: ctx.noH };
+    run.stat = { noH: ctx.noH, exN: exN };
     return { upper: upper, lower: lower };
   }
   function sorter() {
@@ -326,8 +357,11 @@ td.n,th.n{text-align:right}
     } else {
       groups = [{ name: '카페리스트', upper: cut(f.upper), lower: cut(f.lower) }];
     }
+    var all = groups, keep = function (c) { return !EXC.has(keyOf(c)); }, indiv = 0;
+    all.forEach(function (g) { indiv += g.upper.filter(function (c) { return !keep(c); }).length + g.lower.filter(function (c) { return !keep(c); }).length; });
+    groups = all.map(function (g) { return { name: g.name, upper: g.upper.filter(keep), lower: g.lower.filter(keep) }; });
     var total = groups.reduce(function (n, g) { return n + g.upper.length + g.lower.length; }, 0);
-    return { groups: groups, total: total, before: f.upper.length + f.lower.length,
+    return { groups: groups, all: all, indiv: indiv, total: total, before: f.upper.length + f.lower.length,
              nUpper: groups.reduce(function (n, g) { return n + g.upper.length; }, 0), nLower: groups.reduce(function (n, g) { return n + g.lower.length; }, 0) };
   }
   var HEAD = ['카테고리', '2차 카테고리', '지역', '상세지역', '카페명', '카페 URL', '회원수', '계정 위험도', '삭제 위험도'];
@@ -358,6 +392,9 @@ td.n,th.n{text-align:right}
     $('resCnt').textContent = r.total.toLocaleString() + '곳';
     var meta = ['발행 당장 가능 ' + r.nUpper.toLocaleString() + '곳' + (r.nLower ? ' · 발행 추후 가능(하단) ' + r.nLower.toLocaleString() + '곳' : '')];
     if ($('fTop').value !== '0') meta.push('상위 ' + $('fTop').value + '곳은 상·하단 블록마다 ' + ($('fSplit').checked ? '시트별로 ' : '') + '적용 (적용 전 ' + r.before.toLocaleString() + '곳)');
+    var exN = (run.stat || {}).exN || 0;
+    if (exN) meta.push('제외어로 뺀 카페 ' + exN.toLocaleString() + '곳');
+    if (r.indiv) meta.push('개별 제외 ' + r.indiv.toLocaleString() + '곳');
     if ($('fSplit').checked) meta.push('시트 ' + r.groups.length + '개: ' + r.groups.map(function (g) { return g.name + ' ' + (g.upper.length + g.lower.length); }).join(' · '));
     $('resMeta').textContent = meta.join(' · ');
     var noH = (run.stat || {}).noH || 0;
@@ -365,22 +402,24 @@ td.n,th.n{text-align:right}
     $('topNote').textContent = '';
     var fn = fileName(); $('fname').textContent = fn;
     $('dl').disabled = r.total === 0;
-    $('prev').querySelector('thead').innerHTML = '<tr>' + HEAD.map(function (h, i) { return '<th class="' + (i === 6 ? 'n' : '') + '">' + h + '</th>'; }).join('') + '</tr>';
+    $('excReset').classList.toggle('hide', !r.indiv);
+    $('excReset').textContent = '제외 초기화 (개별 제외 ' + r.indiv + '곳 해제)';
+    $('prev').querySelector('thead').innerHTML = '<tr><th>포함</th>' + HEAD.map(function (h, i) { return '<th class="' + (i === 6 ? 'n' : '') + '">' + h + '</th>'; }).join('') + '</tr>';
     var html = [], shown = 0, LIM = 100, cut = false;
-    var rowHtml = function (c) { return '<tr>' + toRow(c).map(function (v, i) { return '<td class="' + (i === 6 ? 'n' : '') + '">' + esc(i === 6 && v ? v.toLocaleString() : v) + '</td>'; }).join('') + '</tr>'; };
-    var band = function (t) { return '<tr><td colspan="9" style="background:#D9EAD3;font-weight:700;white-space:normal">' + esc(t) + '</td></tr>'; };
-    r.groups.forEach(function (g) {
-      if (r.groups.length > 1 && (g.upper.length + g.lower.length)) html.push('<tr><td colspan="9" style="background:#eef5f6;font-weight:700">시트: ' + esc(g.name) + '</td></tr>');
+    var rowHtml = function (c) { var off = EXC.has(keyOf(c)); return '<tr' + (off ? ' style="opacity:.45;text-decoration:line-through"' : '') + '><td><input type="checkbox" data-k="' + esc(keyOf(c)) + '"' + (off ? '' : ' checked') + ' aria-label="이 카페 포함"></td>' + toRow(c).map(function (v, i) { return '<td class="' + (i === 6 ? 'n' : '') + '">' + esc(i === 6 && v ? v.toLocaleString() : v) + '</td>'; }).join('') + '</tr>'; };
+    var band = function (t) { return '<tr><td colspan="10" style="background:#D9EAD3;font-weight:700;white-space:normal">' + esc(t) + '</td></tr>'; };
+    r.all.forEach(function (g) {
+      if (r.all.length > 1 && (g.upper.length + g.lower.length)) html.push('<tr><td colspan="10" style="background:#eef5f6;font-weight:700">시트: ' + esc(g.name) + '</td></tr>');
       html.push(band(BANNER_TOP));
       g.upper.forEach(function (c) { if (shown < LIM) { html.push(rowHtml(c)); shown++; } else cut = true; });
       if (g.lower.length) {
-        html.push('<tr><td colspan="9" style="height:30px;background:#fff"></td></tr>');
+        html.push('<tr><td colspan="10" style="height:30px;background:#fff"></td></tr>');
         BANNER_LOW.forEach(function (t) { html.push(band(t)); });
         g.lower.forEach(function (c) { if (shown < LIM) { html.push(rowHtml(c)); shown++; } else cut = true; });
       }
     });
-    $('prev').querySelector('tbody').innerHTML = r.total ? html.join('') : '';
-    $('prevNote').textContent = cut ? '미리보기는 위 ' + LIM + '곳만 보여 줍니다. 다운로드 파일에는 ' + r.total.toLocaleString() + '곳이 모두 들어갑니다.' : (r.total ? '' : '조건에 맞는 카페가 없습니다.');
+    $('prev').querySelector('tbody').innerHTML = (r.total || r.indiv) ? html.join('') : '';
+    $('prevNote').textContent = cut ? '미리보기는 위 ' + LIM + '곳만 보여 줍니다(개별 제외 체크도 이 범위). 다운로드 파일에는 체크된 ' + r.total.toLocaleString() + '곳이 모두 들어갑니다.' : (r.total ? '' : (r.indiv ? '체크를 모두 해제했습니다. 다시 체크하거나 [제외 초기화]를 누르세요.' : '조건에 맞는 카페가 없습니다.'));
   }
   function sheetName(s, used) {
     var n = String(s).replace(/[\[\]:*?\/\\]/g, '·').slice(0, 31) || 'sheet', k = n, i = 2;
@@ -465,11 +504,45 @@ td.n,th.n{text-align:right}
     });
     return f;
   }
-  function pickPresets(val) {
-    var nv = norm(val); if (!nv) return [];
-    var ex = PRESETS.filter(function (p) { return norm(p.n) === nv; }); if (ex.length) return ex;
-    var hit = PRESETS.filter(function (p) { return nv.indexOf(norm(p.n)) >= 0; });
-    return hit.filter(function (p) { return !hit.some(function (o) { return o !== p && norm(o.n).indexOf(norm(p.n)) >= 0 && norm(o.n).length > norm(p.n).length; }); });
+  /* '○○ 제외' 에서 제외어 뽑기. VIP·진입불가·계정 조건 등 옵션 말은 제외어로 보지 않는다 */
+  var EX_RE = /((?:[^\s,，、;\/|+]+(?:\s*[,，、]\s*|\/))*[^\s,，、;\/|+]+)\s*(?:은|는|을|를|도)?\s*(?:만\s*)?(?:제외|빼고|빼주|빼줘|빼 주)/g;
+  var EX_STOP = /^(v?vip|vip\/vvip|vip·vvip|등급|이상|이하|진입불가|추후|하단|가능|발행|카페|카테고리|그리고|및|등|모두|전부|전체|해주세요|부탁드립니다)$/i;
+  var EX_URL = /^(https?:\/\/)?(www\.)?(m\.)?(cafe\.)?naver\.com\/?$/i;
+  /* '서울, 중고나라/레몬테라스 제외' 한 덩어리 → {ex: 제외어, keep: 지역 조건으로 남길 말}. 마지막 말은 항상 제외어, 앞쪽 말이 지역이면 지역 조건으로 둔다 */
+  function splitChain(chunk) {
+    var rs = regionSet(), flat = [], ex = [], keep = [];
+    chunk.split(/[,，、·&]/).map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (x) {
+      if (/\./.test(x)) flat.push(x); else x.split('/').forEach(function (y) { if (y.trim()) flat.push(y.trim()); });   // URL 은 / 로 쪼개지 않는다
+    });
+    flat.forEach(function (w, i) {
+      w = w.replace(/[()\[\]"'“”]/g, '').trim();
+      if (i < flat.length - 1 && rs[norm(regionTerm(w))]) { keep.push(w); return; }
+      if (w.length >= 2 && !EX_STOP.test(w) && !/계정|vvip|vip/i.test(w) && !EX_URL.test(w)) ex.push(w); else if (!EX_STOP.test(w) && !/vip/i.test(w) && w.length >= 2) keep.push(w);
+    });
+    return { ex: ex, keep: keep };
+  }
+  function extractEx(text) {
+    var out = [], m; EX_RE.lastIndex = 0;
+    while ((m = EX_RE.exec(String(text || '')))) splitChain(m[1]).ex.forEach(function (w) { if (out.indexOf(w) < 0) out.push(w); });
+    return out;
+  }
+  function stripEx(text) {
+    EX_RE.lastIndex = 0;
+    return String(text || '').replace(EX_RE, function (all, chunk) { return ' ' + splitChain(chunk).keep.join(', ') + ' '; }).replace(/[()\[\]]/g, ' ');
+  }
+  /* 카테고리 문구 → 프리셋 여러 개 + 남은 토큰 */
+  function planCat(txt) {
+    var picked = [], raw = ' ' + txt + ' ';
+    var whole = PRESETS.filter(function (p) { return norm(p.n) === norm(txt); });
+    if (whole.length) { picked = whole; raw = ' '; }
+    else {
+      PRESETS.slice().sort(function (a, b) { return b.n.length - a.n.length; }).forEach(function (p) {
+        var re = new RegExp(p.n.replace(/\s+/g, '').split('').map(function (ch) { return ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('\\s*'), 'i');
+        if (re.test(raw)) { picked.push(p); raw = raw.replace(re, ' '); }
+      });
+    }
+    var tokens = raw.split(/[+,，、\/·&|]|\s+|및|그리고/).map(function (x) { return x.trim(); }).filter(function (x) { return x.length >= 2; });
+    return { presets: picked, tokens: tokens };
   }
   function ensureOpt(sel, v) {
     var has = Array.prototype.some.call(sel.options, function (o) { return o.value === String(v); });
@@ -480,24 +553,35 @@ td.n,th.n{text-align:right}
     if (!D) return;
     var f = parseRequest(text), msg = [], left = [];
     /* 초기화 */
-    S = { c1: new Set(), subs: new Set(), preset: '' }; $('kw').value = ''; $('q').value = '';
+    S = { c1: new Set(), subs: new Set(), preset: '', cl: null, autoEx: [] }; EXC = new Set(); $('kw').value = ''; $('q').value = ''; $('ex').value = '';
     $('fOk').checked = true; $('fBlock').checked = true; $('fLater').checked = false; $('fVip').value = 'all'; $('fMin').value = '0'; $('fTop').value = '0'; $('fSplit').checked = false;
-    /* 카테고리 */
-    if (f.cat) {
-      var ps = pickPresets(f.cat);
-      if (ps.length) { setPreset(ps, ps.map(function (p) { return p.n; }).join('+')); msg.push('프리셋 ' + S.preset); }
-      else {
-        var kws = [], names = [];
-        f.cat.split(/[+,，\/·&]|\s+|및/).map(function (x) { return x.trim(); }).filter(function (x) { return x.length >= 2; }).forEach(function (tk) {
-          var n = norm(tk), got = false;
-          C1S.forEach(function (c, i) { if (norm(c).indexOf(n) >= 0) { S.c1.add(i); got = true; } });
-          if (!got) { var subs = {}; CAFES.forEach(function (c) { if (c[3] && norm(c[3]).indexOf(n) >= 0) subs[c[3]] = 1; }); Object.keys(subs).forEach(function (s) { S.subs.add(s); got = true; }); }
-          if (!got) kws.push(tk); names.push(tk);
-        });
-        $('kw').value = kws.join(', '); S.preset = '';
-        msg.push('카테고리 ' + names.join('·') + (kws.length ? ' (카페명 키워드: ' + kws.join(', ') + ')' : ''));
-      }
+    var exWords = extractEx(f.all);   // '레몬테라스 제외' 류
+    var catTxt = stripEx(f.cat);
+    /* 카테고리: 프리셋·대카테고리·세부 키워드를 +,/·& 로 쪼개 모두 함께 선택 */
+    if (catTxt.trim()) {
+      var plan = planCat(catTxt), names = [];
+      if (plan.presets.length) { setPreset(plan.presets, plan.presets.map(function (p) { return p.n; }).join('+')); msg.push('프리셋 ' + S.preset); }
+      else { S.cl = []; }
+      var kws = terms($('kw').value);
+      plan.tokens.forEach(function (tk) {
+        var n = norm(tk), c1h = [], subh = {};
+        C1S.forEach(function (c, i) { if (norm(c).indexOf(n) >= 0) c1h.push(i); });
+        if (c1h.length) { c1h.forEach(function (i) { S.c1.add(i); }); S.cl.push({ c1: c1h, subs: [] }); names.push('대카테고리 ' + tk); return; }
+        CAFES.forEach(function (c) { if (c[3] && norm(c[3]).indexOf(n) >= 0) subh[c[3]] = 1; });
+        var sk = Object.keys(subh);
+        if (sk.length) { sk.forEach(function (x) { S.subs.add(x); }); S.cl.push({ c1: [], subs: sk }); names.push('세부 ' + tk); return; }
+        if (kws.indexOf(tk) < 0) kws.push(tk); names.push('카페명 키워드 ' + tk);
+      });
+      if (!S.cl || !S.cl.length) S.cl = null;
+      $('kw').value = kws.join(', ');
+      if (!plan.presets.length) S.preset = '';
+      if (plan.tokens.length) msg.push((plan.presets.length ? '추가 ' : '카테고리 ') + names.join(' · '));
     }
+    /* 제외어: 원문의 '○○ 제외' 를 제외 칸에 합친다 */
+    var curEx = terms($('ex').value);
+    exWords.forEach(function (w) { if (curEx.indexOf(w) < 0) curEx.push(w); });
+    $('ex').value = curEx.join(', ');
+    if (exWords.length) msg.push('제외 ' + exWords.join(', '));
     /* 문자열 전체에서 옵션 읽기 */
     var low = (f.vip + ' ' + f.etc.join(' ') + ' ' + f.all).toLowerCase();
     if (/vip\s*[\/,·&및]\s*vvip\s*(제외|빼|불가|없)/.test(low) || /(?:^|[^v])vip\s*(제외|빼|불가|없)/.test(low)) { $('fVip').value = 'vip'; msg.push('VIP·VVIP 제외'); }
@@ -509,7 +593,7 @@ td.n,th.n{text-align:right}
     if (/추후|계정\s*작업\s*후|하단\s*포함/.test(low)) { $('fLater').checked = true; msg.push('추후 가능 하단 포함'); }
     /* 지역: 라벨 값 + 기타 요청사항 중 지역으로 보이는 토큰 */
     var rs = regionSet(), regs = [];
-    var pool = (f.region ? f.region + ',' : '') + f.etc.join(',');
+    var pool = stripEx((f.region ? f.region + ',' : '') + f.etc.join(','));
     pool.replace(/3\s*계정\s*(이상)?/g, ' ').replace(/상위\s*\d+\s*곳?|\d+\s*곳|top\s*\d+/ig, ' ').replace(/v?vip\s*[^,，\s]*/ig, ' ')
         .replace(/카테고리\s*별|시트\s*(별|분리|나눠|따로)|추후\s*가능?|하단\s*포함/g, ' ')
         .split(/[,，、\/·\n]+|\s+/).map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (tk) {
@@ -527,9 +611,10 @@ td.n,th.n{text-align:right}
   window.__autoSet = autoSet;
 
   /* ═════════ 탭 B ═════════ */
+  var GAS_DEFAULT_URL = '';   // 사내 웹앱(/exec) 기본 주소 — 배포 뒤 여기만 채운다
   var PV = [];   // {cafe, url, ids[], all, status, match:{name,url}|null, src}
   function initB() {
-    $('gasUrl').value = localStorage.getItem('sp_staff_gas_url') || '';
+    $('gasUrl').value = localStorage.getItem('sp_staff_gas_url') || GAS_DEFAULT_URL;   // 저장값이 없을 때만 기본 URL (PIN 은 코드에 두지 않고 직원이 1회 입력)
     $('gasPin').value = localStorage.getItem('sp_staff_pin') || '';
     $('saveSet').addEventListener('click', function () {
       localStorage.setItem('sp_staff_gas_url', $('gasUrl').value.trim());
