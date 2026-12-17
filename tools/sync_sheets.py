@@ -129,9 +129,19 @@ def cafe_out(m, new, cur):
             lst.append(v)
         return lst.index(v)
 
+    # c[21](3계정 이상 1/0)은 sync_spa_accounts.py 가 쓰는 칸이라 시트에는 없다 → 항상 지금 웹 값을 그대로 둔다.
+    # c[21] 이 채워진 행(= SPA 가 판정한 행)은 c[9]·c[15] 도 SPA 값을 지킨다(시트 '발행' 칸이 바뀌어도 다음 sync-spa 전까지 흔들리지 않게).
+    # c[22](삭제 위험도)는 시트에서 오는 값이라 3방향 병합 결과를 쓴다.
+    cur_by = {c[1].lower().rstrip('/'): c for c in cur.get('cafes', [])}
     cafes = []
     for r in m.values():
         row = [r['f%d' % i] for i in range(21)]
+        old = cur_by.get(r['f1'].lower().rstrip('/'))
+        flag = old[21] if old is not None and len(old) > 21 else ''
+        if flag in (0, 1):
+            row[9], row[15] = old[9], old[15]
+        row.append(flag)
+        row.append(r.get('f22', old[22] if old is not None and len(old) > 22 else ''))
         row[2] = at(c1s, r['f2'])
         row[7] = at(ranks, r['f7']) if r['f7'] else -1
         row[20] = [tab_i[t] for t in r['f20'] if t in tab_i]

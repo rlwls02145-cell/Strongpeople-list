@@ -241,6 +241,8 @@ def build_cafe():
             clean(c.get('ban')), bit(c.get('noEntry')), clean(c.get('risk')),
             clean(c.get('noname')), bit(c.get('link')), bit(c.get('gen')),
             [tab_idx[t] for t in c['tabs'] if t in tab_idx],
+            '',                       # c[21] 3계정 이상 여부(1/0) — sync_spa_accounts.py 가 채운다(시트 미반영이면 빈 칸)
+            clean(c.get('del')),      # c[22] 삭제 위험도 (시트 미체크 시 빈 문자열) · c[16] 은 계정 위험도
         ])
 
     ch, cmh, cmg = parse_price_block()

@@ -19,3 +19,4 @@
 - 2026-12-17 방침: 인바운드 4종(proposal-in-1~4.html)은 삭제하지 않고 유지하되, 일반 웹 수정 시 함께 재빌드·수정하는 대상에서 제외(매체 수 등 일반 수정에 따라가지 않음).
 - 2026-12-17 (대표 지시): cafe·index(핫딜)·press ↔ guide 양방향 선택·추가·삭제 연동(`assets/guidepick.js`, `sp_guide_hotdeal_v1`·`sp_guide_press_v1`), guide 폼 값 sessionStorage 유지, 칸 아래 칩 ×·`리스트에서 추가·수정`. proposal-in 은 제외.
 - 2026-12-17 (대표 지시): 사내 전용 `staff-cafe.html` 신설(고객 `?client=1`에서는 열리지 않고 어느 페이지에서도 링크하지 않음, `PAGE` 정규식·`live_check` PAGES 미포함). 탭 A 카페리스트 .xlsx 추출(프리셋 8종·지역/키워드 쉼표 검색·필터·SheetJS), 탭 B 활정·등급하락 시트 반영 초안(Apps Script `doPost`, 스크립트 속성 `STAFF_PIN`). `cafe_data.json` 카페 배열 `[21]` = 가능 계정 수(H열 정수, `sync_spa_accounts.py`가 기록, `cafe.html`은 읽지 않음).
+- 2026-12-17 (대표 지시): staff-cafe 2차 — cafe_data `c[21]`=3계정 이상 1/0(가능 계정 수 숫자 비노출), `c[22]`=삭제 위험도, 엑셀 정본 양식(ExcelJS·9열·상하 2단), 요청 원문 자동 세팅, 시니어·쥬얼리 프리셋 확대. sync_sheets는 `c[21]`과 SPA 판정 행의 `c[9]`·`c[15]`를 항상 보존.

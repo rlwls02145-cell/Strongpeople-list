@@ -60,6 +60,12 @@ td.n,th.n{text-align:right}
   <!-- ───────── 탭 A ───────── -->
   <section id="paneA">
     <div class="card">
+      <h2>요청 양식 원문 붙여넣기 <span class="note">(카카오워크 요청 글을 그대로 붙여 넣고 [자동 세팅])</span></h2>
+      <textarea id="reqRaw" style="min-height:84px" placeholder="1. 카테고리 : 2030+신혼 / 3. vip 여부 : vip제외 / 4. 기타 요청사항 : 3계정 이상, 강원도"></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn" id="autoSet" type="button">자동 세팅</button><span class="note" id="autoMsg">프리셋·지역·VIP·3계정 이상·상위 N곳·카테고리별 시트를 아래에서 자동으로 체크합니다. 세팅 뒤 직접 고쳐도 됩니다.</span></div>
+    </div>
+
+    <div class="card">
       <h2>1. 업종 프리셋 <span class="note">(누르면 대카테고리·세부 키워드가 아래에 자동 선택됩니다 · 직접 바꿔도 됩니다)</span></h2>
       <div class="row" id="presets"></div>
       <div class="row"><span class="lbl">대카테고리</span><div class="row" id="c1box" style="gap:6px"></div></div>
@@ -77,18 +83,20 @@ td.n,th.n{text-align:right}
       <div class="row">
         <label class="ck"><input type="checkbox" id="fOk" checked> 발행 가능만</label>
         <label class="ck"><input type="checkbox" id="fBlock" checked> 진입불가 제외</label>
+        <label class="ck"><input type="checkbox" id="fLater"> 발행 추후 가능 하단 포함</label>
       </div>
+      <p class="note" style="margin:6px 0 0">‘발행 가능만’을 끄거나 ‘하단 포함’을 켜면 발행 추후 가능 카페가 엑셀 하단 블록으로 따로 붙습니다(진입불가 제외).</p>
       <div class="row"><span class="lbl">VIP 등급</span>
         <select id="fVip"><option value="all">전체 (VIP·VVIP 포함)</option><option value="vip">VIP·VVIP 모두 제외 (_vip제외)</option><option value="vvip">VVIP만 제외 (_vvip제외)</option></select>
       </div>
-      <div class="row"><span class="lbl">최소 가능 계정</span>
+      <div class="row"><span class="lbl">계정 조건</span>
         <select id="fMin"><option value="0">전체</option><option value="3">3계정 이상</option></select>
         <span class="note" id="minNote"></span>
       </div>
       <div class="row"><span class="lbl">상위 N곳</span>
         <select id="fTop"><option value="0">전체</option><option value="20">상위 20곳</option><option value="50">상위 50곳</option></select>
         <span class="lbl" style="min-width:auto">정렬</span>
-        <select id="fSort"><option value="mem">회원수 내림차순</option><option value="memAsc">회원수 오름차순</option><option value="acc">가능계정수 내림차순</option><option value="name">카페명 가나다순</option></select>
+        <select id="fSort"><option value="mem">회원수 내림차순</option><option value="memAsc">회원수 오름차순</option><option value="name">카페명 가나다순</option></select>
         <label class="ck"><input type="checkbox" id="fSplit"> 카테고리별 시트</label>
         <span class="note" id="topNote"></span>
       </div>
@@ -145,7 +153,7 @@ td.n,th.n{text-align:right}
 </div>
 
 <div id="guard" class="hide">사내 전용 페이지입니다. 고객용 화면에서는 열리지 않습니다.</div>
-<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 <script>
 (function () {
   'use strict';
@@ -168,8 +176,10 @@ td.n,th.n{text-align:right}
     { n: '맘카페', c1: [2], subs: ['맘카페'], kw: [] },
     { n: '맘+뷰티+여성', c1: [2, 1], subs: ['맘카페', '교육/학습맘', '뷰티/미용', '뷰티/성형', '뷰티/피부', '뷰티/헤어', '패션/쇼핑', '결혼', '요리'], kw: ['여성'] },
     { n: '2030+신혼', c1: [1], subs: ['결혼', '패션/쇼핑', '뷰티/미용', '뷰티/피부', '요리'], kw: ['신혼', '2030', '20대', '30대', '웨딩', '혼수'] },
-    { n: '시니어', c1: [], subs: [], kw: ['시니어', '5060', '4050', '중장년', '실버', '은퇴', '노후', '인생2막'] },
-    { n: '쥬얼리', c1: [1], subs: ['결혼', '패션/쇼핑'], kw: ['주얼리', '쥬얼리', '보석', '귀금속', '예물'] },
+    { n: '시니어', c1: [0, 6, 8, 10], subs: ['건강', '친목', '문화/예술', '코인/재테크', '부동산', '스포츠', '여행', '여행/국내', '캠핑'],
+      kw: ['시니어', '5060', '4050', '6070', '50대', '60대', '중장년', '장년', '실버', '은퇴', '퇴직', '노후', '인생2막', '100세', '백세', '어르신', '효도', '연금', '액티브', '황혼', '귀농', '귀촌'] },
+    { n: '쥬얼리', c1: [1], subs: ['결혼', '패션/쇼핑', '뷰티/미용'],
+      kw: ['주얼리', '쥬얼리', '쥬엘리', '보석', '귀금속', '예물', '예단', '다이아', '반지', '커플링', '혼수', '웨딩', '신혼', '시계', '명품', '악세사리', '액세서리'] },
     { n: '여행+결혼', c1: [10, 1], subs: ['여행', '여행/국내', '결혼'], kw: [] },
     { n: '자동차+바이크', c1: [7], subs: ['자동차', '바이크'], kw: [] },
     { n: '병의원', c1: [0, 1], subs: ['건강', '건강/아이', '건강/헤어', '뷰티/성형', '뷰티/피부'], kw: ['병원', '의원', '치과', '한의', '요양', '병의원'] }
@@ -186,8 +196,8 @@ td.n,th.n{text-align:right}
   /* ───────── 데이터 로드 ───────── */
   fetch('cafe_data.json?_=' + Date.now()).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
     D = d; CAFES = d.cafes || []; C1S = d.c1s || [];
-    HAS_H = CAFES.filter(function (c) { return c[21] != null && c[21] !== ''; }).length;
-    $('loadMsg').textContent = '카페 ' + CAFES.length.toLocaleString() + '곳 · 업데이트 ' + (d.updated || '') + ' · 가능 계정수(c[21]) 반영 ' + HAS_H.toLocaleString() + '곳';
+    HAS_H = CAFES.filter(function (c) { return c[21] === 0 || c[21] === 1; }).length;
+    $('loadMsg').textContent = '카페 ' + CAFES.length.toLocaleString() + '곳 · 업데이트 ' + (d.updated || '') + ' · 3계정 이상 판정(c[21]) 반영 ' + HAS_H.toLocaleString() + '곳';
     initA(); initB();
   }).catch(function (e) { $('loadMsg').innerHTML = '<span class="warn">cafe_data.json 을 불러오지 못했습니다 (' + esc(e.message) + ')</span>'; });
 
@@ -202,6 +212,20 @@ td.n,th.n{text-align:right}
   });
 
   /* ═════════ 탭 A ═════════ */
+  var REGION_FULL = { '충청남도': '충남', '충청북도': '충북', '전라남도': '전남', '전라북도': '전북', '경상남도': '경남', '경상북도': '경북', '전북특별자치도': '전북', '강원특별자치도': '강원', '제주특별자치도': '제주', '경기': '경기', '서울': '서울' };
+  var REGION_SET = null;
+  function regionSet() {
+    if (REGION_SET) return REGION_SET;
+    var s = {}; CAFES.forEach(function (c) { [c[4], c[5]].forEach(function (v) { v = norm(v); if (v && v.length >= 2) s[v] = 1; }); });
+    REGION_SET = s; return s;
+  }
+  function regionTerm(t) {
+    t = String(t || '').trim();
+    if (REGION_FULL[t]) return REGION_FULL[t];
+    t = t.replace(/(특별자치도|특별자치시|특별시|광역시)$/, '');
+    if (t.length >= 3 && /[도시]$/.test(t)) t = t.slice(0, -1);
+    return t;
+  }
   function initA() {
     $('presets').innerHTML = PRESETS.map(function (p, i) { return '<button class="pre" type="button" data-i="' + i + '" aria-pressed="false">' + esc(p.n) + '</button>'; }).join('');
     $('c1box').innerHTML = C1S.map(function (n, i) { return '<button class="chip" type="button" data-c="' + i + '" aria-pressed="false">' + esc(n) + '</button>'; }).join('');
@@ -218,16 +242,17 @@ td.n,th.n{text-align:right}
     });
     $('kw').addEventListener('input', function () { S.preset = ''; markPreset(); run(); });
     ['q'].forEach(function (id) { $(id).addEventListener('input', run); });
-    ['fOk', 'fBlock', 'fVip', 'fMin', 'fTop', 'fSort', 'fSplit'].forEach(function (id) { $(id).addEventListener('change', run); });
+    ['fOk', 'fBlock', 'fLater', 'fVip', 'fMin', 'fTop', 'fSort', 'fSplit'].forEach(function (id) { $(id).addEventListener('change', run); });
     $('dl').addEventListener('click', download);
+    $('autoSet').addEventListener('click', function () { autoSet($('reqRaw').value); });
     renderSel(); run();
   }
-  function applyPreset(i) {
-    var p = PRESETS[i];
-    S.c1 = new Set(p.c1); S.subs = new Set(p.subs); S.preset = p.n;
-    $('kw').value = p.kw.join(', ');
-    renderSel(); run();
+  function setPreset(list, label) {
+    S.c1 = new Set(); S.subs = new Set(); var kws = [];
+    list.forEach(function (p) { p.c1.forEach(function (x) { S.c1.add(x); }); p.subs.forEach(function (x) { S.subs.add(x); }); kws = kws.concat(p.kw); });
+    S.preset = label; $('kw').value = kws.filter(function (v, i, a) { return a.indexOf(v) === i; }).join(', ');
   }
+  function applyPreset(i) { setPreset([PRESETS[i]], PRESETS[i].n); renderSel(); run(); }
   function markPreset() {
     document.querySelectorAll('#presets .pre').forEach(function (b) { b.setAttribute('aria-pressed', PRESETS[+b.getAttribute('data-i')].n === S.preset ? 'true' : 'false'); });
   }
@@ -244,63 +269,72 @@ td.n,th.n{text-align:right}
     var t = terms($('kw').value).map(function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
     return t.length ? new RegExp(t.join('|'), 'i') : null;
   }
+  /* 발행 구분 외 조건(카테고리·키워드·지역·VIP·3계정)을 모두 만족하는지 */
+  function matchBase(c, ctx) {
+    if (ctx.catOn || ctx.re) {
+      var hitCat = ctx.catOn && (!S.c1.size || S.c1.has(c[2])) && (!S.subs.size || S.subs.has(c[3]));
+      var hitKw = !!ctx.re && ctx.re.test(c[0]);
+      if (!(hitCat || hitKw)) return false;
+    }
+    if (ctx.qs.length) {
+      var hay = [norm(c[4]), norm(c[5]), norm(c[0])];
+      if (!ctx.qs.some(function (t) { return hay.some(function (h) { return h.indexOf(t) >= 0; }); })) return false;
+    }
+    if (ctx.vip === 'vip' && (c[12] || c[13])) return false;
+    if (ctx.vip === 'vvip' && c[13]) return false;
+    if (ctx.minAcc) {
+      if (c[21] === 1) { /* 3계정 이상 */ }
+      else if (c[21] === 0) return false;
+      else { ctx.noH++; if (c[9] !== 'O') return false; }   // c[21] 미반영: 발행가능(O)=3계정 이상 규칙으로 대체 판정
+    }
+    return true;
+  }
+  /* 상단(발행 당장 가능 c[9]==='O') / 하단(발행 추후 가능 c[9]!=='O' && !c[15]) 분리 */
   function filtered() {
-    var re = kwRe(), qs = terms($('q').value).map(norm);
-    var catOn = S.c1.size > 0 || S.subs.size > 0;
-    var minAcc = +$('fMin').value, vip = $('fVip').value;
-    var okOnly = $('fOk').checked, blk = $('fBlock').checked;
-    var stat = { noH: 0 };
-    var out = CAFES.filter(function (c) {
-      if (catOn || re) {
-        var hitCat = catOn && (!S.c1.size || S.c1.has(c[2])) && (!S.subs.size || S.subs.has(c[3]));
-        var hitKw = !!re && re.test(c[0]);
-        if (!(hitCat || hitKw)) return false;
-      }
-      if (qs.length) {
-        var hay = [norm(c[4]), norm(c[5]), norm(c[0])];
-        if (!qs.some(function (t) { return hay.some(function (h) { return h.indexOf(t) >= 0; }); })) return false;
-      }
-      if (okOnly && c[9] !== 'O') return false;
-      if (blk && c[15]) return false;
-      if (vip === 'vip' && (c[12] || c[13])) return false;
-      if (vip === 'vvip' && c[13]) return false;
-      if (minAcc) {
-        var h = c[21];
-        if (h == null || h === '') { stat.noH++; if (c[9] !== 'O') return false; }   // 미반영: 발행가능(O)=3계정 이상 규칙으로 대체 판정
-        else if (num(h) < minAcc) return false;
-      }
-      return true;
+    var ctx = { re: kwRe(), qs: terms($('q').value).map(regionTerm).map(norm), vip: $('fVip').value, noH: 0 };
+    ctx.catOn = S.c1.size > 0 || S.subs.size > 0;
+    ctx.minAcc = +$('fMin').value;
+    var okOnly = $('fOk').checked, later = $('fLater').checked, blk = $('fBlock').checked;
+    var upper = [], lower = [];
+    CAFES.forEach(function (c) {
+      if (!matchBase(c, ctx)) return;
+      if (c[9] === 'O') { if (blk && c[15]) return; upper.push(c); return; }
+      if (okOnly && !later) return;
+      if (c[15] && blk) return;   // 진입불가는 '진입불가 제외'를 끈 경우에만 하단에 들어간다
+      lower.push(c);
     });
-    run.stat = stat;
-    return out;
+    run.stat = { noH: ctx.noH };
+    return { upper: upper, lower: lower };
   }
   function sorter() {
     var k = $('fSort').value;
     return {
       mem: function (a, b) { return num(b[6]) - num(a[6]); },
       memAsc: function (a, b) { return num(a[6]) - num(b[6]); },
-      acc: function (a, b) { return (num(b[21]) - num(a[21])) || (num(b[6]) - num(a[6])); },
       name: function (a, b) { return String(a[0]).localeCompare(String(b[0]), 'ko'); }
-    }[k];
+    }[k] || function (a, b) { return num(b[6]) - num(a[6]); };
   }
   function build() {
-    var rows = filtered().sort(sorter()), top = +$('fTop').value, split = $('fSplit').checked;
+    var f = filtered(), top = +$('fTop').value, split = $('fSplit').checked, s = sorter();
+    var cut = function (a) { a = a.slice().sort(s); return top ? a.slice(0, top) : a; };
     var groups;
     if (split) {
-      var m = {}; rows.forEach(function (c) { var k = C1S[c[2]] || '기타'; (m[k] = m[k] || []).push(c); });
-      groups = Object.keys(m).map(function (k) { return { name: k, rows: top ? m[k].slice(0, top) : m[k] }; });
+      var m = {};
+      f.upper.forEach(function (c) { var k = C1S[c[2]] || '기타'; (m[k] = m[k] || { u: [], l: [] }).u.push(c); });
+      f.lower.forEach(function (c) { var k = C1S[c[2]] || '기타'; (m[k] = m[k] || { u: [], l: [] }).l.push(c); });
+      groups = Object.keys(m).map(function (k) { return { name: k, upper: cut(m[k].u), lower: cut(m[k].l) }; });
     } else {
-      groups = [{ name: '카페리스트', rows: top ? rows.slice(0, top) : rows }];
+      groups = [{ name: '카페리스트', upper: cut(f.upper), lower: cut(f.lower) }];
     }
-    return { groups: groups, total: groups.reduce(function (s, g) { return s + g.rows.length; }, 0), before: rows.length };
+    var total = groups.reduce(function (n, g) { return n + g.upper.length + g.lower.length; }, 0);
+    return { groups: groups, total: total, before: f.upper.length + f.lower.length,
+             nUpper: groups.reduce(function (n, g) { return n + g.upper.length; }, 0), nLower: groups.reduce(function (n, g) { return n + g.lower.length; }, 0) };
   }
-  var HEAD = ['대카테고리', '세부카테고리', '지역', '상세지역', '카페명', '카페 URL', '회원수', '가능계정수', '등급(VIP/VVIP)', '계정위험도'];
+  var HEAD = ['카테고리', '2차 카테고리', '지역', '상세지역', '카페명', '카페 URL', '회원수', '계정 위험도', '삭제 위험도'];
+  var BANNER_TOP = '✅ 발행 당장 가능: 현재 바로 발행할 수 있는 카페';
+  var BANNER_LOW = ['⏳ 발행 추후 가능: 요청 시 계정 작업 후 발행 가능하며, 준비 기간이 소요될 수 있는 카페', '※ \'발행 추후 가능\' 카페는 계정 작업이 필요한 곳으로, 별도 요청을 주셔야 작업 후 진행 가능합니다.'];
   function toRow(c) {
-    var risk = [];
-    if (c[14]) risk.push(String(c[14]));
-    if (c[17] === 'X') risk.push('비실명 불가');
-    if (c[15]) risk.push('진입불가');
-    return [C1S[c[2]] || '', c[3] || '', c[4] || '', c[5] || '', c[0] || '', c[1] || '', num(c[6]), (c[21] == null || c[21] === '') ? '' : num(c[21]), c[13] ? 'VVIP' : (c[12] ? 'VIP' : ''), risk.join(' / ')];
+    return [C1S[c[2]] || '', c[3] || '', c[4] || '', c[5] || '', c[0] || '', c[1] || '', num(c[6]), c[16] == null ? '' : c[16], c[22] == null ? '' : c[22]];
   }
   function fileName() {
     var parts = [];
@@ -308,11 +342,12 @@ td.n,th.n{text-align:right}
     parts.push(base);
     var qs = terms($('q').value); if (qs.length) parts.push(qs.join('·'));
     if ($('fOk').checked) parts.push('발행가능');
+    if ($('fLater').checked || !$('fOk').checked) parts.push('추후가능포함');
     if (!$('fBlock').checked) parts.push('진입불가포함');
     if ($('fMin').value === '3') parts.push('3계정이상');
     if (+$('fTop').value) parts.push('상위' + $('fTop').value + '곳');
     if ($('fSplit').checked) parts.push('카테고리별');
-    parts.push({ mem: '회원수내림차순', memAsc: '회원수오름차순', acc: '가능계정수내림차순', name: '카페명순' }[$('fSort').value]);
+    parts.push({ mem: '회원수내림차순', memAsc: '회원수오름차순', name: '카페명순' }[$('fSort').value]);
     var vip = $('fVip').value, suf = vip === 'vip' ? '_vip제외' : (vip === 'vvip' ? '_vvip제외' : '');
     return ('SPA_카페리스트(' + parts.join('+') + suf + ').xlsx').replace(/[\\\/:*?"<>|]/g, '·');
   }
@@ -321,40 +356,175 @@ td.n,th.n{text-align:right}
     markPreset();
     var r = build(); window.__last = r;
     $('resCnt').textContent = r.total.toLocaleString() + '곳';
-    var meta = [];
-    if ($('fTop').value !== '0') meta.push('상위 ' + $('fTop').value + '곳 ' + ($('fSplit').checked ? '(시트별)' : '(전체 기준)') + ' 적용 전 ' + r.before.toLocaleString() + '곳');
-    if ($('fSplit').checked) meta.push('시트 ' + r.groups.length + '개: ' + r.groups.map(function (g) { return g.name + ' ' + g.rows.length; }).join(' · '));
+    var meta = ['발행 당장 가능 ' + r.nUpper.toLocaleString() + '곳' + (r.nLower ? ' · 발행 추후 가능(하단) ' + r.nLower.toLocaleString() + '곳' : '')];
+    if ($('fTop').value !== '0') meta.push('상위 ' + $('fTop').value + '곳은 상·하단 블록마다 ' + ($('fSplit').checked ? '시트별로 ' : '') + '적용 (적용 전 ' + r.before.toLocaleString() + '곳)');
+    if ($('fSplit').checked) meta.push('시트 ' + r.groups.length + '개: ' + r.groups.map(function (g) { return g.name + ' ' + (g.upper.length + g.lower.length); }).join(' · '));
     $('resMeta').textContent = meta.join(' · ');
     var noH = (run.stat || {}).noH || 0;
-    $('minNote').innerHTML = (HAS_H < CAFES.length) ? '<span class="warn">가능 계정수(c[21]) 미반영 ' + (CAFES.length - HAS_H).toLocaleString() + '곳</span> — 시트 동기화(sync-spa)가 돌면 채워집니다. 그 전에는 발행가능(O)=3계정 이상 규칙으로 대신 판정합니다' + (noH ? ' (이번 결과에 ' + noH + '곳 해당)' : '') + '.' : '';
-    $('topNote').textContent = $('fSplit').checked ? '카테고리별 시트일 때 N곳은 시트마다 적용' : '';
+    $('minNote').innerHTML = (HAS_H < CAFES.length) ? '<span class="warn">3계정 이상 판정(c[21]) 미반영 ' + (CAFES.length - HAS_H).toLocaleString() + '곳</span> — 시트 동기화(sync-spa)가 돌면 채워집니다. 그 전에는 발행가능(O)=3계정 이상 규칙으로 대신 판정합니다' + (noH ? ' (이번 결과에 ' + noH + '곳 해당)' : '') + '.' : '';
+    $('topNote').textContent = '';
     var fn = fileName(); $('fname').textContent = fn;
     $('dl').disabled = r.total === 0;
-    var flat = []; r.groups.forEach(function (g) { g.rows.forEach(function (c) { flat.push(c); }); });
-    $('prev').querySelector('thead').innerHTML = '<tr>' + HEAD.map(function (h, i) { return '<th class="' + (i === 6 || i === 7 ? 'n' : '') + '">' + h + '</th>'; }).join('') + '</tr>';
-    $('prev').querySelector('tbody').innerHTML = flat.slice(0, 100).map(function (c) {
-      var t = toRow(c);
-      return '<tr>' + t.map(function (v, i) { return '<td class="' + (i === 6 || i === 7 ? 'n' : '') + '">' + esc(i === 6 && v ? v.toLocaleString() : v) + '</td>'; }).join('') + '</tr>';
-    }).join('');
-    $('prevNote').textContent = flat.length > 100 ? '미리보기는 위 100곳만 보여 줍니다. 다운로드 파일에는 ' + flat.length.toLocaleString() + '곳이 모두 들어갑니다.' : (flat.length ? '' : '조건에 맞는 카페가 없습니다.');
+    $('prev').querySelector('thead').innerHTML = '<tr>' + HEAD.map(function (h, i) { return '<th class="' + (i === 6 ? 'n' : '') + '">' + h + '</th>'; }).join('') + '</tr>';
+    var html = [], shown = 0, LIM = 100, cut = false;
+    var rowHtml = function (c) { return '<tr>' + toRow(c).map(function (v, i) { return '<td class="' + (i === 6 ? 'n' : '') + '">' + esc(i === 6 && v ? v.toLocaleString() : v) + '</td>'; }).join('') + '</tr>'; };
+    var band = function (t) { return '<tr><td colspan="9" style="background:#D9EAD3;font-weight:700;white-space:normal">' + esc(t) + '</td></tr>'; };
+    r.groups.forEach(function (g) {
+      if (r.groups.length > 1 && (g.upper.length + g.lower.length)) html.push('<tr><td colspan="9" style="background:#eef5f6;font-weight:700">시트: ' + esc(g.name) + '</td></tr>');
+      html.push(band(BANNER_TOP));
+      g.upper.forEach(function (c) { if (shown < LIM) { html.push(rowHtml(c)); shown++; } else cut = true; });
+      if (g.lower.length) {
+        html.push('<tr><td colspan="9" style="height:30px;background:#fff"></td></tr>');
+        BANNER_LOW.forEach(function (t) { html.push(band(t)); });
+        g.lower.forEach(function (c) { if (shown < LIM) { html.push(rowHtml(c)); shown++; } else cut = true; });
+      }
+    });
+    $('prev').querySelector('tbody').innerHTML = r.total ? html.join('') : '';
+    $('prevNote').textContent = cut ? '미리보기는 위 ' + LIM + '곳만 보여 줍니다. 다운로드 파일에는 ' + r.total.toLocaleString() + '곳이 모두 들어갑니다.' : (r.total ? '' : '조건에 맞는 카페가 없습니다.');
   }
   function sheetName(s, used) {
     var n = String(s).replace(/[\[\]:*?\/\\]/g, '·').slice(0, 31) || 'sheet', k = n, i = 2;
     while (used[k]) { k = n.slice(0, 28) + '_' + i++; }
     used[k] = 1; return k;
   }
-  function download() {
-    if (typeof XLSX === 'undefined') { alert('엑셀 라이브러리(SheetJS)를 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침하세요.'); return; }
-    var r = build(); if (!r.total) return;
-    var wb = XLSX.utils.book_new(), used = {};
-    r.groups.forEach(function (g) {
-      var aoa = [HEAD].concat(g.rows.map(toRow));
-      var ws = XLSX.utils.aoa_to_sheet(aoa);
-      ws['!cols'] = [{ wch: 18 }, { wch: 14 }, { wch: 8 }, { wch: 12 }, { wch: 28 }, { wch: 36 }, { wch: 10 }, { wch: 10 }, { wch: 12 }, { wch: 22 }];
-      XLSX.utils.book_append_sheet(wb, ws, sheetName(g.name, used));
-    });
-    XLSX.writeFile(wb, fileName());
+  /* 정본 양식: A~I 9열 · 상단(연두 배너+헤더+발행 당장 가능) · 빈 줄 3행 · 하단(연두 배너 2줄+헤더+발행 추후 가능) */
+  var XL = { green: 'FFD9EAD3', gray: 'FFEFEFEF', line: 'FF9A9A9A', font: '맑은 고딕',
+             widths: [16, 16, 10, 14, 30, 40, 12, 13, 13], align: ['left', 'left', 'center', 'center', 'left', 'left', 'right', 'center', 'center'] };
+  function addSheet(wb, g, used) {
+    var ws = wb.addWorksheet(sheetName(g.name, used));
+    XL.widths.forEach(function (w, i) { ws.getColumn(i + 1).width = w; });
+    var thin = { style: 'thin', color: { argb: XL.line } }, BD = { top: thin, left: thin, bottom: thin, right: thin };
+    var r = 1;
+    function banner(text) {
+      ws.mergeCells(r, 1, r, 9);
+      for (var i = 1; i <= 9; i++) { var k = ws.getCell(r, i); k.border = BD; k.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: XL.green } }; }
+      var c = ws.getCell(r, 1); c.value = text;
+      c.font = { name: XL.font, size: 11, bold: true }; c.alignment = { vertical: 'middle', horizontal: 'left', wrapText: true };
+      ws.getRow(r).height = 24; r++;
+    }
+    function header() {
+      HEAD.forEach(function (h, i) {
+        var c = ws.getCell(r, i + 1); c.value = h; c.border = BD;
+        c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: XL.gray } };
+        c.font = { name: XL.font, size: 10, bold: true }; c.alignment = { vertical: 'middle', horizontal: 'center' };
+      });
+      ws.getRow(r).height = 20; r++;
+    }
+    function body(rows) {
+      rows.forEach(function (c) {
+        toRow(c).forEach(function (v, i) {
+          var k = ws.getCell(r, i + 1); k.value = v === '' ? null : v; k.border = BD;
+          k.font = { name: XL.font, size: 10 }; k.alignment = { vertical: 'middle', horizontal: XL.align[i] };
+          if (i === 6) k.numFmt = '#,##0';
+        });
+        r++;
+      });
+    }
+    banner(BANNER_TOP); header(); body(g.upper);
+    if (g.lower.length) {
+      r += 3;   // 빈 줄 3행
+      BANNER_LOW.forEach(banner); header(); body(g.lower);
+    }
+    return ws;
   }
+  function makeWb(r) {
+    var wb = new ExcelJS.Workbook(), used = {};
+    wb.creator = '강한사람들'; wb.created = new Date();
+    r.groups.forEach(function (g) { if (g.upper.length + g.lower.length || r.groups.length === 1) addSheet(wb, g, used); });
+    return wb;
+  }
+  window.__xlsx = function () { var r = build(); return makeWb(r).xlsx.writeBuffer(); };
+  function download() {
+    if (typeof ExcelJS === 'undefined') { alert('엑셀 라이브러리(ExcelJS)를 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침하세요.'); return; }
+    var r = build(); if (!r.total) return;
+    var name = fileName();
+    makeWb(r).xlsx.writeBuffer().then(function (buf) {
+      var url = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+      var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+    }).catch(function (e) { alert('엑셀 생성에 실패했습니다: ' + e.message); });
+  }
+
+  /* ───────── 요청 양식 원문 → 자동 세팅 ─────────
+     예) 1. 카테고리 : 2030+신혼 / 3. vip 여부 : vip제외 / 4. 기타 요청사항 : 3계정 이상, 강원도 */
+  function parseRequest(text) {
+    var t = String(text || '').replace(/\r/g, '\n'), seg = [], re = /(?:^|[\s\/|])\d+\s*[.)．]\s*([^:：\n\/]{1,24}?)\s*[:：]\s*/g, m, marks = [];
+    while ((m = re.exec(t))) marks.push({ label: m[1].trim(), start: m.index, end: re.lastIndex });
+    marks.forEach(function (k, i) {
+      var v = t.slice(k.end, i + 1 < marks.length ? marks[i + 1].start : t.length).replace(/[\s\/|]+$/, '').trim();
+      seg.push({ label: k.label, value: v });
+    });
+    var f = { cat: '', vip: '', etc: [], region: '', all: t };
+    if (!seg.length) f.etc.push(t.trim());
+    seg.forEach(function (s) {
+      var l = s.label.toLowerCase();
+      if (/카테고리|업종/.test(l)) f.cat += (f.cat ? ' ' : '') + s.value;
+      else if (/vip|등급/.test(l)) f.vip += ' ' + s.value;
+      else if (/지역/.test(l)) f.region += (f.region ? ',' : '') + s.value;
+      else f.etc.push(s.value);
+    });
+    return f;
+  }
+  function pickPresets(val) {
+    var nv = norm(val); if (!nv) return [];
+    var ex = PRESETS.filter(function (p) { return norm(p.n) === nv; }); if (ex.length) return ex;
+    var hit = PRESETS.filter(function (p) { return nv.indexOf(norm(p.n)) >= 0; });
+    return hit.filter(function (p) { return !hit.some(function (o) { return o !== p && norm(o.n).indexOf(norm(p.n)) >= 0 && norm(o.n).length > norm(p.n).length; }); });
+  }
+  function ensureOpt(sel, v) {
+    var has = Array.prototype.some.call(sel.options, function (o) { return o.value === String(v); });
+    if (!has) { var o = document.createElement('option'); o.value = String(v); o.textContent = '상위 ' + v + '곳'; sel.appendChild(o); }
+    sel.value = String(v);
+  }
+  function autoSet(text) {
+    if (!D) return;
+    var f = parseRequest(text), msg = [], left = [];
+    /* 초기화 */
+    S = { c1: new Set(), subs: new Set(), preset: '' }; $('kw').value = ''; $('q').value = '';
+    $('fOk').checked = true; $('fBlock').checked = true; $('fLater').checked = false; $('fVip').value = 'all'; $('fMin').value = '0'; $('fTop').value = '0'; $('fSplit').checked = false;
+    /* 카테고리 */
+    if (f.cat) {
+      var ps = pickPresets(f.cat);
+      if (ps.length) { setPreset(ps, ps.map(function (p) { return p.n; }).join('+')); msg.push('프리셋 ' + S.preset); }
+      else {
+        var kws = [], names = [];
+        f.cat.split(/[+,，\/·&]|\s+|및/).map(function (x) { return x.trim(); }).filter(function (x) { return x.length >= 2; }).forEach(function (tk) {
+          var n = norm(tk), got = false;
+          C1S.forEach(function (c, i) { if (norm(c).indexOf(n) >= 0) { S.c1.add(i); got = true; } });
+          if (!got) { var subs = {}; CAFES.forEach(function (c) { if (c[3] && norm(c[3]).indexOf(n) >= 0) subs[c[3]] = 1; }); Object.keys(subs).forEach(function (s) { S.subs.add(s); got = true; }); }
+          if (!got) kws.push(tk); names.push(tk);
+        });
+        $('kw').value = kws.join(', '); S.preset = '';
+        msg.push('카테고리 ' + names.join('·') + (kws.length ? ' (카페명 키워드: ' + kws.join(', ') + ')' : ''));
+      }
+    }
+    /* 문자열 전체에서 옵션 읽기 */
+    var low = (f.vip + ' ' + f.etc.join(' ') + ' ' + f.all).toLowerCase();
+    if (/vip\s*[\/,·&및]\s*vvip\s*(제외|빼|불가|없)/.test(low) || /(?:^|[^v])vip\s*(제외|빼|불가|없)/.test(low)) { $('fVip').value = 'vip'; msg.push('VIP·VVIP 제외'); }
+    else if (/vvip\s*(만\s*)?(제외|빼|불가|없)/.test(low)) { $('fVip').value = 'vvip'; msg.push('VVIP 제외'); }
+    if (/3\s*계정/.test(low)) { $('fMin').value = '3'; msg.push('3계정 이상'); }
+    var tm = low.match(/상위\s*(\d{1,3})|(\d{1,3})\s*곳|top\s*(\d{1,3})/);
+    if (tm) { var n = +(tm[1] || tm[2] || tm[3]); if (n > 0) { ensureOpt($('fTop'), n); msg.push('상위 ' + n + '곳'); } }
+    if (/카테고리\s*별|시트\s*(별|분리|나눠|따로)/.test(low)) { $('fSplit').checked = true; msg.push('카테고리별 시트'); }
+    if (/추후|계정\s*작업\s*후|하단\s*포함/.test(low)) { $('fLater').checked = true; msg.push('추후 가능 하단 포함'); }
+    /* 지역: 라벨 값 + 기타 요청사항 중 지역으로 보이는 토큰 */
+    var rs = regionSet(), regs = [];
+    var pool = (f.region ? f.region + ',' : '') + f.etc.join(',');
+    pool.replace(/3\s*계정\s*(이상)?/g, ' ').replace(/상위\s*\d+\s*곳?|\d+\s*곳|top\s*\d+/ig, ' ').replace(/v?vip\s*[^,，\s]*/ig, ' ')
+        .replace(/카테고리\s*별|시트\s*(별|분리|나눠|따로)|추후\s*가능?|하단\s*포함/g, ' ')
+        .split(/[,，、\/·\n]+|\s+/).map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (tk) {
+          if (/^(시트|포함|가능|추후|하단|이상|제외|요청|부탁|부탁드립니다|해주세요|곳|만|및|그리고|위주|위주로|확인|가능만)$/.test(tk)) return;
+          var rt = regionTerm(tk), nr = norm(rt);
+          var isReg = nr.length >= 2 && (rs[nr] || Object.keys(rs).some(function (k) { return k.indexOf(nr) === 0 || nr.indexOf(k) === 0 && k.length >= 2; }) || /[시군구도]$/.test(tk));
+          if (isReg || f.region) { if (regs.indexOf(rt) < 0 && isReg) regs.push(rt); else if (!isReg) left.push(tk); }
+          else left.push(tk);
+        });
+    if (regs.length) { $('q').value = regs.join(', '); msg.push('지역 ' + regs.join(', ')); }
+    renderSel(); run();
+    $('autoMsg').innerHTML = (msg.length ? '<span class="good">세팅: ' + esc(msg.join(' · ')) + '</span>' : '<span class="warn">인식된 항목이 없습니다. 아래 칸에서 직접 고르세요.</span>') +
+      (left.length ? ' <span class="warn">· 미인식(직접 확인): ' + esc(left.join(', ')) + '</span>' : '');
+  }
+  window.__autoSet = autoSet;
 
   /* ═════════ 탭 B ═════════ */
   var PV = [];   // {cafe, url, ids[], all, status, match:{name,url}|null, src}
