@@ -15,6 +15,7 @@ payload (JSON)
 반영 규칙 (대표 확정 2026-12-17)
   가능(H) >= 3 이고 진입불가(P) 체크가 아니면 → 발행 가능 : c[9]='O', c[15]=0
   가능(H) <= 2 이거나 진입불가(P) 체크이면    → 별도 문의 : c[9]='X', 진입불가 체크 시 c[15]=1
+  가능(H) 정수 그대로                          → c[21] (사내 staff-cafe.html '3계정 이상' 필터용)
 
 매칭: cafe_data.json 카페의 c[1] URL 과 슬러그 정규화(cafe.naver.com/<슬러그>)로 1:1.
   - 같은 슬러그가 여러 행이면 이름(4번째 값)으로 먼저 잇고 남은 것은 순서대로 잇는다.
@@ -205,16 +206,27 @@ def main():
 
     # ── 규칙 적용
     changes = []
+    h_changed = 0
     dist = defaultdict(int)
     for i, r in paired.items():
         c = cafes[i]
         n9, n15 = decide(r['h'], r['p'])
         o9, o15 = c[9], int(c[15] or 0)
+        nh = to_int(r['h'])
+        oh = c[21] if len(c) > 21 else None
         dist[(n9, n15)] += 1
         if o9 != n9 or o15 != n15:
             changes.append((i, c[0], o9, o15, n9, n15, r['h'], r['p']))
             c[9] = n9
             c[15] = n15
+        if oh != nh:   # c[21] = 가능 계정 수(H열). staff-cafe.html '3계정 이상' 필터용 (고객용 cafe.html 은 읽지 않음)
+            while len(c) < 21:
+                c.append('')
+            if len(c) == 21:
+                c.append(nh)
+            else:
+                c[21] = nh
+            h_changed += 1
 
     kinds = defaultdict(int)
     for _, _, o9, o15, n9, n15, _, _ in changes:
@@ -228,7 +240,8 @@ def main():
         print('  [%d] %s : c9 %s→%s · c15 %d→%d (H=%s P=%s)' % (
             ch[0], ch[1], ch[2] or '∅', ch[4], ch[3], ch[5], ch[6], ch[7]))
 
-    if not changes:
+    print('c[21] 가능 계정 수 갱신 %d건' % h_changed)
+    if not changes and not h_changed:
         print('변경 없음')
         return
     if args.dry_run:

@@ -505,3 +505,91 @@ function status_() {
   console.log(JSON.stringify(out, null, 2));
   return out;
 }
+
+/* ── [초안] 사내 staff-cafe.html → 활동정지·등급하락 즉시 시트 반영 (웹앱 doPost) ───────────────
+ * 배포: 배포 > 새 배포 > 유형 '웹 앱' · 실행 사용자 '나' · 액세스 '모든 사용자'(PIN 으로 보호) → 웹앱 URL 을 staff-cafe.html 상단에 입력.
+ * 비밀값: 스크립트 속성 STAFF_PIN (사내 PIN). 코드·저장소에 PIN 을 적지 않는다.
+ * 요청(text/plain 의 JSON · CORS 사전요청 회피):
+ *   { "pin":"****", "dryRun":false, "items":[ { "cafe":"덕양맘모여라", "url":"https://cafe.naver.com/twdestiny",
+ *                                                "ids":["qkscks1999"], "status":"활정" | "하락" | "X" } ] }
+ * 동작: SPA_TAB 의 J(카페명)/K(URL) 로 행을 찾고(URL 슬러그 우선, 없으면 카페명 정확 일치) → 그 행의 셀에서 계정 ID 와
+ *       정확히 같은 값을 가진 칸을 찾아 status 로 바꾼 뒤(활정='활정' · 하락='하락' · 그 외 'X') 90초 뒤 pushSpaAccounts() 를 예약한다.
+ * 안전장치: PIN 불일치 거부 · 행/ID 가 0건이거나 2건 이상이면 그 항목은 건드리지 않고 사유만 돌려줌 · dryRun=true 면 쓰기 없이 결과만.
+ * ※ 계정 ID 가 시트 어느 열(Q열~)에 있는지는 시트 구조 확인 후 SPA_ID_COL_FROM 으로 고정한다(초안은 Q열부터 끝까지 탐색).
+ */
+var SPA_ID_COL_FROM = 17;   // Q열부터 계정 ID 칸으로 본다 (초안 · 시트 확인 후 조정)
+
+function doPost(e) {
+  var out = function (obj) {
+    return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+  };
+  try {
+    var req = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    var pin = PropertiesService.getScriptProperties().getProperty('STAFF_PIN');
+    if (!pin) return out({ ok: false, error: '스크립트 속성 STAFF_PIN 이 없습니다.' });
+    if (String(req.pin || '') !== String(pin)) return out({ ok: false, error: 'PIN 이 맞지 않습니다.' });
+    var items = req.items || [];
+    if (!items.length || items.length > 50) return out({ ok: false, error: 'items 는 1~50건이어야 합니다.' });
+
+    var sh = SpreadsheetApp.openById(SPA_ID).getSheetByName(SPA_TAB);
+    if (!sh) return out({ ok: false, error: '탭을 찾지 못했습니다: ' + SPA_TAB });
+    var last = sh.getLastRow();
+    var width = sh.getLastColumn();
+    var vals = sh.getRange(SPA_FIRST_ROW, 1, Math.max(last - SPA_FIRST_ROW + 1, 1), width).getValues();
+
+    var results = [], wrote = 0;
+    for (var k = 0; k < items.length; k++) {
+      var it = items[k] || {};
+      var status = it.status === '활정' || it.status === '활동정지' ? '활정'
+                 : (it.status === '하락' || it.status === '등급하락' ? '하락' : 'X');
+      var slug = it.url ? spaSlug_(it.url) : '';
+      var cname = String(it.cafe || '').replace(/\s+/g, '');
+      var rowIdx = [];
+      for (var i = 0; i < vals.length; i++) {
+        var nm = String(vals[i][SPA_COL_J - 1] || '').replace(/\s+/g, '');
+        var ur = String(vals[i][SPA_COL_K - 1] || '');
+        if (slug ? spaSlug_(ur) === slug : (cname && nm === cname)) rowIdx.push(i);
+      }
+      if (slug && rowIdx.length > 1 && cname) {          // 같은 슬러그 여러 행 → 카페명으로 좁힘
+        rowIdx = rowIdx.filter(function (i2) {
+          return String(vals[i2][SPA_COL_J - 1] || '').replace(/\s+/g, '') === cname;
+        });
+      }
+      if (rowIdx.length !== 1) {
+        results.push({ cafe: it.cafe, ok: false, reason: rowIdx.length ? '카페 행이 ' + rowIdx.length + '개로 모호' : '카페 행을 찾지 못함' });
+        continue;
+      }
+      var ri = rowIdx[0];
+      var done = [], miss = [];
+      var ids = it.ids || [];
+      if (it.all && !ids.length) {   // '전부 활동 정지': 이 행의 계정 ID 칸(Q열~) 중 값이 있는 칸 전체
+        for (var c0 = SPA_ID_COL_FROM - 1; c0 < width; c0++) {
+          var v0 = String(vals[ri][c0] || '').trim();
+          if (v0 && v0 !== 'X' && v0 !== '활정' && v0 !== '하락') {
+            if (!req.dryRun) { sh.getRange(SPA_FIRST_ROW + ri, c0 + 1).setValue(status); wrote++; }
+            done.push(v0);
+          }
+        }
+      }
+      for (var q = 0; q < ids.length; q++) {
+        var id = String(ids[q] || '').trim().toLowerCase();
+        if (!id) continue;
+        var hits = [];
+        for (var c = SPA_ID_COL_FROM - 1; c < width; c++) {
+          if (String(vals[ri][c] || '').trim().toLowerCase() === id) hits.push(c);
+        }
+        if (hits.length !== 1) { miss.push(id + (hits.length ? '(중복 ' + hits.length + ')' : '(없음)')); continue; }
+        if (!req.dryRun) {
+          sh.getRange(SPA_FIRST_ROW + ri, hits[0] + 1).setValue(status === 'X' ? 'X' : status);
+          wrote++;
+        }
+        done.push(id);
+      }
+      results.push({ cafe: it.cafe, row: SPA_FIRST_ROW + ri, status: status, done: done, miss: miss, ok: miss.length === 0 && done.length > 0 });
+    }
+    if (wrote > 0) scheduleSpa_('staff-cafe doPost ' + wrote + '셀');   // 90초 뒤 pushSpaAccounts
+    return out({ ok: true, dryRun: !!req.dryRun, wrote: wrote, results: results });
+  } catch (err) {
+    return out({ ok: false, error: String(err && err.message || err) });
+  }
+}
