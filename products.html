@@ -894,7 +894,7 @@ html body .mc-act .pick[aria-pressed="true"]{background:var(--accent);border-col
       <div class="hero-grid">
         <div class="hero-copy">
           <h1>상세페이지 다 읽고<br>사는 사람 없습니다.</h1>
-          <p class="hero-lede">카페 3,081곳과 언론 114곳을 직접 집행합니다.<br>업종과 예산을 보내면 맞는 상품부터 정리합니다.</p>
+          <p class="hero-lede">카페 3,081곳과 언론 116곳을 직접 집행합니다.<br>업종과 예산을 보내면 맞는 상품부터 정리합니다.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a>
             <a class="btn btn-ghost" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
@@ -917,7 +917,7 @@ html body .mc-act .pick[aria-pressed="true"]{background:var(--accent);border-col
       <div class="hero-foot">
         <span>크몽 평점 <b>4.8</b> (리뷰 1,070건)</span>
         <span>고객 만족도 <b>98%</b></span>
-        <span>상품 <b data-count>24개</b> · 제3자 언론 <b data-count>114곳</b></span>
+        <span>상품 <b data-count>24개</b> · 제3자 언론 <b data-count>116곳</b></span>
         <span>크몽 누적 거래 <b data-count>4,418건</b></span>
         <span>전 상품 <b>세금계산서 발행</b></span>
       </div>
@@ -2117,15 +2117,15 @@ const PRODUCTS = [
   /* ── 06 언론 · 평판 ── */
   {
     id:'press', cat:'etc', name:'언론 홍보 마케팅', price:'74,000원~',
-    tagline:'114개 매체 · 74,000원부터',
-    lead:'114개 제휴 매체에 보도자료를 송출해 포털 기사로 노출합니다.',
-    meta:['11개 업종 · 114개 매체','원고 요청 +20,000원','송출 후 환불 불가'],
+    tagline:'116개 매체 · 74,000원부터',
+    lead:'116개 제휴 매체에 보도자료를 송출해 포털 기사로 노출합니다.',
+    meta:['11개 업종 · 116개 매체','원고 요청 +20,000원','송출 후 환불 불가'],
     summary:'수상·신제품 출시·이벤트처럼 기사로 낼 만한 성과가 있어야 진행합니다. 매체 등급에 따라 단가가 나뉩니다.',
     priceNote:'VAT 별도. 업종과 매체 등급별 단가입니다.',
     tables:[
       { title:'단가', head:['구분','단가'],
         rows:[['일반·뷰티·의료·법률 등 11개 업종','74,000 ~ 500,000 / 건'],['원고 작성 요청','+20,000']],
-        note:'114개 제휴 매체 등급별 단가표는 아래 시트에 있습니다.' }
+        note:'116개 제휴 매체 등급별 단가표는 아래 시트에 있습니다.' }
     ],
     steps:[
       ['원고 전달 · 내부 확인','보도자료 초안을 주시면 검토합니다.'],
@@ -2135,7 +2135,7 @@ const PRODUCTS = [
       ['결제','송출 확인 후 결제합니다.']
     ],
     specs:[
-      ['단가','11개 업종 · 114개 매체 등급별 74,000~500,000원'],
+      ['단가','11개 업종 · 116개 매체 등급별 74,000~500,000원'],
       ['원고','광고주 작성 기준 · 작성 요청 시 +20,000원'],
       ['진행','원고 전달 → 가능 여부 확인·매체 추천 → 송출 → 링크 전달 → 결제']
     ],
@@ -2409,14 +2409,14 @@ const MAIN_CARDS = [
     ]
   },
   {
-    id:'press', gd:'gdPress', no:'06', name:'언론 PR', ch:'114개 제휴 매체 · 11개 업종',
+    id:'press', gd:'gdPress', no:'06', name:'언론 PR', ch:'116개 제휴 매체 · 11개 업종',
     flag:'기사 한 건부터',
     hook:'회사 이름을 검색했는데 기사가 한 건도 안 나와요.\n검색 결과에 남는 기사부터 만듭니다.',
     start:'74,000', startUnit:'원~', startSub:'매체 등급별',
-    dealLabel:'매체', deal:'114곳 · 11개 업종', dealSub:'원고 작성 +20,000원 · 송출 후 환불 불가',
+    dealLabel:'매체', deal:'116곳 · 11개 업종', dealSub:'원고 작성 +20,000원 · 송출 후 환불 불가',
     facts:['포털 기사 노출','광고 포함 문구 자동','수정·삭제 불가'],
     links:[
-      {t:'114개 매체 단가표', h:'./press.html?client=1', k:'ch'},
+      {t:'116개 매체 단가표', h:'./press.html?client=1', k:'ch'},
       {t:'기사 레퍼런스 보기', h:L.refPress}
     ]
   }
@@ -2683,7 +2683,7 @@ const SHEET_CTX = {
     sub:'게시 1건 + 댓글 1개'
   },
   press:{
-    top:[{t:'114개 매체 단가표', h:'./press.html?client=1', main:true},{t:'기사 레퍼런스 보기', h:L.refPress},{t:'가이드 작성·양식', h:L.gdPress}],
+    top:[{t:'116개 매체 단가표', h:'./press.html?client=1', main:true},{t:'기사 레퍼런스 보기', h:L.refPress},{t:'가이드 작성·양식', h:L.gdPress}],
     sub:'매체 등급별 단가 · 11개 업종',
     refs:{'단가':[{t:'매체별 단가표', h:L.pressPrice}]}
   }

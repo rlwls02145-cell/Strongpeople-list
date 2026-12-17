@@ -82,12 +82,12 @@
 
 | 파일 | 역할 | 구조 핵심 |
 | --- | --- | --- |
-| `products.html` | 전체상품 안내 카탈로그(브로셔) | 상단 **강점 3**(기획·촬영→확산 / 동시 100업체 정원제 / 실행팀 직접 대면) → **주력 6종** 카드 → **실전 옵션 17행** → **패키지 4종** → 진행 안내·정책 → 상세 시트(한 스크롤) |
+| `products.html` | 전체상품 안내 카탈로그(브로셔) | 상단 **강점 3**(기획·촬영→확산 / 동시 100업체 정원제 / 실행팀 직접 대면) → **주력 6종** 카드 → **추가 상품 18종** → **패키지 4종** → 진행 안내·정책 → 상세 시트(한 스크롤) |
 | `index.html` | 핫딜·커뮤니티 단가표 | PC 3단 독립 스크롤(카페 핫딜/커뮤니티 핫딜/일반배포), 등급명 없이 **금액 배지 + 금액 버튼 필터**, `data.json` 사용 |
-| `press.html` | 언론사 매체 단가표 | 11개 업종 탭, 원고 작성 요청 토글(+20,000원), 114개 매체(260지면), `press_data.json` 사용 |
+| `press.html` | 언론사 매체 단가표 | 11개 업종 탭, 원고 작성 요청 토글(+20,000원), `press_data.json` 기준 동적 표기(현재 116개 매체·264지면, `(중단)` 매체 제외), 하드코딩 숫자 금지 |
 | `cafe.html` | 카페 총정리 리스트 | **PC 는 표, 모바일은 한 줄 1건 리스트(2026-12-17 대표 지시, 버튼 전환) · 발행 표기 `발행 가능`/`발행 별도 문의`(2026-12-17 대표 지시) · 견적 복사에 카페 링크 포함**, **추천 카페 12곳 상단 고정(`assets/recommended.json`) + 지연 렌더(처음 추천 12+일반 100행, 스크롤 시 150행씩 자동 이어붙임·전체 3,081곳 도달 가능)**, **업종 11탭 + VIP/VVIP/핫딜 탭(업종과 중복 노출)**, `?tab=vip` · `?tab=vvip` · `?tab=cat-N` 지원, `cafe_data.json` 사용 |
 | `sns-products.html` | SNS 상품 안내 | 파워페이지 8종 · 188개 채널 탐색기 · SNS 상품 13종. 02~05 카테고리 섹션에 3열 카드(태블릿 2열·모바일 1열)를 두고, 카드를 누르면 products.html 식 가운데 모달이 열린다(핵심·단가 → 절차·조건 → 레퍼런스·문의 · ESC·바깥 클릭·뒤로가기 · `#prod-*` 해시 진입 · 모달 안 링크도 `client=1`). 추가 상품 영역에 products.html 대표 상품군(카페·핫딜·블로그·언론) 교차 링크. 카드 바깥에 대표 레퍼런스 칩(`p.refs` 중 인스타·스레드·캡처·레퍼런스)을 직접 노출하고, `#refglance`에 `references_data.json`의 insta·thread와 인사이트 캡처를 클릭 없이 펼친다 |
-| `references.html` | 대표 레퍼런스 | 카페 356 / 핫딜 124 / 스레드 15, `?tab=cafe|hotdeal|thread`, `?type=정보형|질문형|후기형`, `?group=병의원` |
+| `references.html` | 대표 레퍼런스 | `references_data.json` 건수 그대로 표기(현재 카페 555 / 핫딜 410 / 스레드 48, 초기 HTML 숫자도 같은 값으로 맞춰 로딩 깜빡임 방지), `?tab=cafe|hotdeal|thread`, `?type=정보형|질문형|후기형`, `?group=병의원` |
 | `guide.html` | 상품별 작성 가이드 | 공통 가이드 폐지(2026-12-17 대표 지시). `guide.html?client=1` = 7개 상품(카페 바이럴·SNS확장형·스레드·블로그·언론·핫딜·당근) 선택 화면만. `?product=`(또는 `?type=`·`?item=`)`cafe\|cafe-sns\|thread\|blog\|press\|hotdeal\|danggeun` = 그 상품 단독 페이지(다른 상품 DOM 제거). 4단: ① 제목+작성 폼 한 장(예시·추가금 설명 토글, VIP/VVIP는 `cafe.html?tab=vip\|vvip` 연결) ② 채널 연동(`cafe.html`의 `[선택한 카페로 가이드 작성]` → `희망 카페` 자동 채움, 리스트 없는 상품은 생략) ③ 잘된 예시 ④ 레퍼런스 버튼 1개. 상담 중인 업체용이라 카카오 채널 버튼을 두지 않는다. **[작성 내용 복사]의 항목 이름·필드 id는 원고 자동화(1호기)가 읽으므로 바꾸지 않는다.** 검사: `tools/check_guide.py` |
 | `references-extra.html` | (폐지) `references.html?tab=press|blog` 로 넘기는 리디렉션 문서. 지식인·블로그 상위노출 캡처형은 통합하지 않음 | `?tab=` 은 무시하고 `press` 기본 |
 | `package-hotdeal.html` | 핫딜 패키지 안내 | 리뷰 작업 + 사전 배포, 서비스 조건, 진행 조건 |
@@ -108,8 +108,16 @@
 - **상단 메뉴**: 9개 페이지 모두 `.spnav` 8칸(핫딜·커뮤니티/언론사/카페 총정리/전체상품/SNS 상품/레퍼런스/가이드/카톡 상담) 고정. 1100px 이하는 4×2. 항목을 바꾸면 9개 파일을 함께 고친다.
 
 - **끝 CTA 는 화면 전체 폭 띠**(`.spband`, `cta.js`가 위치를 맞춘다).
-- **목록을 자르지 않는다**: `더 보기` 버튼·접힌 목록을 넣지 않는다. 예외는 `references.html`의 업종별 기본 2건 + `전체 보기`/`접기`(2026-12-17 대표 지시, 검색·업종 칩 선택 시 자동 전체 표시), `sns-products.html`의 `details.rg-fold`(직영 지면·스레드 레퍼런스 기본 접힘)와 제안서의 `<details>`뿐이다(항목은 261개든 3,081개든 끝까지 도달 가능해야 한다). **2026-12-14 대표 지시로 `cafe.html`만 모바일 속도를 위해 지연 렌더(스크롤 자동 이어붙임, 검색·필터는 전체 데이터 기준)를 허용한다.** 세로 스크롤 상자는 원칙적으로 금지하되 **2026-12-14 대표 지시로 `press.html` PC 표 패널(`.table-scroll`)과 `cafe.html` 선택 목록 칩 영역에 한해 허용**한다. 허용 조건: 나란히 놓인 모든 패널에 동일한 `max-height`와 `overflow-y:auto`를 적용해 스크롤 길이를 1:1로 맞춘다. (예외: `proposal.html`의 편집 섹션은 위 표대로 `<details>` 접이식을 쓴다)
-- **접힘 예외 추가 (2026-12-15 대표 지시)**: 위 '목록을 자르지 않는다'의 예외에 `products.html`의 '카페 바이럴 진행 유형 5가지'(`details.mc-variants`, 기본 접힘 1줄 리스트)와 제안서 8개 지면 폴드(`.ig8d`, 지면별 대표 게시물 4건)를 더한다.
+- **목록을 자르지 않는다**: `더 보기` 버튼·접힌 목록·세로 스크롤 상자를 넣지 않는다. 항목은 261개든 3,081개든 끝까지 도달 가능해야 한다. 예외는 아래 표가 전부이고, 새로 늘릴 때는 대표 지시 날짜와 함께 이 표에만 적는다.
+  | 예외 | 범위 | 지시일 |
+  | --- | --- | --- |
+  | `references.html` 업종별 기본 2건 + `전체 보기`/`접기` | 검색·업종 칩 선택 시 자동 전체 표시 | 2026-12-17 |
+  | `sns-products.html` `details.rg-fold` | 직영 지면·스레드 레퍼런스 기본 접힘 | — |
+  | 제안서 `<details>`(`proposal.html`·`proposal-in-*`)·지면 폴드 `.ig8d` | 편집 섹션 접이식 | 2026-12-15 |
+  | `products.html` `details.mc-variants` | 카페 바이럴 진행 유형 5가지, 기본 접힌 1줄 리스트 | 2026-12-15 |
+  | `products.html` 4개 섹션 가로 탭 | 목록을 자르지 않고 섹션만 나눠 전환(분류 드롭다운 규칙의 예외) | 2026-12-17 |
+  | `cafe.html` 지연 렌더 | 스크롤 자동 이어붙임, 검색·필터는 전체 데이터 기준 | 2026-12-14 |
+  | 세로 스크롤 상자 | `press.html` PC 표 패널(`.table-scroll`)·`cafe.html` 선택 목록 칩 영역에 한해, 나란히 놓인 모든 패널에 동일한 `max-height`·`overflow-y:auto`를 적용해 스크롤 길이 1:1 | 2026-12-14 |
 - **접근 불가 글은 제거한다 (2026-12-15 대표 승인 · 매일 자동)**: `references_data.json`의 원문이 비로그인 방문자에게 열리지 않으면 목록에서 지운다. 조회·댓글 수치는 실측값만 `m` 필드로 적는다. 매일 05:00 KST `.github/workflows/check-links.yml`(`tools/check_links.py --apply`)이 전체 링크를 열어, 글 번호 소실·HTTP 404/410·삭제 안내처럼 **확실한 판정이 2회 연속**일 때만 지우고 커밋한다. 접속 오류·로그인 벽·본문 못 읽음은 지우지 않고 보고만 하며, 확실 판정이 전체의 15%(최소 10건)를 넘으면 차단·장애로 보고 제거를 건너뛴다.
 - **분류 줄은 PC·모바일 모두 드롭다운**: `cta.js`의 `TARGETS`에 컨테이너를 등록하면 `<select>`가 붙는다. 가로로 늘어놓는 분류 버튼 줄을 새로 만들면 반드시 등록한다.
 - **카페 표기**: 3,081곳을 하나의 기준으로 보여 준다. 카페마다 `발행 가능`/`발행 별도 문의`만 표기한다(2026-12-17). 부분 개수(1,090 등)는 화면에 넣지 않는다. 새싹 배지·필터도 쓰지 않는다.
@@ -137,7 +145,7 @@
 | 전환형 레퍼런스 | `references.html?tab=cafe&type=질문형` |
 | 고위험 업종 레퍼런스 | `references.html?tab=cafe&group=병의원` |
 | 블로그 배포 / 언론 기사 | `references.html?tab=blog` · `references.html?tab=press` |
-| 가이드라인·작성예시·원고예시·보고서·핫딜예시·당근가능지역·제안서 | `guide.html#해당앵커` |
+| 상품별 작성 가이드·양식(카페·SNS확장형·스레드·블로그·언론·핫딜·당근) | `guide.html?product=cafe\|cafe-sns\|thread\|blog\|press\|hotdeal\|danggeun` (상품 단독 페이지, `#앵커` 방식 폐지) |
 | 핫딜 패키지 | `package-hotdeal.html` |
 
 > `products.html`의 `const L = {...}`가 이 매핑의 단일 출처다. 링크를 바꿀 때는 `L`만 고치고, 하드코딩된 URL을 새로 만들지 않는다.
@@ -153,10 +161,11 @@
 
 ### 그 외
 - `data.json`: `cafe_hotdeal` 49 / `comm_hotdeal` 81 / `comm_general` 39 (합 169채널)
-- `press_data.json`: `cats` 11 / `rows` 260(중단 제외)
+- `press_data.json`: `cats` 11 / `rows` 264(중단 제외, 116개 매체)
 - `references_data.json`: 탭 `cafe`·`hotdeal`·`thread`·`danggeun`·`blog`·`insta`. 자동 수집은 `tools/sync_references.py`(주 1회 `sync-references.yml`, 소스 `data/cafe_feed.json` + 공개 시트 5종, 한 회차 약 17분·0.6초 간격, 진행 상태 `data/sync_state.json`)가 **덧붙이기만** 한다 — 기존 행은 지우지 않고 자동 행에는 `a:1`이 붙는다. 선정: 3개월 내 살아 있는 글 중 조회 1,000+ 또는 댓글 10+, 카테고리당 최대 50건, 같은 카테고리가 50건이면 독립 그룹으로 자동 분리, 10건 미만이면 3개월 이전 우수 건으로 보충. 스레드는 `threads.com/share/…`를 최종 주소로 바꿔 `/@아이디/post/코드` 기준으로 중복을 막는다. 인스타는 누적 데이터 `data/insta_posts.json`에 매달 쌓고 `tools/build_insta_top4.py`가 계정당 카드뉴스 Top 2 + 릴스 Top 2만 제안서(`proposal.html`)·`precision.js`에 반영한다. **당근마켓은 조회수 100 미만 글을 수록하지 않는다**(`sync_references.py`의 `DG_MIN_VIEWS=100`, 정본 `references_data.json` 동일 적용 · 2026-12-15 대표 지시).
 - **시트 자동 반영**: `.github/workflows/sync-sheets.yml`(매일 12:00 KST + 수동)이 `tools/sync_sheets.py`를 실행한다. `tools/sheet_snapshot.json`과 비교해 시트에서 바뀐 칸만 반영하므로 웹에서 손으로 고친 값은 남는다.
 - **시트 수정 즉시 실행**: 두 시트의 installable `onEdit` 트리거(Apps Script 독립형 「강한사람들 단가표 자동 동기화」, 코드는 `apps_script_Code.gs`)가 90초 디바운스 뒤 `sync-sheets.yml`을 `workflow_dispatch`로 부른다. 새 시트를 추가하거나 트리거를 다시 걸 때는 그 프로젝트에서 `setupTriggers()`를 실행한다. 레퍼런스 시트는 `apps_script_Code.gs`의 `REF_ID`에 ID를 넣은 뒤 같은 방식으로 건다.
+- **5번째 시트 `SPA_계정(업데이트)2` 실시간 연동(2026-12-17)**: 시트(탭 `[신규]맘카페:일반인계정`)가 비공개라 Actions가 직접 읽지 못한다. 같은 앱스크립트(`apps_script_Code.gs`)의 `setupSpaTriggers()`가 걸어 둔 편집 트리거가 90초 디바운스 뒤 `pushSpaAccounts()`를 실행해 시트를 읽고, 카페별 `{슬러그, 가능(H열), 진입불가(P열)}` 요약만 gzip+base64로 `sync-spa.yml`에 `workflow_dispatch`(`inputs.payload`)로 넘긴다. 워크플로가 `tools/sync_spa_accounts.py`로 `cafe_data.json`을 갱신·커밋·배포한다: 가능 3 이상이고 진입불가 아님 → `c[9]='O'`(발행 가능), 가능 2 이하이거나 진입불가 → `c[9]='X'`(발행 별도 문의, 진입불가면 `c[15]=1`). 슬러그(`cafe.naver.com/<슬러그>`)로 1:1 매칭하고 매칭 안 된 카페는 건드리지 않으며, 행 수가 웹 카페의 80% 미만이면 쓰지 않고 실패한다. 트리거를 다시 걸 때는 앱스크립트에서 `setupSpaTriggers()`를 실행한다. 시트 숫자·계정 수는 저장소에 넣지 않는다.
 - **카페 발행 피드(2026-12-15)**: `data/cafe_feed.json`은 주간 `발행이력`(`1_mxwQuog…`) + 야간 담당자 8탭(`1XKOiH_1…`)에서 최근 30일 유효 URL(삭제 제외·`cafe.naver.com` 게시글만·URL 중복 제거)을 뽑아 **3개월(92일) 창**으로 유지하는 파일이다. 생성·커밋은 같은 앱스크립트의 `CafeFeed.gs`/`syncCafeFeedToGitHub`가 **매주 월요일 09시대**(트리거 1건)에 한다. 30일 구간만 새 값으로 갈아끼우고, 변경이 없거나 합친 결과가 기존 75% 미만이면 커밋하지 않는다. 이 경로가 Contents API로 직접 쓰므로 `GH_TOKEN`에 **Contents: Read and write**가 있다(추천 집계는 계속 `workflow_dispatch`만 사용). 시트를 읽는 것이라 GitHub Actions(공개 CSV)로는 불가능하다 — 두 시트가 비공개다.
 - **추천 자동 집계(2026-12-14)**: 같은 앱스크립트가 실집행 시트 2종에서 **누적 20건 이상** 채널을 세어 `sync-recommended.yml`을 `workflow_dispatch`(집계 JSON은 `inputs.payload`)로 부른다. 워크플로가 `tools/sync_recommended.py`로 `assets/recommended.json`에 **추가만** 한다(빼지 않음). 카페 `발행이력` D열 → `cafeList`(cafe.html `⭐ 자주 쓰는 카페`), 핫딜 `핫딜 일자별 정리` L열 → `cafe`·`commHotdeal`·`commGeneral`(index.html 뱃지, `data.json`·`cafe_data.json` 이름과 공백제거 대조). 트리거는 90초 디바운스 `onEdit` + 매일 12:20 KST. 앱스크립트 `GH_TOKEN`은 Actions 전용이라 `repository_dispatch`(Contents 필요)는 403이다 — `workflow_dispatch`만 쓴다.
 
@@ -180,7 +189,7 @@
    - 콘솔·페이지 에러 0
    - 가로 넘침 0 (`document.documentElement.scrollWidth <= innerWidth`)
    - 어색한 2줄 잘림·문장 중간 줄바꿈 0
-4. `products.html`: 주력 6종 카드 / 옵션 17행 / 패키지 4탭 / 상세 시트의 모든 버튼·하위 링크 클릭 → 404·오매칭 확인
+4. `products.html`: 주력 6종 카드 / 추가 상품 18종 / 패키지 4탭 / 상세 시트의 모든 버튼·하위 링크 클릭 → 404·오매칭 확인
 5. `cafe.html`: 표 렌더, 추천 12곳 상단 고정, 스크롤 끝까지 3,081곳 도달, 업종 탭·VIP/VVIP 중복, `?tab=vip`·`?tab=vvip` 확인
 6. 스크린샷: `work/shots_products_v8/`, `work/shots_cafe_v8/`
 7. **완료 보고 필수 항목 (고정)**: 모든 검수·수정 작업이 끝날 때마다 사용자가 따로 묻지 않아도 마지막에 **"지금 상태에서 추가 업그레이드·개선할 부분이 더 없는지"**를 객관적으로 점검해, 있으면 우선순위별로 제안하고 없으면 "추가 업그레이드 필요 없음"으로 명시한다.
