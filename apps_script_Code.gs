@@ -506,90 +506,291 @@ function status_() {
   return out;
 }
 
-/* ── [초안] 사내 staff-cafe.html → 활동정지·등급하락 즉시 시트 반영 (웹앱 doPost) ───────────────
- * 배포: 배포 > 새 배포 > 유형 '웹 앱' · 실행 사용자 '나' · 액세스 '모든 사용자'(PIN 으로 보호) → 웹앱 URL 을 staff-cafe.html 상단에 입력.
- * 비밀값: 스크립트 속성 STAFF_PIN (사내 PIN). 코드·저장소에 PIN 을 적지 않는다.
- * 요청(text/plain 의 JSON · CORS 사전요청 회피):
- *   { "pin":"****", "dryRun":false, "items":[ { "cafe":"덕양맘모여라", "url":"https://cafe.naver.com/twdestiny",
- *                                                "ids":["qkscks1999"], "status":"활정" | "하락" | "X" } ] }
- * 동작: SPA_TAB 의 J(카페명)/K(URL) 로 행을 찾고(URL 슬러그 우선, 없으면 카페명 정확 일치) → 그 행의 셀에서 계정 ID 와
- *       정확히 같은 값을 가진 칸을 찾아 status 로 바꾼 뒤(활정='활정' · 하락='하락' · 그 외 'X') 90초 뒤 pushSpaAccounts() 를 예약한다.
- * 안전장치: PIN 불일치 거부 · 행/ID 가 0건이거나 2건 이상이면 그 항목은 건드리지 않고 사유만 돌려줌 · dryRun=true 면 쓰기 없이 결과만.
- * ※ 계정 ID 가 시트 어느 열(Q열~)에 있는지는 시트 구조 확인 후 SPA_ID_COL_FROM 으로 고정한다(초안은 Q열부터 끝까지 탐색).
+/* ── 사내 staff-cafe.html 웹앱 (doGet · doPost) — SPA_계정(업데이트)2 `[신규]맘카페:일반인계정` 4열 블록 · O/X/T ─────────────
+ * 시트 구조(2026-12-17 실측): 계정 1명 = 4열 블록 [R 계정상태창 · S ID/닉네임 · T 이름/비고 · U 공백], 다음 블록은 V·Z·AD … 끝열까지.
+ *   1행 IP(상태창 열) · 2행 활용상태(상태창 열) · 3행 ID(ID열)·이름(다음 열) · 4행 PW(ID열)·성별(다음 열) · 7행 페르소나(ID열)
+ *   10행~ 카페 행: 상태창 칸에 O(발행 가능) / X(탈퇴 대기) / T(탈퇴 완료)
+ * 상태 규칙(대표 확정): 활정·등급하락 → X(사람이 직접 탈퇴해야 하는 대기, 자동 T 전환 금지) · 탈퇴 → T
+ * 배포: 웹 앱 · 실행 사용자 '나' · 액세스 '모든 사용자'. 사내 PIN 은 쓰지 않는다(2026-12-17 대표 지시).
+ * 요청: GET ?action=counts|history|presets  /  POST(text/plain JSON) {action, ...}
+ *   update(기본): { items:[{cafe,url,ids:[],all:bool,status:'활정'|'하락'|'등급하락'|'X'|'탈퇴'|'T'}], dryRun }
+ *   lookup {cafe,url} · x_queue · history · undo {k} · counts · presets · preset_save {preset,orig} · preset_delete {n}
+ * 안전장치: 카페 행/ID 가 0건이거나 2건 이상이면 건드리지 않고 사유만 돌려줌 · dryRun 은 쓰기 없음 ·
+ *           실제 반영(X/T)은 PropertiesService 에 최근 20건(시각·카페·ID·이전→변경) 이력을 남기고 undo 로 되돌린다.
  */
-var SPA_ID_COL_FROM = 17;   // Q열부터 계정 ID 칸으로 본다 (초안 · 시트 확인 후 조정)
+var SPA_STATUS_COL0 = 17;     // R열(0-based) = 첫 블록의 계정상태창. ID 는 +1(S), 이름·비고는 +2(T), 다음 블록은 +4
+var SPA_BLOCK_W     = 4;
+var HIST_KEY        = 'STAFF_HISTORY';
+var HIST_MAX        = 20;
+var PRESET_KEY      = 'CUSTOM_PRESETS';
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+function str_(v) { return String(v === null || v === undefined ? '' : v).trim(); }
+function nowStamp_() { return Utilities.formatDate(new Date(), 'Asia/Seoul', 'MM-dd HH:mm:ss'); }
+
+/** 'O' / 'X' / 'T' 로 정규화. 활정·등급하락·하락·활동정지 → X, 탈퇴·강퇴 → T */
+function normStatus_(s) {
+  s = str_(s);
+  if (s === 'X' || s === 'x' || /활정|활동\s*정지|하락/.test(s)) return 'X';
+  if (s === 'T' || s === 't' || /탈퇴|강퇴/.test(s)) return 'T';
+  return '';
+}
+
+function spaSheet_() {
+  var sh = SpreadsheetApp.openById(SPA_ID).getSheetByName(SPA_TAB);
+  if (!sh) throw new Error('탭을 찾지 못했습니다: ' + SPA_TAB);
+  return sh;
+}
+
+/** 1~7행 머리(상단 계정 메타)와 3행의 ID가 있는 4열 블록 목록 */
+function spaHead_(sh) {
+  var lastCol = sh.getLastColumn(), lastRow = sh.getLastRow();
+  var head = sh.getRange(1, 1, 7, lastCol).getValues();
+  var blocks = [];
+  for (var sc = SPA_STATUS_COL0; sc + 1 < lastCol; sc += SPA_BLOCK_W) {
+    var id = str_(head[2][sc + 1]);
+    if (id) blocks.push({ sc: sc, ic: sc + 1, id: id });
+  }
+  return { sh: sh, head: head, blocks: blocks, lastCol: lastCol, lastRow: lastRow };
+}
+
+/** 카페 행 찾기: URL 슬러그 우선, 없거나 여러 행이면 카페명으로 좁힘. 반환: 0-based 데이터 인덱스 배열 */
+function spaFindRows_(ctx, it, jk) {
+  var slug = it.url ? spaSlug_(it.url) : '';
+  var cname = str_(it.cafe).replace(/\s+/g, '');
+  var idx = [];
+  for (var i = 0; i < jk.length; i++) {
+    var nm = str_(jk[i][0]).replace(/\s+/g, '');
+    if (slug ? spaSlug_(jk[i][1]) === slug : (cname && nm === cname)) idx.push(i);
+  }
+  if (slug && idx.length > 1 && cname) {
+    idx = idx.filter(function (i2) { return str_(jk[i2][0]).replace(/\s+/g, '') === cname; });
+  }
+  return idx;
+}
+
+function spaJK_(ctx) {
+  var n = Math.max(ctx.lastRow - SPA_FIRST_ROW + 1, 1);
+  return ctx.sh.getRange(SPA_FIRST_ROW, SPA_COL_J, n, 2).getValues();
+}
+
+function readHistory_() {
+  try { return JSON.parse(PropertiesService.getScriptProperties().getProperty(HIST_KEY) || '[]'); } catch (e) { return []; }
+}
+function pushHistory_(entries) {
+  if (!entries.length) return;
+  var h = entries.concat(readHistory_()).slice(0, HIST_MAX);
+  PropertiesService.getScriptProperties().setProperty(HIST_KEY, JSON.stringify(h));
+}
+
+function readPresets_() {
+  try { return JSON.parse(PropertiesService.getScriptProperties().getProperty(PRESET_KEY) || '[]'); } catch (e) { return []; }
+}
+function cleanList_(a, maxN, maxLen) {
+  var out = [];
+  (Array.isArray(a) ? a : []).forEach(function (v) {
+    v = str_(v).slice(0, maxLen || 40);
+    if (v && out.indexOf(v) < 0 && out.length < maxN) out.push(v);
+  });
+  return out;
+}
+
+/* ── 조회 계열 ── */
+
+/** 카페별 실시간 가능 계정 수(H열). 사내 전용 — 공개 cafe_data.json 에는 숫자를 저장하지 않는다. {슬러그: 최댓값} */
+function actCounts_() {
+  var sh = spaSheet_(), last = sh.getLastRow();
+  var n = Math.max(last - SPA_FIRST_ROW + 1, 1);
+  var v = sh.getRange(SPA_FIRST_ROW, SPA_COL_H, n, SPA_COL_K - SPA_COL_H + 1).getValues();
+  var out = {}, rows = 0;
+  for (var i = 0; i < v.length; i++) {
+    var url = str_(v[i][SPA_COL_K - SPA_COL_H]);
+    if (!url) continue;
+    var s = spaSlug_(url), h = Number(String(v[i][0]).replace(/,/g, '')) || 0;
+    if (!(s in out) || h > out[s]) out[s] = h;
+    rows++;
+  }
+  return { ok: true, at: nowStamp_(), rows: rows, counts: out };
+}
+
+function stripPhone_(s) {
+  return str_(s).replace(/0\d{1,2}[-\s.]?\d{3,4}[-\s.]?\d{4}/g, '').replace(/\s*\n\s*/g, ' · ').replace(/\s{2,}/g, ' ').replace(/^[\s·]+|[\s·]+$/g, '');
+}
+
+function blockMeta_(ctx, b) {
+  var H = ctx.head;
+  return {
+    id: b.id, ip: str_(H[0][b.sc]), usage: str_(H[1][b.sc]),
+    name: str_(H[2][b.ic + 1]), pw: str_(H[3][b.ic]), gender: str_(H[3][b.ic + 1]),
+    persona: stripPhone_(H[6][b.ic])
+  };
+}
+
+function actLookup_(req) {
+  var ctx = spaHead_(spaSheet_()), jk = spaJK_(ctx);
+  var idx = spaFindRows_(ctx, req, jk);
+  if (!idx.length) return { ok: false, error: '시트에서 카페 행을 찾지 못했습니다.' };
+  var matches = [];
+  idx.forEach(function (ri) {
+    var row = SPA_FIRST_ROW + ri;
+    var vals = ctx.sh.getRange(row, 1, 1, ctx.lastCol).getValues()[0];
+    var m = { row: row, cafe: str_(jk[ri][0]), url: str_(jk[ri][1]), h: Number(vals[SPA_COL_H - 1]) || 0, ok: [], x: [], t: [] };
+    ctx.blocks.forEach(function (b) {
+      var st = str_(vals[b.sc]).toUpperCase();
+      if (st !== 'O' && st !== 'X' && st !== 'T') return;
+      var a = blockMeta_(ctx, b);
+      a.nick = str_(vals[b.ic]); a.note = str_(vals[b.ic + 1]); a.status = st;
+      (st === 'O' ? m.ok : (st === 'X' ? m.x : m.t)).push(a);
+    });
+    m.ok.sort(function (p, q) { return (q.usage === '활용 중') - (p.usage === '활용 중'); });   // 활용 중 우선
+    matches.push(m);
+  });
+  return { ok: true, matches: matches };
+}
+
+/** 시트 전체에서 상태창이 X(탈퇴 대기)인 칸만 모아 카페별로 */
+function actXQueue_() {
+  var ctx = spaHead_(spaSheet_());
+  var n = ctx.lastRow - SPA_FIRST_ROW + 1;
+  if (n < 1) return { ok: true, cafes: [], total: 0 };
+  var jk = spaJK_(ctx);
+  var area = ctx.sh.getRange(SPA_FIRST_ROW, SPA_STATUS_COL0 + 1, n, ctx.lastCol - SPA_STATUS_COL0);
+  var cells = area.createTextFinder('X').matchCase(true).matchEntireCell(true).findAll();
+  var byRow = {}, total = 0;
+  cells.forEach(function (c) {
+    var col0 = c.getColumn() - 1, off = col0 - SPA_STATUS_COL0;
+    if (off % SPA_BLOCK_W !== 0) return;
+    var id = str_(ctx.head[2][col0 + 1]);
+    if (!id) return;
+    var row = c.getRow();
+    (byRow[row] = byRow[row] || []).push({ id: id, name: str_(ctx.head[2][col0 + 2]), ip: str_(ctx.head[0][col0]), usage: str_(ctx.head[1][col0]) });
+    total++;
+  });
+  var cafes = Object.keys(byRow).map(Number).sort(function (a, b) { return a - b; }).map(function (row) {
+    var r = jk[row - SPA_FIRST_ROW] || ['', ''];
+    return { row: row, cafe: str_(r[0]), url: str_(r[1]), accounts: byRow[row] };
+  });
+  return { ok: true, cafes: cafes, total: total };
+}
+
+/* ── 쓰기 ── */
+
+function actUpdate_(req) {
+  var items = req.items || [];
+  if (!items.length || items.length > 50) return { ok: false, error: 'items 는 1~50건이어야 합니다.' };
+  var dry = !!req.dryRun;
+  var ctx = spaHead_(spaSheet_()), jk = spaJK_(ctx);
+  var results = [], hist = [], wrote = 0;
+  var stamp = nowStamp_();
+  items.forEach(function (it) {
+    it = it || {};
+    var to = normStatus_(it.status);
+    if (!to) { results.push({ cafe: it.cafe, ok: false, reason: '상태는 활정·등급하락(X) 또는 탈퇴(T) 이어야 합니다.' }); return; }
+    var idx = spaFindRows_(ctx, it, jk);
+    if (idx.length !== 1) {
+      results.push({ cafe: it.cafe, ok: false, reason: idx.length ? '카페 행이 ' + idx.length + '개로 모호' : '카페 행을 찾지 못함' });
+      return;
+    }
+    var row = SPA_FIRST_ROW + idx[0];
+    var vals = ctx.sh.getRange(row, 1, 1, ctx.lastCol).getValues()[0];
+    var done = [], same = [], miss = [], targets = [];
+    var ids = (it.ids || []).map(function (s) { return str_(s).toLowerCase(); }).filter(Boolean);
+    if (it.all && !ids.length) {   // '전부': 이 행에서 O 인 칸만 지정 상태로
+      ctx.blocks.forEach(function (b) { if (str_(vals[b.sc]).toUpperCase() === 'O') targets.push(b); });
+      if (!targets.length) miss.push('O 상태 계정 없음');
+    }
+    ids.forEach(function (id) {
+      var hit = ctx.blocks.filter(function (b) { return b.id.toLowerCase() === id; });
+      if (hit.length !== 1) { miss.push(id + (hit.length ? '(중복 ' + hit.length + ')' : '(3행에 없음)')); return; }
+      targets.push(hit[0]);
+    });
+    targets.forEach(function (b) {
+      var from = str_(vals[b.sc]);
+      if (from.toUpperCase() === to) { same.push(b.id); return; }
+      if (!dry) {
+        ctx.sh.getRange(row, b.sc + 1).setValue(to);
+        hist.push({ k: Date.now() + '' + Math.floor(Math.random() * 900 + 100), t: stamp, cafe: str_(jk[idx[0]][0]), id: b.id, from: from, to: to, row: row, col: b.sc + 1 });
+        wrote++;
+      }
+      done.push(b.id);
+    });
+    results.push({ cafe: it.cafe, row: row, status: to, done: done, same: same, miss: miss, ok: miss.length === 0 && (done.length + same.length) > 0 });
+  });
+  return { ok: true, dryRun: dry, wrote: wrote, results: results, hist: hist };
+}
+
+function actUndo_(req) {
+  var h = readHistory_(), e = null;
+  for (var i = 0; i < h.length; i++) if (h[i].k === req.k) { e = h[i]; break; }
+  if (!e) return { ok: false, error: '이력에서 해당 건을 찾지 못했습니다(20건 초과로 밀렸을 수 있음).' };
+  if (e.undone) return { ok: false, error: '이미 되돌린 건입니다.' };
+  var sh = spaSheet_(), cell = sh.getRange(e.row, e.col);
+  var cur = str_(cell.getValue());
+  if (cur !== e.to) return { ok: false, error: '현재 시트 값이 ' + (cur || '(빈칸)') + ' 이라 되돌리지 않았습니다(그 사이 다른 변경).' };
+  cell.setValue(e.from);
+  e.undone = true;
+  var undo = { k: Date.now() + '' + Math.floor(Math.random() * 900 + 100), t: nowStamp_(), cafe: e.cafe, id: e.id, from: e.to, to: e.from, row: e.row, col: e.col, undo: true, undone: true };
+  var list = [undo].concat(h).slice(0, HIST_MAX);
+  PropertiesService.getScriptProperties().setProperty(HIST_KEY, JSON.stringify(list));
+  return { ok: true, undone: e.id };
+}
+
+function actPresetSave_(req) {
+  var p = req.preset || {}, n = str_(p.n).slice(0, 20);
+  if (!n) return { ok: false, error: '프리셋 이름을 입력하세요.' };
+  var item = { n: n, c1n: cleanList_(p.c1n, 11), subs: cleanList_(p.subs, 30), kw: cleanList_(p.kw, 30), ex: cleanList_(p.ex, 30) };
+  if (!item.c1n.length && !item.subs.length && !item.kw.length) return { ok: false, error: '대카테고리·세부 키워드·이름 키워드 중 하나는 있어야 합니다.' };
+  var list = readPresets_(), orig = str_(req.orig) || n, at = -1;
+  list.forEach(function (x, i) { if (x.n === orig) at = i; });
+  var dup = list.some(function (x, i) { return x.n === n && i !== at; });
+  if (dup) return { ok: false, error: '같은 이름의 프리셋이 이미 있습니다.' };
+  if (at >= 0) list[at] = item; else list.push(item);
+  if (list.length > 40) return { ok: false, error: '프리셋은 최대 40개입니다.' };
+  var txt = JSON.stringify(list);
+  if (txt.length > 8500) return { ok: false, error: '저장 용량을 넘었습니다. 안 쓰는 프리셋을 지우세요.' };
+  PropertiesService.getScriptProperties().setProperty(PRESET_KEY, txt);
+  return { ok: true, presets: list };
+}
+function actPresetDelete_(req) {
+  var n = str_(req.n), list = readPresets_().filter(function (x) { return x.n !== n; });
+  PropertiesService.getScriptProperties().setProperty(PRESET_KEY, JSON.stringify(list));
+  return { ok: true, presets: list };
+}
+
+function doGet(e) {
+  try {
+    var a = str_(e && e.parameter && e.parameter.action) || 'ping';
+    if (a === 'counts') return json_(actCounts_());
+    if (a === 'history') return json_({ ok: true, history: readHistory_() });
+    if (a === 'presets') return json_({ ok: true, presets: readPresets_() });
+    return json_({ ok: true, ping: 'staff-cafe webapp v3' });
+  } catch (err) {
+    return json_({ ok: false, error: String(err && err.message || err) });
+  }
+}
 
 function doPost(e) {
-  var out = function (obj) {
-    return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
-  };
   try {
     var req = JSON.parse((e && e.postData && e.postData.contents) || '{}');
-    var pin = PropertiesService.getScriptProperties().getProperty('STAFF_PIN');
-    if (!pin) return out({ ok: false, error: '스크립트 속성 STAFF_PIN 이 없습니다.' });
-    if (String(req.pin || '') !== String(pin)) return out({ ok: false, error: 'PIN 이 맞지 않습니다.' });
-    var items = req.items || [];
-    if (!items.length || items.length > 50) return out({ ok: false, error: 'items 는 1~50건이어야 합니다.' });
-
-    var sh = SpreadsheetApp.openById(SPA_ID).getSheetByName(SPA_TAB);
-    if (!sh) return out({ ok: false, error: '탭을 찾지 못했습니다: ' + SPA_TAB });
-    var last = sh.getLastRow();
-    var width = sh.getLastColumn();
-    var vals = sh.getRange(SPA_FIRST_ROW, 1, Math.max(last - SPA_FIRST_ROW + 1, 1), width).getValues();
-
-    var results = [], wrote = 0;
-    for (var k = 0; k < items.length; k++) {
-      var it = items[k] || {};
-      var status = it.status === '활정' || it.status === '활동정지' ? '활정'
-                 : (it.status === '하락' || it.status === '등급하락' ? '하락' : 'X');
-      var slug = it.url ? spaSlug_(it.url) : '';
-      var cname = String(it.cafe || '').replace(/\s+/g, '');
-      var rowIdx = [];
-      for (var i = 0; i < vals.length; i++) {
-        var nm = String(vals[i][SPA_COL_J - 1] || '').replace(/\s+/g, '');
-        var ur = String(vals[i][SPA_COL_K - 1] || '');
-        if (slug ? spaSlug_(ur) === slug : (cname && nm === cname)) rowIdx.push(i);
-      }
-      if (slug && rowIdx.length > 1 && cname) {          // 같은 슬러그 여러 행 → 카페명으로 좁힘
-        rowIdx = rowIdx.filter(function (i2) {
-          return String(vals[i2][SPA_COL_J - 1] || '').replace(/\s+/g, '') === cname;
-        });
-      }
-      if (rowIdx.length !== 1) {
-        results.push({ cafe: it.cafe, ok: false, reason: rowIdx.length ? '카페 행이 ' + rowIdx.length + '개로 모호' : '카페 행을 찾지 못함' });
-        continue;
-      }
-      var ri = rowIdx[0];
-      var done = [], miss = [];
-      var ids = it.ids || [];
-      if (it.all && !ids.length) {   // '전부 활동 정지': 이 행의 계정 ID 칸(Q열~) 중 값이 있는 칸 전체
-        for (var c0 = SPA_ID_COL_FROM - 1; c0 < width; c0++) {
-          var v0 = String(vals[ri][c0] || '').trim();
-          if (v0 && v0 !== 'X' && v0 !== '활정' && v0 !== '하락') {
-            if (!req.dryRun) { sh.getRange(SPA_FIRST_ROW + ri, c0 + 1).setValue(status); wrote++; }
-            done.push(v0);
-          }
-        }
-      }
-      for (var q = 0; q < ids.length; q++) {
-        var id = String(ids[q] || '').trim().toLowerCase();
-        if (!id) continue;
-        var hits = [];
-        for (var c = SPA_ID_COL_FROM - 1; c < width; c++) {
-          if (String(vals[ri][c] || '').trim().toLowerCase() === id) hits.push(c);
-        }
-        if (hits.length !== 1) { miss.push(id + (hits.length ? '(중복 ' + hits.length + ')' : '(없음)')); continue; }
-        if (!req.dryRun) {
-          sh.getRange(SPA_FIRST_ROW + ri, hits[0] + 1).setValue(status === 'X' ? 'X' : status);
-          wrote++;
-        }
-        done.push(id);
-      }
-      results.push({ cafe: it.cafe, row: SPA_FIRST_ROW + ri, status: status, done: done, miss: miss, ok: miss.length === 0 && done.length > 0 });
-    }
-    if (wrote > 0) scheduleSpa_('staff-cafe doPost ' + wrote + '셀');   // 90초 뒤 pushSpaAccounts
-    return out({ ok: true, dryRun: !!req.dryRun, wrote: wrote, results: results });
+    var a = str_(req.action) || 'update', res;
+    if (a === 'counts') res = actCounts_();
+    else if (a === 'history') res = { ok: true, history: readHistory_() };
+    else if (a === 'presets') res = { ok: true, presets: readPresets_() };
+    else if (a === 'lookup') res = actLookup_(req);
+    else if (a === 'x_queue') res = actXQueue_();
+    else if (a === 'update' || a === 'undo' || a === 'preset_save' || a === 'preset_delete') {
+      res = withLock_(function () {
+        if (a === 'update') { var r = actUpdate_(req); if (r.ok && r.hist.length) pushHistory_(r.hist); delete r.hist; return r; }
+        if (a === 'undo') return actUndo_(req);
+        if (a === 'preset_save') return actPresetSave_(req);
+        return actPresetDelete_(req);
+      });
+      if ((a === 'update' && res.wrote > 0) || (a === 'undo' && res.ok)) scheduleSpa_('staff-cafe ' + a);   // 잠금 밖에서 90초 뒤 pushSpaAccounts 예약
+    } else res = { ok: false, error: '알 수 없는 action: ' + a };
+    return json_(res);
   } catch (err) {
-    return out({ ok: false, error: String(err && err.message || err) });
+    return json_({ ok: false, error: String(err && err.message || err) });
   }
 }

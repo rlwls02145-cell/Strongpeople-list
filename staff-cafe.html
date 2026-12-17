@@ -44,6 +44,15 @@ td.n,th.n{text-align:right}
 .hide{display:none!important}
 #guard{padding:40px 16px;text-align:center;color:var(--mut)}
 .ok{color:var(--ok);font-weight:700}.ng{color:var(--bad);font-weight:700}
+.badge{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;border:1px solid var(--line);background:#f1f3f3;color:var(--mut)}
+.badge.on{background:#e3f4ea;border-color:#9bd3b3;color:var(--ok)}.badge.wn{background:#fff3df;border-color:#f0c77a;color:#8a5a00}
+.acc{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;background:#fff}
+.acc .l1{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cp{border:1px dashed var(--deep);background:#f3fafb;border-radius:6px;padding:2px 8px;cursor:pointer;font:inherit;font-weight:700;color:var(--deep)}
+.mini{padding:4px 10px;font-size:12px;border-radius:6px;border:1px solid var(--deep);background:#fff;color:var(--deep);font-weight:700;cursor:pointer}
+.mini.t{border-color:#777;color:#555}
+.pmchip{display:inline-flex;gap:4px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:2px 4px 2px 10px;background:#fff}
+.pmchip button{border:0;background:none;cursor:pointer;color:var(--mut);font:inherit}
 @media(max-width:560px){.lbl{min-width:100%}.btn{width:100%}}
 </style>
 </head>
@@ -53,7 +62,8 @@ td.n,th.n{text-align:right}
   <p class="sub">직원 전용 · 외부 공유 금지 · 고객용(<code>?client=1</code>) 화면에서는 열리지 않습니다.</p>
   <div class="tabs" role="tablist">
     <button role="tab" id="tabA" aria-selected="true" data-t="A">A · 카페리스트 .xlsx 추출</button>
-    <button role="tab" id="tabB" aria-selected="false" data-t="B">B · 활정·등급하락 시트 반영 (초안)</button>
+    <button role="tab" id="tabB" aria-selected="false" data-t="B">B · 활정·등급하락·탈퇴 시트 반영</button>
+    <button role="tab" id="tabC" aria-selected="false" data-t="C">C · 발행 가능 계정 찾기</button>
   </div>
   <p class="note" id="loadMsg">카페 데이터를 불러오는 중…</p>
 
@@ -67,7 +77,17 @@ td.n,th.n{text-align:right}
 
     <div class="card">
       <h2>1. 업종 프리셋 <span class="note">(누르면 대카테고리·세부 키워드가 아래에 자동 선택됩니다 · 직접 바꿔도 됩니다)</span></h2>
-      <div class="row" id="presets"></div>
+      <div class="row"><div class="row" id="presets" style="gap:8px"></div><button class="btn sec" id="pmOpen" type="button" style="padding:6px 12px">+ 프리셋 추가 / 관리</button></div>
+      <div id="pmBox" class="hide" style="margin-top:10px;border:1px dashed var(--deep);border-radius:8px;padding:10px">
+        <p class="note" style="margin:0 0 8px">직원이 만든 프리셋은 전 직원 화면에 공용으로 뜹니다(시트 연결 저장). 기본 프리셋 8종은 고칠 수 없습니다. 아래 칸은 <b>지금 위에서 고른 대카테고리·세부 키워드·이름 키워드·제외어</b>를 그대로 채워 둔 것이니, 먼저 위에서 조건을 고른 뒤 이름만 붙여 저장하세요.</p>
+        <div class="row"><span class="lbl">프리셋 이름</span><input type="text" id="pmName" maxlength="20" placeholder="예) 반려동물" class="grow"></div>
+        <div class="row"><span class="lbl">대카테고리</span><span id="pmC1" class="note"></span></div>
+        <div class="row"><span class="lbl">세부 키워드</span><span id="pmSubs" class="note"></span></div>
+        <div class="row"><span class="lbl">이름 키워드</span><span id="pmKw" class="note"></span></div>
+        <div class="row"><span class="lbl">제외어</span><span id="pmEx" class="note"></span></div>
+        <div class="row"><button class="btn" id="pmSave" type="button">저장(같은 이름이면 수정)</button><button class="btn sec" id="pmClose" type="button">닫기</button><span class="note" id="pmMsg"></span></div>
+        <div class="row" id="pmList" style="gap:6px;margin-top:6px"></div>
+      </div>
       <div class="row"><span class="lbl">대카테고리</span><div class="row" id="c1box" style="gap:6px"></div></div>
       <div class="row"><span class="lbl">세부 키워드</span><div class="row" id="subbox" style="gap:6px"></div></div>
       <div class="row"><span class="lbl">이름 키워드</span><input type="text" id="kw" class="grow" placeholder="프리셋이 채웁니다 · 쉼표로 구분 (카페명에 들어 있으면 함께 포함)"></div>
@@ -92,8 +112,12 @@ td.n,th.n{text-align:right}
         <select id="fVip"><option value="all">전체 (VIP·VVIP 포함)</option><option value="vip">VIP·VVIP 모두 제외 (_vip제외)</option><option value="vvip">VVIP만 제외 (_vvip제외)</option></select>
       </div>
       <div class="row"><span class="lbl">계정 조건</span>
-        <select id="fMin"><option value="0">전체</option><option value="3">3계정 이상</option></select>
+        <select id="fMin"><option value="0">전체</option><option value="3">3계정 이상</option><option value="4">4계정 이상</option><option value="5">5계정 이상</option></select>
         <span class="note" id="minNote"></span>
+      </div>
+      <div class="row"><span class="lbl">고위험 카페</span>
+        <select id="fRisk"><option value="0">전체 (제외 안 함)</option><option value="30">고위험 제외 (계정 위험도 30 이상 제외)</option><option value="20">위험도 20 이상 제외</option></select>
+        <span class="note">위험도 칸이 빈 카페는 제외하지 않습니다.</span>
       </div>
       <div class="row"><span class="lbl">상위 N곳</span>
         <select id="fTop"><option value="0">전체</option><option value="20">상위 20곳</option><option value="50">상위 50곳</option></select>
@@ -117,17 +141,10 @@ td.n,th.n{text-align:right}
   <!-- ───────── 탭 B ───────── -->
   <section id="paneB" class="hide">
     <div class="card">
-      <h2>시트 연결 설정 <span class="note">(이 브라우저에만 저장됩니다)</span></h2>
-      <div class="row"><span class="lbl">웹앱 URL</span><input type="text" id="gasUrl" class="grow" placeholder="https://script.google.com/macros/s/…/exec"></div>
-      <div class="row"><span class="lbl">사내 PIN</span><input type="password" id="gasPin" autocomplete="off" placeholder="PIN"> <button class="btn sec" id="saveSet">저장</button><span class="note" id="setMsg"></span></div>
-      <p class="note">URL이 비어 있으면 [시트에 즉시 반영]은 전송하지 않고, 이진혜 님께 전달할 정리 문구를 복사합니다.</p>
-    </div>
-
-    <div class="card">
       <h2>① 보고 원문 붙여넣기 <span class="note">(카톡·카카오워크 보고를 그대로 · 한 줄에 카페 1곳)</span></h2>
       <textarea id="raw" placeholder="은퇴 후 50년 qkscks1999&#10;배당투자자모임 diskpik2 v-o-vll gohyun2un20&#10;덕양맘모여라 https://cafe.naver.com/twdestiny 전부 활동 정지"></textarea>
       <div class="row"><span class="lbl">상태 미기재 시</span>
-        <select id="defStatus"><option value="활정">활정(활동정지)</option><option value="하락">하락(등급하락)</option></select>
+        <select id="defStatus"><option value="활정">활정(X)</option><option value="하락">등급하락(X)</option><option value="탈퇴">탈퇴(T)</option></select>
         <button class="btn sec" id="parse">분해해서 미리보기에 추가</button>
       </div>
     </div>
@@ -137,7 +154,7 @@ td.n,th.n{text-align:right}
       <div class="row"><span class="lbl">카페명 검색</span><input type="text" id="oneName" class="grow" list="cafeNames" placeholder="카페명 일부"><datalist id="cafeNames"></datalist></div>
       <div class="row"><span class="lbl">계정 ID</span><input type="text" id="oneIds" class="grow" placeholder="공백·쉼표로 여러 개 (비우면 해당 카페 전체)"></div>
       <div class="row"><span class="lbl">상태</span>
-        <select id="oneStatus"><option value="활정">활정(활동정지)</option><option value="하락">하락(등급하락)</option></select>
+        <select id="oneStatus"><option value="활정">활정(X)</option><option value="하락">등급하락(X)</option><option value="탈퇴">탈퇴(T)</option></select>
         <button class="btn sec" id="oneAdd">미리보기에 추가</button></div>
     </div>
 
@@ -151,7 +168,23 @@ td.n,th.n{text-align:right}
         <button class="btn sec" id="clr" disabled>비우기</button>
       </div>
       <p class="note" id="sendMsg"></p>
+      <p class="note">활정·등급하락은 시트에 <b>X</b>(사람이 직접 탈퇴할 대기), 탈퇴는 <b>T</b>(탈퇴 완료·강퇴)로 적힙니다. [시험]은 쓰기 없이 확인만 합니다.</p>
     </div>
+    <div class="card"><h2>최근 반영 이력 <span class="note">(최근 20건 · 잘못 누른 건은 [되돌리기])</span> <button class="btn sec" type="button" data-hrefresh style="padding:3px 10px;margin-left:6px">새로고침</button></h2>
+      <div class="tw"><table class="histT"><thead><tr><th>시각</th><th>카페</th><th>계정 ID</th><th>변경</th><th></th></tr></thead><tbody></tbody></table></div></div>
+  </section>
+
+  <!-- ───────── 탭 C ───────── -->
+  <section id="paneC" class="hide">
+    <div class="card">
+      <h2>카페 선택 <span class="note">(카페명 일부 또는 카페 URL · 시트 <code>SPA_계정(업데이트)2</code>를 실시간 조회)</span></h2>
+      <div class="row"><input type="text" id="cQ" class="grow" list="cNames" placeholder="카페명 검색 또는 https://cafe.naver.com/슬러그" autocomplete="off"><datalist id="cNames"></datalist><button class="btn" id="cGo" type="button">조회</button><button class="btn sec" id="cX" type="button">X(탈퇴 대기) 전체 모아보기</button></div>
+      <div class="row" id="cRecent" style="gap:6px"></div>
+      <p class="note" id="cMsg"></p>
+    </div>
+    <div id="cOut"></div>
+    <div class="card"><h2>최근 반영 이력 <span class="note">(최근 20건 · 잘못 누른 건은 [되돌리기])</span> <button class="btn sec" type="button" data-hrefresh style="padding:3px 10px;margin-left:6px">새로고침</button></h2>
+      <div class="tw"><table class="histT"><thead><tr><th>시각</th><th>카페</th><th>계정 ID</th><th>변경</th><th></th></tr></thead><tbody></tbody></table></div></div>
   </section>
 </div>
 
@@ -172,10 +205,21 @@ td.n,th.n{text-align:right}
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); };
   var D = null, CAFES = [], C1S = [];
   var HAS_H = 0;
+  var GAS_DEFAULT_URL = 'https://script.google.com/macros/s/AKfycbyKj-9qAhnmcHmx_E-j8i9p0QmkuuMlC2WSPBOj3ayR3tQixtiQCfqDyOfw0bql1S7b_g/exec';   // 사내 웹앱(/exec) — 주소가 바뀌지 않도록 기존 배포 ID 를 덮어써서 업데이트한다
+  var COUNTS = null;       // 사내 전용 실시간 가능 계정 수 {슬러그: H열 숫자} — 공개 cafe_data.json 에는 숫자를 두지 않는다
+  var COUNTS_ERR = '';
+  var CUSTOM = [];         // 직원 공용 프리셋(웹앱 PropertiesService CUSTOM_PRESETS)
+  function gasGet(action) { return fetch(GAS_DEFAULT_URL + '?action=' + encodeURIComponent(action) + '&_=' + Date.now()).then(function (r) { return r.json(); }); }
+  function gasPost(obj) { return fetch(GAS_DEFAULT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(obj) }).then(function (r) { return r.json(); }); }
+  function copyText(t, done) {
+    var fin = function (ok) { if (done) done(ok); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(function () { fin(true); }, fb); } else fb();
+    function fb() { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); fin(ok); }
+  }
 
   /* ── 프리셋(실제 요청 빈도 기반 · 바꾸려면 여기만 고친다) ──
      c1: 대카테고리 번호(c1s) · subs: 세부(c[3]) 값 · kw: 카페명 키워드(정규식 조각, 하나라도 맞으면 포함) · ex: 프리셋 선택 시 제외어 칸에 자동으로 넣을 말(선택) */
-  var PRESETS = [
+  var BASE_PRESETS = [
     { n: '맘카페', c1: [2], subs: ['맘카페'], kw: [] },
     { n: '맘+뷰티+여성', c1: [2, 1], subs: ['맘카페', '교육/학습맘', '뷰티/미용', '뷰티/성형', '뷰티/피부', '뷰티/헤어', '패션/쇼핑', '결혼', '요리'], kw: ['여성'] },
     { n: '2030+신혼', c1: [1], subs: ['결혼', '패션/쇼핑', '뷰티/미용', '뷰티/피부', '요리'], kw: ['신혼', '2030', '20대', '30대', '웨딩', '혼수'] },
@@ -188,6 +232,13 @@ td.n,th.n{text-align:right}
     { n: '병의원', c1: [0, 1], subs: ['건강', '건강/아이', '건강/헤어', '뷰티/성형', '뷰티/피부'], kw: ['병원', '의원', '치과', '한의', '요양', '병의원'] }
   ];
 
+  var PRESETS = BASE_PRESETS.slice();
+  function mergePresets() {
+    var custom = CUSTOM.filter(function (p) { return !BASE_PRESETS.some(function (b) { return b.n === p.n; }); }).map(function (p) {
+      return { n: p.n, c1: (p.c1n || []).map(function (nm) { return C1S.indexOf(nm); }).filter(function (i) { return i >= 0; }), subs: p.subs || [], kw: p.kw || [], ex: p.ex || [], custom: true };
+    });
+    PRESETS = BASE_PRESETS.concat(custom);
+  }
   var S = { c1: new Set(), subs: new Set(), preset: '', cl: null, autoEx: [] };   // cl: 복합 선택 묶음 [{c1:[],subs:[]}] (묶음 안은 AND · 묶음끼리는 OR), null 이면 c1·subs 전체 AND
 var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없으면 카페명)
   var list = [];   // 현재 결과(정렬·N곳 적용 전 단계는 내부에서 처리)
@@ -201,8 +252,9 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
   fetch('cafe_data.json?_=' + Date.now()).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
     D = d; CAFES = d.cafes || []; C1S = d.c1s || [];
     HAS_H = CAFES.filter(function (c) { return c[21] === 0 || c[21] === 1; }).length;
-    $('loadMsg').textContent = '카페 ' + CAFES.length.toLocaleString() + '곳 · 업데이트 ' + (d.updated || '') + ' · 3계정 이상 판정(c[21]) 반영 ' + HAS_H.toLocaleString() + '곳';
-    initA(); initB();
+    $('loadMsg').textContent = '카페 ' + CAFES.length.toLocaleString() + '곳 · 업데이트 ' + (d.updated || '') + ' · 3계정 이상 판정(c[21]) ' + HAS_H.toLocaleString() + '곳 반영';
+    initA(); initB(); initC();
+    loadCounts(); loadPresets();
   }).catch(function (e) { $('loadMsg').innerHTML = '<span class="warn">cafe_data.json 을 불러오지 못했습니다 (' + esc(e.message) + ')</span>'; });
 
   /* ───────── 탭 전환 ───────── */
@@ -212,6 +264,8 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
       document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
       $('paneA').classList.toggle('hide', t !== 'A');
       $('paneB').classList.toggle('hide', t !== 'B');
+      $('paneC').classList.toggle('hide', t !== 'C');
+      if (t === 'B' || t === 'C') loadHist();
     });
   });
 
@@ -231,7 +285,8 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     return t;
   }
   function initA() {
-    $('presets').innerHTML = PRESETS.map(function (p, i) { return '<button class="pre" type="button" data-i="' + i + '" aria-pressed="false">' + esc(p.n) + '</button>'; }).join('');
+    renderPresets();
+    initPm();
     $('c1box').innerHTML = C1S.map(function (n, i) { return '<button class="chip" type="button" data-c="' + i + '" aria-pressed="false">' + esc(n) + '</button>'; }).join('');
     $('presets').addEventListener('click', function (e) { var b = e.target.closest('.pre'); if (b) applyPreset(+b.getAttribute('data-i')); });
     $('c1box').addEventListener('click', function (e) {
@@ -246,7 +301,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     });
     $('kw').addEventListener('input', function () { S.preset = ''; markPreset(); run(); });
     ['q', 'ex'].forEach(function (id) { $(id).addEventListener('input', run); });
-    ['fOk', 'fBlock', 'fLater', 'fVip', 'fMin', 'fTop', 'fSort', 'fSplit'].forEach(function (id) { $(id).addEventListener('change', run); });
+    ['fOk', 'fBlock', 'fLater', 'fVip', 'fMin', 'fRisk', 'fTop', 'fSort', 'fSplit'].forEach(function (id) { $(id).addEventListener('change', run); });
     $('dl').addEventListener('click', download);
     $('excReset').addEventListener('click', function () { EXC = new Set(); run(); });
     $('prev').addEventListener('change', function (e) {
@@ -261,6 +316,61 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     });
     $('autoSet').addEventListener('click', function () { autoSet($('reqRaw').value); });
     renderSel(); run();
+  }
+  function renderPresets() {
+    $('presets').innerHTML = PRESETS.map(function (p, i) { return '<button class="pre" type="button" data-i="' + i + '" aria-pressed="' + (p.n === S.preset) + '"' + (p.custom ? ' title="직원 공용 프리셋"' : '') + '>' + esc(p.n) + (p.custom ? ' ★' : '') + '</button>'; }).join('');
+  }
+  function loadPresets() {
+    gasGet('presets').then(function (j) { if (j && j.ok) { CUSTOM = j.presets || []; mergePresets(); renderPresets(); pmList(); } }).catch(function () {});
+  }
+  function loadCounts() {
+    gasGet('counts').then(function (j) {
+      if (!j || !j.ok) throw new Error((j && j.error) || '응답 오류');
+      COUNTS = j.counts || {}; COUNTS_ERR = ''; run();
+    }).catch(function (e) { COUNTS = null; COUNTS_ERR = e.message || String(e); run(); });
+  }
+  /* ── 프리셋 추가/수정/삭제 (전 직원 공용 · 웹앱 저장) ── */
+  var pmOrig = '';
+  function pmFill() {
+    var c1n = Array.from(S.c1).sort(function (a, b) { return a - b; }).map(function (i) { return C1S[i]; });
+    $('pmC1').textContent = c1n.join(' · ') || '(없음)';
+    $('pmSubs').textContent = Array.from(S.subs).join(' · ') || '(없음)';
+    $('pmKw').textContent = terms($('kw').value).join(' · ') || '(없음)';
+    $('pmEx').textContent = terms($('ex').value).join(' · ') || '(없음)';
+    return { c1n: c1n, subs: Array.from(S.subs), kw: terms($('kw').value), ex: terms($('ex').value) };
+  }
+  function pmList() {
+    var el = $('pmList'); if (!el) return;
+    el.innerHTML = CUSTOM.length ? '<span class="note">공용 프리셋:</span> ' + CUSTOM.map(function (p, i) { return '<span class="pmchip"><button type="button" data-pe="' + i + '" title="불러와서 수정">' + esc(p.n) + '</button><button type="button" data-pd="' + i + '" title="삭제" aria-label="삭제">×</button></span>'; }).join('') : '<span class="note">아직 저장된 공용 프리셋이 없습니다.</span>';
+  }
+  function initPm() {
+    $('pmOpen').addEventListener('click', function () { $('pmBox').classList.toggle('hide'); pmFill(); pmList(); });
+    $('pmClose').addEventListener('click', function () { $('pmBox').classList.add('hide'); });
+    $('pmSave').addEventListener('click', function () {
+      var n = $('pmName').value.trim(), f = pmFill();
+      if (!n) { $('pmMsg').innerHTML = '<span class="warn">프리셋 이름을 입력하세요.</span>'; return; }
+      if (BASE_PRESETS.some(function (b) { return b.n === n; })) { $('pmMsg').innerHTML = '<span class="warn">기본 프리셋 이름은 쓸 수 없습니다.</span>'; return; }
+      $('pmMsg').textContent = '저장 중…';
+      gasPost({ action: 'preset_save', orig: pmOrig, preset: { n: n, c1n: f.c1n, subs: f.subs, kw: f.kw, ex: f.ex } }).then(function (j) {
+        if (!j.ok) { $('pmMsg').innerHTML = '<span class="warn">' + esc(j.error || '저장 실패') + '</span>'; return; }
+        CUSTOM = j.presets || []; mergePresets(); S.preset = n; renderPresets(); pmList(); pmOrig = n;
+        $('pmMsg').innerHTML = '<span class="good">저장했습니다. 전 직원 화면에 공용으로 뜹니다.</span>';
+      }).catch(function (e) { $('pmMsg').innerHTML = '<span class="warn">전송 실패: ' + esc(e.message) + '</span>'; });
+    });
+    $('pmList').addEventListener('click', function (e) {
+      var ed = e.target.closest('[data-pe]'), del = e.target.closest('[data-pd]');
+      if (ed) {
+        var idx = PRESETS.findIndex(function (p) { return p.custom && p.n === CUSTOM[+ed.getAttribute('data-pe')].n; });
+        if (idx >= 0) { applyPreset(idx); pmOrig = PRESETS[idx].n; $('pmName').value = pmOrig; pmFill(); $('pmMsg').textContent = '불러왔습니다. 조건을 고친 뒤 [저장]하면 같은 이름으로 수정됩니다.'; }
+      } else if (del) {
+        var nm = CUSTOM[+del.getAttribute('data-pd')].n;
+        if (!confirm('공용 프리셋 "' + nm + '"을 전 직원 화면에서 삭제합니다. 계속할까요?')) return;
+        gasPost({ action: 'preset_delete', n: nm }).then(function (j) {
+          if (!j.ok) { $('pmMsg').innerHTML = '<span class="warn">' + esc(j.error || '삭제 실패') + '</span>'; return; }
+          CUSTOM = j.presets || []; mergePresets(); if (S.preset === nm) S.preset = ''; renderPresets(); pmList(); $('pmMsg').textContent = '삭제했습니다.';
+        }).catch(function (e) { $('pmMsg').innerHTML = '<span class="warn">전송 실패: ' + esc(e.message) + '</span>'; });
+      }
+    });
   }
   function setPreset(list, label) {
     S.c1 = new Set(); S.subs = new Set(); var kws = [], exs = [];
@@ -308,10 +418,15 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     if (ctx.vip === 'vip' && (c[12] || c[13])) return false;
     if (ctx.vip === 'vvip' && c[13]) return false;
     if (ctx.minAcc) {
-      if (c[21] === 1) { /* 3계정 이상 */ }
-      else if (c[21] === 0) return false;
-      else { ctx.noH++; if (c[9] !== 'O') return false; }   // c[21] 미반영: 발행가능(O)=3계정 이상 규칙으로 대체 판정
+      var hh = COUNTS ? COUNTS[slugOf(c[1])] : undefined;   // 사내 웹앱이 준 실시간 가능 계정 수(H열)
+      if (hh !== undefined) { if (hh < ctx.minAcc) return false; }
+      else if (ctx.minAcc === 3) {                            // 웹앱 응답 전·실패·시트에 없는 카페: 3계정 이상만 c[21] 로 대체
+        if (c[21] === 1) { /* 3계정 이상 */ }
+        else if (c[21] === 0) return false;
+        else { ctx.noH++; if (c[9] !== 'O') return false; }
+      } else { ctx.noH++; return false; }                     // 4·5계정은 숫자가 없으면 판정 불가 → 제외
     }
+    if (ctx.risk && num(c[16]) >= ctx.risk) return false;      // 고위험 제외(위험도 빈 칸은 통과)
     return true;
   }
   /* 제외어(쉼표 구분): 카페명·카페 URL(슬러그 포함)·지역·상세지역 중 하나라도 포함하면 제외 */
@@ -328,7 +443,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
   function filtered() {
     var ctx = { re: kwRe(), qs: terms($('q').value).map(regionTerm).map(norm), vip: $('fVip').value, noH: 0 }, ex = exTerms(), exN = 0;
     ctx.catOn = S.c1.size > 0 || S.subs.size > 0;
-    ctx.minAcc = +$('fMin').value;
+    ctx.minAcc = +$('fMin').value; ctx.risk = +$('fRisk').value;
     var okOnly = $('fOk').checked, later = $('fLater').checked, blk = $('fBlock').checked;
     var upper = [], lower = [];
     CAFES.forEach(function (c) {
@@ -389,7 +504,8 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     if ($('fOk').checked) parts.push('발행가능');
     if ($('fLater').checked || !$('fOk').checked) parts.push('추후가능포함');
     if (!$('fBlock').checked) parts.push('진입불가포함');
-    if ($('fMin').value === '3') parts.push('3계정이상');
+    if (+$('fMin').value) parts.push($('fMin').value + '계정이상');
+    if (+$('fRisk').value) parts.push('위험도' + $('fRisk').value + '미만');
     if (+$('fTop').value) parts.push('상위' + $('fTop').value + '곳');
     if ($('fSplit').checked) parts.push('카테고리별');
     parts.push({ mem: '회원수내림차순', memAsc: '회원수오름차순', name: '카페명순' }[$('fSort').value]);
@@ -408,8 +524,10 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     if (r.indiv) meta.push('개별 제외 ' + r.indiv.toLocaleString() + '곳');
     if ($('fSplit').checked) meta.push('시트 ' + r.groups.length + '개: ' + r.groups.map(function (g) { return g.name + ' ' + (g.upper.length + g.lower.length); }).join(' · '));
     $('resMeta').textContent = meta.join(' · ');
-    var noH = (run.stat || {}).noH || 0;
-    $('minNote').innerHTML = (HAS_H < CAFES.length) ? '<span class="warn">3계정 이상 판정(c[21]) 미반영 ' + (CAFES.length - HAS_H).toLocaleString() + '곳</span> — 시트 동기화(sync-spa)가 돌면 채워집니다. 그 전에는 발행가능(O)=3계정 이상 규칙으로 대신 판정합니다' + (noH ? ' (이번 결과에 ' + noH + '곳 해당)' : '') + '.' : '';
+    var noH = (run.stat || {}).noH || 0, mn = +$('fMin').value;
+    $('minNote').innerHTML = COUNTS ? '<span class="good">시트 실시간 가능 계정 수 반영(' + Object.keys(COUNTS).length.toLocaleString() + '곳)</span>' + (mn && noH ? ' · 시트에 없어 판정 못 한 ' + noH + '곳' + (mn === 3 ? '은 발행가능(O) 규칙으로 대체' : '은 제외') : '')
+      : (COUNTS_ERR ? '<span class="warn">웹앱 응답 없음(' + esc(COUNTS_ERR) + ') — 3계정 이상만 c[21] 로 대체, 4·5계정은 결과가 비어 보일 수 있습니다.</span>' : '<span class="note">시트 가능 계정 수를 불러오는 중… 그 전에는 3계정 이상만 c[21] 로 판정합니다.</span>');
+    if ($('pmBox') && !$('pmBox').classList.contains('hide')) pmFill();
     $('topNote').textContent = '';
     var fn = fileName(); $('fname').textContent = fn;
     $('dl').disabled = r.total === 0;
@@ -625,16 +743,9 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
   window.__autoSet = autoSet;
 
   /* ═════════ 탭 B ═════════ */
-  var GAS_DEFAULT_URL = 'https://script.google.com/macros/s/AKfycbyKj-9qAhnmcHmx_E-j8i9p0QmkuuMlC2WSPBOj3ayR3tQixtiQCfqDyOfw0bql1S7b_g/exec';   // 사내 웹앱(/exec) 기본 주소 — 배포 뒤 여기만 채운다
-  var PV = [];   // {cafe, url, ids[], all, status, match:{name,url}|null, src}
+  var PV = [];   // {cafe, url, ids[], all, status('활정'|'하락'|'탈퇴'), match:{name,url}|null, src}
+  var ST_LABEL = { '활정': '활정(X)', '하락': '등급하락(X)', '탈퇴': '탈퇴(T)' };
   function initB() {
-    $('gasUrl').value = localStorage.getItem('sp_staff_gas_url') || GAS_DEFAULT_URL;   // 저장값이 없을 때만 기본 URL (PIN 은 코드에 두지 않고 직원이 1회 입력)
-    $('gasPin').value = localStorage.getItem('sp_staff_pin') || '';
-    $('saveSet').addEventListener('click', function () {
-      localStorage.setItem('sp_staff_gas_url', $('gasUrl').value.trim());
-      localStorage.setItem('sp_staff_pin', $('gasPin').value);
-      $('setMsg').textContent = ' 저장했습니다.';
-    });
     $('parse').addEventListener('click', function () { parseRaw($('raw').value, $('defStatus').value).forEach(addPv); renderPv(); });
     $('oneName').addEventListener('input', function () {
       var t = norm($('oneName').value); if (t.length < 1) return;
@@ -650,8 +761,9 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     $('pv').addEventListener('change', function (e) { var s = e.target.closest('select[data-st]'); if (s) { PV[+s.getAttribute('data-st')].status = s.value; renderPv(); } });
     $('send').addEventListener('click', function () { send(false); });
     $('dry').addEventListener('click', function () { send(true); });
-    $('copyTxt').addEventListener('click', function () { copy(handoff(), '전달 문구를 복사했습니다.'); });
+    $('copyTxt').addEventListener('click', function () { copyText(handoff(), function (ok) { $('sendMsg').textContent = ok ? '전달 문구를 복사했습니다.' : '복사에 실패했습니다.'; }); });
     $('clr').addEventListener('click', function () { PV = []; renderPv(); });
+    renderPv();
   }
   var ID_RE = /^[a-z0-9][a-z0-9_.\-]{3,}$/i;
   function parseRaw(text, defSt) {
@@ -663,8 +775,9 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
       var rest = line.replace(/https?:\/\/\S+/ig, ' ');
       if (/등급\s*하락|하락/.test(rest)) { status = '하락'; }
       if (/활동\s*정지|활\s*정|활정/.test(rest)) { status = '활정'; }
+      if (/탈퇴|강퇴/.test(rest)) { status = '탈퇴'; }   // 탈퇴·강퇴 키워드는 자동으로 탈퇴(T)
       if (/전부|전체|모두|올/.test(rest)) all = true;
-      rest = rest.replace(/등급\s*하락|활동\s*정지|활\s*정|하락|전부|전체|모두/g, ' ').replace(/[(),/·|]+/g, ' ');
+      rest = rest.replace(/등급\s*하락|활동\s*정지|활\s*정|하락|탈퇴|강퇴|전부|전체|모두/g, ' ').replace(/[(),/·|]+/g, ' ');
       var toks = rest.split(/\s+/).filter(Boolean), nameT = [], ids = [], seenId = false;
       toks.forEach(function (t) {
         var isId = ID_RE.test(t) && /[a-z]/i.test(t);
@@ -672,7 +785,6 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
         else if (isId) { seenId = true; ids.push(t); }
         else nameT.push(t);   // ID 뒤에 나온 한글 꼬리표는 이름으로 두지 않고 버린다
       });
-      if (seenId) { nameT = nameT.filter(function (t) { return true; }); }
       var cafe = nameT.join(' ').trim();
       if (!cafe && !url) return;
       out.push({ cafe: cafe, url: url, ids: ids, all: all || !ids.length, status: status, src: line });
@@ -692,42 +804,170 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     $('pvCnt').textContent = PV.length ? PV.length + '건' : '';
     $('pv').querySelector('tbody').innerHTML = PV.map(function (p, i) {
       var m = p.match ? '<span class="ok">✓</span> ' + esc(p.match[0]) : '<span class="ng">미매칭</span> ' + esc(p.cafe);
-      var st = '<select data-st="' + i + '"><option value="활정"' + (p.status === '활정' ? ' selected' : '') + '>활정</option><option value="하락"' + (p.status === '하락' ? ' selected' : '') + '>하락</option></select>';
-      return '<tr><td>' + (i + 1) + '</td><td>' + m + '</td><td>' + esc(p.url) + '</td><td>' + (p.ids.length ? esc(p.ids.join(', ')) : '<span class="note">전부</span>') + '</td><td>' + st + '</td><td>' + (p.result || '') + '</td><td><button class="btn sec" data-del="' + i + '" type="button" style="padding:4px 8px">삭제</button></td></tr>';
+      var st = '<select data-st="' + i + '">' + ['활정', '하락', '탈퇴'].map(function (k) { return '<option value="' + k + '"' + (p.status === k ? ' selected' : '') + '>' + ST_LABEL[k] + '</option>'; }).join('') + '</select>';
+      return '<tr><td>' + (i + 1) + '</td><td>' + m + '</td><td>' + esc(p.url) + '</td><td>' + (p.ids.length ? esc(p.ids.join(', ')) : '<span class="note">전부(O인 계정만)</span>') + '</td><td>' + st + '</td><td>' + (p.result || '') + '</td><td><button class="btn sec" data-del="' + i + '" type="button" style="padding:4px 8px">삭제</button></td></tr>';
     }).join('') || '<tr><td colspan="7" class="note">붙여넣은 보고가 여기에 정리됩니다.</td></tr>';
     var has = PV.length > 0;
     ['send', 'dry', 'copyTxt', 'clr'].forEach(function (id) { $(id).disabled = !has; });
   }
   function handoff() {
-    var L = ['[활동정지·등급하락 시트 반영 요청] ' + PV.length + '건 (SPA_계정(업데이트)2 · [신규]맘카페:일반인계정)'];
+    var L = ['[활정·등급하락·탈퇴 시트 반영 요청] ' + PV.length + '건 (SPA_계정(업데이트)2 · [신규]맘카페:일반인계정)'];
     PV.forEach(function (p, i) {
-      L.push((i + 1) + '. ' + (p.match ? p.match[0] : p.cafe) + (p.url ? ' (' + p.url + ')' : '') + ' · 계정 ' + (p.ids.length ? p.ids.join(', ') : '전부') + ' · ' + (p.status === '활정' ? '활동정지(활정)' : '등급하락(하락)'));
+      L.push((i + 1) + '. ' + (p.match ? p.match[0] : p.cafe) + (p.url ? ' (' + p.url + ')' : '') + ' · 계정 ' + (p.ids.length ? p.ids.join(', ') : '전부') + ' · ' + ST_LABEL[p.status]);
     });
     return L.join('\n');
   }
-  function copy(t, msg) {
-    var done = function () { $('sendMsg').textContent = msg; };
-    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, function () { fb(); }); } else fb();
-    function fb() { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); done(); } catch (e) { $('sendMsg').textContent = '복사에 실패했습니다. 아래 내용을 직접 복사하세요:\n' + t; } a.remove(); }
-  }
   function send(dry) {
-    var url = $('gasUrl').value.trim(), pin = $('gasPin').value;
-    if (!url) { copy(handoff(), 'Apps Script URL이 없어 전송하지 않고, 이진혜 님 전달용 문구를 복사했습니다.'); return; }
-    if (!pin) { $('sendMsg').innerHTML = '<span class="warn">사내 PIN을 입력하세요.</span>'; return; }
     var bad = PV.filter(function (p) { return !p.match && !slugOf(p.url); });
     if (bad.length) { $('sendMsg').innerHTML = '<span class="warn">미매칭 ' + bad.length + '건이 있습니다. 삭제하거나 카페 URL을 붙여 넣은 줄로 다시 추가하세요.</span>'; return; }
-    if (!dry && !confirm(PV.length + '건을 시트에 실제로 반영합니다. 계속할까요?')) return;
+    var nT = PV.filter(function (p) { return p.status === '탈퇴'; }).length;
+    if (!dry && !confirm(PV.length + '건을 시트에 실제로 반영합니다(X ' + (PV.length - nT) + ' · T ' + nT + '). 계속할까요?')) return;
     $('sendMsg').textContent = '전송 중…';
-    var body = JSON.stringify({ pin: pin, dryRun: !!dry, items: PV.map(function (p) { return { cafe: p.match ? p.match[0] : p.cafe, url: p.url, ids: p.ids, all: !p.ids.length, status: p.status }; }) });
-    fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body }).then(function (r) { return r.json(); }).then(function (j) {
+    gasPost({ action: 'update', dryRun: !!dry, items: PV.map(function (p) { return { cafe: p.match ? p.match[0] : p.cafe, url: p.url, ids: p.ids, all: !p.ids.length, status: p.status }; }) }).then(function (j) {
       if (!j.ok) { $('sendMsg').innerHTML = '<span class="warn">실패: ' + esc(j.error || '알 수 없는 오류') + '</span>'; return; }
       (j.results || []).forEach(function (res, i) {
         if (!PV[i]) return;
-        PV[i].result = res.ok ? '<span class="ok">' + (dry ? '가능' : '반영') + ' (행 ' + res.row + ', ' + res.done.length + '칸)</span>' : '<span class="ng">' + esc(res.reason || ('못 찾음: ' + (res.miss || []).join(', '))) + '</span>';
+        PV[i].result = res.ok ? '<span class="ok">' + (dry ? '가능' : '반영') + ' (행 ' + res.row + ', ' + res.done.length + '칸' + ((res.same || []).length ? ', 이미 같은 값 ' + res.same.length : '') + ')</span>' : '<span class="ng">' + esc(res.reason || ('못 찾음: ' + (res.miss || []).join(', '))) + '</span>';
       });
       renderPv();
-      $('sendMsg').textContent = dry ? '시험 완료: 시트는 바꾸지 않았습니다.' : '반영 ' + j.wrote + '칸 · 약 90초 뒤 cafe_data.json 동기화가 예약되었습니다.';
-    }).catch(function (e) { $('sendMsg').innerHTML = '<span class="warn">전송 실패: ' + esc(e.message) + ' — 웹앱 URL·배포 권한을 확인하거나 [전달 문구 복사]를 쓰세요.</span>'; });
+      $('sendMsg').textContent = dry ? '시험 완료: 시트는 바꾸지 않았습니다.' : '반영 ' + j.wrote + '칸 · 약 90초 뒤 cafe_data.json 동기화가 예약되었습니다. 아래 이력에서 되돌릴 수 있습니다.';
+      if (!dry) loadHist();
+    }).catch(function (e) { $('sendMsg').innerHTML = '<span class="warn">전송 실패: ' + esc(e.message) + ' — 웹앱 배포·권한을 확인하거나 [전달 문구 복사]를 쓰세요.</span>'; });
+  }
+
+  /* ═════════ 최근 반영 이력 (탭 B·C 공용) ═════════ */
+  function histRows(list) {
+    return list.length ? list.map(function (h) {
+      var chg = esc(h.from || '(빈칸)') + ' → <b>' + esc(h.to || '(빈칸)') + '</b>' + (h.undo ? ' <span class="badge">되돌림</span>' : '');
+      var btn = (!h.undo && !h.undone) ? '<button class="mini" type="button" data-undo="' + esc(h.k) + '">되돌리기</button>' : (h.undone && !h.undo ? '<span class="note">되돌림 완료</span>' : '');
+      return '<tr><td>' + esc(h.t) + '</td><td>' + esc(h.cafe) + '</td><td>' + esc(h.id) + '</td><td>' + chg + '</td><td>' + btn + '</td></tr>';
+    }).join('') : '<tr><td colspan="5" class="note">아직 반영 이력이 없습니다.</td></tr>';
+  }
+  function loadHist() {
+    gasGet('history').then(function (j) {
+      var html = histRows((j && j.history) || []);
+      document.querySelectorAll('.histT tbody').forEach(function (tb) { tb.innerHTML = html; });
+    }).catch(function () {
+      document.querySelectorAll('.histT tbody').forEach(function (tb) { tb.innerHTML = '<tr><td colspan="5" class="warn">이력을 불러오지 못했습니다.</td></tr>'; });
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var r = e.target.closest('[data-hrefresh]'); if (r) { loadHist(); return; }
+    var u = e.target.closest('[data-undo]'); if (!u) return;
+    if (!confirm('이 변경을 시트에서 이전 값으로 되돌립니다. 계속할까요?')) return;
+    u.disabled = true;
+    gasPost({ action: 'undo', k: u.getAttribute('data-undo') }).then(function (j) {
+      if (!j.ok) { alert('되돌리지 못했습니다: ' + (j.error || '')); } loadHist(); if (CUR_C) cRefresh();
+    }).catch(function (er) { alert('전송 실패: ' + er.message); u.disabled = false; });
+  });
+
+  /* ═════════ 탭 C · 발행 가능 계정 찾기 ═════════ */
+  var CUR_C = null;        // {kind:'lookup', item} | {kind:'xq'}
+  var ACC = [];            // 화면에 그린 계정(복사용)
+  var RECENT_KEY = 'sp_staff_c_recent';
+  function recentGet() { try { return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); } catch (e) { return []; } }
+  function recentAdd(it) {
+    var l = recentGet().filter(function (x) { return x.u !== it.url; });
+    l.unshift({ n: it.cafe, u: it.url }); l = l.slice(0, 8);
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(l)); } catch (e) {}
+    recentRender();
+  }
+  function recentRender() {
+    var l = recentGet();
+    $('cRecent').innerHTML = l.length ? '<span class="lbl" style="min-width:auto">최근</span>' + l.map(function (x, i) { return '<button class="chip" type="button" data-r="' + i + '">' + esc(x.n) + '</button>'; }).join('') : '';
+  }
+  function initC() {
+    recentRender();
+    $('cQ').addEventListener('input', function () {
+      var t = norm($('cQ').value); if (t.length < 1) return;
+      $('cNames').innerHTML = CAFES.filter(function (c) { return norm(c[0]).indexOf(t) >= 0 || slugOf(c[1]).indexOf(t) >= 0; }).slice(0, 15).map(function (c) { return '<option value="' + esc(c[0]) + '">'; }).join('');
+    });
+    $('cQ').addEventListener('keydown', function (e) { if (e.key === 'Enter') cSearch(); });
+    $('cGo').addEventListener('click', cSearch);
+    $('cX').addEventListener('click', function () { CUR_C = { kind: 'xq' }; cRefresh(); });
+    $('cRecent').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-r]'); if (!b) return;
+      var x = recentGet()[+b.getAttribute('data-r')]; if (x) { $('cQ').value = x.n; cLookup({ cafe: x.n, url: x.u }); }
+    });
+    $('cOut').addEventListener('click', cClick);
+  }
+  function cSearch() {
+    var v = $('cQ').value.trim(); if (!v) return;
+    var it = /cafe\.naver\.com\//i.test(v) ? { cafe: '', url: v } : { cafe: v, url: '' };
+    var m = findCafe(it);
+    if (m) it = { cafe: m[0], url: m[1] };
+    else if (!it.url) { $('cMsg').innerHTML = '<span class="warn">웹 카페 목록에서 못 찾았습니다. 카페명을 더 정확히 쓰거나 카페 URL(cafe.naver.com/슬러그)을 넣으세요.</span>'; return; }
+    cLookup(it);
+  }
+  function cLookup(it) { CUR_C = { kind: 'lookup', item: it }; cRefresh(); }
+  function cRefresh() {
+    if (!CUR_C) return;
+    $('cMsg').textContent = '시트 조회 중…'; 
+    var req = CUR_C.kind === 'xq' ? { action: 'x_queue' } : { action: 'lookup', cafe: CUR_C.item.cafe, url: CUR_C.item.url };
+    gasPost(req).then(function (j) {
+      if (!j.ok) { $('cMsg').innerHTML = '<span class="warn">' + esc(j.error || '조회 실패') + '</span>'; $('cOut').innerHTML = ''; return; }
+      $('cMsg').textContent = '';
+      ACC = [];
+      if (CUR_C.kind === 'xq') cRenderX(j); else { recentAdd(CUR_C.item); cRenderLookup(j); }
+    }).catch(function (e) { $('cMsg').innerHTML = '<span class="warn">전송 실패: ' + esc(e.message) + '</span>'; });
+  }
+  function usageBadge(u) {
+    if (u === '활용 중') return '<span class="badge on">활용 중</span>';
+    if (/비번|확인/.test(u)) return '<span class="badge wn">' + esc(u) + '</span>';
+    return u ? '<span class="badge">' + esc(u) + '</span>' : '<span class="badge">상태 미기재</span>';
+  }
+  function accCard(a, cafe, url, mode) {
+    var k = ACC.push({ id: a.id, pw: a.pw, cafe: cafe, url: url }) - 1;
+    var persona = a.persona ? (a.persona.length > 90 ? a.persona.slice(0, 90) + '…' : a.persona) : '';
+    var btns = mode === 'ok' ? '<button class="mini" type="button" data-set="X" data-k="' + k + '">활정 X</button><button class="mini t" type="button" data-set="T" data-k="' + k + '">탈퇴 T</button>'
+             : (mode === 'x' ? '<button class="mini t" type="button" data-set="T" data-k="' + k + '">탈퇴 완료 → T</button>' : '');
+    var l1 = '<div class="l1">' + (mode === 'ok' ? usageBadge(a.usage) : '') +
+      '<button class="cp" type="button" data-cp="id" data-k="' + k + '" title="클릭하면 복사">' + esc(a.id) + '</button>' +
+      (a.pw ? '<span>PW <button class="cp" type="button" data-cp="pw" data-k="' + k + '" title="클릭하면 복사">복사</button> <span data-pwv="' + k + '">••••••••</span> <button class="mini" type="button" data-pwt="' + k + '" style="padding:1px 6px">보기</button></span>' : '<span class="note">PW 없음</span>') +
+      (a.nick ? '<span>닉네임 <b>' + esc(a.nick) + '</b></span>' : '') + '<span style="margin-left:auto;display:flex;gap:6px">' + btns + '</span></div>';
+    var l2 = [a.name ? esc(a.name) : '', a.gender ? esc(a.gender) : '', a.ip ? 'IP ' + esc(a.ip) : '', a.note ? '비고 ' + esc(a.note) : ''].filter(Boolean).join(' · ');
+    return '<div class="acc">' + l1 + (l2 ? '<div class="note" style="margin-top:3px">' + l2 + '</div>' : '') + (persona ? '<div class="note" title="' + esc(a.persona) + '">페르소나: ' + esc(persona) + '</div>' : '') + '</div>';
+  }
+  function cRenderLookup(j) {
+    $('cOut').innerHTML = j.matches.map(function (m) {
+      var head = '<h2>' + esc(m.cafe) + ' <span class="note">시트 ' + m.row + '행 · 가능(H) ' + m.h + ' · <a href="' + esc(m.url) + '" target="_blank" rel="noopener">카페 열기</a></span></h2>';
+      var g1 = '<h2 class="good" style="margin-top:8px">✅ 발행 가능 (O) ' + m.ok.length + '</h2>' + (m.ok.map(function (a) { return accCard(a, m.cafe, m.url, 'ok'); }).join('') || '<p class="note">발행 가능한 계정이 없습니다.</p>');
+      var g2 = '<h2 style="margin-top:12px;color:#8a5a00">⏳ 탈퇴 대기 (X) ' + m.x.length + '</h2>' + (m.x.map(function (a) { return accCard(a, m.cafe, m.url, 'x'); }).join('') || '<p class="note">탈퇴 대기 계정이 없습니다.</p>');
+      var g3 = '<details style="margin-top:12px"><summary><b>🚫 탈퇴 완료 (T) ' + m.t.length + '</b></summary>' + (m.t.length ? '<p class="note">' + m.t.map(function (a) { return esc(a.id) + (a.name ? '(' + esc(a.name) + ')' : ''); }).join(' · ') + '</p>' : '<p class="note">없음</p>') + '</details>';
+      return '<div class="card">' + head + g1 + g2 + g3 + '</div>';
+    }).join('');
+  }
+  function cRenderX(j) {
+    $('cOut').innerHTML = '<div class="card"><h2>⏳ 탈퇴 대기 (X) 전체 <span class="cnt">' + j.total + '계정 · ' + j.cafes.length + '개 카페</span></h2>' +
+      (j.cafes.map(function (c) {
+        return '<div style="margin-top:8px"><b>' + esc(c.cafe) + '</b> <span class="note">시트 ' + c.row + '행 · <a href="' + esc(c.url) + '" target="_blank" rel="noopener">카페 열기</a></span>' +
+          c.accounts.map(function (a) { return accCard({ id: a.id, pw: '', name: a.name, ip: a.ip, usage: a.usage }, c.cafe, c.url, 'x'); }).join('') + '</div>';
+      }).join('') || '<p class="note">탈퇴 대기(X) 계정이 없습니다.</p>') + '</div>';
+  }
+  function cClick(e) {
+    var cp = e.target.closest('[data-cp]');
+    if (cp) {
+      var a = ACC[+cp.getAttribute('data-k')], val = cp.getAttribute('data-cp') === 'pw' ? a.pw : a.id, old = cp.textContent;
+      copyText(val, function (ok) { cp.textContent = ok ? '복사됨 ✓' : '복사 실패'; setTimeout(function () { cp.textContent = old; }, 1200); });
+      return;
+    }
+    var pt = e.target.closest('[data-pwt]');
+    if (pt) {
+      var k = pt.getAttribute('data-pwt'), el = document.querySelector('[data-pwv="' + k + '"]'), on = pt.textContent === '보기';
+      el.textContent = on ? ACC[+k].pw : '••••••••'; pt.textContent = on ? '가리기' : '보기';
+      return;
+    }
+    var st = e.target.closest('[data-set]');
+    if (st) {
+      var ac = ACC[+st.getAttribute('data-k')], to = st.getAttribute('data-set');
+      st.disabled = true; $('cMsg').textContent = ac.id + ' → ' + to + ' 반영 중…';
+      gasPost({ action: 'update', items: [{ cafe: ac.cafe, url: ac.url, ids: [ac.id], status: to === 'T' ? '탈퇴' : '활정' }] }).then(function (j) {
+        var r = (j.results || [])[0] || {};
+        if (!j.ok || !r.ok) { $('cMsg').innerHTML = '<span class="warn">반영 실패: ' + esc(j.error || r.reason || (r.miss || []).join(', ')) + '</span>'; st.disabled = false; return; }
+        cRefresh(); loadHist();
+        setTimeout(function () { $('cMsg').innerHTML = '<span class="good">' + esc(ac.id) + ' → ' + to + ' 반영했습니다. 잘못 눌렀으면 아래 이력에서 [되돌리기].</span>'; }, 600);
+      }).catch(function (er) { $('cMsg').innerHTML = '<span class="warn">전송 실패: ' + esc(er.message) + '</span>'; st.disabled = false; });
+    }
   }
 })();
 </script>
