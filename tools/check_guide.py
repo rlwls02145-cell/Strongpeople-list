@@ -14,7 +14,7 @@ TARGET = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "guide.html"
 
 BANNED = ["trustad", "어슬릭", "보쉬", "미닉스", "여신티켓", "트루세븐", "에코빌리티", "쎈텐", "린치핀", "위딘"]
 JAMO_RUN = re.compile(r"[ㄱ-ㅎ]{2,}")
-JAMO_OK = re.compile(r"^(ㅋ+|ㅎ+)$")  # ㅋㅋ·ㅎㅎ 웃음 표현은 허용 (ㅠㅠ는 모음이라 애초에 제외)
+JAMO_OK = re.compile(r"^(ㅋ+|ㅎ+|ㅇㅇ+|ㄷㄷ+|ㅇㅋ)$")  # ㅋㅋ·ㅎㅎ(ㅎㅎㅎ)·ㅇㅇ·ㄷㄷ·ㅇㅋ 일반 감탄·동의 표현은 허용 (ㅠㅠ는 모음이라 애초에 제외)
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 
@@ -51,6 +51,33 @@ def line_of(text, pos):
     return text.count("\n", 0, pos) + 1
 
 
+OLD_LABELS = ("브랜드명 :", "제품명 :", "진행 건수 :", "형태 :")
+
+
+def cafe_section(text):
+    a = text.index('<section class="sec" id="cafe" ')
+    return a, text[a:text.index('<section class="sec" id="cafe-sns"')]
+
+
+def static_labels(sec):
+    """#cafe '필수 기재 항목' 블록 첫 ul 의 라벨 목록 [(라벨, 필수여부)]"""
+    ul = re.search(r'<ul class="fields">(.*?)</ul>', sec, re.S).group(1)
+    out = []
+    for li in re.findall(r"<li><b>(.*?)</b>", ul, re.S):
+        req = "<i>필수</i>" in li
+        out.append((re.sub(r"<[^>]+>", "", li.replace("<i>필수</i>", "")).replace("\u2060", "").strip(), req))
+    return out
+
+
+def form_labels(text):
+    """작성 폼 JS 의 F.cafe 필수·선택 라벨"""
+    m = re.search(r"cafe:\{label:'카페 바이럴',req:\[(.*?)\],\s*opt:\[(.*?)\]\},\s*'cafe-sns'", text, re.S)
+    if not m:
+        return None
+    pick = lambda blk: re.findall(r"\bl:'([^']*)'", blk)
+    return pick(m.group(1)), pick(m.group(2))
+
+
 def main():
     text = TARGET.read_text(encoding="utf-8")
     errs = []
@@ -74,6 +101,27 @@ def main():
             if need not in blk:
                 errs.append(f"[프리미엄 예시] '{title}'에 {need} 없음 (줄 {line_of(text, m.start())})")
 
+    # ④ #cafe 필수 항목 라벨 = 작성 폼 라벨 (1:1, 같은 순서)
+    start, sec = cafe_section(text)
+    fl = form_labels(text)
+    if not fl:
+        errs.append("[라벨] 작성 폼 F.cafe 정의를 찾지 못함")
+    else:
+        req, opt = fl
+        st = static_labels(sec)
+        if [n for n, r in st if r] != req:
+            errs.append(f"[라벨] #cafe 필수 항목 {[n for n, r in st if r]} ≠ 폼 필수 {req}")
+        if [n for n, _ in st] != req + opt:
+            errs.append(f"[라벨] #cafe 항목 전체 {[n for n, _ in st]} ≠ 폼 {req + opt}")
+
+    # ⑤ #cafe 예시 블록의 옛 라벨 잔존
+    for m in re.finditer(r'<div class="ex-b">.*?</div>', sec, re.S):
+        head = len('<div class="ex-b">')
+        body = m.group()[head:]
+        for old in OLD_LABELS:
+            for lm in re.finditer(r"(?m)^" + re.escape(old), body):
+                errs.append(f"[옛 라벨] '{old}' (줄 {line_of(text, start + m.start() + head + lm.start())})")
+
     # ③ 중복 id·미닫힘 태그
     sc = Scan()
     sc.feed(text)
@@ -90,7 +138,7 @@ def main():
         for e in errs:
             print(" -", e)
         sys.exit(1)
-    print(f"PASS {TARGET.name}: 금지어·초성 0건 / 프리미엄 예시 / id·태그 이상 없음")
+    print(f"PASS {TARGET.name}: 금지어·초성 · 프리미엄 예시 · 필수 라벨 일치 · 옛 라벨 · id·태그 이상 없음")
 
 
 main()

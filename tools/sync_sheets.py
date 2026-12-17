@@ -61,9 +61,12 @@ def keyed(rows, key):
 def normalize_hotdeal_channels(cafe):
     """시트에서 읽은 카페 핫딜 채널명을 고정 매핀으로 정리한다.
 
-    시트의 옛 표기(안군의·맘스홀릭사과나무·사과나무 맘스홀릭 등)가 그대로 들어오면
+    시트의 옛 표기(안양군포의왕맘·맘스홀릭사과나무·사과나무맘스홀릭 등)가 그대로 들어오면
     지난 스냅숏과 달라진 칸으로 보여 웹의 정리된 이름을 덮어쓰므로, 읽는 자리에서 바로 정리한다.
     """
+    for r in cafe.get('cafes') or []:
+        if r:
+            r[0] = rc.normalize_channel_name(r[0])
     for r in cafe.get('cafeHotdeal') or []:
         if len(r) > HOTDEAL_NAME_COL:
             r[HOTDEAL_NAME_COL] = rc.normalize_channel_name(r[HOTDEAL_NAME_COL])
