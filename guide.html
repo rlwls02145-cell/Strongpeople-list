@@ -136,6 +136,8 @@
   .tbl td:first-child{color:var(--ink);font-weight:650}
   .tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   .scroll-x{overflow-x:auto;margin-top:4px;border-radius:10px}
+  .scroll-hint{display:none;margin:8px 0 0;font-size:12px;font-weight:700;color:var(--accent-ink)}
+  @media (max-width:719px){.scroll-hint{display:block}}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
   .mini{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px}
   .mini b{display:block;font-size:13px;font-weight:750;letter-spacing:-.02em}
@@ -201,6 +203,8 @@
   .fb-btn:hover{border-color:var(--accent);color:var(--accent-ink)}
   .fb-btn.p{background:var(--accent);border-color:var(--accent);color:#fff}
   .fb-btn.p:hover{background:var(--accent-ink);color:#fff}
+  .ex-fill{padding:12px 0 2px}
+  .ex-fill .fb-btn{width:100%;max-width:340px}
   .fb-btn.k{background:#FEE500;border-color:#FEE500;color:#191919}
   .fb-btn.k:hover{background:#FEE500;color:#191919;filter:brightness(.94)}
   .fb-fb{margin-top:10px;padding:12px;border:1px dashed var(--line);border-radius:12px;background:var(--paper-2)}
@@ -437,20 +441,19 @@ body{padding-bottom:74px}
 
       <div class="block">
         <h3>필수 기재 항목 <span>Required</span></h3>
-        <p class="desc">파란색으로 표시된 칸만 채우시면 됩니다. 형태(디럭스·프리미엄)는 댓글 구성이 달라지는 기준입니다.</p>
+        <p class="desc">파란색으로 표시된 칸만 채우시면 됩니다. 카페 바이럴 등급(디럭스·프리미엄·로얄)은 댓글 구성이 달라지는 기준입니다.</p>
         <ul class="fields">
-          <li><b>브랜드명<i>필수</i></b><span>브랜드 또는 업체명</span></li>
-          <li><b>제품명<i>필수</i></b><span>이번에 홍보할 제품·서비스명</span></li>
-          <li><b>진행 건수<i>필수</i></b><span>질문형 몇 건, 후기형 몇 건인지 따로 적어 주세요. 합계가 총 진행 건수입니다.</span></li>
-          <li><b>형태<i>필수</i></b><span>디럭스 = 가이드 기반 원고 작성·발행 (댓글 1 + 대댓글 1)<br>프리미엄 = 가이드 기반 원고 작성·발행 (댓글 2 + 대댓글 2)</span></li>
-          <li><b>참고 URL</b><span>자사 홈페이지나 참고할 수 있는 링크</span></li>
+          <li><b>브랜드·제품명<i>필수</i></b><span>브랜드 또는 업체명과 이번에 홍보할 제품·서비스명을 함께 적어 주세요.</span></li>
+          <li><b>카페 바이럴 등급<i>필수</i></b><span>디럭스 = 가이드 기반 원고 작성·발행 (댓글 1 + 대댓글 1)<br>프리미엄 = 가이드 기반 원고 작성·발행 (댓글 2 + 대댓글 2)<br>로얄 = 댓글 5 + 대댓글 5</span></li>
+          <li><b>유형별 건수<i>필수</i></b><span>질문형·후기형·정보형 몇 건인지 따로 적어 주세요. 합계가 총 진행 건수이며 최소 10건부터 진행합니다.</span></li>
           <li><b>강조 키워드·소구점<i>필수</i></b><span>가벼운 착용감, 세련된 디자인처럼 강조할 점. 아는 대로 모두 적어 주세요.</span></li>
-          <li><b>희망 카페</b><span>카페명과 URL을 함께 적어 주세요. 리스트에 없어도 회원 수 기준을 넘으면 추가금 없이 진행됩니다.</span></li>
           <li><b>브랜드·상품 설명<i>필수</i></b><span>차별점과 이벤트 내용을 적어 주세요. 가격·할인율·쿠폰 금액은 원고에 넣길 원하실 때만 반영합니다.</span></li>
+          <li><b>참고 URL</b><span>자사 홈페이지나 참고할 수 있는 링크</span></li>
+          <li><b>희망 카페 (카페명 + URL)</b><span>카페명과 URL을 함께 적어 주세요. 리스트에 없어도 회원 수 기준을 넘으면 추가금 없이 진행됩니다.</span></li>
           <li><b>원고 예시·어투</b><span>원하는 방향이 있으면 작성해 주세요. 어투를 정해 주시면 수정이 줄어듭니다.</span></li>
           <li><b>주력 1순위 키워드 / 주 타겟층</b><span>예) 등드름 세제 / 학생 자녀를 둔 40대 여성</span></li>
           <li><b>현재 운영 중인 타 채널</b><span>예) 인스타그램 @…, 유튜브 @…</span></li>
-          <li><b>발행 희망일·일정</b><span>예) 12/25·12/27 카페별 각 1건, 평일 하루 2건</span></li>
+          <li><b>발행 희망일·일정</b><span>예) 12/25·27 카페별 1건, 평일 2건</span></li>
         </ul>
         <div class="note"><b>어투 예시</b> — “친근한 맘카페 말투로 작성 부탁드립니다. 예) 최근 입이 심심해서 과자 대량으로 구매하려는데 과자 추천 부탁드려용~”</div>
       </div>
@@ -556,7 +559,7 @@ body{padding-bottom:74px}
 효과 단정, '100%', 최상급 표현
 
 [확인 요청]
-초안 확인 단계에서 수정 요청을 한 번에 모아 주세요. 발행 후에는 게시글 URL을 보고서로 넘겨요.</div></div></details>
+초안 확인 단계에서 수정 요청을 한 번에 모아 주세요. 발행 후에는 게시글 URL을 보고서로 넘겨요.</div></div><div class="ex-fill"><button type="button" class="fb-btn p" data-fill="{&quot;name&quot;: &quot;○○ 순한 선크림 (무기자차)&quot;, &quot;grade&quot;: &quot;디럭스&quot;, &quot;cnt_q&quot;: &quot;10&quot;, &quot;kw&quot;: &quot;지성 피부 / 오후 번들거림 / 눈 시림 적음 / 안 밀림&quot;, &quot;desc&quot;: &quot;무기자차 선크림. 백탁이 옅고 덧발라도 덜 밀리는 점이 차별점입니다.&quot;, &quot;cafes&quot;: &quot;20~30대 여성 회원이 많은 뷰티·육아 카페 3곳 (카페명·URL은 별도 전달)&quot;, &quot;url&quot;: &quot;https://… (자사몰)&quot;, &quot;tone&quot;: &quot;20대 후반 직장인 여성, 친근한 ~요체. 이모티콘·감탄 반복은 줄임&quot;}">이 예시로 작성 칸 채우기</button></div></details>
         <details class="fb-d"><summary>정보형 · 식품</summary><div class="ex"><div class="ex-b">브랜드명 : ○○
 제품명 : ○○ 국산 현미 누룽지 (3종)
 업종 / 목적 : 식품 / 검색 노출
@@ -586,7 +589,7 @@ body{padding-bottom:74px}
 [수치·표현 기준]
 함량·원산지 등 숫자는 자사몰 표기와 같게 씁니다. 확인되지 않는 숫자는 쓰지 않습니다.
 [표시]
-대가를 받은 글에는 광고 표시를 함께 넣습니다.</div></div></details>
+대가를 받은 글에는 광고 표시를 함께 넣습니다.</div></div><div class="ex-fill"><button type="button" class="fb-btn p" data-fill="{&quot;name&quot;: &quot;○○ 국산 현미 누룽지 (3종)&quot;, &quot;grade&quot;: &quot;프리미엄&quot;, &quot;cnt_i&quot;: &quot;10&quot;, &quot;kw&quot;: &quot;원재료 함량 / 첨가물 유무 / 1회 제공량 / 아이 간식&quot;, &quot;desc&quot;: &quot;시판 누룽지를 고르는 기준 3가지를 정리한 정보 글에서 기준에 맞는 예시로 한 번 소개합니다.&quot;, &quot;cafes&quot;: &quot;육아·살림 카페 3곳&quot;}">이 예시로 작성 칸 채우기</button></div></details>
         <details class="fb-d"><summary>후기형 · 생활용품</summary><div class="ex"><div class="ex-b">브랜드명 : ○○
 제품명 : ○○ 조립식 펫 매트 (50cm 퍼즐형)
 업종 / 목적 : 생활·리빙 / 구매 전환
@@ -612,7 +615,7 @@ body{padding-bottom:74px}
 [필수 표시]
 글 첫 부분 또는 끝에 "○○에서 제품을 제공받아 작성했습니다." 문구를 넣습니다.
 [금지]
-제공받지 않은 것처럼 쓰는 표현, 직접 써 보지 않은 내용, '100%' 같은 단정 표현</div></div></details>
+제공받지 않은 것처럼 쓰는 표현, 직접 써 보지 않은 내용, '100%' 같은 단정 표현</div></div><div class="ex-fill"><button type="button" class="fb-btn p" data-fill="{&quot;name&quot;: &quot;○○ 조립식 펫 매트 (50cm 퍼즐형)&quot;, &quot;grade&quot;: &quot;디럭스&quot;, &quot;cnt_r&quot;: &quot;10&quot;, &quot;kw&quot;: &quot;미끄럼 방지 / 조각 조립 / 반려견 거실&quot;, &quot;desc&quot;: &quot;조각을 끼우는 방식의 펫 매트. 실제 사용 사진을 함께 전달합니다.&quot;, &quot;tone&quot;: &quot;강아지와 사는 30대 집사, ~요체. 좋은 점과 아쉬운 점을 같이 씀&quot;}">이 예시로 작성 칸 채우기</button></div></details>
         <details class="fb-d"><summary>질문형 (디럭스) · 생활용품</summary><div class="ex"><div class="ex-b">브랜드명 : ○○
 제품명 : ○○ 대나무 휴지
 업종 / 목적 : 생활용품 / 구매 전환
@@ -636,7 +639,7 @@ body{padding-bottom:74px}
 [꼭 넣을 내용]
 먼지 / 비염 / 물에 잘 녹음
 [빼 주세요]
-효과 단정, '100%', 가격·할인율·쿠폰, 본문 링크</div></div></details>
+효과 단정, '100%', 가격·할인율·쿠폰, 본문 링크</div></div><div class="ex-fill"><button type="button" class="fb-btn p" data-fill="{&quot;name&quot;: &quot;○○ 대나무 휴지&quot;, &quot;grade&quot;: &quot;디럭스&quot;, &quot;cnt_q&quot;: &quot;10&quot;, &quot;kw&quot;: &quot;먼지 / 비염 / 물에 잘 녹음&quot;, &quot;desc&quot;: &quot;먼지가 적고 물에 잘 풀리는 대나무 휴지.&quot;}">이 예시로 작성 칸 채우기</button></div></details>
         <details class="fb-d"><summary>후기형 (프리미엄) · 생활용품</summary><div class="ex"><div class="ex-b">브랜드명 : ○○
 제품명 : ○○ 대나무 휴지
 업종 / 목적 : 생활용품 / 구매 전환
@@ -657,12 +660,14 @@ body{padding-bottom:74px}
 
 [댓글 시나리오]
 댓글1 : 대나무가 풀이에요? 먼지도 안 나온다니 궁금한데 어디서 사셨어요?
-대댓글1(작성자) : 저는 여러 개 비교하다가 ○○로 샀어요. 성적서 있는 곳으로 골랐습니다.
+대댓글1(작성자) : 저는 여러 개 비교하다가 ○○로 샀어요. 성적서 있는 곳으로 골랐어요.
+댓글2 : 색이 익숙하지 않다던데 며칠 쓰니 괜찮나요?
+대댓글2(작성자) : 네, 먼지가 적어서 금방 적응됐어요!
 
 [필수 표시]
 글 첫 부분 또는 끝에 "○○에서 제품을 제공받아 작성했습니다." 문구를 넣습니다.
 [빼 주세요]
-써 보지 않은 내용, 효과 단정</div></div></details>
+써 보지 않은 내용, 효과 단정</div></div><div class="ex-fill"><button type="button" class="fb-btn p" data-fill="{&quot;name&quot;: &quot;○○ 대나무 휴지&quot;, &quot;grade&quot;: &quot;프리미엄&quot;, &quot;cnt_r&quot;: &quot;10&quot;, &quot;kw&quot;: &quot;먼지 적음 / 톡톡한 두께 / 물에 잘 풀림&quot;, &quot;desc&quot;: &quot;표백제·형광증백제 걱정을 줄인 대나무 휴지. 성적서 보유.&quot;, &quot;tone&quot;: &quot;아이와 반려동물이 있는 30대 주부, ~요체. 아쉬운 점 1개(색이 익숙하지 않음) 포함&quot;}">이 예시로 작성 칸 채우기</button></div></details>
         <details class="fb-d"><summary>정보형 · 기획전 공유 · 뷰티</summary><div class="ex"><div class="ex-b">브랜드명 : ○○
 제품명 : ○○ 체험 기획전
 업종 / 목적 : 뷰티 / 문의 유입
@@ -679,7 +684,7 @@ body{padding-bottom:74px}
 · 댓글 답변은 안내된 서비스 내용 범위 안에서만 합니다.
 · 화자와 상황은 원고마다 다르게 잡습니다. (뷰티 카페는 비교·발견, 맘카페는 살림 정보 공유, 재테크 카페는 관리 비용 부담을 줄이는 방법)
 [표시]
-대가를 받은 글에는 광고 표시를 함께 넣습니다.</div></div></details>
+대가를 받은 글에는 광고 표시를 함께 넣습니다.</div></div><div class="ex-fill"><button type="button" class="fb-btn p" data-fill="{&quot;name&quot;: &quot;○○ 체험 기획전&quot;, &quot;grade&quot;: &quot;디럭스&quot;, &quot;cnt_q&quot;: &quot;10&quot;, &quot;cnt_i&quot;: &quot;10&quot;, &quot;kw&quot;: &quot;체험 기획전 / 1인 1회 / 뷰티 시술&quot;, &quot;desc&quot;: &quot;뷰티 체험 기획전 안내. 문의 유입이 목적입니다.&quot;, &quot;cafes&quot;: &quot;1순위 뷰티 / 2순위 맘 / 3순위 재테크·짠테크&quot;}">이 예시로 작성 칸 채우기</button></div></details>
         <details class="fb-d"><summary>오프라인 매장형 (당근 공용)</summary><div class="ex"><div class="ex-b">브랜드명 : ○○ 매장
 업종 / 목적 : 오프라인 매장 / 방문 유도
 
@@ -721,7 +726,7 @@ body{padding-bottom:74px}
 · 수정 글에는 광고 표시를 넣습니다.
 · 써 본 후기는 실제로 쓴 내용이 있을 때만 적습니다.
 · 순위와 게시 유지는 카페 규칙과 상황에 따라 달라집니다.
-· 노출 키워드 : 지성 선크림 / 안 밀리는 선크림 (제목 1개, 본문 2개 이내)</div></div></details>
+· 노출 키워드 : 지성 선크림 / 안 밀리는 선크림 (제목 1개, 본문 2개 이내)</div></div><div class="ex-fill"><button type="button" class="fb-btn p" data-fill="{&quot;name&quot;: &quot;○○ 선크림&quot;, &quot;grade&quot;: &quot;프리미엄&quot;, &quot;cnt_q&quot;: &quot;10&quot;, &quot;kw&quot;: &quot;지성 선크림 / 안 밀리는 선크림&quot;, &quot;desc&quot;: &quot;1단계 질문 글 후 7~14일 뒤 추천형으로 수정. 네이버 검색 노출이 목적입니다.&quot;, &quot;tone&quot;: &quot;1단계는 일상 고민 질문, 2단계는 고르는 기준 3가지 정리&quot;}">이 예시로 작성 칸 채우기</button></div></details>
         <details class="fb-d"><summary>병의원 정보형 · 의료광고법 유의</summary><div class="ex"><div class="ex-b">의료기관명 : ○○의원 (글에 기관명과 광고임을 밝힙니다)
 진료과 / 주제 : 피부과 · 여름철 자외선과 피부 관리 상식
 업종 / 목적 : 병의원·의료 / 정보 제공, 문의 유입
@@ -1006,7 +1011,7 @@ body{padding-bottom:74px}
 
 좋았던 점은 이 정도고, 아쉬운 건 색이 아직 눈에 익지 않는다는 거예요. 아이 있는 집이면 한 번쯤 써 보셔도 좋겠어요.
 
-<span class="dim">댓1 : 대나무가 풀이에요? 먼지도 안 나온다니 궁금한데 어디서 사셨어요? / 작성자 : 저는 여러 개 비교하다가 ○○로 샀어요. 성적서 있는 곳으로 골랐습니다.</span></div></div></details>
+<span class="dim">댓1 : 대나무가 풀이에요? 먼지도 안 나온다니 궁금한데 어디서 사셨어요? / 작성자 : 저는 여러 개 비교하다가 ○○로 샀어요. 성적서 있는 곳으로 골랐어요.<br>댓2 : 색이 익숙하지 않다던데 며칠 쓰니 괜찮나요? / 작성자 : 네, 먼지가 적어서 금방 적응됐어요!</span></div></div></details>
         <details class="fb-d"><summary>정보형 · 기획전 공유 · 뷰티</summary><div class="ex"><div class="ex-b">[광고] ○○의 광고입니다.
 제목 : ○○ 기획전 열렸던데 보신 분 있어요?
 
@@ -1067,6 +1072,7 @@ body{padding-bottom:74px}
       <div class="block">
         <h3>댓글 여론 요청 표 <span>Report</span></h3>
         <p class="desc">빨간 테두리 = 클라이언트 작성(요청). 파란 테두리 = 강한사람들 작성(작업 여부).</p>
+        <p class="scroll-hint">→ 옆으로 밀면 나머지 열이 보입니다</p>
         <div class="scroll-x">
           <table class="tbl tbl-req">
             <thead><tr><th>순번</th><th>요청 카페</th><th>카페 등급<br><small>일반/VIP/VVIP</small></th><th>게시글 URL</th><th>댓글(내용)</th><th>AS 댓글 여부</th><th class="num">작업 여부</th><th>작업일</th></tr></thead>
@@ -1492,7 +1498,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
      opt:[{id:'url',l:'참고 URL',t:'text'},{id:'cafes',l:'희망 카페 (카페명 + URL)',t:'area'},{id:'tone',l:'원고 예시·어투',t:'area',ph:'예) 30대 직장인 말투, ~요체'},
       {id:'ptarget',l:'주력 1순위 키워드 / 주 타겟층',t:'text',ph:'예) 등드름 세제 / 학생 자녀를 둔 40대 여성'},
       {id:'otherch',l:'현재 운영 중인 타 채널',t:'text',ph:'예) 인스타그램 @…, 유튜브 @…'},
-      {id:'sched',l:'발행 희망일·일정',t:'text',ph:'예) 12/25·12/27 카페별 각 1건, 평일 하루 2건'}]},
+      {id:'sched',l:'발행 희망일·일정',t:'text',ph:'예) 12/25·27 카페별 1건, 평일 2건'}]},
     'cafe-sns':{label:'카페 SNS확장형',req:[
       {id:'name',l:'제품명',t:'text'},{id:'kw',l:'업종·키워드',t:'text',ph:'예) 화장품 / 기초케어 / 저자극'},
       {id:'target',l:'주 타겟',t:'text',ph:'예) 20~30대 여성, 민감성'},{id:'point',l:'핵심 포인트',t:'area'},{id:'url',l:'제품 링크',t:'text'}],
@@ -1536,7 +1542,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   var FEEHELP={vip:'진입이 제한된 카페',vvip:'VIP보다 제한이 센 카페 · 사전 확인 필요',nodisclosure:'필수 안내 문구 없이 일반 후기형으로 진행할 때',night:'토·일 또는 18:00 이후 발행',script:'기사 원고까지 맡길 때'};
 
   var EX={
-    cafe:'브랜드·제품명 : ○○ 순한 선크림 (무기자차 50ml)\n카페 바이럴 등급 : 프리미엄\n유형별 건수 : 질문형 5건 · 후기형 3건 · 정보형 2건 (합계 10건)\n강조 키워드·소구점 : 지성 피부 / 오후 번들거림 / 눈 시림 적음 / 덧발라도 안 밀림\n브랜드·상품 설명 : 무기자차인데 백탁이 옅은 편. 정가 18,000원, 12월 31일까지 1+1.\n희망 카페 : 파우더룸, 맘스홀릭 베이비 (URL 함께)\n원고 어투 : 30대 직장인, ~요체. 점심 뒤 번들거림 고민으로 시작\n\n좋은 점 : 상황(점심 뒤), 비교 기준(눈 시림·밀림), 가격·행사가 숫자로 있습니다.',
+    cafe:'브랜드·제품명 : ○○ 순한 선크림 (무기자차 50ml)\n카페 바이럴 등급 : 프리미엄\n유형별 건수 : 질문형 5건 · 후기형 3건 · 정보형 2건 (합계 10건)\n강조 키워드·소구점 : 지성 피부 / 오후 번들거림 / 눈 시림 적음 / 덧발라도 안 밀림\n브랜드·상품 설명 : 무기자차인데 백탁이 옅은 편.\n희망 카페 : 파우더룸, 맘스홀릭 베이비 (URL 함께)\n원고 어투 : 30대 직장인, ~요체. 점심 뒤 번들거림 고민으로 시작\n\n좋은 점 : 상황(점심 뒤)과 비교 기준(눈 시림·밀림)이 구체적으로 적혀 있습니다.',
     'cafe-sns':'제품명 : ○○ 선크림\n업종·키워드 : 뷰티 / 선케어 / 지성 피부\n주 타겟 : 20~30대 지성 피부 직장인\n핵심 포인트 : 무기자차, 산뜻한 마무리 (자사몰 표기 기준)\n제품 링크 : https://…\n어투 : ~요체, 공감형\n주의 : 의학적 효능·"100%" 표현 금지',
     blog:'브랜드·제품명 : ○○ 필라테스 당산점\n내부 블로그 등급별 건수 : 1등급 10건 · 2등급 5건\n키워드 : 당산 필라테스 / 당산역 필라테스 / 직장인 저녁반\n설명 : 당산역 도보 3분, 6:1 소그룹, 첫 체험 1만 원, 평일 22시까지\n원고 작성 : 대필 요청\n꼭 넣기 : 주차 가능 여부, 예약 방법 · 꼭 빼기 : 감량 수치 약속',
     press:'의뢰 업체명 : (주)○○\n송출 희망일 : 12월 22일 오전\n노출 키워드 : ○○ 선크림 / 무기자차 / 지성 피부\n기사 컨셉 : 겨울에도 자외선 차단을 찾는 수요에 맞춘 신제품 출시\n기사 팩트 : 12월 15일 출시, 50ml 18,000원, 자사몰·올리브영 판매, 인체적용시험 완료(보고서 첨부)',
@@ -1593,9 +1599,9 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     var d=F[type];
     $('#wReq').innerHTML='<p class="w-h">필수 기재 항목 <i>'+d.req.length+'개</i></p>'+d.req.map(function(f){return field(f,true);}).join('');
     var fee=FEE[type]||[];
-    var h='<p class="w-h">선택 항목</p>'+d.opt.map(function(f){return field(f);}).join('')+field(REVIEW);
+    var OFF='<p class="w-file">오프라인 매장 홍보라면 영업시간·예약 방식(네이버 예약 등)·주소·위치 기준점(\'○○ 옆\'), 취급 품목·판매 실적 수치를 요청사항에 함께 적어 주세요.</p>';
+    var h='<p class="w-h">선택 항목</p>'+d.opt.map(function(f){return field(f)+(type==='cafe'&&f.id==='cafes'?OFF:'');}).join('')+field(REVIEW);
     if(type==='cafe'){
-      h+='<p class="w-file">오프라인 매장 홍보라면 영업시간·예약 방식(네이버 예약 등)·주소·위치 기준점(\'○○ 옆\'), 취급 품목·판매 실적 수치를 요청사항에 함께 적어 주세요.</p>';
       h+='<div class="w-f"><label class="fb-chip"><input type="checkbox" data-k="risk"'+(val('risk')?' checked':'')+'><span>'+esc(RISK)+'</span></label><small>고위험 업종 단가: 디럭스 35,000 · 프리미엄 40,000원/건 (로얄은 상담)</small></div>';
       h+='<div class="w-f"><label class="fb-chip"><input type="checkbox" data-k="clinic"'+(val('clinic')?' checked':'')+'><span>'+esc(CLINIC)+'</span></label></div>';
     }
@@ -1703,6 +1709,16 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     render();
   }
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-pick]');if(a)pick(a.getAttribute('data-pick'));});
+  /* 예시 → 작성 칸 채우기 (카페 바이럴) */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-fill]');if(!b)return;
+    var d;try{d=JSON.parse(b.getAttribute('data-fill'));}catch(x){return;}
+    var cur=store.cafe||{},has=Object.keys(cur).some(function(k){return String(cur[k]).trim()!=='';});
+    if(has&&!window.confirm('작성 칸에 적어 둔 내용이 있습니다. 이 예시로 바꿀까요?'))return;
+    store.cafe=d;pick('cafe');
+    var w=document.getElementById('write');if(w)w.scrollIntoView({block:'start'});
+    toast('○○ 부분을 실제 브랜드명으로 바꿔 주세요.');
+  });
   var h=location.hash.slice(1);
   if(h){var t=document.getElementById(h);if(t)window.addEventListener('load',function(){setTimeout(function(){t.scrollIntoView({block:'start'});},60);});}
 
