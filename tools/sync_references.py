@@ -278,20 +278,11 @@ def _clean_naver_title(t):
 
 
 SHORT_NAMES = rc.load_json(os.path.join(rc.ROOT, "tools", "cafe_short.json"), {}) or {}
-# 핫딜 채널명 고정 매핑 — 93cb191(2026-12-17)에서 정리한 채널명이 시트 동기화·cafe_short.json 변동으로
-# 옛 이름에 돌아가지 않도록 코드에 고정한다. (안군의 → 안양군포의왕맘, 맘스홀릭 베이비 → 맘스홀릭베이비,
-# 맘스홀릭사과나무/맘스홀릭 사과나무 → 사과나무맘, 사과나무 맘스홀릭 → 사과나무맘스홀릭)
-HOTDEAL_CHANNEL_ALIASES = {
-    "안군의": "안양군포의왕맘",
-    "맘스홀릭 베이비": "맘스홀릭베이비",
-    "맘스홀릭사과나무": "사과나무맘",
-    "맘스홀릭 사과나무": "사과나무맘",
-    "사과나무 맘스홀릭": "사과나무맘스홀릭",
-}
-HOTDEAL_CHANNEL_CANONICAL = tuple(dict.fromkeys(HOTDEAL_CHANNEL_ALIASES.values()))
-# 띄어쓰기만 다른 변형(예: '맘스홀릭  사과나무')까지 같은 이름으로 묶는다.
-HOTDEAL_CHANNEL_COMPACT = {re.sub(r"\s+", "", k): v for k, v in HOTDEAL_CHANNEL_ALIASES.items()}
-HOTDEAL_CHANNEL_COMPACT.update({re.sub(r"\s+", "", c): c for c in HOTDEAL_CHANNEL_CANONICAL})
+# 핫딜 채널명 고정 매핑은 tools/ref_common.py 에 있다(시트·추천 동기화도 같은 것을 쓴다).
+HOTDEAL_CHANNEL_ALIASES = rc.HOTDEAL_CHANNEL_ALIASES
+HOTDEAL_CHANNEL_CANONICAL = rc.HOTDEAL_CHANNEL_CANONICAL
+HOTDEAL_CHANNEL_COMPACT = rc.HOTDEAL_CHANNEL_COMPACT
+normalize_channel_name = rc.normalize_channel_name
 # 핫딜 안의 '커뮤니티 일반 배포' — 특가·가격 말이 없는 일반 커뮤니티 홍보글
 GENERAL_HOSTS = ("instiz.net", "slrclub.com", "theqoo.net", "dcinside.com", "dmitory.com", "82cook.com", "bobaedream.co.kr", "arca.live", "subdued20club")
 GENERAL_LABEL = "📣 커뮤니티 일반 배포"
@@ -340,16 +331,6 @@ def cafe_list_names():
             if m:
                 _CAFE_LIST.setdefault(m.group(1).lower(), c[0])
     return _CAFE_LIST
-
-
-def normalize_channel_name(n):
-    """핫딜 채널명 정규화 — 옛 표기·띄어쓰기 변형을 정리된 채널명으로 고정한다."""
-    n = re.sub(r"\s+", " ", str(n or "")).strip()
-    if not n:
-        return ""
-    if n in HOTDEAL_CHANNEL_ALIASES:
-        return HOTDEAL_CHANNEL_ALIASES[n]
-    return HOTDEAL_CHANNEL_COMPACT.get(re.sub(r"\s+", "", n), n)
 
 
 def normalize_channel_names(data):

@@ -111,6 +111,34 @@ def dedupe_key(u):
     return canon_url(u).lower()
 
 
+# ─────────────────── 핫딜 채널명 고정 매핑 ───────────────────
+# 93cb191(2026-12-17)에서 정리한 채널명이 시트·cafe_short.json 변동으로 옛 이름에 돌아가지 않도록 코드에 고정한다.
+# 시트 동기화(sync_sheets)·추천 집계(sync_recommended)·레퍼런스(sync_references)가 모두 이 함수를 쓴다.
+# (안군의 → 안양군포의왕맘, 맘스홀릭 베이비 → 맘스홀릭베이비,
+#  맘스홀릭사과나무/맘스홀릭 사과나무 → 사과나무맘, 사과나무 맘스홀릭 → 사과나무맘스홀릭)
+HOTDEAL_CHANNEL_ALIASES = {
+    "안군의": "안양군포의왕맘",
+    "맘스홀릭 베이비": "맘스홀릭베이비",
+    "맘스홀릭사과나무": "사과나무맘",
+    "맘스홀릭 사과나무": "사과나무맘",
+    "사과나무 맘스홀릭": "사과나무맘스홀릭",
+}
+HOTDEAL_CHANNEL_CANONICAL = tuple(dict.fromkeys(HOTDEAL_CHANNEL_ALIASES.values()))
+# 띄어쓰기만 다른 변형(예: '맘스홀릭  사과나무')까지 같은 이름으로 묶는다.
+HOTDEAL_CHANNEL_COMPACT = {re.sub(r"\s+", "", k): v for k, v in HOTDEAL_CHANNEL_ALIASES.items()}
+HOTDEAL_CHANNEL_COMPACT.update({re.sub(r"\s+", "", c): c for c in HOTDEAL_CHANNEL_CANONICAL})
+
+
+def normalize_channel_name(n):
+    """핫딜 채널명 정규화 — 옛 표기·띄어쓰기 변형을 정리된 채널명으로 고정한다(멱등)."""
+    n = re.sub(r"\s+", " ", str(n or "")).strip()
+    if not n:
+        return ""
+    if n in HOTDEAL_CHANNEL_ALIASES:
+        return HOTDEAL_CHANNEL_ALIASES[n]
+    return HOTDEAL_CHANNEL_COMPACT.get(re.sub(r"\s+", "", n), n)
+
+
 # ───────────────────────── 카테고리 자동 매핑 ─────────────────────────
 # (키, 기존 그룹 라벨에서 이모지를 뗀 이름 별칭들, 키워드 정규식) — 위에서부터 먼저 맞는 것이 이긴다.
 CAT_DEFS = [

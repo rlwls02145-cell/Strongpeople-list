@@ -31,6 +31,8 @@ except Exception:
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
+sys.path.insert(0, HERE)
+import ref_common as rc  # noqa: E402
 REC = os.path.join(ROOT, 'assets', 'recommended.json')
 CAFE_DATA = os.path.join(ROOT, 'cafe_data.json')
 PRICE_DATA = os.path.join(ROOT, 'data.json')
@@ -45,6 +47,11 @@ CAFE_LIST_KEY = 'cafeList'
 
 def norm(s):
     return re.sub(r'\s+', '', str(s if s is not None else ''))
+
+
+def clean_names(names):
+    """핫딜 채널명 고정 매핑을 적용한다(옛 표기가 추천 목록에 다시 들어오지 않도록)."""
+    return [rc.normalize_channel_name(n) for n in (names or [])]
 
 
 def load(path, default=None):
@@ -65,7 +72,10 @@ def data_names():
 
 def cafe_names():
     c = load(CAFE_DATA, {}) or {}
-    return {norm(r[0]) for r in (c.get('cafes') or []) if r}
+    out = {norm(r[0]) for r in (c.get('cafes') or []) if r}
+    # 시트의 옛 표기를 정리한 이름(예: 사과나무맘)도 카페리스트의 공식 이름과 같은 카페로 본다.
+    out |= {norm(rc.normalize_channel_name(r[0])) for r in (c.get('cafes') or []) if r}
+    return out
 
 
 def union(old, new):
@@ -82,8 +92,8 @@ def union(old, new):
 
 def build(payload, cur):
     """payload(집계 결과) + 현재 파일 → 새 recommended.json 내용."""
-    cafe_hit = payload.get('cafe') or []
-    hotdeal_hit = payload.get('hotdeal') or []
+    cafe_hit = clean_names(payload.get('cafe'))
+    hotdeal_hit = clean_names(payload.get('hotdeal'))
     dnames = data_names()
     cnames = cafe_names()
 
@@ -91,11 +101,11 @@ def build(payload, cur):
     # cafe.html ⭐ 자주 쓰는 카페: 시트 발행이력 20건 이상 (한 번 들어간 추천은 빼지 않음)
     #   cafeList 가 아직 없는 예전 파일이면, 그때 cafe.html 이 쓰던 cafe 목록을 한 번만 승계한다.
     legacy = [] if (cur or {}).get(CAFE_LIST_KEY) else ((cur or {}).get('cafe') or [])
-    new[CAFE_LIST_KEY] = union(union((cur or {}).get(CAFE_LIST_KEY), legacy), cafe_hit)
+    new[CAFE_LIST_KEY] = union(union(clean_names((cur or {}).get(CAFE_LIST_KEY)), clean_names(legacy)), cafe_hit)
     # index.html: 핫딜 시트 20건 이상 중 각 탭에 실제로 있는 이름만 (기존 추천 승계)
     for k in SECTIONS:
         hits = [n for n in hotdeal_hit if norm(n) in dnames[k]]
-        new[SECTION_KEY[k]] = union((cur or {}).get(SECTION_KEY[k]), hits)
+        new[SECTION_KEY[k]] = union(clean_names((cur or {}).get(SECTION_KEY[k])), hits)
 
     unmatched = {
         'cafe': [n for n in cafe_hit if norm(n) not in cnames],

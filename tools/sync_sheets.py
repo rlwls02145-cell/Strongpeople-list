@@ -7,6 +7,8 @@
 - 시트가 그대로인 칸은 웹 파일에 있는 값(수기 수정 포함)을 둔다.
 - 시트에서 사라진 행은 지우고, 웹에만 따로 넣은 행은 남긴다.
 references_data.json 은 이 스크립트가 건드리지 않는다(레퍼런스는 tools/sync_references.py 와 tools/check_links.py 가 전담).
+카페 핫딜 채널명은 시트에서 읽는 자리에서 tools/ref_common.py 의 고정 매핑(normalize_channel_name)으로
+정리한다 — 시트의 옛 표기가 웹의 정리된 이름을 다시 덮어쓰지 않게 하기 위함이다.
 행 수가 20% 넘게 줄면 아무것도 쓰지 않고 실패한다.
 """
 import json, os, re, sys, tempfile
@@ -15,9 +17,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
 sys.path.insert(0, HERE)
 import refresh  # noqa: E402
+import ref_common as rc  # noqa: E402
 
 SNAP = os.path.join(HERE, 'sheet_snapshot.json')
 SECTIONS = ('cafe_hotdeal', 'comm_hotdeal', 'comm_general')
+HOTDEAL_NAME_COL = 3  # 시트 '가격표' 카페 핫딜 행에서 채널명이 있는 칸
+DRY = False
 
 
 def load(path, default=None):
@@ -53,19 +58,39 @@ def keyed(rows, key):
 
 
 # ── 시트 읽기
+def normalize_hotdeal_channels(cafe):
+    """시트에서 읽은 카페 핫딜 채널명을 고정 매핀으로 정리한다.
+
+    시트의 옛 표기(안군의·맘스홀릭사과나무·사과나무 맘스홀릭 등)가 그대로 들어오면
+    지난 스냅숏과 달라진 칸으로 보여 웹의 정리된 이름을 덮어쓰므로, 읽는 자리에서 바로 정리한다.
+    """
+    for r in cafe.get('cafeHotdeal') or []:
+        if len(r) > HOTDEAL_NAME_COL:
+            r[HOTDEAL_NAME_COL] = rc.normalize_channel_name(r[HOTDEAL_NAME_COL])
+    return cafe
+
+
 def from_sheets():
     tmp = tempfile.mkdtemp()
     refresh.ROOT = tmp
     refresh.build_press()
     refresh.build_cafe()
-    return load(os.path.join(tmp, 'press_data.json')), load(os.path.join(tmp, 'cafe_data.json'))
+    return load(os.path.join(tmp, 'press_data.json')), normalize_hotdeal_channels(load(os.path.join(tmp, 'cafe_data.json')))
 
 
 # ── 파일 ↔ {키: 행}
 def price_rows(c):
     mem = lambda m: re.sub(r'(?<=[만천\d])이상', ' 이상', m or '')
+    hot, seen = [], set()
+    for r in c['cafeHotdeal']:
+        name = rc.normalize_channel_name(r[3])
+        if name in seen:  # 같은 채널명이 두 줄이면 한 줄만 (추천·시트 병합의 키가 채널명이다)
+            print('안내: 카페 핫딜 채널명이 겹치는 시트 행을 합칩니다 — %s' % name, file=sys.stderr)
+            continue
+        seen.add(name)
+        hot.append([r[0], '', r[2], name, r[4], r[5], mem(r[6])])
     return {
-        'cafe_hotdeal': [[r[0], '', r[2], r[3], r[4], r[5], mem(r[6])] for r in c['cafeHotdeal']],
+        'cafe_hotdeal': hot,
         'comm_hotdeal': [[r[0], '', r[2], r[1], '', '', mem(r[3])] for r in c['commHotdeal']],
         'comm_general': [[r[0], '', r[4], r[1], r[3] or '-', r[2], mem(r[5])] for r in c['commGeneral']],
     }
@@ -118,6 +143,8 @@ def guard(name, new_n, cur_n):
 
 
 def main():
+    global DRY
+    DRY = '--dry-run' in sys.argv
     press_new, cafe_new = from_sheets()
     price_new = price_rows(cafe_new)
     snap = load(SNAP)
@@ -165,6 +192,9 @@ def main():
 
 
 def dump(path, data, indent=None):
+    if DRY:
+        print('[dry-run] %s 를 새로 쓰겠습니다(쓰지 않음)' % os.path.relpath(path, ROOT))
+        return
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(data, f, ensure_ascii=False, indent=indent,
                   separators=None if indent else (',', ':'))
