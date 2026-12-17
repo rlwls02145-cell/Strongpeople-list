@@ -69,7 +69,7 @@ button,.btn,input,select,textarea{border-radius:3px}
 @media (prefers-reduced-motion:reduce){.bk-3d,.bk-3d.live{transition:none}.bk-c li{animation:none;opacity:1;transform:none}}
 @media print{.bk{display:none}}
 
-html body .hero h1 .hl,html body .hero h1 .fx-hl{background:none!important;background-image:none!important;color:#8FCBD2!important}
+html body .hero h1 .hl,html body .hero h1 .fx-hl{background:none!important;background-image:none!important;color:#1E6C78!important}
 
 /* ── 자동 수집: 큰 모서리 → 3px / 그림자 제거 ── */
 .add,

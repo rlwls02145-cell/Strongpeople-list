@@ -1,7 +1,7 @@
 /* 소개서·제안서·하위 페이지 공통 톤: 흑백+아이보리 · 명조 제목 · 가는 선 · 넓은 여백
    기존 토큰만 덮어써서 기능 마크업·스크립트는 건드리지 않는다. */
 :root{
-  --paper:#FBFAF7;--paper-2:#F2EFE9;--paper-3:#E7E4DE;--card:#FFFFFF;
+  --paper:#FBFAF7;--paper-2:#F2EFE9;--paper-3:#E7E4DE;--card:#FBFAF7;
   --ink:#101010;--ink-2:#4A4742;--ink-3:#716C65;
   --line:#E0DCD4;--line-2:#ECE9E3;
   --accent:#1E6C78;--accent-ink:#155059;--accent-soft:#E7F0F1;

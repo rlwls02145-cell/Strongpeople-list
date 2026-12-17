@@ -23,7 +23,7 @@
 <style>
   :root {
     --bg: #FBFAF7;
-    --surface: #ffffff;
+    --surface: #FBFAF7;
     --surface-sub: #F2EFE9;
     --ink: #0f172a;
     --ink-2: #475569;
@@ -226,8 +226,8 @@
   .pc-table th.th-act { width: 58px; text-align: right; }
   .pc-table th.th-spacer { width: auto; }
   .pc-table .td-name { font-weight: 700; color: var(--ink); white-space: nowrap; padding-right: 12px; }
-  .stop-badge { display: inline-block; font-size: 10px; font-weight: 700; color: #64748b; background: #e2e8f0; border-radius: 4px; padding: 1px 5px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
-  @media (prefers-color-scheme: dark) { .stop-badge { color: #cbd5e1; background: #334155; } }
+  .stop-badge { display: inline-block; font-size: 10px; font-weight: 700; color: var(--ink-3); background: #F2EFE9; border: 1px solid #E0DCD4; border-radius: 4px; padding: 1px 5px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+  @media (prefers-color-scheme: dark) { .stop-badge { color: var(--ink-2); background: #2a2824; border-color: #3a3833; } }
   .pc-table .td-name .also { font-size: 10px; font-weight: 600; color: var(--ink-3); margin-left: 5px; white-space: nowrap; }
   .pc-table thead th {
     position: sticky; top: 0; z-index: 2; background: var(--surface-sub); color: var(--ink-2);
@@ -326,22 +326,22 @@
   }
   .preset-btn:hover { background: var(--accent); color: #fff; }
 
-  .receipt-box { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; font-size: 12.5px; }
+  .receipt-box { background: #FBFAF7; color: #101010; border: 1px solid #E0DCD4; border-radius: 12px; padding: 16px; font-size: 12.5px; }
   .receipt-head {
     display: flex; justify-content: space-between; align-items: flex-end;
-    border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 10px;
+    border-bottom: 2px solid #101010; padding-bottom: 8px; margin-bottom: 10px;
   }
   .receipt-head h4 { margin: 0; font-size: 15px; font-weight: 800; }
-  .receipt-meta { font-size: 11px; color: #475569; text-align: right; }
+  .receipt-meta { font-size: 11px; color: #4A4742; text-align: right; }
   .receipt-client {
-    width: 100%; border: 1px dashed #cbd5e1; border-radius: 6px; padding: 5px 8px;
-    font: inherit; font-size: 12px; margin-bottom: 10px; color: #0f172a; background: #f8fafc;
+    width: 100%; border: 1px dashed #E0DCD4; border-radius: 6px; padding: 5px 8px;
+    font: inherit; font-size: 12px; margin-bottom: 10px; color: #101010; background: #F2EFE9;
   }
   .receipt-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 10px; }
-  .receipt-table th { text-align: left; border-bottom: 1px solid #cbd5e1; padding: 5px 4px; color: #475569; font-size: 11px; }
-  .receipt-table td { padding: 6px 4px; border-bottom: 1px solid #f1f5f9; }
-  .receipt-sum { border-top: 2px solid #0f172a; padding-top: 8px; display: flex; justify-content: space-between; font-weight: 800; font-size: 14px; }
-  .receipt-vat { display: flex; justify-content: space-between; font-size: 11.5px; color: #475569; margin-top: 2px; }
+  .receipt-table th { text-align: left; border-bottom: 1px solid #E0DCD4; padding: 5px 4px; color: #4A4742; font-size: 11px; }
+  .receipt-table td { padding: 6px 4px; border-bottom: 1px solid #E0DCD4; }
+  .receipt-sum { border-top: 2px solid #101010; padding-top: 8px; display: flex; justify-content: space-between; font-weight: 800; font-size: 14px; }
+  .receipt-vat { display: flex; justify-content: space-between; font-size: 11.5px; color: #4A4742; margin-top: 2px; }
   .modal-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
   .modal-tab {
     flex: 1; border: 1px solid var(--line); background: var(--surface-sub); color: var(--ink-2);
@@ -513,15 +513,52 @@
     .sf-brand { grid-column: 1 / -1; }
   }
 </style>
-<link rel="stylesheet" href="./assets/site.css?v=2">
+<link rel="stylesheet" href="./assets/site.css?v=3">
 <link rel="stylesheet" href="./assets/editorial.css">
-<link rel="stylesheet" href="./assets/precision.css?v=9">
+<link rel="stylesheet" href="./assets/precision.css?v=10">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <style>.hero{background:#0B0B0B}.hero::after{display:none}</style>
 <style>.smp{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;text-decoration:underline;white-space:nowrap;color:inherit;opacity:.75;padding:4px 0}</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
-<link rel="stylesheet" href="./assets/unify.css?v=6">
+<link rel="stylesheet" href="./assets/unify.css?v=7">
 <script src="./assets/unify.js?v=1" defer></script>
+<style>
+/* 2026-12-17 컨트롤 줄맞춤·펼침 폭 통일 */
+html body .controls .search-row{display:flex!important;flex-wrap:wrap;align-items:stretch;gap:8px;min-width:0}
+html body .controls .search-box{flex:1 1 260px;min-width:200px}
+html body .controls :is(#searchInput,#sortSelect,#bucketSel,#viewToggle,#scriptChip,.mdrop){box-sizing:border-box;height:38px!important;min-height:38px!important;padding:0 12px!important;font-size:13px!important;font-weight:600;line-height:1;border-radius:4px!important;margin:0!important;white-space:nowrap}
+html body .controls :is(#sortSelect,#bucketSel){flex:0 0 auto}
+html body .controls :is(#viewToggle,#scriptChip){flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
+html body .controls #scriptChip{font-weight:700}
+html body .controls .mdrop{width:auto;max-width:none;flex:0 0 auto;min-width:230px;padding-right:34px!important}
+html body .controls{display:flex;flex-wrap:wrap;gap:8px}
+html body .controls>.mdrop:first-child{order:1}
+html body .controls>.mdrop:not(:first-child){order:2}
+html body .controls>.search-row{order:3;flex:1 1 560px}
+html body .controls>.tabs,html body .controls>.chips{order:4}
+html body .extras-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start;margin:0 0 8px}
+html body .extras-row>*{min-width:0;flex:none;grid-column:auto}
+html body .extras-row>#presetBar[open],html body .extras-row>#compareBox.open{grid-column:1/-1}
+html body .extras-row>#presetBar[open]{order:1}
+html body .extras-row>#compareBox.open{order:2}
+html body #presetBar{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:0}
+html body #presetBar>summary,html body #compareToggle{display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;height:38px;padding:0 12px;font-size:13px;font-weight:600;color:var(--ink);border-radius:4px}
+html body #presetBar>summary{justify-content:flex-start;gap:6px}
+html body #presetBar .preset-list{padding:10px 12px 12px;border-top:1px solid var(--line);margin:0}
+html body #compareBox{border-radius:4px;margin:0}
+html body #compareBox .compare-body{padding:0 12px 12px}
+html body .compare-scroll{max-height:360px}
+@media (max-width:719px){
+  html body .controls .search-row{gap:6px}
+  html body .controls #viewToggle{display:none!important}
+  html body .controls>.search-row{flex:1 1 100%}
+  html body .controls #sortSelect,html body .controls #bucketSel{flex:1 1 0}
+  html body .controls .search-box{flex:1 1 100%}
+  html body .controls #scriptChip{flex:1 1 100%}
+  html body .controls .mdrop{flex:1 1 100%;min-width:0}
+  html body .extras-row{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
 
@@ -543,9 +580,7 @@
 <div class="wrap">
   <div class="hero">
     <div class="hero-left">
-      <span class="brand-tag">(주)강한사람들 공식 단가표</span>
-      <h1>언론사 매체 단가표 <span class="hero-pill">원고 작성 시 +20,000원/건</span><span class="client-badge client-only">고객용</span></h1>
-      <p class="hero-sub">업종(지면)별 단가 · VAT 별도 · 상시 변동</p>
+      <h1>언론사 매체 단가표</h1>
     </div>
     <div class="hero-links">
       <a class="tally newslink" href="./references.html?tab=press&client=1" target="_blank" rel="noopener">최신 언론 기사 보기 ↗</a>
@@ -583,10 +618,7 @@
         <option value="b4">25만 이상</option>
       </select>
       <button class="view-toggle" id="viewToggle" type="button">표/카드</button>
-    </div>
-    <div class="script-row">
-      <button class="chip script-chip" id="scriptChip" type="button" aria-pressed="false">✍️ 원고 작성 요청 (+20,000원/건)</button>
-      <span class="script-hint">켜면 표 단가에 건당 +20,000원이 합산됩니다</span>
+      <button class="chip script-chip" id="scriptChip" type="button" aria-pressed="false" title="켜면 표 단가에 건당 +20,000원이 합산됩니다">원고 작성 요청 (+20,000원/건)</button>
     </div>
     <div class="chips" id="priceChips"></div>
   </div>
@@ -1495,7 +1527,7 @@ document.getElementById('csvBtn').addEventListener('click', function () {
 });
 </script>
 <script src="./assets/cta.js?v=13" defer></script>
-<script src="./assets/precision.js?v=13" defer></script>
+<script src="./assets/precision.js?v=14" defer></script>
 </body>
 </html>
 

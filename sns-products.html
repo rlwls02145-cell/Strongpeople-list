@@ -815,10 +815,10 @@
     .prod-contact{flex-direction:column;align-items:flex-start}
   }
 </style>
-<link rel="stylesheet" href="./assets/site.css?v=2">
+<link rel="stylesheet" href="./assets/site.css?v=3">
 <link rel="stylesheet" href="./assets/editorial.css">
 <link rel="stylesheet" href="./assets/fx.css?v=5">
-<link rel="stylesheet" href="./assets/precision.css?v=9">
+<link rel="stylesheet" href="./assets/precision.css?v=10">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <link rel="stylesheet" href="./assets/system.css?v=7">
 <style>
@@ -847,7 +847,7 @@
   }
   @media print{.mdl-root{display:none !important}}
 </style>
-<link rel="stylesheet" href="./assets/unify.css?v=6">
+<link rel="stylesheet" href="./assets/unify.css?v=7">
 <script src="./assets/unify.js?v=1" defer></script>
 </head>
 <body class="has-spquick">
@@ -894,10 +894,8 @@
     <div class="hero-in">
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><i></i>그느드컴퍼니 · SNS 마케팅 상품 안내</p>
           <h1>인스타에 안 올린 신제품은<br><span class="hl">없는 제품입니다</span></h1>
           <p class="hero-lede">
-            직영 인스타 페이지 8개, 합산 팔로워 221만.<br>
             업로드는 건당 20만원부터.<br>
             업종 하나만 보내면 올릴 페이지와 단가가 나옵니다.
           </p>
@@ -922,7 +920,6 @@
         </aside>
       </div>
       <div class="hero-foot">
-        <span>모든 단가 <b>VAT 별도</b></span>
         <span>파워페이지 <b>건당 20~70만원</b></span>
         <span>스레드 <b>팔로워 등급 없음</b></span>
         <span>당산역 3분 <b>방문 미팅 가능</b></span>
@@ -1949,7 +1946,7 @@ function cardRefs(p) {
   const seen = {};
   const chips = (p.refs || []).filter(r => CHIP_KINDS.indexOf(r[2]) > -1 && !seen[r[1]] && (seen[r[1]] = 1)).map(r => {
     const ext = /^https?:/.test(r[1]) || /\.png$/.test(r[1]);
-    return `<a class="rchip" href="${esc(r[1])}"${ext ? ' target="_blank" rel="noopener"' : ''}><b>${esc(r[2] === '노션' ? '레퍼런스' : r[2])}</b><span>${esc(r[0])}</span></a>`;
+    return `<a class="rchip" title="${esc(r[0])}" href="${esc(r[1])}"${ext ? ' target="_blank" rel="noopener"' : ''}><b>${esc(r[2] === '노션' ? '레퍼런스' : r[2])}</b><span>${esc(r[0])}</span></a>`;
   }).join('');
   return chips ? `<div class="card-refs"><span class="cr-k">대표 레퍼런스</span>${chips}</div>` : '';
 }
@@ -2313,7 +2310,29 @@ onScroll();
 })();
 </script>
 <script src="./assets/cta.js?v=13" defer></script>
-<script src="./assets/precision.js?v=13" defer></script>
+<script src="./assets/precision.js?v=14" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
+<style>
+/* 2026-12-17 히어로 지표 아이보리 · 파워페이지 행 정렬 · 카드 3열 · 레퍼런스 칩 균등 */
+html body .hero :is(.hero-facts,.fact){background:var(--paper-2)!important;border-color:var(--line)!important;color:var(--ink)!important}
+html body .hero .fact b{color:var(--ink)!important}
+html body .pp8-card{align-items:center}
+html body .pp8-card .pp8-n{align-self:end}
+html body .pp8-card .pp8-h{align-self:start;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+html body .pp8-card .pp8-h .pp8-pt{display:inline-flex;margin:0;width:auto}
+html body .pp8-card :is(.pp8-no,.pp8-f,.pp8-d,.pp8-row,.pp8-btn){align-self:center}
+@media (min-width:1024px){
+  html body .content .cards{grid-template-columns:repeat(6,minmax(0,1fr))}
+  html body .content .cards>*{grid-column:span 2}
+  html body .content .cards>:nth-last-child(2):nth-child(3n+1),html body .content .cards>:last-child:nth-child(3n+2){grid-column:span 3}
+}
+@media (min-width:640px) and (max-width:1023px){
+  html body .content .cards>:last-child:nth-child(odd){grid-column:1/-1}
+}
+html body .card-refs{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:12px}
+html body .card-refs .cr-k{margin:0 0 -2px;align-self:auto}
+html body .card-refs .rchip{box-sizing:border-box;width:100%;height:30px;padding:0 10px;border-radius:4px;background:var(--paper-2);gap:6px;overflow:hidden}
+html body .card-refs .rchip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
+</style>
 </body>
 </html>

@@ -13,7 +13,7 @@ html body :is(.topbar-in,.spbar-in,.hero-in,.fxba-in,.why-in,.shell,.wrap,.proof
 
 /* 상단 메뉴: 모든 페이지 같은 자리·같은 크기 (제안서는 로고+상담만 유지) */
 html body:not(.p-proposal) .topbar .brand{display:none!important}
-html body:not(.p-proposal) :is(.topbar,.spbar){position:static!important;height:auto!important;margin:0!important;padding:0!important;background:var(--bg,#fff)!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+html body:not(.p-proposal) :is(.topbar,.spbar){position:static!important;height:auto!important;margin:0!important;padding:0!important;background:var(--paper,#FBFAF7)!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
 html body:not(.p-proposal) :is(.topbar-in,.spbar-in){display:block!important;height:auto!important;padding:8px 10px!important;width:100%}
 html body:not(.p-proposal) .spnav{margin:0 auto!important;justify-content:center!important}
 @media (min-width:1101px){
@@ -28,7 +28,7 @@ html body .hero{background:color-mix(in srgb,#8FCBD2 14%,var(--bg,#fff))!importa
 html body .hero :is(h1,h2,h3,p,li,span,b,strong,em,small,i,summary,div,dt,dd){color:inherit!important;text-shadow:none!important}
 html body .hero h1 :is(em,b,span.hl,.fx-hl),html body .hero .fx-hl{color:#1E6C78!important;background:none!important}
 html body .hero .eyebrow{color:#1E6C78!important}
-html body .hero .nums .num,html body .hero .fact,html body .hero .flow span,html body .hero .why>div,html body .hero .hero-facts{background:var(--card,#fff)!important;border-color:color-mix(in srgb,#1E6C78 20%,transparent)!important;color:var(--ink,#111)!important}
+html body .hero .nums .num,html body .hero .fact,html body .hero .flow span,html body .hero .why>div,html body .hero .hero-facts{background:var(--paper-2,#F2EFE9)!important;border-color:color-mix(in srgb,#1E6C78 20%,transparent)!important;color:var(--ink,#111)!important}
 html body .hero a:not([class*="btn"]):not(.tally):not(.cta):not(.newslink){color:var(--ink,#111)!important;border-color:color-mix(in srgb,var(--ink,#111) 25%,transparent)!important;background:transparent!important}
 html body .hero .client-badge{color:#1E6C78!important;background:var(--card,#fff)!important}
 html body .hero .hero-pill{color:#1E6C78!important;background:var(--card,#fff)!important}

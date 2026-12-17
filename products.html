@@ -798,9 +798,9 @@
   @media (max-width:900px){.pkcards{grid-template-columns:1fr}}
   @media (max-width:767px){.pk{padding:18px 16px 14px}.pk h3{font-size:17px}.pk-save{min-width:96px}.pk-save b{font-size:15px}.mc-variants{padding:15px 14px 16px}.pk-price strong{font-size:19px}}
 </style>
-<link rel="stylesheet" href="./assets/site.css?v=2">
+<link rel="stylesheet" href="./assets/site.css?v=3">
 <link rel="stylesheet" href="./assets/editorial.css">
-<link rel="stylesheet" href="./assets/precision.css?v=9">
+<link rel="stylesheet" href="./assets/precision.css?v=10">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <link rel="stylesheet" href="./assets/system.css?v=7">
 <style>
@@ -835,8 +835,24 @@ html.tabbed .content>.sec{display:none}
 html.tabbed .content>.sec.tab-on{display:block;padding-top:clamp(20px,3vw,34px)}
 @media print{html.tabbed .content>.sec{display:block}.chapbar{display:none!important}}
 </style>
-<link rel="stylesheet" href="./assets/unify.css?v=6">
+<link rel="stylesheet" href="./assets/unify.css?v=7">
 <script src="./assets/unify.js?v=1" defer></script>
+<style>
+/* 2026-12-17 히어로 단순화·아이보리·카드 액션 2개·모달 탭 줄바꿈 */
+html body .hero :is(.hero-facts,.fact){background:var(--paper-2)!important;border-color:var(--line)!important;color:var(--ink)!important}
+html body .hero .fact b{color:var(--ink)!important}
+html body .mc:first-child,html body .mc:last-child{grid-template-areas:"head money" "hook money" "facts money" "act act"}
+html body .mc-act{justify-content:flex-end;gap:8px}
+html body .mc:not(:first-child):not(:last-child) .mc-act{margin-top:auto}
+html body .mc-facts{margin-bottom:14px}
+html body .mc-act :is(.mc-open,.pick){box-sizing:border-box;height:36px;min-width:84px;padding:0 16px;border:1px solid var(--line);border-radius:4px;background:var(--paper-2);font-size:13px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:4px;letter-spacing:-.02em}
+html body .mc-act .mc-open{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+html body .mc-act .mc-open:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+html body .mc-act .pick:hover{border-color:var(--accent);color:var(--accent)}
+html body .mc-act .pick[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (min-width:900px){html body .jumpbar{flex-wrap:wrap;overflow-x:visible;row-gap:6px}}
+@media (max-width:899px){html body .mc:first-child,html body .mc:last-child{grid-template-areas:"head" "hook" "money" "facts" "act"}}
+</style>
 </head>
 <body class="has-spquick">
 <a class="skip" href="#main-products">본문으로 바로가기</a>
@@ -877,9 +893,8 @@ html.tabbed .content>.sec.tab-on{display:block;padding-top:clamp(20px,3vw,34px)}
     <div class="hero-in">
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><i></i>(주)강한사람들 · 마케팅 상품 안내</p>
           <h1>상세페이지 다 읽고<br>사는 사람 없습니다.</h1>
-          <p class="hero-lede"><b style="color:#fff"><span class="fx-hl">후기 한 건 13,000원부터</span></b>, 검색에 남는 글까지 함께 진행합니다.<br>카페 3,081곳과 언론 114곳을 직접 집행합니다.<br>업종과 예산을 보내면 맞는 상품부터 정리합니다.</p>
+          <p class="hero-lede">카페 3,081곳과 언론 114곳을 직접 집행합니다.<br>업종과 예산을 보내면 맞는 상품부터 정리합니다.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a>
             <a class="btn btn-ghost" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
@@ -905,7 +920,6 @@ html.tabbed .content>.sec.tab-on{display:block;padding-top:clamp(20px,3vw,34px)}
         <span>상품 <b data-count>24개</b> · 제3자 언론 <b data-count>114곳</b></span>
         <span>크몽 누적 거래 <b data-count>4,418건</b></span>
         <span>전 상품 <b>세금계산서 발행</b></span>
-        <span>표기 단가는 <b>VAT 별도</b></span>
       </div>
     </div>
   </section>
@@ -1208,14 +1222,14 @@ const L = {
   guideBlog:'./guide.html?item=blog&client=1#blog',
   guidePress:'./guide.html?item=press&client=1#write',
   exampleCafe:'./guide.html?item=cafe&client=1#cafe',
-  examplePremium:'./guide.html?client=1#copy',
-  exampleBlog:'./guide.html?client=1#copy',
+  examplePremium:'./guide.html?item=cafe&client=1#copy',
+  exampleBlog:'./guide.html?item=blog&client=1',
   exampleBlog2:'./guide.html?item=blog&client=1#blog',
   examplePress:'./guide.html?item=press&client=1#write',
-  reportForm:'./guide.html?client=1#report',
-  draft1:'./guide.html?client=1#copy',
-  draft2:'./guide.html?client=1#copy',
-  draft3:'./guide.html?client=1#copy',
+  reportForm:'./guide.html?item=cafe&client=1#report',
+  draft1:'./guide.html?item=cafe&client=1#copy',
+  draft2:'./guide.html?item=cafe&client=1#copy',
+  draft3:'./guide.html?item=cafe&client=1#copy',
   danggeunArea:'./guide.html?item=danggeun&client=1#danggeun-guide',
   /* 레퍼런스 */
   refCafe:'./references.html?tab=cafe&client=1',
@@ -1376,7 +1390,7 @@ const PRODUCTS = [
       '기간제 모니터링은 정해진 시간에 검색하는 서비스라서 실시간 감시는 안 됩니다.',
       '브랜드명·줄임말·초성 같은 변형 검색어는 추가 키워드로 협의합니다.'
     ],
-    notion:'./guide.html?client=1#report'
+    notion:'./guide.html?item=cafe&client=1#report'
   },
   {
     id:'hotdeal', cat:'nc', name:'핫딜 · 커뮤니티 마케팅', price:'29,000원~',
@@ -1576,7 +1590,7 @@ const PRODUCTS = [
       '제공한 이미지는 다른 게시물과 중복될 수 있습니다. 사진을 많이 주시면 중복률이 낮아집니다.',
       '개인 취향 사유로는 수정·A/S가 안 됩니다.'
     ],
-    notion:'./guide.html?client=1#copy'
+    notion:'./guide.html?item=cafe&client=1#copy'
   },
   {
     id:'blog_influ', cat:'blog', name:'블로그 인플루언서 배포', price:'680,000원~',
@@ -1720,7 +1734,7 @@ const PRODUCTS = [
     warnings:[
       '댓글은 삭제·차단되면 복구나 재작업이 안 됩니다.'
     ],
-    notion:'./guide.html?client=1#copy'
+    notion:'./guide.html?item=cafe&client=1#copy'
   },
   {
     id:'jisin', cat:'blog', name:'지식인 배포', price:'25,000원~',
@@ -2444,10 +2458,7 @@ function mcHTML(c){
     + (c.subs ? '<div class="mc-subs">' + c.subs.map(s =>
         '<button type="button" class="mc-sub" data-open="' + s.id + '"><b>' + esc(s.t) + '</b><i>' + esc(s.p) + '</i></button>').join('') + '</div>' : '')
     + '<ul class="mc-facts">' + c.facts.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul>'
-    + '<div class="mc-links">' + c.links.map(l =>
-        '<a class="mc-link' + (l.k === 'ch' ? ' ch' : '') + '" href="' + esc(l.h) + '" target="_blank" rel="noopener">' + esc(l.t) + ' <i>↗</i></a>').join('')
-    + '</div>'
-    + '<div class="mc-act"><button type="button" class="mc-open" data-open="' + c.id + '">가격 · 진행 · 주의 보기 <i>→</i></button>'
+    + '<div class="mc-act"><button type="button" class="mc-open" data-open="' + c.id + '">자세히</button>'
     +   '<button type="button" class="pick" data-pick="' + c.id + '" aria-pressed="false">+ 담기</button></div>'
     + '</article>';
 }
@@ -2630,7 +2641,7 @@ const SHEET_CTX = {
       '고위험 업종 단가':[{t:'병의원·금융 업종 작성 예시 보기', h:L.refCafeHigh, ex:'high'}],
       '2단계 전환형 바이럴':[{t:'2단계 시차 전환형 작성 예시 보기', h:L.refCafeConv, ex:'up_convert'}],
       '정보공유형 바이럴':[{t:'정보공유형 작성 예시 보기', h:L.refCafeInfo, ex:'up_info'}],
-      '원고 퀄리티 옵션':[{t:'원고 예시 보기', h:'./guide.html?client=1#copy'}]
+      '원고 퀄리티 옵션':[{t:'원고 예시 보기', h:'./guide.html?item=cafe&client=1#copy'}]
     },
     vip:{
       title:'VIP · VVIP 카페',
@@ -2664,7 +2675,7 @@ const SHEET_CTX = {
     sub:'키워드·지역 난이도에 따라 개별 견적'
   },
   insta:{
-    top:[{t:'채널 리스트 · 콘텐츠 레퍼런스', h:L.instaPage, main:true},{t:'SNS 담당자 카톡 안내', h:L.kakaoSns},{t:'가이드 작성·양식', h:L.gdSns}],
+    top:[{t:'채널 리스트 · 콘텐츠 레퍼런스', h:L.instaPage, main:true},{t:'인스타 레퍼런스 보기', h:L.refInsta},{t:'SNS 담당자 카톡 안내', h:L.kakaoSns},{t:'가이드 작성·양식', h:L.gdSns}],
     sub:'브랜드·업종을 보내면 올릴 채널과 단가를 회신합니다.'
   },
   thread:{
@@ -3017,7 +3028,7 @@ onScroll();
 })();
 </script>
 <script src="./assets/cta.js?v=13" defer></script>
-<script src="./assets/precision.js?v=13" defer></script>
+<script src="./assets/precision.js?v=14" defer></script>
 <script>
 /* `예시 보기` 버튼은 바로 이동하지 않고 작성 예시를 먼저 펼친다 */
 (function(){

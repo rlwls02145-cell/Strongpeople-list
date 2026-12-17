@@ -95,8 +95,8 @@
   /* ── controls ── */
   .wrap{max-width:1240px;margin:0 auto;padding:0 20px 100px}
   .controls{position:sticky;top:var(--topbar);z-index:50;background:color-mix(in srgb,var(--paper) 94%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px 0 9px;margin-bottom:12px}
-  .tabs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
-  .tabs::-webkit-scrollbar{display:none}
+  .rtabs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+  .rtabs::-webkit-scrollbar{display:none}
   .tab{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:650;color:var(--ink-2);white-space:nowrap;transition:.16s}
   .tab b{font-size:11px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
   .tab.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
@@ -286,7 +286,7 @@
     .side-in::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
     .side-in:hover::-webkit-scrollbar-thumb{background:var(--ink-3)}
     .controls{position:static;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);-webkit-backdrop-filter:none;backdrop-filter:none;padding:12px;margin:0 0 10px}
-    .tabs{flex-direction:column;overflow:visible;gap:3px;padding-bottom:0}
+    .rtabs{flex-direction:column;overflow:visible;gap:3px;padding-bottom:0}
     .tab{width:100%;justify-content:space-between;border-radius:9px;padding:9px 11px;font-size:13px}
     .tab b{order:2;font-size:11.5px}
     .srow{margin-top:10px;gap:8px;flex-wrap:wrap}
@@ -346,7 +346,7 @@
     .hero-stats b{font-size:15px}
     .r-go{padding:6px 8px;font-size:11px}
   }
-  @media (max-width:760px){.tabs{display:grid;grid-template-columns:1fr 1fr;overflow:visible}.tab{justify-content:space-between}}
+  @media (max-width:760px){.rtabs{display:grid;grid-template-columns:1fr 1fr;overflow:visible}.tab{justify-content:space-between}}
   .typebar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;font-weight:650}
   .typebar[hidden]{display:none}
   .typebar button{font:inherit;font-size:12.5px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
@@ -422,13 +422,34 @@
     .controls{top:99px}
   }
 </style>
-<link rel="stylesheet" href="./assets/site.css?v=2">
+<link rel="stylesheet" href="./assets/site.css?v=3">
 <link rel="stylesheet" href="./assets/editorial.css">
 <link rel="stylesheet" href="./assets/fx.css?v=5">
-<link rel="stylesheet" href="./assets/precision.css?v=9">
+<link rel="stylesheet" href="./assets/precision.css?v=10">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
-<link rel="stylesheet" href="./assets/unify.css?v=6">
+<link rel="stylesheet" href="./assets/unify.css?v=7">
 <script src="./assets/unify.js?v=1" defer></script>
+<style>
+/* 2026-12-17 히어로 단순화 · 좌측 한 카드 · 업종 칩 균등 · 업종별 전체 보기 */
+html body .hero{padding-bottom:0}
+html body .hero-in{align-items:center}
+html body .hero-stats b{color:var(--ink)}
+html body .hero-stats span{color:var(--ink-2)}
+html body .sec-exp{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;height:40px;margin:10px 0 4px;border:1px solid var(--line);border-radius:4px;background:var(--paper-2,#F2EFE9);font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+html body .sec-exp:hover{border-color:var(--ink-3)}
+@media (min-width:1024px){
+  html body .side-in{background:var(--paper-2,#F2EFE9);border:1px solid var(--line);border-radius:6px;padding:12px}
+  html body .side-in .controls{background:none;border:0;box-shadow:none;padding:0;margin:0 0 10px;border-radius:0}
+  html body .side-in .note{background:var(--paper,#FBFAF7);border:1px solid var(--line);border-radius:4px;margin:0 0 10px}
+  html body .side-in .side-cta{display:block;margin:0;box-sizing:border-box;width:100%;border-radius:4px;background:var(--ink,#101010);box-shadow:none}
+}
+html body .tc,html body .tc.sub{box-sizing:border-box;border-radius:4px}
+html body #grpchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+html body #grpchips .tc{justify-content:space-between;width:100%;min-height:40px;padding:0 12px;overflow:hidden}
+html body #grpchips .tc small{flex:none}
+@media (max-width:1023px){html body #grpchips{display:flex}html body #grpchips .tc{width:auto;flex:none}}
+html body #indchips .tc{border-radius:4px}
+</style>
 </head>
 <body>
 <a class="skip" href="#list">본문으로 바로가기</a>
@@ -459,9 +480,7 @@
 <section class="hero">
   <div class="hero-in">
     <div>
-      <p class="hero-tag">(주)강한사람들 × 그느드컴퍼니</p>
       <h1>대표 레퍼런스</h1>
-      <p id="heroLead">원문을 열어 볼 수 있어요.<br><span class="fx-hl">우리 업종 글이 있는지부터 보세요.</span></p>
     </div>
     <div class="hero-stats" aria-label="레퍼런스 건수">
       <div><b id="stCafe">346</b><span>카페 레퍼런스</span></div>
@@ -490,7 +509,7 @@
   <aside class="side" aria-label="레퍼런스 필터">
   <div class="side-in">
   <div class="controls">
-    <div class="tabs" role="tablist" aria-label="레퍼런스 구분">
+    <div class="rtabs" role="tablist" aria-label="레퍼런스 구분">
       <button class="tab on" role="tab" data-tab="cafe" aria-selected="true">☕ 카페 <b id="cCafe">346</b></button>
       <button class="tab" role="tab" data-tab="hotdeal" aria-selected="false">🔥 핫딜 <b id="cHot">112</b></button>
       <button class="tab" role="tab" data-tab="thread" aria-selected="false">🧵 스레드 <b id="cThread">15</b></button>
@@ -670,7 +689,7 @@ function mark(t, q) {
   return e.replace(re, '<mark>$1</mark>');
 }
 
-const state = {tab: 'cafe', ind: -1, q: '', type: '', k: '', indView: '', hotView: 'cat'};
+const state = {tab: 'cafe', ind: -1, q: '', type: '', k: '', indView: '', hotView: 'cat', exp: {}};
 /* ?tab=cafe|hotdeal|thread — 링크로 바로 해당 탭 열기 */
 const TAB_ALIASES = {cafe: 'cafe', hotdeal: 'hotdeal', hot: 'hotdeal', thread: 'thread', threads: 'thread', danggeun: 'danggeun', daangn: 'danggeun', carrot: 'danggeun', insta: 'insta', instagram: 'insta', blog: 'blog', press: 'press', news: 'press'};
 const START_TAB = TAB_ALIASES[(new URLSearchParams(location.search).get('tab') || '').toLowerCase()];
@@ -706,7 +725,6 @@ $('#stCafe').textContent = totals.cafe;
 $('#stHot').textContent = totals.hotdeal;
 $('#stThread').textContent = totals.thread;
 ['#stCafe', '#stHot', '#stThread'].forEach(id => $(id).setAttribute('data-count', '')); /* 값이 채워진 뒤에만 카운트업 대상으로 */
-$('#heroLead').innerHTML = `카페 ${totals.cafe}건, 핫딜 ${totals.hotdeal}건. 원문 링크를 눌러 확인하세요.<br><span class="fx-hl">우리 업종 글이 있는지부터 보세요.</span>`;
 
 const TYPE_ORDER = ['질문형', '후기형', '정보형'];
 const TB_CLASS = {'후기형': 'r', '질문형': 'q', '정보형': 'i', '핫딜형': 'h'};
@@ -772,6 +790,7 @@ function ksOf(gi) {
   viewGroups()[gi].rows.forEach(r => { if (r.k) c[r.k] = (c[r.k] || 0) + 1; });
   return Object.keys(c).length > 1 ? c : null;
 }
+const noEmo = s => String(s == null ? '' : s).replace(/^[^\w가-힣]+\s*/, '');
 function renderChips() {
   const groups = viewGroups();
   const rows = rowsOf(state.tab);
@@ -781,7 +800,7 @@ function renderChips() {
   if (groups.length < 2) { $('#grpchips').innerHTML = ''; kbar.hidden = true; return; }
   const chips = [`<button type="button" class="tc ${state.ind === -1 ? 'on' : ''}" data-i="-1" aria-pressed="${state.ind === -1}">전체 <small>${state.tab === 'insta' ? `${rows.length}개 채널(${igCnt(rows)}건)` : rows.length}</small></button>`];
   groups.forEach((g, i) => {
-    chips.push(`<button type="button" class="tc ${state.ind === i ? 'on' : ''}" data-i="${i}" aria-pressed="${state.ind === i}">${esc(g.label)} <small>${state.tab === 'insta' && igCnt(g.rows) !== g.rows.length ? `${g.rows.length}개(${igCnt(g.rows)}건)` : g.rows.length}</small></button>`);
+    chips.push(`<button type="button" class="tc ${state.ind === i ? 'on' : ''}" data-i="${i}" aria-pressed="${state.ind === i}">${esc(noEmo(g.label))} <small>${state.tab === 'insta' && igCnt(g.rows) !== g.rows.length ? `${g.rows.length}개(${igCnt(g.rows)}건)` : g.rows.length}</small></button>`);
   });
   $('#grpchips').innerHTML = chips.join('');
   $('#grpchips').querySelectorAll('.tc').forEach(b => b.onclick = () => {
@@ -833,6 +852,22 @@ function sectionsOf(rows) {
     secs.push({gi, label: g.label, note: g.note, n: rs.length, items, showSub});
   });
   return secs;
+}
+/* 업종별 기본 상위 2건만 보여주고 '전체 보기'로 펼친다(2026-12-17 대표 지시). 검색·업종 선택·세부 분류·인스타 탭은 전부 보인다 */
+const LIM = 2;
+const expKey = sc => state.tab + '|' + sc.gi;
+const canFold = sc => state.tab !== 'insta' && sc.n > LIM && !state.q.trim() && state.ind === -1 && !state.k;
+function visItems(sc) {
+  if (!canFold(sc) || state.exp[expKey(sc)]) return sc.items;
+  const all = [];
+  sc.items.forEach(it => it.rows.forEach(r => all.push(r)));
+  const top = new Set(all.map((r, i) => [r, i]).sort((a, b) => viewsOf(b[0]) - viewsOf(a[0]) || a[1] - b[1]).slice(0, LIM).map(x => x[0]));
+  return sc.items.map(it => Object.assign({}, it, {total: it.rows.length, rows: it.rows.filter(r => top.has(r))})).filter(it => it.rows.length);
+}
+function expBtn(sc) {
+  if (!canFold(sc)) return '';
+  const open = !!state.exp[expKey(sc)];
+  return `<button type="button" class="sec-exp" data-exp="${sc.gi}" aria-expanded="${open}">${open ? '접기' : `전체 보기 (${sc.n}건)`}</button>`;
 }
 function subLabel(it) {
   if (it.bk < 3) return TYPE_ORDER[it.bk];
@@ -919,7 +954,7 @@ function renderIndChips() {
   const chips = [`<button type="button" class="tc ${!state.indView ? 'on' : ''}" data-ind="" aria-pressed="${!state.indView}">전체 (탭별 보기)</button>`];
   keys.forEach(k => {
     const x = INDUSTRIES[k];
-    chips.push(`<button type="button" class="tc ${state.indView === k ? 'on' : ''}" data-ind="${esc(k)}" aria-pressed="${state.indView === k}">${x.icon} ${esc(k)} <small>${indTotal(x)}</small></button>`);
+    chips.push(`<button type="button" class="tc ${state.indView === k ? 'on' : ''}" data-ind="${esc(k)}" aria-pressed="${state.indView === k}">${esc(k)} <small>${indTotal(x)}</small></button>`);
   });
   const box = $('#indchips');
   box.innerHTML = chips.join('');
@@ -962,7 +997,7 @@ function renderIndPanel() {
     </section>`;
   }).join('');
   panel.innerHTML = `<div class="indhead">
-      <div><h2>${x.icon} ${esc(key)} 통합 레퍼런스</h2><p>${esc(counts)}</p></div>
+      <div><h2>${esc(key)} 통합 레퍼런스</h2><p>${esc(counts)}</p></div>
       <button type="button" class="indback" id="indBack">← 일반 탭 보기</button>
     </div>${secs}
     <p class="indnote">조회수는 글에 표시된 수치 기준입니다. 인스타그램은 업종 구분 없이 지면·형식별로 제공되어 이 화면에서 제외했어요.</p>`;
@@ -1055,9 +1090,9 @@ function render() {
 
   /* 모바일 카드 */
   $('#cards').innerHTML = secs.map(sc => {
-    const head = `<div class="msec"><span>${esc(sc.label)}</span><span class="n">${sc.n}건</span></div>`;
-    const body = sc.items.map(it => {
-      const sub = sc.showSub && it.bk >= 0 ? `<div class="msub ${subCls(it)}"><span>${subLabel(it)}</span><span class="n">${it.rows.length}건</span></div>` : '';
+    const head = `<div class="msec"><span>${esc(noEmo(sc.label))}</span><span class="n">${sc.n}건</span></div>`;
+    const body = visItems(sc).map(it => {
+      const sub = sc.showSub && it.bk >= 0 ? `<div class="msub ${subCls(it)}"><span>${subLabel(it)}</span><span class="n">${it.total || it.rows.length}건</span></div>` : '';
       return sub + it.rows.map(r => {
         const meta = [r.cname, r.k, r.pre].filter(Boolean).join(' · ');
         return `<a class="row" href="${esc(r.u || '#')}" data-h="${esc(hOf(r))}" title="${esc(r.n)}" target="_blank" rel="noopener">
@@ -1070,7 +1105,7 @@ function render() {
     </a>`;
       }).join('');
     }).join('');
-    return head + body + (sc.note ? `<p class="pcmore">${esc(sc.note)}</p>` : '');
+    return head + body + expBtn(sc) + (sc.note ? `<p class="pcmore">${esc(sc.note)}</p>` : '');
   }).join('');
 
   $('#igIns').innerHTML = state.tab === 'insta' ? insHTML() : '';
@@ -1091,9 +1126,10 @@ function pcHTML(secs, q) {
     </a>`;
   };
   return secs.map(sc => `<section class="pcsec">
-    <header class="pcsec-h"><span class="t">${esc(sc.label)}</span><span class="n">${sc.n}건</span></header>
-    ${sc.items.map(it => (sc.showSub && it.bk >= 0 ? `<h3 class="pcsub ${subCls(it)}"><span>${subLabel(it)}</span><span class="n">${it.rows.length}건</span></h3>` : '')
+    <header class="pcsec-h"><span class="t">${esc(noEmo(sc.label))}</span><span class="n">${sc.n}건</span></header>
+    ${visItems(sc).map(it => (sc.showSub && it.bk >= 0 ? `<h3 class="pcsub ${subCls(it)}"><span>${subLabel(it)}</span><span class="n">${it.total || it.rows.length}건</span></h3>` : '')
       + `<div class="pcgrid">${it.rows.map(card).join('')}</div>`).join('')}
+    ${expBtn(sc)}
     ${sc.note ? `<p class="pcmore">${esc(sc.note)}</p>` : ''}
   </section>`).join('');
 }
@@ -1174,6 +1210,16 @@ $('#clientLink') && ($('#clientLink').onclick = () => {
   }).catch(() => {});
 });
 
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.sec-exp');
+  if (!b) return;
+  const k = state.tab + '|' + b.dataset.exp;
+  state.exp[k] = !state.exp[k];
+  const y = b.getBoundingClientRect().top;
+  render();
+  const nb = [].slice.call(document.querySelectorAll('.sec-exp[data-exp="' + b.dataset.exp + '"]')).filter(x => x.offsetParent)[0];
+  if (nb) window.scrollBy(0, nb.getBoundingClientRect().top - y);
+});
 INDUSTRIES = buildIndustries();
 (function () {
   const raw = (new URLSearchParams(location.search).get('ind') || '').trim();
@@ -1227,7 +1273,7 @@ fetch('./followers.json', {cache:'no-cache'}).then(function (r) { return r.ok ? 
 })();
 </script>
 <script src="./assets/cta.js?v=13" defer></script>
-<script src="./assets/precision.js?v=13" defer></script>
+<script src="./assets/precision.js?v=14" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 </body>
 </html>

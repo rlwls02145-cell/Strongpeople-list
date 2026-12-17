@@ -28,7 +28,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
 <style>
   :root {
     --bg: #FBFAF7;
-    --surface: #ffffff;
+    --surface: #FBFAF7;
     --surface-sub: #F2EFE9;
     --ink: #0f172a;
     --ink-2: #475569;
@@ -98,7 +98,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
     background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.24);
     padding: 4px 8px; border-radius: 7px; white-space: nowrap;
   }
-  .hero-links a.on { background: #fff; color: #1e3a8a; border-color: #fff; }
+  .hero-links a.on { background: #FBFAF7; color: #1e3a8a; border-color: #E0DCD4; }
   .hero-links a.tally { background: #8FCBD2; border-color: #8FCBD2; color: #0B0B0B; font-weight: 800; }
   @media (max-width: 719px) {
     .hero { padding: 6px 10px; gap: 5px; }
@@ -325,7 +325,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
   .qty-ctrl button { border: none; background: none; color: var(--ink); font-size: 12px; font-weight: 700; width: 20px; height: 20px; cursor: pointer; padding: 0; }
   .qty-ctrl span { font-family: 'Wanted Sans Variable', monospace; font-size: 11px; font-weight: 700; padding: 0 4px; }
 
-  .receipt-box { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; font-size: 12.5px; }
+  .receipt-box { background: #FBFAF7; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; font-size: 12.5px; }
   .receipt-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 10px; }
   .receipt-head h4 { margin: 0; font-size: 15px; font-weight: 800; }
   .receipt-meta { font-size: 11px; color: #475569; text-align: right; }
@@ -493,7 +493,8 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
     color: var(--accent-ink); white-space: nowrap;
   }
   .sel-amt small { font-family: 'Wanted Sans Variable', sans-serif; font-size: 10.5px; color: var(--ink-3); font-weight: 600; }
-  .sel-btns { display: flex; gap: 6px; }
+  .sel-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .btn-guide { flex: 1 1 100%; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); font: inherit; font-size: 12.5px; font-weight: 800; padding: 9px 10px; border-radius: 4px; cursor: pointer; }
   .sel-btns .btn-reset, .sel-btns .btn-copy { flex: 1 1 auto; padding: 9px 10px; }
   .sel-btns .btn-copy { flex: 2 1 auto; }
   @media (max-width: 719px) {
@@ -654,9 +655,9 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
   .more-wrap { text-align: center; padding: 18px 0 28px; min-height: 76px; }
   .more-btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: inherit; font-size: 13px; padding: 10px 16px; border-radius: 10px; cursor: pointer; }
 </style>
-<link rel="stylesheet" href="./assets/site.css?v=2">
+<link rel="stylesheet" href="./assets/site.css?v=3">
 <link rel="stylesheet" href="./assets/editorial.css">
-<link rel="stylesheet" href="./assets/precision.css?v=9">
+<link rel="stylesheet" href="./assets/precision.css?v=10">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <style>.hero{background:#0B0B0B}.hero::after{display:none}
 /* 모바일: 첫 카페가 바로 보이도록 상단을 한 줄씩으로 */
@@ -681,7 +682,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
   .grp:first-of-type{margin-top:6px}
 }</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
-<link rel="stylesheet" href="./assets/unify.css?v=6">
+<link rel="stylesheet" href="./assets/unify.css?v=7">
 <script src="./assets/unify.js?v=1" defer></script>
 </head>
 <body>
@@ -704,9 +705,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
 <div class="wrap">
   <div class="hero">
     <div class="hero-left">
-      <span class="brand-tag">(주)강한사람들 공식 단가표</span>
-      <h1>카페 총정리 리스트<span class="client-badge client-only">고객용</span></h1>
-      <p class="hero-sub" id="heroSub"><span class="fx-hl">카페 3,081곳을 처음부터 다 볼 필요 없습니다.</span> 등급부터 정하세요.</p>
+      <h1>카페 총정리 리스트</h1>
     </div>
     <div class="hero-links">
       <a class="tally" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener" title="신청 후 24시간 내 맞춤 원고·기획 샘플 1건 무료 · 계약 의무 없음">무료 샘플 받기</a>
@@ -914,6 +913,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
     <label class="sel-opt" for="selNight"><input type="checkbox" id="selNight"><span>주말 · 야간(18:00 이후) 발행 <small>+10,000원/건</small></span></label>
     <div class="sel-sum" id="selSum" aria-live="polite"></div>
     <div class="sel-btns">
+      <button class="btn-guide" id="selGuide" type="button">선택한 카페로 가이드 작성</button>
       <button class="btn-reset" id="selCart" type="button">견적함 담기</button>
       <button class="btn-copy" id="selCopy" type="button">전체 복사</button>
       <a class="btn-kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 문의</a>
@@ -1123,9 +1123,6 @@ function esc(t) { return String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;'
 function applyData(d, rec) {
   D.data = d;
   buildRec(d, rec);
-  document.getElementById('heroSub').innerHTML =
-    `카페 ${d.cafes.length.toLocaleString('ko-KR')}곳을 <span class="fx-hl">처음부터 다 볼 필요 없습니다.</span> 등급부터 정하세요. · ${esc(d.updated)} 기준`;
-  setTimeout(function () { var h = document.querySelector('#heroSub .fx-hl'); if (h) h.classList.add('fx-in'); }, 400);
 
   const nb = document.getElementById('noticeBody');
   nb.innerHTML = '<p>' + esc(String(d.notice).split('\n').filter(l => l.indexOf('발행 가능 여부') < 0).join('\n')) + '</p>' +
@@ -1829,6 +1826,15 @@ function bind() {
     if (!SEL.rows.length && !gradeSum()) { sqToast('문의할 카페를 먼저 체크해 주세요'); return; }
     sqCopy(cafeQuoteText(), `선택한 ${SEL.rows.length}곳 견적을 복사했습니다. 카톡에 붙여넣으세요.`);
   };
+  document.getElementById('selGuide').onclick = () => {
+    if (!SEL.rows.length) { sqToast('가이드에 넣을 카페를 먼저 체크해 주세요'); return; }
+    const list = SEL.rows.map(i => D.data && D.data.cafes[i]).filter(Boolean).map(c => ({ n: c[0], u: c[1] || '' }));
+    const payload = JSON.stringify({ t: Date.now(), list });
+    try { sessionStorage.setItem('sp_guide_cafes_v1', payload); } catch (e) {}
+    try { localStorage.setItem('sp_guide_cafes_v1', payload); } catch (e) {}
+    const cl = new URLSearchParams(location.search).get('client') === '1' ? '&client=1' : '';
+    location.href = './guide.html?product=cafe' + cl + '&from=cafe';
+  };
   document.getElementById('selCart').onclick = () => {
     const q = calcQuote();
     if (!q.N) { sqToast('등급별 건수를 먼저 입력해 주세요'); return; }
@@ -1907,7 +1913,7 @@ document.getElementById('csvBtn').addEventListener('click', function () {
 });
 </script>
 <script src="./assets/cta.js?v=13" defer></script>
-<script src="./assets/precision.js?v=13" defer></script>
+<script src="./assets/precision.js?v=14" defer></script>
 <script src="./assets/grades.js"></script>
 <script>[].forEach.call(document.querySelectorAll('[data-gsample]'),function(b){b.innerHTML=gradeSampleHTML(b.dataset.gsample);});</script>
 </body>

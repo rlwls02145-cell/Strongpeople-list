@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>가이드 · 작성 예시 · 양식 | (주)강한사람들</title>
+<title>가이드 | (주)강한사람들</title>
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
@@ -14,20 +14,20 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://proposal.strongpeople-ad.com/assets/og.png">
-<meta name="twitter:title" content="가이드 · 작성 예시 · 양식 | (주)강한사람들">
-<meta name="twitter:description" content="카페 바이럴·블로그 배포·언론 PR·핫딜·당근 작성 양식과 실제 작성 예시, 원고 예시, 보고 양식, 당근 가능지역, 핫딜 가이드까지 한 페이지에 정리했습니다.">
-<meta name="description" content="카페 바이럴·블로그 배포·언론 PR·핫딜·당근 작성 양식과 실제 작성 예시, 원고 예시, 보고 양식, 당근 가능지역, 핫딜 가이드까지 한 페이지에 정리했습니다.">
+<meta name="twitter:title" content="가이드 | (주)강한사람들">
+<meta name="twitter:description" content="카페 바이럴·SNS확장형·스레드·블로그·언론·핫딜·당근 작성 양식과 잘된 예시를 상품별로 따로 열어 봅니다.">
+<meta name="description" content="카페 바이럴·SNS확장형·스레드·블로그·언론·핫딜·당근 작성 양식과 잘된 예시를 상품별로 따로 열어 봅니다.">
 <meta name="color-scheme" content="light dark">
-<meta property="og:title" content="가이드 · 작성 예시 · 양식 | (주)강한사람들">
-<meta property="og:description" content="필수 칸만 채우고 [작성 내용 복사]를 눌러 단톡방에 올려 주세요.">
+<meta property="og:title" content="가이드 | (주)강한사람들">
+<meta property="og:description" content="필수 칸만 채우고 [작성 내용 복사]를 눌러 단톡방에 붙입니다.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <style>
   :root{
-    --paper:#F7F4EE; --paper-2:#EFEAE1; --paper-3:#E8E2D7;
-    --card:#FFFDF9; --ink:#0C1A2B; --ink-2:#41546B; --ink-3:#7B8899;
-    --line:#E1DACE; --line-2:#EDE8DF;
+    --paper:#FBFAF7; --paper-2:#F2EFE9; --paper-3:#E8E2D7;
+    --card:#FBFAF7; --ink:#0C1A2B; --ink-2:#41546B; --ink-3:#7B8899;
+    --line:#E0DCD4; --line-2:#ECE8E0;
     --accent:#1E4FD8; --accent-ink:#163EA8; --accent-soft:#EBF0FC;
     --navy:#07172A; --navy-2:#0E2A4A; --hero-ink:#F3F6FB;
     --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
@@ -256,14 +256,16 @@
   @media (max-width:1023px){.fb-wrap{grid-template-columns:1fr}.fb-result{position:static}.fb-out{height:420px}}
   @media (max-width:560px){.fb-bar .fb-btn{flex:1 1 100%}.fb-chip{font-size:13px}}
 </style>
-<link rel="stylesheet" href="./assets/site.css?v=2">
+<link rel="stylesheet" href="./assets/site.css?v=3">
 <link rel="stylesheet" href="./assets/editorial.css">
 <link rel="stylesheet" href="./assets/fx.css?v=5">
-<link rel="stylesheet" href="./assets/precision.css?v=9">
+<link rel="stylesheet" href="./assets/precision.css?v=10">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <style>.tbl-req{min-width:640px}.tbl-req th,.tbl-req td{white-space:nowrap}</style>
 <style id="itemLock">
-/* ?type=(또는 ?item=) 단독 뷰: 작성 양식 + 해당 상품 섹션만 보인다 */
+/* ?product=(또는 ?type=, ?item=) 단독 뷰: 고른 상품 한 가지만 보인다. 선택 화면과 상품 화면은 섞이지 않는다 */
+html[data-item="all"] #gprod,html[data-item="all"] .gbar{display:none!important}
+html:not([data-item="all"]) #gpick{display:none!important}
 html[data-item="cafe"] [data-for]:not([data-for~="cafe"]),
 html[data-item="cafe-sns"] [data-for]:not([data-for~="cafe-sns"]),
 html[data-item="thread"] [data-for]:not([data-for~="thread"]),
@@ -271,62 +273,80 @@ html[data-item="blog"] [data-for]:not([data-for~="blog"]),
 html[data-item="press"] [data-for]:not([data-for~="press"]),
 html[data-item="hotdeal"] [data-for]:not([data-for~="hotdeal"]),
 html[data-item="danggeun"] [data-for]:not([data-for~="danggeun"]){display:none!important}
-html:not([data-item="all"]) .cta,html:not([data-item="all"]) .hero-chips,html:not([data-item="all"]) .kicker b{display:none!important}
-html:not([data-item="all"]) #fbTypeBox{display:none!important}
 .dg-tg{width:100%;margin-top:10px}.dg-tg[hidden]{display:none}#dgTable tr[hidden]{display:none}
-.w-form{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.2vw,24px)}
-.w-h{margin:20px 0 10px;font-size:14px;font-weight:800;display:flex;gap:8px;align-items:center}
+.gmain{padding:clamp(24px,3vw,40px) 0 90px;min-width:0}
+.gcol{max-width:880px;margin:0 auto}
+.gmain .spcards{display:none!important}
+.g-back{margin:0 0 16px;font-size:13px}.g-back a{color:var(--ink-2);border-bottom:1px solid var(--line)}.g-back a:hover{color:var(--ink)}
+.gp-t{margin:0 0 14px;font-size:15px;font-weight:700;color:var(--ink-2)}
+.gp-grid{display:flex;flex-wrap:wrap;gap:12px}
+.gp-card{flex:1 1 calc(25% - 12px);min-width:200px;display:flex;flex-direction:column;gap:6px;min-height:110px;padding:18px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+.gp-card:hover{border-color:var(--ink);background:var(--paper-2)}
+.gp-card b{font-size:17px;font-weight:800;letter-spacing:-.03em}
+.gp-card span{font-size:13px;line-height:1.6;color:var(--ink-2)}
+.w-form{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:clamp(16px,2.2vw,24px)}
+.w-h{margin:22px 0 12px;font-size:14px;font-weight:800;display:flex;gap:8px;align-items:center}
 .w-h:first-child{margin-top:0}
-.w-h i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border-radius:4px;padding:1px 6px}
-.w-f{margin-bottom:14px}
+.w-h i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--ink-2);background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.w-f{margin-bottom:16px}
 .w-f>label,.w-f>span.l{display:block;margin-bottom:6px;font-size:13px;font-weight:750}
 .w-f input[type=text],.w-f input[type=number],.w-f textarea{width:100%;min-height:46px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px}
 .w-f textarea{min-height:92px;resize:vertical;line-height:1.6}
-.w-f small{display:block;margin-top:5px;font-size:11.8px;color:var(--ink-3)}
+.w-f small{display:block;margin-top:6px;font-size:12px;line-height:1.6;color:var(--ink-3)}
 .w-f.done>label::after,.w-f.done>span.l::after{content:" ✓";color:#1F9D5C}
 .w-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.w-nums label{display:block;font-size:12px;color:var(--ink-2)}
-.w-ex{margin-top:14px}
-.w-file{margin:14px 0 0;padding:12px 14px;border:1px solid var(--accent);border-radius:11px;background:var(--accent-soft);font-size:13px;font-weight:700}
+.w-nums label{display:block;font-size:12px;line-height:1.5;color:var(--ink-2)}
+.w-nums input{margin-top:4px}
+.w-file{margin:18px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:var(--paper-2);font-size:13px;font-weight:700;line-height:1.6}
+.w-note{margin:2px 0 22px;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:4px;background:var(--paper-2);font-size:13px;line-height:1.75;color:var(--ink-2)}
+.chk-grp{display:flex;flex-direction:column;gap:8px;margin:4px 0 20px}
+.chk-grp .fb-chip{align-self:flex-start;max-width:100%}
+.chk-grp small{display:block;margin:0 0 6px 4px;font-size:12px;line-height:1.6;color:var(--ink-3)}
+.fee-list{display:flex;flex-direction:column;gap:10px}
+.fee-row{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--paper)}
+.fee-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fee-top label{flex:1 1 220px;display:flex;align-items:center;gap:10px;margin:0;font-size:13px;font-weight:700;line-height:1.5}
+.fee-top label span{flex:1;min-width:0}
+.fee-top input{width:92px;min-height:40px;padding:6px 10px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px}
+.fee-tg{min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:var(--paper-2);font-size:12px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.fee-tg[aria-expanded="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.fee-p{margin:10px 0 2px;font-size:12.6px;line-height:1.75;color:var(--ink-2)}.fee-p[hidden]{display:none}
+.fee-p a{color:var(--accent-ink);font-weight:700;border-bottom:1px solid currentColor;margin-right:10px;white-space:nowrap}
+.g-prev{margin-top:12px}
+.g-prev .fb-out{display:block;width:100%;min-height:240px;height:300px;margin:0;border:0;border-radius:0;background:var(--paper)}
+.g-in{padding:14px;font-size:13px;line-height:1.7;color:var(--ink-2)}
+.g-in .scroll-x{margin-top:8px}.g-in .grid2{margin-top:12px}
+.g-h3{margin:22px 0 4px;font-size:15px;font-weight:800;letter-spacing:-.03em}
+.g-h3:first-child{margin-top:0}
+.g-lede{margin:0 0 8px;font-size:13px;line-height:1.7;color:var(--ink-2)}
+.g-simple{margin-top:8px}
+.g-saved{margin:10px 0 0;font-size:13px;line-height:1.7;color:var(--ink-2)}.g-saved[hidden]{display:none}
+.g-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.g-acts [hidden]{display:none}
+.gex .fb-d{margin-top:8px}.gex .note{margin-top:10px}
+.g-ref{display:flex}.g-ref .fb-btn{min-width:240px}
 .gbar{position:fixed;left:0;right:0;bottom:0;z-index:120;background:color-mix(in srgb,var(--paper) 96%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom))}
 .gbar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
 .gbar-p{flex:1;min-width:0;font-size:12.5px;font-weight:750;white-space:nowrap}
 .gbar-p span{display:block;height:5px;margin-top:5px;border-radius:9px;background:var(--line);overflow:hidden}
 .gbar-p span i{display:block;height:100%;width:0;background:#1F9D5C;transition:width .25s}
 .gbar .fb-btn{min-height:46px;padding:0 16px;white-space:nowrap}
-body{padding-bottom:74px}
+html:not([data-item="all"]) body{padding-bottom:74px}
 .fb-toast{bottom:calc(84px + env(safe-area-inset-bottom))}
-.m-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.m-tabs button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:700}
-.m-tabs button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.m-list{margin-top:8px;border-top:1px solid var(--line-2)}
-.m-list a,.m-list div{display:flex;justify-content:space-between;gap:10px;min-height:40px;align-items:center;border-bottom:1px solid var(--line-2);font-size:13px}
-.m-list span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.m-list em{font-style:normal;color:var(--ink-3);font-size:12px;white-space:nowrap}
-.m-more{margin-top:10px;font-size:12.5px;color:var(--ink-3)}
-.m-more a{color:var(--accent-ink);font-weight:700;text-decoration:underline}
-.ref-go{margin:14px 0 0}.ref-go a{display:inline-flex;align-items:center;min-height:44px}.pk{margin-top:14px}.pk[hidden]{display:none!important}.pk input{width:100%}.pk-list{max-height:300px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;margin-top:8px}
-.pk-list button{display:flex;width:100%;align-items:center;gap:8px;padding:10px 12px;border:0;border-bottom:1px solid var(--line-2);background:none;color:inherit;font:inherit;font-size:13px;text-align:left;cursor:pointer}
-.pk-list button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pk-list button em{font-style:normal;color:var(--ink-3);font-size:11.5px;white-space:nowrap}
-.pk-list button[aria-pressed="true"]{background:color-mix(in srgb,#2F63E0 14%,transparent);font-weight:700}
-.pk-list p{padding:12px;font-size:12.5px;color:var(--ink-3)}
-.pk-g{flex:none;font-size:10.5px;font-weight:800;border-radius:5px;padding:1px 6px}.pk-g.vip{background:#FFE9B0;color:#6b4e00}.pk-g.vvip{background:#3a1d6e;color:#fff}
-.fee-help{display:block;font-size:11.5px;color:var(--ink-3);line-height:1.5;margin-top:4px}
+@media (max-width:719px){.w-nums{grid-template-columns:1fr}.fee-top label{flex-basis:100%}.fee-tg{margin-left:auto}.g-ref .fb-btn{width:100%}}
 @media (max-width:480px){.gbar-p{font-size:11.5px}.gbar .fb-btn{padding:0 12px;font-size:13px}.gbar .gbar-tel{display:none}html.sp-member .gbar .gbar-tel{display:inline-flex}}
 </style>
 <script>
 (function(){
-  var MAP={cafe:'cafe','cafe-sns':'cafe-sns',cafesns:'cafe-sns',sns:'cafe-sns',rank:'blog',blog:'blog',trial:'blog',press:'press',hotdeal:'hotdeal',danggeun:'danggeun','danggeun-guide':'danggeun',thread:'thread',all:'all'};
-  var q=new URLSearchParams(location.search),v=q.get('type')||q.get('item')||q.get('product')||q.get('p'),h='';
+  var MAP={cafe:'cafe','cafe-sns':'cafe-sns',cafesns:'cafe-sns',sns:'cafe-sns',rank:'blog',blog:'blog',trial:'blog',press:'press',hotdeal:'hotdeal',danggeun:'danggeun','danggeun-guide':'danggeun',thread:'thread',copy:'cafe',report:'cafe'};
+  var q=new URLSearchParams(location.search),v=q.get('product')||q.get('type')||q.get('item')||q.get('p'),h='';
   try{h=decodeURIComponent(location.hash.replace(/^#/,''));}catch(e){}
   function norm(x){return x?MAP[String(x).trim().toLowerCase().replace(/[_.]/g,'-')]||null:null;}
   var it=norm(v);
-  if(!it&&!q.get('item')&&!q.get('type')){it=norm(h);}
+  if(!it&&!v){it=norm(h);}
   document.documentElement.setAttribute('data-item',it||'all');
 })();
 </script>
-<link rel="stylesheet" href="./assets/unify.css?v=6">
+<link rel="stylesheet" href="./assets/unify.css?v=7">
 <script src="./assets/unify.js?v=1" defer></script>
 </head>
 <body>
@@ -347,180 +367,94 @@ body{padding-bottom:74px}
   </div>
 </header>
 
-<nav class="mobtoc" id="mobtoc" aria-label="목차">
-  <div class="mobtoc-in">
-    <a href="#write">작성하기</a>
-    <a href="#cafe">카페 바이럴</a>
-    <a href="#cafe-sns">SNS확장형</a>
-    <a href="#thread">스레드</a>
-    <a href="#blog">블로그 배포</a>
-    <a href="#copy">원고 예시</a>
-    <a href="#report">보고 양식</a>
-    <a href="#press">언론 PR</a>
-    <a href="#hotdeal">핫딜</a>
-    <a href="#danggeun-guide">당근 가이드</a>
-    <a href="#danggeun">당근 가능지역</a>
-  </div>
-</nav>
-
 <section class="hero">
   <div class="hero-in">
-    <p class="eyebrow"><i></i>(주)강한사람들 · 가이드·작성 양식</p>
-    <h1>제작 가이드와<br><em>원고 작성 양식</em></h1>
-    <p>진행 전 확인하실 제작 가이드와 원고 작성 양식입니다. <span class="fx-hl">[작성 내용 복사]를 눌러 카톡 단톡방에 붙여 주시면 됩니다.</span></p>
-    <div class="hero-chips">
-      <a href="#write"><b>00</b>작성하기</a>
-      <a href="#cafe"><b>01</b>카페 바이럴</a>
-      <a href="#cafe-sns"><b>02</b>SNS확장형</a>
-      <a href="#thread"><b>03</b>스레드</a>
-      <a href="#blog"><b>04</b>블로그 배포</a>
-      <a href="#copy"><b>05</b>원고 예시</a>
-      <a href="#report"><b>06</b>보고 양식</a>
-      <a href="#press"><b>07</b>언론 PR</a>
-      <a href="#hotdeal"><b>08</b>핫딜</a>
-      <a href="#danggeun-guide"><b>09</b>당근 가이드</a>
-      <a href="#danggeun"><b>10</b>당근 가능지역</a>
-    </div>
+    <h1 id="gH1">가이드</h1>
   </div>
 </section>
 
-<div class="shell">
-  <aside class="toc" aria-label="목차">
-    <p class="toc-t">CONTENTS</p>
-    <nav>
-      <a href="#write"><b>00</b>작성하기</a>
-      <a href="#cafe"><b>01</b>카페 바이럴</a>
-      <a href="#cafe-sns"><b>02</b>SNS확장형</a>
-      <a href="#thread"><b>03</b>스레드</a>
-      <a href="#blog"><b>04</b>블로그 배포</a>
-      <a href="#copy"><b>05</b>원고 예시</a>
-      <a href="#report"><b>06</b>보고 양식</a>
-      <a href="#press"><b>07</b>언론 PR</a>
-      <a href="#hotdeal"><b>08</b>핫딜</a>
-      <a href="#danggeun-guide"><b>09</b>당근 가이드</a>
-      <a href="#danggeun"><b>10</b>당근 가능지역</a>
-    </nav>
-  </aside>
+<div class="wrap gmain" id="content">
 
-  <div class="content" id="content">
+  <section id="gpick" aria-label="상품 선택">
+    <p class="gp-t">상품을 고르세요</p>
+    <div class="gp-grid">
+      <a class="gp-card" href="./guide.html?product=cafe"><b>카페 바이럴</b><span>질문·후기·정보 글과 댓글</span></a>
+      <a class="gp-card" href="./guide.html?product=cafe-sns"><b>SNS확장형</b><span>카페 글을 카드뉴스·인스타로 확장</span></a>
+      <a class="gp-card" href="./guide.html?product=thread"><b>스레드</b><span>짧은 글 1건에 댓글 1개</span></a>
+      <a class="gp-card" href="./guide.html?product=blog"><b>블로그</b><span>등급별 블로거 배포</span></a>
+      <a class="gp-card" href="./guide.html?product=press"><b>언론</b><span>보도자료 작성·송출</span></a>
+      <a class="gp-card" href="./guide.html?product=hotdeal"><b>핫딜</b><span>핫딜 게시 접수</span></a>
+      <a class="gp-card" href="./guide.html?product=danggeun"><b>당근</b><span>동네생활 글과 댓글·대댓글</span></a>
+    </div>
+  </section>
 
-    <!-- 00 -->
+  <div id="gprod" class="gcol">
+    <p class="g-back"><a href="./guide.html">← 다른 상품 고르기</a></p>
+
+    <!-- ① 작성 양식 -->
     <section class="sec" id="write">
-      <p class="kicker"><b>00</b>Order Form <i></i></p>
-      <h2>필수 칸만 채워 단톡방에 보내 주세요</h2>
-      <p class="sec-lede">작성 후 아래 [작성 내용 복사]를 눌러 카톡 단톡방에 붙여 주세요.</p>
+      <h2>작성 양식</h2>
+      <p class="sec-lede">필수 칸만 채우고 하단 [작성 내용 복사]를 눌러 단톡방에 붙입니다.</p>
       <form class="w-form" id="wForm" onsubmit="return false" autocomplete="off">
-        <div id="fbTypeBox" class="w-f"><span class="l">상품</span><div class="fb-chips" id="wType"></div></div>
         <div id="wReq"></div>
         <div id="wOpt"></div>
-        <p class="w-file">📎 자료·소개서는 [작성 내용 복사] 후 카톡 단톡방에 파일과 함께 올려 주세요.</p>
+        <p class="w-file">자료·소개서는 [작성 내용 복사] 후 카톡 단톡방에 파일과 함께 올려 주세요.</p>
       </form>
-      <div class="block pk" id="pk" hidden>
-        <h3 id="pkTitle">채널 리스트</h3>
-        <p class="desc">누르면 위 <b id="pkField">희망 카페</b> 칸에 담깁니다. 다시 누르면 빠집니다.</p>
-        <div class="w-f"><input type="text" id="pkQ" inputmode="search" autocomplete="off" aria-label="채널 검색"></div>
-        <div class="pk-list" id="pkList"></div>
-        <p class="m-more" id="pkMore"></p>
-      </div>
-      <div class="block w-ex">
-        <h3>잘된 가이드 예시 <span>Good Example</span></h3>
-        <div class="ex"><div class="ex-b" id="wExample"></div></div>
-        <p class="ref-go"><a class="fb-btn" id="wRef" href="./references.html?tab=cafe&client=1">실제 레퍼런스 보러 가기 →</a></p>
-      </div>
-      <details class="block"><summary>복사될 내용 미리보기</summary><textarea class="fb-out" id="wOut" readonly aria-label="복사될 작성 내용"></textarea></details>
+      <details class="fb-d g-prev"><summary>복사될 내용 미리보기</summary><textarea class="fb-out" id="wOut" readonly aria-label="복사될 작성 내용"></textarea></details>
     </section>
 
-    <!-- 01 -->
-    <section class="sec" id="cafe" data-for="cafe">
-      <p class="kicker"><b>01</b>Cafe Viral <i></i></p>
-      <h2>카페 바이럴 가이드라인</h2>
-      <p class="sec-lede">'필수' 표시된 칸만 채우세요. 나머지는 비워 두셔도 됩니다.</p>
-
-      <div class="fb-bar"><a class="fb-btn p" href="#write" data-pick="cafe">이 상품 작성하기 ↑</a></div>
-
+    <!-- ② 채널 리스트 연동 (리스트가 있는 상품만) -->
+    <section class="sec" id="gChan" data-for="cafe cafe-sns">
+      <h2>희망 카페 불러오기</h2>
       <div class="block">
-        <h3>필수 기재 항목 <span>Required</span></h3>
-        <p class="desc">파란색으로 표시된 칸만 채우시면 됩니다. 카페 바이럴 등급(디럭스·프리미엄·로얄)은 댓글 구성이 달라지는 기준입니다.</p>
-        <ul class="fields">
-          <li><b>브랜드·제품명<i>필수</i></b><span>브랜드 또는 업체명과 이번에 홍보할 제품·서비스명을 함께 적어 주세요.</span></li>
-          <li><b>카페 바이럴 등급<i>필수</i></b><span>디럭스 = 가이드 기반 원고 작성·발행 (댓글 1 + 대댓글 1)<br>프리미엄 = 가이드 기반 원고 작성·발행 (댓글 2 + 대댓글 2)<br>로얄 = 댓글 5 + 대댓글 5</span></li>
-          <li><b>유형별 건수<i>필수</i></b><span>질문형·후기형·정보형 몇 건인지 따로 적어 주세요. 합계가 총 진행 건수이며 최소 10건부터 진행합니다.</span></li>
-          <li><b>강조 키워드·소구점<i>필수</i></b><span>가벼운 착용감, 세련된 디자인처럼 강조할 점. 아는 대로 모두 적어 주세요.</span></li>
-          <li><b>브랜드·상품 설명<i>필수</i></b><span>차별점과 이벤트 내용을 적어 주세요. 가격·할인율·쿠폰 금액은 원고에 넣길 원하실 때만 반영합니다.</span></li>
-          <li><b>참고 URL</b><span>자사 홈페이지나 참고할 수 있는 링크</span></li>
-          <li><b>희망 카페 (카페명 + URL)</b><span>카페명과 URL을 함께 적어 주세요. 리스트에 없어도 회원 수 기준을 넘으면 추가금 없이 진행됩니다.</span></li>
-          <li><b>원고 예시·어투</b><span>원하는 방향이 있으면 작성해 주세요. 어투를 정해 주시면 수정이 줄어듭니다.</span></li>
-          <li><b>주력 1순위 키워드 / 주 타겟층</b><span>예) 등드름 세제 / 학생 자녀를 둔 40대 여성</span></li>
-          <li><b>현재 운영 중인 타 채널</b><span>예) 인스타그램 @…, 유튜브 @…</span></li>
-          <li><b>발행 희망일·일정</b><span>예) 12/25·27 카페별 1건, 평일 2건</span></li>
-        </ul>
-        <div class="note"><b>어투 예시</b> — “친근한 맘카페 말투로 작성 부탁드립니다. 예) 최근 입이 심심해서 과자 대량으로 구매하려는데 과자 추천 부탁드려용~”</div>
-      </div>
-
-      <div class="block">
-        <h3>추가금 안내 <span>VAT 별도</span></h3>
-        <ul class="fields">
-          <li><b>VIP 카페 +18,000원/건</b><span>진입이 제한된 카페입니다. 카페 리스트에 VIP 배지로 표시됩니다.</span></li>
-          <li><b>VVIP 카페 +50,000원/건</b><span>VIP보다 제한이 센 카페입니다. 진행 전 확인이 필요합니다.</span></li>
-          <li><b>주말·야간 발행 +10,000원/건</b><span>토·일 또는 18:00 이후에 올리는 발행입니다. 평일 낮 발행은 추가금이 없습니다.</span></li>
-          <li><b>병의원·고위험 업종</b><span>병의원·코인·주식·금융·보험·법률·창업·부업입니다. 단가가 따로 적용되며, 병의원은 후기형을 진행하지 않습니다.</span></li>
-        </ul>
-      </div>
-      <div class="block">
-        <h3>카페 성격별 도입부 <span>Intro</span></h3>
-        <p class="desc">같은 제품도 카페마다 글을 여는 방식이 다릅니다. 카페를 고르면 도입부를 이 흐름에 맞춥니다.</p>
-        <ul class="fields">
-          <li><b>뷰티 카페</b><span>시술·제품을 고르는 중에 비교하고 발견하는 흐름으로 시작합니다.</span></li>
-          <li><b>맘카페</b><span>육아·살림 고민에서 이웃끼리 정보를 나누듯 친근한 말투로 씁니다.</span></li>
-          <li><b>결혼준비 카페</b><span>예식 3~6개월 전 실용 고민에서 해결책을 찾아가는 흐름입니다.</span></li>
-          <li><b>재테크·짠테크 카페</b><span>관리 비용·가성비 부담을 줄이는 방법으로 접근합니다.</span></li>
-        </ul>
-      </div>
-
-      <div class="block">
-        <h3>제목·원고·AS 운영 팁 <span>Tips</span></h3>
-        <ul class="fields">
-          <li><b>제목</b><span>브랜드명을 꼭 넣지 않아도 됩니다. 카페 인기글을 참고한 후킹 제목이 자연스럽습니다. 통합검색 노출이 목표라면 핵심 키워드를 제목 1개, 본문 2개 이내로 넣습니다.</span></li>
-          <li><b>제품군이 여러 개일 때</b><span>한 제품만 반복하지 않고 제품군별로 제목과 질문을 나눕니다. 효능은 단정하지 않고 "~을 도와줘요" 톤으로 씁니다.</span></li>
-          <li><b>댓글 질의응답(AS)</b><span>관리가 필요하면 AS 희망 카페 목록과 응대 가능 범위(안내된 서비스·제품 정보 안)를 함께 적어 주세요.</span></li>
-          <li><b>오프라인 매장 홍보</b><span>영업시간·예약 방식(네이버 예약 등)·주소·위치 기준점("○○ 옆"), 취급 품목·판매 실적 수치를 요청사항에 함께 적어 주세요.</span></li>
-        </ul>
-      </div>
-
-      <div class="block">
-        <h3>쓰지 않는 표현 <span>Caution</span></h3>
-        <ul class="fields">
-          <li><b>가격·할인율·쿠폰 금액</b><span>원고에 직접 쓰지 않습니다. 요청하신 경우에만 넣습니다.</span></li>
-          <li><b>단정·최상급</b><span>'첫', '100%' 같은 표현은 쓰지 않습니다.</span></li>
-          <li><b>시술·의료·기능성 제품</b><span>실제 이용 경험담과 전후 비교는 쓰지 않습니다. 특정 상호·시술명도 드러내지 않습니다.</span></li>
-          <li><b>결제 권유·외부 링크</b><span>결제를 권하는 말과 본문 속 외부 링크는 넣지 않습니다.</span></li>
-          <li><b>반복 방지</b><span>도입부·결말 문장을 반복하지 않고, 원고마다 화자(연령·성별·직업)를 다르게 둡니다.</span></li>
-        </ul>
-      </div>
-      <details class="block fb-simple">
-        <summary>간단 예시 · 기존 양식 그대로 보기</summary>
-        <h3>이렇게 채우시면 됩니다 <span>Example</span></h3>
-        <div class="ex">
-          <div class="ex-h">작성 예시 · 건강기능식품 <em>Sample</em></div>
-          <div class="ex-b">브랜드·제품명 : ○○ 유기농 종합영양제
-유형별 건수 : 질문형 5건 · 후기형 5건 (총 10건)
-카페 바이럴 등급 : 프리미엄
-참고 URL : https://… (자사몰)
-강조 키워드·소구점 : 유기농 / 비건 / 천연 성분 / 높은 재구매율 / 가족 건강
-희망 카페 : 미즈넷, 맘스홀릭, 줌마렐라 …
-브랜드·상품 설명 : 아이부터 어른까지 먹는 유기농 영양제. 합성 첨가물 없이 만든 점이 다릅니다.</div>
+        <p class="desc">cafe.html에서 카페를 체크하고 [선택한 카페로 가이드 작성]을 누르면 위 ‘희망 카페’ 칸에 바로 채워집니다.</p>
+        <p class="g-saved" id="gSaved" hidden></p>
+        <div class="g-acts">
+          <a class="fb-btn p" href="./cafe.html">카페 리스트에서 고르기</a>
+          <button type="button" class="fb-btn" id="gLoad" hidden>고른 카페 불러오기</button>
         </div>
-        <div class="ex">
-          <div class="ex-h">후기형 원고 방향 <em>Direction</em></div>
-          <div class="ex-b">· 도입 : 고민(고르기 어려움, 가격 부담)에서 시작
-· 전개 : 제품을 알게 된 계기와 실제 사용감
-· 마무리 : 구체적 이유 2~3개 + 추천
-· 댓글 : 실제 소비자가 물을 만한 질문 1~2개와 작성자 답변</div>
-        </div>
-            </details>
+      </div>
+    </section>
+    <section class="sec" id="gChanHot" data-for="hotdeal">
+      <h2>희망 매체 확인</h2>
       <div class="block">
-        <h3>풀버전 작성 예시 <span>Full Example</span></h3>
-        <p class="desc">상호·제품명은 ○○로 처리했어요. 펼쳐서 필요한 부분만 가져다 쓰세요.</p>
+        <p class="desc">채널별 단가와 게시판은 핫딜·커뮤니티 표에서 확인한 뒤 위 ‘희망 매체’ 칸에 적습니다.</p>
+        <div class="g-acts"><a class="fb-btn p" href="./index.html">핫딜 채널 리스트 보기</a></div>
+      </div>
+    </section>
+    <section class="sec" id="gChanPress" data-for="press">
+      <h2>희망 매체 확인</h2>
+      <div class="block">
+        <p class="desc">업종별 매체와 단가는 언론사 표에서 확인한 뒤 위 ‘희망 매체’ 칸에 적습니다.</p>
+        <div class="g-acts"><a class="fb-btn p" href="./press.html">언론사 매체 리스트 보기</a></div>
+      </div>
+    </section>
+    <section class="sec" id="danggeun" data-for="danggeun">
+      <h2>당근 가능지역</h2>
+      <div class="block">
+        <p class="desc">대한민국이면 리스트에 없어도 진행됩니다. 인구수 순입니다.</p>
+        <h3>지역 목록 <span id="dgCount">173개</span></h3>
+        <div class="w-f"><input type="text" id="dgQ" inputmode="search" placeholder="지역명 검색 (예: 당산, 분당)" aria-label="당근 가능지역 검색" autocomplete="off"></div>
+        <div class="scroll-x dg-box" id="dgBox">
+          <table class="tbl" id="dgTable">
+            <thead><tr><th>지역명</th><th class="num">인구수</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="m-more" id="dgNone" aria-live="polite" hidden>검색 결과가 없습니다. 목록에 없어도 진행되니 동네 이름을 적어 주세요.</p>
+        <button type="button" class="fb-btn dg-tg" id="dgTg" aria-expanded="false" aria-controls="dgTable"></button>
+      </div>
+    </section>
+
+    <!-- ③ 잘된 예시 -->
+    <section class="sec gex" id="gEx">
+      <h2>잘된 예시</h2>
+      <h3 class="g-h3">간단 예시</h3>
+      <div class="ex g-simple"><div class="ex-b" id="wExample"></div></div>
+
+      <div data-for="cafe" id="cafe">
+        <h3 class="g-h3">풀버전 예시</h3>
+        <p class="g-lede">상호·제품명은 ○○로 가렸습니다. 펼쳐서 필요한 부분만 가져다 씁니다.</p>
         <details class="fb-d"><summary>질문형 (디럭스) · 뷰티</summary><div class="ex"><div class="ex-b">브랜드·제품명 : ○○ 순한 선크림 (무기자차)
 업종 / 목적 : 뷰티·화장품 / 구매 전환
 유형별 건수 : 질문형 10건
@@ -746,247 +680,8 @@ body{padding-bottom:74px}
 
 [확인 요청]
 의료기관명·진료과목·의료인 정보는 신고된 내용 그대로 주세요.</div></div></details>
-      </div>
-      <p class="ref-go"><a class="fb-btn" href="./references.html?tab=cafe&client=1">실제 레퍼런스 보러 가기 →</a></p>
-    </section>
-
-    <!-- 02 -->
-    <section class="sec" id="cafe-sns" data-for="cafe-sns">
-      <p class="kicker"><b>02</b>Cafe SNS Type <i></i></p>
-      <h2>카페 바이럴 · SNS확장형 2형</h2>
-      <p class="sec-lede">카페 글을 인스타·블로그에도 올릴 때 이 양식을 써요. 제품 정보와 타깃, 어투를 더 구체적으로 적어요.</p>
-
-      <div class="fb-bar"><a class="fb-btn p" href="#write" data-pick="cafe-sns">이 상품 작성하기 ↑</a></div>
-      <div class="block">
-        <h3>기재 항목 <span>Required</span></h3>
-        <ul class="fields">
-          <li><b>제품명<i>필수</i></b><span>내 제품명</span></li>
-          <li><b>업종·키워드<i>필수</i></b><span>예) 화장품 / 기초케어 / 저자극 스킨케어</span></li>
-          <li><b>주 타겟<i>필수</i></b><span>예) 20~30대 여성 / 민감성 피부층</span></li>
-          <li><b>핵심 포인트<i>필수</i></b><span>예) 전성분 EWG 그린 등급, 트러블 완화, 향 지속력</span></li>
-          <li><b>링크<i>필수</i></b><span>제품 URL</span></li>
-          <li><b>소구점·컨셉</b><span>가성비 / 효과 / 감성 / 편리성 / 안전성 중 무엇을 앞세울지</span></li>
-          <li><b>어투 설정</b><span>종결어미(~음 / ~요 / ~입니다), 무드(부드러운·후킹·공감형·유쾌한)</span></li>
-          <li><b>참고·주의사항</b><span>의학적 효능 표현 금지, “100% 효과” 같은 과장 금지 등</span></li>
-          <li><b>스토리텔링 방향</b><span>변화 중심 / 문제 해결 중심 / 감성 중심 / 현실공감형 / 자아성장형</span></li>
-          <li><b>타깃 페르소나</b><span>예) 20대 자취생 여성, 아이 있는 30대 엄마, 은퇴 후 건강관리에 관심 많은 50대</span></li>
-        </ul>
-        <div class="note warn"><b>주의</b> — 스토리텔링에 들어가면 안 되는 단어·표현은 꼭 적어 주세요. 브랜드 가이드라인이 있으면 그대로 첨부해 주시면 됩니다.</div>
-      </div>
-      <div class="block">
-        <h3>추가금 안내 <span>VAT 별도</span></h3>
-        <ul class="fields">
-          <li><b>VIP 카페 +18,000원/건</b><span>진입이 제한된 카페입니다. 카페 리스트에 VIP 배지로 표시됩니다.</span></li>
-          <li><b>VVIP 카페 +50,000원/건</b><span>VIP보다 제한이 센 카페입니다. 진행 전 확인이 필요합니다.</span></li>
-          <li><b>주말·야간 발행 +10,000원/건</b><span>토·일 또는 18:00 이후에 올리는 발행입니다. 평일 낮 발행은 추가금이 없습니다.</span></li>
-          <li><b>병의원·고위험 업종</b><span>병의원·코인·주식·금융·보험·법률·창업·부업입니다. 단가가 따로 적용되며, 병의원은 후기형을 진행하지 않습니다.</span></li>
-        </ul>
-      </div>
-      <details class="block fb-simple">
-        <summary>간단 예시 · 기존 양식 그대로 보기</summary>
-        <h3>실제 작성 예시 <span>Example</span></h3>
-        <div class="ex">
-          <div class="ex-h">2단계 시차 전환형 <em>Sample</em></div>
-          <div class="ex-b">파우더룸·여우야·맘이베베 같은 고등급 카페에 일상 질문 글을 올려요.
-댓글과 공감이 쌓이면 1~2주(7~14일) 뒤 추천형 원고로 고칩니다.
-카페 랭킹이 높아서 네이버 검색 상단 노출을 노려요.
-
-첫날 · 일상 질문 글
-제목: 지성인데 오후만 되면 선크림 밀리는 분 계세요?
-본문: 점심쯤이면 번들거리고 화장이 다 밀려요. 다들 뭘 보고 고르세요?
-
-7~14일 뒤 · 추천 글로 수정
-제목: 지성 선크림 추천, 안 밀리는 걸 고르는 기준 3가지
-본문: 번들거림이 고민이면 마무리감, 덧바름, 눈시림부터 보세요. 이 기준으로는 ○○ 선크림이 맞는 편이에요. (광고 · ○○ 제공)
-
-순위와 게시 유지는 카페 규칙과 상황에 따라 달라집니다. 써 본 후기는 실제로 쓴 내용이 있을 때만 적습니다.</div>
-        </div>
-        <div class="ex">
-          <div class="ex-h">SNS 확산형 <em>Sample</em></div>
-          <div class="ex-b">제품명 : ○○ 선크림
-주 타겟 : 20~30대 지성 피부
-
-저장·공유가 붙는 리스트형 카드뉴스 안에 우리 제품 1개를 넣습니다.
-
-① 카드뉴스 1세트
-"올리브영에서 지금 사야 하는 10종" 또는 "다이소 인기 화장품 5종". 목록 중 1개가 우리 제품입니다.
-
-② 인스타 파워페이지
-같은 세트를 고른 지면에 올립니다. 페이지 금액은 따로 더해집니다.
-
-③ 네이버 카페 정보공유형
-같은 세트를 정리 글에 붙여 검색에 남깁니다.
-
-인스타와 카페 두 곳 모두 광고 표시를 함께 넣습니다.
-
-<a href="assets/img/insights/insight-02.png" target="_blank" rel="noopener">세일 정리 카드뉴스 · 조회 13.2만 · 공유 4천 ↗</a>
-<a href="assets/img/insights/insight-04.png" target="_blank" rel="noopener">뷰티 총정리 카드뉴스 · 조회 4.5만 · 저장 691 ↗</a></div>
-        </div>
-            </details>
-      <div class="block">
-        <h3>풀버전 작성 예시 <span>Full Example</span></h3>
-        <details class="fb-d"><summary>SNS 확산형 풀버전</summary><div class="ex"><div class="ex-b">제품명 : ○○ 선크림
-업종·키워드 : 뷰티 / 선케어 / 지성 피부
-주 타겟 : 20~30대 지성 피부
-핵심 포인트 : 무기자차, 마무리감 (자사몰 표기 기준)
-소구점·컨셉 : 효과보다 '고르는 기준'을 앞세움
-링크 : https://…
-어투 설정 : ~요체, 부드러운 공감형
-스토리텔링 방향 : 문제 해결 중심
-타깃 페르소나 : 20대 직장인 여성, 오후 번들거림이 고민
-
-[구성]
-① 카드뉴스 1세트
-리스트형 큐레이션 카드뉴스 안에 우리 제품 1개를 넣습니다. 예) '지금 사야 하는 선케어 7종'
-② 인스타 파워페이지
-같은 세트를 고른 지면에 올립니다. 페이지 금액은 따로 더해집니다.
-③ 네이버 카페 정보공유형
-같은 세트를 정리 글로 붙여 검색에 남깁니다.
-
-[표시]
-인스타와 카페 두 곳 모두 광고 표시를 함께 넣습니다.
-
-[참고·주의]
-의학적 효능 표현 금지, '100%' 같은 과장 금지</div></div></details>
-      </div>
-      <p class="ref-go"><a class="fb-btn" href="./references.html?tab=cafe&client=1">실제 레퍼런스 보러 가기 →</a></p>
-    </section>
-
-    <section class="sec" id="thread" data-for="thread">
-      <p class="kicker"><b>03</b>Thread <i></i></p>
-      <h2>스레드 가이드</h2>
-      <p class="sec-lede">짧은 글 1건에 댓글 1개가 붙습니다. 팔로워 등급은 없습니다.</p>
-      <div class="fb-bar"><a class="fb-btn p" href="#write" data-pick="thread">이 상품 작성하기 ↑</a></div>
-      <div class="block">
-        <h3>단가와 추가금 <span>VAT 별도</span></h3>
-        <ul class="fields">
-          <li><b>원고 직접 제공 20,000원</b><span>희망 발행일 3일 전까지 원고를 보내 주세요.</span></li>
-          <li><b>원고 작성 포함 23,000원</b><span>아래 항목을 채워 주시면 원고를 씁니다.</span></li>
-          <li><b>주말·야간 발행 +10,000원/건</b><span>토·일 또는 18:00 이후에 올리는 발행입니다. 팔로워 등급 추가금은 없습니다.</span></li>
-          <li><b>병의원·고위험 업종</b><span>병의원·코인·주식·금융·보험·법률·창업·부업은 진행 가능 여부를 접수 전에 먼저 확인합니다. 추가 댓글도 상담 때 확인해 주세요.</span></li>
-        </ul>
-      </div>
-      <div class="block">
-        <h3>필수 기재 항목 <span>Required</span></h3>
-        <ul class="fields">
-          <li><b>브랜드·제품명<i>필수</i></b><span>브랜드와 홍보할 제품·서비스</span></li>
-          <li><b>유형별 건수<i>필수</i></b><span>질문형·후기형·정보형을 각각 몇 건</span></li>
-          <li><b>원고 방식<i>필수</i></b><span>직접 제공 또는 작성 포함</span></li>
-          <li><b>강조 키워드·소구점<i>필수</i></b><span>먼저 말하고 싶은 장점</span></li>
-          <li><b>브랜드·상품 설명<i>필수</i></b><span>차별점, 가격, 이벤트</span></li>
-          <li><b>목적</b><span>여러 개 선택 가능</span></li>
-          <li><b>참고 URL</b><span>제품 페이지 링크</span></li>
-          <li><b>원고 예시·어투</b><span>원하는 말투</span></li>
-        </ul>
-      </div>
-      <details class="block fb-simple">
-        <summary>간단 예시</summary>
-        <div class="ex"><div class="ex-h">작성 예시 · 리커버리 잠옷 <em>Sample</em></div>
-          <div class="ex-b">브랜드·제품명 : ○○ 리커버리 잠옷
-유형별 건수 : 질문형 2건 · 후기형 2건 · 정보형 1건
-원고 방식 : 작성 포함
-강조 키워드 : 편한 착용감 / 출장용 / 가벼운 부피
-상품 설명 : 접으면 파우치에 들어가는 상하의 세트</div></div>
-      </details>
-      <div class="block">
-        <h3>풀버전 작성 예시 <span>Full Example</span></h3>
-        <details class="fb-d"><summary>스레드 유형별 글 예시</summary><div class="ex"><div class="ex-b">[질문형]
-다음 주 출장 3박인데 호텔 가운 까끌까끌한 거 진짜 싫음ㅠ
-캐리어에 넣어도 부피 안 큰 잠옷 뭐 입어?
-
-[후기형] 실제로 써 본 내용이 있을 때만
-출장 가방에 잠옷 하나 따로 챙겼더니 호텔에서 훨씬 편하게 잠.
-접으면 작아서 자리도 안 차지함. (광고 · ○○ 제공)
-
-[정보형]
-출장 잠옷 고를 때 3가지만 보면 됨
-1. 접었을 때 부피  2. 구김  3. 세탁 후 마르는 시간
-
-[댓글 1건]
-“저는 ○○ 써요. 파우치에 들어가서 편해요”
-
-※ 대가를 받은 글에는 광고 표시를 넣습니다. 조회수·좋아요는 보장하지 않습니다.</div></div></details>
-      </div>
-      <p class="ref-go"><a class="fb-btn" href="./references.html?tab=thread&client=1">실제 레퍼런스 보러 가기 →</a></p>
-    </section>
-
-    <!-- 04 -->
-    <section class="sec" id="blog" data-for="blog">
-      <p class="kicker"><b>04</b>Blog <i></i></p>
-      <h2>블로그 배포 가이드</h2>
-      <p class="sec-lede">사진과 가이드를 주시면 블로거가 올립니다. 등급은 블로그의 누적 포스팅 수로 나눕니다.</p>
-      <div class="fb-bar"><a class="fb-btn p" href="#write" data-pick="blog">이 상품 작성하기 ↑</a></div>
-      <div class="block">
-        <h3>내부 블로그 등급과 단가 <span>Price</span></h3>
-        <table class="tbl"><thead><tr><th>등급</th><th>기준</th><th class="num">1건</th></tr></thead><tbody>
-          <tr><td>1등급</td><td>포스팅 개수 30~50개</td><td class="num">15,000원</td></tr>
-          <tr><td>2등급</td><td>포스팅 개수 50~80개</td><td class="num">25,000원</td></tr>
-          <tr><td>3등급</td><td>포스팅 개수 80~100개</td><td class="num">35,000원</td></tr>
-          <tr><td>최블</td><td>최상위 블로그</td><td class="num">60,000원</td></tr>
-        </tbody></table>
-        <p class="note">원고 대필 +10,000원/건 · VAT 별도 · 기본은 공정위(대가) 안내 문구를 넣으며, 미표기 진행 시 건당 +20,000원이 추가됩니다.</p>
-        <p class="note">블로그 체험단 진행 시 인원 모집에 시간이 소요될 수 있습니다.</p>
-      </div>
-      <div class="block">
-        <h3>추가금 안내 <span>VAT 별도</span></h3>
-        <ul class="fields">
-          <li><b>공정위 문구 미표기 +20,000원/건</b><span>필수 안내 문구를 빼고 일반 후기형으로 진행할 때입니다. 문구를 넣는 기본 진행은 추가금이 없습니다.</span></li>
-          <li><b>주말·야간 발행 +10,000원/건</b><span>토·일 또는 18:00 이후에 올리는 발행입니다. 평일 낮 발행은 추가금이 없습니다.</span></li>
-        </ul>
-      </div>
-      <div class="block">
-        <h3>필수 기재 항목 <span>Required</span></h3>
-        <ul class="fields">
-          <li><b>브랜드·제품명<i>필수</i></b><span>브랜드 또는 업체명과 홍보할 제품·서비스</span></li>
-          <li><b>내부 블로그 등급별 건수<i>필수</i></b><span>1등급·2등급·3등급·최블 중 몇 건씩인지</span></li>
-          <li><b>키워드<i>필수</i></b><span>메인 1개와 서브·지역명</span></li>
-          <li><b>제품·업체 설명<i>필수</i></b><span>특징, 가격, 이벤트, 위치 등</span></li>
-          <li><b>원고 작성<i>필수</i></b><span>직접 전달 또는 대필 요청(+10,000원/건)</span></li>
-          <li><b>링크</b><span>제품 페이지나 지도 링크</span></li>
-          <li><b>꼭 넣을 내용 · 꼭 뺄 내용</b><span>반드시 들어가거나 빠져야 하는 표현</span></li>
-        </ul>
-      </div>
-      <details class="block fb-simple">
-        <summary>간단 예시</summary>
-        <div class="ex"><div class="ex-h">작성 예시 · 필라테스 센터 <em>Sample</em></div>
-          <div class="ex-b">브랜드·제품명 : ○○ 필라테스 당산점
-내부 블로그 등급별 건수 : 1등급 10건 · 2등급 5건
-키워드 : 당산 필라테스 / 직장인 저녁반
-제품·업체 설명 : 당산역 도보 3분, 6:1 소그룹, 첫 체험 가능
-원고 작성 : 원고 대필 요청</div></div>
-      </details>
-      <div class="block">
-        <h3>풀버전 작성 예시 <span>Full Example</span></h3>
-        <details class="fb-d"><summary>블로그 배포 요청서 풀버전</summary><div class="ex"><div class="ex-b">브랜드·제품명 : ○○ 필라테스 당산점
-내부 블로그 등급별 건수 : 1등급 10건 · 2등급 5건 (총 15건)
-키워드 : 메인 당산 필라테스 / 서브 당산역 필라테스, 직장인 저녁반
-제품·업체 설명 : 당산역 도보 3분. 6:1 소그룹 수업, 평일 밤 10시까지 운영. 첫 방문자 체험 수업 가능.
-원고 작성 : 원고 대필 요청 (+10,000원/건)
-링크 : https://… (지도)
-
-[꼭 넣을 내용]
-위치, 수업 시간대, 예약 방법
-
-[꼭 뺄 내용]
-체중 감량 효과를 단정하는 표현
-
-[함께 보내 주세요]
-매장·수업 사진
-
-※ 기본은 공정위(대가) 안내 문구를 넣으며, 미표기 진행 시 건당 +20,000원이 추가됩니다.</div></div></details>
-      </div>
-      <p class="ref-go"><a class="fb-btn" href="./references.html?tab=blog&client=1">실제 레퍼런스 보러 가기 →</a></p>
-    </section>
-
-    <!-- 06 -->
-    <section class="sec" id="copy" data-for="all">
-      <p class="kicker"><b>05</b>Copy Samples <i></i></p>
-      <h2>원고 예시</h2>
-      <p class="sec-lede">분량별로 톤이 조금씩 달라요. 브랜드명은 ○○으로 가렸어요.</p>
-
-      <div class="block">
-        <h3>카페 말투 예시 <span>Cafe Tone</span></h3>
-        <p class="desc">브랜드·제품은 ○○로 가렸어요. 실제 발행 글은 카페 분위기에 맞춰 문장을 바꿉니다.</p>
+        <h3 class="g-h3" id="copy">원고 예시</h3>
+        <p class="g-lede">글 본문과 댓글 톤입니다. 분량별로 길이가 달라집니다.</p>
         <details class="fb-d"><summary>질문형 · 생활용품</summary><div class="ex"><div class="ex-b">제목 : 요즘 대나무 휴지 많이 쓰길래 궁금해요
 
 집에서 쓰는 흰 휴지에서 먼지가 너무 날려요ㅠㅠ 비염이 있어서 뽑을 때마다 재채기가 나는데, 요즘 대나무 휴지 많이들 쓰시더라고요. 바꿔 보신 분 계세요? 물에 잘 녹는지도 궁금해요.
@@ -1018,11 +713,7 @@ body{padding-bottom:74px}
 <span class="dim">(중략) 취급하는 품목이 00개라 둘러보는 데 시간이 걸렸어요. 세트로 사면 사은품을 주는데, 재고가 있을 때만 된대요.</span>
 
 소재와 만든 곳이 적혀 있어서 믿고 골랐어요.</div></div></details>
-      </div>
-
-      <div class="block">
-        <h3>400~500자 <span>프리미엄</span></h3>
-        <div class="ex">
+        <details class="fb-d"><summary>400~500자 · 프리미엄 · 웨딩반지 후기</summary>        <div class="ex">
           <div class="ex-h">웨딩반지 후기 <em>400~500자</em></div>
           <div class="ex-b">제목 : [광고] ○○에서 웨딩밴드 계약한 후기
 
@@ -1033,12 +724,8 @@ body{padding-bottom:74px}
 <span class="dim">(이하 생략) 상담에서 들은 제작 방식, 사이즈 수정 조건, 받은 날의 느낌 순으로 이어집니다.</span>
 
 <span class="dim">댓1 : 사이즈 수정도 되나요? / 작성자 : 상담 때 조건을 안내받았어요.</span></div>
-        </div>
-      </div>
-
-      <div class="block">
-        <h3>1,000~1,100자 <span>프로페셔널</span></h3>
-        <div class="ex">
+        </div></details>
+        <details class="fb-d"><summary>1,000~1,100자 · 프로페셔널 · 셀프 시공 후기</summary>        <div class="ex">
           <div class="ex-h">셀프 시공 후기 <em>1,000~1,100자</em></div>
           <div class="ex-b">[광고] 업체에서 제품을 제공받아 작성했습니다.
 제목 : 강아지 매트, 거실에 직접 깔아 본 후기
@@ -1050,18 +737,10 @@ body{padding-bottom:74px}
 깔고 나서 강아지가 덜 미끄러지는 것 같아 마음이 놓였어요. 처음 하시는 분은 가구를 먼저 옮기고 시작하시는 게 편해요.
 
 <span class="dim">댓1 : 혼자서도 할 수 있나요? / 작성자 : 저는 혼자 했고, 자를 때만 시간이 걸렸어요.</span></div>
-        </div>
+        </div></details>
         <div class="note"><b>분량별 옵션</b> — 기본형 200~300자(포함) · 프리미엄 400~500자(+5,000원) · 프로페셔널 1,000~1,100자(+10,000원) · 엘리트 5,000자 이상(+100,000원). 건당 금액입니다.</div>
-      </div>
-    </section>
-
-    <!-- 07 -->
-    <section class="sec" id="report" data-for="all">
-      <p class="kicker"><b>06</b>Report <i></i></p>
-      <h2>보고 · 진행 양식</h2>
-      <p class="sec-lede">댓글 작업처럼 건별로 확인이 필요한 상품은 이 표로 요청과 결과를 주고받습니다.</p>
-      <div class="block">
-        <h3>댓글 여론 요청 표 <span>Report</span></h3>
+        <h3 class="g-h3">요청·보고 양식</h3>
+        <details class="fb-d" id="report"><summary>댓글 여론 요청 표</summary><div class="g-in">
         <p class="desc">빨간 테두리 = 클라이언트 작성(요청). 파란 테두리 = 강한사람들 작성(작업 여부).</p>
         <p class="scroll-hint">→ 옆으로 밀면 나머지 열이 보입니다</p>
         <div class="scroll-x">
@@ -1079,43 +758,116 @@ body{padding-bottom:74px}
           <div class="mini"><b>진행 건수</b><p>이번 달에 요청한 총 건수와 잔여 건수를 함께 적습니다.</p></div>
           <div class="mini"><b>현재 지출 광고비</b><p>광고비를 함께 쓰는 경우 참고용으로 적습니다. 댓글 단가와는 별개입니다.</p></div>
         </div>
+        </div></details>
       </div>
-    </section>
 
-    <section class="sec" id="press" data-for="press">
-      <p class="kicker"><b>07</b>Press <i></i></p>
-      <h2>언론 PR 가이드</h2>
-      <p class="sec-lede">기사에 넣을 사실(수치·일정·수상·계약)을 주시면 됩니다.</p>
-      <div class="fb-bar"><a class="fb-btn p" href="#write" data-pick="press">이 상품 작성하기 ↑</a></div>
-      <div class="block">
-        <h3>추가금 안내 <span>VAT 별도</span></h3>
-        <ul class="fields">
-          <li><b>원고 작성 요청 +20,000원/건</b><span>기사 원고까지 맡길 때 붙습니다. 원고를 직접 주시면 단가표 금액 그대로입니다.</span></li>
-        </ul>
+      <div data-for="cafe-sns" id="cafe-sns">
+        <h3 class="g-h3">풀버전 예시</h3>
+        <details class="fb-d"><summary>SNS 확산형 풀버전</summary><div class="ex"><div class="ex-b">제품명 : ○○ 선크림
+업종·키워드 : 뷰티 / 선케어 / 지성 피부
+주 타겟 : 20~30대 지성 피부
+핵심 포인트 : 무기자차, 마무리감 (자사몰 표기 기준)
+소구점·컨셉 : 효과보다 '고르는 기준'을 앞세움
+링크 : https://…
+어투 설정 : ~요체, 부드러운 공감형
+스토리텔링 방향 : 문제 해결 중심
+타깃 페르소나 : 20대 직장인 여성, 오후 번들거림이 고민
+
+[구성]
+① 카드뉴스 1세트
+리스트형 큐레이션 카드뉴스 안에 우리 제품 1개를 넣습니다. 예) '지금 사야 하는 선케어 7종'
+② 인스타 파워페이지
+같은 세트를 고른 지면에 올립니다. 페이지 금액은 따로 더해집니다.
+③ 네이버 카페 정보공유형
+같은 세트를 정리 글로 붙여 검색에 남깁니다.
+
+[표시]
+인스타와 카페 두 곳 모두 광고 표시를 함께 넣습니다.
+
+[참고·주의]
+의학적 효능 표현 금지, '100%' 같은 과장 금지</div></div></details>
+        <details class="fb-d"><summary>2단계 시차 전환형 (간단)</summary>        <div class="ex">
+          <div class="ex-h">2단계 시차 전환형 <em>Sample</em></div>
+          <div class="ex-b">파우더룸·여우야·맘이베베 같은 고등급 카페에 일상 질문 글을 올려요.
+댓글과 공감이 쌓이면 1~2주(7~14일) 뒤 추천형 원고로 고칩니다.
+카페 랭킹이 높아서 네이버 검색 상단 노출을 노려요.
+
+첫날 · 일상 질문 글
+제목: 지성인데 오후만 되면 선크림 밀리는 분 계세요?
+본문: 점심쯤이면 번들거리고 화장이 다 밀려요. 다들 뭘 보고 고르세요?
+
+7~14일 뒤 · 추천 글로 수정
+제목: 지성 선크림 추천, 안 밀리는 걸 고르는 기준 3가지
+본문: 번들거림이 고민이면 마무리감, 덧바름, 눈시림부터 보세요. 이 기준으로는 ○○ 선크림이 맞는 편이에요. (광고 · ○○ 제공)
+
+순위와 게시 유지는 카페 규칙과 상황에 따라 달라집니다. 써 본 후기는 실제로 쓴 내용이 있을 때만 적습니다.</div>
+        </div></details>
+        <details class="fb-d"><summary>SNS 확산형 (간단 · 인사이트 캡처 링크)</summary>        <div class="ex">
+          <div class="ex-h">SNS 확산형 <em>Sample</em></div>
+          <div class="ex-b">제품명 : ○○ 선크림
+주 타겟 : 20~30대 지성 피부
+
+저장·공유가 붙는 리스트형 카드뉴스 안에 우리 제품 1개를 넣습니다.
+
+① 카드뉴스 1세트
+"올리브영에서 지금 사야 하는 10종" 또는 "다이소 인기 화장품 5종". 목록 중 1개가 우리 제품입니다.
+
+② 인스타 파워페이지
+같은 세트를 고른 지면에 올립니다. 페이지 금액은 따로 더해집니다.
+
+③ 네이버 카페 정보공유형
+같은 세트를 정리 글에 붙여 검색에 남깁니다.
+
+인스타와 카페 두 곳 모두 광고 표시를 함께 넣습니다.
+
+<a href="assets/img/insights/insight-02.png" target="_blank" rel="noopener">세일 정리 카드뉴스 · 조회 13.2만 · 공유 4천 ↗</a>
+<a href="assets/img/insights/insight-04.png" target="_blank" rel="noopener">뷰티 총정리 카드뉴스 · 조회 4.5만 · 저장 691 ↗</a></div>
+        </div></details>
       </div>
-      <div class="block">
-        <h3>필수 기재 항목 <span>Required</span></h3>
-        <ul class="fields">
-          <li><b>의뢰 업체명<i>필수</i></b><span>정식 상호</span></li>
-          <li><b>송출 희망일<i>필수</i></b><span>원하는 날짜와 시간대</span></li>
-          <li><b>노출 키워드<i>필수</i></b><span>제목 1개, 본문 2개 이내</span></li>
-          <li><b>기사 컨셉<i>필수</i></b><span>신제품 출시, 수상, 계약 등 무엇을 알릴지</span></li>
-          <li><b>기사 팩트<i>필수</i></b><span>수치·일정·수상·계약처럼 확인되는 사실</span></li>
-          <li><b>홈페이지·링크 자료</b><span>회사·제품 소개 링크</span></li>
-          <li><b>희망 매체</b><span>위 매체 리스트에서 골라 담으면 됩니다</span></li>
-        </ul>
+
+      <div data-for="thread" id="thread">
+        <h3 class="g-h3">풀버전 예시</h3>
+        <details class="fb-d"><summary>스레드 유형별 글 예시</summary><div class="ex"><div class="ex-b">[질문형]
+다음 주 출장 3박인데 호텔 가운 까끌까끌한 거 진짜 싫음ㅠ
+캐리어에 넣어도 부피 안 큰 잠옷 뭐 입어?
+
+[후기형] 실제로 써 본 내용이 있을 때만
+출장 가방에 잠옷 하나 따로 챙겼더니 호텔에서 훨씬 편하게 잠.
+접으면 작아서 자리도 안 차지함. (광고 · ○○ 제공)
+
+[정보형]
+출장 잠옷 고를 때 3가지만 보면 됨
+1. 접었을 때 부피  2. 구김  3. 세탁 후 마르는 시간
+
+[댓글 1건]
+“저는 ○○ 써요. 파우치에 들어가서 편해요”
+
+※ 대가를 받은 글에는 광고 표시를 넣습니다. 조회수·좋아요는 보장하지 않습니다.</div></div></details>
       </div>
-      <details class="block fb-simple">
-        <summary>간단 예시</summary>
-        <div class="ex"><div class="ex-h">작성 예시 · 신제품 출시 <em>Sample</em></div>
-          <div class="ex-b">의뢰 업체명 : (주)○○
-송출 희망일 : 12월 22일 오전
-노출 키워드 : ○○ 선크림 / 무기자차 / 지성 피부
-기사 컨셉 : 겨울에도 자외선 차단을 찾는 수요에 맞춘 신제품 출시
-기사 팩트 : 12월 15일 출시, 50ml, 자사몰 판매</div></div>
-      </details>
-      <div class="block">
-        <h3>풀버전 작성 예시 <span>Full Example</span></h3>
+
+      <div data-for="blog" id="blog">
+        <h3 class="g-h3">풀버전 예시</h3>
+        <details class="fb-d"><summary>블로그 배포 요청서 풀버전</summary><div class="ex"><div class="ex-b">브랜드·제품명 : ○○ 필라테스 당산점
+내부 블로그 등급별 건수 : 1등급 10건 · 2등급 5건 (총 15건)
+키워드 : 메인 당산 필라테스 / 서브 당산역 필라테스, 직장인 저녁반
+제품·업체 설명 : 당산역 도보 3분. 6:1 소그룹 수업, 평일 밤 10시까지 운영. 첫 방문자 체험 수업 가능.
+원고 작성 : 원고 대필 요청 (+10,000원/건)
+링크 : https://… (지도)
+
+[꼭 넣을 내용]
+위치, 수업 시간대, 예약 방법
+
+[꼭 뺄 내용]
+체중 감량 효과를 단정하는 표현
+
+[함께 보내 주세요]
+매장·수업 사진
+
+※ 기본은 공정위(대가) 안내 문구를 넣으며, 미표기 진행 시 건당 +20,000원이 추가됩니다.</div></div></details>
+      </div>
+
+      <div data-for="press" id="press">
+        <h3 class="g-h3">풀버전 예시</h3>
         <details class="fb-d"><summary>보도자료 요청서 풀버전</summary><div class="ex"><div class="ex-b">의뢰 업체명 : (주)○○
 송출 희망일 : 12월 22일 오전
 노출 키워드 : 제목 ○○ 선크림 / 본문 무기자차, 지성 피부
@@ -1131,59 +883,9 @@ body{padding-bottom:74px}
 효과를 단정하거나 근거 없는 최상급 표현은 싣지 않습니다.
 원고 작성을 맡기면 +20,000원/건입니다.</div></div></details>
       </div>
-      <p class="ref-go"><a class="fb-btn" href="./references.html?tab=press&client=1">실제 레퍼런스 보러 가기 →</a></p>
-    </section>
 
-    <!-- 08 -->
-    <section class="sec" id="hotdeal" data-for="hotdeal">
-      <p class="kicker"><b>08</b>Hotdeal <i></i></p>
-      <h2>핫딜 가이드라인 작성 예시</h2>
-      <p class="sec-lede">필수 3칸(상품 링크·메인 상품·최종가)만 채우면 접수할 수 있습니다. 나머지는 선택입니다.</p>
-
-      <div class="fb-bar"><a class="fb-btn p" href="#write" data-pick="hotdeal">이 상품 작성하기 ↑</a></div>
-      <div class="block">
-        <h3>기재 항목 <span>Required</span></h3>
-        <ul class="fields">
-          <li><b>상품 링크<i>필수</i></b><span>판매 페이지 URL</span></li>
-          <li><b>메인 상품<i>필수</i></b><span>핫딜로 보여줄 상품명</span></li>
-          <li><b>최종가<i>필수</i></b><span>실제 결제 금액</span></li>
-          <li><b>희망 매체</b><span>맘스홀릭, 에펨코리아, 맘이베베, 뽐뿌 등</span></li>
-          <li><b>희망 일시</b><span>날짜와 시간대</span></li>
-          <li><b>배송비·쿠폰 적용 방법</b><span>최종가가 되는 조건</span></li>
-          <li><b>게시 경험 여부</b><span>해당 매체에 올려 본 적이 있는지</span></li>
-        </ul>
-      </div>
-      <div class="block">
-        <h3>추가금 안내 <span>VAT 별도</span></h3>
-        <ul class="fields">
-          <li><b>주말·야간 발행 +10,000원/건</b><span>토·일 또는 18:00 이후에 올리는 발행입니다. 평일 낮 발행은 추가금이 없습니다.</span></li>
-        </ul>
-      </div>
-      <details class="block fb-simple">
-        <summary>간단 예시 · 기존 양식 그대로 보기</summary>
-        <h3>실제 작성 예시 <span>Samples</span></h3>
-        <div class="ex">
-          <div class="ex-h">예시 1 · 맘스홀릭 <em>Sample</em></div>
-          <div class="ex-b">상품 링크 : https://…
-메인 상품 : 유자
-최종가 : 16,000원
-희망 매체 : 맘스홀릭
-희망 일시 : 5/31 17시 30분
-게시 경험 여부 : 없음</div>
-        </div>
-        <div class="ex">
-          <div class="ex-h">예시 2 · 에펨코리아 <em>Sample</em></div>
-          <div class="ex-b">상품 링크 : https://…
-메인 상품 : 상품 링크와 동일
-최종가 : 480,000원
-희망 매체 : 에펨코리아
-희망 일시 : 5/26 월요일
-게시 경험 여부 : 있음</div>
-        </div>
-        <div class="note warn"><b>진행 조건</b> — 온라인 판매 페이지가 있고 네이버 쇼핑 최저가로 노출되어야 합니다. 커뮤니티는 동시 다업체 진행이 안 됩니다.</div>
-            </details>
-      <div class="block">
-        <h3>풀버전 작성 예시 <span>Full Example</span></h3>
+      <div data-for="hotdeal" id="hotdeal">
+        <h3 class="g-h3">풀버전 예시</h3>
         <details class="fb-d"><summary>핫딜 요청서 풀버전</summary><div class="ex"><div class="ex-b">상품 링크 : https://… (판매 페이지)
 메인 상품 : ○○ 국산 유자청 1kg
 최종가 : 16,000원 (실제 결제 금액)
@@ -1201,64 +903,21 @@ body{padding-bottom:74px}
 
 [함께 보내 주세요]
 상품 이미지, 쿠폰·할인 조건이 있다면 적용 방법</div></div></details>
-      </div>
-      <p class="ref-go"><a class="fb-btn" href="./references.html?tab=hotdeal&client=1">실제 레퍼런스 보러 가기 →</a></p>
-    </section>
-
-    <!-- 09 -->
-    <section class="sec" id="danggeun-guide" data-for="danggeun">
-      <p class="kicker"><b>09</b>Danggeun Guide <i></i></p>
-      <h2>당근마켓 가이드라인</h2>
-      <p class="sec-lede">'필수' 표시된 칸만 채우세요. 나머지는 비워 두셔도 됩니다.</p>
-
-      <div class="fb-bar"><a class="fb-btn p" href="#write" data-pick="danggeun">이 상품 작성하기 ↑</a></div>
-
-      <div class="block">
-        <h3>필수 기재 항목 <span>Required</span></h3>
-        <p class="desc">당근 동네생활에 올라가는 글입니다. 게시글 1건에 댓글 1개와 대댓글 1개가 붙고, 최소 5건부터 진행합니다.</p>
-        <ul class="fields">
-          <li><b>브랜드·제품(서비스)명<i>필수</i></b><span>브랜드 또는 업체명과 이번에 알릴 제품·서비스명을 함께 적어 주세요.</span></li>
-          <li><b>유형별 건수<i>필수</i></b><span>질문형 몇 건, 후기형 몇 건인지 따로 적어 주세요. 합계가 총 진행 건수입니다(최소 5건).</span></li>
-          <li><b>희망 동네 (시·구·동)<i>필수</i></b><span>시·구·동 단위로 적어 주세요. 대한민국이면 리스트에 없어도 진행됩니다.</span></li>
-          <li><b>참고 URL</b><span>자사 홈페이지·스마트스토어·지도 링크. 본문에 링크는 기본적으로 넣지 않습니다.</span></li>
-          <li><b>강조 키워드·소구점<i>필수</i></b><span>동네 주민이 반응할 만한 점(가까움, 당일 배송, 방문 혜택 등)을 적어 주세요.</span></li>
-          <li><b>브랜드·상품 설명<i>필수</i></b><span>차별점, 이벤트·할인 내용까지 적어 주시면 원고에 그대로 반영됩니다.</span></li>
-          <li><b>원고 예시·어투</b><span>원하는 방향이 있으면 작성해 주세요. 어투를 정해 주시면 수정이 줄어듭니다.</span></li>
-        </ul>
-        <div class="note"><b>어투 예시</b> — “이웃끼리 묻고 답하는 동네 말투로 부탁드립니다. 예) 이사 와서 동네 빵집 찾는 중인데 추천해 주실 분 계세요~”</div>
+        <details class="fb-d"><summary>간단 예시 2 · 에펨코리아</summary>        <div class="ex">
+          <div class="ex-h">예시 2 · 에펨코리아 <em>Sample</em></div>
+          <div class="ex-b">상품 링크 : https://…
+메인 상품 : 상품 링크와 동일
+최종가 : 480,000원
+희망 매체 : 에펨코리아
+희망 일시 : 5/26 월요일
+게시 경험 여부 : 있음</div>
+        </div></details>
+        <div class="note warn"><b>진행 조건</b> — 온라인 판매 페이지가 있고 네이버 쇼핑 최저가로 노출되어야 합니다. 커뮤니티는 동시 다업체 진행이 안 됩니다.</div>
       </div>
 
-      <div class="block">
-        <h3>추가금 안내 <span>VAT 별도</span></h3>
-        <ul class="fields">
-          <li><b>주말·야간 발행 +10,000원/건</b><span>토·일 또는 18:00 이후에 올리는 발행입니다. 평일 낮 발행은 추가금이 없습니다.</span></li>
-          <li><b>고위험 업종</b><span>병의원·코인·주식·금융·보험·법률·창업·부업은 진행 가능 여부와 단가를 상담 때 먼저 알려 드립니다.</span></li>
-        </ul>
-      </div>
-      <details class="block fb-simple">
-        <summary>간단 예시 · 기존 양식 그대로 보기</summary>
-        <h3>이렇게 채우시면 됩니다 <span>Example</span></h3>
-        <div class="ex">
-          <div class="ex-h">작성 예시 · 동네 베이커리 <em>Sample</em></div>
-          <div class="ex-b">브랜드·제품(서비스)명 : ○○베이커리 우리밀 소금빵
-유형별 건수 : 질문형 3건 · 후기형 2건 (총 5건)
-희망 동네 : 서울 마포구 합정동·망원동
-참고 URL : https://… (지도 링크)
-강조 키워드·소구점 : 우리밀 / 당일 구움 / 도보 5분 / 오전 한정 수량
-브랜드·상품 설명 : 매일 아침 구워 오전에 소진되는 소금빵. 첫 방문 시 음료 1,000원 할인.</div>
-        </div>
-        <div class="ex">
-          <div class="ex-h">후기형 원고 방향 <em>Direction</em></div>
-          <div class="ex-b">· 도입 : 동네에서 겪은 불편(가까운 곳에 마땅한 곳이 없음)에서 시작
-· 전개 : 알게 된 계기와 직접 가 본 경험
-· 마무리 : 좋았던 점 2가지 + 이웃에게 권하는 한마디
-· 댓글 : 이웃이 물을 만한 질문(위치·시간 등)과 작성자 답변</div>
-        </div>
-      </details>
-
-      <div class="block">
-        <h3>풀버전 작성 예시 <span>Full Example</span></h3>
-        <p class="desc">상호·제품명은 ○○로 처리했어요. 펼쳐서 필요한 부분만 가져다 쓰세요.</p>
+      <div data-for="danggeun" id="danggeun-guide">
+        <h3 class="g-h3">풀버전 예시</h3>
+        <p class="g-lede">상호·제품명은 ○○로 가렸습니다. 펼쳐서 필요한 부분만 가져다 씁니다.</p>
         <details class="fb-d"><summary>질문형 · 동네 식당</summary><div class="ex"><div class="ex-b">브랜드·제품(서비스)명 : ○○ 수제 돈가스
 업종 / 목적 : 외식 / 방문 유입
 유형별 건수 : 질문형 5건
@@ -1314,75 +973,46 @@ body{padding-bottom:74px}
 · 대댓글(작성자) : "저희 아이는 평일 오후 4시 반 수업이에요. 시간표는 상담 때 받았어요"
 
 ※ 효과 단정·전후 비교 표현은 쓰지 않습니다.</div></div></details>
-      </div>
-      <div class="note">게시 24시간 안에 삭제된 건은 기존 원고로 1회 무상 재발행합니다.</div>
-      <div class="block">
-        <h3>오프라인 매장형 <span>Offline Store</span></h3>
-        <p class="desc">매장 방문을 알리는 글이라면 아래를 함께 적어 주세요. 카페 바이럴과 같은 양식입니다.</p>
-        <ul class="fields">
-          <li><b>매장 기본정보</b><span>영업시간 00:00~00:00 / 예약 방식(네이버 예약 등) / 주소 / 위치 기준점("○○ 옆, △△ 맞은편")</span></li>
-          <li><b>취급 품목·실적</b><span>취급 00개, 최근 00명 판매처럼 확인되는 수치만 적어 주세요.</span></li>
-          <li><b>구매 혜택</b><span>세트 구매 시 증정, 이월 상품 할인 등. 재고 조건을 함께 적어 주세요.</span></li>
-          <li><b>제품별 특장점</b><span>① 소재·기능 ② 근거(제조 이력·인증) ③ 고객이 느낀 변화, 3단으로 적어 주세요.</span></li>
-          <li><b>함께 적을 것</b><span>주력 키워드 · 주 타겟층 · 운영 중인 타 채널(인스타·유튜브) · 발행 희망일</span></li>
-        </ul>
-      </div>
-      <p class="ref-go"><a class="fb-btn" href="./references.html?tab=danggeun&client=1">실제 레퍼런스 보러 가기 →</a></p>
-    </section>
+        <details class="fb-d"><summary>오프라인 매장형 (당근 공용)</summary><div class="ex"><div class="ex-b">브랜드·제품명 : ○○ 매장
+업종 / 목적 : 오프라인 매장 / 방문 유도
 
-    <section class="sec" id="danggeun" data-for="danggeun">
-      <p class="kicker"><b>10</b>Danggeun Area <i></i></p>
-      <h2>당근 가능지역</h2>
-      <p class="sec-lede">대한민국이면 리스트에 없어도 진행됩니다. 표는 인구수 순이에요.</p>
-      <div class="block">
-        <h3>지역 목록 <span id="dgCount">173개</span></h3>
-        <div class="w-f"><input type="text" id="dgQ" inputmode="search" placeholder="지역명 검색 (예: 당산, 분당)" aria-label="당근 가능지역 검색" autocomplete="off"></div>
-        <div class="scroll-x dg-box" id="dgBox">
-          <table class="tbl" id="dgTable">
-            <thead><tr><th>지역명</th><th class="num">인구수</th></tr></thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <p class="m-more" id="dgNone" aria-live="polite" hidden>검색 결과가 없습니다. 목록에 없어도 진행되니 동네 이름을 적어 주세요.</p>
-        <button type="button" class="fb-btn dg-tg" id="dgTg" aria-expanded="false" aria-controls="dgTable"></button>
-        <div class="note">인구수는 원본 자료 기준입니다. 목록에 없는 동네는 상담 때 바로 확인합니다.</div>
+[매장 기본정보]
+영업시간 00:00~00:00 / 예약 방식 : 네이버 예약 등 / 주소 : 00시 00구 00로 00 / 위치 기준점 : ○○ 옆, △△ 맞은편
+
+[취급 품목·실적]
+취급 00개, 최근 00명 판매 (확인되는 수치만)
+
+[구매 혜택]
+세트 구매 시 증정, 이월 상품 할인 등 (재고 조건을 함께 적기)
+
+[제품별 특장점]
+① 소재·기능
+② 근거 (제조 이력·인증)
+③ 고객이 느낀 변화
+
+[함께 적을 것]
+주력 키워드 · 주 타겟층 · 타 채널(인스타·유튜브) · 발행 희망일</div></div></details>
       </div>
     </section>
 
-
-    <section class="cta" aria-label="상담 안내">
-      <div>
-        <h2>빈칸이 있어도<br>보내 주세요.</h2>
-        <p>원고 샘플 1건은 무료예요.</p>
-      </div>
-      <div class="cta-act">
-        <a class="btn p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a>
-        <a class="btn g" href="#write">작성 칸으로 ↑</a>
-      </div>
+    <!-- ④ 레퍼런스 -->
+    <section class="sec" id="gRef">
+      <h2>레퍼런스</h2>
+      <p class="g-ref"><a class="fb-btn p" id="wRef" href="./references.html?tab=cafe">이 상품 레퍼런스 보러 가기 →</a></p>
     </section>
-
-    <footer class="foot">
-      <div class="foot-grid">
-        <div>
-          <b>(주)강한사람들</b>
-          <p>카페·핫딜·블로그·언론·스레드를 직접 집행하는 마케팅 실행사입니다.<br>
-          서울 영등포구 당산로 49길 22 현대리버사이드 2층 (당산역 도보 3분)</p>
-          <p>대표번호 <a href="tel:18009014">1800-9014</a> · <a href="mailto:wkdwltjs26@strongpeople.co.kr">wkdwltjs26@strongpeople.co.kr</a><br>
-          인스타·SNS <a href="mailto:qkrwl6309@strongpeople.co.kr">qkrwl6309@strongpeople.co.kr</a></p>
-        </div>
-        <div>
-          <h4>바로가기</h4>
-          <ul>
-            <li><a href="./products.html?client=1">전체상품 안내</a></li>
-            <li><a href="./references.html?client=1">대표 레퍼런스</a></li>
-            <li><a href="./references.html?tab=press&client=1">블로그·언론 레퍼런스</a></li>
-            <li><a href="./cafe.html?client=1">카페 총정리</a></li>
-          </ul>
-        </div>
-      </div>
-      <p style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line-2);font-size:11px">※ 본 자료는 (주)강한사람들의 업무 협의 과정에서 제공되는 공식 자산입니다. 무단 배포 및 2차 공유 시 법적 책임이 발생할 수 있습니다. 모든 표기 단가는 VAT 별도입니다.</p>
-    </footer>
   </div>
+
+  <footer class="foot">
+    <div class="foot-grid">
+      <div>
+        <b>(주)강한사람들</b>
+        <p>서울 영등포구 당산로 49길 22 현대리버사이드 2층 (당산역 도보 3분)</p>
+        <p>대표번호 <a href="tel:18009014">1800-9014</a> · <a href="mailto:wkdwltjs26@strongpeople.co.kr">wkdwltjs26@strongpeople.co.kr</a><br>
+        인스타·SNS <a href="mailto:qkrwl6309@strongpeople.co.kr">qkrwl6309@strongpeople.co.kr</a></p>
+      </div>
+    </div>
+    <p style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line-2);font-size:11px">※ 본 자료는 (주)강한사람들의 업무 협의 과정에서 제공되는 공식 자산입니다. 무단 배포 및 2차 공유 시 법적 책임이 발생할 수 있습니다. 모든 표기 단가는 VAT 별도입니다.</p>
+  </footer>
 </div>
 
 <div class="gbar" role="region" aria-label="작성 진행">
@@ -1397,6 +1027,7 @@ body{padding-bottom:74px}
 const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 732464], ["송파구 잠실본동", 653922], ["인천광역시 서구 경서동", 627113], ["평택시 서정동", 592120], ["강서구 염창동", 562067], ["강남구", 553555], ["안양시", 546534], ["김해시 동상동", 533236], ["달서구", 525741], ["시흥시", 518817], ["파주시 금촌동", 502453], ["노원구 월계동", 497097], ["부평구", 495768], ["덕양구", 494844], ["남동구", 490973], ["김포시 북변동", 485689], ["관악구", 481834], ["분당구", 472385], ["은평구", 466061], ["대전광역시 서구 변동", 464764], ["의정부시 의정부동", 463077], ["강동구 천호동", 460515], ["기흥구", 437677], ["양천구", 435278], ["성북구 성북동", 424853], ["포항시북구 대흥동", 421073], ["대구광역시북구 칠성동1가", 417347], ["수성구 범어동", 409114], ["서초구", 407996], ["미추홀구 숭의동", 407117], ["구미시 원평동", 405333], ["천안시 서북구 와촌동", 397367], ["광산구 송정동", 395937], ["원미구 원미동", 393169], ["연수구 옥련동", 392959], ["경기도 광주시 경안동", 392067], ["구로구", 391671], ["세종시", 387193], ["중랑구 면목동", 382322], ["해운대구 반송동", 378753], ["동작구 노량진동", 378283], ["수지구 풍덕천동", 377438], ["영등포구 영등포동", 374968], ["대전광역시유성구 원내동", 367500], ["권선구 세류동", 365904], ["마포구 아현동", 363615], ["영통구 매탄동", 363063], ["원주시 중앙동", 361459], ["부산진구 양정동", 360881], ["양산시 다방동", 355413], ["아산시 온천동", 348532], ["대구광역시동구", 342161], ["동대문구", 341620], ["진주시", 340053], ["광진구", 335200], ["상록구", 332718], ["하남시", 329482], ["완산구 중앙동1가", 326221], ["동안구 비산동", 316715], ["덕진구 진북동", 315207], ["도봉구 쌍문동", 306542], ["울산광역시남구 무거동", 306068], ["서대문구 충정로2가", 305909], ["사하구 괴정동", 296253], ["단원구 고잔동", 294779], ["일산동구 식사동", 291427], ["강북구 미아동", 287040], ["춘천시 봉의동", 286262], ["일산서구", 286203], ["광명시", 279514], ["계양구", 279261], ["순천시", 277646], ["성동구", 276952], ["청주시 흥덕구", 274899], ["양주시", 272378], ["부산광역시 북구", 272315], ["장안구", 271316], ["여수시", 271098], ["부산광역시동래구", 269350], ["익산시", 268940], ["포항 북구", 266581], ["경산시", 265738], ["처인구", 262954], ["달성군", 261317], ["군포시", 260169], ["군산시", 259354], ["동남구", 259111], ["부산광역시남구", 255107], ["경주시", 246708], ["성산구", 244115], ["수정구", 237291], ["거제시", 233531], ["오산시", 231937], ["만안구", 229819], ["소사구", 229610], ["금천구", 227268], ["포항시남구", 226082], ["대전광역시중구", 222690], ["이천시", 221502], ["울산광역시울주군", 219001], ["울산광역시북구", 217047], ["대전광역시동구", 217024], ["금정구", 214168], ["목포시", 213659], ["의창구", 212543], ["용산구", 211247], ["연제구", 210999], ["중원구", 210179], ["남구", 209448], ["강릉시", 208939], ["울산광역시중구", 208249], ["충주시", 207668], ["사상구", 202062], ["청주시 상당구", 200645], ["팔달구", 196573], ["진해구", 190473], ["청주시 청원구", 190438], ["안성시", 190209], ["구리시", 186585], ["청주시 서원구", 185733], ["마산회원구", 180552], ["마산합포구", 178910], ["기장군", 177912], ["서산시", 175750], ["수영구", 173944], ["당진시", 170289], ["대전광역시 대덕구", 169558], ["대구광역시서구", 164734], ["인천광역시중구", 161569], ["의왕시", 157693], ["오정구", 154768], ["광양시", 152818], ["안동시", 152657], ["울산광역시동구", 151796], ["포천시", 142797], ["강서구", 141783], ["종로구", 139471], ["대구광역시남구", 138480], ["김천시", 136923], ["제천시", 129541], ["양평군", 125609], ["중구", 121419], ["통영시", 119963], ["나주시", 117288], ["여주시", 114275], ["논산시", 110051], ["칠곡군", 109904], ["사천시", 108978], ["동구", 107021], ["영도구", 106233], ["부산광역시 서구", 103694], ["정읍시", 103477], ["밀양시", 101806], ["공주시", 101772], ["영천시", 100206], ["영주시", 99966], ["완주군", 98584], ["홍성군", 97946], ["보령시", 95260], ["상주시", 93441], ["음성군", 90876], ["대구광역시중구", 90242], ["무안군", 90130], ["동해시", 88377], ["동두천시", 88255], ["부산광역시 동구", 87460], ["진천군", 85958], ["속초시", 81806], ["과천시", 81743], ["김제시", 81325], ["예산군", 78177], ["남원시", 76479]];
 (function(){
   const tb = document.querySelector('#dgTable tbody');
+  if (!tb) return;
   const frag = document.createDocumentFragment();
   DANGGEUN.forEach(([name, pop]) => {
     const tr = document.createElement('tr');
@@ -1427,25 +1058,6 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   paint();
 })();
 
-/* 목차 스크롤 상태 */
-(function(){
-  const ids = Array.from(document.querySelectorAll('.sec')).map(s => s.id);
-  const toc = Array.from(document.querySelectorAll('.toc a, .mobtoc a'));
-  function setOn(id){
-    toc.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
-    const on = document.querySelector('.mobtoc a.on');
-    if (on && on.parentElement){
-      const box = on.parentElement;
-      const left = on.offsetLeft - box.clientWidth / 2 + on.offsetWidth / 2;
-      if (Math.abs(box.scrollLeft - left) > 40) box.scrollTo({left: Math.max(0, left), behavior: 'smooth'});
-    }
-  }
-  const io = new IntersectionObserver(es => {
-    es.forEach(e => { if (e.isIntersecting) setOn(e.target.id); });
-  }, {rootMargin: '-40% 0px -54% 0px', threshold: 0});
-  ids.forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
-})();
-
 /* 고객용 링크(?client=1) 전파 */
 (function(){
   const PAGE = /^(?:\.\/)?(?:index|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4])\.html$/;
@@ -1473,51 +1085,53 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
   var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
   var won=function(n){return n.toLocaleString('ko-KR')+'원';};
+  var ITEM=document.documentElement.getAttribute('data-item')||'all';
+  var CLIENT=new URLSearchParams(location.search).get('client')==='1';
 
-  /* t: text | area | radio | nums. 필수 5개씩 */
+  /* t: text | area | radio | nums | check. 필수 5개씩 */
   var F={
     cafe:{label:'카페 바이럴',req:[
       {id:'name',l:'브랜드·제품명',t:'text',ph:'예) 청담 선케어 · 순한 무기자차 선크림'},
       {id:'grade',l:'카페 바이럴 등급',t:'radio',o:['디럭스','프리미엄','로얄'],hint:'디럭스 = 댓글 1 + 대댓글 1 · 프리미엄 = 댓글 2 + 대댓글 2 · 로얄 = 댓글 5 + 대댓글 5'},
-      {id:'cnt',l:'유형별 건수',t:'nums',o:[['q','질문형'],['r','후기형'],['i','정보형']],hint:'숫자만 적어 주세요. 최소 10건부터 진행합니다.'},
+      {id:'cnt',l:'유형별 건수',t:'nums',o:[['q','질문형'],['r','후기형'],['i','정보형']],hint:'숫자만 적습니다. 최소 10건부터 진행합니다. 예) 질문형 5 · 후기형 3 · 정보형 2'},
       {id:'kw',l:'강조 키워드·소구점',t:'text',ph:'예) 지성 피부 / 덜 번들거림 / 눈 시림 적음'},
-      {id:'desc',l:'브랜드·상품 설명',t:'area',ph:'차별점, 이벤트 내용 (가격·할인율은 원고에 넣길 원할 때만)'}],
-     opt:[{id:'url',l:'참고 URL',t:'text'},{id:'cafes',l:'희망 카페 (카페명 + URL)',t:'area'},{id:'tone',l:'원고 예시·어투',t:'area',ph:'예) 30대 직장인 말투, ~요체'},
+      {id:'desc',l:'브랜드·상품 설명',t:'area',ph:'예) 무기자차인데 백탁이 옅음. 차별점·이벤트 (가격·할인율은 원고에 넣길 원할 때만)'}],
+     opt:[{id:'url',l:'참고 URL',t:'text',ph:'예) https://… (자사몰·스마트스토어)'},{id:'cafes',l:'희망 카페 (카페명 + URL)',t:'area',ph:'예) 파우더룸 (https://cafe.naver.com/…)  ※ 아래에서 cafe.html 선택 카페를 불러올 수 있습니다'},{id:'tone',l:'원고 예시·어투',t:'area',ph:'예) 30대 직장인 말투, ~요체'},
       {id:'ptarget',l:'주력 1순위 키워드 / 주 타겟층',t:'text',ph:'예) 등드름 세제 / 학생 자녀를 둔 40대 여성'},
       {id:'otherch',l:'현재 운영 중인 타 채널',t:'text',ph:'예) 인스타그램 @…, 유튜브 @…'},
       {id:'sched',l:'발행 희망일·일정',t:'text',ph:'예) 12/25·27 카페별 1건, 평일 2건'}]},
     'cafe-sns':{label:'카페 SNS확장형',req:[
-      {id:'name',l:'제품명',t:'text'},{id:'kw',l:'업종·키워드',t:'text',ph:'예) 화장품 / 기초케어 / 저자극'},
-      {id:'target',l:'주 타겟',t:'text',ph:'예) 20~30대 여성, 민감성'},{id:'point',l:'핵심 포인트',t:'area'},{id:'url',l:'제품 링크',t:'text'}],
-     opt:[{id:'cafes',l:'희망 카페 (카페명 + URL)',t:'area'},{id:'goal',l:'목적 (여러 개 선택)',t:'check',o:['인지도·브랜딩','구매 전환·유입','신뢰·후기 확보','이벤트·프로모션']},{id:'concept',l:'소구점·컨셉',t:'text'},{id:'tone',l:'어투 설정',t:'text'},{id:'caution',l:'참고·주의사항 (쓰면 안 되는 표현)',t:'area'}]},
+      {id:'name',l:'제품명',t:'text',ph:'예) ○○ 선크림'},{id:'kw',l:'업종·키워드',t:'text',ph:'예) 화장품 / 기초케어 / 저자극'},
+      {id:'target',l:'주 타겟',t:'text',ph:'예) 20~30대 여성, 민감성'},{id:'point',l:'핵심 포인트',t:'area',ph:'예) 무기자차, 산뜻한 마무리 (자사몰 표기 기준)'},{id:'url',l:'제품 링크',t:'text',ph:'예) https://…'}],
+     opt:[{id:'cafes',l:'희망 카페 (카페명 + URL)',t:'area',ph:'예) 파우더룸 (https://cafe.naver.com/…)  ※ 아래에서 cafe.html 선택 카페를 불러올 수 있습니다'},{id:'goal',l:'목적 (여러 개 선택)',t:'check',o:['인지도·브랜딩','구매 전환·유입','신뢰·후기 확보','이벤트·프로모션'],hint:'해당하는 것을 모두 누릅니다.'},{id:'concept',l:'소구점·컨셉',t:'text',ph:'예) 효과보다 고르는 기준을 앞세움'},{id:'tone',l:'어투 설정',t:'text',ph:'예) ~요체, 부드러운 공감형'},{id:'caution',l:'참고·주의사항 (쓰면 안 되는 표현)',t:'area',ph:'예) 의학적 효능 표현·"100%" 금지'}]},
     thread:{label:'스레드',req:[
-      {id:'name',l:'브랜드·제품명',t:'text'},
-      {id:'cnt',l:'유형별 건수',t:'nums',o:[['q','질문형'],['r','후기형'],['i','정보형']],hint:'후기형은 실제 사용 내용이 있을 때 진행합니다.'},
-      {id:'writer',l:'원고 방식',t:'radio',o:['원고 직접 제공 (20,000원/건)','원고 작성 포함 (23,000원/건)']},
-      {id:'kw',l:'강조 키워드·소구점',t:'text'},{id:'desc',l:'브랜드·상품 설명',t:'area'}],
-     opt:[{id:'goal',l:'목적 (여러 개 선택)',t:'check',o:['인지도·브랜딩','구매 전환·유입','신뢰·후기 확보','이벤트·프로모션']},{id:'url',l:'참고 URL',t:'text'},{id:'tone',l:'원고 예시·어투',t:'area'}]},
+      {id:'name',l:'브랜드·제품명',t:'text',ph:'예) ○○ 리커버리 잠옷'},
+      {id:'cnt',l:'유형별 건수',t:'nums',o:[['q','질문형'],['r','후기형'],['i','정보형']],hint:'후기형은 실제 사용 내용이 있을 때 진행합니다. 예) 질문형 2 · 후기형 2 · 정보형 1'},
+      {id:'writer',l:'원고 방식',t:'radio',o:['원고 직접 제공 (20,000원/건)','원고 작성 포함 (23,000원/건)'],hint:'직접 제공은 발행 3일 전까지 원고를 보냅니다.'},
+      {id:'kw',l:'강조 키워드·소구점',t:'text',ph:'예) 편한 착용감 / 출장용 / 가벼운 부피'},{id:'desc',l:'브랜드·상품 설명',t:'area',ph:'예) 접으면 파우치에 들어가는 상하의 세트'}],
+     opt:[{id:'goal',l:'목적 (여러 개 선택)',t:'check',o:['인지도·브랜딩','구매 전환·유입','신뢰·후기 확보','이벤트·프로모션'],hint:'해당하는 것을 모두 누릅니다.'},{id:'url',l:'참고 URL',t:'text',ph:'예) https://… (제품 페이지)'},{id:'tone',l:'원고 예시·어투',t:'area',ph:'예) 친구에게 말하듯 짧게, ~음체'}]},
     blog:{label:'블로그 배포',req:[
-      {id:'name',l:'브랜드·제품명',t:'text'},
-      {id:'grade',l:'내부 블로그 등급별 건수',t:'nums',o:[['g1','1등급 (포스팅 개수 30~50개) · 15,000원','1등급(30~50)'],['g2','2등급 (포스팅 개수 50~80개) · 25,000원','2등급(50~80)'],['g3','3등급 (포스팅 개수 80~100개) · 35,000원','3등급(80~100)'],['g4','최블 · 60,000원','최블']],hint:'등급별 건수를 숫자로 적어 주세요. 최블은 최상위 블로그입니다.'},
-      {id:'kw',l:'키워드',t:'text',ph:'메인 1개 + 서브·지역명'},
-      {id:'desc',l:'제품·업체 설명',t:'area'},
-      {id:'writer',l:'원고 작성',t:'radio',o:['원고 전달 (직접 작성)','원고 대필 요청 (+10,000원/건)']}],
-     opt:[{id:'url',l:'링크 (제품·지도)',t:'text'},{id:'must',l:'꼭 넣을 내용',t:'area'},{id:'not',l:'꼭 뺄 내용',t:'area'}]},
+      {id:'name',l:'브랜드·제품명',t:'text',ph:'예) ○○ 필라테스 당산점'},
+      {id:'grade',l:'내부 블로그 등급별 건수',t:'nums',o:[['g1','1등급 (포스팅 개수 30~50개) · 15,000원','1등급(30~50)'],['g2','2등급 (포스팅 개수 50~80개) · 25,000원','2등급(50~80)'],['g3','3등급 (포스팅 개수 80~100개) · 35,000원','3등급(80~100)'],['g4','최블 · 60,000원','최블']],hint:'등급별 건수를 숫자로 적습니다. 최블은 최상위 블로그입니다. 예) 1등급 10 · 2등급 5'},
+      {id:'kw',l:'키워드',t:'text',ph:'메인 1개 + 서브·지역명. 예) 당산 필라테스 / 직장인 저녁반'},
+      {id:'desc',l:'제품·업체 설명',t:'area',ph:'예) 당산역 도보 3분, 6:1 소그룹, 첫 체험 가능'},
+      {id:'writer',l:'원고 작성',t:'radio',o:['원고 전달 (직접 작성)','원고 대필 요청 (+10,000원/건)'],hint:'기본은 공정위(대가) 안내 문구를 넣습니다.'}],
+     opt:[{id:'url',l:'링크 (제품·지도)',t:'text',ph:'예) https://… (지도 링크)'},{id:'must',l:'꼭 넣을 내용',t:'area',ph:'예) 위치, 수업 시간대, 예약 방법'},{id:'not',l:'꼭 뺄 내용',t:'area',ph:'예) 체중 감량 효과를 단정하는 표현'}]},
     press:{label:'언론 PR',req:[
-      {id:'name',l:'의뢰 업체명 (정식 상호)',t:'text'},{id:'date',l:'송출 희망일',t:'text',ph:'예) 12월 22일 오전'},
-      {id:'kw',l:'노출 키워드 (제목 1개, 본문 2개 이내)',t:'text'},{id:'concept',l:'기사 컨셉',t:'area'},{id:'fact',l:'기사 팩트 (수치·일정·수상·계약)',t:'area'}],
-     opt:[{id:'url',l:'홈페이지·링크 자료',t:'text'},{id:'media',l:'희망 매체',t:'text'}]},
+      {id:'name',l:'의뢰 업체명 (정식 상호)',t:'text',ph:'예) (주)○○'},{id:'date',l:'송출 희망일',t:'text',ph:'예) 12월 22일 오전'},
+      {id:'kw',l:'노출 키워드 (제목 1개, 본문 2개 이내)',t:'text',ph:'예) ○○ 선크림 / 무기자차 / 지성 피부'},{id:'concept',l:'기사 컨셉',t:'area',ph:'예) 겨울 자외선 차단 수요에 맞춘 신제품 출시'},{id:'fact',l:'기사 팩트 (수치·일정·수상·계약)',t:'area',ph:'예) 12월 15일 출시, 50ml, 자사몰 판매 (확인되는 사실만)'}],
+     opt:[{id:'url',l:'홈페이지·링크 자료',t:'text',ph:'예) https://…'},{id:'media',l:'희망 매체',t:'text',ph:'예) 추천 받기 / 매체명'}]},
     hotdeal:{label:'핫딜',req:[
-      {id:'url',l:'상품 링크',t:'text',ph:'판매 페이지 URL'},{id:'name',l:'메인 상품',t:'text'},{id:'price',l:'최종가 (실제 결제 금액)',t:'text'},
+      {id:'url',l:'상품 링크',t:'text',ph:'판매 페이지 URL'},{id:'name',l:'메인 상품',t:'text',ph:'예) ○○ 국산 유자청 1kg 2병'},{id:'price',l:'최종가 (실제 결제 금액)',t:'text',ph:'예) 16,000원 (쿠폰 2,000원 적용, 무료배송)'},
       ],
-     opt:[{id:'media',l:'희망 매체',t:'text',ph:'예) 맘스홀릭 / 뽐뿌 / 추천 받기'},{id:'when',l:'희망 일시',t:'text'},{id:'ship',l:'배송비·쿠폰 적용 방법',t:'text'},{id:'exp',l:'게시 경험 여부',t:'text'}]},
+     opt:[{id:'media',l:'희망 매체',t:'text',ph:'예) 맘스홀릭 / 뽐뿌 / 추천 받기'},{id:'when',l:'희망 일시',t:'text',ph:'예) 12월 22일 17시 30분'},{id:'ship',l:'배송비·쿠폰 적용 방법',t:'text',ph:'예) 장바구니 쿠폰 2,000원 적용 시 최종가'},{id:'exp',l:'게시 경험 여부',t:'text',ph:'예) 없음 / 맘스홀릭 1회'}]},
     danggeun:{label:'당근마켓',req:[
-      {id:'name',l:'브랜드·제품(서비스)명',t:'text'},{id:'town',l:'희망 동네 (시·구·동)',t:'text'},
-      {id:'cnt',l:'유형별 건수',t:'nums',o:[['q','질문형'],['r','후기형']],hint:'최소 5건'},
-      {id:'kw',l:'강조 키워드·소구점',t:'text'},{id:'desc',l:'브랜드·상품 설명',t:'area'}],
-     opt:[{id:'goal',l:'목적 (여러 개 선택)',t:'check',o:['인지도·브랜딩','구매 전환·유입','신뢰·후기 확보','이벤트·프로모션']},{id:'url',l:'참고 URL',t:'text'},{id:'tone',l:'원고 예시·어투',t:'area'}]}
+      {id:'name',l:'브랜드·제품(서비스)명',t:'text',ph:'예) ○○ 에어컨 청소'},{id:'town',l:'희망 동네 (시·구·동)',t:'text',ph:'예) 서울 영등포구 당산동, 양평동'},
+      {id:'cnt',l:'유형별 건수',t:'nums',o:[['q','질문형'],['r','후기형']],hint:'최소 5건. 예) 질문형 3 · 후기형 2'},
+      {id:'kw',l:'강조 키워드·소구점',t:'text',ph:'예) 벽걸이 1대 45,000원 / 주말 방문 가능'},{id:'desc',l:'브랜드·상품 설명',t:'area',ph:'예) 분해 세척 전후 사진 안내, 당일 예약 가능'}],
+     opt:[{id:'goal',l:'목적 (여러 개 선택)',t:'check',o:['인지도·브랜딩','구매 전환·유입','신뢰·후기 확보','이벤트·프로모션'],hint:'해당하는 것을 모두 누릅니다.'},{id:'url',l:'참고 URL',t:'text',ph:'예) https://… (지도 링크). 본문에는 링크를 넣지 않습니다'},{id:'tone',l:'원고 예시·어투',t:'area',ph:'예) 이웃끼리 묻고 답하는 동네 말투'}]}
   };
-  var REVIEW={id:'review',l:'실제 소비자 후기 붙여넣기 (선택)',t:'area',hint:'판매 페이지 주소가 막혀 있을 때 후기를 그대로 붙여 주세요. 작성자 이름·연락처는 지워 주세요.'};
+  var REVIEW={id:'review',l:'실제 소비자 후기 붙여넣기 (선택)',t:'area',hint:'판매 페이지 주소가 막혀 있을 때 후기를 그대로 붙입니다. 작성자 이름·연락처는 지웁니다.'};
   /* 추가금: 건수를 적으면 합계를 함께 출력한다 */
   var FEE={
     cafe:[['vip','VIP 카페',18000],['vvip','VVIP 카페',50000],['night','주말·야간 발행',10000]],
@@ -1526,7 +1140,14 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   };
   var RISK='고위험 업종 (병의원·코인·주식·금융·보험·법률·창업·부업)';
   var CLINIC='병의원입니다';
-  var FEEHELP={vip:'진입이 제한된 카페',vvip:'VIP보다 제한이 센 카페 · 사전 확인 필요',nodisclosure:'필수 안내 문구 없이 일반 후기형으로 진행할 때',night:'토·일 또는 18:00 이후 발행',script:'기사 원고까지 맡길 때'};
+  /* 추가금 토글 설명 (links: 실제 진행 카페 리스트) */
+  var FEEHELP={
+    vip:{t:'진입이 제한된 카페입니다. 카페 리스트의 VIP 탭에서 실제 진행 카페를 확인합니다.',a:[['VIP 카페 리스트 보기','cafe.html?tab=vip']]},
+    vvip:{t:'VIP보다 제한이 센 카페입니다. 진행 전 가능 여부를 확인합니다. VVIP 탭에서 실제 진행 카페를 볼 수 있습니다.',a:[['VVIP 카페 리스트 보기','cafe.html?tab=vvip']]},
+    nodisclosure:{t:'공정위 안내 문구 없이 일반 후기형으로 진행할 때만 붙습니다. 문구를 넣는 기본 진행은 추가금이 없습니다.'},
+    night:{t:'토·일 또는 18:00 이후에 올리는 발행입니다. 평일 낮 발행은 추가금이 없습니다.'},
+    script:{t:'기사 원고까지 맡길 때 붙습니다. 원고를 직접 주시면 단가표 금액 그대로입니다.'}
+  };
 
   var EX={
     cafe:'브랜드·제품명 : ○○ 순한 선크림 (무기자차 50ml)\n카페 바이럴 등급 : 프리미엄\n유형별 건수 : 질문형 5건 · 후기형 3건 · 정보형 2건 (합계 10건)\n강조 키워드·소구점 : 지성 피부 / 오후 번들거림 / 눈 시림 적음 / 덧발라도 안 밀림\n브랜드·상품 설명 : 무기자차인데 백탁이 옅은 편.\n희망 카페 : 파우더룸, 맘스홀릭 베이비 (URL 함께)\n원고 예시·어투 : 30대 직장인, ~요체. 점심 뒤 번들거림 고민으로 시작\n\n좋은 점 : 상황(점심 뒤)과 비교 기준(눈 시림·밀림)이 구체적으로 적혀 있습니다.',
@@ -1537,30 +1158,31 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     thread:'브랜드·제품명 : ○○ 리커버리 잠옷\n유형별 건수 : 질문형 2건 · 후기형 2건 · 정보형 1건\n원고 방식 : 작성 포함\n강조 키워드·소구점 : 편한 착용감, 출장용, 가벼운 부피',
     danggeun:'브랜드·제품(서비스)명 : ○○ 에어컨 청소\n희망 동네 (시·구·동) : 영등포구 당산동, 양평동\n유형별 건수 : 질문형 3건 · 후기형 2건\n강조 키워드·소구점 : 벽걸이 1대 45,000원, 주말 방문 가능\n브랜드·상품 설명 : 분해 세척 전후 사진 안내, 당일 예약 가능'
   };
+  /* 상품별 레퍼런스 탭 */
+  var REFTAB={cafe:'cafe','cafe-sns':'cafe',thread:'thread',blog:'blog',press:'press',hotdeal:'hotdeal',danggeun:'danggeun'};
 
+  /* 선택 화면: 상품 영역·하단 바를 DOM 에서 뺀다 */
+  if(!F[ITEM]){
+    $$('#gprod,.gbar').forEach(function(n){n.parentNode.removeChild(n);});
+    return;
+  }
+  /* 상품 화면: 고른 상품이 아닌 블록·선택 화면을 DOM 에서 뺀다 */
+  var pk=$('#gpick');if(pk)pk.parentNode.removeChild(pk);
+  $$('[data-for]').forEach(function(n){
+    if((' '+n.getAttribute('data-for')+' ').indexOf(' '+ITEM+' ')<0)n.parentNode.removeChild(n);
+  });
   var form=$('#wForm');
   if(!form)return;
-  var store={},type='cafe',cache={};
-  var cafeCfg={title:'카페 리스트',label:'희망 카페',field:'cafes',src:'./cafe_data.json',page:'cafe.html',ph:'카페명·업종 검색 (예: 맘, 부산, VIP)',
-    rows:function(d){return d.cafes.slice().sort(function(a,b){return (b[6]||0)-(a[6]||0);}).map(function(c){return {n:c[0],u:c[1],r:(d.c1s[c[2]]||'')+' · '+(c[9]==='O'&&!c[15]?'발행 가능':'별도 문의'),g:c[13]?'VVIP':(c[12]?'VIP':'')};});}};
-  var PK={cafe:cafeCfg,'cafe-sns':cafeCfg,
-    hotdeal:{title:'핫딜 채널 리스트',label:'희망 매체',field:'media',src:'./data.json',page:'index.html',ph:'채널명 검색 (예: 맘스홀릭, 뽐뿌)',
-      rows:function(d){return d.cafe_hotdeal.concat(d.comm_hotdeal).map(function(r){return {n:String(r[3]),r:r[2]?Number(r[2]).toLocaleString('ko-KR')+'원':'',g:''};});}},
-    press:{title:'언론 매체 리스트',label:'희망 매체',field:'media',src:'./press_data.json',page:'press.html',ph:'매체명·업종 검색',
-      rows:function(d){return d.rows.filter(function(r){return !/\(중단\)\s*$/.test(r[1]);}).map(function(r){return {n:r[1],r:d.cats[r[0]]+' · '+Number(r[2]).toLocaleString('ko-KR')+'원',g:''};});}}};
-  var ITEM=document.documentElement.getAttribute('data-item')||'all';
-  /* 단독 뷰에서 숨긴 섹션은 목차에서도 뺀다 */
-  $$('.toc a[href^="#"],.hero-chips a[href^="#"],.mobtoc a[href^="#"]').forEach(function(a){
-    var s=document.getElementById(a.getAttribute('href').slice(1));
-    if(s&&s.offsetParent===null&&getComputedStyle(s).display==='none')a.style.display='none';
-  });
-  if(F[ITEM])type=ITEM;
+  var type=ITEM,store={};
+  var h1=$('#gH1');if(h1)h1.textContent=F[type].label+' 가이드';
+  document.title=F[type].label+' 가이드 | (주)강한사람들';
 
   function val(id){return (store[type]&&store[type][id])||'';}
   function set(id,v){(store[type]=store[type]||{})[id]=v;}
   function num(id){var n=parseInt(val(id),10);return n>0?Math.min(n,99999):0;}
+  function cl(u){return './'+u+(CLIENT?(u.indexOf('?')>-1?'&':'?')+'client=1':'');}
 
-  function field(f,required){
+  function field(f){
     var h='<div class="w-f" data-f="'+f.id+'">';
     var fid='w_'+f.id;
     if(f.t==='check'){
@@ -1582,27 +1204,32 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     if(f.hint)h+='<small>'+esc(f.hint)+'</small>';
     return h+'</div>';
   }
+  function feeRow(x){
+    var k='fee_'+x[0],hp=FEEHELP[x[0]]||{t:''},pid='feep_'+x[0];
+    var links=(hp.a||[]).map(function(a){return '<a href="'+cl(a[1])+'" target="_blank" rel="noopener">'+esc(a[0])+' ↗</a>';}).join('');
+    return '<div class="fee-row"><div class="fee-top"><label><span>'+esc(x[1])+' +'+won(x[2])+'/건</span><input type="number" min="0" inputmode="numeric" data-k="'+k+'" value="'+esc(val(k))+'" placeholder="0건" aria-label="'+esc(x[1])+' 건수"></label>'
+      +'<button type="button" class="fee-tg" data-tg="'+pid+'" aria-expanded="false" aria-controls="'+pid+'">설명 보기</button></div>'
+      +'<div class="fee-p" id="'+pid+'" hidden>'+esc(hp.t)+(links?'<br>'+links:'')+'</div></div>';
+  }
   function render(){
     var d=F[type];
-    $('#wReq').innerHTML='<p class="w-h">필수 기재 항목 <i>'+d.req.length+'개</i></p>'+d.req.map(function(f){return field(f,true);}).join('');
+    $('#wReq').innerHTML='<p class="w-h">필수 기재 항목 <i>'+d.req.length+'개</i></p>'+d.req.map(field).join('');
     var fee=FEE[type]||[];
-    var OFF='<p class="w-file">오프라인 매장 홍보라면 영업시간·예약 방식(네이버 예약 등)·주소·위치 기준점(\'○○ 옆\'), 취급 품목·판매 실적 수치를 요청사항에 함께 적어 주세요.</p>';
+    var OFF='<p class="w-note">오프라인 매장 홍보라면 영업시간, 예약 방식(네이버 예약 등), 주소, 위치 기준점(‘○○ 옆’), 취급 품목·판매 실적 수치를 요청사항에 함께 적습니다.</p>';
     var h='<p class="w-h">선택 항목</p>'+d.opt.map(function(f){return field(f)+(type==='cafe'&&f.id==='cafes'?OFF:'');}).join('')+field(REVIEW);
     if(type==='cafe'){
-      h+='<div class="w-f"><label class="fb-chip"><input type="checkbox" data-k="risk"'+(val('risk')?' checked':'')+'><span>'+esc(RISK)+'</span></label><small>고위험 업종 단가: 디럭스 35,000 · 프리미엄 40,000원/건 (로얄은 상담)</small></div>';
-      h+='<div class="w-f"><label class="fb-chip"><input type="checkbox" data-k="clinic"'+(val('clinic')?' checked':'')+'><span>'+esc(CLINIC)+'</span></label></div>';
+      h+='<div class="chk-grp"><label class="fb-chip"><input type="checkbox" data-k="risk"'+(val('risk')?' checked':'')+'><span>'+esc(RISK)+'</span></label><small>고위험 업종 단가: 디럭스 35,000 · 프리미엄 40,000원/건 (로얄은 상담)</small>'
+        +'<label class="fb-chip"><input type="checkbox" data-k="clinic"'+(val('clinic')?' checked':'')+'><span>'+esc(CLINIC)+'</span></label><small>병의원은 후기형을 진행하지 않습니다. 체크하면 후기형 칸이 잠깁니다.</small></div>';
     }
     if(fee.length){
-      h+='<p class="w-h">추가금 항목 <i>VAT 별도</i></p><div class="w-nums">'+fee.map(function(x){
-        var k='fee_'+x[0];
-        return '<div class="w-f"><label>'+esc(x[1])+' +'+won(x[2])+'/건<input type="number" min="0" inputmode="numeric" data-k="'+k+'" value="'+esc(val(k))+'" placeholder="0건"></label><span class="fee-help">ⓘ '+esc(FEEHELP[x[0]])+'</span></div>';}).join('')+'</div>';
+      h+='<p class="w-h">추가금 항목 <i>VAT 별도</i></p><div class="fee-list">'+fee.map(feeRow).join('')+'</div>';
     }
     $('#wOpt').innerHTML=h;
     $('#wExample').textContent=EX[type];
-    $('#wRef').setAttribute('href','./references.html?tab='+(type==='cafe-sns'?'cafe':type)+'&client=1');
+    var ref=$('#wRef');if(ref)ref.setAttribute('href','./references.html?tab='+REFTAB[type]+(CLIENT?'&client=1':''));
     lockClinic();
     update();
-    picker();
+    cafeUi();
   }
 
   function lockClinic(){
@@ -1665,10 +1292,8 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     var k=e.target.getAttribute('data-k');if(!k)return;
     set(k,e.target.type==='checkbox'?(e.target.checked?'1':''):e.target.value);
     update();
-    if(k==='cafes'||k==='media')picker.marks();
   });
   form.addEventListener('change',function(e){
-    if(e.target.name==='wtype'){type=e.target.value;render();return;}
     var m=e.target.getAttribute('data-multi');
     if(m){set(m,$$('[data-multi="'+m+'"]:checked',form).map(function(x){return x.value;}).join(', '));update();return;}
     var k=e.target.getAttribute('data-k');if(!k)return;
@@ -1676,13 +1301,19 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     if(k==='clinic')lockClinic();
     update();
   });
-  $('#wType').innerHTML=Object.keys(F).map(function(k){return '<label class="fb-chip"><input type="radio" name="wtype" value="'+k+'"'+(k===type?' checked':'')+'><span>'+F[k].label+'</span></label>';}).join('');
+  /* 추가금 설명 토글 */
+  form.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.fee-tg');if(!b)return;
+    var p=document.getElementById(b.getAttribute('data-tg'));if(!p)return;
+    var open=p.hidden;p.hidden=!open;
+    b.setAttribute('aria-expanded',String(open));b.textContent=open?'설명 닫기':'설명 보기';
+  });
 
   /* 복사 */
   var toastEl=$('#fbToast'),tt;
   function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('on');},3400);}
   function copy(text){
-    function ok(){var p=progress();toast(p[0]<p[1]?'복사했습니다. 필수 '+(p[1]-p[0])+'칸이 비어 있어요.':'복사했습니다. 카톡 단톡방에 붙여넣고 파일도 함께 올려 주세요.');}
+    function ok(){var p=progress();toast(p[0]<p[1]?'복사했습니다. 필수 '+(p[1]-p[0])+'칸이 비어 있습니다.':'복사했습니다. 카톡 단톡방에 붙여넣고 파일도 함께 올려 주세요.');}
     function fail(){var o=$('#wOut');o.closest('details').open=true;o.scrollIntoView({block:'center'});o.focus();o.select();toast('복사가 막혀 있어 선택해 두었습니다. 길게 눌러 복사해 주세요.');}
     var t=document.createElement('textarea'),done=false;
     t.value=text;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(t);
@@ -1693,73 +1324,59 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   }
   $('#gCopy').addEventListener('click',function(){update();copy($('#wOut').value);});
 
-  /* 섹션의 '이 상품 작성하기' · ?item= · #앵커 */
-  function pick(k){
-    if(!F[k])return;type=k;
-    var r=$('input[name="wtype"][value="'+k+'"]');if(r)r.checked=true;
-    render();
-  }
-  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-pick]');if(a)pick(a.getAttribute('data-pick'));});
   /* 예시 → 작성 칸 채우기 (카페 바이럴) */
   document.addEventListener('click',function(e){
-    var b=e.target.closest&&e.target.closest('[data-fill]');if(!b)return;
+    var b=e.target.closest&&e.target.closest('[data-fill]');if(!b||type!=='cafe')return;
     var d;try{d=JSON.parse(b.getAttribute('data-fill'));}catch(x){return;}
     var cur=store.cafe||{},keep=function(k){return k==='risk'||k==='riskauto'||k==='clinic'||k.indexOf('fee_')===0;};
     var has=Object.keys(cur).some(function(k){return !keep(k)&&String(cur[k]).trim()!=='';});
     if(has&&!window.confirm('작성 칸에 적어 둔 내용이 있습니다. 이 예시로 바꿀까요?\n(고위험 업종·병의원 체크와 추가금 입력은 그대로 유지됩니다.)'))return;
     var nx={};Object.keys(d).forEach(function(k){nx[k]=d[k];});
     Object.keys(cur).forEach(function(k){if(keep(k))nx[k]=cur[k];});
-    store.cafe=nx;pick('cafe');
+    store.cafe=nx;render();
     var w=document.getElementById('write');if(w)w.scrollIntoView({block:'start'});
     toast('○○ 부분을 실제 브랜드명으로 바꿔 주세요.');
   });
-  var h=location.hash.slice(1);
-  if(h){var t=document.getElementById(h);if(t)window.addEventListener('load',function(){setTimeout(function(){t.scrollIntoView({block:'start'});},60);});}
 
-  /* ---------- 채널 담기 ---------- */
-  function picker(){
-    var c=PK[type],box=$('#pk');
-    box.hidden=!c;if(!c)return;
-    $('#pkTitle').textContent=c.title;$('#pkField').textContent=c.label;$('#pkQ').placeholder=c.ph;
-    picker.paint();
-    if(!cache[c.src])fetch(c.src,{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){cache[c.src]=c.rows(d);picker.paint();})
-      .catch(function(){$('#pkList').innerHTML='<p>목록을 불러오지 못했습니다. 칸에 직접 적어 주세요.</p>';});
+  /* ---------- 채널 리스트 연동: cafe.html [선택한 카페로 가이드 작성] ---------- */
+  var CKEY='sp_guide_cafes_v1';
+  function savedCafes(){
+    var raw=null;
+    try{raw=sessionStorage.getItem(CKEY);}catch(e){}
+    if(!raw){try{raw=localStorage.getItem(CKEY);}catch(e){}}
+    if(!raw)return null;
+    try{var o=JSON.parse(raw);if(o&&Array.isArray(o.list)&&o.list.length&&(Date.now()-(o.t||0))<7*864e5)return o.list;}catch(e){}
+    return null;
   }
-  picker.value=function(x){return PK[type].field==='cafes'?x.n+' ('+x.u+')':(PK[type].src==='./press_data.json'?x.n+' ('+x.r+')':x.n);};
-  picker.picked=function(){var c=PK[type];return String(val(c.field)).split(c.field==='cafes'?'\n':' / ').map(function(v){return v.trim();}).filter(Boolean);};
-  picker.paint=function(){
-    var c=PK[type];if(!c)return;
-    var rows=cache[c.src],list=$('#pkList'),more=$('#pkMore');
-    var link='<a href="./'+c.page+'?client=1" target="_blank">전체 보기 ↗</a>';
-    if(!rows){list.innerHTML='<p>불러오는 중…</p>';more.innerHTML=link;return;}
-    var key=$('#pkQ').value.replace(/\s/g,'').toLowerCase();
-    var hit=rows.filter(function(x){return !key||(x.n+x.r+x.g).replace(/\s/g,'').toLowerCase().indexOf(key)>-1;});
-    picker.shown=hit.slice(0,40);
-    list.innerHTML=picker.shown.map(function(x,i){
-      return '<button type="button" data-i="'+i+'" aria-pressed="false">'+(x.g?'<b class="pk-g '+x.g.toLowerCase()+'">'+x.g+'</b>':'')+'<span>'+esc(x.n)+'</span><em>'+esc(x.r)+'</em></button>';
-    }).join('')||'<p>검색 결과가 없습니다. 칸에 직접 적어 주세요.</p>';
-    more.innerHTML=(hit.length>40?hit.length.toLocaleString('ko-KR')+'곳 중 40곳 표시 · 이름으로 검색해 주세요 · ':'')+link;
-    picker.marks();
-  };
-  picker.marks=function(){
-    if(!PK[type])return;var have=picker.picked();
-    $$('#pkList button').forEach(function(b){b.setAttribute('aria-pressed',String(have.indexOf(picker.value(picker.shown[+b.getAttribute('data-i')]))>-1));});
-  };
-  $('#pkList').addEventListener('click',function(e){
-    var b=e.target.closest('button');if(!b)return;
-    var c=PK[type],v=picker.value(picker.shown[+b.getAttribute('data-i')]),have=picker.picked(),at=have.indexOf(v);
-    if(at>-1)have.splice(at,1);else have.push(v);
-    set(c.field,have.join(c.field==='cafes'?'\n':' / '));
-    var el=$('[data-k="'+c.field+'"]',form);if(el)el.value=val(c.field);
-    update();picker.marks();
-    toast(at>-1?'뺐습니다.':'‘'+c.label+'’ 칸에 담았습니다.');
-  });
-  $('#pkQ').addEventListener('input',picker.paint);
+  function cafeUi(){
+    var s=$('#gSaved'),b=$('#gLoad');if(!s||!b)return;
+    var l=savedCafes();
+    s.hidden=!l;b.hidden=!l;
+    if(l){s.textContent='cafe.html에서 고른 카페 '+l.length+'곳이 저장되어 있습니다.';b.textContent='고른 카페 '+l.length+'곳 불러오기';}
+  }
+  function loadCafes(auto){
+    var l=savedCafes();
+    if(!l){toast('불러올 카페가 없습니다. cafe.html에서 먼저 고르세요.');return;}
+    var cur=String(val('cafes')).split('\n').map(function(x){return x.trim();}).filter(Boolean),added=0;
+    l.forEach(function(c){var line=c.u?c.n+' ('+c.u+')':c.n;if(cur.indexOf(line)<0){cur.push(line);added++;}});
+    set('cafes',cur.join('\n'));
+    var el=$('[data-k="cafes"]',form);if(el)el.value=val('cafes');
+    update();
+    toast('희망 카페 칸에 '+l.length+'곳을 채웠습니다.');
+    if(auto){var w=$('.w-f[data-f="cafes"]',form);if(w)w.scrollIntoView({block:'center'});}
+  }
+  var gl=$('#gLoad');if(gl)gl.addEventListener('click',function(){loadCafes(false);});
+
   render();
+  if((type==='cafe'||type==='cafe-sns')&&new URLSearchParams(location.search).get('from')==='cafe'&&savedCafes())loadCafes(true);
+  /* 옛 앵커: 원고 예시·보고 양식·당근 지역만 해당 자리로 이동 (그 밖의 앵커는 맨 위에서 시작) */
+  var hh='';try{hh=decodeURIComponent(location.hash.slice(1));}catch(e){}
+  if(hh==='copy'||hh==='report'||hh==='danggeun'){var tg=document.getElementById(hh);if(tg)window.addEventListener('load',function(){setTimeout(function(){tg.scrollIntoView({block:'start'});},60);});}
 })();
+
 </script>
 <script src="./assets/cta.js?v=13" defer></script>
-<script src="./assets/precision.js?v=13" defer></script>
+<script src="./assets/precision.js?v=14" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 </body>
 </html>

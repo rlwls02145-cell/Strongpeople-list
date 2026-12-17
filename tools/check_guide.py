@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""guide.html 자동 검수: ① 타사 실명·상호·브랜드 초성 누출 ② 프리미엄 예시의 댓글2/대댓글2 존재 ③ 중복 id·미닫힘 태그.
+"""guide.html 자동 검수: ① 타사 실명·상호·브랜드 초성 누출 ② 프리미엄 예시의 댓글2/대댓글2 존재 ③ 중복 id·미닫힘 태그
+④ 7개 상품 단독 뼈대(선택 화면·폼·예시·레퍼런스 1개) ⑤ 폐지 문구·보존 단가 ⑥ 폼 라벨=예시 라벨 ⑦ cafe.html 연동.
 사용: python tools/check_guide.py [guide.html]   (오류가 있으면 종료코드 1)"""
 import re
 import sys
@@ -54,32 +55,29 @@ def line_of(text, pos):
 # 예시 블록에서 줄 맨 앞에 오면 안 되는 옛 라벨(작성 폼 라벨로 통일됨). '강조 키워드 :'는 '강조 키워드·소구점 :'과 구분된다.
 OLD_LABELS = ("브랜드명", "제품명", "제품명·서비스명", "진행 건수", "형태", "강조 키워드", "상품 설명")
 
-
-def cafe_section(text):
-    a = text.index('<section class="sec" id="cafe" ')
-    return a, text[a:text.index('<section class="sec" id="cafe-sns"')]
-
-
-def danggeun_section(text):
-    a = text.index('<section class="sec" id="danggeun-guide" ')
-    return a, text[a:text.index('<section class="sec"', a + 10)]
-
-
-def danggeun_form_labels(text):
-    m = re.search(r"danggeun:\{label:'당근마켓',req:\[(.*?)\],\s*opt:\[(.*?)\]\}\s*\};", text, re.S)
-    if not m:
-        return None
-    pick = lambda blk: re.findall(r"\bl:'([^']*)'", blk)
-    return pick(m.group(1)), pick(m.group(2))
+PRODUCTS = ["cafe", "cafe-sns", "thread", "blog", "press", "hotdeal", "danggeun"]
+# 폐지된 공통 섹션·문구(2026-12-17 대표 지시): 다시 들어오면 실패
+REMOVED = ["필수 기재 항목 <span", "추가금 안내", "이 상품 작성하기", "진입 제한", "사전 확인 필요", "카페 성격별 도입부",
+           "제목·원고·AS 운영 팁", "<h3>쓰지 않는 표현", "원고 AS", "id=\"cafe-list\"", "공식 단가표", "(고객용)",
+           "처음부터 다 볼 필요", "기준</p>", "id=\"pk\"", "id=\"pkList\""]
+# 1호기 client_copy 가 읽는 카페 바이럴 필수 라벨(이름·순서 고정)
+CAFE_REQ = ["브랜드·제품명", "카페 바이럴 등급", "유형별 건수", "강조 키워드·소구점", "브랜드·상품 설명"]
+# 보존 단가(문자열이 폼 정의에 그대로 있어야 한다)
+KEEP_PRICES = ["['vip','VIP 카페',18000]", "['vvip','VVIP 카페',50000]", "['night','주말·야간 발행',10000]",
+               "디럭스 35,000 · 프리미엄 40,000원/건", "['nodisclosure','공정위 문구 미표기',20000]",
+               "15,000원", "25,000원", "35,000원", "60,000원", "20,000원/건", "23,000원/건"]
 
 
-def form_types(text):
-    """작성 폼 JS F 의 상품별 라벨 전체(필수+선택) {타입: [라벨]}"""
+def form_defs(text):
+    """작성 폼 JS F 의 상품별 {타입: (req 라벨, opt 라벨)}"""
     heads = list(re.finditer(r"(?m)^    '?([a-z-]+)'?:\{label:'", text))
     out = {}
     for i, h in enumerate(heads):
         end = heads[i + 1].start() if i + 1 < len(heads) else text.index("var REVIEW=", h.start())
-        out[h.group(1)] = re.findall(r"\bl:'([^']*)'", text[h.start():end])
+        blk = text[h.start():end]
+        m = re.search(r"req:\[(.*?)\],\s*opt:\[(.*?)\]\}", blk, re.S)
+        pick = lambda b: re.findall(r"\bl:'([^']*)'", b)
+        out[h.group(1)] = (pick(m.group(1)), pick(m.group(2))) if m else ([], [])
     return out
 
 
@@ -95,25 +93,6 @@ def ex_strings(text):
 
 def strip_paren(s):
     return re.sub(r"\s*\(.*\)\s*$", "", s).strip()
-
-
-def static_labels(sec):
-    """#cafe '필수 기재 항목' 블록 첫 ul 의 라벨 목록 [(라벨, 필수여부)]"""
-    ul = re.search(r'<ul class="fields">(.*?)</ul>', sec, re.S).group(1)
-    out = []
-    for li in re.findall(r"<li><b>(.*?)</b>", ul, re.S):
-        req = "<i>필수</i>" in li
-        out.append((re.sub(r"<[^>]+>", "", li.replace("<i>필수</i>", "")).replace("\u2060", "").strip(), req))
-    return out
-
-
-def form_labels(text):
-    """작성 폼 JS 의 F.cafe 필수·선택 라벨"""
-    m = re.search(r"cafe:\{label:'카페 바이럴',req:\[(.*?)\],\s*opt:\[(.*?)\]\},\s*'cafe-sns'", text, re.S)
-    if not m:
-        return None
-    pick = lambda blk: re.findall(r"\bl:'([^']*)'", blk)
-    return pick(m.group(1)), pick(m.group(2))
 
 
 def main():
@@ -140,44 +119,71 @@ def main():
             if not re.search(pat, blk):
                 errs.append(f"[프리미엄 예시] '{title}'에 {need} 없음 (줄 {line_of(text, m.start())})")
 
-    # ④ #cafe 필수 항목 라벨 = 작성 폼 라벨 (1:1, 같은 순서)
-    start, sec = cafe_section(text)
-    fl = form_labels(text)
-    if not fl:
-        errs.append("[라벨] 작성 폼 F.cafe 정의를 찾지 못함")
-    else:
-        req, opt = fl
-        st = static_labels(sec)
-        if [n for n, r in st if r] != req:
-            errs.append(f"[라벨] #cafe 필수 항목 {[n for n, r in st if r]} ≠ 폼 필수 {req}")
-        if [n for n, _ in st] != req + opt:
-            errs.append(f"[라벨] #cafe 항목 전체 {[n for n, _ in st]} ≠ 폼 {req + opt}")
+    # ④ 7개 상품 단독 뼈대: 폼 정의 · 선택 화면 카드 · 예시 블록 · 레퍼런스 버튼 1개
+    defs = form_defs(text)
+    for p in PRODUCTS:
+        req, opt = defs.get(p, ([], []))
+        if len(req) < 3:
+            errs.append(f"[뼈대] 작성 폼에 '{p}' 필수 항목이 부족함: {req}")
+        if not re.search(r'href="\./guide\.html\?product=%s"' % re.escape(p), text):
+            errs.append(f"[뼈대] 선택 화면에 '{p}' 카드가 없음")
+    if set(defs) != set(PRODUCTS):
+        errs.append(f"[뼈대] 폼 상품 {sorted(defs)} ≠ 7종 {sorted(PRODUCTS)}")
+    if defs.get("cafe", ([], []))[0] != CAFE_REQ:
+        errs.append(f"[라벨] 카페 바이럴 필수 라벨이 1호기 기준과 다름: {defs.get('cafe', ([], []))[0]}")
+    ex_ids = {"cafe": "cafe", "cafe-sns": "cafe-sns", "thread": "thread", "blog": "blog", "press": "press",
+              "hotdeal": "hotdeal", "danggeun": "danggeun-guide"}
+    for p, i in ex_ids.items():
+        if not re.search(r'<div data-for="%s" id="%s">' % (re.escape(p), re.escape(i)), text):
+            errs.append(f"[뼈대] ③ 예시 블록 '{p}'(id={i}) 없음")
+    if len(re.findall(r'id="wRef"', text)) != 1:
+        errs.append("[뼈대] ④ 레퍼런스 버튼(#wRef)이 정확히 1개가 아님")
+    body_prod = text[text.index('id="gprod"'):text.index('<footer class="foot">')]
+    if len(re.findall(r'href="\./references\.html', body_prod)) != 1:
+        errs.append("[뼈대] references.html 링크가 1개가 아님(중복 배치 금지)")
+    for need in ('id="gpick"', 'id="gprod"', 'id="write"', 'id="gH1"', "data-item"):
+        if need not in text:
+            errs.append(f"[뼈대] 필수 마크업 {need} 없음")
+    for w in REMOVED:
+        if w in text:
+            errs.append(f"[폐지 문구] '{w}' 이(가) 다시 들어옴 (줄 {line_of(text, text.index(w))})")
+    for w in KEEP_PRICES:
+        if w not in text:
+            errs.append(f"[단가 보존] '{w}' 이(가) 사라짐")
+    # 히어로는 제목만: <section class="hero"> 안에 h1 외 p·span 금지
+    hm = re.search(r'<section class="hero">(.*?)</section>', text, re.S)
+    if not hm or re.search(r"<(p|span)\b", hm.group(1)):
+        errs.append("[히어로] 제목(h1)만 남겨야 함")
+    # cafe.html 연동·히어로
+    cafe = (ROOT / "cafe.html").read_text(encoding="utf-8")
+    for w in ("selGuide", "sp_guide_cafes_v1", "guide.html?product=cafe"):
+        if w not in cafe:
+            errs.append(f"[cafe 연동] cafe.html 에 '{w}' 없음")
+    if "sp_guide_cafes_v1" not in text:
+        errs.append("[cafe 연동] guide.html 에 sp_guide_cafes_v1 읽기 없음")
+    hero = re.search(r'<div class="hero">(.*?)<div class="toptools">', cafe, re.S)
+    if not hero or re.search(r"공식 단가표|고객용(?! 링크)|처음부터|기준|hero-sub|brand-tag", hero.group(1)):
+        errs.append("[cafe 히어로] 부제·태그·기준일 문구가 남아 있음")
 
-    # ⑤ #danggeun-guide 필수 항목 라벨 = 작성 폼 라벨 (순서는 달라도 되고, 필수는 집합이 같아야 한다)
-    dstart, dsec = danggeun_section(text)
-    dfl = danggeun_form_labels(text)
-    if not dfl:
-        errs.append("[라벨] 작성 폼 F.danggeun 정의를 찾지 못함")
-    else:
-        dreq, dopt = dfl
-        dst = static_labels(dsec)
-        if {n for n, r in dst if r} != set(dreq):
-            errs.append(f"[라벨] #danggeun-guide 필수 항목 {sorted(n for n, r in dst if r)} ≠ 폼 필수 {sorted(dreq)}")
-        extra = [n for n, r in dst if not r and n not in dreq + dopt]
-        if extra:
-            errs.append(f"[라벨] #danggeun-guide 선택 항목 {extra} 이(가) 폼에 없음")
-
-    # ⑥ #cafe·#danggeun-guide 예시 블록의 옛 라벨 잔존
-    for base, body_sec in ((start, sec), (dstart, dsec)):
-        for m in re.finditer(r'<div class="ex-b">.*?</div>', body_sec, re.S):
-            head = len('<div class="ex-b">')
-            body = m.group()[head:]
-            for old in OLD_LABELS:
-                for lm in re.finditer(r"(?m)^" + re.escape(old) + r" :", body):
-                    errs.append(f"[옛 라벨] '{old} :' (줄 {line_of(text, base + m.start() + head + lm.start())})")
+    # ⑥ 예시 블록의 옛 라벨 잔존 (파일 전체의 .ex-b)
+    a_c = text.index('<div data-for="cafe" id="cafe">')
+    a_d = text.index('<div data-for="danggeun" id="danggeun-guide">')
+    spans = [(a_c, text.index('<div data-for="cafe-sns"', a_c)), (a_d, text.index("</section>", a_d))]
+    for m in re.finditer(r'<div class="ex-b">.*?</div>', text, re.S):
+        if not any(x <= m.start() < y for x, y in spans):
+            continue
+        head = len('<div class="ex-b">')
+        body = m.group()[head:]
+        for old in OLD_LABELS:
+            for lm in re.finditer(r"(?m)^" + re.escape(old) + r" :", body):
+                errs.append(f"[옛 라벨] '{old} :' (줄 {line_of(text, m.start() + head + lm.start())})")
 
     # ⑦ EX(잘된 가이드 예시) 라벨 = 작성 폼 F 라벨 (괄호 부연은 생략 가능, '좋은 점'은 해설이라 제외)
-    ft, ex = form_types(text), ex_strings(text)
+    ft = {k: v[0] + v[1] for k, v in defs.items()}
+    ex = ex_strings(text)
+    for p in PRODUCTS:
+        if p not in ex:
+            errs.append(f"[EX] 간단 예시 없음: {p}")
     for typ, ls in ex.items():
         if typ not in ft:
             errs.append(f"[EX] 폼에 없는 상품 '{typ}'")
@@ -206,7 +212,7 @@ def main():
         for e in errs:
             print(" -", e)
         sys.exit(1)
-    print(f"PASS {TARGET.name}: 금지어·초성 · 프리미엄 예시 · 필수 라벨 일치 · 옛 라벨 · id·태그 이상 없음")
+    print(f"PASS {TARGET.name}: 금지어·초성 · 프리미엄 예시 · 7개 상품 단독 뼈대 · 폐지 문구 · 단가 보존 · 예시 라벨 일치 · cafe 연동 · id·태그 이상 없음")
 
 
 main()

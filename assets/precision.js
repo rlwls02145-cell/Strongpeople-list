@@ -76,6 +76,9 @@
     });
     return out;
   }
+  function goBtn(c) {
+    return '<a class="pk-go" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener" data-plan="' + esc(c.n + '만 원 구성|' + (c.list || '')) + '">이 구성 그대로 상담</a>';
+  }
   function build(sec) {
     var ladder = sec.querySelector('.ladder'); if (!ladder || sec.querySelector('.tiermx')) return;
     var cols = [];
@@ -124,6 +127,8 @@
     });
     h += '</tbody><tfoot><tr><td></td>';
     cols.forEach(function (c) { h += '<td class="' + (c.rec ? 'tmx-rec' : '') + '">' + esc(c.list0) + '</td>'; });
+    h += '</tr><tr class="tmx-go"><td></td>';
+    cols.forEach(function (c) { h += '<td class="' + (c.rec ? 'tmx-rec' : '') + '">' + goBtn(c) + '</td>'; });
     h += '</tr></tfoot></table></div>';
     ladder.insertAdjacentHTML('beforebegin', h + '<div class="tmx-tabs" role="tablist" aria-label="패키지 금액 선택">' + cols.map(function (c, i) {
       return '<button type="button" role="tab" class="tmx-tab' + (c.rec ? ' rec' : '') + '" data-i="' + i + '" aria-selected="false">' + esc(c.n) + '만' + (c.rec ? '<em>추천</em>' : '') + '</button>';
@@ -132,7 +137,7 @@
     function paneHTML(c) {
       var p = '<div class="tmx-ph"><b>' + esc(c.n) + '<small>' + esc(c.u) + '</small></b>' + (c.d ? '<span>' + esc(c.d) + '</span>' : '') + '</div><ul>';
       rows.forEach(function (r) { var v = c.items[r.k]; p += '<li' + (v ? '' : ' class="no"') + '><span>' + esc(r.l) + '</span><b>' + (v ? esc(v) : '—') + '</b></li>'; });
-      return p + '</ul>' + (c.list0 ? '<p class="tmx-pf">' + esc(c.list0) + '</p>' : '');
+      return p + '</ul>' + (c.list0 ? '<p class="tmx-pf">' + esc(c.list0) + '</p>' : '') + goBtn(c);
     }
     function pick(i) {
       [].forEach.call(tb.children, function (b, j) { b.setAttribute('aria-selected', String(j === i)); });
