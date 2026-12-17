@@ -808,7 +808,7 @@ body{padding-bottom:74px}
           <tr><td>3등급</td><td>포스팅 개수 80~100개</td><td class="num">35,000원</td></tr>
           <tr><td>최블</td><td>최상위 블로그</td><td class="num">60,000원</td></tr>
         </tbody></table>
-        <p class="note">원고 대필 +10,000원/건 · VAT 별도 · 광고(대가) 표시는 모든 글에 넣습니다.</p>
+        <p class="note">원고 대필 +10,000원/건 · VAT 별도 · 기본은 공정위(대가) 안내 문구를 넣으며, 미표기 진행 시 건당 +20,000원이 추가됩니다.</p>
         <p class="note">블로그 체험단 진행 시 인원 모집에 시간이 소요될 수 있습니다.</p>
       </div>
       <div class="block">
@@ -857,7 +857,7 @@ body{padding-bottom:74px}
 [함께 보내 주세요]
 매장·수업 사진
 
-※ 광고(대가) 표시는 모든 글에 넣습니다.</div></div></details>
+※ 기본은 공정위(대가) 안내 문구를 넣으며, 미표기 진행 시 건당 +20,000원이 추가됩니다.</div></div></details>
       </div>
       <p class="ref-go"><a class="fb-btn" href="./references.html?tab=blog&client=1">실제 레퍼런스 보러 가기 →</a></p>
     </section>
@@ -1425,7 +1425,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     var fee=FEE[type]||[];
     var h='<p class="w-h">선택 항목</p>'+d.opt.map(function(f){return field(f);}).join('')+field(REVIEW);
     if(type==='cafe'){
-      h+='<div class="w-f"><label class="fb-chip"><input type="checkbox" data-k="risk"'+(val('risk')?' checked':'')+'><span>'+esc(RISK)+'</span></label><small>고위험 업종 단가: 스탠다드 30,000 · 디럭스 35,000 · 프리미엄 40,000원/건 (로얄은 상담)</small></div>';
+      h+='<div class="w-f"><label class="fb-chip"><input type="checkbox" data-k="risk"'+(val('risk')?' checked':'')+'><span>'+esc(RISK)+'</span></label><small>고위험 업종 단가: 디럭스 35,000 · 프리미엄 40,000원/건 (로얄은 상담)</small></div>';
       h+='<div class="w-f"><label class="fb-chip"><input type="checkbox" data-k="clinic"'+(val('clinic')?' checked':'')+'><span>'+esc(CLINIC)+'</span></label></div>';
     }
     if(fee.length){
