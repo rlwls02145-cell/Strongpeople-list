@@ -2,6 +2,9 @@
 (function () {
   var b = document.body, f = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '');
   if (!/\bp-/.test(b.className)) b.classList.add('p-' + f);
+  // 모바일 상단 메뉴가 가로 스크롤일 때 현재 페이지(.on)가 보이게 맞춘다
+  var on = document.querySelector('.spnav a.on'), nv = on && on.parentNode;
+  if (nv && nv.scrollWidth > nv.clientWidth) nv.scrollLeft = Math.max(0, on.offsetLeft - (nv.clientWidth - on.offsetWidth) / 2);
   var cafes, media, spots;
   function fix(s) {
     if (cafes) s = s.replace(/3,[01]\d\d(?=\s*곳)/g, cafes);

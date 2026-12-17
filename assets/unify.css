@@ -18,8 +18,17 @@ html body:not(.p-proposal) :is(.topbar-in,.spbar-in){display:block!important;hei
 html body:not(.p-proposal) .spnav{margin:0 auto!important;justify-content:center!important}
 @media (min-width:1101px){
   /* 가이드는 카톡 칸이 없어도(상담 중 업체용) 메뉴 시작점이 같아야 한다 */
-  html body:not(.p-proposal) .spnav{display:flex!important;gap:2px!important;width:583px;justify-content:flex-start!important}
+  html body:not(.p-proposal) .spnav{display:flex!important;align-items:center!important;gap:2px!important;width:auto!important;max-width:100%!important;justify-content:center!important;flex-wrap:nowrap!important}
   html body:not(.p-proposal) .spnav a{height:34px!important;min-height:34px!important;display:inline-flex!important;align-items:center;padding:0 12px!important;margin:0!important;font-size:13px!important;font-weight:700!important;border:0!important;border-radius:6px!important}
+}
+/* 3그룹 구분선: 상품 | 리스트 | 사례·가이드 */
+html body .spnav .spnav-sep{display:block!important;flex:none;width:1px!important;height:14px!important;margin:0 7px!important;padding:0!important;background:var(--line,#d9d6cf)!important;border:0!important}
+@media (max-width:1100px){
+  /* 모바일·태블릿: 1줄 가로 스크롤 (site.css의 4열 그리드 해제) */
+  html body:not(.p-proposal) .spnav{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;justify-content:flex-start!important;align-items:center!important;gap:3px!important;width:100%!important;max-width:100%!important}
+  html body:not(.p-proposal) .spnav::-webkit-scrollbar{display:none}
+  html body:not(.p-proposal) .spnav a,html body:not(.p-proposal) .spnav a.kakao{flex:none;white-space:nowrap;padding:0 11px!important;height:34px;display:inline-flex!important;align-items:center;font-size:12.5px!important}
+  html body .spnav .spnav-sep{margin:0 4px!important}
 }
 html:has(body:not(.p-proposal)){--topbar:0px!important}
 
