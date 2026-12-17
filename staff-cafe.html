@@ -917,13 +917,12 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     return u ? '<span class="badge">' + esc(u) + '</span>' : '<span class="badge">상태 미기재</span>';
   }
   function accCard(a, cafe, url, mode) {
-    var k = ACC.push({ id: a.id, pw: a.pw, cafe: cafe, url: url }) - 1;
+    var k = ACC.push({ id: a.id, cafe: cafe, url: url }) - 1;
     var persona = a.persona ? (a.persona.length > 90 ? a.persona.slice(0, 90) + '…' : a.persona) : '';
     var btns = mode === 'ok' ? '<button class="mini" type="button" data-set="X" data-k="' + k + '">활정 X</button><button class="mini t" type="button" data-set="T" data-k="' + k + '">탈퇴 T</button>'
              : (mode === 'x' ? '<button class="mini t" type="button" data-set="T" data-k="' + k + '">탈퇴 완료 → T</button>' : '');
     var l1 = '<div class="l1">' + (mode === 'ok' ? usageBadge(a.usage) : '') +
       '<button class="cp" type="button" data-cp="id" data-k="' + k + '" title="클릭하면 복사">' + esc(a.id) + '</button>' +
-      (a.pw ? '<span>PW <button class="cp" type="button" data-cp="pw" data-k="' + k + '" title="클릭하면 복사">복사</button> <span data-pwv="' + k + '">••••••••</span> <button class="mini" type="button" data-pwt="' + k + '" style="padding:1px 6px">보기</button></span>' : '<span class="note">PW 없음</span>') +
       (a.nick ? '<span>닉네임 <b>' + esc(a.nick) + '</b></span>' : '') + '<span style="margin-left:auto;display:flex;gap:6px">' + btns + '</span></div>';
     var l2 = [a.name ? esc(a.name) : '', a.gender ? esc(a.gender) : '', a.ip ? 'IP ' + esc(a.ip) : '', a.note ? '비고 ' + esc(a.note) : ''].filter(Boolean).join(' · ');
     return '<div class="acc">' + l1 + (l2 ? '<div class="note" style="margin-top:3px">' + l2 + '</div>' : '') + (persona ? '<div class="note" title="' + esc(a.persona) + '">페르소나: ' + esc(persona) + '</div>' : '') + '</div>';
@@ -941,20 +940,14 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     $('cOut').innerHTML = '<div class="card"><h2>⏳ 탈퇴 대기 (X) 전체 <span class="cnt">' + j.total + '계정 · ' + j.cafes.length + '개 카페</span></h2>' +
       (j.cafes.map(function (c) {
         return '<div style="margin-top:8px"><b>' + esc(c.cafe) + '</b> <span class="note">시트 ' + c.row + '행 · <a href="' + esc(c.url) + '" target="_blank" rel="noopener">카페 열기</a></span>' +
-          c.accounts.map(function (a) { return accCard({ id: a.id, pw: '', name: a.name, ip: a.ip, usage: a.usage }, c.cafe, c.url, 'x'); }).join('') + '</div>';
+          c.accounts.map(function (a) { return accCard({ id: a.id, name: a.name, ip: a.ip, usage: a.usage }, c.cafe, c.url, 'x'); }).join('') + '</div>';
       }).join('') || '<p class="note">탈퇴 대기(X) 계정이 없습니다.</p>') + '</div>';
   }
   function cClick(e) {
     var cp = e.target.closest('[data-cp]');
     if (cp) {
-      var a = ACC[+cp.getAttribute('data-k')], val = cp.getAttribute('data-cp') === 'pw' ? a.pw : a.id, old = cp.textContent;
+      var a = ACC[+cp.getAttribute('data-k')], val = a.id, old = cp.textContent;
       copyText(val, function (ok) { cp.textContent = ok ? '복사됨 ✓' : '복사 실패'; setTimeout(function () { cp.textContent = old; }, 1200); });
-      return;
-    }
-    var pt = e.target.closest('[data-pwt]');
-    if (pt) {
-      var k = pt.getAttribute('data-pwt'), el = document.querySelector('[data-pwv="' + k + '"]'), on = pt.textContent === '보기';
-      el.textContent = on ? ACC[+k].pw : '••••••••'; pt.textContent = on ? '가리기' : '보기';
       return;
     }
     var st = e.target.closest('[data-set]');
