@@ -207,12 +207,46 @@ def main():
     errs += [f"[태그] {e}" for e in sc.errors]
     errs += [f"[태그] 미닫힘 <{t}> (줄 {ln})" for t, ln in sc.stack]
 
+    errs += check_static_counts()
+
     if errs:
         print(f"FAIL {TARGET.name}: {len(errs)}건")
         for e in errs:
             print(" -", e)
         sys.exit(1)
     print(f"PASS {TARGET.name}: 금지어·초성 · 프리미엄 예시 · 7개 상품 단독 뼈대 · 폐지 문구 · 단가 보존 · 예시 라벨 일치 · cafe 연동 · id·태그 이상 없음")
+
+
+def check_static_counts():
+    """정적 HTML 숫자 ↔ JSON 건수 일치(동기화 워크플로가 JSON만 갱신해도 어긋남을 잡는다)."""
+    import json
+    out = []
+
+    def rd(n):
+        return (ROOT / n).read_text(encoding="utf-8")
+
+    pd = json.loads(rd("press_data.json"))
+    media = len({r[1] for r in pd["rows"] if not re.search(r"\(중단\)\s*$", str(r[1]))})
+    pat = re.compile(r"(\d{2,3})(?:개|곳)(?: 제휴)? 매체|언론 (\d{2,3})곳|제3자 언론 <b[^>]*>(\d{2,3})곳")
+    for f in ("products.html", "proposal.html", "sns-products.html"):
+        for i, ln in enumerate(rd(f).splitlines(), 1):
+            for m in pat.finditer(ln):
+                n = int(next(g for g in m.groups() if g))
+                if n != media:
+                    out.append(f"[건수] {f}:{i} 매체 {n} ≠ press_data.json {media} ('{m.group(0)}')")
+    rj = json.loads(rd("references_data.json"))
+    tot = {k: sum(len(g["rows"]) for g in v) for k, v in rj.items()}
+    want = {"stCafe": tot["cafe"], "cCafe": tot["cafe"], "shown": tot["cafe"], "stHot": tot["hotdeal"], "cHot": tot["hotdeal"],
+            "stThread": tot["thread"], "cThread": tot["thread"]}
+    for i, ln in enumerate(rd("references.html").splitlines(), 1):
+        for k, v in want.items():
+            m = re.search(r'id="%s">(\d+)<' % k, ln)
+            if m and int(m.group(1)) != v:
+                out.append(f"[건수] references.html:{i} #{k}={m.group(1)} ≠ references_data.json {v}")
+        m = re.search(r'<span id="listSub">[^<]*?(\d+)건</span>', ln)
+        if m and int(m.group(1)) != tot["cafe"]:
+            out.append(f"[건수] references.html:{i} #listSub={m.group(1)} ≠ 카페 {tot['cafe']}")
+    return out
 
 
 main()
