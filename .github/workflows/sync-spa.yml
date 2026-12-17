@@ -1,0 +1,63 @@
+name: sync-spa
+
+# SPA_계정(업데이트)2 `[신규]맘카페:일반인계정` 탭의 가능(H열)·진입불가(P열)을 cafe_data.json 에 반영.
+# 시트가 비공개라 Actions 가 직접 읽지 못한다 → 앱스크립트(apps_script_Code.gs · pushSpaAccounts)가
+# 시트를 읽어 요약 payload({슬러그, 가능, 진입불가})만 gzip+base64 로 넘기고(gz 30KB 안팎),
+# 여기서 tools/sync_spa_accounts.py 가 매칭되는 카페의 c[9]·c[15] 를 갱신·커밋·배포한다.
+#   가능(H) >= 3 이고 진입불가(P) 아님 → c[9]='O', c[15]=0 (발행 가능)
+#   가능(H) <= 2 이거나 진입불가(P)     → c[9]='X', 진입불가면 c[15]=1 (별도 문의)
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: 'SPA_계정(업데이트)2 요약 payload JSON (앱스크립트가 넘김)'
+        required: false
+        type: string
+  repository_dispatch:
+    types: [spa_accounts]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sync-spa
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: payload 저장
+        env:
+          SPA_PAYLOAD: ${{ github.event.inputs.payload || toJson(github.event.client_payload) }}
+        run: |
+          python - <<'PY'
+          import os, pathlib, sys
+          raw = os.environ.get('SPA_PAYLOAD') or ''
+          print('payload 길이:', len(raw))
+          if len(raw) < 20 or raw.strip() in ('null', '{}'):
+              sys.exit('payload 없음 — 앱스크립트(pushSpaAccounts)가 payload 를 넘겨야 실행됩니다.')
+          pathlib.Path('tools/_spa_payload.json').write_text(raw, encoding='utf-8')
+          PY
+      - name: SPA_계정2 → cafe_data.json 반영
+        run: python tools/sync_spa_accounts.py --payload tools/_spa_payload.json
+      - name: 바뀐 것만 커밋·배포
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -f tools/_spa_payload.json
+          git add cafe_data.json
+          git diff --cached --quiet -- cafe_data.json && { echo "변경 없음"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync SPA account status ($(TZ=Asia/Seoul date '+%F %H:%M'))"
+          git pull --rebase --autostash
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
