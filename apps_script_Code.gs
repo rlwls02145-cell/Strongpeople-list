@@ -14,6 +14,13 @@
  *   집계는 이 스크립트가 직접 하고(시트 읽기 권한은 계정 권한), 결과만 GitHub 로 보낸다.
  *   워크플로우가 assets/recommended.json 에 합치며, 한 번 들어간 추천은 빼지 않는다.
  *
+ * ③ SPA_계정(업데이트)2 → sync-spa : `[신규]맘카페:일반인계정` 탭의 가능(H열)·진입불가(P열)을 cafe_data.json 에 반영
+ *   - SPA_계정(업데이트)2 : 1-t8-QOqdUZeSJ0imCIR_JfJgJmZYAhixKfjneszm0zs · 탭 `[신규]맘카페:일반인계정` (gid 1713127468)
+ *   - 편집 → onSpreadsheetEdit(e) → 90초 뒤 pushSpaAccounts() → 요약 payload(gzip+base64 · {슬러그, 가능, 진입불가})
+ *     → workflow_dispatch(sync-spa.yml) → tools/sync_spa_accounts.py 가 cafe_data.json 갱신·커밋·배포
+ *   - 규칙(대표 확정): 가능(H) >= 3 이고 진입불가(P) 아님 → 발행 가능(c[9]='O', c[15]=0)
+ *                     가능(H) <= 2 이거나 진입불가(P)     → 별도 문의(c[9]='X', 진입불가면 c[15]=1)
+ *
  * 동작
  *   편집 → onSpreadsheetEdit(e) → 90초 뒤 예약(연속 편집은 마지막 기준 재예약)
  *   → triggerSyncSheets() / pushRecommended() → workflow_dispatch / repository_dispatch
@@ -48,6 +55,18 @@ var REC_WORKFLOW  = 'sync-recommended.yml';
 var REC_PENDING_KEY = 'PENDING_RECOMMENDED_TRIGGER_ID';
 var REC_LAST_KEY  = 'LAST_RECOMMENDED_DISPATCH';
 
+/* ── SPA_계정(업데이트)2 → cafe_data.json 발행 가능/진입불가 실시간 반영 ── */
+var SPA_ID          = '1-t8-QOqdUZeSJ0imCIR_JfJgJmZYAhixKfjneszm0zs';   // SPA_계정(업데이트)2 (편집 권한 있음)
+var SPA_TAB         = '[신규]맘카페:일반인계정';                          // gid 1713127468
+var SPA_WORKFLOW    = 'sync-spa.yml';
+var SPA_FIRST_ROW   = 10;   // 9행이 머리글, 10행부터 데이터
+var SPA_COL_H       = 8;    // H열 = 가능(건수)
+var SPA_COL_J       = 10;   // J열 = 카페명
+var SPA_COL_K       = 11;   // K열 = 카페 URL
+var SPA_COL_P       = 16;   // P열 = 진입불가(✔)
+var SPA_PENDING_KEY = 'PENDING_SPA_TRIGGER_ID';
+var SPA_LAST_KEY    = 'LAST_SPA_DISPATCH';
+
 /** 시트 편집 시 실행되는 installable onEdit 핸들러 (네 시트 공통) */
 function onSpreadsheetEdit(e) {
   try {
@@ -60,6 +79,12 @@ function onSpreadsheetEdit(e) {
     if (id === REC_CAFE_ID || id === REC_HOT_ID) {
       PropertiesService.getScriptProperties().setProperty('LAST_REC_EDIT_AT', stamp + ' / ' + ss.getName());
       scheduleRecommended_(stamp + ' / ' + ss.getName());
+      return;
+    }
+    if (id === SPA_ID) {
+      // H(가능)·P(진입불가) 등 이 탭의 편집 → 90초 디바운스 뒤 cafe_data.json 반영
+      PropertiesService.getScriptProperties().setProperty('LAST_SPA_EDIT_AT', stamp + ' / ' + ss.getName());
+      scheduleSpa_(stamp + ' / ' + ss.getName());
       return;
     }
     if (id !== CAFE_ID && id !== PRESS_ID && !(REF_ID && id === REF_ID)) return;
@@ -112,6 +137,22 @@ function scheduleRecommended_(reason) {
     props.setProperty(REC_PENDING_KEY, trig.getUniqueId());
     props.setProperty('PENDING_REC_REASON', String(reason || ''));
     console.log('추천 집계 예약: ' + reason + ' / ' + trig.getUniqueId());
+  });
+}
+
+/** 90초 뒤 pushSpaAccounts 실행 예약 (연속 편집은 마지막 기준) */
+function scheduleSpa_(reason) {
+  withLock_(function () {
+    var props = PropertiesService.getScriptProperties();
+    deletePending_(SPA_PENDING_KEY);
+
+    var trig = ScriptApp.newTrigger('pushSpaAccounts')
+      .timeBased()
+      .after(DEBOUNCE_MS)
+      .create();
+    props.setProperty(SPA_PENDING_KEY, trig.getUniqueId());
+    props.setProperty('PENDING_SPA_REASON', String(reason || ''));
+    console.log('SPA 동기화 예약: ' + reason + ' / ' + trig.getUniqueId());
   });
 }
 
@@ -251,9 +292,119 @@ function pushRecommended() {
   console.log('추천 dispatch 성공 (' + code + ') ' + stamp + ' · 카페 ' + cafe.length + '곳 · 핫딜 ' + hotdeal.length + '곳');
 }
 
+/* ── SPA_계정(업데이트)2 → cafe_data.json 발행 가능/진입불가 ───────────── */
+
+/** 카페 URL → 슬러그 (https://cafe.naver.com/xxx?tc=.. → xxx). tools/sync_spa_accounts.py 와 같은 규칙 */
+function spaSlug_(url) {
+  var u = String(url || '').replace(/\s+/g, '').toLowerCase();
+  var m = u.match(/cafe\.naver\.com\/([^\/?#]+)/);
+  return m ? m[1] : u;
+}
+
+/** SPA_계정(업데이트)2 `[신규]맘카페:일반인계정` → {v, at, rows:[[슬러그, 가능(H), 진입불가(P) 0/1(중복 슬러그만 이름 4번째)]]}
+ *  이름은 슬러그가 겹치는 행에만 붙인다(payload 절약). 가능(H)은 숫자, 진입불가(P)는 체크 여부 0/1. */
+function collectSpaAccounts() {
+  var ss = SpreadsheetApp.openById(SPA_ID);
+  var sh = ss.getSheetByName(SPA_TAB);
+  if (!sh) throw new Error('탭을 찾지 못했습니다: ' + SPA_TAB + ' (' + SPA_ID + ')');
+  var last = sh.getLastRow();
+  if (last < SPA_FIRST_ROW) throw new Error('SPA_계정2 탭에 데이터가 없습니다: ' + SPA_TAB);
+
+  var n = last - SPA_FIRST_ROW + 1;
+  var width = Math.max(SPA_COL_J, SPA_COL_K, SPA_COL_P, SPA_COL_H);
+  var vals = sh.getRange(SPA_FIRST_ROW, 1, n, width).getValues();
+
+  var rows = [], names = [], counts = {};
+  for (var i = 0; i < vals.length; i++) {
+    var r = vals[i];
+    var name = String(r[SPA_COL_J - 1] === null ? '' : r[SPA_COL_J - 1]).trim();
+    var url = String(r[SPA_COL_K - 1] === null ? '' : r[SPA_COL_K - 1]).trim();
+    if (!name || !url) continue;
+    var s = spaSlug_(url);
+    var h = Number(String(r[SPA_COL_H - 1] === null ? '' : r[SPA_COL_H - 1]).replace(/,/g, '')) || 0;
+    var p = String(r[SPA_COL_P - 1] === null ? '' : r[SPA_COL_P - 1]).trim() ? 1 : 0;
+    counts[s] = (counts[s] || 0) + 1;
+    names.push(name);
+    rows.push([s, h, p]);
+  }
+  for (var j = 0; j < rows.length; j++) {
+    if (counts[rows[j][0]] > 1) rows[j].push(names[j]);   // 슬러그가 겹치는 행만 이름을 붙임
+  }
+  return {
+    v: 1,
+    at: Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm:ss'),
+    rows: rows
+  };
+}
+
+/** SPA_계정(업데이트)2 요약 → gzip+base64 payload → workflow_dispatch(sync-spa.yml)
+ *  전체 행(3,084행)을 보내도 gzip+base64 로 3만 자 안팎이라 workflow_dispatch inputs(65,535자)에 들어간다. */
+function pushSpaAccounts() {
+  var props = PropertiesService.getScriptProperties();
+  withLock_(function () { deletePending_(SPA_PENDING_KEY); });
+
+  var token = props.getProperty('GH_TOKEN') || props.getProperty('GITHUB_TOKEN');
+  if (!token) throw new Error('스크립트 속성에 GH_TOKEN 이 없습니다.');
+
+  var body = collectSpaAccounts();
+  var json = JSON.stringify(body);
+  var gz = Utilities.gzip(Utilities.newBlob(json, 'application/json', 'spa_rows.json'));
+  var payloadText = JSON.stringify({ v: 1, at: body.at, gz: 1, b64: Utilities.base64Encode(gz.getBytes()) });
+  if (payloadText.length > 60000) throw new Error('payload 이 너무 큽니다: ' + payloadText.length + ' bytes');
+
+  var url = 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO +
+            '/actions/workflows/' + SPA_WORKFLOW + '/dispatches';
+  var res = UrlFetchApp.fetch(url, {
+    method: 'post',
+    contentType: 'application/json',
+    headers: {
+      Authorization: 'Bearer ' + token,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    },
+    payload: JSON.stringify({ ref: GH_REF, inputs: { payload: payloadText } }),
+    muteHttpExceptions: true
+  });
+
+  var code = res.getResponseCode();
+  var stamp = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm:ss');
+  props.setProperty(SPA_LAST_KEY, stamp + ' / ' + code + ' / ' + body.rows.length + '행');
+  if (code !== 204 && code !== 200) {
+    throw new Error('SPA dispatch 실패 (' + code + '): ' + res.getContentText());
+  }
+  console.log('SPA dispatch 성공 (' + code + ') ' + stamp + ' · ' + body.rows.length + '행 · payload ' + payloadText.length + ' chars');
+}
+
+/** 매일 1회 SPA_계정2 반영 트리거(12:30 · 매일 12:00 sync-sheets 뒤) 등록 — 편집이 없어도 하루 한 번은 SPA 값으로 맞춘다 */
+function setupSpaTriggers() {
+  var existing = ScriptApp.getProjectTriggers();
+  for (var i = 0; i < existing.length; i++) {
+    if (existing[i].getHandlerFunction() === 'pushSpaAccounts' &&
+        existing[i].getEventType() === ScriptApp.EventType.CLOCK) {
+      ScriptApp.deleteTrigger(existing[i]);
+    }
+  }
+  var t = ScriptApp.newTrigger('pushSpaAccounts')
+    .timeBased()
+    .everyDays(1)
+    .atHour(12)
+    .nearMinute(30)
+    .create();
+  console.log('매일 SPA 반영 트리거: ' + t.getUniqueId() + ' | ' + t.getEventType());
+  return t.getUniqueId();
+}
+
+/** 에디터에서 실행하는 자체 시험: SPA_계정2 편집이 온 것처럼 onSpreadsheetEdit 를 불러
+ *  90초 뒤 pushSpaAccounts 가 도는지 끝까지 확인한다(시트는 바꾸지 않음). */
+function testSpaSync() {
+  onSpreadsheetEdit({ source: SpreadsheetApp.openById(SPA_ID) });
+  console.log('testSpaSync 예약 완료 — 90초 뒤 pushSpaAccounts 실행 예정');
+  return status_();
+}
+
 /** 최초 1회 실행: 네 시트에 installable onEdit 트리거를 중복 없이 등록 */
 function setupTriggers() {
-  var ids = [CAFE_ID, PRESS_ID, REC_CAFE_ID, REC_HOT_ID];
+  var ids = [CAFE_ID, PRESS_ID, REC_CAFE_ID, REC_HOT_ID, SPA_ID];
   if (REF_ID) ids.push(REF_ID);
 
   var existing = ScriptApp.getProjectTriggers();
@@ -264,6 +415,7 @@ function setupTriggers() {
   }
   deletePending_(PENDING_KEY);
   deletePending_(REC_PENDING_KEY);
+  deletePending_(SPA_PENDING_KEY);
 
   var created = [];
   for (var j = 0; j < ids.length; j++) {
@@ -340,6 +492,9 @@ function status_() {
     lastDispatch: props.getProperty(LAST_DISPATCH_KEY),
     lastRecEdit: props.getProperty('LAST_REC_EDIT_AT'),
     lastRecDispatch: props.getProperty(REC_LAST_KEY),
+    lastSpaEdit: props.getProperty('LAST_SPA_EDIT_AT'),
+    lastSpaDispatch: props.getProperty(SPA_LAST_KEY),
+    pendingSpa: props.getProperty(SPA_PENDING_KEY),
     pending: props.getProperty(PENDING_KEY),
     pendingReason: props.getProperty('PENDING_REASON'),
     pendingRec: props.getProperty(REC_PENDING_KEY),

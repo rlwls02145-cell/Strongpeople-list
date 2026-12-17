@@ -10,3 +10,4 @@ tools/_mosaic_preview/
 mosaic-work/
 tools/_payload.json
 data/link_report.json
+tools/_spa_payload.json
