@@ -278,6 +278,20 @@ def _clean_naver_title(t):
 
 
 SHORT_NAMES = rc.load_json(os.path.join(rc.ROOT, "tools", "cafe_short.json"), {}) or {}
+# 핫딜 채널명 고정 매핑 — 93cb191(2026-12-17)에서 정리한 채널명이 시트 동기화·cafe_short.json 변동으로
+# 옛 이름에 돌아가지 않도록 코드에 고정한다. (안군의 → 안양군포의왕맘, 맘스홀릭 베이비 → 맘스홀릭베이비,
+# 맘스홀릭사과나무/맘스홀릭 사과나무 → 사과나무맘, 사과나무 맘스홀릭 → 사과나무맘스홀릭)
+HOTDEAL_CHANNEL_ALIASES = {
+    "안군의": "안양군포의왕맘",
+    "맘스홀릭 베이비": "맘스홀릭베이비",
+    "맘스홀릭사과나무": "사과나무맘",
+    "맘스홀릭 사과나무": "사과나무맘",
+    "사과나무 맘스홀릭": "사과나무맘스홀릭",
+}
+HOTDEAL_CHANNEL_CANONICAL = tuple(dict.fromkeys(HOTDEAL_CHANNEL_ALIASES.values()))
+# 띄어쓰기만 다른 변형(예: '맘스홀릭  사과나무')까지 같은 이름으로 묶는다.
+HOTDEAL_CHANNEL_COMPACT = {re.sub(r"\s+", "", k): v for k, v in HOTDEAL_CHANNEL_ALIASES.items()}
+HOTDEAL_CHANNEL_COMPACT.update({re.sub(r"\s+", "", c): c for c in HOTDEAL_CHANNEL_CANONICAL})
 # 핫딜 안의 '커뮤니티 일반 배포' — 특가·가격 말이 없는 일반 커뮤니티 홍보글
 GENERAL_HOSTS = ("instiz.net", "slrclub.com", "theqoo.net", "dcinside.com", "dmitory.com", "82cook.com", "bobaedream.co.kr", "arca.live", "subdued20club")
 GENERAL_LABEL = "📣 커뮤니티 일반 배포"
@@ -328,12 +342,38 @@ def cafe_list_names():
     return _CAFE_LIST
 
 
+def normalize_channel_name(n):
+    """핫딜 채널명 정규화 — 옛 표기·띄어쓰기 변형을 정리된 채널명으로 고정한다."""
+    n = re.sub(r"\s+", " ", str(n or "")).strip()
+    if not n:
+        return ""
+    if n in HOTDEAL_CHANNEL_ALIASES:
+        return HOTDEAL_CHANNEL_ALIASES[n]
+    return HOTDEAL_CHANNEL_COMPACT.get(re.sub(r"\s+", "", n), n)
+
+
+def normalize_channel_names(data):
+    """기존 카페·핫딜 행의 cname 도 고정 매핑으로 정리한다. 바꾼 건수를 돌려준다."""
+    changed = 0
+    for tab in ("cafe", "hotdeal"):
+        for g in data.get(tab, []):
+            for r in g.get("rows", []):
+                old = r.get("cname")
+                if not old:
+                    continue
+                new = normalize_channel_name(old)
+                if new != old:
+                    r["cname"] = new
+                    changed += 1
+    return changed
+
+
 def short_cname(n):
-    """업계 약칭(tools/cafe_short.json). 없으면 설명 꼬리를 떼고 쓴다."""
+    """업계 약칭(tools/cafe_short.json) + 핫딜 채널명 고정 매핑. 없으면 설명 꼬리를 떼고 쓴다."""
     if n in SHORT_NAMES:
-        return SHORT_NAMES[n]
+        return normalize_channel_name(SHORT_NAMES[n])
     s = re.split(r"\s*(?:\[|::|』| - )", n)[0].strip()
-    return SHORT_NAMES.get(s, s)
+    return normalize_channel_name(SHORT_NAMES.get(s, s))
 
 
 def snippet_title(t, n=44):
@@ -597,6 +637,7 @@ async def run(a):
     for t in rc.TABS:
         data.setdefault(t, [])
     blocked_dropped = drop_blocked(data)
+    name_norm = normalize_channel_names(data)  # 기존 행 cname 도 고정 매핑으로 정리
     state = rc.load_json(STATE, {"seen": {}, "resolved": {}})
     seen, resolved = state.setdefault("seen", {}), state.setdefault("resolved", {})
     pool = rc.load_json(POOL, [])
@@ -762,7 +803,7 @@ async def run(a):
                 continue
             if tab == "hotdeal":
                 r["tier"] = r.get("tier") or tier_of_url(r.get("u", ""))
-                r["cname"] = r.get("cname") or resolve_cname(r.get("u", ""))
+                r["cname"] = short_cname(r.get("cname") or resolve_cname(r.get("u", "")))
             data_add(data, r)
             keys_now.add(k)
             cnt[r["cat"]] = cnt.get(r["cat"], 0) + 1
@@ -776,8 +817,8 @@ async def run(a):
     merge_groups(data)
     blocked_dropped += drop_blocked(data)
     left = sum(1 for c in queue if rc.h(c["u"]) not in seen)
-    msg = ["열어 본 글 %d건 · 사라짐 %d건 · 새로 반영 %d건 · 보충 %d건 · 상한으로 밀려남 %d건 · 스레드 주소 정리 %d건 · 제외 업종 정리 %d건 · 이번 회차에 못 본 후보 %d건"
-           % (probed, deadn, added, supp, dropped, norm, blocked_dropped, left)]
+    msg = ["열어 본 글 %d건 · 사라짐 %d건 · 새로 반영 %d건 · 보충 %d건 · 상한으로 밀려남 %d건 · 스레드 주소 정리 %d건 · 채널명 정리 %d건 · 제외 업종 정리 %d건 · 이번 회차에 못 본 후보 %d건"
+           % (probed, deadn, added, supp, dropped, norm, name_norm, blocked_dropped, left)]
     for tab in rc.TABS:
         msg.append("  %s: %d건 (그룹 %d개)" % (tab, sum(len(g["rows"]) for g in data[tab]), len(data[tab])))
     print("\n".join(msg))
