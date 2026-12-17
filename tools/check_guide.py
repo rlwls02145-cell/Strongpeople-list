@@ -51,12 +51,26 @@ def line_of(text, pos):
     return text.count("\n", 0, pos) + 1
 
 
-OLD_LABELS = ("브랜드명 :", "제품명 :", "진행 건수 :", "형태 :")
+# 예시 블록에서 줄 맨 앞에 오면 안 되는 옛 라벨(작성 폼 라벨로 통일됨). '강조 키워드 :'는 '강조 키워드·소구점 :'과 구분된다.
+OLD_LABELS = ("브랜드명", "제품명", "제품명·서비스명", "진행 건수", "형태", "강조 키워드", "상품 설명")
 
 
 def cafe_section(text):
     a = text.index('<section class="sec" id="cafe" ')
     return a, text[a:text.index('<section class="sec" id="cafe-sns"')]
+
+
+def danggeun_section(text):
+    a = text.index('<section class="sec" id="danggeun-guide" ')
+    return a, text[a:text.index('<section class="sec"', a + 10)]
+
+
+def danggeun_form_labels(text):
+    m = re.search(r"danggeun:\{label:'당근마켓',req:\[(.*?)\],\s*opt:\[(.*?)\]\}\s*\};", text, re.S)
+    if not m:
+        return None
+    pick = lambda blk: re.findall(r"\bl:'([^']*)'", blk)
+    return pick(m.group(1)), pick(m.group(2))
 
 
 def static_labels(sec):
@@ -97,8 +111,9 @@ def main():
         if "프리미엄 (댓글 2 + 대댓글 2)" not in blk:
             continue
         title = re.search(r"<summary>(.*?)</summary>", blk, re.S).group(1)
-        for need in ("댓글2", "대댓글2"):
-            if need not in blk:
+        # '대댓글2' 안에 '댓글2'가 부분 문자열로 들어 있으니, 앞 글자가 '대'가 아닌 '댓글2'만 센다
+        for need, pat in (("댓글2", r"(?<!대)댓글2"), ("대댓글2", r"대댓글2")):
+            if not re.search(pat, blk):
                 errs.append(f"[프리미엄 예시] '{title}'에 {need} 없음 (줄 {line_of(text, m.start())})")
 
     # ④ #cafe 필수 항목 라벨 = 작성 폼 라벨 (1:1, 같은 순서)
@@ -114,13 +129,28 @@ def main():
         if [n for n, _ in st] != req + opt:
             errs.append(f"[라벨] #cafe 항목 전체 {[n for n, _ in st]} ≠ 폼 {req + opt}")
 
-    # ⑤ #cafe 예시 블록의 옛 라벨 잔존
-    for m in re.finditer(r'<div class="ex-b">.*?</div>', sec, re.S):
-        head = len('<div class="ex-b">')
-        body = m.group()[head:]
-        for old in OLD_LABELS:
-            for lm in re.finditer(r"(?m)^" + re.escape(old), body):
-                errs.append(f"[옛 라벨] '{old}' (줄 {line_of(text, start + m.start() + head + lm.start())})")
+    # ⑤ #danggeun-guide 필수 항목 라벨 = 작성 폼 라벨 (순서는 달라도 되고, 필수는 집합이 같아야 한다)
+    dstart, dsec = danggeun_section(text)
+    dfl = danggeun_form_labels(text)
+    if not dfl:
+        errs.append("[라벨] 작성 폼 F.danggeun 정의를 찾지 못함")
+    else:
+        dreq, dopt = dfl
+        dst = static_labels(dsec)
+        if {n for n, r in dst if r} != set(dreq):
+            errs.append(f"[라벨] #danggeun-guide 필수 항목 {sorted(n for n, r in dst if r)} ≠ 폼 필수 {sorted(dreq)}")
+        extra = [n for n, r in dst if not r and n not in dreq + dopt]
+        if extra:
+            errs.append(f"[라벨] #danggeun-guide 선택 항목 {extra} 이(가) 폼에 없음")
+
+    # ⑥ #cafe·#danggeun-guide 예시 블록의 옛 라벨 잔존
+    for base, body_sec in ((start, sec), (dstart, dsec)):
+        for m in re.finditer(r'<div class="ex-b">.*?</div>', body_sec, re.S):
+            head = len('<div class="ex-b">')
+            body = m.group()[head:]
+            for old in OLD_LABELS:
+                for lm in re.finditer(r"(?m)^" + re.escape(old) + r" :", body):
+                    errs.append(f"[옛 라벨] '{old} :' (줄 {line_of(text, base + m.start() + head + lm.start())})")
 
     # ③ 중복 id·미닫힘 태그
     sc = Scan()

@@ -1,9 +1,9 @@
 name: check-guide
 on:
   push:
-    paths: ['guide.html', 'tools/check_guide.py']
+    paths: ['guide.html', 'tools/**', '*.json', '.github/workflows/check-guide.yml']
   pull_request:
-    paths: ['guide.html', 'tools/check_guide.py']
+    paths: ['guide.html', 'tools/**', '*.json', '.github/workflows/check-guide.yml']
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -13,3 +13,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tools/check_guide.py
+      - run: python tools/test_channel_names.py
