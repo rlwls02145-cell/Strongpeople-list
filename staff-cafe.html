@@ -625,7 +625,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
   window.__autoSet = autoSet;
 
   /* ═════════ 탭 B ═════════ */
-  var GAS_DEFAULT_URL = 'https://script.google.com/macros/s/AKfycbxsy_scVN8hpWtRGYsqJhI2i9eoYT3fxSxZULWgk8BcNoKfbAf5EjY70GFkq02Et6GykA/exec';   // 사내 웹앱(/exec) 기본 주소 — 배포 뒤 여기만 채운다
+  var GAS_DEFAULT_URL = 'https://script.google.com/macros/s/AKfycbyKj-9qAhnmcHmx_E-j8i9p0QmkuuMlC2WSPBOj3ayR3tQixtiQCfqDyOfw0bql1S7b_g/exec';   // 사내 웹앱(/exec) 기본 주소 — 배포 뒤 여기만 채운다
   var PV = [];   // {cafe, url, ids[], all, status, match:{name,url}|null, src}
   function initB() {
     $('gasUrl').value = localStorage.getItem('sp_staff_gas_url') || GAS_DEFAULT_URL;   // 저장값이 없을 때만 기본 URL (PIN 은 코드에 두지 않고 직원이 1회 입력)
