@@ -597,10 +597,69 @@ function cleanList_(a, maxN, maxLen) {
   return out;
 }
 
+/* ── 조회 캐시(CacheService, TTL 300초) ──
+   값 1개는 100KB 제한이라 결과 JSON을 20,000자 조각(한글 3바이트 기준 약 60KB)으로 나눠 저장한다. 본 키에는 조각 수만 둔다.
+   캐시에는 응답 JSON(PW 없음)만 담는다. force:true 면 건너뛰고 새로 읽어 갱신, update·undo 성공 시 counts·x_queue·해당 행 lookup 을 즉시 삭제한다. */
+var CACHE_TTL = 300, CACHE_CHUNK = 20000, CK_COUNTS = 'v1:counts', CK_XQ = 'v1:xq';
+function cacheGet_(key) {
+  try {
+    var c = CacheService.getScriptCache(), meta = c.get(key);
+    if (!meta) return null;
+    var n = Number(meta), keys = [];
+    for (var i = 0; i < n; i++) keys.push(key + '~' + i);
+    var parts = c.getAll(keys), txt = '';
+    for (var j = 0; j < n; j++) { var p = parts[key + '~' + j]; if (p == null) return null; txt += p; }
+    return JSON.parse(txt);
+  } catch (e) { return null; }
+}
+function cachePut_(key, obj) {
+  try {
+    var c = CacheService.getScriptCache(), txt = JSON.stringify(obj), n = Math.ceil(txt.length / CACHE_CHUNK) || 1, put = {};
+    if (n > 40) return;
+    for (var i = 0; i < n; i++) put[key + '~' + i] = txt.substr(i * CACHE_CHUNK, CACHE_CHUNK);
+    put[key] = String(n);
+    c.putAll(put, CACHE_TTL);
+  } catch (e) { /* 캐시 실패는 조회를 막지 않는다 */ }
+}
+function cacheDel_(keys) {
+  try {
+    var c = CacheService.getScriptCache(), metas = c.getAll(keys), all = [];
+    keys.forEach(function (k) {
+      all.push(k);
+      for (var i = 0, n = Number(metas[k]) || 0; i < n; i++) all.push(k + '~' + i);
+    });
+    c.removeAll(all);
+  } catch (e) {}
+}
+/** 캐시 적중이면 그대로, 아니면(또는 force) fn() 실행 후 ok:true 만 저장 */
+function cached_(key, force, fn) {
+  if (!force) { var hit = cacheGet_(key); if (hit) { hit.cached = true; return hit; } }
+  var res = fn();
+  if (res && res.ok) cachePut_(key, res);
+  return res;
+}
+function lkKeys_(cafeName, url) {
+  var out = [], slug = url ? spaSlug_(url) : '', nm = str_(cafeName).replace(/\s+/g, '');
+  if (slug) out.push('v1:lk:u:' + slug);
+  if (nm) out.push('v1:lk:n:' + nm);
+  return out;
+}
+function lkKeyOfReq_(req) {
+  var slug = req.url ? spaSlug_(req.url) : '';
+  return slug ? 'v1:lk:u:' + slug : 'v1:lk:n:' + str_(req.cafe).replace(/\s+/g, '');
+}
+/** 쓰기 후: counts·x_queue·바뀐 행(카페명·URL 양쪽 키)의 lookup 캐시 삭제 */
+function invalidateRows_(pairs) {
+  var keys = [CK_COUNTS, CK_XQ];
+  pairs.forEach(function (p) { lkKeys_(p[0], p[1]).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); }); });
+  cacheDel_(keys);
+}
+
 /* ── 조회 계열 ── */
 
 /** 카페별 실시간 가능 계정 수(H열). 사내 전용 — 공개 cafe_data.json 에는 숫자를 저장하지 않는다. {슬러그: 최댓값} */
-function actCounts_() {
+function actCounts_(force) { return cached_(CK_COUNTS, force, actCountsRaw_); }
+function actCountsRaw_() {
   var sh = spaSheet_(), last = sh.getLastRow();
   var n = Math.max(last - SPA_FIRST_ROW + 1, 1);
   var v = sh.getRange(SPA_FIRST_ROW, SPA_COL_H, n, SPA_COL_K - SPA_COL_H + 1).getValues();
@@ -629,6 +688,10 @@ function blockMeta_(ctx, b) {
 }
 
 function actLookup_(req) {
+  if (!str_(req.url) && !str_(req.cafe)) return { ok: false, error: '카페명 또는 URL 이 필요합니다.' };
+  return cached_(lkKeyOfReq_(req), req.force === true, function () { return actLookupRaw_(req); });
+}
+function actLookupRaw_(req) {
   var ctx = spaHead_(spaSheet_()), jk = spaJK_(ctx);
   var idx = spaFindRows_(ctx, req, jk);
   if (!idx.length) return { ok: false, error: '시트에서 카페 행을 찾지 못했습니다.' };
@@ -651,7 +714,8 @@ function actLookup_(req) {
 }
 
 /** 시트 전체에서 상태창이 X(탈퇴 대기)인 칸만 모아 카페별로 */
-function actXQueue_() {
+function actXQueue_(force) { return cached_(CK_XQ, force, actXQueueRaw_); }
+function actXQueueRaw_() {
   var ctx = spaHead_(spaSheet_());
   var n = ctx.lastRow - SPA_FIRST_ROW + 1;
   if (n < 1) return { ok: true, cafes: [], total: 0 };
@@ -682,7 +746,7 @@ function actUpdate_(req) {
   if (!items.length || items.length > 50) return { ok: false, error: 'items 는 1~50건이어야 합니다.' };
   var dry = !!req.dryRun;
   var ctx = spaHead_(spaSheet_()), jk = spaJK_(ctx);
-  var results = [], hist = [], wrote = 0;
+  var results = [], hist = [], wrote = 0, touched = [];
   var stamp = nowStamp_();
   items.forEach(function (it) {
     it = it || {};
@@ -713,11 +777,13 @@ function actUpdate_(req) {
         ctx.sh.getRange(row, b.sc + 1).setValue(to);
         hist.push({ k: Date.now() + '' + Math.floor(Math.random() * 900 + 100), t: stamp, cafe: str_(jk[idx[0]][0]), id: b.id, from: from, to: to, row: row, col: b.sc + 1 });
         wrote++;
+        touched.push([str_(jk[idx[0]][0]), str_(jk[idx[0]][1])]);
       }
       done.push(b.id);
     });
     results.push({ cafe: it.cafe, row: row, status: to, done: done, same: same, miss: miss, ok: miss.length === 0 && (done.length + same.length) > 0 });
   });
+  if (wrote) invalidateRows_(touched);
   return { ok: true, dryRun: dry, wrote: wrote, results: results, hist: hist };
 }
 
@@ -734,6 +800,8 @@ function actUndo_(req) {
   var undo = { k: Date.now() + '' + Math.floor(Math.random() * 900 + 100), t: nowStamp_(), cafe: e.cafe, id: e.id, from: e.to, to: e.from, row: e.row, col: e.col, undo: true, undone: true };
   var list = [undo].concat(h).slice(0, HIST_MAX);
   PropertiesService.getScriptProperties().setProperty(HIST_KEY, JSON.stringify(list));
+  var jkRow = sh.getRange(e.row, SPA_COL_J, 1, 2).getValues()[0];
+  invalidateRows_([[e.cafe, str_(jkRow[1])], [str_(jkRow[0]), str_(jkRow[1])]]);
   return { ok: true, undone: e.id };
 }
 
@@ -762,10 +830,10 @@ function actPresetDelete_(req) {
 function doGet(e) {
   try {
     var a = str_(e && e.parameter && e.parameter.action) || 'ping';
-    if (a === 'counts') return json_(actCounts_());
+    if (a === 'counts') return json_(actCounts_(e.parameter.force === '1'));
     if (a === 'history') return json_({ ok: true, history: readHistory_() });
     if (a === 'presets') return json_({ ok: true, presets: readPresets_() });
-    return json_({ ok: true, ping: 'staff-cafe webapp v3' });
+    return json_({ ok: true, ping: 'staff-cafe webapp v5 (cache)' });
   } catch (err) {
     return json_({ ok: false, error: String(err && err.message || err) });
   }
@@ -775,11 +843,11 @@ function doPost(e) {
   try {
     var req = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     var a = str_(req.action) || 'update', res;
-    if (a === 'counts') res = actCounts_();
+    if (a === 'counts') res = actCounts_(req.force === true);
     else if (a === 'history') res = { ok: true, history: readHistory_() };
     else if (a === 'presets') res = { ok: true, presets: readPresets_() };
     else if (a === 'lookup') res = actLookup_(req);
-    else if (a === 'x_queue') res = actXQueue_();
+    else if (a === 'x_queue') res = actXQueue_(req.force === true);
     else if (a === 'update' || a === 'undo' || a === 'preset_save' || a === 'preset_delete') {
       res = withLock_(function () {
         if (a === 'update') { var r = actUpdate_(req); if (r.ok && r.hist.length) pushHistory_(r.hist); delete r.hist; return r; }
