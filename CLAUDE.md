@@ -184,6 +184,7 @@
 ## 6. 배포·검수 절차
 
 1. 로컬에서 수정 → `git add` → `git commit` → `git push origin main`
+   - 안전 규칙(`.env` 열람 금지·`git reset --hard`/`git clean`/`gh pr merge` 차단·`git push` 전 확인)은 `.claude/settings.json`으로 강제됨.
 2. 1분 뒤 Pages 반영 확인: 모든 페이지 HTTP 200
 3. PC 1440×900 · 모바일 390×844에서 확인
    - 콘솔·페이지 에러 0
