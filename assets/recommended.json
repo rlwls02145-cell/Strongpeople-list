@@ -169,7 +169,8 @@
     "군산맘",
     "일산아지매",
     "캠핑퍼스트",
-    "자영업자의 쉼터"
+    "자영업자의 쉼터",
+    "헤이든"
   ],
   "cafe": [
     "강남엄마목동엄마",
@@ -221,18 +222,18 @@
     "디미토리"
   ],
   "updated_at": "2026-12-18",
-  "generated_at": "2026-12-18 14:42",
+  "generated_at": "2026-12-18 18:25",
   "source": "appsscript",
   "threshold": {
     "cafe": 20,
     "hotdeal": 20
   },
   "counts": {
-    "cafeList": 170,
+    "cafeList": 171,
     "cafe": 21,
     "commHotdeal": 13,
     "commGeneral": 9,
-    "sheet_cafe": 169,
+    "sheet_cafe": 170,
     "sheet_hotdeal": 27
   },
   "unmatched": {
