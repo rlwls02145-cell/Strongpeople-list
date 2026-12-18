@@ -191,7 +191,8 @@
     "천아베베",
     "부산맘",
     "모여라리뷰",
-    "맘스홀릭"
+    "맘스홀릭",
+    "파워부산맘"
   ],
   "commHotdeal": [
     "핫딜언니",
@@ -219,8 +220,8 @@
     "디시인사이드",
     "디미토리"
   ],
-  "updated_at": "2026-12-17",
-  "generated_at": "2026-12-17 12:17",
+  "updated_at": "2026-12-18",
+  "generated_at": "2026-12-18 14:42",
   "source": "appsscript",
   "threshold": {
     "cafe": 20,
@@ -228,11 +229,11 @@
   },
   "counts": {
     "cafeList": 170,
-    "cafe": 20,
+    "cafe": 21,
     "commHotdeal": 13,
     "commGeneral": 9,
     "sheet_cafe": 169,
-    "sheet_hotdeal": 26
+    "sheet_hotdeal": 27
   },
   "unmatched": {
     "cafe": [
