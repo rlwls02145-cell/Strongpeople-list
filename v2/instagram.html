@@ -582,7 +582,7 @@
 .ig-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:10px 4px 8px}
 .ig-cnt{font-size:13px;font-weight:700;color:var(--ink-2)}
 .ig-wrap{border:1px solid var(--line);border-radius:14px;background:var(--card,#fff);overflow:hidden}
-.ig-row{display:grid;grid-template-columns:104px minmax(0,1fr) 120px 128px;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line-2)}
+.ig-row{display:grid;grid-template-columns:24px 104px minmax(0,1fr) 120px 128px;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line-2)}
 .ig-row:last-child{border-bottom:0}
 .ig-row:hover{background:var(--paper)}
 .ig-f{font-family:var(--mono);font-size:15px;font-weight:800;letter-spacing:-.04em;color:var(--accent-ink);font-variant-numeric:tabular-nums}
@@ -593,6 +593,25 @@
 .ig-grp{padding:12px 4px 6px;font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em;border-bottom:2px solid var(--ink)}
 .ig-grp b{font-family:var(--mono);font-size:12px;color:var(--ink-3,#777);margin-left:4px}
 .ig-card .ig-two{display:flex;gap:14px;flex-wrap:wrap}
+.ig-card .ig-tg{margin-top:2px;display:flex;align-items:center;justify-content:space-between;width:100%;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);font:inherit;font-size:12.5px;font-weight:800;color:var(--accent-ink);cursor:pointer}
+.ig-card .ig-tg i{font-style:normal;transition:transform .25s}
+.ig-card.open .ig-tg i{transform:rotate(180deg)}
+.ig-card .ig-posts{display:none;flex-direction:column;gap:4px}
+.ig-card.open .ig-posts{display:flex}
+.ig-card .ig-posts a{display:flex;align-items:center;justify-content:space-between;min-height:38px;padding:0 10px;border-radius:8px;background:var(--paper-2);font-size:12.5px;font-weight:600;color:var(--ink);margin:0}
+.ig-card .ig-posts a::after{content:"↗";color:var(--ink-3)}
+.ig-card .ig-posts em{font-style:normal;font-size:12px;color:var(--ink-3);padding:6px 2px}
+.ig-ck{width:20px;height:20px;accent-color:var(--accent);cursor:pointer}
+.ig-sel{position:sticky;bottom:0;z-index:30;display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:12px 16px;border-radius:14px;background:#0B0B0B;color:#fff;box-shadow:0 -6px 24px rgba(0,0,0,.18)}
+.ig-sel.on{display:flex}
+.ig-sel b{font-family:var(--mono);font-size:15px}
+.ig-sel span{font-size:13px;font-weight:600;color:rgba(255,255,255,.8)}
+.ig-sel .acts{display:flex;gap:8px}
+.ig-sel button{min-height:44px;padding:0 16px;border:0;border-radius:999px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.ig-sel .cp{background:#FEE500;color:#191919}
+.ig-sel .rs{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.ig-row.sel{background:rgba(255,210,63,.12)}
+.ig-eff{font-size:11px;font-weight:700;color:var(--ink-3);font-family:var(--mono)}
 .ig-pw{font-size:10px;font-weight:800;color:#fff;background:var(--accent);border-radius:999px;padding:2px 7px}
 .ig-p{font-family:var(--mono);font-size:14px;font-weight:800;letter-spacing:-.04em;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
 .ig-p small{font-family:var(--sans);font-size:10.5px;font-weight:700;opacity:.7}
@@ -609,8 +628,8 @@
 .ig-note{margin-top:14px;font-size:12px;line-height:1.7;color:var(--ink-3)}
 @media (max-width:900px){.ig-pp-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){
- .ig-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n f" "n p" "g g";gap:4px 10px;padding:12px 13px}
- .ig-row .ig-n{grid-area:n}.ig-row .ig-f{grid-area:f;text-align:right}.ig-row .ig-p{grid-area:p}.ig-row .ig-go{grid-area:g;justify-self:stretch;margin-top:6px}
+ .ig-row{grid-template-columns:24px minmax(0,1fr) auto;grid-template-areas:"c n f" "c n p" "g g g";gap:4px 10px;padding:12px 13px}
+ .ig-row .ig-ck{grid-area:c;align-self:start;margin-top:3px}.ig-row .ig-n{grid-area:n}.ig-row .ig-f{grid-area:f;text-align:right}.ig-row .ig-p{grid-area:p}.ig-row .ig-go{grid-area:g;justify-self:stretch;margin-top:6px}
  .ig-pp-g{grid-template-columns:1fr}
 }
 </style>
@@ -647,14 +666,14 @@
 
 <section class="hero">
   <div class="hero-in">
-    <h1><span class="fx-hl">인스타 <span id="hN">0</span>곳 단가와 팔로워를 한눈에 확인하세요.</span></h1>
+    <h1><span class="fx-hl">인스타 <span id="hN">164</span>곳 단가와 팔로워를 한눈에 확인하세요.</span></h1>
     <div class="ig-sum">
-      <div><b data-n="hN2">0</b><span>전체 채널</span></div>
-      <div><b id="hMin">0</b><span>최저 건당 단가</span></div>
+      <div><b data-n="hN2">164곳</b><span>전체 채널</span></div>
+      <div><b id="hMin">150,000원</b><span>최저 건당 단가</span></div>
     </div>
     <div class="hero-act">
       <a class="hbtn p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">30초 신청하기 <i>↗</i></a>
-      <a class="hbtn g" href="./references.html?client=1&amp;tab=insta">레퍼런스 보기</a>
+      <a class="hbtn g" href="#ppT">파워페이지 8곳 보기</a>
     </div>
   </div>
 </section>
@@ -673,8 +692,15 @@
     <select class="sortsel" id="sort" aria-label="정렬">
       <option value="cat">카테고리별 (기본)</option>
       <option value="f_desc">팔로워 많은 순</option>
+      <option value="eff">가성비 순 (팔로워÷단가)</option>
       <option value="p_asc">단가 낮은 순</option>
       <option value="p_desc">단가 높은 순</option>
+    </select>
+    <select class="sortsel" id="bud" aria-label="건당 예산">
+      <option value="0">건당 예산 전체</option>
+      <option value="200000">건당 20만 원 이하</option>
+      <option value="300000">건당 30만 원 이하</option>
+      <option value="500000">건당 50만 원 이하</option>
     </select>
   </div>
   <section class="filters" aria-label="카테고리 필터"><div class="frow"><div class="chips" id="chips"></div></div></section>
@@ -682,6 +708,7 @@
   <section class="ig-list" id="list">
     <div class="ig-head"><span class="ig-cnt" id="cnt"></span></div>
     <div class="ig-wrap" id="rows"></div>
+    <div class="ig-sel" id="sel" role="region" aria-label="선택한 채널"><span id="selT"></span><div class="acts"><button type="button" class="rs" id="selRs">선택 해제</button><button type="button" class="cp" id="selCp">카톡 문의 문구 복사</button></div></div>
     <p class="ig-note">표기 단가는 건당 VAT 별도이며, 계정 사정과 일정에 따라 조정될 수 있습니다. 노출·도달 수치는 보장하지 않습니다.</p>
   </section>
 
@@ -731,24 +758,29 @@ const fmtF = n => n >= 10000 ? (Math.round(n / 1000) / 10).toString().replace(/\
 const won = n => Number(n).toLocaleString('ko-KR');
 const priceH = r => r.p > 0 ? won(r.p) + '<small>원</small>' : '<small>문의</small>';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ST = { q: '', k: -1, sort: 'cat' };
+const ST = { q: '', k: -1, sort: 'cat', bud: 0 };
+const SEL = new Set();
+const KAKAO = 'https://pf.kakao.com/_xezeMn';
 let ROWS = DATA.rows;
 const CATN = {};
 DATA.chips.forEach(c => { CATN[c[0]] = c[1]; });
 function paintPP() {
   const pk = ROWS.filter(r => r.pk).sort((a, b) => b.f - a.f);
   const tot = pk.reduce((s, r) => s + r.f, 0);
+  const wasOpen = Array.prototype.map.call(document.querySelectorAll('#pp .ig-card.open'), c => c.dataset.a);
   document.getElementById('pp').innerHTML = pk.map(r =>
-    '<div class="ig-card"><span class="n">' + esc(r.n) + '</span><span class="f">' + fmtF(r.f) + '</span><span class="p">' + (r.p > 0 ? '건당 ' + won(r.p) + '원' : '단가 문의') + ' · ' + esc(r.c) + '</span><span class="ig-two"><a href="' + esc(r.u) + '" target="_blank" rel="noopener">인스타 보기 ↗</a><a href="./references.html?client=1&amp;tab=insta&amp;channel=' + encodeURIComponent(r.a) + '">레퍼런스 보기</a></span></div>').join('');
+    '<div class="ig-card" data-a="' + esc(r.a) + '"><span class="n">' + esc(r.n) + '</span><span class="f">' + fmtF(r.f) + '</span><span class="p">' + (r.p > 0 ? '건당 ' + won(r.p) + '원' : '단가 문의') + ' · ' + esc(r.c) + '</span><span class="ig-two"><a href="' + esc(r.u) + '" target="_blank" rel="noopener">인스타 보기 ↗</a></span><button type="button" class="ig-tg" aria-expanded="false">대표 게시물 4건 <i aria-hidden="true">▾</i></button><div class="ig-posts"></div></div>').join('');
+  wasOpen.forEach(h => { const b = document.querySelector('#pp .ig-card[data-a="' + h + '"] .ig-tg'); if (b) b.click(); });
   return tot;
 }
 function filtered() {
   const q = ST.q.trim().toLowerCase();
-  let a = ROWS.filter(r => (ST.k < 0 || r.k === ST.k) && (!q || (r.n + ' ' + r.c + ' ' + r.t + ' ' + r.a).toLowerCase().indexOf(q) > -1));
+  let a = ROWS.filter(r => (ST.k < 0 || r.k === ST.k) && (!ST.bud || (r.p > 0 && r.p <= ST.bud)) && (!q || (r.n + ' ' + r.c + ' ' + r.t + ' ' + r.a).toLowerCase().indexOf(q) > -1));
   const s = ST.sort;
   const pa = r => r.p > 0 ? r.p : 1e12;
+  const ef = r => r.p > 0 ? r.f / r.p : -1;
   const ko = r => { const i = DATA.chips.findIndex(c => c[0] === r.k); return i < 0 ? 99 : i; };
-  a.sort((x, y) => s === 'cat' ? ko(x) - ko(y) || y.f - x.f : s === 'p_asc' ? pa(x) - pa(y) || y.f - x.f : s === 'p_desc' ? y.p - x.p || y.f - x.f : y.f - x.f);
+  a.sort((x, y) => s === 'eff' ? ef(y) - ef(x) || y.f - x.f : s === 'cat' ? ko(x) - ko(y) || y.f - x.f : s === 'p_asc' ? pa(x) - pa(y) || y.f - x.f : s === 'p_desc' ? y.p - x.p || y.f - x.f : y.f - x.f);
   return a;
 }
 function paintChips() {
@@ -763,11 +795,12 @@ function paint() {
   document.getElementById('cnt').textContent = a.length + '곳' + (a.length === ROWS.length ? ' 전체' : ' / 전체 ' + ROWS.length + '곳');
   let lastK = null;
   document.getElementById('rows').innerHTML = a.length ? a.map(r =>
-    (ST.sort === 'cat' && r.k !== lastK ? (lastK = r.k, '<div class="ig-grp">' + esc(CATN[r.k] || '기타') + ' <b>' + a.filter(x => x.k === r.k).length + '곳</b></div>') : '') + '<div class="ig-row"><span class="ig-f">' + fmtF(r.f) + '</span>'
+    (ST.sort === 'cat' && r.k !== lastK ? (lastK = r.k, '<div class="ig-grp">' + esc(CATN[r.k] || '기타') + ' <b>' + a.filter(x => x.k === r.k).length + '곳</b></div>') : '') + '<div class="ig-row' + (SEL.has(r.a) ? ' sel' : '') + '"><input class="ig-ck" type="checkbox" data-a="' + esc(r.a) + '" aria-label="' + esc(r.n) + ' 선택"' + (SEL.has(r.a) ? ' checked' : '') + '><span class="ig-f">' + fmtF(r.f) + '</span>'
     + '<span class="ig-n"><b>' + esc(r.n) + '</b><span class="ig-tag">' + esc(r.c) + '</span>' + (r.pk ? '<span class="ig-pw">패키지 가능</span>' : '') + '</span>'
-    + '<span class="ig-p">' + priceH(r) + '</span>'
+    + '<span class="ig-p">' + priceH(r) + (ST.sort === 'eff' && r.p > 0 ? '<br><span class="ig-eff">1만 원당 ' + (r.f / r.p * 10000).toFixed(1) + '만 명</span>' : '') + '</span>'
     + '<a class="ig-go" href="' + esc(r.u) + '" target="_blank" rel="noopener">인스타 보기 ↗</a></div>').join('')
     : '<p class="ig-empty">조건에 맞는 채널이 없습니다. 검색어나 카테고리를 바꿔 보세요.</p>';
+  if (typeof selBar === 'function') selBar();
 }
 function head() {
   const tot = paintPP();
@@ -780,6 +813,47 @@ document.getElementById('q').addEventListener('input', e => { ST.q = e.target.va
 document.getElementById('qclr').addEventListener('click', () => { const i = document.getElementById('q'); i.value = ''; ST.q = ''; paint(); i.focus(); });
 document.getElementById('sort').addEventListener('change', e => { ST.sort = e.target.value; paint(); });
 document.getElementById('chips').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; ST.k = +b.dataset.k; paintChips(); paint(); });
+function selBar() {
+  const L = ROWS.filter(r => SEL.has(r.a));
+  const sum = L.reduce((t, r) => t + (r.p > 0 ? r.p : 0), 0);
+  const el = document.getElementById('sel');
+  el.classList.toggle('on', L.length > 0);
+  document.getElementById('selT').innerHTML = '<b>' + L.length + '곳</b> 선택 · 합계 <b>' + won(sum) + '원</b> (VAT 별도)';
+  return { L, sum };
+}
+function kakaoText() {
+  const o = selBar();
+  return '[인스타 채널 문의]\n선택 ' + o.L.length + '곳 · 건당 단가 합계 ' + won(o.sum) + '원 (VAT 별도)\n\n'
+    + o.L.map((r, i) => (i + 1) + '. ' + r.n + ' (@' + r.a + ') 팔로워 ' + won(r.f) + ' · ' + (r.p > 0 ? won(r.p) + '원' : '단가 문의')).join('\n')
+    + '\n\n브랜드·제품명과 희망 일정을 이어서 적겠습니다.';
+}
+function copyText(t) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+  return new Promise((ok, no) => { const x = document.createElement('textarea'); x.value = t; x.style.position = 'fixed'; x.style.opacity = '0'; document.body.appendChild(x); x.select(); try { document.execCommand('copy') ? ok() : no(); } catch (e) { no(e); } x.remove(); });
+}
+document.getElementById('rows').addEventListener('change', e => {
+  const c = e.target.closest('.ig-ck'); if (!c) return;
+  c.checked ? SEL.add(c.dataset.a) : SEL.delete(c.dataset.a);
+  c.closest('.ig-row').classList.toggle('sel', c.checked); selBar();
+});
+document.getElementById('selRs').addEventListener('click', () => { SEL.clear(); paint(); selBar(); });
+document.getElementById('selCp').addEventListener('click', e => {
+  const b = e.currentTarget; if (!SEL.size) return;
+  copyText(kakaoText()).then(() => { b.textContent = '복사됨 · 카톡 창에 붙여넣기'; window.open(KAKAO, '_blank', 'noopener'); }, () => { b.textContent = '복사 실패 · 직접 선택해 주세요'; });
+  setTimeout(() => { b.textContent = '카톡 문의 문구 복사'; }, 3500);
+});
+document.getElementById('bud').addEventListener('change', e => { ST.bud = +e.target.value; paint(); });
+document.getElementById('pp').addEventListener('click', e => {
+  const b = e.target.closest('.ig-tg'); if (!b) return;
+  const card = b.closest('.ig-card'), box = card.querySelector('.ig-posts');
+  const open = !card.classList.contains('open');
+  if (open && !box.dataset.done) {
+    const list = (window.SP_IG_POSTS || {})[card.dataset.a.toLowerCase()];
+    box.innerHTML = list ? list.map((x, i) => '<a href="https://www.instagram.com/' + esc(x[0]) + '" target="_blank" rel="noopener">' + esc(x[1] || ((x[0].indexOf('reel/') === 0 ? '릴스 ' : '게시물 ') + (i + 1))) + '</a>').join('') : '<em>게시물 정보를 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요.</em>';
+    if (list) box.dataset.done = '1';
+  }
+  card.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+});
 head(); paintChips(); paint();
 /* followers.json 수치가 화면 값보다 우선 — 다시 받아 덮어쓴다 */
 fetch('../followers.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {

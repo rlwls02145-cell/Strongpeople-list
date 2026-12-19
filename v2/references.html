@@ -479,7 +479,7 @@ html body #indchips .tc{border-radius:4px}
         <a href="./references.html?client=1" class="on" aria-current="page">진행 사례</a>
         <a href="./guide.html?client=1">작성 가이드</a>
       </div>
-      <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
+      <a class="kakao" data-kk href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
     </nav>
     <button class="internal" id="clientLink" type="button" style="font-size:11.5px;font-weight:650;color:var(--ink-3);padding:6px 8px">고객용 링크</button>
   </div>
@@ -567,7 +567,7 @@ html body #indchips .tc{border-radius:4px}
     <div class="list-head">
       <h2 id="listTitle">카페 진행 레퍼런스</h2>
       <span id="listSub">18개 업종 · 555건</span>
-      <a class="lnk" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">업종별 추가 레퍼런스 요청 →</a>
+      <a class="lnk" data-kk href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">업종별 추가 레퍼런스 요청 →</a>
     </div>
     <div class="topchips" id="topchips" hidden>
       <div class="chiprow" id="grpchips" role="group" aria-label="업종 필터"></div>
@@ -589,7 +589,7 @@ html body #indchips .tc{border-radius:4px}
     </div>
     <div class="cta-act">
       <a class="p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기 ↗</a>
-      <a class="g" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡 상담</a>
+      <a class="g" data-kk href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡 상담</a>
     </div>
   </section>
 
@@ -1078,7 +1078,13 @@ $('#indCopy').onclick = () => {
   });
 };
 
+/* 인스타 탭은 박지현 팀장(010-2878-4616) 채널, 나머지 탭은 강한사람들 대표 채널 */
+function syncKakao() {
+  const u = state.tab === 'insta' ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';
+  document.querySelectorAll('a[data-kk]').forEach(a => { a.href = u; });
+}
 function render() {
+  syncKakao();
   const hasBest = !state.q.trim() && state.ind === -1 && !state.k && !state.type && renderBest();
   $('#best').hidden = !hasBest;
   const S = SECTIONS[state.tab];
