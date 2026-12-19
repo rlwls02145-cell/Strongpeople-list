@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>진행 사례 | (주)강한사람들 · 그느드컴퍼니</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="(주)강한사람들">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://proposal.strongpeople-ad.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://proposal.strongpeople-ad.com/assets/og.png">
+<meta name="twitter:title" content="진행 사례 | (주)강한사람들 · 그느드컴퍼니">
+<meta name="twitter:description" content="카페·핫딜·스레드·인스타·블로그·언론 기사의 원문 링크를 업종별로 모았어요. 오래된 글은 삭제돼 안 열릴 수 있어요.">
+<meta name="description" content="카페·핫딜·스레드·인스타·블로그·언론 기사의 원문 링크를 업종별로 모았어요. 오래된 글은 삭제돼 안 열릴 수 있어요.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="진행 사례 | (주)강한사람들">
+<meta property="og:description" content="카페·핫딜·스레드·인스타·블로그·언론 기사의 원문 링크를 업종별로 모았어요. 오래된 글은 삭제돼 안 열릴 수 있어요.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<style>
+  :root{
+    --paper:#F7F4EE; --paper-2:#EFEAE1; --paper-3:#E8E2D7;
+    --card:#FFFDF9; --ink:#0C1A2B; --ink-2:#41546B; --ink-3:#7B8899;
+    --line:#E1DACE; --line-2:#EDE8DF;
+    --accent:#1E4FD8; --accent-ink:#163EA8; --accent-soft:#EBF0FC;
+    --navy:#07172A;
+    --sans:"Wanted Sans Variable","Wanted Sans Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+    --shadow:0 1px 2px rgba(12,26,43,.04),0 12px 28px -20px rgba(12,26,43,.22);
+    --topbar:58px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#0A1119; --paper-2:#0F1925; --paper-3:#16222F;
+      --card:#111C29; --ink:#F1F4F8; --ink-2:#B9C5D3; --ink-3:#8593A5;
+      --line:#233342; --line-2:#1B2937;
+      --accent:#8AA9FF; --accent-ink:#AFC4FF; --accent-soft:rgba(138,169,255,.13);
+      --navy:#050C15;
+      --shadow:0 1px 2px rgba(0,0,0,.35),0 16px 32px -22px rgba(0,0,0,.8);
+    }
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+    font-size:15px;line-height:1.55;letter-spacing:-.011em;overflow-x:hidden;
+    word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,p,ul,ol{margin:0}
+  ul,ol{padding:0;list-style:none}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+  .skip{position:absolute;left:-9999px}
+
+  /* ── top ── */
+  .topbar{
+    position:sticky;top:0;z-index:60;height:var(--topbar);
+    background:color-mix(in srgb,var(--paper) 90%,transparent);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{max-width:1240px;margin:0 auto;height:100%;padding:0 20px;display:flex;align-items:center;gap:14px}
+  .brand{display:flex;flex-direction:column;justify-content:center;line-height:1.3;flex:none}
+  .brand b{font-size:15px;font-weight:800;letter-spacing:-.04em}
+  .brand span{font-size:9px;letter-spacing:.14em;color:var(--ink-3);margin-top:1px}
+  .topnav{display:flex;align-items:center;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+  .topnav::-webkit-scrollbar{display:none}
+  .topnav a{font-size:12.5px;font-weight:550;color:var(--ink-2);padding:7px 10px;border-radius:999px;white-space:nowrap}
+  .topnav a:hover{background:var(--paper-2);color:var(--ink)}
+  .topnav a.on{color:var(--ink);font-weight:700;background:var(--paper-2)}
+  .topnav a.kakao{background:var(--ink);color:var(--paper);font-weight:650;margin-left:4px}
+  .client-badge{display:none;font-size:10px;font-weight:800;color:#fff;background:var(--accent);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:2px}
+  html.client .client-badge{display:inline-block}
+  html.client .internal{display:none !important}
+
+  /* ── hero ── */
+  .hero{background:radial-gradient(120% 160% at 88% 0%,#17406C 0%,#0B2138 46%,#06121F 100%);color:#fff}
+  .hero-in{max-width:1240px;margin:0 auto;padding:26px 20px 24px;display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
+  .hero-tag{font-size:10.5px;letter-spacing:.14em;color:#9DBCFF;font-weight:650;margin-bottom:8px}
+  .hero h1{font-size:clamp(24px,3vw,32px);line-height:1.24;letter-spacing:-.045em;font-weight:800}
+  .hero p{margin-top:8px;font-size:13px;line-height:1.6;color:rgba(243,246,251,.66);max-width:46em}
+  .hero .fx-hl{--fx-hl:rgba(143,203,210,.32)}
+  .hero-stats{display:flex;gap:22px;margin-left:auto}
+  .hero-stats div{text-align:right}
+  .hero-stats b{display:block;font-size:22px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .hero-stats span{display:block;font-size:10.5px;color:rgba(243,246,251,.5);margin-top:2px}
+
+  /* ── controls ── */
+  .wrap{max-width:1240px;margin:0 auto;padding:0 20px 100px}
+  .controls{position:sticky;top:var(--topbar);z-index:50;background:color-mix(in srgb,var(--paper) 94%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px 0 9px;margin-bottom:12px}
+  .rtabs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+  .rtabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:650;color:var(--ink-2);white-space:nowrap;transition:.16s}
+  .tab b{font-size:11px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .tab.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .tab.on b{color:color-mix(in srgb,var(--paper) 62%,transparent)}
+  .srow{display:flex;gap:8px;align-items:center;margin-top:8px}
+  .search{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 13px;height:38px}
+  .search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .search svg{flex:none;opacity:.42}
+  .search input{flex:1;min-width:0;border:0;background:none;outline:none;font:inherit;font-size:13.5px;color:var(--ink);height:100%}
+  .search input::-webkit-search-cancel-button{display:none}
+  .clr{flex:none;width:20px;height:20px;border-radius:50%;background:var(--paper-3);color:var(--ink-2);font-size:10px;display:grid;place-items:center}
+  .clr[hidden]{display:none}
+  .cnt{flex:none;padding-right:2px;font-size:12px;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:2px}
+  .cnt b{color:var(--ink);font-weight:750}
+
+  /* ── note ── */
+  .note{border:1px solid var(--line);background:var(--card);border-radius:12px;margin-bottom:12px;overflow:hidden}
+  .note summary{list-style:none;cursor:pointer;padding:10px 14px;font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:7px}
+  .note summary::-webkit-details-marker{display:none}
+  .note summary::after{content:"▾";margin-left:auto;color:var(--ink-3);font-size:11px}
+  .note[open] summary::after{content:"▴"}
+  .note-body{padding:0 14px 13px;font-size:12.5px;line-height:1.7;color:var(--ink-2);border-top:1px solid var(--line-2);padding-top:11px}
+  .note-body li{position:relative;padding-left:11px;margin-top:4px}
+  .note-body li::before{content:"";position:absolute;left:0;top:8px;width:3px;height:3px;border-radius:50%;background:var(--ink-3)}
+  .note-body b{color:var(--ink)}
+
+  /* ── list ── */
+  .list-head{display:flex;align-items:baseline;gap:10px;padding:4px 2px 10px}
+  .list-head h2{font-size:13px;font-weight:750;letter-spacing:-.02em}
+  .list-head span{font-size:11.5px;color:var(--ink-3)}
+  .list-head .lnk{margin-left:auto;font-size:11.5px;color:var(--ink-3)}
+  .list-head .lnk:hover{color:var(--accent)}
+
+  .cards{display:grid;grid-template-columns:1fr;gap:7px}
+  .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+  .row:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}
+  .r-main{display:block;min-width:0}
+  .r-name{display:block;font-size:14px;font-weight:700;letter-spacing:-.03em;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .r-meta{margin-top:3px;display:flex;align-items:center;gap:0;flex-wrap:wrap;font-size:11px;color:var(--ink-3);line-height:1.45}
+  .r-meta span{white-space:nowrap}
+  .r-meta span:not(:last-child)::after{content:"·";margin:0 6px;color:var(--line);font-weight:700}
+  .kind{font-weight:650;color:var(--ink-2)}
+  .r-go{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:650;color:var(--ink-2);border:1px solid var(--line);border-radius:8px;padding:6px 9px;white-space:nowrap}
+  .r-go:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .r-go i{font-style:normal;font-size:10px;opacity:.7}
+  .empty{padding:50px 18px;text-align:center;border:1px dashed var(--line);border-radius:14px;margin-top:8px}
+  .empty b{display:block;font-size:15px;margin-bottom:5px}
+  .empty span{font-size:12.5px;color:var(--ink-3)}
+  mark{background:var(--accent-soft);color:var(--accent-ink);border-radius:3px;padding:0 1px}
+
+  /* ── PC wide view (사이드 패널 + 업종별 카드 그리드) ── */
+  .layout{display:block}
+  .side-in{min-width:0}
+  #pcgroups{display:none}
+  #best{margin:0 0 26px;padding:18px 18px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  .best-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 2px 12px}
+  .best-h b{font-size:16px;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+  .best-h span{font-size:12.5px;color:var(--ink-3);line-height:1.5}
+  .bestgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .bestgrid .pccard{position:relative}
+  .bestgrid .bno{position:absolute;top:10px;left:12px;font:800 11px/1 var(--mono,monospace);color:var(--accent)}
+  @media (max-width:900px){.bestgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:560px){.bestgrid{grid-template-columns:minmax(0,1fr)}#best{padding:14px 12px}}
+  .pcsec{margin-bottom:22px}
+  .pcsec:last-child{margin-bottom:4px}
+  .pcsec-h{display:flex;align-items:baseline;gap:8px;margin:0 2px 9px}
+  .pcsec-h .t{font-size:14px;font-weight:800;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+  .pcsec-h .n{font-size:11.5px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pcsec-h::after{content:"";flex:1;height:1px;background:var(--line-2);transform:translateY(-2px)}
+  .pcgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .pccard{
+    display:flex;flex-direction:column;gap:5px;min-width:0;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px 12px;
+    transition:border-color .15s,transform .15s,box-shadow .15s;
+  }
+  .pccard:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));transform:translateY(-1px);box-shadow:var(--shadow)}
+  .pc-top{display:flex;align-items:center;gap:6px;min-height:18px}
+  .pc-name{display:block;min-width:0;font-size:14px;font-weight:750;letter-spacing:-.03em;line-height:1.4;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row,.pccard{content-visibility:auto;contain-intrinsic-size:auto 76px}
+  .pc-sub{font-size:11.5px;color:var(--ink-3);line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pc-foot{margin-top:auto;display:flex;align-items:center;gap:6px;min-width:0}
+  .pc-go{margin-left:auto;flex:none;font-size:11px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+  .pccard:hover .pc-go{color:var(--accent)}
+  .rgw{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .rgw>a{flex:1}
+  .pc-m,.r-m{display:block;margin-top:6px;font-size:12px;font-weight:800;letter-spacing:-.02em;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+  .r-m{margin-top:3px}
+  .rgp{border:1px solid var(--line);border-radius:3px;background:var(--card)}
+  .rgp summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:40px;padding:0 12px;font-size:12.5px;font-weight:700}
+  .rgp summary::-webkit-details-marker{display:none}
+  .rgp summary::after{content:'▾';color:var(--ink-3)}
+  .rgp[open] summary::after{content:'▴'}
+  .rgp-l{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line)}
+  .rgp-l a{display:flex;align-items:center;min-height:44px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.4}
+  .rgp-l a:last-child{border-bottom:0}
+  .igins{margin:18px 0 0;border:1px solid var(--line);border-radius:3px;background:var(--card)}
+  .igins summary{cursor:pointer;padding:14px 16px;font-weight:700;font-size:14px;list-style:none}
+  .igins summary::-webkit-details-marker{display:none}
+  .igins summary em{font-style:normal;font-weight:400;color:var(--ink-3);margin-left:8px;font-size:12px}
+  .igins summary::after{content:'▾';float:right;color:var(--ink-3)}
+  .igins[open] summary::after{content:'▴'}
+  .igs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:0 14px 16px}
+  .igs a{display:block;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--paper-2)}
+  .igs img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
+  .igs span{display:block;padding:7px 8px;font-size:11px;line-height:1.45;color:var(--ink-2)}
+  @media (max-width:768px){.igs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .pcmore{margin:4px 0 0;text-align:center;font-size:11.5px;color:var(--ink-3)}
+  .side-cta{display:none}
+
+  /* ── 유형 뱃지 (색 + 글자 병기, 대비 4.5:1 이상) ── */
+  .tb{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px;letter-spacing:-.01em;white-space:nowrap;line-height:1.5;
+    --tb-bg:#E8E4DA;--tb-fg:#41546B;--tb-dot:#7B8899;background:var(--tb-bg);color:var(--tb-fg)}
+  .tb::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--tb-dot)}
+  .r-meta .tb::after{content:none}
+  .r-meta .tb{margin-right:7px}
+  .tb.r{--tb-bg:#E2EBFF;--tb-fg:#173C9C;--tb-dot:#2F63E0}
+  .tb.q{--tb-bg:#DDF2E4;--tb-fg:#14603A;--tb-dot:#1F9D5C}
+  .tb.i{--tb-bg:#EAF4F5;--tb-fg:#1E6C78;--tb-dot:#1E6C78}
+  .tb.h{--tb-bg:#F8E0E7;--tb-fg:#8A1B38;--tb-dot:#C93A5E}
+  @media (prefers-color-scheme:dark){
+    .tb{--tb-bg:#1E2B3A;--tb-fg:#B9C5D3;--tb-dot:#8593A5}
+    .tb.r{--tb-bg:rgba(110,150,255,.18);--tb-fg:#BCD0FF;--tb-dot:#8AA9FF}
+    .tb.q{--tb-bg:rgba(80,200,130,.16);--tb-fg:#A4E6BF;--tb-dot:#4FCB86}
+    .tb.i{--tb-bg:rgba(143,203,210,.16);--tb-fg:#8FCBD2;--tb-dot:#8FCBD2}
+    .tb.h{--tb-bg:rgba(255,110,140,.16);--tb-fg:#FFB8C8;--tb-dot:#FF7A98}
+  }
+  /* ── 중분류 칩 ── */
+  .topchips{margin:0 0 14px}
+  .topchips[hidden]{display:none}
+  .chiprow{display:flex;flex-wrap:wrap;gap:6px}
+  .chiprow + .chiprow{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+  .tc{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 13px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:12.5px;font-weight:650;color:var(--ink-2);white-space:nowrap}
+  .tc small{font-size:11px;font-weight:650;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .tc:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+  .tc.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+  .tc.on small{color:var(--accent-ink);opacity:.75}
+  .tc.sub{background:transparent;min-height:32px;font-size:12px}
+  .tc.sub.on{background:var(--accent-soft)}
+  .chiplabel{flex:none;align-self:center;font-size:11px;font-weight:700;color:var(--ink-3);padding-right:2px}
+  /* ── 유형별 소제목 ── */
+  .pcsub{display:flex;align-items:center;gap:8px;margin:14px 2px 8px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+  .pcsub:first-of-type{margin-top:2px}
+  .pcsub .n{font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .msec{margin:14px 2px 2px;font-size:13px;font-weight:800;letter-spacing:-.03em;display:flex;gap:8px;align-items:baseline}
+  .msec .n{font-size:11.5px;font-weight:600;color:var(--ink-3)}
+  .msub{margin:6px 2px 0;font-size:12px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:7px}
+  .msub .n{font-weight:600;color:var(--ink-3)}
+  #kchips[hidden]{display:none}
+  /* 질문형·후기형·정보형 묶음 구분: 색 가로줄 + 색 띠 */
+  .pcsub,.msub{--k:#7B8899;margin:26px 0 10px;padding:9px 12px;border-top:3px solid var(--k);border-left:6px solid var(--k);background:color-mix(in srgb,var(--k) 12%,transparent);border-radius:4px;font-size:14px;font-weight:800;color:var(--ink)}
+  .pcsub:first-of-type{margin-top:4px}
+  .k-q{--k:#1F9D5C}.k-r{--k:#2F63E0}.k-i{--k:#D9822B}
+  .cards .msec:first-child{margin-top:2px}
+  @media (max-width:1023px){
+    .chiprow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px 2px}
+    .chiprow::-webkit-scrollbar{display:none}
+    .tc{min-height:44px}
+    .tc.sub{min-height:44px}
+    .topchips{margin-bottom:6px}
+  }
+
+  /* ── cta/footer ── */
+  .cta{margin-top:34px;border-radius:18px;padding:28px 24px;background:radial-gradient(130% 140% at 90% 0%,#17406C 0%,#0A2038 48%,#06121F 100%);color:#fff;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .cta h3{font-size:19px;font-weight:800;letter-spacing:-.04em;line-height:1.35}
+  .cta p{margin-top:6px;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.62);max-width:44em}
+  .cta-act{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+  .cta-act a{padding:11px 16px;border-radius:999px;font-size:13px;font-weight:650;white-space:nowrap}
+  .cta-act a.p{background:#fff;color:#0B1B2E}
+  .cta-act a.g{border:1px solid rgba(255,255,255,.28);color:#fff}
+  .foot{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:11px;line-height:1.85;color:var(--ink-3)}
+  .foot .nb{white-space:nowrap}
+  .mob-cta{display:none}
+
+  .pcgrid>.pccard:last-child:nth-child(odd){grid-column:1/-1}
+  @media (min-width:1240px){
+    .pcgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+    .pcgrid>*{grid-column:span 2}
+    .pcgrid>.pccard:last-child:nth-child(3n+1){grid-column:1/-1}
+    .pcgrid>.pccard:nth-last-child(2):nth-child(3n+1),.pcgrid>.pccard:last-child:nth-child(3n+2){grid-column:span 3}
+  }
+  @media (min-width:1024px){
+    .layout{display:grid;grid-template-columns:266px minmax(0,1fr);gap:28px;align-items:start;margin-top:20px}
+    .side{position:sticky;top:calc(var(--topbar) + 16px)}
+    .side-in{max-height:calc(100vh - var(--topbar) - 34px);overflow-y:auto;overscroll-behavior:contain;padding:0 4px 4px 0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+    .side-in::-webkit-scrollbar{width:6px}
+    .side-in::-webkit-scrollbar-track{background:transparent}
+    .side-in::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+    .side-in:hover::-webkit-scrollbar-thumb{background:var(--ink-3)}
+    .controls{position:static;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);-webkit-backdrop-filter:none;backdrop-filter:none;padding:12px;margin:0 0 10px}
+    .rtabs{flex-direction:column;overflow:visible;gap:3px;padding-bottom:0}
+    .tab{width:100%;justify-content:space-between;border-radius:9px;padding:9px 11px;font-size:13px}
+    .tab b{order:2;font-size:11.5px}
+    .srow{margin-top:10px;gap:8px;flex-wrap:wrap}
+    .search{flex:1 1 100%;height:36px}
+    .cnt{display:none}
+    .note{margin-bottom:0}
+    .side-cta{display:block;margin-top:10px;padding:13px 14px;border-radius:12px;color:#fff;background:linear-gradient(150deg,#0E2A4A 0%,#15365C 60%,#1B4470 100%);box-shadow:0 14px 28px -24px rgba(7,23,42,.9);transition:transform .16s}
+    .side-cta:hover{transform:translateY(-1px)}
+    .side-cta b{display:block;font-size:12.5px;font-weight:750;letter-spacing:-.02em}
+    .side-cta b i{font-style:normal;color:#9DBCFF;margin-left:2px}
+    .side-cta span{display:block;margin-top:4px;font-size:11px;line-height:1.5;color:rgba(243,246,251,.66);word-break:keep-all}
+    .cards{display:none}
+    #pcgroups{display:block}
+    .hero-in{padding:34px 24px 30px}
+    .list-head{padding:0 2px 12px}
+    .list-head h2{font-size:15px}
+    .cta{margin-top:30px}
+  }
+  @media (max-width:1023px){
+    .hero{padding-bottom:2px}
+    .hero-in{padding:18px 16px 16px;gap:12px}
+    .hero-tag{margin-bottom:5px;font-size:10px}
+    .hero h1{font-size:22px}
+    .hero p{margin-top:5px;font-size:11.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .hero-stats{width:100%;margin:0;gap:0;justify-content:flex-start;border-top:1px solid rgba(255,255,255,.14);padding-top:9px}
+    .hero-stats div{text-align:left;flex:1}
+    .hero-stats b{font-size:16px}
+    .hero-stats span{font-size:9.5px}
+    .wrap{padding:0 12px 96px}
+    .topbar{--topbar:52px}
+    .brand b{font-size:14px}
+    .brand span{display:none}
+    .topnav a{font-size:11.5px;padding:6px 8px}
+    .topnav a:not(.kakao){display:none}
+    .controls{padding:8px 0 7px;margin-bottom:10px}
+    .tab{padding:7px 10px;font-size:12px}
+    .search{height:36px}
+    .cnt{font-size:11px}
+    .row{padding:10px 12px;border-radius:10px}
+    .r-name{font-size:13.5px}
+    .mob-cta{
+      display:flex;align-items:center;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:55;
+      padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+      background:color-mix(in srgb,var(--paper) 94%,transparent);
+      -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+    }
+    .mob-cta-txt{display:none}
+    .mob-cta-txt b{display:block;font-size:12px;font-weight:750;letter-spacing:-.03em}
+    .mob-cta-txt span{font-size:10.5px;color:var(--ink-3)}
+    .mob-cta{gap:6px}
+    .mob-cta a{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;background:var(--ink);color:var(--paper);border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;text-decoration:none}
+    .mob-cta a.t{background:#8FCBD2;color:#0B0B0B}
+    .mob-cta a.k{background:#FEE500;color:#111}
+    .mob-cta a.s{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  }
+  @media (max-width:400px){
+    .hero-stats b{font-size:15px}
+    .r-go{padding:6px 8px;font-size:11px}
+  }
+  @media (max-width:760px){.rtabs{display:grid;grid-template-columns:1fr 1fr;overflow:visible}.tab{justify-content:space-between}}
+  .typebar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;font-weight:650}
+  .typebar[hidden]{display:none}
+  .typebar button{font:inherit;font-size:12.5px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
+
+  /* ── 업종 통합 뷰 ── */
+  .indbar{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;margin:0 0 14px}
+  .indbar-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .indbar-t{flex:1 1 260px;min-width:0}
+  .indbar-t b{display:block;font-size:14px;font-weight:800;letter-spacing:-.03em}
+  .indbar-t span{display:block;margin-top:3px;font-size:12px;color:var(--ink-3);line-height:1.5}
+  .indbar-act{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .indbar-act .mdrop{width:auto;min-width:210px;max-width:100%;min-height:38px;height:38px;margin:0;padding:0 34px 0 12px;font-size:13px;border-radius:10px;background-color:var(--card);color:var(--ink)}
+  .indcopy{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-size:12.5px;font-weight:750;white-space:nowrap}
+  .indcopy:hover{filter:brightness(1.06)}
+  .indcopy:disabled{opacity:.45;cursor:not-allowed;filter:none}
+  .indhint{margin:8px 0 0;font-size:11.5px;color:var(--ink-3);line-height:1.5}
+  .indhint[hidden]{display:none}
+  .indchips{display:flex;flex-wrap:wrap;gap:6px}
+  #indpanel{margin:0 0 8px}
+  #indpanel[hidden]{display:none}
+  .indhead{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:2px 2px 16px}
+  .indhead h2{font-size:20px;font-weight:800;letter-spacing:-.04em;line-height:1.3}
+  .indhead p{margin-top:4px;font-size:12.5px;color:var(--ink-3)}
+  .indhead .indback{margin-left:auto;flex:none;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:12px;font-weight:650;color:var(--ink-2);white-space:nowrap}
+  .indhead .indback:hover{border-color:var(--accent);color:var(--accent-ink)}
+  .indsec{margin:0 0 22px}
+  .indsec-h{display:flex;align-items:baseline;gap:8px;margin:0 2px 9px}
+  .indsec-h .t{font-size:14px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .indsec-h .n{font-size:11.5px;font-weight:600;color:var(--ink-3);white-space:nowrap}
+  .indsec-h::after{content:"";flex:1;height:1px;background:var(--line-2);transform:translateY(-2px)}
+  .indlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .indrow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+  .indrow:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+  .indrow .rk{font:800 12px/1 var(--mono,monospace);color:var(--accent);text-align:center}
+  .indrow .rm{min-width:0;display:block}
+  .indrow .rn{display:block;font-size:13.5px;font-weight:750;letter-spacing:-.03em;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .indrow .rs{display:block;margin-top:3px;font-size:11px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .indrow .rv{flex:none;text-align:right;font-size:12px;font-weight:800;color:var(--accent-ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .indrow .rv small{display:block;font-size:10px;font-weight:600;color:var(--ink-3)}
+  .indnote{margin:4px 2px 0;font-size:11.5px;color:var(--ink-3);line-height:1.6}
+  @media (max-width:760px){
+    .indbar{padding:12px}
+    .indbar-act{width:100%}
+    .indbar-act .mdrop{flex:1 1 100%;width:100%;max-width:none;min-height:44px;height:44px;font-size:13.5px}
+    .indcopy{width:100%;min-height:44px}
+    .indlist{grid-template-columns:minmax(0,1fr)}
+    .indrow{grid-template-columns:24px minmax(0,1fr) auto;padding:10px}
+    .indhead h2{font-size:18px}
+  }
+  /* ── 핫딜 보기 전환: 업종별 보기 / 채널별 보기(tier) ── */
+  .hotview{display:inline-flex;align-items:center;gap:2px;padding:3px;margin:0 2px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper-2)}
+  .hotview[hidden]{display:none}
+  .hotview .hv{min-height:34px;padding:0 14px;border-radius:999px;font-size:12.5px;font-weight:650;color:var(--ink-2);white-space:nowrap}
+  .hotview .hv.on{background:var(--ink);color:var(--paper)}
+  .hotview .hv:not(.on):hover{color:var(--ink)}
+  @media (max-width:760px){
+    .hotview{display:flex;width:100%;margin:0 0 10px}
+    .hotview .hv{flex:1;min-height:44px;font-size:13px}
+  }
+</style>
+<style>
+  /* 모바일 페이지 전환 바 (6종 공통) */
+  .mobnav{display:none}
+  .client-badge{display:none;align-items:center;height:19px;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-size:9.5px;font-weight:700;letter-spacing:0;vertical-align:4px;margin-left:6px}
+  html.client .client-badge{display:inline-flex}
+  @media (max-width:767px){
+    .mobnav{display:block;position:sticky;top:52px;z-index:78;background:color-mix(in srgb,var(--paper) 96%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .mobnav-in{display:flex;gap:5px;overflow-x:auto;padding:7px 12px;scrollbar-width:none}
+    .mobnav-in::-webkit-scrollbar{display:none}
+    .mobnav a{flex:none;font-size:11px;font-weight:600;color:var(--ink-2);border:1px solid var(--line);background:var(--card,#fff);border-radius:999px;padding:6px 10px;white-space:nowrap;letter-spacing:-.02em}
+    .mobnav a.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+    .mobnav a.k{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink);font-weight:700}
+    .controls{top:99px}
+  }
+</style>
+<link rel="stylesheet" href="../assets/site.css?v=3">
+<link rel="stylesheet" href="../assets/editorial.css">
+<link rel="stylesheet" href="../assets/fx.css?v=5">
+<link rel="stylesheet" href="../assets/precision.css?v=10">
+<link rel="stylesheet" href="../assets/mobile.css?v=2">
+<link rel="stylesheet" href="../assets/unify.css?v=8">
+<script src="./assets/unify.js?v=2" defer></script>
+<style>
+/* 2026-12-17 히어로 단순화 · 좌측 한 카드 · 업종 칩 균등 · 업종별 전체 보기 */
+html body .hero{padding-bottom:0}
+html body .hero-in{align-items:center}
+html body .hero-stats b{color:var(--ink)}
+html body .hero-stats span{color:var(--ink-2)}
+html body .sec-exp{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;height:40px;margin:10px 0 4px;border:1px solid var(--line);border-radius:4px;background:var(--paper-2,#F2EFE9);font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+html body .sec-exp:hover{border-color:var(--ink-3)}
+@media (min-width:1024px){
+  html body .side-in{background:var(--paper-2,#F2EFE9);border:1px solid var(--line);border-radius:6px;padding:12px}
+  html body .side-in .controls{background:none;border:0;box-shadow:none;padding:0;margin:0 0 10px;border-radius:0}
+  html body .side-in .note{background:var(--paper,#FBFAF7);border:1px solid var(--line);border-radius:4px;margin:0 0 10px}
+  html body .side-in .side-cta{display:block;margin:0;box-sizing:border-box;width:100%;border-radius:4px;background:var(--ink,#101010);box-shadow:none}
+}
+html body .tc,html body .tc.sub{box-sizing:border-box;border-radius:4px}
+html body #grpchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+html body #grpchips .tc{justify-content:space-between;width:100%;min-height:40px;padding:0 12px;overflow:hidden}
+html body #grpchips .tc small{flex:none}
+@media (max-width:1023px){html body #grpchips{display:flex}html body #grpchips .tc{width:auto;flex:none}}
+html body #indchips .tc{border-radius:4px}
+</style>
+</head>
+<body>
+<a class="skip" href="#list">본문으로 바로가기</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./references.html?client=1">
+      <b>강한사람들<span class="client-badge">고객용</span></b>
+      <span>REFERENCE ARCHIVE</span>
+    </a>
+    <nav class="spnav" aria-label="페이지 이동">
+      <a href="./products.html?client=1">전체 상품</a>
+      <a href="./sns-products.html?client=1">SNS 상품</a>
+      <span class="spnav-sep" aria-hidden="true"></span>
+      <a href="./cafe.html?client=1">카페 리스트</a>
+      <a href="./index.html?client=1">핫딜 리스트</a>
+      <a href="../press.html?client=1">언론사 리스트</a>
+      <span class="spnav-sep" aria-hidden="true"></span>
+      <a href="./references.html?client=1" class="on" aria-current="page">진행 사례</a>
+      <a href="./guide.html?client=1">작성 가이드</a>
+      <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
+    </nav>
+    <button class="internal" id="clientLink" type="button" style="font-size:11.5px;font-weight:650;color:var(--ink-3);padding:6px 8px">고객용 링크</button>
+  </div>
+</header>
+
+
+
+
+<section class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>진행 사례</h1>
+    </div>
+    <div class="hero-stats" aria-label="레퍼런스 건수">
+      <div><b id="stCafe">555</b><span>카페 레퍼런스</span></div>
+      <div><b id="stHot">410</b><span>핫딜 레퍼런스</span></div>
+      <div><b id="stThread">48</b><span>스레드 레퍼런스</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="indbar" aria-label="업종 통합 뷰">
+    <div class="indbar-top">
+      <div class="indbar-t">
+        <b>🔎 업종 통합 뷰</b>
+        <span>업종 하나를 고르면 카페·핫딜·스레드·블로그의 조회수 상위 레퍼런스를 한 화면에 모아 보여줘요.</span>
+      </div>
+      <div class="indbar-act">
+        <div class="indchips" id="indchips" role="group" aria-label="업종 고르기"></div>
+        <button type="button" class="indcopy" id="indCopy" disabled>📋 고객 전달용 묶음 복사</button>
+      </div>
+    </div>
+    <p class="indhint" id="indHint">업종을 고르면 채널별 상위 사례 2건과 원문 링크를 한 번에 복사할 수 있어요.</p>
+  </section>
+  <section id="indpanel" hidden aria-label="업종 통합 레퍼런스"></section>
+  <div class="layout">
+  <aside class="side" aria-label="레퍼런스 필터">
+  <div class="side-in">
+  <div class="controls">
+    <div class="rtabs" role="tablist" aria-label="레퍼런스 구분">
+      <button class="tab on" role="tab" data-tab="cafe" aria-selected="true">☕ 카페 <b id="cCafe">555</b></button>
+      <button class="tab" role="tab" data-tab="hotdeal" aria-selected="false">🔥 핫딜 <b id="cHot">410</b></button>
+      <button class="tab" role="tab" data-tab="thread" aria-selected="false">🧵 스레드 <b id="cThread">48</b></button>
+      <button class="tab" role="tab" data-tab="danggeun" aria-selected="false">🥕 당근마켓 <b id="cDang">0</b></button>
+      <button class="tab" role="tab" data-tab="insta" aria-selected="false">📸 인스타그램 <b id="cInsta">8</b></button>
+      <button class="tab" role="tab" data-tab="blog" aria-selected="false">✍️ 블로그 배포 <b id="cBlog">61</b></button>
+      <button class="tab" role="tab" data-tab="press" aria-selected="false">📰 언론 기사 <b id="cPress">150</b></button>
+    </div>
+    <div class="srow">
+      <label class="search" for="q">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input id="q" type="search" placeholder="브랜드·업종·글 유형으로 검색" autocomplete="off" aria-label="레퍼런스 검색">
+        <button class="clr" id="clr" type="button" aria-label="검색어 지우기" hidden>✕</button>
+      </label>
+      <p class="cnt"><b id="shown">555</b><span id="unit">건</span></p>
+    </div>
+  </div>
+
+  <details class="note">
+    <summary>📌 삭제된 글 A/S</summary>
+    <div class="note-body">
+      <ul>
+        <li>카페 발행 건은 24시간 내 삭제되면 1회 무상 A/S예요.</li>
+      </ul>
+    </div>
+  </details>
+  <a class="side-cta" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">
+    <b>무료 샘플 받기 <i>↗</i></b>
+    <span>업종·제품만 보내면 맞는 레퍼런스와 견적을 보내요</span>
+  </a>
+  </div>
+  </aside>
+
+  <main class="main">
+  <section id="best" hidden aria-label="대표 베스트 사례">
+    <div class="best-h"><b>대표 베스트 사례</b><span>업종 구분 없이 조회수가 가장 높았던 글입니다. 아래에서 우리 업종 글을 이어서 찾아보세요.</span></div>
+    <div class="bestgrid" id="bestGrid"></div>
+  </section>
+  <section id="list">
+    <div class="hotview" id="hotview" role="group" aria-label="핫딜 보기 방식" hidden>
+      <button type="button" class="hv on" data-hv="cat" aria-pressed="true">업종별 보기</button>
+      <button type="button" class="hv" data-hv="tier" aria-pressed="false">채널별 보기</button>
+    </div>
+    <div class="list-head">
+      <h2 id="listTitle">카페 진행 레퍼런스</h2>
+      <span id="listSub">18개 업종 · 555건</span>
+      <a class="lnk" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">업종별 추가 레퍼런스 요청 →</a>
+    </div>
+    <div class="topchips" id="topchips" hidden>
+      <div class="chiprow" id="grpchips" role="group" aria-label="업종 필터"></div>
+      <div class="chiprow" id="kchips" role="group" aria-label="세부 분류 필터" hidden></div>
+    </div>
+    <p class="typebar" id="typebar" hidden><span id="typeText"></span><button type="button" id="typeAll">전체 글 보기</button></p>
+    <div id="pcgroups"></div>
+    <div class="cards" id="cards"></div>
+    <div id="igIns"></div>
+    <div id="empty"></div>
+  </section>
+  </main>
+  </div>
+
+  <section class="cta">
+    <div>
+      <h3>내 업종 기획안은<br>어떻게 나올까요?</h3>
+      <p>업종과 제품만 알려 주세요.<br>원고 샘플 1건을 먼저 써서 보내요.</p>
+    </div>
+    <div class="cta-act">
+      <a class="p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기 ↗</a>
+      <a class="g" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡 상담</a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    (주)강한사람들 · 그느드컴퍼니 | 서울 영등포구 당산로 49길 22 현대리버사이드 2층 | 대표번호 1800-9014<br>
+    네이버·검색·언론 PR 담당 장지선 팀장 <span class="nb">010-9284-9609</span> · <span class="nb">wkdwltjs26@strongpeople.co.kr</span><br>
+    인스타그램·SNS 담당 박지현 팀장 <span class="nb">010-2878-4616</span> · <span class="nb">qkrwl6309@strongpeople.co.kr</span><br>
+    레퍼런스는 실제 발행 건 기준이에요. 오래된 글은 지워져 안 열릴 수 있어요.
+  </footer>
+</div>
+
+
+<script>
+/* 블로그 배포·언론 기사 — 기존 ../references-extra.html 에서 링크가 열리는 것만 옮김(중복 제거). 이 두 탭은 ../references_data.json 이 아니라 여기서 관리한다. */
+const EXTRA = {"blog": [["[내돈내산] 헝그리볼로 간식 폭식 줄인 3주 사용 후기", "홈트·다이어트", "https://blog.naver.com/l8nhbttc/223850847173"], ["내돈내산 : 샐러드나 오트밀 담기 좋은 헝그리볼 후기", "홈트·다이어트", "https://blog.naver.com/e5sbq24l/223849887318"], ["통잠자고 싶으신분 추천 : 잠비에 리모드 매트리스 내돈내산 실사용 후기", "리빙", "https://blog.naver.com/w486svqa/223832408077"], ["6가지 모드로 변신하는 잠비에 리모드 매트리스 사용 후기 (내돈내산)", "리빙", "https://blog.naver.com/cr987d6z/223829677767"], ["[스피드 턴볼] 키친타월 안 써도 되는 주방 혁명템! 내돈내산 후기", "리빙", "https://blog.naver.com/xsuz8kd0/223829674386"], ["스트롱 제습서버, 집 안 여기저기 써보는 중!", "생활가전", "https://blog.naver.com/lady30792/223821052211"], ["스트롱 제습서버, 그냥 하나씩 놔봤는데 꽤 괜찮아요", "생활가전", "https://blog.naver.com/slow1437/223819531518"], ["다이어트 도시락통 내돈내산 리뷰 (글로리핏 커팅박스)", "홈트·다이어트", "https://blog.naver.com/y1svgh2n/223819545576"], ["글로리핏 커팅박스로 한달 -6kg 감량 후기 : 내돈내산", "홈트·다이어트", "https://m.blog.naver.com/oarpa8cw/223810311172"], ["닿자마자 시원한 미니멀룸 알래스카 쿨링 토퍼_ 내돈내산 찐후기", "리빙", "https://blog.naver.com/uhfxb6qe/223879314570"], ["잠비에 토퍼 리모드 매트리스 (내돈내산) ㅣ 장, 단점", "리빙", "https://blog.naver.com/53alrdku/223879496699"], ["잠비에 리모드 토퍼 매트리스 1달 실사용 후기 (내돈내산!)", "리빙", "https://blog.naver.com/ey6bm3so/223880464588"], ["여름 침구 추천_ 미니멀룸 알래스카 쿨링 토퍼 내돈내산 후기", "리빙", "https://blog.naver.com/iv0ucq1y/223881796742"], ["다 죽어가는 매트리스 환생시키는 잠비에 토퍼 내돈내산 ㅣ리모드 매트리스 리얼 사용 후기", "리빙", "https://blog.naver.com/rwverlyc/223882875364"], ["내 남자의 건강을 위한 전립선영양제로 관리하세요", "건기식", "https://blog.naver.com/fikg03gd/223879637179"], ["미니멀룸 : 여름 필수템 알래스카 쿨링 토퍼 (내돈내산)", "리빙", "https://blog.naver.com/xsuz8kd0/223882879244"], ["남친한테 차이고 -7kg 성공후기. 글로리핏 커팅박스 내돈내산", "홈트·다이어트", "https://blog.naver.com/iv0ucq1y/223882886937"], ["[내돈내산] 미니멀룸 알래스카 쿨링 토퍼 한달 사용 찐후기", "리빙", "https://blog.naver.com/rwverlyc/223889415193"], ["영구 사용 가능한 제습제 추천 : 스트롱 제습서버 v2 내돈내산", "생활가전", "https://blog.naver.com/ln836qso/223897848498"], ["[스트롱 제습서버 V2] (내돈내산)ㅣ습기 완벽 해결", "생활가전", "https://blog.naver.com/kyp04q4o/223896717064"], ["잠비에 토퍼 리모드 매트리스 (내돈내산) 1달 사용 후기", "리빙", "https://blog.naver.com/xsuz8kd0/223902405914"]], "press": [["어린이동아", "https://kids.donga.com/news/articleView.html?idxno=166025"], ["국민일보", "https://www.kmib.co.kr/article/view.asp?arcid=0028161131&code=61171811&cp=nv"], ["패션비즈", "https://fashionbiz.co.kr/article/216539"], ["전민일보", "https://www.jeonmin.co.kr/news/articleView.html?idxno=418415"], ["한경매거진", "https://magazine.hankyung.com/business/article/202505229385b"], ["한경매거진", "https://magazine.hankyung.com/business/article/202505229381b"], ["스타데일리뉴스", "https://www.stardailynews.co.kr/news/articleView.html?idxno=488094"], ["매일신문", "https://www.imaeil.com/page/view/2025052211245441422"], ["전민일보", "https://www.jeonmin.co.kr/news/articleView.html?idxno=418270"], ["경향신문", "https://www.khan.co.kr/article/202505221615018"], ["뉴스1", "https://www.news1.kr/industry/general-industry/5790972"], ["한국경제", "https://www.hankyung.com/article/202505217492O"], ["동아일보", "https://www.donga.com/news/Economy/article/all/20250521/131655107/1"], ["스타데일리뉴스", "https://www.stardailynews.co.kr/news/articleView.html?idxno=487953"], ["전민일보", "https://www.jeonmin.co.kr/news/articleView.html?idxno=418237"], ["새전북신문", "http://sjbnews.com/news/news.php?number=850603"], ["스타데일리뉴스", "https://www.stardailynews.co.kr/news/articleView.html?idxno=487935"], ["시선뉴스", "https://www.sisunnews.co.kr/news/articleView.html?idxno=224750"], ["경도신문", "http://www.kdpress.co.kr/news/articleView.html?idxno=137963"], ["IT비즈", "https://www.it-b.co.kr/news/articleView.html?idxno=81872"]]};
+
+/* 레퍼런스 데이터는 ../references_data.json. 새 건은 tools/sync_references.py(주 1회)가 덧붙이고, tools/check_links.py(매일)가 확실히 사라진 글만 지운다. */
+Promise.all([
+  fetch('../references_data.json', {cache:'no-cache'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+  fetch('./data.json?t=' + Date.now(), {cache:'no-cache'}).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+  fetch('../press_articles.json', {cache:'no-cache'}).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+]).then(function (res) {
+var DATA = res[0];
+var HOT_RATE = res[1];
+var NEWS = (res[2] && res[2].rows) || [];
+
+/* 인스타 탭: 직영 8개는 원래 개별 게시물 링크 그대로, 제작 예시는 확정된 대표 게시물 4건, 실측 인사이트 캡처 10장은 공통 토글 */
+(function () {
+  var P = 'https://www.instagram.com/';
+  var CARD = [{n:'스탠다드 카드뉴스', k:'제품 단독·정보 전달형', u:P+'p/DTSSmg4lbe_/'}, {n:'디럭스 카드뉴스', k:'소품·배경 연출·기획형', u:P+'menwgirl/p/DfT3tEaj16i/'}];
+  var REEL = [{n:'스탠다드 릴스', k:'제품 사용컷·핵심 리뷰형', u:P+'reel/DcSpRFqjlJ8/'}, {n:'프리미엄 릴스', k:'모델·인물 출연·스토리형', u:P+'travel_behappyhere/reel/DAQXxdEybHB/'}];
+  (DATA.insta || []).forEach(function (g) {
+    if (/카드뉴스/.test(g.label)) g.rows = CARD;
+    else if (/릴스/.test(g.label)) g.rows = REEL;
+  });
+})();
+var INS = [['01','조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)'],['02','조회 13.2만 · 공유 4천 · 저장 679'],['04','조회 4.5만 · 저장 691 · 공유 244'],['05','조회 3.9만 · 공유 1.3천 · 저장 1.8천'],['06','조회 계정 3.6만 · 공유 220 · 저장 231 (광고 포함)'],['07','조회 3.4만 · 저장 1천 · 공유 721'],['08','조회 2.1만 · 저장 438 · 공유 217'],['09','조회 계정 1.7만 · 좋아요 329 (광고 포함)'],['03','조회 5.2천 · 좋아요 933 · 반응 942'],['10','조회 4.9천 · 좋아요 270']];
+function insHTML() {
+  return '<details class="igins"><summary>인스타 실측 인사이트 10장 <em>조회·공유 캡처</em></summary><div class="igs">' + INS.map(function (r) {
+    var s = '../assets/img/insights/insight-' + r[0] + '.png';
+    return '<a href="' + s + '" target="_blank" rel="noopener"><img src="' + s + '" alt="인스타 게시물 인사이트 캡처 — ' + esc(r[1]) + '" loading="lazy"><span>' + esc(r[1]) + '</span></a>';
+  }).join('') + '</div></details>';
+}
+
+/* 직영 8개 행마다 대표 게시물 4건 토글 — 링크·수치 라벨은 ../assets/precision.js 의 SP_IG_POSTS(sns-products 와 동일 출처) */
+function igPosts() {
+  const P = window.SP_IG_POSTS || {};
+  document.querySelectorAll('a[data-h]').forEach(a => {
+    const list = P[a.dataset.h]; if (!list || a.parentNode.classList.contains('rgw')) return;
+    const w = document.createElement('div'); w.className = 'rgw'; a.parentNode.insertBefore(w, a); w.appendChild(a);
+    const d = document.createElement('details'); d.className = 'rgp';
+    d.innerHTML = '<summary>대표 게시물 ' + list.length + '건</summary><div class="rgp-l">' + list.map(x => '<a href="https://www.instagram.com/' + esc(x[0]) + '" target="_blank" rel="noopener">' + esc(x[1]) + '</a>').join('') + '</div>';
+    w.appendChild(d);
+  });
+}
+
+/* 블로그 배포 = 기존 블로그 행 + 추가 배포 링크, 언론 기사 = 추가 기사 링크(기존 기사 1건 포함) */
+(function () {
+  DATA.danggeun = DATA.danggeun || [];
+  const isPress = g => /언론/.test(g.label || '');
+  const oldBlog = DATA.blog.filter(g => !isPress(g)).reduce((a, g) => a.concat(g.rows), []);
+  const oldPress = DATA.blog.filter(isPress).reduce((a, g) => a.concat(g.rows), []);
+  const blogRows = oldBlog.map(r => Object.assign({}, r, {k: r.k || '네이버 블로그'})).concat(EXTRA.blog.map(b => ({n: b[0], k: b[1], t: '', u: b[2]})));
+  const pressRows = oldPress.map(r => ({n: r.n, k: r.k || '언론 송출', t: '', u: r.u}))
+    .concat(EXTRA.press.map(p => ({n: p[0] + ' 기사', k: '언론 송출', t: '', u: p[1]})));
+  /* 업종별로 묶고, 같은 브랜드 글이 연달아 나오지 않게 번갈아 놓는다 */
+  const BRAND = /라비업|쿼드세이|온풍기|파자마|잠옷|레떼|토퍼|매트리스|커팅박스|제습|헝그리볼/;
+  const spread = rows => {
+    const q = {};
+    rows.forEach(r => { const m = BRAND.exec(r.n || ''); const k = m ? m[0] : r.u; (q[k] = q[k] || []).push(r); });
+    const lists = Object.values(q), out = [];
+    for (let i = 0; out.length < rows.length; i++) lists.forEach(l => { if (l[i]) out.push(l[i]); });
+    return out;
+  };
+  const byInd = {};
+  blogRows.forEach(r => { const k = String(r.k || '기타').split('/')[0]; (byInd[k] = byInd[k] || []).push(r); });
+  Object.keys(byInd).forEach(k => { if (k !== '기타' && byInd[k].length < 3) { byInd['기타'] = (byInd['기타'] || []).concat(byInd[k]); delete byInd[k]; } });
+  DATA.blog = Object.keys(byInd).sort((a, b) => (a === '기타') - (b === '기타') || byInd[b].length - byInd[a].length).map(k => ({label: k, rows: spread(byInd[k])}));
+  DATA.blog[DATA.blog.length - 1].note = '사진과 가이드만 받아 블로거가 쓴 글이에요. 상위노출은 따로 진행해요.';
+  const months = {};
+  NEWS.forEach(a => {
+    const m = /^(\d{4})-(\d{2})/.exec(a.d || '');
+    const key = m ? m[1] + '-' + m[2] : '0000-00';
+    (months[key] = months[key] || []).push({n: a.n, k: a.p, t: '', u: a.u});
+  });
+  DATA.press = Object.keys(months).sort().reverse().map(k => ({label: k === '0000-00' ? '📰 게시일 미기재' : '📰 ' + k.slice(0, 4) + '년 ' + Number(k.slice(5)) + '월', rows: months[k]}));
+  const rest = NEWS.length ? [] : pressRows;  // 매체당 1건 목록이 있으면 예전 고정 링크는 섞지 않는다
+  if (rest.length) DATA.press.push({label: '📰 이전 기사', rows: rest});
+  if (DATA.press.length) DATA.press[DATA.press.length - 1].note = '제휴 매체에 송출되어 포털에 노출된 기사예요. 단가는 매체와 업종에 따라 정해져요.';
+})();
+
+const SECTIONS = {
+  cafe:    {title:'카페 진행 레퍼런스', unit:'건', indCol:'업종', nameCol:'브랜드 / 카페', note:'카페 진행 건은 실제 발행 링크 기준입니다. 24시간 내 삭제된 글은 1회 무상 A/S로 재발행합니다.', type:true},
+  hotdeal: {title:'핫딜 레퍼런스', unit:'건', indCol:'업종', nameCol:'브랜드 / 품목', note:'핫딜형은 특가·구매 전환 목적의 글입니다. 최소 10건부터 진행합니다.', type:true},
+  thread:  {title:'스레드 레퍼런스', unit:'건', indCol:'구분', nameCol:'레퍼런스 예시', note:'스레드는 팔로워 등급 없이 콘텐츠 기준으로 진행합니다. 조회수·노출은 보장하지 않습니다.', type:false},
+  danggeun:{title:'당근마켓 레퍼런스', unit:'건', indCol:'업종', nameCol:'동네생활 글', note:'당근 동네생활에 올라간 실제 글입니다. 누르면 원문이 열립니다.', type:false},
+  insta:   {title:'인스타그램 콘텐츠 레퍼런스', unit:'건', indCol:'형식', nameCol:'콘텐츠', note:'직영 지면 게시물과 직접 만든 카드뉴스·릴스입니다. 누르면 인스타 원문이 열립니다.', type:false},
+  blog:    {title:'블로그 배포 레퍼런스', unit:'건', indCol:'구분', nameCol:'레퍼런스', note:'실제 게시된 블로그 글입니다. 누르면 원문이 열립니다.', type:false},
+  press:   {title:'언론 기사 레퍼런스', unit:'건', indCol:'게시월', nameCol:'기사', note:'실제 송출된 기사입니다. 누르면 원문이 열립니다.', type:false}
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function mark(t, q) {
+  const e = esc(t);
+  if (!q) return e;
+  const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  return e.replace(re, '<mark>$1</mark>');
+}
+
+const state = {tab: 'cafe', ind: -1, q: '', type: '', k: '', indView: '', hotView: 'cat', exp: {}};
+/* ?tab=cafe|hotdeal|thread — 링크로 바로 해당 탭 열기 */
+const TAB_ALIASES = {cafe: 'cafe', hotdeal: 'hotdeal', hot: 'hotdeal', thread: 'thread', threads: 'thread', danggeun: 'danggeun', daangn: 'danggeun', carrot: 'danggeun', insta: 'insta', instagram: 'insta', blog: 'blog', press: 'press', news: 'press'};
+const START_TAB = TAB_ALIASES[(new URLSearchParams(location.search).get('tab') || '').toLowerCase()];
+if (START_TAB) state.tab = START_TAB;
+/* ?type=정보형|질문형|후기형 · ?group=병의원 — 상품 상세에서 특정 레퍼런스로 바로 연결 */
+(function () {
+  const p = new URLSearchParams(location.search);
+  const T = { 'info': '정보형', '정보': '정보형', '정보형': '정보형', 'info형': '정보형',
+              'question': '질문형', '질문형': '질문형', 'q': '질문형',
+              'review': '후기형', '후기형': '후기형', '후기': '후기형' };
+  const raw = (p.get('type') || '').trim();
+  if (raw) state.type = T[raw] || T[raw.toLowerCase()] || raw;
+  const g = (p.get('group') || '').trim();
+  if (g) {
+    const i = DATA[state.tab].findIndex(x => (x.label || '').indexOf(g) > -1);
+    if (i > -1) state.ind = i;
+  }
+})();
+
+/* 카운트 채우기 */
+const totals = {};
+Object.keys(DATA).forEach(k => totals[k] = DATA[k].reduce((a, g) => a + g.rows.length, 0));
+$('#cCafe').textContent = totals.cafe;
+$('#cHot').textContent = totals.hotdeal;
+$('#cThread').textContent = totals.thread;
+$('#cDang').textContent = totals.danggeun;
+const hOf = r => String(r.k || '').replace('@', '').toLowerCase();
+const igCnt = rows => rows.reduce((a, r) => a + ((window.SP_IG_POSTS || {})[hOf(r)] ? 4 : 1), 0);
+$('#cInsta').textContent = igCnt(DATA.insta.reduce((a, g) => a.concat(g.rows), []));
+$('#cBlog').textContent = totals.blog;
+$('#cPress').textContent = totals.press;
+$('#stCafe').textContent = totals.cafe;
+$('#stHot').textContent = totals.hotdeal;
+$('#stThread').textContent = totals.thread;
+['#stCafe', '#stHot', '#stThread'].forEach(id => $(id).setAttribute('data-count', '')); /* 값이 채워진 뒤에만 카운트업 대상으로 */
+
+const TYPE_ORDER = ['질문형', '후기형', '정보형'];
+const TB_CLASS = {'후기형': 'r', '질문형': 'q', '정보형': 'i', '핫딜형': 'h'};
+/* 데이터 t 는 "매트리스 · 질문형" 처럼 품목이 앞에 붙기도 한다. 마지막 조각이 글 유형. */
+function splitType(t) {
+  const parts = String(t || '').split('·').map(x => x.trim()).filter(Boolean);
+  return {core: parts.length ? parts[parts.length - 1] : '', pre: parts.slice(0, -1).join(' · ')};
+}
+/* 핫딜 채널별 보기: 카페·커뮤니티명(cname)별 — 5건 이상은 채널 그대로, 4건 이하는 성격별 3개 묶음(각 카드에 실제 카페명 표시). 금액은 적지 않는다 */
+const HOT_MAIN_MIN = 5;
+const HOT_REGION = /맘$|맘카페|부산맘|강원맘|파워부산맘|은평|일산|송파|분당|세종|불당|아리맘|운정|시흥|노원|고양|전주|대전|천안|천아|구미|원주|강릉|연제구|대구|서초|마곡|강남|관금동|안시/;
+const HOT_COMM = /82쿡|디시|인스티즈|SLR|여성시대|정가거부|스마트바겐|핫딜언니|타이거즈|디젤|크르|아우디|렉서스|코반|페이트|뉴스사사|성예사|피커투|밀토피아|소주담|뉴빵|방석|기타 커뮤니티/;
+const HOT_BUNDLES = ['📍 지역 맘카페', '🛍️ 쇼핑·육아 카페', '🔥 기타 핫딜'];
+function hotCnameGroups() {
+  const map = {};
+  (DATA.hotdeal || []).forEach(g => g.rows.forEach((r, i) => {
+    const cn = String(r.cname || '기타 커뮤니티').trim();
+    const x = map[cn] || (map[cn] = {name: cn, rows: [], order: i});
+    x.rows.push(r);
+  }));
+  const list = Object.keys(map).map(k => map[k]);
+  const byViews = a => a.slice().sort((x, y) => viewsOf(y) - viewsOf(x));
+  const main = list.filter(x => x.rows.length >= HOT_MAIN_MIN)
+    .sort((a, b) => (b.rows.length - a.rows.length) || (a.order - b.order))
+    .map(x => ({label: x.name, rows: byViews(x.rows)}));
+  const bundles = HOT_BUNDLES.map(label => ({label, rows: []}));
+  list.filter(x => x.rows.length < HOT_MAIN_MIN).forEach(x => {
+    const n = HOT_COMM.test(x.name) ? 2 : (HOT_REGION.test(x.name) ? 0 : 1);
+    bundles[n].rows.push(...x.rows);
+  });
+  bundles.forEach(b => { b.rows = byViews(b.rows); });
+  return main.concat(bundles.filter(b => b.rows.length));
+}
+function viewGroups() {
+  if (state.tab === 'hotdeal' && state.hotView === 'tier') return hotCnameGroups();
+  return DATA[state.tab];
+}
+function syncHotView() {
+  const box = $('#hotview');
+  if (!box) return;
+  box.hidden = state.tab !== 'hotdeal';
+  box.querySelectorAll('.hv').forEach(b => {
+    const on = b.dataset.hv === 'tier' ? state.hotView === 'tier' : state.hotView !== 'tier';
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+}
+function rowsOf(tab) {
+  const out = [];
+  viewGroups().forEach((g, gi) => g.rows.forEach(r => {
+    const t = splitType(r.t);
+    const bk = TYPE_ORDER.indexOf(t.core);
+    out.push(Object.assign({gi, group: g.label}, r, {core: t.core, pre: t.pre, bk: bk < 0 ? 3 : bk}));
+  }));
+  return out;
+}
+function badge(r) {
+  return r.core && r.core !== '핫딜형' ? `<span class="tb ${TB_CLASS[r.core] || ''}">${esc(r.core)}</span>` : '';
+}
+
+function ksOf(gi) {
+  const c = {};
+  viewGroups()[gi].rows.forEach(r => { if (r.k) c[r.k] = (c[r.k] || 0) + 1; });
+  return Object.keys(c).length > 1 ? c : null;
+}
+const noEmo = s => String(s == null ? '' : s).replace(/^[^\w가-힣]+\s*/, '');
+function renderChips() {
+  const groups = viewGroups();
+  const rows = rowsOf(state.tab);
+  const bar = $('#topchips');
+  const kbar = $('#kchips');
+  bar.hidden = groups.length < 2;
+  if (groups.length < 2) { $('#grpchips').innerHTML = ''; kbar.hidden = true; return; }
+  const chips = [`<button type="button" class="tc ${state.ind === -1 ? 'on' : ''}" data-i="-1" aria-pressed="${state.ind === -1}">전체 <small>${state.tab === 'insta' ? `${rows.length}개 채널(${igCnt(rows)}건)` : rows.length}</small></button>`];
+  groups.forEach((g, i) => {
+    chips.push(`<button type="button" class="tc ${state.ind === i ? 'on' : ''}" data-i="${i}" aria-pressed="${state.ind === i}">${esc(noEmo(g.label))} <small>${state.tab === 'insta' && igCnt(g.rows) !== g.rows.length ? `${g.rows.length}개(${igCnt(g.rows)}건)` : g.rows.length}</small></button>`);
+  });
+  $('#grpchips').innerHTML = chips.join('');
+  $('#grpchips').querySelectorAll('.tc').forEach(b => b.onclick = () => {
+    const i = +b.dataset.i;
+    state.ind = (i === state.ind) ? -1 : i; /* 같은 칩을 다시 누르면 전체 보기 */
+    state.k = '';
+    renderChips();
+    render();
+  });
+  const ks = state.ind > -1 && state.tab !== 'hotdeal' ? ksOf(state.ind) : null;
+  kbar.hidden = !ks;
+  if (ks) {
+    kbar.innerHTML = '<span class="chiplabel">세부</span>' + Object.keys(ks).map(k =>
+      `<button type="button" class="tc sub ${state.k === k ? 'on' : ''}" data-k="${esc(k)}" aria-pressed="${state.k === k}">${esc(k)} <small>${ks[k]}</small></button>`).join('');
+    kbar.querySelectorAll('.tc').forEach(b => b.onclick = () => {
+      state.k = (state.k === b.dataset.k) ? '' : b.dataset.k;
+      renderChips();
+      render();
+    });
+  }
+}
+
+/* 업종(그룹) → 유형(질문형·정보형·후기형·그 밖) 순으로 묶는다 */
+function sectionsOf(rows) {
+  const S = SECTIONS[state.tab];
+  const secs = [];
+  viewGroups().forEach((g, gi) => {
+    const rs = rows.filter(r => r.gi === gi);
+    if (!rs.length) return;
+    const items = [];
+    if (state.tab === 'cafe') {
+      [0, 1, 2, 3].forEach(bk => {
+        const part = rs.filter(r => r.bk === bk).sort((a, b) => viewsOf(b) - viewsOf(a));
+        if (part.length) items.push({bk, rows: part});
+      });
+      secs.push({gi, label: g.label, note: g.note, n: rs.length, items, showSub: true});
+      return;
+    }
+    /* 조회·댓글 수치가 적힌 우수 사례는 업종 맨 위로 (별도 분류 없이 수치 큰 순) */
+    const mv = r => { const m = /조회\s*([\d.,]+)([천만]?)/.exec(r.m || ''); return m ? parseFloat(m[1].replace(/,/g, '')) * ({'': 1, '천': 1e3, '만': 1e4})[m[2]] : -1; };
+    const top = rs.filter(r => r.m).sort((a, b) => mv(b) - mv(a));
+    /* 한 업종 = 하나의 연속 그리드. 수치 사례가 맨 앞, 나머지는 유형 순서 */
+    const rest = [];
+    if (S.type) { [0, 1, 2, 3].forEach(bk => rs.filter(r => r.bk === bk && !r.m).forEach(r => rest.push(r))); }
+    else { rs.filter(r => !r.m).forEach(r => rest.push(r)); }
+    items.push({bk: -1, rows: top.concat(rest)});
+    /* 소제목은 질문형·정보형·후기형이 하나라도 있는 업종에만. 핫딜처럼 유형이 하나뿐이면 생략 */
+    const showSub = S.type && items.some(it => it.bk >= 0 && it.bk < 3);
+    secs.push({gi, label: g.label, note: g.note, n: rs.length, items, showSub});
+  });
+  return secs;
+}
+/* 전체 화면 업종별 기본 노출: 카페 탭은 글 유형(질문형·후기형·정보형)마다 조회수 상위 1건씩 골고루(없는 유형은 건너뜀), 그 밖 탭은 상위 2건. 검색·업종 선택·세부 분류·인스타 탭은 전부 보인다(2026-12-17 대표 지시, 12-19 유형별 노출로 개편) */
+const LIM = 2;
+const PER_TYPE = 1;
+const expKey = sc => state.tab + '|' + sc.gi;
+function foldSet(sc) {
+  const all = [];
+  sc.items.forEach(it => it.rows.forEach(r => all.push(r)));
+  if (state.tab === 'cafe') {
+    const keep = new Set();
+    sc.items.forEach(it => { if (it.bk >= 0 && it.bk < 3) it.rows.slice(0, PER_TYPE).forEach(r => keep.add(r)); });
+    if (keep.size) return keep;
+  }
+  return new Set(all.map((r, i) => [r, i]).sort((a, b) => viewsOf(b[0]) - viewsOf(a[0]) || a[1] - b[1]).slice(0, LIM).map(x => x[0]));
+}
+const canFold = sc => state.tab !== 'insta' && sc.n > LIM && !state.q.trim() && state.ind === -1 && !state.k && !state.type && sc.n > foldSet(sc).size;
+function visItems(sc) {
+  if (!canFold(sc) || state.exp[expKey(sc)]) return sc.items;
+  const top = foldSet(sc);
+  return sc.items.map(it => Object.assign({}, it, {total: it.rows.length, rows: it.rows.filter(r => top.has(r))})).filter(it => it.rows.length);
+}
+function expBtn(sc) {
+  if (!canFold(sc)) return '';
+  const open = !!state.exp[expKey(sc)];
+  return `<button type="button" class="sec-exp" data-exp="${sc.gi}" aria-expanded="${open}">${open ? '접기' : `전체 보기 (${sc.n}건)`}</button>`;
+}
+function subLabel(it) {
+  if (it.bk < 3) return TYPE_ORDER[it.bk];
+  return '그 밖의 유형';
+}
+function subCls(it) {
+  return it.bk < 3 ? 'k-' + TB_CLASS[TYPE_ORDER[it.bk]] : 'k-x';
+}
+
+/* 대표 베스트 사례: 현재 탭(블로그 제외)에서 조회수 상위 6건(데이터가 늘면 자동으로 바뀐다) */
+function viewsOf(r) {
+  const m = /조회\s*([\d.,]+)([천만]?)/.exec(r.m || '');
+  return m ? parseFloat(m[1].replace(/,/g, '')) * ({'': 1, '천': 1e3, '만': 1e4})[m[2]] : 0;
+}
+function renderBest() {
+  const t = state.tab;
+  const all = [];
+  (DATA[t] || []).forEach(g => !g.label.includes('일반 배포') && g.rows.forEach(r => { const v = viewsOf(r); if (v > 0) all.push({r, v, g: g.label, t}); }));
+  all.sort((a, b) => b.v - a.v);
+  if (all.length < 3) { $('#bestGrid').innerHTML = ''; return false; }
+  const tabLabel = (SECTIONS[t] && SECTIONS[t].short) || {cafe:'카페', hotdeal:'핫딜', thread:'스레드', danggeun:'당근마켓', insta:'인스타', press:'언론 기사'}[t] || t;
+  $('#best .best-h b').textContent = `${tabLabel} 대표 베스트`;
+  $('#bestGrid').innerHTML = all.slice(0, 6).map((x, i) => {
+    const sub = [x.r.cname, x.g.replace(/^[^\w가-힣]+/, ''), x.r.t === '핫딜형' ? '' : x.r.t].filter(Boolean).join(' · ');
+    return `<a class="pccard fx-lift" href="${esc(x.r.u || '#')}" title="${esc(x.r.n)}" target="_blank" rel="noopener">
+      <span class="pc-top"><span class="bno">BEST ${i + 1}</span><span class="pc-go">원문 보기 ↗</span></span>
+      <span class="pc-name" style="margin-top:6px">${esc(x.r.n)}</span>
+      <span class="pc-sub">${esc(sub)}</span>
+      <span class="pc-m">${esc(x.r.m)}</span>
+    </a>`;
+  }).join('');
+  return true;
+}
+/* ───────────── 업종 통합 뷰 (영업용: 업종 하나 → 카페·핫딜·스레드·블로그 조회수 TOP 한 화면 + 묶음 복사) ───────────── */
+const IND_ALIAS = {'f&b': '푸드', '푸드': '푸드', '식품': '푸드', '생활가전': '가전/전자제품', '가전': '가전/전자제품'};
+const IND_ICON = {'뷰티': '💄', '건기식': '💊', '리빙': '🛋️', '푸드': '🍔', '가전/전자제품': '🔌', '패션': '👗', '육아': '🍼', '여행': '✈️', '웨딩': '💍', '반려동물': '🐾', '교육': '📚', '청소/이사/인테리어': '🧹', '이벤트/공모전': '🎉', '주식/부동산/코인/어플': '📈', '자동차': '🚗', '창업': '🚀', '병의원': '🏥'};
+const IND_SKIP = /팔로워|기타|언론|네이버 블로그|홈트/;
+const IND_CHANNELS = [
+  {tab: 'cafe', label: '☕ 카페'},
+  {tab: 'hotdeal', label: '🔥 핫딜'},
+  {tab: 'thread', label: '🧵 스레드'},
+  {tab: 'blog', label: '✍️ 블로그 배포'},
+  {tab: 'danggeun', label: '🥕 당근마켓'}
+];
+let INDUSTRIES = null;
+function indNorm(s) {
+  const t = String(s || '').replace(/^[^\w가-힣&/]+/, '').trim();
+  if (!t || IND_SKIP.test(t)) return '';
+  return IND_ALIAS[t] || IND_ALIAS[t.toLowerCase()] || t;
+}
+function indBlogKey(r) {
+  const pre = (/^(.+?) 블로그 글$/.exec(r.n || '') || [])[1];
+  return indNorm(r.cat || ((r.k && r.k !== '네이버 블로그') ? r.k : '') || pre || '');
+}
+function buildIndustries() {
+  const map = {};
+  const add = (key, tab, group, r) => {
+    if (!key) return;
+    const x = map[key] || (map[key] = {key, icon: IND_ICON[key] || '📌', items: [], byTab: {}, order: 0});
+    x.items.push({tab, group, r, v: viewsOf(r), idx: x.order++});
+    x.byTab[tab] = (x.byTab[tab] || 0) + 1;
+  };
+  IND_CHANNELS.forEach(ch => {
+    if (ch.tab === 'blog') {
+      (DATA.blog || []).forEach(g => g.rows.forEach(r => add(indBlogKey(r), 'blog', g.label, r)));
+      return;
+    }
+    (DATA[ch.tab] || []).forEach(g => {
+      const key = indNorm(g.label);
+      g.rows.forEach(r => add(key, ch.tab, g.label, r));
+    });
+  });
+  return map;
+}
+function indTotal(x) { return Object.keys(x.byTab).reduce((a, k) => a + x.byTab[k], 0); }
+function indSorted(x) {
+  /* 조회수 높은 순 → 같으면 원래 순서. 조회수 수치가 없는 글은 뒤로 */
+  return x.items.slice().sort((a, b) => (b.v - a.v) || (a.idx - b.idx));
+}
+function indChanName(label) { return label.replace(/^[^\w가-힣]+\s*/, ''); }
+function renderIndChips() {
+  if (!INDUSTRIES) return;
+  const keys = Object.keys(INDUSTRIES).sort((a, b) => indTotal(INDUSTRIES[b]) - indTotal(INDUSTRIES[a]) || a.localeCompare(b, 'ko'));
+  const chips = [`<button type="button" class="tc ${!state.indView ? 'on' : ''}" data-ind="" aria-pressed="${!state.indView}">전체 (탭별 보기)</button>`];
+  keys.forEach(k => {
+    const x = INDUSTRIES[k];
+    chips.push(`<button type="button" class="tc ${state.indView === k ? 'on' : ''}" data-ind="${esc(k)}" aria-pressed="${state.indView === k}">${esc(k)} <small>${indTotal(x)}</small></button>`);
+  });
+  const box = $('#indchips');
+  box.innerHTML = chips.join('');
+  box.querySelectorAll('.tc').forEach(b => b.onclick = () => {
+    state.indView = b.dataset.ind || '';
+    syncURL(); renderIndChips(); renderIndPanel();
+  });
+  $('#indCopy').disabled = !state.indView;
+  $('#indHint').hidden = !!state.indView;
+}
+function indRowHTML(it, i, key, ch) {
+  const r = it.r;
+  const typeCore = splitType(r.t).core;
+  const sub = [indChanName(ch.label), r.cname, (r.k && r.k !== key ? r.k : ''), (it.tab === 'hotdeal' ? '' : typeCore)].filter(Boolean).join(' · ');
+  const metric = r.m || (it.v ? `조회 ${it.v.toLocaleString('ko-KR')}` : '');
+  return `<a class="indrow fx-lift" href="${esc(r.u || '#')}" title="${esc(r.n || '')}" target="_blank" rel="noopener">
+    <span class="rk">${i + 1}</span>
+    <span class="rm"><span class="rn">${esc(r.n || '')}</span><span class="rs">${esc(sub)}</span></span>
+    <span class="rv">${esc(metric)}<small>원문 보기 ↗</small></span>
+  </a>`;
+}
+function renderIndPanel() {
+  const panel = $('#indpanel');
+  const layout = document.querySelector('.layout');
+  const key = state.indView;
+  if (!key || !INDUSTRIES || !INDUSTRIES[key]) {
+    panel.hidden = true; panel.innerHTML = '';
+    if (layout) layout.style.display = '';
+    return;
+  }
+  const x = INDUSTRIES[key];
+  const counts = IND_CHANNELS.filter(ch => x.byTab[ch.tab]).map(ch => `${indChanName(ch.label)} ${x.byTab[ch.tab]}건`).join(' · ');
+  const secs = IND_CHANNELS.map(ch => {
+    const list = indSorted(x).filter(it => it.tab === ch.tab);
+    if (!list.length) return '';
+    const top = list.slice(0, 10);
+    return `<section class="indsec">
+      <header class="indsec-h"><span class="t">${ch.label} TOP ${top.length}</span><span class="n">전체 ${list.length}건 · 조회수 높은 순</span></header>
+      <div class="indlist">${top.map((it, i) => indRowHTML(it, i, key, ch)).join('')}</div>
+    </section>`;
+  }).join('');
+  panel.innerHTML = `<div class="indhead">
+      <div><h2>${esc(key)} 통합 레퍼런스</h2><p>${esc(counts)}</p></div>
+      <button type="button" class="indback" id="indBack">← 일반 탭 보기</button>
+    </div>${secs}
+    <p class="indnote">조회수는 글에 표시된 수치 기준입니다. 인스타그램은 업종 구분 없이 지면·형식별로 제공되어 이 화면에서 제외했어요.</p>`;
+  panel.hidden = false;
+  if (layout) layout.style.display = 'none';
+  $('#indBack').onclick = () => { state.indView = ''; syncURL(); renderIndChips(); renderIndPanel(); window.scrollTo({top: 0, behavior: 'auto'}); };
+}
+/* 묶음 복사 맨 아래 단가표·제안서 1줄 — 업종(병의원)이 먼저, 그다음 보고 있던 채널 탭. 병의원에는 핫딜·인스타 쪽 링크를 보내지 않는다 */
+const SITE = new URL('./', location.href).href;   /* 배포 주소를 코드에 적지 않고, 지금 열린 페이지 기준으로 만든다 */
+const COPY_LINKS = {
+  hotdeal: ['핫딜 리스트', 'index.html?client=1'],
+  thread: ['SNS 상품·단가', 'sns-products.html?client=1'],
+  insta: ['SNS 상품·단가', 'sns-products.html?client=1']
+};
+function indCopyLink(key) {
+  const x = key === '병의원' ? ['병의원 제안서', 'proposal-3.html?client=1']
+    : (COPY_LINKS[state.tab] || ['상품·단가 안내', 'products.html?client=1']);
+  return `▶ ${x[0]}: ${SITE}${x[1]}`;
+}
+function indCopyText() {
+  const key = state.indView;
+  const x = INDUSTRIES && INDUSTRIES[key];
+  if (!x) return '';
+  const lines = [`[강한사람들] ${key} 레퍼런스 모음`, '실제 발행된 레퍼런스 원문 링크입니다.', ''];
+  IND_CHANNELS.forEach(ch => {
+    const list = indSorted(x).filter(it => it.tab === ch.tab).slice(0, 2);
+    if (!list.length) return;
+    lines.push(`■ ${indChanName(ch.label)} (전체 ${x.byTab[ch.tab]}건)`);
+    list.forEach((it, i) => {
+      const r = it.r;
+      lines.push(`${i + 1}. ${r.n || ''}${r.cname ? ' · ' + r.cname : ''}${r.m ? ' — ' + r.m : ''}`);
+      lines.push(`   ${r.u || ''}`);
+    });
+    lines.push('');
+  });
+  lines.push(indCopyLink(key));
+  return lines.join('\n').trim();
+}
+function fallbackCopy(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) {}
+  document.body.removeChild(ta);
+}
+function copyText(text, done) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else fallbackCopy(text, done);
+}
+$('#indCopy').onclick = () => {
+  const text = indCopyText();
+  if (!text) return;
+  copyText(text, () => {
+    const b = $('#indCopy'); const old = b.textContent;
+    b.textContent = '✅ 복사됨!';
+    setTimeout(() => { b.textContent = old; }, 1800);
+  });
+};
+
+function render() {
+  const hasBest = !state.q.trim() && state.ind === -1 && !state.k && !state.type && renderBest();
+  $('#best').hidden = !hasBest;
+  const S = SECTIONS[state.tab];
+  const q = state.q.trim().toLowerCase();
+  const all = rowsOf(state.tab);
+  const rows = all.filter(r => {
+    if (state.ind !== -1 && r.gi !== state.ind) return false;
+    if (state.k && r.k !== state.k) return false;
+    if (state.type && String(r.t || '').indexOf(state.type) < 0) return false;
+    if (!q) return true;
+    return [r.n, r.b, r.k, r.t, r.cname, r.group].filter(Boolean).join(' ').toLowerCase().includes(q);
+  });
+
+  const ng = viewGroups().length;
+  $('#listTitle').textContent = S.title;
+  const ngWord = state.tab === 'thread' ? '구분' : state.tab === 'insta' ? '형식' : (state.tab === 'hotdeal' && state.hotView === 'tier') ? '채널' : '업종';
+  $('#listSub').textContent = (ng > 1 && state.tab !== 'press' ? `${ng}개 ${ngWord} · ` : '') + (state.tab === 'insta' ? `${all.length}개 채널(${igCnt(all)}건)` : `${all.length}건`)
+    + (state.type ? ` · ${state.type} 발행 ${rows.length}건` : '')
+    + (state.ind !== -1 || state.k || q ? ` · 지금 ${rows.length}건 표시` : '');
+  $('#shown').textContent = rows.length;
+  $('#typebar').hidden = !state.type;
+  $('#typeText').textContent = state.type ? `${state.type} 글 ${rows.length}건만 보고 있습니다.` : '';
+  $('#unit').textContent = state.tab === 'insta'
+    ? (q || state.ind !== -1 || state.k ? `/ ${all.length}개 채널(${igCnt(all)}건)` : `개 채널(${igCnt(rows)}건)`)
+    : (q || state.ind !== -1 || state.k ? `/ ${all.length}건` : '건');
+
+  const secs = sectionsOf(rows);
+  $('#pcgroups').innerHTML = pcHTML(secs, q);
+
+  /* 모바일 카드 */
+  $('#cards').innerHTML = secs.map(sc => {
+    const head = `<div class="msec"><span>${esc(noEmo(sc.label))}</span><span class="n">${sc.n}건</span></div>`;
+    const body = visItems(sc).map(it => {
+      const sub = sc.showSub && it.bk >= 0 ? `<div class="msub ${subCls(it)}"><span>${subLabel(it)}</span><span class="n">${it.total || it.rows.length}건</span></div>` : '';
+      return sub + it.rows.map(r => {
+        const meta = [r.cname, r.k, r.pre].filter(Boolean).join(' · ');
+        return `<a class="row" href="${esc(r.u || '#')}" data-h="${esc(hOf(r))}" title="${esc(r.n)}" target="_blank" rel="noopener">
+      <span class="r-main">
+        <span class="r-name">${mark(r.n, q)}</span>
+        <span class="r-meta">${S.type && state.tab !== 'cafe' ? badge(r) : ''}${meta ? `<span>${esc(meta)}</span>` : ''}</span>
+        ${r.m ? `<span class="r-m">${esc(r.m)}</span>` : ''}
+      </span>
+      <span class="r-go">보기 <i>↗</i></span>
+    </a>`;
+      }).join('');
+    }).join('');
+    return head + body + expBtn(sc) + (sc.note ? `<p class="pcmore">${esc(sc.note)}</p>` : '');
+  }).join('');
+
+  $('#igIns').innerHTML = state.tab === 'insta' ? insHTML() : '';
+  igPosts();
+  $('#empty').innerHTML = rows.length ? '' : '<div class="empty"><b>해당하는 레퍼런스가 없습니다.</b><span>업종 칩을 바꾸거나 “치과”, “후기형”처럼 짧게 검색해 보세요.</span></div>';
+}
+
+/* PC 와이드 뷰 — 업종별 섹션 헤더 → 유형 소제목 → 2~3열 카드 그리드 */
+function pcHTML(secs, q) {
+  const S = SECTIONS[state.tab];
+  const card = r => {
+    const sub = [r.cname, r.k, r.pre].filter(Boolean).join(' · ');
+    return `<a class="pccard fx-lift" href="${esc(r.u || '#')}" data-h="${esc(hOf(r))}" title="${esc(r.n)}" target="_blank" rel="noopener">
+      <span class="pc-top">${S.type && state.tab !== 'cafe' ? badge(r) : ''}<span class="pc-go">원문 보기 ↗</span></span>
+      <span class="pc-name">${mark(r.n, q)}</span>
+      ${sub ? `<span class="pc-sub">${esc(sub)}</span>` : ''}
+      ${r.m ? `<span class="pc-m">${esc(r.m)}</span>` : ''}
+    </a>`;
+  };
+  return secs.map(sc => `<section class="pcsec">
+    <header class="pcsec-h"><span class="t">${esc(noEmo(sc.label))}</span><span class="n">${sc.n}건</span></header>
+    ${visItems(sc).map(it => (sc.showSub && it.bk >= 0 ? `<h3 class="pcsub ${subCls(it)}"><span>${subLabel(it)}</span><span class="n">${it.total || it.rows.length}건</span></h3>` : '')
+      + `<div class="pcgrid">${it.rows.map(card).join('')}</div>`).join('')}
+    ${expBtn(sc)}
+    ${sc.note ? `<p class="pcmore">${esc(sc.note)}</p>` : ''}
+  </section>`).join('');
+}
+
+/* 탭 */
+function syncTabs() {
+  document.querySelectorAll('.tab').forEach(t => {
+    const on = t.dataset.tab === state.tab;
+    t.classList.toggle('on', on);
+    t.setAttribute('aria-selected', String(on));
+  });
+}
+function syncURL() {
+  try {
+    const u = new URL(location.href);
+    u.searchParams.set('tab', state.tab);
+    if (!state.type) u.searchParams.delete('type');
+    if (state.indView) u.searchParams.set('ind', state.indView); else u.searchParams.delete('ind');
+    history.replaceState(null, '', u.toString());
+  } catch (e) {}
+}
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+  state.tab = t.dataset.tab;
+  state.ind = -1;
+  state.k = '';
+  state.type = '';
+  state.hotView = 'cat';
+  syncTabs();
+  syncHotView();
+  syncURL();
+  renderChips();
+  render();
+  window.scrollTo({top: 0, behavior: 'auto'});
+});
+document.querySelectorAll('#hotview .hv').forEach(b => b.onclick = () => {
+  const v = b.dataset.hv === 'tier' ? 'tier' : 'cat';
+  if (state.hotView === v) return;
+  state.hotView = v;
+  state.ind = -1;
+  state.k = '';
+  state.type = '';
+  syncHotView();
+  renderChips();
+  render();
+  window.scrollTo({top: 0, behavior: 'auto'});
+});
+
+$('#typeAll').onclick = () => { state.type = ''; syncURL(); render(); };
+
+/* 검색 */
+const qInput = $('#q');
+function onQuery() {
+  state.q = qInput.value;
+  $('#clr').hidden = !state.q;
+  render();
+}
+['input', 'keyup', 'search', 'change'].forEach(ev => qInput.addEventListener(ev, onQuery));
+$('#clr').onclick = () => { qInput.value = ''; state.q = ''; $('#clr').hidden = true; render(); qInput.focus(); };
+
+/* 고객용 모드 */
+const IS_CLIENT = new URLSearchParams(location.search).get('client') === '1';
+if (IS_CLIENT) {
+  document.documentElement.classList.add('client');
+  document.querySelectorAll('.topnav a[href^="./"]').forEach(a => {
+    const h = a.getAttribute('href');
+    if (h.indexOf('client=1') < 0) a.setAttribute('href', h + (h.indexOf('?') > -1 ? '&' : '?') + 'client=1');
+  });
+  $('#clientLink') && $('#clientLink').remove();
+}
+$('#clientLink') && ($('#clientLink').onclick = () => {
+  const u = new URL(location.href);
+  u.searchParams.set('client', '1');
+  navigator.clipboard.writeText(u.toString()).then(() => {
+    const b = $('#clientLink');
+    const old = b.textContent;
+    b.textContent = '복사됨';
+    setTimeout(() => b.textContent = old, 1600);
+  }).catch(() => {});
+});
+
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.sec-exp');
+  if (!b) return;
+  const k = state.tab + '|' + b.dataset.exp;
+  state.exp[k] = !state.exp[k];
+  const y = b.getBoundingClientRect().top;
+  render();
+  const nb = [].slice.call(document.querySelectorAll('.sec-exp[data-exp="' + b.dataset.exp + '"]')).filter(x => x.offsetParent)[0];
+  if (nb) window.scrollBy(0, nb.getBoundingClientRect().top - y);
+});
+INDUSTRIES = buildIndustries();
+(function () {
+  const raw = (new URLSearchParams(location.search).get('ind') || '').trim();
+  if (!raw) return;
+  const k = Object.keys(INDUSTRIES).find(x => x === raw) || indNorm(raw);
+  if (INDUSTRIES[k]) state.indView = k;
+})();
+syncTabs();
+syncHotView();
+renderBest();
+renderChips();
+renderIndChips();
+renderIndPanel();
+render();
+/* 직영 8개 채널명 옆에 현재 팔로워 수 — ../followers.json 기준 */
+fetch('../followers.json', {cache:'no-cache'}).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+  if (!d || !d.accounts) return;
+  var man = function (n) { return (Math.round(n / 1000) / 10) + '만'; };
+  (DATA.insta || []).forEach(function (g) { g.rows.forEach(function (r) {
+    var a = d.accounts[String(r.k || '').replace('@', '').toLowerCase()];
+    if (a && a.followers && String(r.n).indexOf('팔로워') < 0) r.n = r.n + ' (팔로워 ' + man(a.followers) + ')';
+  }); });
+  render();
+}).catch(function () {});
+}).catch(function () { document.getElementById('empty').innerHTML = '<div class="empty"><b>레퍼런스를 불러오지 못했습니다.</b><span>새로고침해 주세요.</span></div>'; });
+</script>
+<script>
+/* 고객용 링크(?client=1) 전파 — 상단 내비·바로가기·하단 메뉴 전체 */
+(function () {
+  var PAGE = /^(?:\.{1,2}\/)?(?:index|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4])\.html$/;
+  if (new URLSearchParams(location.search).get('client') !== '1') return;
+  document.documentElement.classList.add('client');
+  function patch(a) {
+    var raw = a.getAttribute('href') || '';
+    if (raw.indexOf('client=1') > -1) return;
+    var hash = raw.indexOf('#') > -1 ? raw.slice(raw.indexOf('#')) : '';
+    var base = raw.split('#')[0];
+    var qm = base.indexOf('?');
+    var path = qm > -1 ? base.slice(0, qm) : base;
+    var query = qm > -1 ? base.slice(qm + 1) : '';
+    if (!PAGE.test(path)) return;
+    a.setAttribute('href', path + '?' + (query ? query + '&' : '') + 'client=1' + hash);
+  }
+  function run() { Array.prototype.forEach.call(document.querySelectorAll('a[href]'), patch); }
+  run();
+  document.addEventListener('DOMContentLoaded', run);
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (a) patch(a);
+  }, true);
+})();
+</script>
+<script src="./assets/cta.js?v=13" defer></script>
+<script src="../assets/precision.js?v=14" defer></script>
+<script src="../assets/fx.js?v=4" defer></script>
+<script>
+/* v2 미리보기 보정: assets JS가 만든 ./guide.html 등 v2 밖 페이지 링크를 ../ 로 바꾼다 */
+(function(){var R=/^(?:\.\/)?(press|references-extra|package-hotdeal)\.html/;
+function f(a){var h=a.getAttribute('href')||'';if(R.test(h))a.setAttribute('href',h.charAt(0)==='.'?'.'+h:'../'+h);}
+function run(r){(r||document).querySelectorAll('a[href]').forEach(f);}
+run();
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){
+ if(n.nodeType!==1)return;if(n.matches&&n.matches('a[href]'))f(n);if(n.querySelectorAll)run(n);});});}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+
+</body>
+</html>

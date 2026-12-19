@@ -488,6 +488,8 @@ window.__recP = fetch('../assets/recommended.json', { cache: 'no-cache' }).then(
   .sel-opt small { color: var(--ink-3); font-weight: 600; }
   .sel-sum { font-size: 11.5px; color: var(--ink-2); line-height: 1.5; word-break: keep-all; }
   .sel-sum span { white-space: nowrap; margin-right: 8px; display: inline-block; }
+  .sel-sum .plus1 { color: #1E6C78; font-weight: 700; white-space: normal; }
+  .sel-sum .plus1-no { color: var(--ink-2); white-space: normal; }
   .sel-sum .warn { color: var(--warn-ink); font-weight: 700; white-space: normal; }
   .sel-top .sel-amt {
     margin-left: auto; font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 800;
@@ -698,8 +700,8 @@ window.__recP = fetch('../assets/recommended.json', { cache: 'no-cache' }).then(
       <a href="./index.html?client=1">핫딜 리스트</a>
       <a href="../press.html?client=1">언론사 리스트</a>
       <span class="spnav-sep" aria-hidden="true"></span>
-      <a href="../references.html?client=1">진행 사례</a>
-      <a href="../guide.html?client=1">작성 가이드</a>
+      <a href="./references.html?client=1">진행 사례</a>
+      <a href="./guide.html?client=1">작성 가이드</a>
       <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
     </nav>
   </div>
@@ -1128,7 +1130,7 @@ function compact(n) {
 }
 function esc(t) { return String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
-/* ../guide.html 에서 [리스트에서 추가·수정]으로 돌아온 경우(?from=guide): sp_guide_cafes_v1 의 목록(guide 에서 × 로 지운 것 반영)을 선택 상태로 그대로 복원 */
+/* ./guide.html 에서 [리스트에서 추가·수정]으로 돌아온 경우(?from=guide): sp_guide_cafes_v1 의 목록(guide 에서 × 로 지운 것 반영)을 선택 상태로 그대로 복원 */
 let GUIDE_RESTORED = false;
 function restoreFromGuide(d) {
   if (GUIDE_RESTORED || new URLSearchParams(location.search).get('from') !== 'guide') return;
@@ -1688,14 +1690,15 @@ function updateTotals() {
   document.getElementById('selAmt').innerHTML = (n || q.N)
     ? `${nf(q.total)}원 <small>~ VAT 별도</small>`
     : `— <small>카페를 체크하세요</small>`;
-  document.getElementById('selListN').textContent = n + '곳 · 총 ' + nf(q.N) + '건';
+  document.getElementById('selListN').textContent = n + '곳 · 총 ' + nf(q.N) + '건' + (q.plus ? ' (+' + nf(q.plus) + '건 포함 · 총 ' + nf(q.N + q.plus) + '건 발행)' : '');
   const parts = [];
   if (q.N > 0) parts.push(`<span>등급 합계 ${nf(q.sub)}원 (${nf(q.N)}건)</span>`);
   if (q.vipFee) parts.push(`<span>VIP 가산 +${nf(q.vipFee)}원 (${nf(q.vipC)}건)</span>`);
   if (q.vvipFee) parts.push(`<span>VVIP 가산 +${nf(q.vvipFee)}원 (${nf(q.vvipC)}건)</span>`);
   if (q.night) parts.push(`<span>야간·주말 +${nf(q.night)}원</span>`);
   if (q.disc) parts.push(`<span>다량 할인 ${q.rate}% -${nf(q.disc)}원</span>`);
-  if (q.plus) parts.push(`<span>1+1 추가 발행 ${nf(q.plus)}건 포함 (추가분 AS 제외)</span>`);
+  if (q.plus) parts.push(`<span class="plus1">무료 추가 발행(1+1) +${nf(q.plus)}건 포함 · 총 ${nf(q.N + q.plus)}건 발행</span><span>추가분 AS 제외</span>`);
+  else if (q.N > 0) parts.push('<span class="plus1-no">스탠다드는 1+1 미적용</span>');
   if (!q.N) parts.push('<span class="warn">등급별 건수를 입력해 주세요</span>');
   else if (q.N < MIN_QTY) parts.push(`<span class="warn">최소 진행 ${MIN_QTY}건부터입니다</span>`);
   document.getElementById('selSum').innerHTML = parts.join('');
@@ -1771,6 +1774,7 @@ function cafeQuoteText() {
   if (q.gl.length) q.gl.forEach(x => L.push(`- ${GRADE_NAME[x.g]} (${GRADE_DESC[x.g]}) ${nf(x.n)}건 × ${nf(x.unit)}원 = ${nf(x.sum)}원`));
   else L.push('- 등급별 건수 미입력 (상담 시 확정)');
   L.push(`- 합계 ${nf(q.N)}건 / ${nf(q.sub)}원`);
+  if (q.plus) L.push(`- 무료 추가 발행(1+1) +${nf(q.plus)}건 포함 · 총 ${nf(q.N + q.plus)}건 발행`);
   L.push('');
   L.push('■ 옵션');
   L.push(SEL.night
@@ -1783,7 +1787,7 @@ function cafeQuoteText() {
   L.push(q.disc ? `- 총 ${nf(q.N)}건: ${q.rate}% -${nf(q.disc)}원` : '- 해당 없음 (50건 10% · 100건 15% · 200건 이상 20%)');
   L.push('');
   L.push('■ 1+1 추가 발행');
-  L.push(q.plus ? `- 디럭스 이상 ${nf(q.plus)}건에 삭제율 낮은 별도 카페 ${nf(q.plus)}건 1:1 추가 (추가분 AS 제외)` : '- 해당 없음 (디럭스 16,000원 이상 등급만 적용, 스탠다드 제외)');
+  L.push(q.plus ? `- 디럭스 이상 ${nf(q.plus)}건에 삭제율 낮은 별도 카페 ${nf(q.plus)}건 1:1 추가 (추가분 AS 제외) · 총 ${nf(q.N + q.plus)}건 발행` : '- 해당 없음 (스탠다드는 1+1 미적용 · 디럭스 16,000원 이상 등급만 적용)');
   L.push('');
   L.push(`■ 예상 합계 ${nf(q.total)}원 (VAT 별도)`);
   if (q.N > 0 && q.N < MIN_QTY) L.push(`※ 최소 진행 ${MIN_QTY}건부터입니다.`);
@@ -1880,7 +1884,7 @@ function bind() {
     try { localStorage.setItem('sp_guide_cafes_v1', payload); } catch (e) {}
     const cl = new URLSearchParams(location.search).get('client') === '1' ? '&client=1' : '';
     const back = new URLSearchParams(location.search).get('gp') === 'cafe-sns' ? '-sns' : '';   /* SNS확장형에서 왔으면 그 가이드로 되돌린다 */
-    location.href = '../guide.html?product=cafe' + back + cl + '&from=cafe';
+    location.href = './guide.html?product=cafe' + back + cl + '&from=cafe';
   };
   document.getElementById('selCart').onclick = () => {
     const q = calcQuote();
@@ -1892,7 +1896,7 @@ function bind() {
     for (let k = 0; k < sig.length; k++) h = (h * 31 + sig.charCodeAt(k)) | 0;
     SQ.set({
       src: 'cafe', key: 'mix:' + (h >>> 0).toString(36) + ':' + q.N + ':' + q.cafes.length,
-      name: `카페 바이럴 ${q.N}건 · ${gl} (${q.cafes.length ? '희망 카페 ' + q.cafes.length + '곳' : '카페 미지정'})`,
+      name: `카페 바이럴 ${q.N}건${q.plus ? ' (+' + q.plus + '건 포함 · 총 ' + (q.N + q.plus) + '건 발행)' : ''} · ${gl} (${q.cafes.length ? '희망 카페 ' + q.cafes.length + '곳' : '카페 미지정'})`,
       sub: opt.length ? opt.join(' · ') : '',
       price: q.total, qty: 1,
       links: q.cafes.map(x => x.c[0] + ' (' + x.c[1] + ')')
@@ -1966,7 +1970,7 @@ document.getElementById('csvBtn').addEventListener('click', function () {
 <script>[].forEach.call(document.querySelectorAll('[data-gsample]'),function(b){b.innerHTML=gradeSampleHTML(b.dataset.gsample);});</script>
 <script>
 /* v2 미리보기 보정: assets JS가 만든 ./guide.html 등 v2 밖 페이지 링크를 ../ 로 바꾼다 */
-(function(){var R=/^(?:\.\/)?(press|references-extra|references|guide|package-hotdeal|proposal-3)\.html/;
+(function(){var R=/^(?:\.\/)?(press|references-extra|package-hotdeal)\.html/;
 function f(a){var h=a.getAttribute('href')||'';if(R.test(h))a.setAttribute('href',h.charAt(0)==='.'?'.'+h:'../'+h);}
 function run(r){(r||document).querySelectorAll('a[href]').forEach(f);}
 run();

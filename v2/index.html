@@ -572,8 +572,8 @@
       <a href="./index.html?client=1" class="on" aria-current="page">핫딜 리스트</a>
       <a href="../press.html?client=1">언론사 리스트</a>
       <span class="spnav-sep" aria-hidden="true"></span>
-      <a href="../references.html?client=1">진행 사례</a>
-      <a href="../guide.html?client=1">작성 가이드</a>
+      <a href="./references.html?client=1">진행 사례</a>
+      <a href="./guide.html?client=1">작성 가이드</a>
       <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
     </nav>
   </div>
@@ -621,7 +621,7 @@
     </div>
   </section>
 
-  <a class="refbanner" href="../references.html?tab=hotdeal&client=1">
+  <a class="refbanner" href="./references.html?tab=hotdeal&client=1">
     <span class="rb-tag">REFERENCE</span>
     <span class="rb-main">
       <b>실제로 올라간 글 보기 <i>↗</i></b>
@@ -633,7 +633,7 @@
   <section id="list">
     <div class="listhead">
       <span class="cnt" id="cnt">불러오는 중…</span>
-      <a class="reflink" href="../references.html?tab=hotdeal&client=1">핫딜 레퍼런스 ↗</a>
+      <a class="reflink" href="./references.html?tab=hotdeal&client=1">핫딜 레퍼런스 ↗</a>
       <span class="hint">＋ 담으면 아래에 합계가 잡힙니다</span>
     </div>
     <div class="cols" id="rows"></div>
@@ -1251,7 +1251,7 @@ function renderList() {
         ? rs.map(r => rowHtml(r, sel, true)).join('')
         : '<div class="col-empty">이 조건엔 없습니다.<br>금액대를 한 칸 넓혀 보세요.</div>';
       return `<section class="colcard" aria-label="${SECTION_TITLE[k]}">
-        <div class="colhead"><h3 class="ct">${SECTION_TITLE[k]}</h3>${k === 'comm_general' ? '' : '<a class="reflink" href="../references.html?tab=hotdeal&client=1" aria-label="' + SECTION_TITLE[k] + ' 레퍼런스 보기">레퍼런스 ↗</a>'}<span class="cn"><b>${rs.length}</b>곳</span></div>
+        <div class="colhead"><h3 class="ct">${SECTION_TITLE[k]}</h3>${k === 'comm_general' ? '' : '<a class="reflink" href="./references.html?tab=hotdeal&client=1" aria-label="' + SECTION_TITLE[k] + ' 레퍼런스 보기">레퍼런스 ↗</a>'}<span class="cn"><b>${rs.length}</b>곳</span></div>
         <div class="colbody"><div class="list">${body}</div></div>
       </section>`;
     }).join('');
@@ -1557,7 +1557,7 @@ document.getElementById('csvBtn').addEventListener('click', function () {
 <script src="../assets/precision.js?v=14" defer></script>
 <script>
 /* v2 미리보기 보정: assets JS가 만든 ./guide.html 등 v2 밖 페이지 링크를 ../ 로 바꾼다 */
-(function(){var R=/^(?:\.\/)?(press|references-extra|references|guide|package-hotdeal|proposal-3)\.html/;
+(function(){var R=/^(?:\.\/)?(press|references-extra|package-hotdeal)\.html/;
 function f(a){var h=a.getAttribute('href')||'';if(R.test(h))a.setAttribute('href',h.charAt(0)==='.'?'.'+h:'../'+h);}
 function run(r){(r||document).querySelectorAll('a[href]').forEach(f);}
 run();

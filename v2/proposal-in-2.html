@@ -668,9 +668,10 @@
       <div class="t4tabs" data-t4tabs>
         <div class="t4tab-bar" role="tablist" aria-label="채널별 단가">
           <button type="button" role="tab" id="t4b-cafe" aria-controls="t4p-cafe" aria-selected="true" data-tab="cafe">카페</button>
+          <button type="button" role="tab" id="t4b-thread" aria-controls="t4p-thread" aria-selected="false" tabindex="-1" data-tab="thread">스레드</button>
           <button type="button" role="tab" id="t4b-press" aria-controls="t4p-press" aria-selected="false" tabindex="-1" data-tab="press">언론</button>
           <button type="button" role="tab" id="t4b-blog" aria-controls="t4p-blog" aria-selected="false" tabindex="-1" data-tab="blog">블로그</button>
-          <button type="button" role="tab" id="t4b-insta" aria-controls="t4p-insta" aria-selected="false" tabindex="-1" data-tab="insta">인스타·스레드</button>
+          <button type="button" role="tab" id="t4b-insta" aria-controls="t4p-insta" aria-selected="false" tabindex="-1" data-tab="insta">인스타</button>
           <button type="button" role="tab" id="t4b-hot" aria-controls="t4p-hot" aria-selected="false" tabindex="-1" data-tab="hot">핫딜</button>
         </div>
       <div class="tp" id="t4p-cafe" role="tabpanel" aria-labelledby="t4b-cafe">
@@ -678,7 +679,7 @@
           <li><span>카페 바이럴 · 건당 (VIP·VVIP 제외)</span><b>10,000원</b></li>
           <li><span>최소 수량</span><b>30건</b></li>
           <li><span>AS</span><b>1개월 (주말 제외 약 20영업일)</b></li>
-          <li><span>VIP 카페 · VVIP 카페 (선택)</span><b>18,000원 · 50,000원</b></li>
+          <li><span>VIP 카페 · VVIP 카페 (선택 · 기본 10,000원에 추가)</span><b>VIP +18,000원 · VVIP +50,000원</b></li>
         </ul>
         <p class="tp-f">원고는 제공하셔도 되고 저희가 내부에서 써도 됩니다. 1+1은 없습니다. 삭제된 글은 AS 기간 안에 삭제율 낮은 지정 카페에 다시 발행합니다.</p>
         <div class="ch-btns">
@@ -693,19 +694,19 @@
               <thead><tr><th scope="col">구분</th><th scope="col">조건</th><th scope="col">1건</th></tr></thead>
               <tbody>
                 <tr><th scope="row">기본 카페</th><td>VIP·VVIP 제외 · 원고 제공 또는 내부 작성 선택</td><td>10,000원</td></tr>
-                <tr><th scope="row">VIP 카페</th><td>선택 추가</td><td>18,000원</td></tr>
-                <tr><th scope="row">VVIP 카페</th><td>선택 추가</td><td>50,000원</td></tr>
+                <tr><th scope="row">VIP 카페</th><td>기본 10,000원에 추가 · 합계 28,000원</td><td>+18,000원</td></tr>
+                <tr><th scope="row">VVIP 카페</th><td>기본 10,000원에 추가 · 합계 60,000원</td><td>+50,000원</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="note">최소 30건부터 진행합니다. AS는 1개월(주말 제외 약 20영업일)이고, 삭제된 글은 삭제율 낮은 지정 카페에 다시 발행합니다. 1+1은 없습니다.</p>
+          <p class="note">VIP 카페 +18,000원 · VVIP 카페 +50,000원 (기본 10,000원에 추가). 최소 30건부터 진행합니다. AS는 1개월(주말 제외 약 20영업일)이고, 삭제된 글은 삭제율 낮은 지정 카페에 다시 발행합니다. 1+1은 없습니다.</p>
           <p class="note">병의원·금융·보험·법률·창업 업종은 심의 기준이 달라 별도 견적으로 안내합니다.</p>
         </div>
       </details>
       <details class="tg">
         <summary><span class="tg-ar" aria-hidden="true">▶</span><span class="tg-t">카페 수 · 실제 올라간 글 · 레퍼런스<em>등급별 카페 수 · 게시글 링크</em></span></summary>
         <div class="tg-b">
-          <div class="tblwrap"><table><thead><tr><th>구분</th><th>카페 수</th><th>단가</th></tr></thead><tbody><tr><td>기본</td><td>1,000곳 이상</td><td>10,000원</td></tr><tr><td>재발행 지정(AS 1개월)</td><td>534곳</td><td>AS 포함</td></tr><tr><td>VIP</td><td>220곳</td><td>18,000원</td></tr><tr><td>VVIP</td><td>15곳</td><td>50,000원</td></tr></tbody></table></div>
+          <div class="tblwrap"><table><thead><tr><th>구분</th><th>카페 수</th><th>단가</th></tr></thead><tbody><tr><td>기본</td><td>1,000곳 이상</td><td>10,000원</td></tr><tr><td>재발행 지정(AS 1개월)</td><td>534곳</td><td>AS 포함</td></tr><tr><td>VIP</td><td>220곳</td><td>+18,000원</td></tr><tr><td>VVIP</td><td>15곳</td><td>+50,000원</td></tr></tbody></table></div>
           <p class="note">카페 수는 2026-12-13 기준이며 매일 바뀝니다.</p>
           <div class="live">
             <p class="live-k">실제 올라간 글 · 새 창으로 열립니다</p>
@@ -716,8 +717,8 @@
           </div>
           <div class="ch-btns">
             <a href="./cafe.html?client=1" target="_blank" rel="noopener"><b>3,000+ 카페 리스트</b><em>업종·회원수별 검색</em></a>
-            <a href="../references.html?tab=cafe&amp;client=1" target="_blank" rel="noopener"><b>업종별 카페 레퍼런스</b><em>업종·글 유형별로 봅니다</em></a>
-            <a href="../references.html?client=1&amp;tab=cafe" target="_blank" rel="noopener"><b>카페 레퍼런스</b><em>실제 게시글 모음</em></a>
+            <a href="./references.html?tab=cafe&amp;client=1" target="_blank" rel="noopener"><b>업종별 카페 레퍼런스</b><em>업종·글 유형별로 봅니다</em></a>
+            <a href="./references.html?client=1&amp;tab=cafe" target="_blank" rel="noopener"><b>카페 레퍼런스</b><em>실제 게시글 모음</em></a>
           </div>
         </div>
       </details>
@@ -744,7 +745,7 @@
           </div>
           <div class="ch-btns">
             <a href="./index.html?client=1" target="_blank" rel="noopener"><b>169곳 리스트</b><em>채널별 단가</em></a>
-            <a href="../references.html?client=1&amp;tab=hotdeal" target="_blank" rel="noopener"><b>핫딜 레퍼런스</b><em>실제 게시글 모음</em></a>
+            <a href="./references.html?client=1&amp;tab=hotdeal" target="_blank" rel="noopener"><b>핫딜 레퍼런스</b><em>실제 게시글 모음</em></a>
           </div>
         </div>
       </details>
@@ -754,12 +755,23 @@
           <li><span>직영 8개 지면 · 합산 팔로워</span><b>221만</b></li>
           <li><span>인스타 파워페이지 · 지면별 건당</span><b>30만~60만 원</b></li>
           <li><span>2개 · 3개 · 4개 이상 묶음</span><b>10% · 15% · 20% 할인</b></li>
-          <li><span>스레드 · 1+1 · 최소 10건 · 내부 작성</span><b>18,000원</b></li>
         </ul>
         <p class="tp-f">단독 부킹은 스토리나 하이라이트 중 하나를 제공합니다. 지면별 단가와 인사이트 캡처는 아래 인스타 섹션에 있습니다.</p>
         <div class="ch-btns">
           <a href="./sns-products.html?client=1" target="_blank" rel="noopener"><b>SNS 상품 전체 단가</b><em>파워페이지·스레드·콘텐츠 제작</em></a>
           <a href="#t4-insta"><b>인스타 지면별 단가표</b><em>8개 지면 · 인사이트 캡처 10장</em></a>
+        </div>
+      </div>
+      <div class="tp" id="t4p-thread" role="tabpanel" aria-labelledby="t4b-thread" hidden>
+        <ul class="tp-k">
+          <li><span>스레드 · 건당</span><b>18,000원</b></li>
+          <li><span>1+1</span><b>1건 값으로 2건 발행</b></li>
+          <li><span>최소 수량</span><b>10건</b></li>
+          <li><span>원고</span><b>내부 작성</b></li>
+        </ul>
+        <p class="tp-f">1건 값으로 발행 1건과 추가 발행 1건이 나갑니다. 댓글은 없거나 1개이고, 원고는 내부에서 작성합니다(프리랜서 작성 제외).</p>
+        <div class="ch-btns">
+          <a href="./sns-products.html?client=1" target="_blank" rel="noopener"><b>SNS 상품 전체 단가</b><em>파워페이지·스레드·콘텐츠 제작</em></a>
         </div>
       <details class="tg">
         <summary><span class="tg-ar" aria-hidden="true">▶</span><span class="tg-t">스레드 · 실제 올라간 글<em>건당 18,000원 1+1 · 최소 10건 · 내부 작성</em></span></summary>
@@ -771,7 +783,7 @@
             <a href="https://www.threads.com/@5959999__/post/Db2qPmjAraa" target="_blank" rel="noopener"><span><b>스레드 게시글 ②</b><em>@5959999__</em></span><i aria-hidden="true">↗</i></a>
           </div>
           <div class="ch-btns">
-            <a href="../references.html?client=1&amp;tab=thread" target="_blank" rel="noopener"><b>스레드 레퍼런스 15건</b><em>실제 게시글 모음</em></a>
+            <a href="./references.html?client=1&amp;tab=thread" target="_blank" rel="noopener"><b>스레드 레퍼런스 15건</b><em>실제 게시글 모음</em></a>
           </div>
         </div>
       </details>
@@ -800,7 +812,7 @@
             <a href="https://m.blog.naver.com/z11v2fe6/223889418536" target="_blank" rel="noopener"><span><b>생활가전 블로그 글</b><em>네이버 블로그</em></span><i aria-hidden="true">↗</i></a>
           </div>
           <div class="ch-btns">
-            <a href="../references.html?client=1&amp;tab=blog" target="_blank" rel="noopener"><b>블로그 레퍼런스</b><em>게시글 모음</em></a>
+            <a href="./references.html?client=1&amp;tab=blog" target="_blank" rel="noopener"><b>블로그 레퍼런스</b><em>게시글 모음</em></a>
           </div>
         </div>
       </details>
@@ -827,7 +839,7 @@
           </div>
           <div class="ch-btns">
             <a href="../press.html?client=1" target="_blank" rel="noopener"><b>언론 매체 리스트</b><em>매체별 단가</em></a>
-            <a href="../references.html?client=1&amp;tab=blog" target="_blank" rel="noopener"><b>블로그·언론 레퍼런스</b><em>게시글 모음</em></a>
+            <a href="./references.html?client=1&amp;tab=blog" target="_blank" rel="noopener"><b>블로그·언론 레퍼런스</b><em>게시글 모음</em></a>
           </div>
         </div>
       </details>
@@ -1202,7 +1214,7 @@
   }
   function close() {
     lb.hidden = true;
-    img.setAttribute('src', '');
+    img.removeAttribute('src');
     document.body.classList.remove('lb-on');
   }
   document.addEventListener('click', function (e) {
@@ -1232,7 +1244,7 @@
 </script>
 <script>
 /* v2 미리보기 보정: assets JS가 만든 ./guide.html 등 v2 밖 페이지 링크를 ../ 로 바꾼다 */
-(function(){var R=/^(?:\.\/)?(press|references-extra|references|guide|package-hotdeal|proposal-3)\.html/;
+(function(){var R=/^(?:\.\/)?(press|references-extra|package-hotdeal)\.html/;
 function f(a){var h=a.getAttribute('href')||'';if(R.test(h))a.setAttribute('href',h.charAt(0)==='.'?'.'+h:'../'+h);}
 function run(r){(r||document).querySelectorAll('a[href]').forEach(f);}
 run();
