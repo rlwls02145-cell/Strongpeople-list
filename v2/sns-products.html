@@ -165,6 +165,8 @@
   .hero-tables a{color:rgba(255,255,255,.82);border-bottom:1px solid rgba(255,255,255,.22);padding-bottom:2px;transition:color .16s,border-color .16s}
   .hero-tables a:hover{color:#fff;border-color:#fff}
   .hero-tables a i{font-style:normal;font-size:11px;opacity:.7;margin-left:2px}
+  /* 목차 1회만: 히어로 바로가기 앵커는 아래 고정 목차 바와 중복이라 숨김(발행 레퍼런스 링크만 유지) */
+  .hero-tables .lbl,.hero-tables a[href^="#"]{display:none}
 
   .hero-facts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--hero-line);border-left:1px solid var(--hero-line)}
   .fact{padding:20px 18px 18px;border-right:1px solid var(--hero-line);border-bottom:1px solid var(--hero-line)}
@@ -883,7 +885,7 @@
         <a href="./cafe.html?client=1">카페 리스트</a>
         <a href="./index.html?client=1">핫딜 리스트</a>
         <a href="./instagram.html?client=1">인스타 리스트</a>
-        <a href="../press.html?client=1">언론사 리스트</a>
+        <a href="./press.html?client=1">언론사 리스트</a>
       </div>
       <div class="spg" data-g="case" data-label="사례·가이드" role="group" aria-label="사례·가이드">
         <a href="./references.html?client=1">진행 사례</a>
@@ -936,8 +938,8 @@
         </div>
         <aside class="hero-facts" aria-label="그느드컴퍼니 주요 지표">
           <div class="fact"><b>8</b><span>직접 운영 파워페이지</span></div>
-          <div class="fact"><b data-count>221만</b><span>대표 8개 페이지 팔로워</span></div>
-          <div class="fact"><b data-count>164</b><span>전체 보유 인스타 채널</span></div>
+          <div class="fact"><b>221만</b><span>대표 8개 페이지 팔로워</span></div>
+          <div class="fact"><b>164</b><span>전체 보유 인스타 채널</span></div>
           <div class="fact"><b>15<em>일</em></b><span>패키지 업로드 기한</span></div>
         </aside>
       </div>
@@ -953,13 +955,13 @@
     <div class="hlc-in">
       <a class="hlc-c" href="#prod-thread">
         <span class="hlc-k">스레드 3단계 · 1+1</span>
-        <b class="hlc-t">파워 스레드 1건 신청하면<br>일반 스레드 1건이 무료로 붙습니다</b>
+        <b class="hlc-t">파워 스레드 1건 신청하면 <br>일반 스레드 1건이 무료로 붙습니다</b>
         <span class="hlc-d">팔로워 1만 명 이상 파워 스레드 150,000원 + 일반 단순 배포 1건 0원.<br>1단계 20,000원 · 2단계(팔로워 2,000명+) 단가는 상세에서 확인합니다.</span>
         <i>스레드 단가 보기 →</i>
       </a>
       <a class="hlc-c" href="#cat-pp">
         <span class="hlc-k">패키지 · 15일 업로드</span>
-        <b class="hlc-t">결제 후 15일 안에<br>페이지별로 모두 올립니다</b>
+        <b class="hlc-t">결제 후 15일 안에 <br>페이지별로 모두 올립니다</b>
         <span class="hlc-d">컨펌받은 제작본으로 순차 업로드합니다. 15일은 패키지 상품의 업로드 조건입니다.</span>
         <i>패키지 구성 보기 →</i>
       </a>
@@ -981,7 +983,7 @@
         <a class="toc-link" href="#policy"><b>06</b>운영 원칙</a>
       </nav>
       <div class="toc-cta">
-        <p>채널이 너무 많아<br>고르기 어렵다면</p>
+        <p>채널이 너무 많아 <br>고르기 어렵다면</p>
         <a href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">카톡으로 상담</a>
       </div>
     </aside>
@@ -1197,7 +1199,7 @@
       <section class="cta" id="contact">
         <div>
           <p class="kicker"><b>Contact</b> <i></i></p>
-          <h2>업종에 맞는 페이지부터<br>고릅니다.</h2>
+          <h2>업종에 맞는 페이지부터 <br>고릅니다.</h2>
           <p>업종과 브랜드만 보내세요.<br>기획안 1건은 무료입니다.</p>
         </div>
         <div class="cta-actions">
@@ -1233,7 +1235,7 @@
         </div>
         <p class="foot-legal">
           (주)강한사람들 · 그느드컴퍼니 | 서울 영등포구 당산로 49길 22 현대리버사이드 2층 | 대표번호 1800-9014<br>
-          SNS 상품 문의 박지현 팀장 010-2878-4616 · qkrwl6309@strongpeople.co.kr · 카카오톡 qkrwl6309<br>
+          SNS 상품 문의 박지현 팀장 010-2878-4616 · qkrwl6309@strongpeople.co.kr<br>
           모든 표기 단가는 VAT 별도입니다. 채널 사정과 업로드 일정에 따라 조정될 수 있습니다.
         </p>
       </footer>
@@ -1652,7 +1654,7 @@ const PRODUCTS = [
       {h:'원고는 스레드 말투로 씁니다', p:'원고는 “요즘 이거 쓰는 사람 은근 많던데…” 같은 말투로 씁니다. “저희 제품 정말 좋아요” 같은 광고 문구는 안 씁니다. 정보형·공감형·경험형·의견형 중에서 업종에 맞게 구성합니다.'}
     ],
     refs:[
-      ['스레드 발행 레퍼런스 15건','./references.html?tab=thread&client=1','레퍼런스'],
+      ['스레드 발행 레퍼런스 48건','./references.html?tab=thread&client=1','레퍼런스'],
       ['일반 계정 예시','https://www.threads.com/@ekgm16630/post/DaKfqFkCCc-','스레드'],
       ['2,000+ 팔로워 예시','https://www.threads.com/@5959999__/post/Db2qPmjAraa','스레드']
     ],
@@ -1712,7 +1714,7 @@ const PRODUCTS = [
       ['가이드라인 작성 예시','./guide.html?item=cafe-sns&client=1#cafe-sns','가이드'],
       ['세일 정리 카드뉴스 · 조회 13.2만 · 공유 4천','../assets/img/insights/insight-02.png','캡처'],
       ['뷰티 총정리 카드뉴스 · 조회 4.5만 · 저장 691','../assets/img/insights/insight-04.png','캡처'],
-      ['카페 레퍼런스 346건','./references.html?client=1','레퍼런스']
+      ['카페 레퍼런스 554건','./references.html?client=1','레퍼런스']
     ],
     warnings:['진행 시작 후 환불은 원고·이미지 작업 비용을 차감합니다.','특정 카페는 등업 조건·계정 이슈로 지연되면 유사 카페로 대체될 수 있습니다.'],
     notion:''
@@ -1799,7 +1801,7 @@ const XSELL = [
   ['cafe','네이버 카페 마케팅','13,000원~','후기 1건 13,000원부터 · 최소 10건 · 16,000원 이상 1+1 · 50건 10%·100건 15%·200건+ 20%','맘카페·지역카페에 후기처럼 읽히는 글을 올리고, 댓글까지 붙입니다. 디럭스(16,000원) 이상은 삭제율 낮은 별도 카페 1건을 더 발행합니다.'],
   ['hotdeal','핫딜 · 커뮤니티 마케팅','39,000원~','스탠다드 39,000 · 디럭스 49,000 · 골드 59,000 · 로얄 89,000원 · 전 등급 1+1','스마트스토어·쿠팡·자사몰 상품을 카페와 커뮤니티 핫딜 게시판에 올립니다. 전 등급 카페 핫딜 1건을 더 발행합니다.'],
   ['blog_general','블로그 배포','15,000원~','일반배포 · 15,000원부터 · 스레드 단순 배포 1건 무료','제공한 사진과 가이드로 블로거가 글을 씁니다. 스레드 단순 배포 1건을 1:1로 무료 추가합니다.'],
-  ['press','언론 홍보 마케팅','74,000원~','116개 매체 · 74,000원부터 · 블로그 단순 배포 1건 무료','116개 제휴 매체에 보도자료를 송출해 포털 기사로 노출합니다. 블로그 단순 배포 1건을 1:1로 무료 추가합니다.']
+  ['press','언론 홍보 마케팅','74,000원~','116개 매체 · 74,000원부터 · 블로그 단순 배포 1건 무료','116개 매체에 보도자료를 송출해 포털 기사로 노출합니다. 블로그 단순 배포 1건을 1:1로 무료 추가합니다.']
 ];
 
 /* 상품별 예시 블록 (표 바로 아래) */
@@ -2385,7 +2387,7 @@ html body .card-refs .rchip span{white-space:nowrap;overflow:hidden;text-overflo
 </style>
 <script>
 /* v2 미리보기 보정: assets JS가 만든 ./guide.html 등 v2 밖 페이지 링크를 ../ 로 바꾼다 */
-(function(){var R=/^(?:\.\/)?(press|references-extra|package-hotdeal)\.html/;
+(function(){var R=/^(?:\.\/)?(references-extra|package-hotdeal)\.html/;
 function f(a){var h=a.getAttribute('href')||'';if(R.test(h))a.setAttribute('href',h.charAt(0)==='.'?'.'+h:'../'+h);}
 function run(r){(r||document).querySelectorAll('a[href]').forEach(f);}
 run();

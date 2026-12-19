@@ -551,6 +551,8 @@ window.__recP = fetch('../assets/recommended.json', { cache: 'no-cache' }).then(
     .rp-l .rm { font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
     .rp-l .rg { font-size: 10.5px; font-weight: 800; text-align: center; color: #1E6C78; }
     .rp-l .rg.vvip { color: #B26A00; }
+    .rp-l.fold li:nth-child(n+13) { display: none; }
+    .rp-more { display: block; width: 100%; margin: 8px 0 6px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-sub, #F2EFE9); color: var(--ink, #111); font-size: 12.5px; font-weight: 800; cursor: pointer; }
     .rp-l .rl { text-align: center; color: var(--ink-2); text-decoration: none; }
   }
   .cat-hint { max-width: 1400px; margin: 0 auto; padding: 0 16px 8px; font-size: 11.5px; color: var(--ink-2); word-break: keep-all; }
@@ -705,7 +707,7 @@ window.__recP = fetch('../assets/recommended.json', { cache: 'no-cache' }).then(
         <a href="./cafe.html?client=1" class="on" aria-current="page">카페 리스트</a>
         <a href="./index.html?client=1">핫딜 리스트</a>
         <a href="./instagram.html?client=1">인스타 리스트</a>
-        <a href="../press.html?client=1">언론사 리스트</a>
+        <a href="./press.html?client=1">언론사 리스트</a>
       </div>
       <div class="spg" data-g="case" data-label="사례·가이드" role="group" aria-label="사례·가이드">
         <a href="./references.html?client=1">진행 사례</a>
@@ -856,7 +858,8 @@ window.__recP = fetch('../assets/recommended.json', { cache: 'no-cache' }).then(
     <aside class="rec-panel" id="recPanel" aria-label="자주 쓰는 카페 바로가기" hidden>
       <div class="rp-h"><b>⭐ 자주 쓰는 카페</b><span id="recPanelN"></span></div>
       <p class="rp-s">발행 이력이 쌓인 카페입니다. 체크하면 왼쪽 표와 같이 선택됩니다.</p>
-      <ul class="rp-l" id="recPanelList"></ul>
+      <ul class="rp-l fold" id="recPanelList"></ul>
+      <button type="button" class="rp-more" id="recPanelMore" hidden aria-expanded="false"></button>
     </aside>
   </div>
 
@@ -888,7 +891,7 @@ window.__recP = fetch('../assets/recommended.json', { cache: 'no-cache' }).then(
         <h4>단가표</h4>
         <ul>
           <li><a href="./index.html?client=1">핫딜 · 커뮤니티</a></li>
-          <li><a href="../press.html?client=1">언론사 매체</a></li>
+          <li><a href="./press.html?client=1">언론사 매체</a></li>
           <li><a href="./cafe.html?client=1">카페 총정리</a></li>
           <li><a href="./products.html?client=1">전체상품 안내</a></li>
         </ul>
@@ -939,7 +942,7 @@ window.__recP = fetch('../assets/recommended.json', { cache: 'no-cache' }).then(
 
 <script>
 
-/* ===== 공유 견적함 (index.html · ../press.html · cafe.html 공통 localStorage) ===== */
+/* ===== 공유 견적함 (index.html · ./press.html · cafe.html 공통 localStorage) ===== */
 const SQ_KEY = 'sp_shared_quote_v1';
 const SQ_LABEL = { hot: '핫딜', press: '언론', cafe: '카페' };
 const SQ = {
@@ -1033,6 +1036,7 @@ window.sqToast = sqToast;
 window.sqCopy = sqCopy;
 
 const IS_CLIENT = new URLSearchParams(location.search).get('client') === '1';
+const IS_STAFF = !IS_CLIENT && new URLSearchParams(location.search).get('staff') === '1';   /* 내부 운영 메모(비실명·금지·진입불가)는 직원용 ?staff=1 에서만 */
 if (IS_CLIENT) document.documentElement.classList.add('client');
 function applyClientNav() {
   if (!IS_CLIENT) return;
@@ -1212,6 +1216,12 @@ function buildRecPanel() {
     li.querySelector('.rl').href = c[1];
     ul.appendChild(li);
   });
+  const mb = document.getElementById('recPanelMore');
+  if (mb) {
+    const label = open => open ? '접기 ▴' : '더보기 ▾ (전체 ' + list.length.toLocaleString('ko-KR') + '곳)';
+    ul.classList.add('fold'); mb.hidden = list.length <= 12; mb.setAttribute('aria-expanded', 'false'); mb.textContent = label(false);
+    mb.onclick = () => { const open = ul.classList.toggle('fold') === false; mb.setAttribute('aria-expanded', String(open)); mb.textContent = label(open); };
+  }
 }
 function buildCatTabs() {
   const d = D.data;
@@ -1328,12 +1338,12 @@ function pubHtml(c) { return '<span class="' + (c[9] === 'O' ? 'pub-yes' : 'pub-
 function flagsHtml(c) {
   const out = [];
   if (c[10]) out.push('<span class="flag">핫딜게시판</span>');
-  if (!IS_CLIENT && c[17] === 'O') out.push('<span class="flag">비실명 가능</span>');
-  if (!IS_CLIENT && c[17] === 'X') out.push('<span class="flag no">비실명 불가</span>');
+  if (IS_STAFF && c[17] === 'O') out.push('<span class="flag">비실명 가능</span>');
+  if (IS_STAFF && c[17] === 'X') out.push('<span class="flag no">비실명 불가</span>');
   if (c[18]) out.push('<span class="flag">링크삽입</span>');
-  if (!IS_CLIENT && c[14]) out.push('<span class="flag no">금지: ' + esc(c[14]) + '</span>');
-  if (!IS_CLIENT && c[15]) out.push('<span class="flag no">진입불가</span>');
-  return out.join('');
+  if (IS_STAFF && c[14]) out.push('<span class="flag no">금지: ' + esc(c[14]) + '</span>');
+  if (IS_STAFF && c[15]) out.push('<span class="flag no">진입불가</span>');
+  return out.join(' ');
 }
 
 function applyView() {
@@ -1970,11 +1980,11 @@ document.getElementById('csvBtn').addEventListener('click', function () {
   var rows = filteredCafes().map(function (c) {
     var f = [];
     if (c[10]) f.push('핫딜게시판');
-    if (!IS_CLIENT && c[17] === 'O') f.push('비실명 가능');
-    if (!IS_CLIENT && c[17] === 'X') f.push('비실명 불가');
+    if (IS_STAFF && c[17] === 'O') f.push('비실명 가능');
+    if (IS_STAFF && c[17] === 'X') f.push('비실명 불가');
     if (c[18]) f.push('링크삽입');
-    if (!IS_CLIENT && c[14]) f.push('금지: ' + c[14]);
-    if (!IS_CLIENT && c[15]) f.push('진입불가');
+    if (IS_STAFF && c[14]) f.push('금지: ' + c[14]);
+    if (IS_STAFF && c[15]) f.push('진입불가');
     return [d.c1s[c[2]], c[0], c[3] || '', c[4] || '', c[6], c[9] === 'O' ? '가능' : '별도 문의', c[7] >= 0 ? d.ranks[c[7]] : '', c[13] ? 'VVIP' : (c[12] ? 'VIP' : ''), f.join(' / '), REC_SET.has(c) ? '추천' : '', c[1]];
   });
   window.spCsv('강한사람들_카페리스트', ['업종', '카페명', '2차', '지역', '회원수', '발행', '랭킹', '등급', '게시 조건', '추천', '링크'], rows);
@@ -1987,7 +1997,7 @@ document.getElementById('csvBtn').addEventListener('click', function () {
 <script>[].forEach.call(document.querySelectorAll('[data-gsample]'),function(b){b.innerHTML=gradeSampleHTML(b.dataset.gsample);});</script>
 <script>
 /* v2 미리보기 보정: assets JS가 만든 ./guide.html 등 v2 밖 페이지 링크를 ../ 로 바꾼다 */
-(function(){var R=/^(?:\.\/)?(press|references-extra|package-hotdeal)\.html/;
+(function(){var R=/^(?:\.\/)?(references-extra|package-hotdeal)\.html/;
 function f(a){var h=a.getAttribute('href')||'';if(R.test(h))a.setAttribute('href',h.charAt(0)==='.'?'.'+h:'../'+h);}
 function run(r){(r||document).querySelectorAll('a[href]').forEach(f);}
 run();

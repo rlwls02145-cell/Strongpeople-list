@@ -26,3 +26,4 @@
 - 2026-12-18 (대표 지시): staff-cafe 웹앱 조회 캐시(CacheService 300초, counts·lookup·x_queue) + `force:true` + 쓰기 시 즉시 무효화 + 탭 C `시트에서 새로고침` 버튼, 웹앱 버전 5(배포 ID 유지).
 2026-12-19 (대표) v2 숫자 표기 통일: 인스타 "164곳", 카페 "3,000개+" (v2 페이지 전체, 제안서 proposal*.html 제외). 팔로워 갱신은 공식 API 경로(tools/update_insta_followers.py → update_followers.py) 유지, 프로필 긁기 안 함.
 2026-12-19 v2/instagram.html 예산 필터는 최저 건당 단가가 15만 원이라 20·30·50만 원 이하로 둠(5·10만 원 이하는 결과 0건). 패키지 할인율은 데이터에서 계산(최대 45%), 문구에 고정 숫자 쓰지 않음.
+2026-12-19 v2 점검 수정: v2/press.html 신설(네비 ./press.html 통일), cafe 내부 메모는 ?staff=1에서만, references 카페 탭 유형별 노출 롤백(업종별 상위 2건), 카운트업 제거 | 대표 지시 7건

@@ -883,6 +883,8 @@
 html.tabbed .content>.sec{display:none}
 html.tabbed .content>.sec.tab-on{display:block;padding-top:clamp(20px,3vw,34px)}
 @media print{html.tabbed .content>.sec{display:block}.chapbar{display:none!important}}
+/* 목차는 상단 챕터 바 1회만 — 측면 목차 링크 목록은 중복이라 숨김(문의 박스만 유지) */
+.toc-t,.toc>nav{display:none!important}
 </style>
 <link rel="stylesheet" href="../assets/unify.css?v=8">
 <link rel="stylesheet" href="./assets/nav.css?v=1">
@@ -924,7 +926,7 @@ html body .mc-act .pick[aria-pressed="true"]{background:var(--accent);border-col
         <a href="./cafe.html?client=1">카페 리스트</a>
         <a href="./index.html?client=1">핫딜 리스트</a>
         <a href="./instagram.html?client=1">인스타 리스트</a>
-        <a href="../press.html?client=1">언론사 리스트</a>
+        <a href="./press.html?client=1">언론사 리스트</a>
       </div>
       <div class="spg" data-g="case" data-label="사례·가이드" role="group" aria-label="사례·가이드">
         <a href="./references.html?client=1">진행 사례</a>
@@ -956,7 +958,7 @@ html body .mc-act .pick[aria-pressed="true"]{background:var(--accent);border-col
     <div class="hero-in">
       <div class="hero-grid">
         <div class="hero-copy">
-          <h1>상세페이지 다 읽고<br>사는 사람 없습니다.</h1>
+          <h1>상세페이지 다 읽고 <br>사는 사람 없습니다.</h1>
           <p class="hero-lede">카페 3,000개+와 언론 116곳을 직접 집행합니다.<br>업종과 예산을 보내면 맞는 상품부터 정리합니다.</p>
           <p class="hero-hook"><b>묶음 시 1+1 · 최대 45%↓</b> 패키지 정가 대비</p>
           <div class="hero-actions">
@@ -967,7 +969,7 @@ html body .mc-act .pick[aria-pressed="true"]{background:var(--accent);border-col
             <span class="lbl">단가표</span>
             <a href="./index.html?client=1">핫딜 리스트 <i>↗</i></a>
             <a href="./instagram.html?client=1">인스타 리스트 <i>↗</i></a>
-            <a href="../press.html?client=1">언론사 리스트 <i>↗</i></a>
+            <a href="./press.html?client=1">언론사 리스트 <i>↗</i></a>
             <a href="./cafe.html?client=1">카페 리스트 <i>↗</i></a>
             <a href="./guide.html?client=1">작성 가이드 <i>↗</i></a>
           </div>
@@ -983,8 +985,8 @@ html body .mc-act .pick[aria-pressed="true"]{background:var(--accent);border-col
       <div class="hero-foot">
         <span>크몽 평점 <b>4.8</b> (리뷰 1,070건)</span>
         <span>고객 만족도 <b>98%</b></span>
-        <span>상품 <b data-count>24개</b> · 제3자 언론 <b data-count>116곳</b></span>
-        <span>크몽 누적 거래 <b data-count>4,418건</b></span>
+        <span>상품 <b>24개</b> · 언론 <b>116곳</b></span>
+        <span>크몽 누적 거래 <b>4,418건</b></span>
         <span>전 상품 <b>세금계산서 발행</b></span>
       </div>
     </div>
@@ -1008,13 +1010,13 @@ html body .mc-act .pick[aria-pressed="true"]{background:var(--accent);border-col
       <div class="why-grid">
         <article class="why-item">
           <span class="why-no">01</span>
-          <h3>기획·촬영부터 발행·보고까지<br>한 팀이 맡습니다</h3>
+          <h3>기획·촬영부터 발행·보고까지 <br>한 팀이 맡습니다</h3>
           <p>업체 사이에 전달할 일이 없습니다.</p>
           <div class="why-chips"><i>221만 인스타</i><i>카페 3,000개+</i><i>언론 116곳</i></div>
         </article>
         <article class="why-item">
           <span class="why-no">02</span>
-          <h3>월 100곳까지만<br>맡습니다</h3>
+          <h3>월 100곳까지만 <br>맡습니다</h3>
           <p>재계약 업체 먼저, 나머지는 접수 순서입니다.</p>
           <div class="why-badge"><b>100</b><span>곳 / 월 한정</span></div>
         </article>
@@ -1043,7 +1045,7 @@ html body .mc-act .pick[aria-pressed="true"]{background:var(--accent);border-col
         <a class="toc-link" href="#process"><b>09</b>진행 안내</a>
       </nav>
       <div class="toc-cta">
-        <p>업종에 맞는<br>상품 문의</p>
+        <p>업종에 맞는 <br>상품 문의</p>
         <a href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">기획안 무료로 받기</a>
       </div>
     </aside>
@@ -1186,7 +1188,7 @@ html body .mc-act .pick[aria-pressed="true"]{background:var(--accent);border-col
       <section class="cta" aria-label="상담 안내">
         <div>
           <p class="kicker"><b>Contact</b> <i></i></p>
-          <h2>기획안부터 받아 보고<br>상품을 정하세요.</h2>
+          <h2>기획안부터 받아 보고 <br>상품을 정하세요.</h2>
           <p>업종·지역·예산 세 가지만 보내면 됩니다.<br>24개 상품 중 먼저 할 것만 한 장으로 정리합니다. 비용은 없습니다.</p>
         </div>
         <div class="cta-actions">
@@ -1210,7 +1212,7 @@ html body .mc-act .pick[aria-pressed="true"]{background:var(--accent);border-col
             <ul>
               <li><a href="./index.html?client=1">핫딜 리스트</a></li>
               <li><a href="./instagram.html?client=1">인스타 리스트</a></li>
-              <li><a href="../press.html?client=1">언론사 리스트</a></li>
+              <li><a href="./press.html?client=1">언론사 리스트</a></li>
               <li><a href="./cafe.html?client=1">카페 리스트</a></li>
             </ul>
           </div>
@@ -1293,8 +1295,8 @@ const L = {
   vipList:'./cafe.html?tab=vip&client=1',
   vvipList:'./cafe.html?tab=vvip&client=1',
   commuPrice:'./index.html?client=1',
-  pressPrice:'../press.html?client=1',
-  pressList:'../press.html?client=1',
+  pressPrice:'./press.html?client=1',
+  pressList:'./press.html?client=1',
   instaPage:'./sns-products.html?client=1',
   /* 가이드 · 양식 · 예시 (./guide.html) */
   guideCafe:'./guide.html?item=cafe&client=1#cafe',
@@ -2204,14 +2206,14 @@ const PRODUCTS = [
   {
     id:'press', cat:'etc', name:'언론 홍보 마케팅', price:'74,000원~',
     tagline:'116개 매체 · 74,000원부터',
-    lead:'116개 제휴 매체에 보도자료를 송출해 포털 기사로 노출합니다.',
+    lead:'116개 매체에 보도자료를 송출해 포털 기사로 노출합니다.',
     meta:['11개 업종 · 116개 매체','블로그 1건 무료','원고 요청 +20,000원'],
     summary:'수상·신제품 출시·이벤트처럼 기사로 낼 만한 성과가 있어야 진행합니다. 매체 등급에 따라 단가가 나뉩니다.',
     priceNote:'VAT 별도. 업종과 매체 등급별 단가입니다.',
     tables:[
       { title:'단가', head:['구분','단가'],
         rows:[['일반·뷰티·의료·법률 등 11개 업종','74,000 ~ 500,000 / 건'],['원고 작성 요청','+20,000'],['블로그 단순 배포 1건','무료 · 기사 1건당 · 1:1 매칭']],
-        note:'116개 제휴 매체 등급별 단가표는 아래 시트에 있습니다.' }
+        note:'116개 매체 등급별 단가표는 아래 시트에 있습니다.' }
     ],
     steps:[
       ['원고 전달 · 내부 확인','보도자료 초안을 주시면 검토합니다.'],
@@ -2495,7 +2497,7 @@ const MAIN_CARDS = [
   {
     id:'thread', gd:'gdSns', no:'05', name:'스레드 마케팅', ch:'게시 1건 + 댓글 1개',
     flag:'가볍게 시작',
-    tag:'1+1', perk:'파워 스레드 150,000원 · 일반 스레드 1건 무료 / 대행사 스레드 18,000원 1+1 (최소 10건)',
+    tag:'1+1', perk:'파워 스레드 150,000원 · 일반 스레드 1건 무료',
     hook:'글 한 건 올리는 데 20,000원입니다.\n원고만 주시면 사흘 뒤엔 올라가 있습니다.',
     start:'20,000', startUnit:'원', startSub:'원고 직접 제공',
     dealLabel:'3단계 등급제', deal:'20,000 · 80,000 · 150,000원', dealSub:'2단계 팔로워 2,000명+ · 3단계 파워 스레드(1만 명+) 1+1',
@@ -2505,7 +2507,7 @@ const MAIN_CARDS = [
     ]
   },
   {
-    id:'press', gd:'gdPress', no:'06', name:'언론 PR', ch:'116개 제휴 매체 · 11개 업종',
+    id:'press', gd:'gdPress', no:'06', name:'언론 PR', ch:'116개 매체 · 11개 업종',
     flag:'기사 한 건부터',
     tag:'1:1', perk:'언론 PR 74,000원~ · 블로그 단순 배포 1건 무료 (기사 워싱)',
     hook:'회사 이름을 검색했는데 기사가 한 건도 안 나와요.\n검색 결과에 남는 기사부터 만듭니다.',
@@ -2513,7 +2515,7 @@ const MAIN_CARDS = [
     dealLabel:'매체', deal:'116곳 · 11개 업종', dealSub:'원고 작성 +20,000원 · 블로그 단순 배포 1건 무료',
     facts:['포털 기사 노출','광고 포함 문구 자동','수정·삭제 불가','송출 후 환불 불가'],
     links:[
-      {t:'116개 매체 단가표', h:'../press.html?client=1', k:'ch'},
+      {t:'116개 매체 단가표', h:'./press.html?client=1', k:'ch'},
       {t:'기사 레퍼런스 보기', h:L.refPress}
     ]
   }
@@ -2810,7 +2812,7 @@ const SHEET_CTX = {
     sub:'1단계 20,000원~ · 2단계 80,000원 · 3단계 파워 스레드 150,000원'
   },
   press:{
-    top:[{t:'116개 매체 단가표', h:'../press.html?client=1', main:true},{t:'기사 레퍼런스 보기', h:L.refPress},{t:'작성 가이드', h:L.gdPress}],
+    top:[{t:'116개 매체 단가표', h:'./press.html?client=1', main:true},{t:'기사 레퍼런스 보기', h:L.refPress},{t:'작성 가이드', h:L.gdPress}],
     sub:'매체 등급별 단가 · 11개 업종',
     refs:{'단가':[{t:'매체별 단가표', h:L.pressPrice}]}
   }
@@ -3245,7 +3247,7 @@ onScroll();
 </script>
 <script>
 /* v2 미리보기 보정: assets JS가 만든 ./guide.html 등 v2 밖 페이지 링크를 ../ 로 바꾼다 */
-(function(){var R=/^(?:\.\/)?(press|references-extra|package-hotdeal)\.html/;
+(function(){var R=/^(?:\.\/)?(references-extra|package-hotdeal)\.html/;
 function f(a){var h=a.getAttribute('href')||'';if(R.test(h))a.setAttribute('href',h.charAt(0)==='.'?'.'+h:'../'+h);}
 function run(r){(r||document).querySelectorAll('a[href]').forEach(f);}
 run();

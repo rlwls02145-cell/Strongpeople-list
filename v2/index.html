@@ -600,7 +600,7 @@
         <a href="./cafe.html?client=1">카페 리스트</a>
         <a href="./index.html?client=1" class="on" aria-current="page">핫딜 리스트</a>
         <a href="./instagram.html?client=1">인스타 리스트</a>
-        <a href="../press.html?client=1">언론사 리스트</a>
+        <a href="./press.html?client=1">언론사 리스트</a>
       </div>
       <div class="spg" data-g="case" data-label="사례·가이드" role="group" aria-label="사례·가이드">
         <a href="./references.html?client=1">진행 사례</a>
@@ -630,9 +630,9 @@
         </div>
       </div>
       <div class="hero-facts">
-        <div><b data-count>169</b><span>전체 진행 채널</span></div>
-        <div><b data-count>49</b><span>네이버 카페 핫딜</span></div>
-        <div><b data-count>120</b><span>커뮤니티 핫딜·배포</span></div>
+        <div><b>169</b><span>전체 진행 채널</span></div>
+        <div><b>49</b><span>네이버 카페 핫딜</span></div>
+        <div><b>120</b><span>커뮤니티 핫딜·배포</span></div>
       </div>
     </div>
   </div>
@@ -1609,7 +1609,7 @@ document.getElementById('csvBtn').addEventListener('click', function () {
 <script src="../assets/precision.js?v=14" defer></script>
 <script>
 /* v2 미리보기 보정: assets JS가 만든 ./guide.html 등 v2 밖 페이지 링크를 ../ 로 바꾼다 */
-(function(){var R=/^(?:\.\/)?(press|references-extra|package-hotdeal)\.html/;
+(function(){var R=/^(?:\.\/)?(references-extra|package-hotdeal)\.html/;
 function f(a){var h=a.getAttribute('href')||'';if(R.test(h))a.setAttribute('href',h.charAt(0)==='.'?'.'+h:'../'+h);}
 function run(r){(r||document).querySelectorAll('a[href]').forEach(f);}
 run();

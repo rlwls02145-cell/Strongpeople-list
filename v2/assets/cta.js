@@ -121,7 +121,7 @@
   if (!c) return;
   end.className = 'spcta';
   end.setAttribute('aria-label', '무료 샘플 · 상담');
-  end.innerHTML = '<p class="spcta-k">FREE SAMPLE</p><h2>' + c[0].replace('\n', '<br>') + '</h2>'
+  end.innerHTML = '<p class="spcta-k">FREE SAMPLE</p><h2>' + c[0].replace('\n', ' <br>') + '</h2>'
     + '<p class="spcta-s">' + c[1] + '</p>'
     + '<div class="spcta-btns">' + a(TALLY, /proposal/.test(location.pathname) ? '30초 신청' : '무료 샘플 받기', 'p') + a(KAKAO, '카톡으로 물어보기') + '</div>'
     + '<p class="spcta-n">신청 후 24시간 내 맞춤 원고·기획 샘플 1건 무료 · 계약 의무 없음</p>';
