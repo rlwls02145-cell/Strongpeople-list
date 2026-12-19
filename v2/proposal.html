@@ -746,6 +746,7 @@
           <div class="ch-btns">
             <a href="./index.html?client=1" target="_blank" rel="noopener"><b>핫딜·커뮤니티 단가표</b><em>채널별 단가</em></a>
             <a href="./references.html?client=1&amp;tab=hotdeal" target="_blank" rel="noopener"><b>핫딜 레퍼런스</b><em>실제 게시글 모음</em></a>
+            <a href="./instagram.html?client=1" target="_blank" rel="noopener"><b>인스타 리스트</b><em>채널별 팔로워·단가</em></a>
           </div>
         </div>
       </details>
@@ -1112,6 +1113,7 @@
           <div class="ch-btns">
             <a href="./index.html?client=1" target="_blank" rel="noopener"><b>핫딜·커뮤니티 169곳 단가표</b><em>채널별 단가 · 금액대 필터</em></a>
             <a href="./references.html?client=1&amp;tab=hotdeal" target="_blank" rel="noopener"><b>핫딜 레퍼런스</b><em>실제 게시글 모음</em></a>
+            <a href="./instagram.html?client=1" target="_blank" rel="noopener"><b>인스타 리스트</b><em>채널별 팔로워·단가</em></a>
           </div>
         </div>
       </details>
@@ -1762,6 +1764,7 @@
         <div class="ch-btns">
           <a href="./index.html?client=1" target="_blank" rel="noopener"><b>169곳 전체 단가표</b><em>핫딜·커뮤니티 채널별 단가</em></a>
           <a href="./index.html?client=1" target="_blank" rel="noopener"><b>핫딜 등급별 단가·1+1</b><em>전 등급 하위·동일 등급 1건 무료</em></a>
+          <a href="./instagram.html?client=1" target="_blank" rel="noopener"><b>인스타 리스트</b><em>채널별 팔로워·단가</em></a>
         </div>
       <details class="tg">
         <summary><span class="tg-ar" aria-hidden="true">▶</span><span class="tg-t">실제 올라간 글 · 레퍼런스<em>핫딜 게시판 글 · 레퍼런스 모음</em></span></summary>
@@ -1774,6 +1777,7 @@
           <div class="ch-btns">
             <a href="./index.html?client=1" target="_blank" rel="noopener"><b>169곳 리스트</b><em>채널별 단가</em></a>
             <a href="./references.html?client=1&amp;tab=hotdeal" target="_blank" rel="noopener"><b>핫딜 레퍼런스</b><em>실제 게시글 모음</em></a>
+            <a href="./instagram.html?client=1" target="_blank" rel="noopener"><b>인스타 리스트</b><em>채널별 팔로워·단가</em></a>
           </div>
         </div>
       </details>
@@ -2345,12 +2349,12 @@
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="인사이트 캘처 크게 보기">
   <button type="button" class="lb-x" id="lb-x" aria-label="닫기">×</button>
-  <figure class="lb-f"><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <figure class="lb-f"><img id="lb-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><figcaption id="lb-cap"></figcaption></figure>
 </div>
 
 <script>
 (function () {
-  const PAGE = /^(?:\.{1,2}\/)?(?:index|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4])\.html$/;
+  const PAGE = /^(?:\.{1,2}\/)?(?:index|instagram|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4])\.html$/;
   if (new URLSearchParams(location.search).get('client') !== '1') return;
   document.documentElement.classList.add('client');
   function patch(a) {
@@ -2674,7 +2678,7 @@
   }
   function close() {
     lb.hidden = true;
-    img.removeAttribute('src');
+    img.setAttribute('src', 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==');
     document.body.classList.remove('lb-on');
   }
   document.addEventListener('click', function (e) {

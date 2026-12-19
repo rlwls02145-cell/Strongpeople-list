@@ -640,6 +640,7 @@
   .contact-card .cc-row a{font-size:12px;font-weight:650;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 11px}
   .contact-card .cc-row a:hover{border-color:var(--accent);color:var(--accent)}
   /* ═════ 대표 운영 8개 파워페이지 하이라이트 ═════ */
+  .pp8-igl{margin-top:12px}.pp8-igl a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--accent);color:#fff;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
   .pp8-sec{padding-top:clamp(34px,4.4vw,58px);scroll-margin-top:calc(var(--topbar) + 62px)}
   .pp8-head{max-width:740px}
   .pp8-head h2{margin-top:9px;font-size:clamp(22px,2.5vw,30px);line-height:1.36;letter-spacing:-.045em;font-weight:780}
@@ -868,6 +869,7 @@
       <span class="spnav-sep" aria-hidden="true"></span>
       <a href="./cafe.html?client=1">카페 리스트</a>
       <a href="./index.html?client=1">핫딜 리스트</a>
+      <a href="./instagram.html?client=1">인스타 리스트</a>
       <a href="../press.html?client=1">언론사 리스트</a>
       <span class="spnav-sep" aria-hidden="true"></span>
       <a href="./references.html?client=1">진행 사례</a>
@@ -964,6 +966,7 @@
             <span>전체 보유 채널 <b>188개</b></span>
             <span>대표 8개 페이지 단가 <b>30~60만원</b></span>
           </div>
+          <p class="pp8-igl"><a href="./instagram.html?client=1">전체 인스타 채널 164곳 보기 →</a></p>
         </div>
         <div class="pp8-hd" aria-hidden="true"><span>No</span><span>채널</span><span>팔로워</span><span>소개</span><span>분류 · 단가</span><span></span></div>
         <div class="pp8-grid">
@@ -2299,7 +2302,7 @@ onScroll();
 <script>
 /* 고객용 링크(?client=1) 전파 — 상단 내비·바로가기·하단 메뉴 전체 */
 (function () {
-  var PAGE = /^(?:\.{1,2}\/)?(?:index|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4])\.html$/;
+  var PAGE = /^(?:\.{1,2}\/)?(?:index|instagram|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4])\.html$/;
   if (new URLSearchParams(location.search).get('client') !== '1') return;
   document.documentElement.classList.add('client');
   function patch(a) {

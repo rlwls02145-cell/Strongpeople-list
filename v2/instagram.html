@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>인스타 채널 리스트 | (주)강한사람들</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="(주)강한사람들">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://proposal.strongpeople-ad.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://proposal.strongpeople-ad.com/assets/og.png">
+<meta name="twitter:title" content="인스타 채널 리스트 | (주)강한사람들">
+<meta name="twitter:description" content="인스타 채널 164곳의 팔로워와 건당 단가를 그대로 적었습니다. 직영 대표 파워페이지 8곳은 합산 221만 팔로워입니다.">
+<meta name="description" content="인스타 채널 164곳의 팔로워와 건당 단가를 그대로 적었습니다. 직영 대표 파워페이지 8곳은 합산 221만 팔로워입니다.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="인스타 채널 리스트 | (주)강한사람들">
+<meta property="og:description" content="인스타 채널 164곳의 팔로워와 건당 단가를 그대로 적었습니다. 직영 대표 파워페이지 8곳은 합산 221만 팔로워입니다.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<style>
+  :root{
+    --paper:#F6F4EF;
+    --paper-2:#EFEAE1;
+    --paper-3:#E7E1D6;
+    --card:#FBFAF7;
+    --ink:#0C1A2B;
+    --ink-2:#41546B;
+    --ink-3:#7B8899;
+    --line:#E1DACE;
+    --line-2:#ECE7DD;
+    --accent:#1E4FD8;
+    --accent-ink:#163EA8;
+    --accent-soft:#EBF0FC;
+    --navy:#07172A;
+    --navy-2:#0E2A4A;
+    --hero-ink:#F3F6FB;
+    --hero-dim:rgba(243,246,251,.68);
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:"Wanted Sans Variable","Wanted Sans Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    --mono:"Wanted Sans Variable",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --shadow:0 1px 2px rgba(12,26,43,.04),0 14px 30px -22px rgba(12,26,43,.3);
+    --topbar:60px;
+    --wrap:1240px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0A1119;
+      --paper-2:#0F1925;
+      --paper-3:#16222F;
+      --card:#111C29;
+      --ink:#F1F4F8;
+      --ink-2:#B9C5D3;
+      --ink-3:#8593A5;
+      --line:#233342;
+      --line-2:#1B2937;
+      --accent:#8AA9FF;
+      --accent-ink:#AFC4FF;
+      --accent-soft:rgba(138,169,255,.12);
+      --shadow:0 1px 2px rgba(0,0,0,.35),0 18px 34px -22px rgba(0,0,0,.85);
+    }
+  }
+
+  /* 추천 채널 — 각 목록 최상단 고정 + 호박색 하이라이트 */
+  :root{--rec-bg:#EAF4F5;--rec-edge:#1E6C78;--rec-ink:#1E6C78;--rec-chip:#DDF0F2}
+  @media (prefers-color-scheme: dark){
+    :root{--rec-bg:rgba(143,203,210,.12);--rec-edge:#8FCBD2;--rec-ink:#8FCBD2;--rec-chip:rgba(143,203,210,.22)}
+  }
+  .row.rec{background:var(--rec-bg);box-shadow:inset 3px 0 0 var(--rec-edge)}
+  .row.rec:hover{background:var(--rec-bg)}
+  .row.rec.sel{background:var(--accent-soft)}
+  .ncell{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;row-gap:2px}
+  .rb{display:inline-block;flex:none;white-space:nowrap;font-size:10.5px;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--rec-ink);background:var(--rec-chip);border-radius:999px;padding:3px 7px}
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:15px;line-height:1.6;
+    letter-spacing:-.011em;overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,p,ul,ol{margin:0}
+  ul,ol{padding:0;list-style:none}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  ::selection{background:var(--accent);color:#fff}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+  .skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--ink);color:var(--paper);padding:10px 16px}
+  .skip:focus{left:0}
+
+  /* ── client mode / shared ─────────────────────── */
+  .client-only{display:none !important}
+  html.client .client-only{display:inline-block !important}
+  .client-badge{
+    font-size:9.5px;font-weight:800;letter-spacing:.04em;vertical-align:2px;
+    background:rgba(255,255,255,.18);color:#fff;padding:1px 6px;border-radius:999px;margin-left:6px;
+  }
+
+  /* ── top bar · 4 buttons ──────────────────────── */
+  .topbar{
+    position:sticky;top:0;z-index:80;height:var(--topbar);
+    background:color-mix(in srgb,var(--paper) 90%,transparent);
+    -webkit-backdrop-filter:saturate(1.4) blur(14px);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{
+    max-width:var(--wrap);margin:0 auto;height:100%;padding:0 24px;
+    display:flex;align-items:center;gap:20px;
+  }
+  .brand{display:flex;flex-direction:column;justify-content:center;line-height:1.15;flex:none}
+  .brand b{font-size:16px;font-weight:800;letter-spacing:-.045em}
+  .brand span.t{font-family:var(--serif);font-size:9.5px;letter-spacing:.17em;color:var(--ink-3);margin-top:3px}
+  .nav4{display:flex;align-items:center;gap:4px;margin-left:auto}
+  .nav4 a{
+    font-size:13.5px;font-weight:550;color:var(--ink-2);padding:9px 14px;border-radius:999px;
+    white-space:nowrap;transition:background .16s,color .16s;
+  }
+  .nav4 a:hover{background:var(--paper-2);color:var(--ink)}
+  .nav4 a.on{color:var(--ink);font-weight:750;background:var(--paper-2)}
+  .nav4 a.kakao{background:var(--ink);color:var(--paper);font-weight:650;padding:9px 16px;margin-left:6px}
+  .nav4 a.kakao:hover{background:var(--accent);color:#fff}
+
+  /* ── hero ─────────────────────────────────────── */
+  .hero{
+    position:relative;overflow:hidden;color:var(--hero-ink);
+    background:radial-gradient(120% 140% at 86% 0%, #17406C 0%, #0C2138 44%, #06121F 100%);
+    padding:clamp(26px,3.4vw,44px) 0 clamp(24px,3vw,38px);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:100% 84px;opacity:.5;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),transparent 88%);
+    -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),transparent 88%);
+  }
+  .hero-in{position:relative;z-index:1;max-width:var(--wrap);margin:0 auto;padding:0 clamp(18px,3.4vw,24px)}
+  .hero-b11{margin-top:14px;font-size:clamp(14px,1.5vw,16px);font-weight:700;color:#fff;letter-spacing:-.02em}
+  .hero-b11 b{display:inline-block;margin-right:8px;padding:3px 9px;border-radius:6px;background:var(--rec-edge,#8FCBD2);color:#0E1B22;font-family:var(--mono);font-size:13px;font-weight:800}
+  .b11-tiers{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;max-width:760px}
+  .b11-tiers li{display:flex;flex-direction:column;gap:1px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:12px;color:rgba(243,246,251,.85);line-height:1.35}
+  .b11-tiers b{font-size:13px;color:#fff;font-weight:800}
+  .b11-tiers span{color:#BFE6EA;font-weight:700}
+  .b11{display:inline-block;margin-top:3px;white-space:nowrap;font-family:var(--mono);font-size:10px;font-weight:800;line-height:1;color:#fff;background:var(--accent);border-radius:999px;padding:3px 7px}
+  @media (max-width:640px){.b11-tiers li{flex:1 1 calc(50% - 8px)}}
+  .hero-flex{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;letter-spacing:.03em;color:#A9C0E0;margin-bottom:14px}
+  .eyebrow i{width:5px;height:5px;border-radius:50%;background:#7FA8FF;display:inline-block;box-shadow:0 0 0 4px rgba(127,168,255,.16)}
+  .hero h1{font-size:clamp(24px,3.1vw,38px);line-height:1.22;font-weight:800;letter-spacing:-.045em;color:#fff}
+  .hero h1 em{font-style:normal;color:#9DBCFF}
+  .hero-lede{margin-top:12px;max-width:44em;font-size:clamp(13px,1.05vw,14.5px);line-height:1.7;color:var(--hero-dim)}
+  .hero-act{display:flex;align-items:center;gap:8px;margin-top:18px;flex-wrap:wrap}
+  .hbtn{
+    display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;letter-spacing:-.02em;
+    padding:11px 17px;border-radius:999px;white-space:nowrap;transition:background .16s,color .16s,border-color .16s;
+  }
+  .hbtn i{font-style:normal;font-size:11px;opacity:.75}
+  .hbtn.p{background:#fff;color:#0B1B2E}
+  .hbtn.p:hover{background:#9DBCFF;color:#06121F}
+  .hbtn.g{border:1px solid rgba(255,255,255,.32);color:#fff}
+  .hbtn.g:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5)}
+  .hero-facts{display:flex;gap:clamp(18px,2.4vw,34px);flex:none;padding-bottom:2px}
+  .hero-facts div{display:flex;flex-direction:column;gap:1px}
+  .hero-facts b{font-family:var(--mono);font-size:clamp(17px,1.7vw,22px);font-weight:800;color:#fff;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.15}
+  .hero-facts b .u{font-family:var(--sans);font-size:11px;font-weight:600;color:var(--hero-dim);margin-left:2px;letter-spacing:0}
+  .hero-facts span{font-size:10.5px;letter-spacing:.06em;color:rgba(243,246,251,.5);font-weight:600}
+
+  /* ── shell ────────────────────────────────────── */
+  .shell{max-width:var(--wrap);margin:0 auto;padding:0 clamp(14px,3.4vw,24px) 120px}
+
+  /* ── tools (search / sort) ────────────────────── */
+  .tools{display:flex;align-items:center;gap:8px;padding:14px 0 0;flex-wrap:wrap}
+  .sbox{position:relative;flex:1 1 220px;min-width:0}
+  .sbox input{
+    width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    font:inherit;font-size:14px;padding:10px 34px 10px 12px;border-radius:11px;outline:none;
+    transition:border-color .16s;
+  }
+  .sbox input::placeholder{color:var(--ink-3)}
+  .sbox input:focus{border-color:var(--accent)}
+  .sbox .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--ink-3);padding:6px;display:none}
+  .sortsel{
+    border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    font:inherit;font-size:13px;font-weight:600;padding:10px 10px;border-radius:11px;cursor:pointer;white-space:nowrap;
+  }
+
+  /* ── filters (sticky chips) ───────────────────── */
+  .filters{
+    position:sticky;top:var(--topbar);z-index:60;
+    background:color-mix(in srgb,var(--paper) 96%,transparent);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    padding:12px 0 11px;margin:0 -2px;border-bottom:1px solid var(--line-2);
+  }
+  .frow{display:flex;align-items:center;gap:8px;min-width:0}
+  .frow + .frow{margin-top:8px}
+  .flabel{
+    flex:none;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--ink-3);
+    width:44px;min-width:44px;white-space:nowrap;text-transform:uppercase;
+    display:inline-block;
+  }
+  .chips{display:flex;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none;padding:1px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    font:inherit;font-size:12.5px;font-weight:650;padding:7px 12px;border-radius:999px;
+    white-space:nowrap;transition:background .14s,color .14s,border-color .14s;
+  }
+  .chip:hover{border-color:var(--ink-3);color:var(--ink)}
+  .chip b{font-family:var(--sans);font-size:11.5px;font-weight:650;opacity:.55;margin-left:5px;letter-spacing:0;font-variant-numeric:tabular-nums}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .chip.on b{opacity:.7}
+  .chip .sm{display:none}
+  .chip.band.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .chip[disabled]{opacity:.35;pointer-events:none}
+
+  /* ── reference banner ─────────────────────────── */
+  .refbanner{
+    display:flex;align-items:center;gap:14px;margin:16px 0 14px;
+    background:linear-gradient(100deg,#0E2A4A 0%,#15365C 58%,#1B4470 100%);
+    color:#fff;border-radius:16px;padding:16px 20px;
+    box-shadow:0 16px 34px -26px rgba(7,23,42,.9);
+    transition:transform .18s,box-shadow .18s;
+  }
+  .refbanner:hover{transform:translateY(-1px);box-shadow:0 20px 40px -24px rgba(7,23,42,.95)}
+  .rb-tag{
+    flex:none;font-family:var(--serif);font-size:9.5px;letter-spacing:.18em;
+    color:#9DBCFF;border:1px solid rgba(157,188,255,.34);border-radius:999px;padding:4px 9px;
+  }
+  .rb-main{min-width:0;flex:1}
+  .rb-main b{display:block;font-size:15px;font-weight:750;letter-spacing:-.015em;line-height:1.35;word-break:keep-all}
+  .rb-main b i{font-style:normal;color:#9DBCFF;margin-left:2px}
+  .rb-main span{display:block;margin-top:3px;font-size:12px;color:rgba(243,246,251,.66);line-height:1.5;word-break:keep-all}
+  .rb-go{
+    flex:none;font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:999px;
+    background:#fff;color:#0B1B2E;white-space:nowrap;
+  }
+
+  /* ── list ─────────────────────────────────────── */
+  .listhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 8px}
+  .listhead .cnt{font-size:12.5px;color:var(--ink-2);font-weight:600}
+  .listhead .cnt b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+  .listhead .hint{font-size:11.5px;color:var(--ink-3)}
+  .cols{min-width:0}
+  .list{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    overflow:hidden;box-shadow:var(--shadow);
+  }
+
+  /* ── PC 3단 와이드 뷰 ─────────────────────────── */
+  .colcard{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    overflow:hidden;box-shadow:var(--shadow);min-width:0;
+    display:flex;flex-direction:column;
+  }
+  .colhead{
+    display:flex;align-items:center;gap:8px;padding:10px 13px;
+    background:var(--paper-2);border-bottom:1px solid var(--line);
+  }
+  .colhead .ct{
+    font-size:13px;font-weight:800;letter-spacing:-.03em;color:var(--ink);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+  }
+  .colhead .cn{
+    margin-left:auto;flex:none;font-family:var(--mono);font-size:10.5px;font-weight:700;
+    color:var(--ink-2);background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:1px 8px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+  }
+  .colhead .cn b{color:var(--ink);font-weight:800}
+  .reflink{flex:none;font-size:11.5px;font-weight:700;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+  .reflink:hover{color:var(--ink)}
+  .listhead .reflink{padding:6px 0;margin-left:auto}
+  .colcard > .colbody > .list{border:0;border-radius:0;box-shadow:none;background:transparent;overflow:visible}
+  .colbody{flex:1 1 auto;min-height:0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .colbody::-webkit-scrollbar{width:6px}
+  .colbody::-webkit-scrollbar-track{background:transparent}
+  .colbody::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+  .colbody:hover::-webkit-scrollbar-thumb{background:var(--ink-3)}
+  .col-empty{padding:26px 14px;text-align:center;font-size:12px;color:var(--ink-3);line-height:1.6}
+  .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+  /* PC 3단 — 세 칼럼 높이를 맞추고 각 칼럼 바디만 따로 스크롤 */
+  @media (min-width:1024px){
+    .cols3{align-items:stretch}
+    .colbody{max-height:clamp(440px,calc(100vh - 290px),640px);overflow-y:auto}
+    .colcard{box-shadow:0 1px 2px rgba(12,26,43,.04),0 18px 34px -26px rgba(12,26,43,.34)}
+    .colhead{position:relative;z-index:2}
+  }
+  .cols3 .row{
+    grid-template-columns:72px minmax(0,1fr) auto;
+    grid-template-areas:"p n a" "p m a";row-gap:0;column-gap:8px;padding:9px 12px;
+  }
+  .cols3 .pcell{align-self:center}
+  .cols3 .price{font-size:13px;padding:4px 6px;border-radius:8px;letter-spacing:-.05em}
+  .cols3 .price .u{font-size:9.5px}
+  .cols3 .nm{display:block;font-size:13.5px;line-height:1.36;letter-spacing:-.03em}
+  .cols3 .mcell{
+    margin-top:2px;text-align:left;font-size:10.8px;line-height:1.45;
+    white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;
+  }
+  .cols3 .add{font-size:11.5px;padding:6px 10px}
+  .cols3 .qty button{width:23px;height:26px;font-size:12px}
+  .cols3 .qty span{font-size:11px;padding:0 2px}
+  .lhead{
+    display:grid;grid-template-columns:124px minmax(0,1fr) minmax(0,300px) 92px;
+    gap:12px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--line);
+    background:var(--paper-2);font-size:10px;font-weight:750;letter-spacing:.1em;
+    color:var(--ink-3);text-transform:uppercase;font-family:var(--serif);
+  }
+  .lhead span:nth-child(3),.lhead span:nth-child(4){text-align:right}
+  .row{
+    display:grid;grid-template-columns:124px minmax(0,1fr) minmax(0,300px) 92px;
+    grid-template-areas:"p n m a";
+    align-items:center;gap:12px;
+    padding:9px 16px;border-bottom:1px solid var(--line-2);min-width:0;
+    transition:background .12s;
+  }
+  .pcell{grid-area:p;display:flex;flex-direction:column;align-items:flex-start}
+  .ncell{grid-area:n;min-width:0}
+  .mcell{grid-area:m;min-width:0;text-align:right;font-size:11.5px;color:var(--ink-3);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .acell{grid-area:a;justify-self:end;display:flex;align-items:center}
+  .row:last-child{border-bottom:0}
+  .row:hover{background:var(--paper)}
+  .row.sel{background:var(--accent-soft)}
+  .row.sel .price{background:var(--card);box-shadow:inset 0 0 0 1px var(--accent)}
+  .pcell{display:flex;align-items:center;min-width:0}
+  .price{
+    display:inline-block;font-family:var(--mono);font-variant-numeric:tabular-nums;
+    font-size:15px;font-weight:800;letter-spacing:-.045em;
+    color:var(--accent-ink);background:var(--accent-soft);
+    border-radius:9px;padding:5px 9px;white-space:nowrap;line-height:1.25;
+  }
+  .price .u{font-family:var(--sans);font-size:10.5px;font-weight:700;margin-left:1px;opacity:.8}
+  .mcell{min-width:0;text-align:right;font-size:11.5px;color:var(--ink-3);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .nm{font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:-.025em;word-break:keep-all;min-width:0}
+  a.nm{border-bottom:1px solid transparent}
+  a.nm:hover{border-bottom-color:var(--ink-3)}
+  a.nm i{font-style:normal;font-size:11px;color:var(--ink-3);margin-left:3px}
+  .mcell .cat{margin-right:5px}
+  .mcell .cat::after,.mcell .bd::after{content:" ·";color:var(--line-2)}
+  .cat{
+    display:inline-block;font-size:10px;font-weight:750;letter-spacing:.02em;
+    color:var(--ink-3);background:var(--paper-2);border-radius:5px;padding:1px 5px;margin-right:6px;vertical-align:1px;
+  }
+  .actcell{display:flex;align-items:center;gap:6px;flex:none}
+  @media (max-width: 1023px){
+    .lhead{display:none}
+  }
+  .add{
+    border:1px solid var(--ink);background:transparent;color:var(--ink);
+    font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:999px;white-space:nowrap;
+    transition:background .14s,color .14s;
+  }
+  .add:hover{background:var(--ink);color:var(--paper)}
+  .qty{display:inline-flex;align-items:center;border:1px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--ink);color:var(--paper)}
+  .qty button{width:26px;height:28px;font-size:13px;font-weight:700;color:inherit;line-height:1}
+  .qty button:hover{background:var(--accent)}
+  .qty span{font-family:var(--mono);font-size:12px;font-weight:700;padding:0 3px;min-width:14px;text-align:center}
+  .golink{font-size:14px;color:var(--ink-3);padding:4px 2px;line-height:1}
+  .golink:hover{color:var(--accent)}
+  .empty{padding:56px 18px;text-align:center;color:var(--ink-3);font-size:13.5px}
+
+  /* ── accordions ───────────────────────────────── */
+  .infos{margin-top:26px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+  .info{border-bottom:1px solid var(--line-2)}
+  .info:last-child{border-bottom:0}
+  .info > summary{
+    list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:13px 18px;cursor:pointer;font-size:13px;font-weight:700;color:var(--ink);
+  }
+  .info > summary::-webkit-details-marker{display:none}
+  .info > summary::after{content:"+";font-size:15px;color:var(--ink-3);font-weight:400;line-height:1}
+  .info[open] > summary::after{content:"−"}
+  .info[open] > summary{background:var(--paper-2)}
+  .info .body{padding:4px 18px 16px;font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+  .info .body h4{margin:12px 0 4px;font-size:12px;font-weight:750;color:var(--ink)}
+  .info .body h4:first-child{margin-top:6px}
+  .info .body ul{padding-left:0}
+  .info .body li{position:relative;padding-left:11px;margin-bottom:4px}
+  .info .body li::before{content:"";position:absolute;left:0;top:9px;width:3px;height:3px;border-radius:50%;background:var(--ink-3)}
+  .steps{counter-reset:s;display:grid;gap:6px}
+  .steps li{padding-left:24px !important;margin:0 !important}
+  .steps li::before{counter-increment:s;content:counter(s);left:0 !important;top:1px !important;
+    width:16px !important;height:16px !important;border-radius:5px !important;background:var(--paper-2) !important;
+    color:var(--ink-2);font-size:9.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+
+  /* ── footer ───────────────────────────────────── */
+  .foot{margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+  .foot-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+  .foot b{font-size:13.5px;font-weight:800;letter-spacing:-.03em}
+  .foot p{margin-top:7px;font-size:12px;line-height:1.75;color:var(--ink-3)}
+  .foot h4{font-size:10px;letter-spacing:.14em;color:var(--ink-3);font-family:var(--serif);font-weight:400;margin-bottom:9px}
+  .foot li{margin-bottom:5px}
+  .foot li a{font-size:12.5px;color:var(--ink-2)}
+  .foot li a:hover{color:var(--accent)}
+  .foot li span{font-size:12.5px;color:var(--ink-2)}
+  .foot-legal{margin-top:24px;padding-top:14px;border-top:1px solid var(--line-2);font-size:11px;line-height:1.8;color:var(--ink-3)}
+
+  /* ── quote bar ────────────────────────────────── */
+  .qbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;
+    background:color-mix(in srgb,var(--paper) 94%,transparent);
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    border-top:1px solid var(--line);
+    padding:10px 0 calc(10px + env(safe-area-inset-bottom));
+    box-shadow:0 -10px 30px -22px rgba(12,26,43,.5);
+  }
+  .qbar.on{display:block}
+  .qopt{max-width:var(--wrap);margin:0 auto 7px;padding:0 clamp(14px,3.4vw,24px);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .qopt label{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer;min-height:24px}
+  .qopt input{width:18px;height:18px;accent-color:var(--accent);flex:none;margin:0}
+  .qopt .ext{font-size:11.5px;color:var(--ink-3);font-weight:600;font-variant-numeric:tabular-nums}
+  .qbar-in{max-width:var(--wrap);margin:0 auto;padding:0 clamp(14px,3.4vw,24px);display:flex;align-items:center;gap:12px}
+  .qsum{min-width:0;flex:1}
+  .qsum .c{display:block;font-size:11px;color:var(--ink-3);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qsum .t{font-family:var(--mono);font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.25}
+  .qsum .t s{font-family:var(--sans);font-size:10.5px;font-weight:600;color:var(--ink-3);text-decoration:none;letter-spacing:0;margin-left:5px}
+  .qacts{display:flex;align-items:center;gap:6px;flex:none}
+  .qi{border:1px solid var(--line);background:var(--card);color:var(--ink-2);width:36px;height:36px;border-radius:10px;font-size:13px;line-height:1;white-space:nowrap}
+  #qsheet{width:auto;padding:0 12px;font-size:12.5px;font-weight:650}
+  .qi:hover{border-color:var(--ink-3);color:var(--ink)}
+  .qcopy{background:var(--ink);color:var(--paper);font-size:13px;font-weight:700;padding:10px 16px;border-radius:10px;white-space:nowrap}
+  .qcopy:hover{background:var(--accent);color:#fff}
+  .qkakao{background:#FEE500;color:#191919;font-size:13px;font-weight:800;padding:10px 16px;border-radius:10px;white-space:nowrap}
+
+  /* ── modal / toast ────────────────────────────── */
+  .toast{
+    position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
+    z-index:120;max-width:min(92vw,460px);text-align:center;
+    background:#0C1A2B;color:#F6F4EF;font-size:12.5px;font-weight:650;line-height:1.5;
+    padding:10px 16px;border-radius:11px;box-shadow:0 10px 28px rgba(12,26,43,.3);
+    opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .mbg{position:fixed;inset:0;z-index:100;background:rgba(8,18,31,.58);display:none;align-items:flex-end;justify-content:center;padding:14px}
+  .mbg.on{display:flex}
+  .modal{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:env(safe-area-inset-bottom)}
+  .mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .mhead h3{margin:0;font-size:15px;font-weight:800;letter-spacing:-.03em}
+  .mclose{font-size:16px;color:var(--ink-2);padding:4px 6px}
+  .mtabs{display:flex;gap:6px;margin-bottom:12px}
+  .mtab{flex:1;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);font-size:12px;font-weight:700;padding:8px;border-radius:9px}
+  .mtab.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .receipt{background:var(--paper,#FBFAF7);color:#0C1A2B;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:12.5px}
+  .rhead{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0C1A2B;padding-bottom:8px;margin-bottom:10px}
+  .rhead h4{margin:0;font-size:14.5px;font-weight:800}
+  .rmeta{font-size:10.5px;color:#5A6B7E;text-align:right}
+  .rclient{width:100%;border:1px dashed #C3CFDA;border-radius:8px;padding:6px 9px;font:inherit;font-size:12px;margin-bottom:10px;color:#0C1A2B;background:#F8F7F3}
+  .rt{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:10px;table-layout:fixed}
+  .rt th{text-align:left;border-bottom:1px solid #C3CFDA;padding:5px 4px;color:#5A6B7E;font-size:10.5px;font-weight:650}
+  .rt th:nth-child(2),.rt td:nth-child(2){width:46px;text-align:center}
+  .rt th:nth-child(3),.rt td:nth-child(3){width:86px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .rt td{padding:6px 4px;border-bottom:1px solid #EEF1F4;word-break:keep-all}
+  .rt td:first-child{line-height:1.4}
+  .rt .rnm{display:block;font-weight:650;font-size:12px}
+  .rt .rsub2{display:block;margin-top:1px;font-size:10.5px;color:#5A6B7E;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rsum{border-top:2px solid #0C1A2B;padding-top:8px;display:flex;justify-content:space-between;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+  .rext{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:#5A6B7E;margin:0 0 8px;font-variant-numeric:tabular-nums}
+  .rvat{display:flex;justify-content:space-between;font-size:11.5px;color:#5A6B7E;margin-top:2px;font-variant-numeric:tabular-nums}
+  .qtext{width:100%;min-height:160px;background:var(--paper-2);color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:12px;font-family:var(--sans);font-size:12.5px;line-height:1.65;white-space:pre-wrap;user-select:text;-webkit-user-select:text;word-break:break-all}
+  .mhint{font-size:11.5px;color:var(--ink-3);margin:0 0 8px}
+
+  /* ── responsive ───────────────────────────────── */
+  @media (max-width: 1023px){
+    .row{grid-template-columns:104px minmax(0,1fr) auto;grid-template-areas:"p n a" "p m a";row-gap:0;column-gap:12px;padding:10px 13px}
+    .mcell{grid-area:m;margin-top:1px;text-align:left;font-size:11px}
+    .pcell{align-self:center}
+    .price{font-size:14px;padding:4px 8px}
+    .nm{font-size:14px}
+  }
+  @media (max-width: 767px){
+    body{font-size:14px}
+    :root{--topbar:auto}
+    .topbar{position:static;height:auto}
+    .topbar-in{padding:8px 12px 9px;gap:6px;flex-wrap:wrap}
+    .brand{width:100%;flex-direction:row;align-items:baseline;justify-content:space-between;gap:8px}
+    .brand b{font-size:14.5px}
+    .brand span.t{font-size:8.5px;margin-top:0}
+    .nav4{width:100%;margin-left:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+    .nav4 a{font-size:11px;padding:8px 2px;text-align:center;border:1px solid var(--line);background:var(--card);border-radius:9px;font-weight:650;letter-spacing:-.03em;overflow:hidden;text-overflow:ellipsis}
+    .nav4 a.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+    .nav4 a.kakao{margin-left:0;background:var(--ink);border-color:var(--ink);color:var(--paper)}
+    .hero{padding:20px 0 22px}
+    .hero-flex{gap:0}
+    .hero-in{padding:0 14px}
+    .eyebrow{margin-bottom:10px;font-size:10.5px}
+    .hero h1{font-size:22px;line-height:1.26}
+    .hero-lede{margin-top:9px;font-size:12.5px;line-height:1.65}
+    .hero-act{margin-top:14px;gap:6px}
+    .hbtn{font-size:12px;padding:9px 14px}
+    .hero-facts{margin-top:16px;gap:20px;width:100%}
+    .hero-facts b{font-size:16px}
+    .hero-facts span{font-size:9.5px}
+    .shell{padding:0 12px 108px}
+    .tools{padding:12px 0 0;gap:6px;flex-wrap:nowrap}
+    .sbox input{font-size:13.5px;padding:9px 30px 9px 11px;border-radius:10px}
+    .sortsel{font-size:12px;padding:9px 8px;border-radius:10px}
+    .filters{top:0;padding:9px 0 9px;margin:0 -1px}
+    .chips{gap:3px}
+    .flabel{width:34px;font-size:9px;letter-spacing:.08em}
+    .frow + .frow{margin-top:6px}
+    .chip{font-size:10.5px;padding:4px 5px}
+    .chip b{font-size:9.5px;margin-left:3px}
+    .chip .lg{display:none}
+    .chip .sm{display:inline}
+    .refbanner{margin:12px 0 11px;padding:13px 14px;gap:10px;border-radius:14px}
+    .rb-tag{display:none}
+    .rb-main b{font-size:13.5px;line-height:1.4}
+    .rb-main span{font-size:11px;margin-top:2px}
+    .rb-go{display:none}
+    .listhead{padding:0 2px 7px}
+    .listhead .hint{display:none}
+    .list{border-radius:14px}
+    .price{font-size:13.5px;padding:4px 7px;border-radius:8px}
+    .price .u{font-size:9.5px}
+    .nm{font-size:13.5px}
+    .row{grid-template-columns:98px minmax(0,1fr) auto;grid-template-areas:"p n a" "p m a";row-gap:0;column-gap:10px;padding:8px 11px}
+    .pcell{align-self:center}
+    .mcell{font-size:10.8px;margin-top:1px}
+    .mcell .bd{display:none}
+    .cat{font-size:9px;padding:1px 4px;margin-right:5px}
+    .add{font-size:11.5px;padding:6px 10px}
+    .qty button{width:23px;height:26px;font-size:12px}
+    .qty span{font-size:11px}
+    .golink{font-size:12px}
+    .infos{margin-top:20px;border-radius:12px}
+    .info > summary{padding:12px 14px;font-size:12.5px}
+    .info .body{padding:2px 14px 14px;font-size:12px}
+    .foot{margin-top:26px;padding-top:20px}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:20px}
+    .foot-grid > div:first-child{grid-column:1/-1}
+    html body.p-index .filters .mdrop{font-size:11.5px;padding-left:10px;padding-right:24px;letter-spacing:-.03em;text-overflow:ellipsis}
+    .qbar-in{gap:8px}
+    .qacts{gap:5px}
+    .qi{width:32px;height:32px;font-size:12px}
+    #qsheet{width:32px;padding:0;font-size:0}
+    #qsheet::before{content:"🧾";font-size:12px}
+    .qcopy{padding:9px 11px;font-size:12px}
+    .qkakao{padding:9px 11px;font-size:12px}
+    .qsum .t{font-size:16px}
+    .qi{width:34px;height:34px;font-size:12px}
+    .qcopy{padding:9px 13px;font-size:12.5px}
+    .qkakao{padding:9px 14px;font-size:12.5px}
+  }
+  @media (max-width: 359px){
+    .row{grid-template-columns:90px minmax(0,1fr) auto;column-gap:8px;padding:8px 10px}
+    .add{font-size:11px;padding:6px 8px}
+  }
+</style>
+<link rel="stylesheet" href="../assets/site.css?v=3">
+<link rel="stylesheet" href="../assets/editorial.css">
+<link rel="stylesheet" href="../assets/precision.css?v=10">
+<link rel="stylesheet" href="../assets/mobile.css?v=2">
+<style>.hero{background:#0B0B0B}.hero::after{display:none}</style>
+<link rel="stylesheet" href="../assets/unify.css?v=8">
+<script src="../assets/guidepick.js?v=2"></script>
+<script src="./assets/unify.js?v=2" defer></script>
+<style>
+.hero{background:#0B0B0B}.hero::after{display:none}
+.ig-sum{display:flex;gap:clamp(18px,2.4vw,34px);flex-wrap:wrap;margin-top:18px}
+.ig-sum div{display:flex;flex-direction:column;gap:1px}
+.ig-sum b{font-family:var(--mono);font-size:clamp(18px,2vw,26px);font-weight:800;color:#fff;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ig-sum span{font-size:11px;letter-spacing:.06em;color:rgba(243,246,251,.55);font-weight:600}
+.ig-pp{margin-top:22px}
+.ig-h2{font-size:clamp(17px,1.6vw,21px);font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+.ig-h2 em{font-style:normal;color:var(--accent-ink)}
+.ig-pp-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.ig-card{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card,#fff);min-width:0}
+.ig-card .n{font-size:14.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink);word-break:keep-all}
+.ig-card .f{font-family:var(--mono);font-size:22px;font-weight:800;letter-spacing:-.04em;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.ig-card .p{font-size:12.5px;color:var(--ink-2)}
+.ig-card a{margin-top:2px;display:inline-flex;align-items:center;min-height:36px;font-size:12.5px;font-weight:700;color:var(--accent-ink)}
+.ig-list{margin-top:22px}
+.ig-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:10px 4px 8px}
+.ig-cnt{font-size:13px;font-weight:700;color:var(--ink-2)}
+.ig-wrap{border:1px solid var(--line);border-radius:14px;background:var(--card,#fff);overflow:hidden}
+.ig-row{display:grid;grid-template-columns:104px minmax(0,1fr) 120px 128px;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line-2)}
+.ig-row:last-child{border-bottom:0}
+.ig-row:hover{background:var(--paper)}
+.ig-f{font-family:var(--mono);font-size:15px;font-weight:800;letter-spacing:-.04em;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.ig-f small{font-family:var(--sans);font-size:10.5px;font-weight:600;color:var(--ink-3);margin-left:2px}
+.ig-n{min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ig-n b{font-size:14.5px;font-weight:700;letter-spacing:-.025em;color:var(--ink);word-break:keep-all}
+.ig-tag{font-size:10.5px;font-weight:700;color:var(--ink-2);background:var(--paper-2);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.ig-pw{font-size:10px;font-weight:800;color:#fff;background:var(--accent);border-radius:999px;padding:2px 7px}
+.ig-p{font-family:var(--mono);font-size:14px;font-weight:800;letter-spacing:-.04em;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ig-p small{font-family:var(--sans);font-size:10.5px;font-weight:700;opacity:.7}
+.ig-go{justify-self:end;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:9px;font-size:12.5px;font-weight:700;color:var(--accent-ink);white-space:nowrap}
+.ig-go:hover{border-color:var(--accent)}
+.ig-empty{padding:34px 16px;text-align:center;color:var(--ink-3);font-size:13.5px}
+.ig-cta{margin:34px 0 8px;padding:clamp(22px,3vw,34px);border-radius:18px;background:#0B0B0B;color:#fff}
+.ig-cta h2{font-size:clamp(19px,2vw,26px);font-weight:800;letter-spacing:-.04em;line-height:1.3}
+.ig-cta p{margin-top:8px;font-size:13.5px;line-height:1.7;color:rgba(243,246,251,.72)}
+.ig-cta .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ig-cta .act a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:800}
+.ig-cta .t{background:var(--accent);color:#fff}
+.ig-cta .k{background:#FEE500;color:#191919}
+.ig-note{margin-top:14px;font-size:12px;line-height:1.7;color:var(--ink-3)}
+@media (max-width:900px){.ig-pp-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+ .ig-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n f" "n p" "g g";gap:4px 10px;padding:12px 13px}
+ .ig-row .ig-n{grid-area:n}.ig-row .ig-f{grid-area:f;text-align:right}.ig-row .ig-p{grid-area:p}.ig-row .ig-go{grid-area:g;justify-self:stretch;margin-top:6px}
+ .ig-pp-g{grid-template-columns:1fr}
+}
+</style>
+
+</head>
+<body>
+<a class="skip" href="#list">본문으로 바로가기</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./instagram.html?client=1" aria-label="강한사람들 인스타 채널 리스트">
+      <b>강한사람들<span class="client-badge client-only">고객용</span></b>
+      <span class="t">INSTAGRAM CHANNEL LIST</span>
+    </a>
+    <nav class="spnav" aria-label="페이지 이동">
+      <a href="./products.html?client=1">전체 상품</a>
+      <a href="./sns-products.html?client=1">SNS 상품</a>
+      <span class="spnav-sep" aria-hidden="true"></span>
+      <a href="./cafe.html?client=1">카페 리스트</a>
+      <a href="./index.html?client=1">핫딜 리스트</a>
+      <a href="./instagram.html?client=1" class="on" aria-current="page">인스타 리스트</a>
+      <a href="../press.html?client=1">언론사 리스트</a>
+      <span class="spnav-sep" aria-hidden="true"></span>
+      <a href="./references.html?client=1">진행 사례</a>
+      <a href="./guide.html?client=1">작성 가이드</a>
+      <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <h1><span class="fx-hl">인스타 채널 <span id="hN">0</span>곳, 팔로워와 단가를 그대로 적었습니다.</span></h1>
+    <p class="hero-lede">팔로워는 계정 기준 실측 수치이고, 단가는 건당 VAT 별도입니다. 올리면 하이라이트 고정이나 스토리가 같이 붙습니다.</p>
+    <div class="ig-sum">
+      <div><b data-n="hN2">0</b><span>전체 채널</span></div>
+      <div><b>8곳 · 221만</b><span>직영 대표 파워페이지 합산 팔로워</span></div>
+      <div><b id="hMin">0</b><span>최저 건당 단가</span></div>
+    </div>
+    <div class="hero-act">
+      <a class="hbtn p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">30초 신청하기 <i>↗</i></a>
+      <a class="hbtn g" href="#list">채널 리스트 보기</a>
+    </div>
+  </div>
+</section>
+
+<main class="shell">
+  <section class="ig-pp" aria-labelledby="ppT">
+    <h2 class="ig-h2" id="ppT">직영 대표 <em>파워페이지 8곳</em> · 합산 팔로워 221만</h2>
+    <div class="ig-pp-g" id="pp"></div>
+  </section>
+
+  <div class="tools">
+    <div class="sbox">
+      <input id="q" type="search" placeholder="채널명·카테고리 검색" autocomplete="off" aria-label="채널 검색">
+      <button class="clr" id="qclr" type="button" aria-label="검색어 지우기">✕</button>
+    </div>
+    <select class="sortsel" id="sort" aria-label="정렬">
+      <option value="f_desc">팔로워 많은 순</option>
+      <option value="p_asc">단가 낮은 순</option>
+      <option value="p_desc">단가 높은 순</option>
+    </select>
+  </div>
+  <section class="filters" aria-label="카테고리 필터"><div class="frow"><div class="chips" id="chips"></div></div></section>
+
+  <section class="ig-list" id="list">
+    <div class="ig-head"><span class="ig-cnt" id="cnt"></span></div>
+    <div class="ig-wrap" id="rows"></div>
+    <p class="ig-note">표기 단가는 건당 VAT 별도이며, 계정 사정과 일정에 따라 조정될 수 있습니다. 노출·도달 수치는 보장하지 않습니다.</p>
+  </section>
+
+  <section class="ig-cta" aria-label="상담">
+    <h2>브랜드와 업종만 보내 주세요.<br>맞는 채널과 단가를 회신합니다.</h2>
+    <p>신청 후 24시간 내 맞춤 기획 샘플 1건 무료 · 계약 의무 없음</p>
+    <div class="act">
+      <a class="t" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">30초 신청하기</a>
+      <a class="k" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-grid">
+      <div>
+        <b>(주)강한사람들 · 그느드컴퍼니</b>
+        <p>네이버 카페 바이럴·핫딜·블로그·언론 홍보·스레드를 직접 집행하는 마케팅 실행사입니다.<br>
+        서울 영등포구 당산로 49길 22 현대리버사이드 2층 (당산역 도보 3분)</p>
+      </div>
+      <div>
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡 채널</a></li>
+          <li><a href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a></li>
+          <li><a href="tel:18009014">대표번호 1800-9014</a></li>
+          <li><span>평일 10:00 – 18:00</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4>담당</h4>
+        <ul>
+          <li><span>네이버·검색·언론 PR 장지선 팀장</span></li>
+          <li><a href="mailto:wkdwltjs26@strongpeople.co.kr">wkdwltjs26@strongpeople.co.kr</a></li>
+          <li><span>인스타·SNS 박지현 팀장</span></li>
+          <li><a href="mailto:qkrwl6309@strongpeople.co.kr">qkrwl6309@strongpeople.co.kr</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-legal">(주)강한사람들 · 그느드컴퍼니 | 서울 영등포구 당산로 49길 22 현대리버사이드 2층 | 대표번호 1800-9014 | wkdwltjs26@strongpeople.co.kr<br>
+    모든 표기 단가는 VAT 별도이며, 채널 사정과 일정에 따라 조정될 수 있습니다.</p>
+  </footer>
+</main>
+
+<script>
+const DATA = {"rows":[{"n":"20대 뭐 하지?","c":"정보·꿀팁·일상","k":1,"f":657000,"p":700000,"u":"https://www.instagram.com/all.about.20s/","a":"all.about.20s","pk":false,"t":"전체"},{"n":"일상의 모든것","c":"정보·꿀팁·일상","k":1,"f":646000,"p":500000,"u":"https://www.instagram.com/daily.all_/","a":"daily.all_","pk":true,"t":"전체"},{"n":"언니의 꿀팁","c":"뷰티·패션","k":2,"f":530000,"p":500000,"u":"https://www.instagram.com/un_ni_tip/","a":"un_ni_tip","pk":false,"t":"전체"},{"n":"서울에서 뭐 하지?","c":"지역 채널","k":7,"f":428000,"p":500000,"u":"https://www.instagram.com/all.about.seoul.trip/","a":"all.about.seoul.trip","pk":false,"t":"서울권"},{"n":"남녀생활백서","c":"정보·꿀팁·일상","k":1,"f":394000,"p":400000,"u":"https://www.instagram.com/menwgirl/","a":"menwgirl","pk":true,"t":"연애/전체"},{"n":"꿀팁저장소","c":"정보·꿀팁·일상","k":1,"f":340000,"p":500000,"u":"https://www.instagram.com/very_good_tip/","a":"very_good_tip","pk":false,"t":"전체/꿀팁"},{"n":"여행, 여기서 행복할 것","c":"여행·핫플","k":0,"f":332000,"p":600000,"u":"https://www.instagram.com/travel_behappyhere/","a":"travel_behappyhere","pk":true,"t":"여행, 핫플"},{"n":"이짓매거진","c":"엔터·연예","k":4,"f":330000,"p":700000,"u":"https://www.instagram.com/izitmag_/","a":"izitmag_","pk":false,"t":"매거진"},{"n":"아이돌이슈","c":"엔터·연예","k":4,"f":330000,"p":400000,"u":"https://www.instagram.com/idolissue/","a":"idolissue","pk":false,"t":"연예(엔터)"},{"n":"여행 다녀왔습니다","c":"여행·핫플","k":0,"f":324000,"p":600000,"u":"https://www.instagram.com/travelmenu1/","a":"travelmenu1","pk":false,"t":"여행, 핫플"},{"n":"부산에서 뭐 하지?","c":"지역 채널","k":7,"f":269000,"p":500000,"u":"https://www.instagram.com/all.about.busan/","a":"all.about.busan","pk":false,"t":"경상권"},{"n":"오늘뭐입지?","c":"뷰티·패션","k":2,"f":260000,"p":400000,"u":"https://www.instagram.com/onl_ootd_/","a":"onl_ootd_","pk":false,"t":"패션"},{"n":"이슈포인트","c":"엔터·연예","k":4,"f":253000,"p":300000,"u":"https://www.instagram.com/issue__point/","a":"issue__point","pk":true,"t":"연애/전체"},{"n":"제주에서 뭐 하지?","c":"지역 채널","k":7,"f":244000,"p":500000,"u":"https://www.instagram.com/all.about.jeju/","a":"all.about.jeju","pk":false,"t":"제주권"},{"n":"1일1핫플","c":"여행·핫플","k":0,"f":220000,"p":500000,"u":"https://www.instagram.com/1day_1hotplace/","a":"1day_1hotplace","pk":false,"t":"핫플"},{"n":"서울맛집(서울라이프)","c":"전국 맛집·지역","k":5,"f":216000,"p":500000,"u":"https://www.instagram.com/seoul_life___/","a":"seoul_life___","pk":false,"t":"서울"},{"n":"언니리스트","c":"뷰티·패션","k":2,"f":209000,"p":400000,"u":"https://www.instagram.com/unni_list/","a":"unni_list","pk":false,"t":"전체"},{"n":"제주 지역채널","c":"지역 채널","k":7,"f":208000,"p":300000,"u":"https://www.instagram.com/jeju.eats/","a":"jeju.eats","pk":false,"t":"제주도"},{"n":"먹킷리스트","c":"푸드·맛집","k":3,"f":205000,"p":700000,"u":"https://www.instagram.com/mukit_list/","a":"mukit_list","pk":false,"t":"푸드"},{"n":"대구 지역채널","c":"지역 채널","k":7,"f":204000,"p":300000,"u":"https://www.instagram.com/daegu_.eats/","a":"daegu_.eats","pk":false,"t":"경상도"},{"n":"언니의모든것","c":"뷰티·패션","k":2,"f":202000,"p":350000,"u":"https://www.instagram.com/unnies_all/","a":"unnies_all","pk":false,"t":"전체"},{"n":"입덕할래","c":"엔터·연예","k":4,"f":201000,"p":250000,"u":"https://www.instagram.com/ipdukhalrae/","a":"ipdukhalrae","pk":false,"t":"연예(엔터)"},{"n":"데이트코스","c":"정보·꿀팁·일상","k":1,"f":199000,"p":500000,"u":"https://www.instagram.com/datecourse123/","a":"datecourse123","pk":false,"t":"연애/전체"},{"n":"즐거운 생활","c":"정보·꿀팁·일상","k":1,"f":192000,"p":500000,"u":"https://www.instagram.com/happy.life.korea/","a":"happy.life.korea","pk":false,"t":"전체"},{"n":"청춘을 즐겨라","c":"정보·꿀팁·일상","k":1,"f":192000,"p":500000,"u":"https://www.instagram.com/cheongjeul/","a":"cheongjeul","pk":false,"t":"전체"},{"n":"인천에서 뭐 하지?","c":"지역 채널","k":7,"f":192000,"p":500000,"u":"https://www.instagram.com/all.about.incheon/","a":"all.about.incheon","pk":false,"t":"인천권"},{"n":"부산 지역채널","c":"지역 채널","k":7,"f":191000,"p":300000,"u":"https://www.instagram.com/busan_.eats/","a":"busan_.eats","pk":false,"t":""},{"n":"연예이슈","c":"엔터·연예","k":4,"f":190000,"p":300000,"u":"https://www.instagram.com/love_issuess/","a":"love_issuess","pk":false,"t":"연예(엔터)"},{"n":"오늘밥뭐먹을래","c":"푸드·맛집","k":3,"f":189000,"p":400000,"u":"https://www.instagram.com/5neul.bab/","a":"5neul.bab","pk":true,"t":"푸드"},{"n":"전주익산군산 지역채널","c":"지역 채널","k":7,"f":180000,"p":300000,"u":"https://www.instagram.com/jeonju.eats/","a":"jeonju.eats","pk":false,"t":"전라도"},{"n":"일상기록","c":"여행·핫플","k":0,"f":167000,"p":400000,"u":"https://www.instagram.com/rest_behappyhere/","a":"rest_behappyhere","pk":true,"t":"여행, 핫플, 일상"},{"n":"광주에서 뭐 하지?","c":"지역 채널","k":7,"f":165000,"p":500000,"u":"https://www.instagram.com/all.about.gwangju/","a":"all.about.gwangju","pk":false,"t":"전라권"},{"n":"꿀팁리스트","c":"정보·꿀팁·일상","k":1,"f":154000,"p":300000,"u":"https://www.instagram.com/honey__list/","a":"honey__list","pk":false,"t":"전체/꿀팁"},{"n":"대전에서 뭐 하지?","c":"지역 채널","k":7,"f":150000,"p":500000,"u":"https://www.instagram.com/all.about.daejeon/","a":"all.about.daejeon","pk":false,"t":"충청권"},{"n":"꿀정보통","c":"정보·꿀팁·일상","k":1,"f":144000,"p":350000,"u":"https://www.instagram.com/honey.tip_/","a":"honey.tip_","pk":false,"t":"전체/꿀팁"},{"n":"광주 지역채널","c":"지역 채널","k":7,"f":142000,"p":300000,"u":"https://www.instagram.com/gwangju.eats/","a":"gwangju.eats","pk":false,"t":""},{"n":"대구에서 뭐 하지?","c":"지역 채널","k":7,"f":142000,"p":500000,"u":"https://www.instagram.com/all.about.daegu/","a":"all.about.daegu","pk":false,"t":""},{"n":"시간 훅가는 페이지","c":"정보·꿀팁·일상","k":1,"f":140000,"p":400000,"u":"https://www.instagram.com/si.hook/","a":"si.hook","pk":false,"t":"전체"},{"n":"꽃분이","c":"뷰티·패션","k":2,"f":137000,"p":400000,"u":"https://www.instagram.com/kkotbun_beauty/","a":"kkotbun_beauty","pk":true,"t":"뷰티&패션"},{"n":"꿀팁갤러리","c":"정보·꿀팁·일상","k":1,"f":136000,"p":300000,"u":"https://www.instagram.com/good_tip_gallery/","a":"good_tip_gallery","pk":false,"t":"전체/꿀팁"},{"n":"이슈 매거진","c":"정보·꿀팁·일상","k":1,"f":135000,"p":300000,"u":"https://www.instagram.com/issuemagazines/","a":"issuemagazines","pk":false,"t":"전체"},{"n":"수원에서 뭐 하지?","c":"지역 채널","k":7,"f":134000,"p":500000,"u":"https://www.instagram.com/all.about.suwon/","a":"all.about.suwon","pk":false,"t":"경기남부"},{"n":"홍대 이태원에서 뭐 하지?","c":"지역 채널","k":7,"f":133000,"p":400000,"u":"https://www.instagram.com/all.about.hongdae.itaewon/","a":"all.about.hongdae.itaewon","pk":false,"t":""},{"n":"오빠랑 여행갈래?","c":"여행·핫플","k":0,"f":132000,"p":700000,"u":"https://www.instagram.com/travel_ohwa/","a":"travel_ohwa","pk":false,"t":"여행, 핫플"},{"n":"언니이슈","c":"정보·꿀팁·일상","k":1,"f":127000,"p":350000,"u":"https://www.instagram.com/goodtip_doyoulike/","a":"goodtip_doyoulike","pk":false,"t":"전체/꿀팁"},{"n":"서울을즐겨라","c":"지역 채널","k":7,"f":123000,"p":400000,"u":"https://www.instagram.com/enjoy.seoul/","a":"enjoy.seoul","pk":false,"t":""},{"n":"강남 잠실에서 뭐 하지?","c":"지역 채널","k":7,"f":115000,"p":400000,"u":"https://www.instagram.com/all.about.gangnam.seongsu/","a":"all.about.gangnam.seongsu","pk":false,"t":""},{"n":"창원마산진해 지역채널","c":"지역 채널","k":7,"f":113000,"p":300000,"u":"https://www.instagram.com/changwon.eats/","a":"changwon.eats","pk":false,"t":""},{"n":"여자들의 필수꿀팁","c":"뷰티·패션","k":2,"f":108000,"p":350000,"u":"https://www.instagram.com/lady_good_tip/","a":"lady_good_tip","pk":false,"t":"전체"},{"n":"울산 지역채널","c":"지역 채널","k":7,"f":108000,"p":300000,"u":"https://www.instagram.com/ulsan.eats/","a":"ulsan.eats","pk":false,"t":""},{"n":"꿀팁이슈","c":"정보·꿀팁·일상","k":1,"f":107000,"p":300000,"u":"https://www.instagram.com/good_tip_issue/","a":"good_tip_issue","pk":false,"t":"전체/꿀팁"},{"n":"인생 치트키","c":"정보·꿀팁·일상","k":1,"f":106000,"p":350000,"u":"https://www.instagram.com/life_cheatkey/","a":"life_cheatkey","pk":false,"t":"전체"},{"n":"피드코리아","c":"정보·꿀팁·일상","k":1,"f":106000,"p":300000,"u":"https://www.instagram.com/feed_korea/","a":"feed_korea","pk":false,"t":"전체"},{"n":"전주에서 뭐 하지?","c":"지역 채널","k":7,"f":102000,"p":400000,"u":"https://www.instagram.com/all.about.jeonju/","a":"all.about.jeonju","pk":false,"t":""},{"n":"청주에서 뭐 하지?","c":"지역 채널","k":7,"f":101000,"p":350000,"u":"https://www.instagram.com/all.about.cheongju/","a":"all.about.cheongju","pk":false,"t":""},{"n":"너가 좋아할 이슈","c":"엔터·연예","k":4,"f":100000,"p":200000,"u":"https://www.instagram.com/neo.joii/","a":"neo.joii","pk":false,"t":"연예(엔터)"},{"n":"여행을 즐겨라","c":"지역 채널","k":7,"f":100000,"p":400000,"u":"https://www.instagram.com/enjoy.travel.korea/","a":"enjoy.travel.korea","pk":false,"t":""},{"n":"인천을 즐겨라","c":"지역 채널","k":7,"f":99000,"p":400000,"u":"https://www.instagram.com/enjoy.incheon/","a":"enjoy.incheon","pk":false,"t":""},{"n":"여수순천광양 지역채널","c":"지역 채널","k":7,"f":98000,"p":300000,"u":"https://www.instagram.com/yeosu.eats/","a":"yeosu.eats","pk":false,"t":""},{"n":"천안에서 뭐 하지?","c":"지역 채널","k":7,"f":98000,"p":350000,"u":"https://www.instagram.com/all.about.cheonan/","a":"all.about.cheonan","pk":false,"t":""},{"n":"먹을까","c":"푸드·맛집","k":3,"f":92000,"p":300000,"u":"https://www.instagram.com/meogeulkka/","a":"meogeulkka","pk":true,"t":"푸드"},{"n":"청주맛집","c":"전국 맛집·지역","k":5,"f":90000,"p":350000,"u":"https://www.instagram.com/cjtaste_/","a":"cjtaste_","pk":false,"t":"청주"},{"n":"부산을 즐겨라","c":"지역 채널","k":7,"f":90000,"p":300000,"u":"https://www.instagram.com/enjoy.busan/","a":"enjoy.busan","pk":false,"t":""},{"n":"천안아산맛집","c":"전국 맛집·지역","k":5,"f":89000,"p":400000,"u":"https://www.instagram.com/cheonan_friends/","a":"cheonan_friends","pk":false,"t":"천안아산"},{"n":"대전라이프","c":"전국 맛집·지역","k":5,"f":88000,"p":350000,"u":"https://www.instagram.com/hungry_dj/","a":"hungry_dj","pk":false,"t":"대전"},{"n":"정읍고창부안 지역채널","c":"지역 채널","k":7,"f":88000,"p":300000,"u":"https://www.instagram.com/jeongeup.gochang.buan.eats/","a":"jeongeup.gochang.buan.eats","pk":false,"t":""},{"n":"순천 여수 광양에서 뭐 하지?","c":"지역 채널","k":7,"f":88000,"p":300000,"u":"https://www.instagram.com/all.about.sun.yeo.gwang/","a":"all.about.sun.yeo.gwang","pk":false,"t":""},{"n":"용인에서 뭐 하지?","c":"지역 채널","k":7,"f":87000,"p":400000,"u":"https://www.instagram.com/all.about.yongin/","a":"all.about.yongin","pk":false,"t":""},{"n":"강릉양양 지역채널","c":"지역 채널","k":7,"f":85000,"p":300000,"u":"https://www.instagram.com/gangneungyangyang.eats/","a":"gangneungyangyang.eats","pk":false,"t":"강원도"},{"n":"언니드루와","c":"뷰티·패션","k":2,"f":83000,"p":200000,"u":"https://www.instagram.com/unni_comeon/","a":"unni_comeon","pk":false,"t":"전체"},{"n":"경주 지역채널","c":"지역 채널","k":7,"f":81000,"p":300000,"u":"https://www.instagram.com/gyeongju.eats/","a":"gyeongju.eats","pk":false,"t":""},{"n":"원주 지역채널","c":"지역 채널","k":7,"f":80000,"p":300000,"u":"https://www.instagram.com/wonju.eats/","a":"wonju.eats","pk":false,"t":""},{"n":"고양 지역채널","c":"지역 채널","k":7,"f":77000,"p":300000,"u":"https://www.instagram.com/goyang.eats/","a":"goyang.eats","pk":false,"t":""},{"n":"청춘백과","c":"정보·꿀팁·일상","k":1,"f":76000,"p":300000,"u":"https://www.instagram.com/cheongchun_baeggwa/","a":"cheongchun_baeggwa","pk":false,"t":"전체"},{"n":"꿀팁정보특공대","c":"정보·꿀팁·일상","k":1,"f":74000,"p":300000,"u":"https://www.instagram.com/good_honeytip/","a":"good_honeytip","pk":false,"t":"전체/꿀팁"},{"n":"대전 세종 공주를 즐겨라","c":"지역 채널","k":7,"f":74000,"p":300000,"u":"https://www.instagram.com/enjoy.daejeon/","a":"enjoy.daejeon","pk":false,"t":""},{"n":"피드뷰티","c":"뷰티·패션","k":2,"f":73000,"p":300000,"u":"https://www.instagram.com/feed__beauty/","a":"feed__beauty","pk":false,"t":"뷰티"},{"n":"창원에서 뭐 하지?","c":"지역 채널","k":7,"f":73000,"p":400000,"u":"https://www.instagram.com/all.about.changwon/","a":"all.about.changwon","pk":false,"t":""},{"n":"냠냠노트","c":"푸드·맛집","k":3,"f":70000,"p":300000,"u":"https://www.instagram.com/nyamnyam.note/","a":"nyamnyam.note","pk":false,"t":"푸드"},{"n":"평택에서 뭐 하지?","c":"지역 채널","k":7,"f":70000,"p":300000,"u":"https://www.instagram.com/all.about.pyeongtaek/","a":"all.about.pyeongtaek","pk":false,"t":""},{"n":"김해 지역채널","c":"지역 채널","k":7,"f":69000,"p":300000,"u":"https://www.instagram.com/gimhae.eats/","a":"gimhae.eats","pk":false,"t":""},{"n":"진주사천 지역채널","c":"지역 채널","k":7,"f":69000,"p":300000,"u":"https://www.instagram.com/jinju.eats/","a":"jinju.eats","pk":false,"t":""},{"n":"춘천 지역채널","c":"지역 채널","k":7,"f":69000,"p":300000,"u":"https://www.instagram.com/chuncheon.eats/","a":"chuncheon.eats","pk":false,"t":""},{"n":"고양에서 뭐 하지?","c":"지역 채널","k":7,"f":69000,"p":300000,"u":"https://www.instagram.com/all.about.goyang/","a":"all.about.goyang","pk":false,"t":"경기북부"},{"n":"제주를 즐겨라","c":"지역 채널","k":7,"f":66000,"p":500000,"u":"https://www.instagram.com/enjoy.jeju.travel/","a":"enjoy.jeju.travel","pk":false,"t":""},{"n":"소비생활","c":"정보·꿀팁·일상","k":1,"f":65000,"p":300000,"u":"https://www.instagram.com/consuming.life/","a":"consuming.life","pk":false,"t":"전체"},{"n":"부천에서 뭐 하지?","c":"지역 채널","k":7,"f":65000,"p":400000,"u":"https://www.instagram.com/all.about.bucheon/","a":"all.about.bucheon","pk":false,"t":""},{"n":"수원 화성 동탄을 즐겨라","c":"지역 채널","k":7,"f":65000,"p":300000,"u":"https://www.instagram.com/enjoy.suwon/","a":"enjoy.suwon","pk":false,"t":""},{"n":"huduck_gamja","c":"엔터·연예","k":4,"f":63000,"p":200000,"u":"https://www.instagram.com/huduck_gamja/","a":"huduck_gamja","pk":false,"t":"바이럴 / 배포용"},{"n":"맛뿌","c":"푸드·맛집","k":3,"f":59000,"p":300000,"u":"https://www.instagram.com/matppu/","a":"matppu","pk":false,"t":"푸드"},{"n":"경기광주 지역채널","c":"지역 채널","k":7,"f":57000,"p":300000,"u":"https://www.instagram.com/gyeonggi.gwangju.eats/","a":"gyeonggi.gwangju.eats","pk":false,"t":""},{"n":"목포남악 지역채널","c":"지역 채널","k":7,"f":57000,"p":300000,"u":"https://www.instagram.com/mokpo.eats/","a":"mokpo.eats","pk":false,"t":""},{"n":"서산당진태안 지역채널","c":"지역 채널","k":7,"f":56000,"p":300000,"u":"https://www.instagram.com/seosan.dangjin.taean.eats/","a":"seosan.dangjin.taean.eats","pk":false,"t":""},{"n":"충주 지역채널","c":"지역 채널","k":7,"f":56000,"p":300000,"u":"https://www.instagram.com/chungju.eats/","a":"chungju.eats","pk":false,"t":""},{"n":"동두천양주포천 지역채널","c":"지역 채널","k":7,"f":56000,"p":300000,"u":"https://www.instagram.com/yangju.pocheon.eats/","a":"yangju.pocheon.eats","pk":false,"t":""},{"n":"거제통영 지역채널","c":"지역 채널","k":7,"f":56000,"p":300000,"u":"https://www.instagram.com/geoje.eats/","a":"geoje.eats","pk":false,"t":""},{"n":"이천여주 지역채널","c":"지역 채널","k":7,"f":55000,"p":300000,"u":"https://www.instagram.com/icheon.yeoju.eats/","a":"icheon.yeoju.eats","pk":false,"t":""},{"n":"광명 지역채널","c":"지역 채널","k":7,"f":55000,"p":300000,"u":"https://www.instagram.com/gwangmyeong.eats/","a":"gwangmyeong.eats","pk":false,"t":""},{"n":"하남미사 지역채널","c":"지역 채널","k":7,"f":55000,"p":300000,"u":"https://www.instagram.com/hanammisa.eats/","a":"hanammisa.eats","pk":false,"t":""},{"n":"안동 지역채널","c":"지역 채널","k":7,"f":55000,"p":300000,"u":"https://www.instagram.com/andong.eats/","a":"andong.eats","pk":false,"t":""},{"n":"인싸노트","c":"정보·꿀팁·일상","k":1,"f":54000,"p":250000,"u":"https://www.instagram.com/inssa__note/","a":"inssa__note","pk":false,"t":"전체"},{"n":"목포에서 뭐 하지?","c":"지역 채널","k":7,"f":54000,"p":300000,"u":"https://www.instagram.com/all.about.mokpo/","a":"all.about.mokpo","pk":false,"t":""},{"n":"이십이","c":"정보·꿀팁·일상","k":1,"f":53000,"p":300000,"u":"https://www.instagram.com/20.2.official/","a":"20.2.official","pk":false,"t":"전체"},{"n":"성남분당판교맛집","c":"전국 맛집·지역","k":5,"f":53000,"p":350000,"u":"https://www.instagram.com/sbpmatzip/","a":"sbpmatzip","pk":false,"t":"성남분당판교"},{"n":"구리 남양주에서 뭐 하지?","c":"지역 채널","k":7,"f":52000,"p":300000,"u":"https://www.instagram.com/all.about.guri.namyangju/","a":"all.about.guri.namyangju","pk":false,"t":""},{"n":"수원화성동탄","c":"전국 맛집·지역","k":5,"f":51000,"p":350000,"u":"https://www.instagram.com/food_suwon/","a":"food_suwon","pk":false,"t":"수원"},{"n":"구미김천맛집","c":"전국 맛집·지역","k":5,"f":49000,"p":400000,"u":"https://www.instagram.com/gumimatzip_/","a":"gumimatzip_","pk":false,"t":"구미김천"},{"n":"제주맛집","c":"전국 맛집·지역","k":5,"f":46000,"p":350000,"u":"https://www.instagram.com/jejumat/","a":"jejumat","pk":false,"t":"제주"},{"n":"청주를 즐겨라","c":"지역 채널","k":7,"f":46000,"p":300000,"u":"https://www.instagram.com/enjoy.cheongju/","a":"enjoy.cheongju","pk":false,"t":""},{"n":"부산맛집 (부산라이프)","c":"전국 맛집·지역","k":5,"f":45000,"p":350000,"u":"https://www.instagram.com/busan___life/","a":"busan___life","pk":false,"t":"부산"},{"n":"포항 지역채널","c":"지역 채널","k":7,"f":45000,"p":300000,"u":"https://www.instagram.com/pohang.eats/","a":"pohang.eats","pk":false,"t":""},{"n":"천안 아산을 즐겨라","c":"지역 채널","k":7,"f":45000,"p":300000,"u":"https://www.instagram.com/enjoy.cheonan.asan/","a":"enjoy.cheonan.asan","pk":false,"t":""},{"n":"고양맛집","c":"전국 맛집·지역","k":5,"f":44000,"p":350000,"u":"https://www.instagram.com/food_ilsan/","a":"food_ilsan","pk":false,"t":"고양(일산)"},{"n":"김해맛집(창원양산)","c":"전국 맛집·지역","k":5,"f":44000,"p":350000,"u":"https://www.instagram.com/gimhaee/","a":"gimhaee","pk":false,"t":"김해창원양산"},{"n":"대구 포항 경주를 즐겨라","c":"지역 채널","k":7,"f":43000,"p":300000,"u":"https://www.instagram.com/enjoy.daegu/","a":"enjoy.daegu","pk":false,"t":""},{"n":"김천구미 지역채널","c":"지역 채널","k":7,"f":42000,"p":300000,"u":"https://www.instagram.com/gumi.eats/","a":"gumi.eats","pk":false,"t":""},{"n":"양산 지역채널","c":"지역 채널","k":7,"f":41000,"p":300000,"u":"https://www.instagram.com/yangsan.eats/","a":"yangsan.eats","pk":false,"t":""},{"n":"의정부에서 뭐 하지?","c":"지역 채널","k":7,"f":39000,"p":300000,"u":"https://www.instagram.com/all.about.uijeongbu/","a":"all.about.uijeongbu","pk":false,"t":""},{"n":"쿠다영","c":"뷰티·패션","k":2,"f":37000,"p":300000,"u":"https://www.instagram.com/cou.da.young/","a":"cou.da.young","pk":false,"t":"뷰티/제품소개"},{"n":"포항맛집","c":"전국 맛집·지역","k":5,"f":37000,"p":350000,"u":"https://www.instagram.com/ph_tasty/","a":"ph_tasty","pk":false,"t":"포항경주"},{"n":"일산 파주 김포를 즐겨라","c":"지역 채널","k":7,"f":37000,"p":300000,"u":"https://www.instagram.com/enjoy.ilsan.paju.kimpo/","a":"enjoy.ilsan.paju.kimpo","pk":false,"t":""},{"n":"아산맛집","c":"전국 맛집·지역","k":5,"f":36000,"p":350000,"u":"https://www.instagram.com/asan_matzip/","a":"asan_matzip","pk":false,"t":"아산"},{"n":"엄빠맵 인천","c":"키즈","k":6,"f":35000,"p":350000,"u":"https://www.instagram.com/momdadmap_incheon/","a":"momdadmap_incheon","pk":false,"t":"인천"},{"n":"코덕씨","c":"뷰티·패션","k":2,"f":34000,"p":300000,"u":"https://www.instagram.com/coducksee/","a":"coducksee","pk":false,"t":"뷰티/제품소개"},{"n":"엄빠맵 일산파주김포","c":"키즈","k":6,"f":33000,"p":350000,"u":"https://www.instagram.com/momdadmap_ilsan/","a":"momdadmap_ilsan","pk":false,"t":"일산파주김포"},{"n":"안산 시흥 광명에서 뭐 하지?","c":"지역 채널","k":7,"f":33000,"p":200000,"u":"https://www.instagram.com/all.about.ansan/","a":"all.about.ansan","pk":false,"t":""},{"n":"전주 익산 군산을 즐겨라","c":"지역 채널","k":7,"f":33000,"p":300000,"u":"https://www.instagram.com/enjoy.jeonju.iksan.gunsan/","a":"enjoy.jeonju.iksan.gunsan","pk":false,"t":""},{"n":"울산 경주 포항에서 뭐 하지?","c":"지역 채널","k":7,"f":32000,"p":200000,"u":"https://www.instagram.com/all.about.ulsan/","a":"all.about.ulsan","pk":false,"t":""},{"n":"대구맵","c":"전국 맛집·지역","k":5,"f":31000,"p":350000,"u":"https://www.instagram.com/daegu_map/","a":"daegu_map","pk":false,"t":"대구"},{"n":"평택 오산 안성을 즐겨라","c":"지역 채널","k":7,"f":31000,"p":300000,"u":"https://www.instagram.com/enjoy.pyeongtaek.osan.anseong/","a":"enjoy.pyeongtaek.osan.anseong","pk":false,"t":""},{"n":"세종에서 뭐 하지?","c":"지역 채널","k":7,"f":31000,"p":200000,"u":"https://www.instagram.com/all.about.sejong/","a":"all.about.sejong","pk":false,"t":""},{"n":"인천라이프","c":"전국 맛집·지역","k":5,"f":30000,"p":350000,"u":"https://www.instagram.com/incheon_life_/","a":"incheon_life_","pk":false,"t":"인천"},{"n":"세종맛집","c":"전국 맛집·지역","k":5,"f":30000,"p":350000,"u":"https://www.instagram.com/sejong_matzip/","a":"sejong_matzip","pk":false,"t":"세종"},{"n":"시간 때우는 페이지","c":"정보·꿀팁·일상","k":1,"f":29000,"p":200000,"u":"https://www.instagram.com/si.dde/","a":"si.dde","pk":false,"t":"전체"},{"n":"서울플레이스","c":"전국 맛집·지역","k":5,"f":28000,"p":350000,"u":"https://www.instagram.com/seoul_place__/","a":"seoul_place__","pk":false,"t":"서울"},{"n":"안산안양맛집","c":"전국 맛집·지역","k":5,"f":28000,"p":350000,"u":"https://www.instagram.com/ansanyeah/","a":"ansanyeah","pk":false,"t":"안산안양"},{"n":"창원 마산 진해를 즐겨라","c":"지역 채널","k":7,"f":27000,"p":250000,"u":"https://www.instagram.com/enjoy.changwon.masan.jinhae/","a":"enjoy.changwon.masan.jinhae","pk":false,"t":""},{"n":"엄빠맵 수원광교동탄","c":"키즈","k":6,"f":26000,"p":350000,"u":"https://www.instagram.com/momdadmap_suwon/","a":"momdadmap_suwon","pk":false,"t":"수원광교동탄"},{"n":"huduck_zip","c":"엔터·연예","k":4,"f":25000,"p":150000,"u":"https://www.instagram.com/huduck_zip/","a":"huduck_zip","pk":false,"t":"바이럴 / 배포용"},{"n":"서울데이트","c":"전국 맛집·지역","k":5,"f":24000,"p":350000,"u":"https://www.instagram.com/seoul_date__/","a":"seoul_date__","pk":false,"t":"서울"},{"n":"서울놀자","c":"전국 맛집·지역","k":5,"f":22000,"p":350000,"u":"https://www.instagram.com/seoul_nolja__/","a":"seoul_nolja__","pk":false,"t":"서울"},{"n":"팝업/전시","c":"전국 맛집·지역","k":5,"f":22000,"p":350000,"u":"https://www.instagram.com/seoul.place.mate/","a":"seoul.place.mate","pk":false,"t":"서울"},{"n":"부천맛집","c":"전국 맛집·지역","k":5,"f":21000,"p":350000,"u":"https://www.instagram.com/bucheon.matzip/","a":"bucheon.matzip","pk":false,"t":"부천"},{"n":"부천을 즐겨라","c":"지역 채널","k":7,"f":21000,"p":200000,"u":"https://www.instagram.com/enjoy.bucheon/","a":"enjoy.bucheon","pk":false,"t":""},{"n":"목포 남악을 즐겨라","c":"지역 채널","k":7,"f":21000,"p":250000,"u":"https://www.instagram.com/enjoy.mokpo.namak/","a":"enjoy.mokpo.namak","pk":false,"t":""},{"n":"속초에서뭐하지?","c":"지역 채널","k":7,"f":21000,"p":300000,"u":"https://www.instagram.com/all.about.sokcho.trip/","a":"all.about.sokcho.trip","pk":false,"t":"강원도"},{"n":"여수순천맛집","c":"전국 맛집·지역","k":5,"f":20000,"p":350000,"u":"https://www.instagram.com/yusuyeo_/","a":"yusuyeo_","pk":false,"t":"여수순천"},{"n":"여수 순천 광양을 즐겨라","c":"지역 채널","k":7,"f":19000,"p":250000,"u":"https://www.instagram.com/yeosu.suncheon.gwangyang/","a":"yeosu.suncheon.gwangyang","pk":false,"t":""},{"n":"강릉에서뭐하지?","c":"지역 채널","k":7,"f":18000,"p":300000,"u":"https://www.instagram.com/all.about.gangneung.trip/","a":"all.about.gangneung.trip","pk":false,"t":""},{"n":"용인 성남 광주를 즐겨라","c":"지역 채널","k":7,"f":16000,"p":200000,"u":"https://www.instagram.com/yongin.play/","a":"yongin.play","pk":false,"t":""},{"n":"용인라이프","c":"전국 맛집·지역","k":5,"f":15000,"p":350000,"u":"https://www.instagram.com/yongin_people/","a":"yongin_people","pk":false,"t":"용인"},{"n":"엄빠맵 서울","c":"키즈","k":6,"f":15000,"p":350000,"u":"https://www.instagram.com/momdadmap_seoul/","a":"momdadmap_seoul","pk":false,"t":"서울"},{"n":"원주에서뭐하지?","c":"지역 채널","k":7,"f":15000,"p":300000,"u":"https://www.instagram.com/all.about.wonju/","a":"all.about.wonju","pk":false,"t":""},{"n":"춘천에서뭐하지?","c":"지역 채널","k":7,"f":15000,"p":300000,"u":"https://www.instagram.com/all.about.chuncheon/","a":"all.about.chuncheon","pk":false,"t":""},{"n":"일산 파주 김포 맛집","c":"전국 맛집·지역","k":5,"f":14000,"p":350000,"u":"https://www.instagram.com/ilsan.paju.gimpo/","a":"ilsan.paju.gimpo","pk":false,"t":"일산파주김포"},{"n":"울산맛집","c":"전국 맛집·지역","k":5,"f":14000,"p":350000,"u":"https://www.instagram.com/ulsan_matzzip/","a":"ulsan_matzzip","pk":false,"t":"울산"},{"n":"huduck_zzal","c":"엔터·연예","k":4,"f":13000,"p":150000,"u":"https://www.instagram.com/huduck_zzal/","a":"huduck_zzal","pk":false,"t":"바이럴 / 배포용"},{"n":"안양 군포 의왕에서 뭐 하지","c":"지역 채널","k":7,"f":13000,"p":200000,"u":"https://www.instagram.com/all.about.anyang/","a":"all.about.anyang","pk":false,"t":""},{"n":"huduck_issue","c":"엔터·연예","k":4,"f":10000,"p":150000,"u":"https://www.instagram.com/huduck_issue/","a":"huduck_issue","pk":false,"t":"바이럴 / 배포용"},{"n":"성남에서 뭐 하지?","c":"지역 채널","k":7,"f":3000,"p":150000,"u":"https://www.instagram.com/all.about.seongnam/","a":"all.about.seongnam","pk":false,"t":""},{"n":"엄빠맵 용인","c":"키즈","k":6,"f":9,"p":350000,"u":"https://www.instagram.com/momdadmap_yongin/","a":"momdadmap_yongin","pk":false,"t":"용인"},{"n":"엄빠맵 부천","c":"키즈","k":6,"f":7,"p":350000,"u":"https://www.instagram.com/momdadmap_bucheon/","a":"momdadmap_bucheon","pk":false,"t":"부천"},{"n":"엄빠맵 남양주","c":"키즈","k":6,"f":6,"p":350000,"u":"https://www.instagram.com/momdadmap_namyangju/","a":"momdadmap_namyangju","pk":false,"t":"남양주"},{"n":"뽀용이","c":"뷰티·패션","k":2,"f":0,"p":0,"u":"https://www.instagram.com/bboyong._.cos/","a":"bboyong._.cos","pk":false,"t":"뷰티"}],"chips":[[0,"여행·핫플"],[1,"정보·꿀팁·일상"],[2,"뷰티·패션"],[3,"푸드·맛집"],[4,"엔터·연예"],[5,"전국 맛집·지역"],[6,"키즈"],[7,"지역 채널"]]};
+const fmtF = n => n >= 10000 ? (Math.round(n / 1000) / 10).toString().replace(/\.0$/, '') + '<small>만</small>' : n.toLocaleString('ko-KR');
+const won = n => Number(n).toLocaleString('ko-KR');
+const priceH = r => r.p > 0 ? won(r.p) + '<small>원</small>' : '<small>문의</small>';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST = { q: '', k: -1, sort: 'f_desc' };
+let ROWS = DATA.rows;
+const CATN = {};
+DATA.chips.forEach(c => { CATN[c[0]] = c[1]; });
+function paintPP() {
+  const pk = ROWS.filter(r => r.pk).sort((a, b) => b.f - a.f);
+  const tot = pk.reduce((s, r) => s + r.f, 0);
+  document.getElementById('pp').innerHTML = pk.map(r =>
+    '<div class="ig-card"><span class="n">' + esc(r.n) + '</span><span class="f">' + fmtF(r.f) + '</span><span class="p">' + (r.p > 0 ? '건당 ' + won(r.p) + '원' : '단가 문의') + ' · ' + esc(r.c) + '</span><a href="' + esc(r.u) + '" target="_blank" rel="noopener">인스타 보기 ↗</a></div>').join('');
+  return tot;
+}
+function filtered() {
+  const q = ST.q.trim().toLowerCase();
+  let a = ROWS.filter(r => (ST.k < 0 || r.k === ST.k) && (!q || (r.n + ' ' + r.c + ' ' + r.t + ' ' + r.a).toLowerCase().indexOf(q) > -1));
+  const s = ST.sort;
+  const pa = r => r.p > 0 ? r.p : 1e12;
+  a.sort((x, y) => s === 'p_asc' ? pa(x) - pa(y) || y.f - x.f : s === 'p_desc' ? y.p - x.p || y.f - x.f : y.f - x.f);
+  return a;
+}
+function paintChips() {
+  const cnt = {}; ROWS.forEach(r => { cnt[r.k] = (cnt[r.k] || 0) + 1; });
+  const items = [[-1, '전체', ROWS.length]].concat(DATA.chips.map(c => [c[0], c[1], cnt[c[0]] || 0]));
+  const seen = {};
+  document.getElementById('chips').innerHTML = items.filter(i => { if (seen[i[0]]) return false; seen[i[0]] = 1; return true; }).map(i =>
+    '<button type="button" class="chip' + (ST.k === i[0] ? ' on' : '') + '" data-k="' + i[0] + '"><span class="lg">' + esc(i[1]) + '</span><b>' + i[2] + '</b></button>').join('');
+}
+function paint() {
+  const a = filtered();
+  document.getElementById('cnt').textContent = a.length + '곳' + (a.length === ROWS.length ? ' 전체' : ' / 전체 ' + ROWS.length + '곳');
+  document.getElementById('rows').innerHTML = a.length ? a.map(r =>
+    '<div class="ig-row"><span class="ig-f">' + fmtF(r.f) + '</span>'
+    + '<span class="ig-n"><b>' + esc(r.n) + '</b><span class="ig-tag">' + esc(r.c) + '</span>' + (r.pk ? '<span class="ig-pw">직영 대표</span>' : '') + '</span>'
+    + '<span class="ig-p">' + priceH(r) + '</span>'
+    + '<a class="ig-go" href="' + esc(r.u) + '" target="_blank" rel="noopener">인스타 보기 ↗</a></div>').join('')
+    : '<p class="ig-empty">조건에 맞는 채널이 없습니다. 검색어나 카테고리를 바꿔 보세요.</p>';
+}
+function head() {
+  const tot = paintPP();
+  document.getElementById('hN').textContent = ROWS.length;
+  document.querySelector('[data-n=hN2]').textContent = ROWS.length + '곳';
+  document.getElementById('hMin').textContent = won(Math.min.apply(null, ROWS.filter(r => r.p > 0).map(r => r.p))) + '원';
+  window.__ppTotal = tot;
+}
+document.getElementById('q').addEventListener('input', e => { ST.q = e.target.value; paint(); });
+document.getElementById('qclr').addEventListener('click', () => { const i = document.getElementById('q'); i.value = ''; ST.q = ''; paint(); i.focus(); });
+document.getElementById('sort').addEventListener('change', e => { ST.sort = e.target.value; paint(); });
+document.getElementById('chips').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; ST.k = +b.dataset.k; paintChips(); paint(); });
+head(); paintChips(); paint();
+/* followers.json 수치가 화면 값보다 우선 — 다시 받아 덮어쓴다 */
+fetch('../followers.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {
+  if (!j || !j.accounts) return;
+  ROWS.forEach(r => { const a = j.accounts[r.a]; if (a && a.followers) r.f = a.followers; });
+  head(); paintChips(); paint();
+}).catch(() => {});
+</script>
+<script>
+/* 고객용 링크(?client=1) 전파 — 상단 메뉴·레퍼런스 배너 전체 */
+(function () {
+  var PAGE = /^(?:\.{1,2}\/)?(?:index|instagram|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4])\.html$/;
+  if (new URLSearchParams(location.search).get('client') !== '1') return;
+  document.documentElement.classList.add('client');
+  function patch(a) {
+    var raw = a.getAttribute('href') || '';
+    if (raw.indexOf('client=1') > -1) return;
+    var hash = raw.indexOf('#') > -1 ? raw.slice(raw.indexOf('#')) : '';
+    var base = raw.split('#')[0];
+    var qm = base.indexOf('?');
+    var path = qm > -1 ? base.slice(0, qm) : base;
+    var query = qm > -1 ? base.slice(qm + 1) : '';
+    if (!PAGE.test(path)) return;
+    a.setAttribute('href', path + '?' + (query ? query + '&' : '') + 'client=1' + hash);
+  }
+  function run() { Array.prototype.forEach.call(document.querySelectorAll('a[href]'), patch); }
+  run();
+  document.addEventListener('DOMContentLoaded', run);
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (a) patch(a);
+  }, true);
+})();
+</script>
+<script src="./assets/cta.js?v=13" defer></script>
+<script src="../assets/precision.js?v=14" defer></script>
+<script>
+/* v2 미리보기 보정: assets JS가 만든 ./guide.html 등 v2 밖 페이지 링크를 ../ 로 바꾼다 */
+(function(){var R=/^(?:\.\/)?(press|references-extra|package-hotdeal)\.html/;
+function f(a){var h=a.getAttribute('href')||'';if(R.test(h))a.setAttribute('href',h.charAt(0)==='.'?'.'+h:'../'+h);}
+function run(r){(r||document).querySelectorAll('a[href]').forEach(f);}
+run();
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){
+ if(n.nodeType!==1)return;if(n.matches&&n.matches('a[href]'))f(n);if(n.querySelectorAll)run(n);});});}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+</body>
+</html>
