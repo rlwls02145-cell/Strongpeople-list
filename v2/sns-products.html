@@ -850,6 +850,7 @@
 </style>
 <link rel="stylesheet" href="../assets/unify.css?v=8">
 <script src="./assets/unify.js?v=2" defer></script>
+<script src="./assets/power-threads.js?v=1"></script>
 </head>
 <body class="has-spquick">
 <a class="skip" href="#catalog">본문으로 바로가기</a>
@@ -1770,6 +1771,7 @@ const XSELL = [
 const exSteps = (arr, cls) => `<div class="exb-steps${cls ? ' ' + cls : ''}">${arr.map(x => `<div class="exb-step"><em>${esc(x[0])}</em><b>${esc(x[1])}</b><p>${esc(x[2]).replace(/\n/g, '<br>')}</p></div>`).join('')}</div>`;
 const exShots = ids => `<div class="exb-shots">${ids.map(n => `<a href="${insSrc(n)}" target="_blank" rel="noopener"><img src="${insSrc(n)}" alt="인스타 게시물 인사이트 캡처 — ${esc(insCap(n))}" loading="lazy"><span>${esc(insCap(n))}</span></a>`).join('')}</div>`;
 const EXTRA = {
+  thread: () => (window.PowerThreads ? window.PowerThreads.calcHtml() + window.PowerThreads.html() : ''),
   content: () => {
     const G = [
       ['스탠다드','간편형 · 제품 단독 촬영',[['카드뉴스 예시','https://www.instagram.com/p/DTSSmg4lbe_/'],['릴스 예시','https://www.instagram.com/reel/DcSpRFqjlJ8/']]],

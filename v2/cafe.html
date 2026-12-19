@@ -1684,20 +1684,27 @@ function syncQInputs() {
     el.value = SEL.q[g] ? String(SEL.q[g]) : '';
   });
 }
+/* 기본 N건 + 무료 1+1 N건 = 총 2N건 (체감 건당 ○○원) */
+function realText(q) {
+  const tot = q.N + q.plus;
+  const per = tot ? Math.round(q.total / tot) : 0;
+  return `기본 ${nf(q.N)}건 + 무료 1+1 ${nf(q.plus)}건 = 총 ${nf(tot)}건 (체감 건당 ${nf(per)}원)`;
+}
 function updateTotals() {
   const q = calcQuote();
   const n = SEL.rows.length;
   document.getElementById('selAmt').innerHTML = (n || q.N)
     ? `${nf(q.total)}원 <small>~ VAT 별도</small>`
     : `— <small>카페를 체크하세요</small>`;
-  document.getElementById('selListN').textContent = n + '곳 · 총 ' + nf(q.N) + '건' + (q.plus ? ' (+' + nf(q.plus) + '건 포함 · 총 ' + nf(q.N + q.plus) + '건 발행)' : '');
+  document.getElementById('selListN').textContent = n + '곳 · 총 ' + nf(q.N) + '건' + (q.plus ? ' (1+1 무료 ' + nf(q.plus) + '건 포함 · 총 ' + nf(q.N + q.plus) + '건 발행)' : '');
   const parts = [];
   if (q.N > 0) parts.push(`<span>등급 합계 ${nf(q.sub)}원 (${nf(q.N)}건)</span>`);
   if (q.vipFee) parts.push(`<span>VIP 가산 +${nf(q.vipFee)}원 (${nf(q.vipC)}건)</span>`);
   if (q.vvipFee) parts.push(`<span>VVIP 가산 +${nf(q.vvipFee)}원 (${nf(q.vvipC)}건)</span>`);
   if (q.night) parts.push(`<span>야간·주말 +${nf(q.night)}원</span>`);
   if (q.disc) parts.push(`<span>다량 할인 ${q.rate}% -${nf(q.disc)}원</span>`);
-  if (q.plus) parts.push(`<span class="plus1">무료 추가 발행(1+1) +${nf(q.plus)}건 포함 · 총 ${nf(q.N + q.plus)}건 발행</span><span>추가분 AS 제외</span>`);
+  if (q.plus) parts.unshift(`<span class="plus1">${realText(q)}</span>`);
+  if (q.plus) parts.push('<span>추가분 AS 제외</span>');
   else if (q.N > 0) parts.push('<span class="plus1-no">스탠다드는 1+1 미적용</span>');
   if (!q.N) parts.push('<span class="warn">등급별 건수를 입력해 주세요</span>');
   else if (q.N < MIN_QTY) parts.push(`<span class="warn">최소 진행 ${MIN_QTY}건부터입니다</span>`);
@@ -1774,7 +1781,7 @@ function cafeQuoteText() {
   if (q.gl.length) q.gl.forEach(x => L.push(`- ${GRADE_NAME[x.g]} (${GRADE_DESC[x.g]}) ${nf(x.n)}건 × ${nf(x.unit)}원 = ${nf(x.sum)}원`));
   else L.push('- 등급별 건수 미입력 (상담 시 확정)');
   L.push(`- 합계 ${nf(q.N)}건 / ${nf(q.sub)}원`);
-  if (q.plus) L.push(`- 무료 추가 발행(1+1) +${nf(q.plus)}건 포함 · 총 ${nf(q.N + q.plus)}건 발행`);
+  if (q.plus) L.push(`- ${realText(q)}`);
   L.push('');
   L.push('■ 옵션');
   L.push(SEL.night

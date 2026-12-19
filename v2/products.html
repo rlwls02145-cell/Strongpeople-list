@@ -774,6 +774,9 @@
   .mc-variants .upg-grid{margin-top:12px}
   .pkcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
   .pk{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;min-width:0}
+  .mc-perk{display:flex;align-items:flex-start;gap:8px;margin:12px 0 0;padding:9px 12px;border-radius:10px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);font-size:13px;line-height:1.5;font-weight:700;color:var(--accent-ink)}
+  .mc-perk b{flex:none;font-family:var(--serif);font-size:11px;font-weight:800;color:#fff;background:var(--accent);border-radius:5px;padding:2px 7px;margin-top:1px}
+  .mc-tag11{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:var(--accent);border-radius:999px;padding:1px 7px;margin-left:4px;letter-spacing:0}
   .pk-badge{align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--accent);background:var(--accent-soft);padding:4px 9px;border-radius:5px}
   .pk h3{margin-top:10px;font-size:19px;font-weight:800;letter-spacing:-.045em;line-height:1.35;word-break:keep-all}
   .pk-line{margin-top:5px;font-size:12.5px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
@@ -787,6 +790,8 @@
   .pk-save-c{background:var(--ink)}
   .pk .pkg-items{margin-top:10px}
   .pk .pkg-items li{grid-template-columns:minmax(0,1fr);gap:1px;padding:8px 0}
+  .pk .pkg-items li.free{background:var(--accent-soft);border-radius:8px;padding:8px 10px;margin:2px 0;border-bottom:0}
+  .pk .pkg-items li.free strong{color:var(--accent-ink)}
   .pk-more{margin-top:10px;border-top:1px solid var(--line-2);padding-top:6px}
   .pk-more summary{min-height:36px;display:flex;align-items:center;cursor:pointer;font-size:12.5px;font-weight:700;color:var(--accent-ink)}
   .pk-more .pkg-meta{margin-top:8px;padding-top:10px}
@@ -838,6 +843,7 @@ html.tabbed .content>.sec.tab-on{display:block;padding-top:clamp(20px,3vw,34px)}
 </style>
 <link rel="stylesheet" href="../assets/unify.css?v=8">
 <script src="./assets/unify.js?v=2" defer></script>
+<script src="./assets/power-threads.js?v=1"></script>
 <style>
 /* 2026-12-17 히어로 단순화·아이보리·카드 액션 2개·모달 탭 줄바꿈 */
 html body .hero :is(.hero-facts,.fact){background:var(--paper-2)!important;border-color:var(--line)!important;color:var(--ink)!important}
@@ -974,7 +980,7 @@ html body .mc-act .pick[aria-pressed="true"]{background:var(--accent);border-col
       <nav>
         <a class="toc-link on" href="#main-products"><b>01</b>메인 상품 6종 · 카페 유형 5</a>
         <a class="toc-link" href="#options"><b>02</b>추가 상품 18종</a>
-        <a class="toc-link" href="#packages"><b>03</b>묶음 패키지 4종</a>
+        <a class="toc-link" href="#packages"><b>03</b>예산별 패키지 4종</a>
         <a class="toc-link" href="#process"><b>04</b>진행 안내</a>
       </nav>
       <div class="toc-cta">
@@ -1021,7 +1027,7 @@ html body .mc-act .pick[aria-pressed="true"]{background:var(--accent);border-col
         <div class="sec-head">
           <p class="kicker"><b>03</b> Package <i></i></p>
           <h2>단가는 그대로, 1+1이 무료로 붙습니다.</h2>
-          <p class="sec-lede">패키지 금액은 정가 합계 그대로입니다. 최대 1,845,000원어치가 무료로 더 나갑니다. (VAT 별도)</p>
+          <p class="sec-lede">패키지 금액은 정가 합계 그대로입니다. 최대 3,707,000원어치(500만 원 구성)가 무료로 더 나갑니다. (VAT 별도)</p>
         </div>
         <div class="pkcards" id="pkCards"></div>
         <p class="pk-note">무료 분량은 정가 환산 금액입니다. 패키지는 기본 1+1 혜택이 포함된 정가 기준 구성으로, 다량 현금 할인과는 중복 적용되지 않습니다. 수량은 빼거나 늘려서 다시 짤 수 있고, 카페 1+1 추가분은 A/S에서 제외됩니다. <a href="./guide.html?client=1" target="_blank" rel="noopener">작성 가이드 보기 ↗</a></p>
@@ -1247,7 +1253,7 @@ const L = {
   refPremium1:'https://m.blog.naver.com/mntbwele204/224298124457',
   refPremium2:'https://m.blog.naver.com/PostView.naver?blogId=sungen22946&logNo=224276681184&navType=by',
   exampleHotdeal:'./guide.html?item=hotdeal&client=1#hotdeal',
-  hotdealPkg:'../package-hotdeal.html?client=1',
+  hotdealPkg:'./index.html?client=1',
   refThread:'./references.html?tab=thread&client=1',
   refInsta:'./references.html?tab=insta&client=1',
   refDanggeunPosts:'./references.html?tab=danggeun&client=1',
@@ -1438,7 +1444,7 @@ const PRODUCTS = [
     refs:[
       ['카페 리스트', L.cafeList, '리스트'],
       ['커뮤니티 단가표', L.commuPrice, '리스트'],
-      ['핫딜 패키지 상품', L.hotdealPkg, '안내'],
+      ['핫딜 등급별 단가·1+1', L.hotdealPkg, '안내'],
       ['가이드라인 작성 예시', L.exampleHotdeal, '안내'],
       ['레퍼런스 1', L.refHotdeal, '레퍼런스'],
       ['레퍼런스 2', L.refHotdeal2, '레퍼런스']
@@ -2223,135 +2229,137 @@ const catOf = k => CATS.find(c => c.key === k);
 /* ─────────────────────────────── 목적별 추천 ─────────────────────────────── */
 const GOALS = [
   {
-    id:'offline',
-    short:'매장 오픈 · 동네 소문 패키지',
-    line:'카페 디럭스 30건 · 블로그 15건 · 지식인 5건 · 1+1 기본 포함',
-    tab:'오프라인 매장 오픈',
-    sub:'방문 · 예약 유도',
-    badge:'패키지',
+    id:'b50',
+    short:'50만 원 구성',
+    line:'카페 10건 · 핫딜 4건 · 블로그 3건 · 스레드 3건 · 1+1 포함',
+    tab:'50만 원',
+    sub:'예산별 패키지',
+    badge:'1+1 무료 결합 포함',
     pkg:{
-      name:'오프라인 매장 패키지',
-      tagline:'동네에 소문내고, 방문까지',
-      purpose:'지역 노출 → 예약·방문',
-      price:'830,000원',
-      was:'1,655,000원',
-      save:'825,000원 무료 분량',
+      name:'50만 원 패키지',
+      tagline:'정가 합계 500,000원 · 무료 추가 385,000원 상당',
+      purpose:'예산에 맞춘 카페·핫딜·블로그·스레드 조합',
+      price:'500,000원',
+      was:'885,000원',
+      save:'385,000원 무료 분량',
       items:[
-        ['카페 바이럴 디럭스 30건 · 480,000원','건당 16,000원 · 원고 포함 · 댓1+대댓1'],
-        ['기본 1+1 · 카페 30건 추가','삭제율 낮은 별도 카페에 1:1 추가 발행 · 480,000원 상당 무료 (추가분 A/S 제외)'],
-        ['블로그 배포 1단계 15건 · 225,000원','건당 15,000원 · 매장 위치·지도·상호 + 키워드'],
-        ['기본 1+1 · 스레드 15건 무료','블로그 1건당 스레드 단순 배포 1건 · 내부 작성 · 345,000원 상당'],
-        ['지식인 Q&A 5건 · 125,000원','건당 25,000원 · 원고 전달 기준 · 지역 키워드 질문 + 답변']
+        ['카페 바이럴 디럭스 10건 · 160,000원','건당 16,000원 · 원고 포함 · 댓글1+대댓글1'],
+        ['+ 카페 1+1 10건 무료 · 160,000원 상당','디럭스 1건당 삭제율 낮은 별도 카페 1건 추가 발행 (1:1 · 추가분 A/S 제외)'],
+        ['카페 핫딜 디럭스 4건 · 196,000원','건당 49,000원 · 원고 내부 작성'],
+        ['+ 스탠다드 카페 핫딜 4건 무료 · 156,000원 상당','디럭스 핫딜 1건당 스탠다드 1건 (1:1)'],
+        ['블로그 배포 2단계 3건 · 75,000원','건당 25,000원'],
+        ['스레드 배포 3건 · 69,000원','건당 23,000원 · 원고 작성 포함'],
+        ['+ 스레드 단순 배포 3건 무료 · 69,000원 상당','블로그 1건당 스레드 1건 (1:1 · 내부 작성)']
       ],
-      forWhom:['오픈했는데 동네에서 아무도 몰라요','동네 후기 글이 아직 하나도 없어요','네이버에 가게 이름을 쳐도 안 나와요'],
-      steps:['매장 정보·가이드','지역 키워드·타겟 설정','콘텐츠 제작·업로드','결과 리포트']
+      forWhom:['예산 안에서 한 번에 깔고 싶어요','카페·핫딜·블로그를 같이 쓰고 싶어요','1+1 혜택을 최대로 받고 싶어요'],
+      steps:['브랜드 정보·가이드','채널·수량 조정','콘텐츠 제작·업로드','결과 리포트']
     },
     recs:[
-      ['cafe','동네 후기 글로 방문 이유 만들기'],
-      ['blog_general','지도·플레이스 리뷰 수 채우기'],
-      ['jisin','지역 키워드 질문에 먼저 답하기'],
-      ['danggeun','우리 동네 주민에게만 노출'],
-      ['rank_place','지도 상단에서 먼저 보이기']
+      ['cafe','카페 단가·1+1 자세히'],
+      ['hotdeal','핫딜 등급별 1+1'],
+      ['blog_general','블로그 + 스레드 1:1 무료'],
+      ['press','기사 + 블로그 1:1 무료']
     ]
   },
   {
-    id:'launch',
-    short:'브랜드 런칭 · 풀세팅 패키지',
-    line:'카페 디럭스 100건 · 블로그 10건 · 지식인 10건 · 기사 1건 · 1+1 기본 포함',
-    tab:'신규 브랜드 런칭',
-    sub:'인지도 · 확산',
-    badge:'패키지',
+    id:'b150',
+    short:'150만 원 구성',
+    line:'카페 45건 · 핫딜 8건 · 블로그 10건 · 스레드 6건 · 1+1 포함',
+    tab:'150만 원',
+    sub:'예산별 패키지',
+    badge:'1+1 무료 결합 포함',
     pkg:{
-      name:'브랜드 런칭 / 초기 창업자 패키지',
-      tagline:'풀세팅으로 한 번에 깔기',
-      purpose:'브랜드 인지도 확보 → 온라인 확산',
-      price:'2,074,000원',
-      was:'3,919,000원',
-      save:'1,845,000원 무료 분량',
+      name:'150만 원 패키지',
+      tagline:'정가 합계 1,500,000원 · 무료 추가 1,262,000원 상당',
+      purpose:'예산에 맞춘 카페·핫딜·블로그·스레드 조합',
+      price:'1,500,000원',
+      was:'2,762,000원',
+      save:'1,262,000원 무료 분량',
       items:[
-        ['카페 바이럴 디럭스 100건 · 1,600,000원','건당 16,000원 · 맘카페 + 지역카페 · 질문형·후기형·정보형 혼합'],
-        ['기본 1+1 · 카페 100건 추가','삭제율 낮은 별도 카페에 1:1 추가 발행 · 1,600,000원 상당 무료 (추가분 A/S 제외)'],
-        ['블로그 배포 1단계 10건 · 150,000원','건당 15,000원 · 키워드 삽입 + 브랜드 링크 포함'],
-        ['기본 1+1 · 스레드 10건 무료','블로그 1건당 스레드 단순 배포 1건 · 내부 작성 · 230,000원 상당'],
-        ['지식인 Q&A 10건 · 250,000원','건당 25,000원 · 원고 전달 기준 · 구매로 이어지는 질문·답변'],
-        ['언론 PR 1건 · 74,000원~','매체 등급별 · 116개 매체 · 포털 노출 가능한 보도자료 형태 (74,000원 기준)'],
-        ['기본 1+1 · 블로그 1건 무료','기사 1건당 블로그 단순 배포 1건 · 15,000원 상당']
+        ['카페 바이럴 디럭스 45건 · 720,000원','건당 16,000원 · 원고 포함 · 댓글1+대댓글1'],
+        ['+ 카페 1+1 45건 무료 · 720,000원 상당','디럭스 1건당 삭제율 낮은 별도 카페 1건 추가 발행 (1:1 · 추가분 A/S 제외)'],
+        ['카페 핫딜 디럭스 8건 · 392,000원','건당 49,000원 · 원고 내부 작성'],
+        ['+ 스탠다드 카페 핫딜 8건 무료 · 312,000원 상당','디럭스 핫딜 1건당 스탠다드 1건 (1:1)'],
+        ['블로그 배포 2단계 10건 · 250,000원','건당 25,000원'],
+        ['스레드 배포 6건 · 138,000원','건당 23,000원 · 원고 작성 포함'],
+        ['+ 스레드 단순 배포 10건 무료 · 230,000원 상당','블로그 1건당 스레드 1건 (1:1 · 내부 작성)']
       ],
-      forWhom:['막 시작해서 브랜드명을 아는 사람이 없어요','제품명을 빨리 알리고 싶어요','검색·확산·기사를 같이 깔고 싶어요'],
-      steps:['브랜드 정보·가이드','채널별 전략 세팅','콘텐츠 제작·순차 업로드','완료 리포트']
+      forWhom:['예산 안에서 한 번에 깔고 싶어요','카페·핫딜·블로그를 같이 쓰고 싶어요','1+1 혜택을 최대로 받고 싶어요'],
+      steps:['브랜드 정보·가이드','채널·수량 조정','콘텐츠 제작·업로드','결과 리포트']
     },
     recs:[
-      ['press','런칭을 기사 한 건으로 남기기'],
-      ['cafe','브랜드명이 카페에서 회자되게'],
-      ['insta','채널 자체를 키우기'],
-      ['blog_general','키워드·링크 넣어 검색면 채우기'],
-      ['jisin','구매 전 질문에 신뢰 있는 답변']
+      ['cafe','카페 단가·1+1 자세히'],
+      ['hotdeal','핫딜 등급별 1+1'],
+      ['blog_general','블로그 + 스레드 1:1 무료'],
+      ['press','기사 + 블로그 1:1 무료']
     ]
   },
   {
-    id:'shop',
-    short:'쇼핑몰 매출 · 구매 전환 패키지',
-    line:'카페 디럭스 30건 · 핫딜 5건 · 지식인 5건 · 블로그 10건 · 1+1 기본 포함',
-    tab:'온라인 쇼핑몰 매출',
-    sub:'핫딜 · 구매 전환',
-    badge:'패키지',
+    id:'b200',
+    short:'200만 원 구성',
+    line:'카페 50건 · 핫딜 10건 · 블로그 10건 · 스레드 20건 · 1+1 포함',
+    tab:'200만 원',
+    sub:'예산별 패키지',
+    badge:'1+1 무료 결합 포함',
     pkg:{
-      name:'온라인 쇼핑몰 패키지',
-      tagline:'노출에서 구매까지',
-      purpose:'제품 노출 → 클릭 → 구매 전환',
-      price:'1,000,000원',
-      was:'1,905,000원',
-      save:'905,000원 무료 분량',
+      name:'200만 원 패키지',
+      tagline:'정가 합계 2,000,000원 · 무료 추가 1,420,000원 상당',
+      purpose:'예산에 맞춘 카페·핫딜·블로그·스레드 조합',
+      price:'2,000,000원',
+      was:'3,420,000원',
+      save:'1,420,000원 무료 분량',
       items:[
-        ['카페 바이럴 디럭스 30건 · 480,000원','건당 16,000원 · 질문형·후기형 · 글당 댓글1 + 대댓글1'],
-        ['기본 1+1 · 카페 30건 추가','삭제율 낮은 별도 카페에 1:1 추가 발행 · 480,000원 상당 무료 (추가분 A/S 제외)'],
-        ['디럭스 카페 핫딜 5건 · 245,000원','건당 49,000원 · 원고 내부 작성 · 최저가 노출 필수'],
-        ['기본 1+1 · 스탠다드 카페 핫딜 5건','디럭스 핫딜 1건당 스탠다드 카페 핫딜 1건 · 195,000원 상당 무료'],
-        ['지식인 Q&A 5건 · 125,000원','건당 25,000원 · 원고 전달 기준 · 구매 유도형 질문 + 답변'],
-        ['블로그 배포 1단계 10건 · 150,000원','건당 15,000원 · 제품 키워드 + 쇼핑몰 링크'],
-        ['기본 1+1 · 스레드 10건 무료','블로그 1건당 스레드 단순 배포 1건 · 내부 작성 · 230,000원 상당']
+        ['카페 바이럴 디럭스 50건 · 800,000원','건당 16,000원 · 원고 포함 · 댓글1+대댓글1'],
+        ['+ 카페 1+1 50건 무료 · 800,000원 상당','디럭스 1건당 삭제율 낮은 별도 카페 1건 추가 발행 (1:1 · 추가분 A/S 제외)'],
+        ['카페 핫딜 디럭스 10건 · 490,000원','건당 49,000원 · 원고 내부 작성'],
+        ['+ 스탠다드 카페 핫딜 10건 무료 · 390,000원 상당','디럭스 핫딜 1건당 스탠다드 1건 (1:1)'],
+        ['블로그 배포 2단계 10건 · 250,000원','건당 25,000원'],
+        ['스레드 배포 20건 · 460,000원','건당 23,000원 · 원고 작성 포함'],
+        ['+ 스레드 단순 배포 10건 무료 · 230,000원 상당','블로그 1건당 스레드 1건 (1:1 · 내부 작성)']
       ],
-      forWhom:['쇼핑몰에 들어오는 사람이 아직 적어요','맘카페·지식인에서 구매로 이어져야 해요','여러 채널에 자연스럽게 노출되고 싶어요'],
-      steps:['상품 정보·가이드','키워드·타겟 설정','콘텐츠 제작·등록','결과 리포트']
+      forWhom:['예산 안에서 한 번에 깔고 싶어요','카페·핫딜·블로그를 같이 쓰고 싶어요','1+1 혜택을 최대로 받고 싶어요'],
+      steps:['브랜드 정보·가이드','채널·수량 조정','콘텐츠 제작·업로드','결과 리포트']
     },
     recs:[
-      ['hotdeal','최저가 상품을 핫딜 게시판에'],
-      ['blog_exp','실사용 후기로 망설임 줄이기'],
-      ['jisin','구매 직전 질문에 답 남기기'],
-      ['cafe','질문형·후기형 글로 제품 언급'],
-      ['traffic','게시글 초반 조회수 만들기']
+      ['cafe','카페 단가·1+1 자세히'],
+      ['hotdeal','핫딜 등급별 1+1'],
+      ['blog_general','블로그 + 스레드 1:1 무료'],
+      ['press','기사 + 블로그 1:1 무료']
     ]
   },
   {
-    id:'search',
-    short:'검색 상위노출 · 맞춤 조합',
-    line:'언론 PR 3건 · 블로그 20건 · 지식인 10건 · 1+1 기본 포함',
-    tab:'검색 상위노출',
-    sub:'신뢰도 · 키워드',
-    badge:'패키지',
+    id:'b500',
+    short:'500만 원 구성',
+    line:'카페 110건 · 핫딜 28건 · 블로그 35건 · 스레드 35건 · 언론 PR 2건 · 1+1 포함',
+    tab:'500만 원',
+    sub:'예산별 패키지',
+    badge:'1+1 무료 결합 포함',
     pkg:{
-      name:'검색 점유 패키지',
-      tagline:'기사·블로그·지식인을 같이',
-      purpose:'검색 첫 화면을 우리 브랜드로 채우기',
-      price:'772,000원',
-      was:'1,277,000원',
-      save:'505,000원 무료 분량',
+      name:'500만 원 패키지',
+      tagline:'정가 합계 5,000,000원 · 무료 추가 3,707,000원 상당',
+      purpose:'예산에 맞춘 카페·핫딜·블로그·스레드 조합',
+      price:'5,000,000원',
+      was:'8,707,000원',
+      save:'3,707,000원 무료 분량',
       items:[
-        ['언론 PR 3건 · 222,000원~','건당 74,000원 기준 · 매체 등급별 · 기사로 검색 결과 신뢰도 보강'],
-        ['기본 1+1 · 블로그 3건 무료','기사 1건당 블로그 단순 배포 1건 · 45,000원 상당'],
-        ['블로그 배포 1단계 20건 · 300,000원','건당 15,000원 · 키워드 삽입 롱테일 확보'],
-        ['기본 1+1 · 스레드 20건 무료','블로그 1건당 스레드 단순 배포 1건 · 내부 작성 · 460,000원 상당'],
-        ['지식인 Q&A 10건 · 250,000원','건당 25,000원 · 원고 전달 기준 · 질문·답변 + 링크 유입']
+        ['카페 바이럴 디럭스 110건 · 1,760,000원','건당 16,000원 · 원고 포함 · 댓글1+대댓글1'],
+        ['+ 카페 1+1 110건 무료 · 1,760,000원 상당','디럭스 1건당 삭제율 낮은 별도 카페 1건 추가 발행 (1:1 · 추가분 A/S 제외)'],
+        ['카페 핫딜 디럭스 28건 · 1,372,000원','건당 49,000원 · 원고 내부 작성'],
+        ['+ 스탠다드 카페 핫딜 28건 무료 · 1,092,000원 상당','디럭스 핫딜 1건당 스탠다드 1건 (1:1)'],
+        ['블로그 배포 2단계 35건 · 875,000원','건당 25,000원'],
+        ['스레드 배포 35건 · 805,000원','건당 23,000원 · 원고 작성 포함'],
+        ['언론 PR 2건 · 188,000원','건당 74,000원 + 원고 작성 20,000원 · 116개 매체'],
+        ['+ 스레드 단순 배포 35건 무료 · 805,000원 상당','블로그 1건당 스레드 1건 (1:1 · 내부 작성)'],
+        ['+ 블로그 단순 배포 2건 무료 · 50,000원 상당','기사 1건당 블로그 1건 (1:1)']
       ],
-      forWhom:['경쟁사는 검색에 뜨는데 우리는 안 떠요','블로그·지식인이 광고보다 낫다고 보셨어요','검색했을 때 남는 인상까지 챙기고 싶어요'],
-      steps:['키워드 후보·난이도 확인','채널별 역할 설계','원고 작성·순차 업로드','노출 확인·유지 리포트']
+      forWhom:['예산 안에서 한 번에 깔고 싶어요','카페·핫딜·블로그를 같이 쓰고 싶어요','1+1 혜택을 최대로 받고 싶어요'],
+      steps:['브랜드 정보·가이드','채널·수량 조정','콘텐츠 제작·업로드','결과 리포트']
     },
     recs:[
-      ['rank_blog','핵심 키워드 5위 이내'],
-      ['rank_jisin','지식인 상위에서 링크로 유입'],
-      ['rank_web','홈페이지를 첫 화면에'],
-      ['press','기사로 검색 결과 신뢰도 보강'],
-      ['blog_brand','오래 쌓이는 브랜드 블로그']
+      ['cafe','카페 단가·1+1 자세히'],
+      ['hotdeal','핫딜 등급별 1+1'],
+      ['blog_general','블로그 + 스레드 1:1 무료'],
+      ['press','기사 + 블로그 1:1 무료']
     ]
   }
 ];
@@ -2369,6 +2377,7 @@ const MAIN_CARDS = [
   {
     id:'cafe', gd:'gdCafe', no:'01', name:'네이버 카페 바이럴', ch:'맘카페 · 지역카페 · 업종카페 3,081곳',
     flag:'후기 한 건부터',
+    tag:'1+1', perk:'일반 카페 16,000원~(원고 포함) · 추가 카페 1건 무료 (13,000원 원고X 제외)',
     hook:'결제 직전에 네이버부터 쳐봅니다.\n댓글 세 개 보고 결정합니다.',
     start:'13,000', startUnit:'원~', startSub:'1건 · 스탠다드 · 원고 미포함',
     dealLabel:'50건부터 할인', deal:'50건 −10% · 100건 −15% · 200건+ −20%', dealSub:'전 등급 동일 · 최대 20%',
@@ -2381,6 +2390,7 @@ const MAIN_CARDS = [
   {
     id:'hotdeal', gd:'gdHotdeal', no:'02', name:'핫딜 · 커뮤니티', ch:'카페 핫딜 · 루리웹 · 에펨 · 더쿠 · 뽐뿌',
     flag:'완판 낼 때',
+    tag:'1+1', perk:'핫딜 전 등급 · 하위/동일 등급 1건 무료 (스탠다드 39,000원·로얄 89,000원 포함)',
     hook:'핫딜은 첫 세 줄에서 끝납니다.\n가격표부터 붙이면 그냥 광고로 읽힙니다.\n\'나 이거 사려고요\'가 먼저 보여야 클릭이 붙습니다.',
     start:'39,000', startUnit:'원~', startSub:'스탠다드 1건 · 카페 핫딜',
     dealLabel:'4단계 단가', deal:'39,000 ~ 89,000원', dealSub:'맘이베베 로얄 89,000 · 커뮤니티 핫딜 50,000원~',
@@ -2393,6 +2403,7 @@ const MAIN_CARDS = [
   {
     id:'blog_general', gd:'gdTrial', no:'03', name:'블로그 배포', ch:'사진 4장 + 300자 · 지도·플레이스\u00a0리뷰',
     flag:'제일 싸게 깔기',
+    tag:'1:1', perk:'블로그 배포 15,000원~ · 스레드 단순 배포 1건 무료',
     hook:'체험단까지 갈 필요 없습니다.\n사진 몇 장만 넘기면 블로거가 300자 써서 올려둡니다.',
     start:'15,000', startUnit:'원~', startSub:'1건 · 사진 4장·300자 · 원고 미포함',
     dealLabel:'지면 등급별', deal:'15,000 ~ 60,000원', dealSub:'원고 +10,000 · 스레드 단순 배포 1건 무료',
@@ -2417,6 +2428,7 @@ const MAIN_CARDS = [
   {
     id:'thread', gd:'gdSns', no:'05', name:'스레드 마케팅', ch:'게시 1건 + 댓글 1개',
     flag:'가볍게 시작',
+    tag:'1+1', perk:'파워 스레드 150,000원 · 일반 스레드 1건 무료 / 대행사 스레드 18,000원 1+1 (최소 10건)',
     hook:'글 한 건 올리는 데 20,000원입니다.\n원고만 주시면 사흘 뒤엔 올라가 있습니다.',
     start:'20,000', startUnit:'원', startSub:'원고 직접 제공',
     dealLabel:'3단계 등급제', deal:'20,000 · 80,000 · 150,000원', dealSub:'2단계 팔로워 2,000명+ · 3단계 파워 스레드(1만 명+) 1+1',
@@ -2428,6 +2440,7 @@ const MAIN_CARDS = [
   {
     id:'press', gd:'gdPress', no:'06', name:'언론 PR', ch:'116개 제휴 매체 · 11개 업종',
     flag:'기사 한 건부터',
+    tag:'1:1', perk:'언론 PR 74,000원~ · 블로그 단순 배포 1건 무료 (기사 워싱)',
     hook:'회사 이름을 검색했는데 기사가 한 건도 안 나와요.\n검색 결과에 남는 기사부터 만듭니다.',
     start:'74,000', startUnit:'원~', startSub:'매체 등급별',
     dealLabel:'매체', deal:'116곳 · 11개 업종', dealSub:'원고 작성 +20,000원 · 블로그 단순 배포 1건 무료',
@@ -2467,14 +2480,16 @@ function mcHTML(c){
     +   '<div class="mc-tt"><h3>' + esc(c.name) + '</h3><p>' + esc(c.ch) + '</p></div>'
     +   '<span class="mc-flag">' + esc(c.flag) + '</span>'
     + '</div>'
+    + (c.perk ? '<p class="mc-perk"><b>' + esc(c.tag) + '</b><span>' + esc(c.perk) + '</span></p>' : '')
     + '<p class="mc-hook">' + esc(c.hook).replace(/\n/g,'<br>') + '</p>'
     + '<div class="mc-money">'
-    +   '<div class="mc-start"><span>시작가</span><b>' + esc(c.start) + '<em>' + esc(c.startUnit) + '</em></b><small>' + esc(c.startSub) + '</small></div>'
+    +   '<div class="mc-start"><span>시작가' + (c.tag ? ' <i class="mc-tag11">' + esc(c.tag) + '</i>' : '') + '</span><b>' + esc(c.start) + '<em>' + esc(c.startUnit) + '</em></b><small>' + esc(c.startSub) + '</small></div>'
     +   '<div class="mc-deal"><span>' + esc(c.dealLabel) + '</span><b>' + esc(c.deal) + '</b><small>' + esc(c.dealSub) + '</small></div>'
     + '</div>'
     + (c.subs ? '<div class="mc-subs">' + c.subs.map(s =>
         '<button type="button" class="mc-sub" data-open="' + s.id + '"><b>' + esc(s.t) + '</b><i>' + esc(s.p) + '</i></button>').join('') + '</div>' : '')
     + '<ul class="mc-facts">' + c.facts.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul>'
+    + (c.id === 'thread' && window.PowerThreads ? window.PowerThreads.html() : '')
     + '<div class="mc-act"><button type="button" class="mc-open" data-open="' + c.id + '">자세히</button>'
     +   '<button type="button" class="pick" data-pick="' + c.id + '" aria-pressed="false">+ 담기</button></div>'
     + '</article>';
@@ -2607,7 +2622,7 @@ function pkHTML(g){
     +   '<div class="pk-price"><strong>' + esc(k.price) + '</strong>' + (was ? '<s>무료분 포함 환산 ' + esc(k.was) + '</s>' : '') + '</div>'
     +   (save ? '<div class="pk-save"><span>무료 분량</span><b>' + faNum(save) + '원</b></div>' : '<div class="pk-save pk-save-c"><span>혜택</span><b>맞춤 견적</b></div>')
     + '</div>'
-    + '<ul class="pkg-items">' + k.items.map(it => '<li><strong>' + esc(it[0]) + '</strong><span>' + esc(it[1]) + '</span></li>').join('') + '</ul>'
+    + '<ul class="pkg-items">' + k.items.map(it => '<li' + (it[0].charAt(0) === '+' ? ' class="free"' : '') + '><strong>' + esc(it[0]) + '</strong><span>' + esc(it[1]) + '</span></li>').join('') + '</ul>'
     + '<details class="pk-more"><summary>이럴 때 · 진행 · 함께 쓰는 상품</summary>'
     +   '<div class="pkg-meta">'
     +     '<div class="pkg-for"><h4>이럴 때</h4><ul>' + k.forWhom.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>'
@@ -2815,6 +2830,11 @@ function buildSheet(p){
     chips.push(['ds-price', '가격']);
     body += '<section class="ds-sec type" id="ds-price"><header class="ds-head"><span class="ds-no">가격</span><h4>단가</h4></header>'
       + '<p class="pnote">' + esc(p.price) + ' · 세부 단가는 카톡으로 문의.</p></section>';
+  }
+
+  if (p.id === 'thread' && window.PowerThreads){
+    chips.push(['ds-power', '파워 스레드']);
+    body += '<section class="ds-sec" id="ds-power"><header class="ds-head"><span class="ds-no">계정</span><h4>파워 스레드 6곳 · 스레드+인스타</h4></header>' + window.PowerThreads.html() + '</section>';
   }
 
   if ((p.steps && p.steps.length) || (p.specs && p.specs.length) || (p.options && p.options.length)){
