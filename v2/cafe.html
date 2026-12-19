@@ -686,6 +686,7 @@ window.__recP = fetch('../assets/recommended.json', { cache: 'no-cache' }).then(
 }</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="../assets/unify.css?v=8">
+<link rel="stylesheet" href="./assets/nav.css?v=1">
 <script src="./assets/unify.js?v=2" defer></script>
 </head>
 <body>
@@ -693,16 +694,20 @@ window.__recP = fetch('../assets/recommended.json', { cache: 'no-cache' }).then(
 <header class="spbar">
   <div class="spbar-in">
     <nav class="spnav" aria-label="페이지 이동">
-      <a href="./products.html?client=1">전체 상품</a>
-      <a href="./sns-products.html?client=1">SNS 상품</a>
-      <span class="spnav-sep" aria-hidden="true"></span>
-      <a href="./cafe.html?client=1" class="on" aria-current="page">카페 리스트</a>
-      <a href="./index.html?client=1">핫딜 리스트</a>
-      <a href="./instagram.html?client=1">인스타 리스트</a>
-      <a href="../press.html?client=1">언론사 리스트</a>
-      <span class="spnav-sep" aria-hidden="true"></span>
-      <a href="./references.html?client=1">진행 사례</a>
-      <a href="./guide.html?client=1">작성 가이드</a>
+      <div class="spg" data-g="prod" data-label="상품" role="group" aria-label="상품">
+        <a href="./products.html?client=1">전체 상품</a>
+        <a href="./sns-products.html?client=1">SNS 상품</a>
+      </div>
+      <div class="spg" data-g="list" data-label="채널 리스트" role="group" aria-label="채널 리스트">
+        <a href="./cafe.html?client=1" class="on" aria-current="page">카페 리스트</a>
+        <a href="./index.html?client=1">핫딜 리스트</a>
+        <a href="./instagram.html?client=1">인스타 리스트</a>
+        <a href="../press.html?client=1">언론사 리스트</a>
+      </div>
+      <div class="spg" data-g="case" data-label="사례·가이드" role="group" aria-label="사례·가이드">
+        <a href="./references.html?client=1">진행 사례</a>
+        <a href="./guide.html?client=1">작성 가이드</a>
+      </div>
       <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
     </nav>
   </div>
@@ -1971,7 +1976,7 @@ document.getElementById('csvBtn').addEventListener('click', function () {
   window.spCsv('강한사람들_카페리스트', ['업종', '카페명', '2차', '지역', '회원수', '발행', '랭킹', '등급', '게시 조건', '추천', '링크'], rows);
 });
 </script>
-<script src="./assets/cta.js?v=13" defer></script>
+<script src="./assets/cta.js?v=14" defer></script>
 <script src="../assets/precision.js?v=14" defer></script>
 <script src="../assets/guidepick.js?v=2"></script>
 <script src="../assets/grades.js"></script>

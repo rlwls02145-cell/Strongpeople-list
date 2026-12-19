@@ -182,6 +182,8 @@
   .pc-go{margin-left:auto;flex:none;font-size:11px;font-weight:700;color:var(--ink-3);white-space:nowrap}
   .pccard:hover .pc-go{color:var(--accent)}
   .rgw{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .ch-focus{outline:2px solid #1E6C78;outline-offset:2px}
+  .rgw:has(>.ch-focus){scroll-margin-top:90px}
   .rgw>a{flex:1}
   .pc-m,.r-m{display:block;margin-top:6px;font-size:12px;font-weight:800;letter-spacing:-.02em;color:var(--accent-ink);font-variant-numeric:tabular-nums}
   .r-m{margin-top:3px}
@@ -429,6 +431,7 @@
 <link rel="stylesheet" href="../assets/precision.css?v=10">
 <link rel="stylesheet" href="../assets/mobile.css?v=2">
 <link rel="stylesheet" href="../assets/unify.css?v=8">
+<link rel="stylesheet" href="./assets/nav.css?v=1">
 <script src="./assets/unify.js?v=2" defer></script>
 <style>
 /* 2026-12-17 히어로 단순화 · 좌측 한 카드 · 업종 칩 균등 · 업종별 전체 보기 */
@@ -462,16 +465,20 @@ html body #indchips .tc{border-radius:4px}
       <span>REFERENCE ARCHIVE</span>
     </a>
     <nav class="spnav" aria-label="페이지 이동">
-      <a href="./products.html?client=1">전체 상품</a>
-      <a href="./sns-products.html?client=1">SNS 상품</a>
-      <span class="spnav-sep" aria-hidden="true"></span>
-      <a href="./cafe.html?client=1">카페 리스트</a>
-      <a href="./index.html?client=1">핫딜 리스트</a>
-      <a href="./instagram.html?client=1">인스타 리스트</a>
-      <a href="../press.html?client=1">언론사 리스트</a>
-      <span class="spnav-sep" aria-hidden="true"></span>
-      <a href="./references.html?client=1" class="on" aria-current="page">진행 사례</a>
-      <a href="./guide.html?client=1">작성 가이드</a>
+      <div class="spg" data-g="prod" data-label="상품" role="group" aria-label="상품">
+        <a href="./products.html?client=1">전체 상품</a>
+        <a href="./sns-products.html?client=1">SNS 상품</a>
+      </div>
+      <div class="spg" data-g="list" data-label="채널 리스트" role="group" aria-label="채널 리스트">
+        <a href="./cafe.html?client=1">카페 리스트</a>
+        <a href="./index.html?client=1">핫딜 리스트</a>
+        <a href="./instagram.html?client=1">인스타 리스트</a>
+        <a href="../press.html?client=1">언론사 리스트</a>
+      </div>
+      <div class="spg" data-g="case" data-label="사례·가이드" role="group" aria-label="사례·가이드">
+        <a href="./references.html?client=1" class="on" aria-current="page">진행 사례</a>
+        <a href="./guide.html?client=1">작성 가이드</a>
+      </div>
       <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
     </nav>
     <button class="internal" id="clientLink" type="button" style="font-size:11.5px;font-weight:650;color:var(--ink-3);padding:6px 8px">고객용 링크</button>
@@ -1123,7 +1130,23 @@ function render() {
 
   $('#igIns').innerHTML = state.tab === 'insta' ? insHTML() : '';
   igPosts();
+  focusChannel();
   $('#empty').innerHTML = rows.length ? '' : '<div class="empty"><b>해당하는 레퍼런스가 없습니다.</b><span>업종 칩을 바꾸거나 “치과”, “후기형”처럼 짧게 검색해 보세요.</span></div>';
+}
+
+/* ?tab=insta&channel=<계정핸들> — 해당 채널 카드로 이동하고 대표 게시물 4건을 펼친다(렌더마다 다시 펼치고, 로드 직후 4초 안에는 렌더마다 다시 이동) */
+const chT0 = Date.now();
+function focusChannel() {
+  if (state.tab !== 'insta') return;
+  const ch = (new URLSearchParams(location.search).get('channel') || '').replace('@', '').trim().toLowerCase();
+  if (!ch) return;
+  const els = [...document.querySelectorAll('a[data-h]')].filter(a => a.dataset.h === ch);
+  const el = els.find(a => a.offsetParent !== null) || els[0];
+  if (!el) return;
+  els.forEach(a => { const d = a.parentNode.querySelector('details.rgp'); if (d) d.open = true; (a.closest('.pccard,.row') || a).classList.add('ch-focus'); });
+  if (Date.now() - chT0 < 4000 && el.offsetParent !== null) {
+    el.style.scrollMarginTop = '110px'; setTimeout(() => el.scrollIntoView({block: 'start'}), 80);
+  }
 }
 
 /* PC 와이드 뷰 — 업종별 섹션 헤더 → 유형 소제목 → 2~3열 카드 그리드 */
@@ -1285,7 +1308,7 @@ fetch('../followers.json', {cache:'no-cache'}).then(function (r) { return r.ok ?
   }, true);
 })();
 </script>
-<script src="./assets/cta.js?v=13" defer></script>
+<script src="./assets/cta.js?v=14" defer></script>
 <script src="../assets/precision.js?v=14" defer></script>
 <script src="../assets/fx.js?v=4" defer></script>
 <script>

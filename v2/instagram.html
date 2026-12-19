@@ -16,11 +16,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://proposal.strongpeople-ad.com/assets/og.png">
 <meta name="twitter:title" content="인스타 채널 리스트 | (주)강한사람들">
-<meta name="twitter:description" content="인스타 채널 164곳의 팔로워와 건당 단가를 그대로 적었습니다. 직영 대표 파워페이지 8곳은 합산 221만 팔로워입니다.">
-<meta name="description" content="인스타 채널 164곳의 팔로워와 건당 단가를 그대로 적었습니다. 직영 대표 파워페이지 8곳은 합산 221만 팔로워입니다.">
+<meta name="twitter:description" content="인스타 164곳 단가와 팔로워를 한눈에 확인하세요. 패키지 가능 파워페이지 8곳과 건당 단가를 함께 봅니다.">
+<meta name="description" content="인스타 164곳 단가와 팔로워를 한눈에 확인하세요. 패키지 가능 파워페이지 8곳과 건당 단가를 함께 봅니다.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="인스타 채널 리스트 | (주)강한사람들">
-<meta property="og:description" content="인스타 채널 164곳의 팔로워와 건당 단가를 그대로 적었습니다. 직영 대표 파워페이지 8곳은 합산 221만 팔로워입니다.">
+<meta property="og:description" content="인스타 164곳 단가와 팔로워를 한눈에 확인하세요. 패키지 가능 파워페이지 8곳과 건당 단가를 함께 봅니다.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
@@ -560,6 +560,7 @@
 <link rel="stylesheet" href="../assets/mobile.css?v=2">
 <style>.hero{background:#0B0B0B}.hero::after{display:none}</style>
 <link rel="stylesheet" href="../assets/unify.css?v=8">
+<link rel="stylesheet" href="./assets/nav.css?v=1">
 <script src="../assets/guidepick.js?v=2"></script>
 <script src="./assets/unify.js?v=2" defer></script>
 <style>
@@ -589,6 +590,9 @@
 .ig-n{min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .ig-n b{font-size:14.5px;font-weight:700;letter-spacing:-.025em;color:var(--ink);word-break:keep-all}
 .ig-tag{font-size:10.5px;font-weight:700;color:var(--ink-2);background:var(--paper-2);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.ig-grp{padding:12px 4px 6px;font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em;border-bottom:2px solid var(--ink)}
+.ig-grp b{font-family:var(--mono);font-size:12px;color:var(--ink-3,#777);margin-left:4px}
+.ig-card .ig-two{display:flex;gap:14px;flex-wrap:wrap}
 .ig-pw{font-size:10px;font-weight:800;color:#fff;background:var(--accent);border-radius:999px;padding:2px 7px}
 .ig-p{font-family:var(--mono);font-size:14px;font-weight:800;letter-spacing:-.04em;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
 .ig-p small{font-family:var(--sans);font-size:10.5px;font-weight:700;opacity:.7}
@@ -622,40 +626,42 @@
       <span class="t">INSTAGRAM CHANNEL LIST</span>
     </a>
     <nav class="spnav" aria-label="페이지 이동">
-      <a href="./products.html?client=1">전체 상품</a>
-      <a href="./sns-products.html?client=1">SNS 상품</a>
-      <span class="spnav-sep" aria-hidden="true"></span>
-      <a href="./cafe.html?client=1">카페 리스트</a>
-      <a href="./index.html?client=1">핫딜 리스트</a>
-      <a href="./instagram.html?client=1" class="on" aria-current="page">인스타 리스트</a>
-      <a href="../press.html?client=1">언론사 리스트</a>
-      <span class="spnav-sep" aria-hidden="true"></span>
-      <a href="./references.html?client=1">진행 사례</a>
-      <a href="./guide.html?client=1">작성 가이드</a>
-      <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
+      <div class="spg" data-g="prod" data-label="상품" role="group" aria-label="상품">
+        <a href="./products.html?client=1">전체 상품</a>
+        <a href="./sns-products.html?client=1">SNS 상품</a>
+      </div>
+      <div class="spg" data-g="list" data-label="채널 리스트" role="group" aria-label="채널 리스트">
+        <a href="./cafe.html?client=1">카페 리스트</a>
+        <a href="./index.html?client=1">핫딜 리스트</a>
+        <a href="./instagram.html?client=1" class="on" aria-current="page">인스타 리스트</a>
+        <a href="../press.html?client=1">언론사 리스트</a>
+      </div>
+      <div class="spg" data-g="case" data-label="사례·가이드" role="group" aria-label="사례·가이드">
+        <a href="./references.html?client=1">진행 사례</a>
+        <a href="./guide.html?client=1">작성 가이드</a>
+      </div>
+      <a class="kakao" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">카톡 상담</a>
     </nav>
   </div>
 </header>
 
 <section class="hero">
   <div class="hero-in">
-    <h1><span class="fx-hl">인스타 채널 <span id="hN">0</span>곳, 팔로워와 단가를 그대로 적었습니다.</span></h1>
-    <p class="hero-lede">팔로워는 계정 기준 실측 수치이고, 단가는 건당 VAT 별도입니다. 올리면 하이라이트 고정이나 스토리가 같이 붙습니다.</p>
+    <h1><span class="fx-hl">인스타 <span id="hN">0</span>곳 단가와 팔로워를 한눈에 확인하세요.</span></h1>
     <div class="ig-sum">
       <div><b data-n="hN2">0</b><span>전체 채널</span></div>
-      <div><b>8곳 · 221만</b><span>직영 대표 파워페이지 합산 팔로워</span></div>
       <div><b id="hMin">0</b><span>최저 건당 단가</span></div>
     </div>
     <div class="hero-act">
       <a class="hbtn p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">30초 신청하기 <i>↗</i></a>
-      <a class="hbtn g" href="#list">채널 리스트 보기</a>
+      <a class="hbtn g" href="./references.html?client=1&amp;tab=insta">레퍼런스 보기</a>
     </div>
   </div>
 </section>
 
 <main class="shell">
   <section class="ig-pp" aria-labelledby="ppT">
-    <h2 class="ig-h2" id="ppT">직영 대표 <em>파워페이지 8곳</em> · 합산 팔로워 221만</h2>
+    <h2 class="ig-h2" id="ppT">패키지 가능 <em>파워페이지 8곳</em></h2>
     <div class="ig-pp-g" id="pp"></div>
   </section>
 
@@ -665,6 +671,7 @@
       <button class="clr" id="qclr" type="button" aria-label="검색어 지우기">✕</button>
     </div>
     <select class="sortsel" id="sort" aria-label="정렬">
+      <option value="cat">카테고리별 (기본)</option>
       <option value="f_desc">팔로워 많은 순</option>
       <option value="p_asc">단가 낮은 순</option>
       <option value="p_desc">단가 높은 순</option>
@@ -683,7 +690,7 @@
     <p>신청 후 24시간 내 맞춤 기획 샘플 1건 무료 · 계약 의무 없음</p>
     <div class="act">
       <a class="t" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">30초 신청하기</a>
-      <a class="k" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
+      <a class="k" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
     </div>
   </section>
 
@@ -697,9 +704,9 @@
       <div>
         <h4>CONTACT</h4>
         <ul>
-          <li><a href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡 채널</a></li>
+          <li><a href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">카카오톡 채널</a></li>
           <li><a href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a></li>
-          <li><a href="tel:18009014">대표번호 1800-9014</a></li>
+          <li><a href="tel:01028784616">박지현 팀장 010-2878-4616</a></li>
           <li><span>평일 10:00 – 18:00</span></li>
         </ul>
       </div>
@@ -713,7 +720,7 @@
         </ul>
       </div>
     </div>
-    <p class="foot-legal">(주)강한사람들 · 그느드컴퍼니 | 서울 영등포구 당산로 49길 22 현대리버사이드 2층 | 대표번호 1800-9014 | wkdwltjs26@strongpeople.co.kr<br>
+    <p class="foot-legal">(주)강한사람들 · 그느드컴퍼니 | 서울 영등포구 당산로 49길 22 현대리버사이드 2층 | 문의 010-2878-4616 | wkdwltjs26@strongpeople.co.kr<br>
     모든 표기 단가는 VAT 별도이며, 채널 사정과 일정에 따라 조정될 수 있습니다.</p>
   </footer>
 </main>
@@ -724,7 +731,7 @@ const fmtF = n => n >= 10000 ? (Math.round(n / 1000) / 10).toString().replace(/\
 const won = n => Number(n).toLocaleString('ko-KR');
 const priceH = r => r.p > 0 ? won(r.p) + '<small>원</small>' : '<small>문의</small>';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ST = { q: '', k: -1, sort: 'f_desc' };
+const ST = { q: '', k: -1, sort: 'cat' };
 let ROWS = DATA.rows;
 const CATN = {};
 DATA.chips.forEach(c => { CATN[c[0]] = c[1]; });
@@ -732,7 +739,7 @@ function paintPP() {
   const pk = ROWS.filter(r => r.pk).sort((a, b) => b.f - a.f);
   const tot = pk.reduce((s, r) => s + r.f, 0);
   document.getElementById('pp').innerHTML = pk.map(r =>
-    '<div class="ig-card"><span class="n">' + esc(r.n) + '</span><span class="f">' + fmtF(r.f) + '</span><span class="p">' + (r.p > 0 ? '건당 ' + won(r.p) + '원' : '단가 문의') + ' · ' + esc(r.c) + '</span><a href="' + esc(r.u) + '" target="_blank" rel="noopener">인스타 보기 ↗</a></div>').join('');
+    '<div class="ig-card"><span class="n">' + esc(r.n) + '</span><span class="f">' + fmtF(r.f) + '</span><span class="p">' + (r.p > 0 ? '건당 ' + won(r.p) + '원' : '단가 문의') + ' · ' + esc(r.c) + '</span><span class="ig-two"><a href="' + esc(r.u) + '" target="_blank" rel="noopener">인스타 보기 ↗</a><a href="./references.html?client=1&amp;tab=insta&amp;channel=' + encodeURIComponent(r.a) + '">레퍼런스 보기</a></span></div>').join('');
   return tot;
 }
 function filtered() {
@@ -740,7 +747,8 @@ function filtered() {
   let a = ROWS.filter(r => (ST.k < 0 || r.k === ST.k) && (!q || (r.n + ' ' + r.c + ' ' + r.t + ' ' + r.a).toLowerCase().indexOf(q) > -1));
   const s = ST.sort;
   const pa = r => r.p > 0 ? r.p : 1e12;
-  a.sort((x, y) => s === 'p_asc' ? pa(x) - pa(y) || y.f - x.f : s === 'p_desc' ? y.p - x.p || y.f - x.f : y.f - x.f);
+  const ko = r => { const i = DATA.chips.findIndex(c => c[0] === r.k); return i < 0 ? 99 : i; };
+  a.sort((x, y) => s === 'cat' ? ko(x) - ko(y) || y.f - x.f : s === 'p_asc' ? pa(x) - pa(y) || y.f - x.f : s === 'p_desc' ? y.p - x.p || y.f - x.f : y.f - x.f);
   return a;
 }
 function paintChips() {
@@ -753,9 +761,10 @@ function paintChips() {
 function paint() {
   const a = filtered();
   document.getElementById('cnt').textContent = a.length + '곳' + (a.length === ROWS.length ? ' 전체' : ' / 전체 ' + ROWS.length + '곳');
+  let lastK = null;
   document.getElementById('rows').innerHTML = a.length ? a.map(r =>
-    '<div class="ig-row"><span class="ig-f">' + fmtF(r.f) + '</span>'
-    + '<span class="ig-n"><b>' + esc(r.n) + '</b><span class="ig-tag">' + esc(r.c) + '</span>' + (r.pk ? '<span class="ig-pw">직영 대표</span>' : '') + '</span>'
+    (ST.sort === 'cat' && r.k !== lastK ? (lastK = r.k, '<div class="ig-grp">' + esc(CATN[r.k] || '기타') + ' <b>' + a.filter(x => x.k === r.k).length + '곳</b></div>') : '') + '<div class="ig-row"><span class="ig-f">' + fmtF(r.f) + '</span>'
+    + '<span class="ig-n"><b>' + esc(r.n) + '</b><span class="ig-tag">' + esc(r.c) + '</span>' + (r.pk ? '<span class="ig-pw">패키지 가능</span>' : '') + '</span>'
     + '<span class="ig-p">' + priceH(r) + '</span>'
     + '<a class="ig-go" href="' + esc(r.u) + '" target="_blank" rel="noopener">인스타 보기 ↗</a></div>').join('')
     : '<p class="ig-empty">조건에 맞는 채널이 없습니다. 검색어나 카테고리를 바꿔 보세요.</p>';
@@ -805,7 +814,7 @@ fetch('../followers.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : nu
   }, true);
 })();
 </script>
-<script src="./assets/cta.js?v=13" defer></script>
+<script src="./assets/cta.js?v=14" defer></script>
 <script src="../assets/precision.js?v=14" defer></script>
 <script>
 /* v2 미리보기 보정: assets JS가 만든 ./guide.html 등 v2 밖 페이지 링크를 ../ 로 바꾼다 */

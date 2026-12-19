@@ -357,6 +357,7 @@ html:not([data-item="all"]) body{padding-bottom:74px}
 })();
 </script>
 <link rel="stylesheet" href="../assets/unify.css?v=8">
+<link rel="stylesheet" href="./assets/nav.css?v=1">
 <script src="./assets/unify.js?v=2" defer></script>
 </head>
 <body>
@@ -366,16 +367,21 @@ html:not([data-item="all"]) body{padding-bottom:74px}
   <div class="topbar-in">
     <a class="brand" href="./products.html?client=1" aria-label="강한사람들 마케팅 상품 안내"><b>강한사람들<span class="client-badge">고객용</span></b><span>GUIDE &amp; FORMS</span></a>
     <nav class="spnav" aria-label="페이지 이동">
-      <a href="./products.html?client=1">전체 상품</a>
-      <a href="./sns-products.html?client=1">SNS 상품</a>
-      <span class="spnav-sep" aria-hidden="true"></span>
-      <a href="./cafe.html?client=1">카페 리스트</a>
-      <a href="./index.html?client=1">핫딜 리스트</a>
-      <a href="./instagram.html?client=1">인스타 리스트</a>
-      <a href="../press.html?client=1">언론사 리스트</a>
-      <span class="spnav-sep" aria-hidden="true"></span>
-      <a href="./references.html?client=1">진행 사례</a>
-      <a href="./guide.html?client=1" class="on" aria-current="page">작성 가이드</a>
+      <div class="spg" data-g="prod" data-label="상품" role="group" aria-label="상품">
+        <a href="./products.html?client=1">전체 상품</a>
+        <a href="./sns-products.html?client=1">SNS 상품</a>
+      </div>
+      <div class="spg" data-g="list" data-label="채널 리스트" role="group" aria-label="채널 리스트">
+        <a href="./cafe.html?client=1">카페 리스트</a>
+        <a href="./index.html?client=1">핫딜 리스트</a>
+        <a href="./instagram.html?client=1">인스타 리스트</a>
+        <a href="../press.html?client=1">언론사 리스트</a>
+      </div>
+      <div class="spg" data-g="case" data-label="사례·가이드" role="group" aria-label="사례·가이드">
+        <a href="./references.html?client=1">진행 사례</a>
+        <a href="./guide.html?client=1" class="on" aria-current="page">작성 가이드</a>
+      </div>
+
     </nav>
   </div>
 </header>
@@ -1483,7 +1489,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
 })();
 
 </script>
-<script src="./assets/cta.js?v=13" defer></script>
+<script src="./assets/cta.js?v=14" defer></script>
 <script src="../assets/precision.js?v=14" defer></script>
 <script src="../assets/fx.js?v=4" defer></script>
 <script>

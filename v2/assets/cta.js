@@ -100,7 +100,8 @@
   var TALLY = 'https://tally.so/r/GezMLZ' + (/proposal-in-/.test(location.pathname) ? '?source=inbound' : /proposal/.test(location.pathname) ? '?source=outbound' : '');
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
   document.body.classList.add('p-' + file);
-  var KAKAO = file === 'sns-products' ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';
+  var TEL = file === 'instagram' ? 'tel:01028784616' : 'tel:18009014';
+  var KAKAO = (file === 'sns-products' || file === 'instagram') ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';
   var COPY = {
     'index': ['어떤 채널부터 할지\n같이 정해요.', '업종과 예산만 적어 주세요.'],
     'press': ['업종에 맞는 매체부터\n먼저 추려요.', '업종과 예산만 적어 주세요.'],
@@ -147,7 +148,7 @@
   if (file === 'guide') return;   // 가이드는 자체 [작성 내용 복사] 바를 쓴다(카톡 채널 버튼 없음)
   var fab = document.createElement('div');
   fab.className = 'spfab off';
-  fab.innerHTML = agency ? a('tel:18009014', '전화 상담', 't') + a(KAKAO, '단가 비교 카톡', 'k') : a('tel:18009014', '전화 상담', 't') + a(KAKAO, '카톡 상담', 'k') + a(TALLY, /proposal/.test(location.pathname) ? '30초 신청' : '무료 샘플 받기', 'p');
+  fab.innerHTML = agency ? a(TEL, '전화 상담', 't') + a(KAKAO, '단가 비교 카톡', 'k') : a(TEL, '전화 상담', 't') + a(KAKAO, '카톡 상담', 'k') + a(TALLY, /proposal/.test(location.pathname) ? '30초 신청' : '무료 샘플 받기', 'p');
   document.body.appendChild(fab);
 
   // 견적함 바·모달처럼 바닥에 붙은 것이 있으면 비켜 준다.
@@ -209,8 +210,8 @@
     var gb = document.createElement('nav');
     gb.className = 'spquick';
     gb.setAttribute('aria-label', '빠른 문의');
-    var gk = gf === 'sns-products' ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';
-    gb.innerHTML = '<a class="t" href="tel:18009014">전화 상담</a><a class="k" href="' + gk + '" target="_blank" rel="noopener">카톡 상담</a>' +
+    var gk = (gf === 'sns-products' || gf === 'instagram') ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';
+    gb.innerHTML = '<a class="t" href="' + (gf === 'instagram' ? 'tel:01028784616' : 'tel:18009014') + '">전화 상담</a><a class="k" href="' + gk + '" target="_blank" rel="noopener">카톡 상담</a>' +
       '<a class="p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a>';
     document.body.appendChild(gb);
     document.body.classList.add('has-spquick');
