@@ -6,11 +6,18 @@
       "Read(~/.ssh/**)",
       "Bash(git reset --hard *)",
       "Bash(git clean *)",
-      "Bash(gh pr merge *)"
+      "Bash(gh pr merge *)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push --delete*)",
+      "Bash(git push --mirror*)"
     ],
-    "ask": [
-      "Bash(git push *)"
-    ],
-    "allow": []
+    "ask": [],
+    "allow": [
+      "Bash(git push origin main)",
+      "Bash(git push origin main:*)",
+      "Bash(git push)",
+      "Bash(python tools/live_check.py:*)"
+    ]
   }
 }
