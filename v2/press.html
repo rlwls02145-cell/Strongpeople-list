@@ -565,6 +565,16 @@ html body .compare-scroll{max-height:360px}
   html body .extras-row{grid-template-columns:1fr}
 }
 </style>
+<style id="dock-fix">
+/* 모바일 하단 도크: 빠른 문의 바(.spquick) 위에 견적 바를 쌓아 서로 가리지 않게 한다 */
+@media (max-width:768px){
+  body.has-spquick .qbar,body.has-spquick .cart-bar{bottom:calc(60px + env(safe-area-inset-bottom));z-index:74;padding-bottom:10px}
+  body.has-spquick .ig-sel{bottom:calc(68px + env(safe-area-inset-bottom))}
+  body.has-spquick .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
+  body.has-spquick:has(.qbar.on),body.has-spquick:has(.cart-bar.show){padding-bottom:calc(200px + env(safe-area-inset-bottom))}
+  body.has-spquick:has(.ig-sel.on){padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+}
+</style>
 </head>
 <body>
 
@@ -1388,7 +1398,7 @@ function quoteText(items, client) {
   });
   const header = client ? `[강한사람들 견적 문의 - ${client}]` : `[강한사람들 견적 문의]`;
   const free = items.reduce((a, it) => a + (it.src === 'press' ? (Number(it.qty) || 1) : 0), 0);
-  const freeLine = free ? `\n(블로그 ${free}건 무료 포함)` : '';
+  const freeLine = free ? `\n- [혜택] 블로그 1:1 무료 (${free}건 · 0원)` : '';
   const benefit = free ? `[언론 PR ${free}건 + 블로그 단순 배포 ${free}건 무료]\n` : '';
   return `${benefit}${header}\n${lines.join('\n')}${freeLine}\n합계: ${won(sum)} (VAT 별도 / 포함 ${won(vatInc)})`;
 }
@@ -1421,6 +1431,14 @@ function openQuoteModal() {
     tr.querySelector('.q-plus').onclick = () => changeQtyId(it.id, 1);
     rBody.appendChild(tr);
   });
+  const freeN = items.reduce((a, it) => a + (it.src === 'press' ? (Number(it.qty) || 1) : 0), 0);
+  if (freeN) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td class="r-name" style="font-weight:600"></td><td style="text-align:center"></td><td style="text-align:right;font-weight:700">0원</td>';
+    tr.children[0].textContent = '[혜택] 블로그 1:1 무료';
+    tr.children[1].textContent = freeN + '건';
+    rBody.appendChild(tr);
+  }
 
   document.getElementById('quoteText').textContent =
     quoteText(items, document.getElementById('clientInput').value.trim());

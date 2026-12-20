@@ -385,7 +385,8 @@
   .pick:hover{border-color:var(--accent);color:var(--accent)}
   .pick[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
   .pickbar{position:fixed;left:0;right:0;bottom:0;z-index:95;background:color-mix(in srgb,var(--paper) 96%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -14px 30px -26px rgba(12,26,43,.5)}
-  .pickbar[hidden]{display:none}
+  .pickbar[hidden],.sheet-foot .btn[hidden]{display:none!important}
+  .mc-deal b .nw{display:inline-block;white-space:nowrap}
   .pickbar-in{max-width:var(--wrap);margin:0 auto;padding:10px clamp(16px,4vw,32px) calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px}
   .pb-chips{display:flex;gap:5px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
   .pb-chips::-webkit-scrollbar{display:none}
@@ -903,7 +904,8 @@ html.tabbed .content>.sec#main-products.tab-on{padding-top:14px}
   .stickstack .weapons::-webkit-scrollbar{display:none}
   .stickstack .weapons>b{display:none}
   .stickstack .weapons a{flex:none;min-height:28px;padding:0 10px;font-size:11.5px}
-  .stickstack .chtab-in{padding:4px 10px 6px;gap:5px}
+  .stickstack .chtab-in{padding:4px 28px 6px 10px;gap:5px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+  .stickstack .weapons{padding-right:28px!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
   .stickstack .chtab-in a{min-height:30px;padding:0 10px;font-size:12px}
   .stickstack .chtab-in a b{display:none}
   .toast{right:10px;top:132px}
@@ -1284,7 +1286,7 @@ html body .mc-act .pick[aria-pressed="true"]{background:var(--accent);border-col
       <div id="sheetBody"></div>
     </div>
     <div class="sheet-foot">
-      <a class="btn btn-ghost" id="sheetNotion" href="#" target="_blank" rel="noopener">가이드 · 자료</a>
+      <a class="btn btn-ghost" id="sheetNotion" hidden target="_blank" rel="noopener">가이드 · 자료</a>
       <button class="btn btn-ghost" id="sheetPick" type="button">담기</button>
       <a class="btn btn-primary" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">이 상품 카톡 문의</a>
     </div>
@@ -1491,7 +1493,7 @@ const PRODUCTS = [
     tagline:'최저가 상품을 핫딜 게시판에 · 39,000원부터',
     lead:'스마트스토어·쿠팡·자사몰 상품을 카페와 커뮤니티 핫딜 게시판에 올립니다. 전 등급에 카페 핫딜 1건이 더 나갑니다.',
     meta:['최저가 노출 필수','전 등급 1+1','2시간 삭제 재진행'],
-    summary:'핫딜은 초기 반응이 전부라 소량 조회수 작업이 기본으로 들어갑니다. 원고는 내부에서 씁니다. 상품 링크를 주시면 최저가 여부와 침투 가능한 카페를 확인해 회신합니다.',
+    summary:'핫딜은 초기 반응이 전부라 소량 조회수 작업이 기본으로 들어갑니다. 원고는 내부에서 씁니다. 상품 링크를 주시면 최저가 여부와 진행 가능한 카페를 확인해 회신합니다.',
     priceNote:'VAT 별도. 카페 4등급(39,000~89,000원)과 커뮤니티 핫딜(50,000원~)은 단가가 따로입니다.',
     tables:[
       { title:'카페 핫딜 단가', head:['등급','카페','단가'],
@@ -1536,7 +1538,7 @@ const PRODUCTS = [
     guide:'양식은 이 순서로 적으세요. 상품 링크 · 메인 상품 · 최종가 · 희망 매체 · 희망 일시 · 해당 매체 게시 경험 여부.',
     refund:['로얄·골드·디럭스가 2시간 안에 삭제되면 하위 등급으로 A/S합니다. 이 조건 때문에 결제 후 환불은 어렵습니다.'],
     warnings:[
-      '맘이베베는 스마트스토어 상품 침투가 안 됩니다.',
+      '맘이베베는 스마트스토어 상품 링크 글이 올라가지 않습니다.',
       '커뮤니티는 동시 다업체 진행이 안 되고, 조회수는 상황에 따라 변동됩니다.',
       '커뮤니티 A/S는 24시간 게시 기준입니다(야간 발행 시 다음날 처리).',
       '핫딜이 아닌 일반 배포도 대부분 가능하지만, 커뮤니티별 기준이 다릅니다.'
@@ -1804,7 +1806,7 @@ const PRODUCTS = [
   {
     id:'blog_comment', cat:'blog', name:'블로그 댓글 크롤링', price:'2,500원~',
     tagline:'남의 블로그 댓글창에 브랜드 언급 · 2,500원',
-    lead:'이미 상위에 있는 남의 글에 댓글로 침투해 브랜드명을 노출합니다.',
+    lead:'이미 상위에 있는 글에 댓글을 달아 브랜드명이 보이게 합니다.',
     meta:['최소 100건','당일 작업','A/S 불가'],
     summary:'블로그 배포·상위노출 건에 얹어 쓰는 상품입니다. 댓글은 삭제되면 되돌릴 수 없습니다.',
     diff:[['대상','이미 상위에 있는 남의 글 댓글창에 브랜드명을 심을 때'],['방식','게시글 링크 + 댓글 내용 전달 → 당일 작업'],['기준','최소 100건 · 삭제되면 A/S 불가']],
@@ -1834,12 +1836,12 @@ const PRODUCTS = [
     warnings:[
       '댓글은 삭제·차단되면 복구나 재작업이 안 됩니다.'
     ],
-    notion:'./guide.html?item=cafe&client=1#copy'
+    notion:'./guide.html?item=blog&client=1#blog'
   },
   {
     id:'jisin', cat:'blog', name:'지식인 배포', price:'25,000원~',
     tagline:'고객이 검색한 질문에 답 · 25,000원부터',
-    lead:'지역·업종 키워드로 질문을 세팅하고 전문가 톤의 답변을 올립니다.',
+    lead:'지역·업종 키워드로 질문을 등록하고 전문가 톤의 답변을 올립니다.',
     meta:['건당 25,000원~','당일 완료','답변 1개'],
     summary:'광고 가능 계정을 100개 이상 운용해 여러 키워드를 동시에 진행합니다.',
     priceNote:'원고를 주시면 25,000원, 작성까지 맡기면 35,000원입니다.',
@@ -1865,7 +1867,7 @@ const PRODUCTS = [
       ['댓글 추가','+7,000~10,000원/건','대량 댓글은 계정 위험으로 제한']
     ],
     refs:[
-      ['지식인 상위노출 레퍼런스', L.refUp, '레퍼런스'],
+      ['블로그·지식인 레퍼런스', L.refUp, '레퍼런스'],
     ],
     guide:'',
     refund:[],
@@ -1879,9 +1881,9 @@ const PRODUCTS = [
   {
     id:'rank_cafe', cat:'rank', name:'카페 상위노출', price:'200,000원~',
     tagline:'키워드로 카페 글 1페이지 · 20만원부터',
-    lead:'키워드 난이도를 확인한 뒤 1페이지 노출을 보장하는 방식으로 진행합니다.',
-    meta:['1페이지 보장','24시간·25일','원고 +10,000원'],
-    summary:'지정하신 키워드로 카페 첫 페이지 노출을 보장하는 상품입니다. 건별 24시간과 월 25일 보장 중에서 고르면 됩니다.',
+    lead:'키워드 난이도를 확인한 뒤, 1페이지에 노출된 것을 확인하고 결제받는 방식으로 진행합니다.',
+    meta:['노출 확인 후 결제','24시간·25일','원고 +10,000원'],
+    summary:'지정하신 키워드로 카페 첫 페이지에 노출된 것을 확인한 뒤 결제합니다. 건별 24시간과 월 25일 유지 중에서 고르면 됩니다.',
     priceNote:'키워드별 단가가 다릅니다. 키워드를 한 번에 보내 주시면 견적도 한 번에 냅니다. 기본 견적은 20만원부터입니다.',
     tables:[
       { title:'보장 방식', head:['구분','보장'],
@@ -1916,7 +1918,7 @@ const PRODUCTS = [
   },
   {
     id:'rank_blog', cat:'rank', name:'블로그 상위노출', price:'200,000원~',
-    tagline:'검색 5위 이내 보장 · 20만원부터',
+    tagline:'검색 5위 이내 노출 확인 후 결제 · 20만원부터',
     lead:'지정 키워드에서 블로그 글을 네이버 검색 5위 이내로 올립니다.',
     meta:['5위 이내','24시간·25일','원고 +10,000원'],
     summary:'계정 100개 이상을 운용해 여러 키워드를 동시에 대응합니다. 1페이지 노출을 확인한 뒤 결제합니다.',
@@ -2127,10 +2129,8 @@ const PRODUCTS = [
       ['주말 발행','+10,000원/건','비영업일']
     ],
     refs:[
-      ['당근 가능지역', L.danggeunArea, '안내'],
-      ['당근 가능 지역', L.danggeunArea, '가이드'],
-      ['당근 레퍼런스', L.refDanggeunPosts, '레퍼런스'],
-      ['당근 가능 지역', L.refDanggeun, '지역 목록']
+      ['당근 가능 지역 · 가이드', L.danggeunArea, '가이드'],
+      ['당근 레퍼런스', L.refDanggeunPosts, '레퍼런스']
     ],
     guide:'질문형은 댓글로 브랜드를 추천하고, 후기형은 사용 후기 중심으로 씁니다. 대한민국이면 리스트에 없어도 모든 지역이 가능합니다.',
     refund:['원고 작성 후 취소 시 건당 3,000원을 빼고 환불합니다.','진행 시작 후에는 잔여 건의 50%만 환불됩니다.'],
@@ -2461,7 +2461,7 @@ const MAIN_CARDS = [
   {
     id:'cafe', gd:'gdCafe', no:'01', name:'네이버 카페 바이럴', ch:'맘카페 · 지역카페 · 업종카페 3,000개+',
     flag:'후기 한 건부터',
-    perk:'일반 카페 16,000원~(원고 포함) · 추가 카페 1건 무료 (13,000원 원고X 제외)',
+    perk:'디럭스 이상 카페 16,000원~(원고 포함) · 추가 카페 1건 무료 (13,000원 원고X 제외)',
     hook:'결제 직전에 네이버부터 쳐봅니다.\n댓글 세 개 보고 결정합니다.',
     start:'13,000', startUnit:'원~', startSub:'1건 · 스탠다드 · 원고 미포함',
     dealLabel:'50건부터 할인', deal:'50건 −10% · 100건 −15% · 200건+ −20%', dealSub:'전 등급 동일 · 최대 20%', dealNote:'1+1 무료 건과 중복 적용 불가 · 현금 할인 선택 시',
@@ -2579,7 +2579,7 @@ function mcHTML(c){
     + '<p class="mc-hook">' + esc(c.hook).replace(/\n/g,'<br>') + '</p>'
     + '<div class="mc-money">'
     +   '<div class="mc-start"><span>시작가</span><div class="mc-pr"><b>' + esc(c.start) + '<em>' + esc(c.startUnit) + '</em></b>' + (c.badge ? '<i class="mc-pb">' + esc(c.badge) + '</i>' : '') + '</div><small>' + esc(c.startSub) + '</small></div>'
-    +   '<div class="mc-deal"><span>' + esc(c.dealLabel) + '</span><b>' + esc(c.deal) + '</b><small>' + esc(c.dealSub) + '</small>' + (c.dealNote ? '<small class="mc-deal-note">' + esc(c.dealNote) + '</small>' : '') + '</div>'
+    +   '<div class="mc-deal"><span>' + esc(c.dealLabel) + '</span><b>' + esc(c.deal).split(' · ').map(function(x){return '<span class="nw">' + x + '</span>';}).join(' · ') + '</b><small>' + esc(c.dealSub) + '</small>' + (c.dealNote ? '<small class="mc-deal-note">' + esc(c.dealNote) + '</small>' : '') + '</div>'
     + '</div>'
     + (c.subs ? '<div class="mc-subs">' + c.subs.map(s =>
         '<button type="button" class="mc-sub" data-open="' + s.id + '"><b>' + esc(s.t) + '</b><i>' + esc(s.p) + '</i></button>').join('') + '</div>' : '')
@@ -2625,7 +2625,7 @@ function orowHTML(r){
 $('#extraList').innerHTML = EXTRA.map(orowHTML).join('');
 
 /* ─────────────────────────────── 관심 상품 담기 ─────────────────────────────── */
-const PQ_KEY = 'sp_shared_quote_v1';
+const PQ_KEY = 'sp_products_quote_v1';  // 상품 안내 전용 견적함(index·press·cafe 의 sp_shared_quote_v1 과 분리)
 let pickedId = null;
 function pqRead(){
   try { const a = JSON.parse(localStorage.getItem(PQ_KEY) || '[]'); return Array.isArray(a) ? a.filter(x => x && x.id) : []; }
@@ -2838,11 +2838,11 @@ const SHEET_CTX = {
   },
   rank_cafe:{
     top:[],
-    sub:'1페이지 노출 확인 후 결제 · 24시간 또는 25일 보장'
+    sub:'1페이지 노출 확인 후 결제 · 24시간 또는 25일 유지'
   },
   rank_blog:{
     top:[{t:'상위노출 레퍼런스', h:L.refUpPremium, main:true}],
-    sub:'검색 5위 이내 보장 · 노출 확인 후 결제'
+    sub:'검색 5위 이내 · 노출 확인 후 결제'
   },
   rank_place:{
     top:[],
@@ -3046,7 +3046,7 @@ function openSheet(id){
     dEl.hidden = true;
     dList.innerHTML = '';
   }
-  $('#sheetNotion').href = p.notion || '#';
+  if (p.notion) $('#sheetNotion').href = p.notion; else $('#sheetNotion').removeAttribute('href');
   $('#sheetNotion').hidden = !p.notion;
   buildSheet(p);
   unifyGuide(root, id);
@@ -3286,6 +3286,7 @@ onScroll();
       mcPick(key);onId=key;
     }
     [].forEach.call(document.querySelectorAll('.chtab-in a,.toc-link'),function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+onId);});
+    (function(){var on=document.querySelector('.chtab-in a.on'),box=on&&on.parentNode;if(box&&box.scrollWidth>box.clientWidth)box.scrollLeft=Math.max(0,on.offsetLeft-(box.clientWidth-on.offsetWidth)/2);})();
     if(jump){
       var bar=document.getElementById('chapbar');
       var tg=sec.id==='main-products'?sec:t;

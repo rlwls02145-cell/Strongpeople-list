@@ -634,6 +634,17 @@
 }
 </style>
 
+<style id="dock-fix">
+/* 모바일 하단 도크: 빠른 문의 바(.spquick) 위에 견적 바를 쌓아 서로 가리지 않게 한다 */
+@media (max-width:768px){
+  body.has-spquick .qbar,body.has-spquick .cart-bar{bottom:calc(60px + env(safe-area-inset-bottom));z-index:74;padding-bottom:10px}
+  body.has-spquick .ig-sel{bottom:calc(68px + env(safe-area-inset-bottom))}
+  body.has-spquick .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
+  body.has-spquick:has(.qbar.on),body.has-spquick:has(.cart-bar.show){padding-bottom:calc(200px + env(safe-area-inset-bottom))}
+  body.has-spquick:has(.ig-sel.on){padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+  body.has-spquick:has(.ig-sel.on) .sptop{bottom:calc(190px + env(safe-area-inset-bottom))!important}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#list">본문으로 바로가기</a>

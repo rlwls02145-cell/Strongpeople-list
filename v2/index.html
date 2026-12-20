@@ -560,6 +560,17 @@
 <link rel="stylesheet" href="./assets/nav.css?v=1">
 <script src="../assets/guidepick.js?v=2"></script>
 <script src="./assets/unify.js?v=2" defer></script>
+<style id="dock-fix">
+/* 모바일 하단 도크: 빠른 문의 바(.spquick) 위에 견적 바를 쌓아 서로 가리지 않게 한다 */
+@media (max-width:768px){
+  body.has-spquick .qbar,body.has-spquick .cart-bar{bottom:calc(60px + env(safe-area-inset-bottom));z-index:74;padding-bottom:10px}
+  body.has-spquick .ig-sel{bottom:calc(68px + env(safe-area-inset-bottom))}
+  html body.p-index .filters select,html body.p-index .sortsel,.sortsel,.mdrop{color:#0B0B0B;-webkit-text-fill-color:#0B0B0B;font-weight:700;font-size:12.5px;letter-spacing:-.02em}
+  body.has-spquick .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
+  body.has-spquick:has(.qbar.on),body.has-spquick:has(.cart-bar.show){padding-bottom:calc(200px + env(safe-area-inset-bottom))}
+  body.has-spquick:has(.ig-sel.on){padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#list">본문으로 바로가기</a>
@@ -874,7 +885,6 @@ const COMM_HOTDEAL_LINKS = {
   "딜바다": "https://www.dealbada.com/bbs/board.php?bo_table=deal_domestic&wr_id=560486&page=2",
   "루리웹": "https://m.ruliweb.com/",
   "루이클럽": "https://cafe.naver.com/gloseems1",
-  "리멤버": "https://career.rememberapp.co.kr/job/postings",
   "마이민트": "https://www.mimint.co.kr/bbs/view.asp?strBoardID=salecoupon&bbstype=12&subcode=0&bidx=33674",
   "맘스홈(쇼핑천국 맘이베베)": "https://cafe.naver.com/09mountain",
   "몰테일": "https://cafe.naver.com/malltail/7156753",
@@ -887,9 +897,8 @@ const COMM_HOTDEAL_LINKS = {
   "스마트바겐": "https://cafe.naver.com/smartbargain",
   "시티": "https://www.city.kr/",
   "아카라이브": "https://arca.live/",
-  "알지롱": "https://te31.com/rgr/view.php?id=freead&no=3162",
+  "알지롱": "https://te31.com/",
   "어미새": "https://eomisae.co.kr/",
-  "에이츠": "https://te31.com/rgr/view.php?id=freead&no=3162",
   "엠팍(MLB파크)": "https://mlbpark.donga.com/mp/",
   "옆집언니": "https://cafe.daum.net/Duckgu/D49N",
   "오늘의유머": "https://www.todayhumor.co.kr/",
@@ -1377,6 +1386,7 @@ function quoteText(items, client) {
     ? `주말·야간(18:00 이후) 발행: 적용 (+건당 ${won(NIGHT_FEE)} × 총 ${qty}건 = +${won(extra)})`
     : '주말·야간(18:00 이후) 발행: 미적용';
   const free = items.reduce((a, it) => a + (it.src === 'hot' && !/일반배포/.test(it.sub || '') ? qtyOf(it) : 0), 0);
+  if (free) lines.push(`- [혜택] 1+1 무료 추가 (${free}건 · 0원)`);
   const cntLine = free ? `■ 총 건수: ${qty}건 (1+1 무료 ${free}건 포함 총 ${qty + free}건)` : `■ 총 건수: ${qty}건`;
   const benefit = free ? [`[혜택 적용: ${free}건 신청 + 무료 ${free}건 = 총 ${free * 2}건]`] : [];
   return [...benefit, head, '■ 선택 채널', ...lines, `${cntLine} · 채널 합계 ${won(base)}`, `■ 옵션`, opt,
@@ -1416,6 +1426,14 @@ function paintModal() {
     tr.append(nm, qd, pd);
     body.appendChild(tr);
   });
+  const freeN = items.reduce((a, it) => a + (it.src === 'hot' && !/일반배포/.test(it.sub || '') ? qtyOf(it) : 0), 0);
+  if (freeN) {
+    const tr = document.createElement('tr'), nm = document.createElement('td'), nmB = document.createElement('b'), qd = document.createElement('td'), pd = document.createElement('td');
+    nmB.className = 'rnm'; nmB.textContent = '[혜택] 1+1 무료 추가'; nm.appendChild(nmB);
+    qd.textContent = freeN + '건'; pd.style.fontWeight = '700'; pd.textContent = '0원';
+    tr.append(nm, qd, pd);
+    body.appendChild(tr);
+  }
   document.getElementById('qtext').textContent = quoteText(items, document.getElementById('rclient').value.trim());
 }
 
