@@ -462,6 +462,13 @@ window.__recP = fetch('../assets/recommended.json', { cache: 'no-cache' }).then(
   .pc-table tbody tr.picked { background: var(--accent-soft); }
   .card.picked { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 
+
+  .gcards-open{margin:0 0 8px}
+  .gcards-open .go-h{margin:0 0 6px;font-size:13px;color:var(--ink)}
+  .gcards-open .go-h small{color:var(--ink-3);font-weight:600;font-size:11px}
+  /* 하단 견적 바 기본 접힘 */
+  .sel-bar.fold .sel-in>:not(.sel-top){display:none}
+  .sel-fold{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:8px;font:inherit;font-size:11.5px;font-weight:700;padding:4px 9px;cursor:pointer}
   /* 선택 카페 하단 액션 바 */
   .sel-bar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
@@ -730,15 +737,19 @@ window.__recP = fetch('../assets/recommended.json', { cache: 'no-cache' }).then(
     <div class="notice-body" id="noticeBody"></div>
   </div>
 
-  <details class="price-sheet" id="priceSheet">
-    <summary>💸 <span class="wide">카페바이럴 등급별 </span>단가표 보기<span class="wide"> (VAT 별도)</span></summary>
-    <div class="price-body">
+  <section class="gcards-open" aria-label="카페바이럴 등급별 단가표">
+    <p class="go-h"><b>카페바이럴 등급별 단가</b> <small>VAT 별도 · 최소 10건</small></p>
       <div class="gcards">
-        <div class="gcard"><h5>스탠다드</h5><p class="gc-d">원고 X · 댓1+대댓1</p><dl><div><dt>1건</dt><dd>13,000원</dd></div><div><dt>50건 · 10%↓</dt><dd>585,000원</dd></div><div><dt>100건 · 15%↓</dt><dd>1,105,000원</dd></div><div><dt>200건 · 20%↓</dt><dd>2,080,000원</dd></div></dl><p class="gc-d">1+1 미적용</p><div data-gsample="스탠다드"></div></div>
-        <div class="gcard"><h5>디럭스</h5><p class="gc-d">원고 O · 수정2회 · 댓1+대댓1</p><dl><div><dt>1건</dt><dd>16,000원</dd></div><div><dt>50건 · 10%↓</dt><dd>720,000원</dd></div><div><dt>100건 · 15%↓</dt><dd>1,360,000원</dd></div><div><dt>200건 · 20%↓</dt><dd>2,560,000원</dd></div></dl><p class="gc-d">1+1 추가 발행 포함</p><div data-gsample="디럭스"></div></div>
-        <div class="gcard"><h5>프리미엄</h5><p class="gc-d">원고 O · 수정2회 · 댓2+대댓2</p><dl><div><dt>1건</dt><dd>18,000원</dd></div><div><dt>50건 · 10%↓</dt><dd>810,000원</dd></div><div><dt>100건 · 15%↓</dt><dd>1,530,000원</dd></div><div><dt>200건 · 20%↓</dt><dd>2,880,000원</dd></div></dl><p class="gc-d">1+1 추가 발행 포함</p><div data-gsample="프리미엄"></div></div>
-        <div class="gcard"><h5>로얄</h5><p class="gc-d">원고 O · 수정2회 · 댓5+대댓5</p><dl><div><dt>1건</dt><dd>35,000원</dd></div><div><dt>50건 · 10%↓</dt><dd>1,575,000원</dd></div><div><dt>100건 · 15%↓</dt><dd>2,975,000원</dd></div><div><dt>200건 · 20%↓</dt><dd>5,600,000원</dd></div></dl><p class="gc-d">1+1 추가 발행 포함</p><div data-gsample="로얄"></div></div>
-      </div>
+      <div class="gcard"><h5>스탠다드</h5><p class="gc-d">원고 X · 댓1+대댓1</p><dl><div><dt>1건</dt><dd>13,000원</dd></div><div><dt>50건 · 10%↓</dt><dd>585,000원</dd></div><div><dt>100건 · 15%↓</dt><dd>1,105,000원</dd></div><div><dt>200건 · 20%↓</dt><dd>2,080,000원</dd></div></dl><p class="gc-d">1+1 미적용</p><div data-gsample="스탠다드"></div></div>
+      <div class="gcard"><h5>디럭스</h5><p class="gc-d">원고 O · 수정2회 · 댓1+대댓1</p><dl><div><dt>1건</dt><dd>16,000원</dd></div><div><dt>50건 · 10%↓</dt><dd>720,000원</dd></div><div><dt>100건 · 15%↓</dt><dd>1,360,000원</dd></div><div><dt>200건 · 20%↓</dt><dd>2,560,000원</dd></div></dl><p class="gc-d">1+1 추가 발행 포함</p><div data-gsample="디럭스"></div></div>
+      <div class="gcard"><h5>프리미엄</h5><p class="gc-d">원고 O · 수정2회 · 댓2+대댓2</p><dl><div><dt>1건</dt><dd>18,000원</dd></div><div><dt>50건 · 10%↓</dt><dd>810,000원</dd></div><div><dt>100건 · 15%↓</dt><dd>1,530,000원</dd></div><div><dt>200건 · 20%↓</dt><dd>2,880,000원</dd></div></dl><p class="gc-d">1+1 추가 발행 포함</p><div data-gsample="프리미엄"></div></div>
+      <div class="gcard"><h5>로얄</h5><p class="gc-d">원고 O · 수정2회 · 댓5+대댓5</p><dl><div><dt>1건</dt><dd>35,000원</dd></div><div><dt>50건 · 10%↓</dt><dd>1,575,000원</dd></div><div><dt>100건 · 15%↓</dt><dd>2,975,000원</dd></div><div><dt>200건 · 20%↓</dt><dd>5,600,000원</dd></div></dl><p class="gc-d">1+1 추가 발행 포함</p><div data-gsample="로얄"></div></div>
+    </div>
+  </section>
+
+  <details class="price-sheet" id="priceSheet">
+    <summary>💸 <span class="wide">카페바이럴 등급별 </span>추가 옵션 · 업종별 단가 · 진행 기준<span class="wide"> 보기</span></summary>
+    <div class="price-body">
       <p class="price-note">다량 현금 할인: 50건 10% · 100건 15% · 200건 이상 20%(최대 20%) / 1+1 추가 발행은 디럭스(16,000원) 이상 등급만 · 최소 진행 10건 · VAT 별도</p>
 
       <h4>고위험 업종 (병의원 · 코인 · 주식 · 금융 · 보험 · 법률 · 창업 · 부업)</h4>
@@ -902,11 +913,12 @@ window.__recP = fetch('../assets/recommended.json', { cache: 'no-cache' }).then(
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<div class="sel-bar" id="selBar" hidden>
+<div class="sel-bar fold" id="selBar" hidden>
   <div class="sel-in">
     <div class="sel-top">
       <b>문의할 카페 <span class="n" id="selCount">0</span>곳 선택</b>
       <span class="sel-amt" id="selAmt">₩0 <small>~ VAT 별도</small></span>
+      <button class="sel-fold" id="selFold" type="button" aria-expanded="false">견적 펼치기 ▴</button>
       <button class="btn-reset" id="selClear" type="button">선택 비우기</button>
     </div>
     <details class="sel-list" id="selListBox">
@@ -1995,6 +2007,10 @@ run();
 new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){
  if(n.nodeType!==1)return;if(n.matches&&n.matches('a[href]'))f(n);if(n.querySelectorAll)run(n);});});}).observe(document.documentElement,{childList:true,subtree:true});
 })();
+</script>
+<script>
+(function(){var b=document.getElementById('selBar'),f=document.getElementById('selFold');if(!b||!f)return;
+f.addEventListener('click',function(){var c=b.classList.toggle('fold');f.setAttribute('aria-expanded',String(!c));f.textContent=c?'견적 펼치기 ▴':'접기 ▾';});})();
 </script>
 </body>
 </html>

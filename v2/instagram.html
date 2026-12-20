@@ -800,7 +800,7 @@ function paint() {
   document.getElementById('rows').innerHTML = a.length ? a.map(r =>
     (ST.sort === 'cat' && r.k !== lastK ? (lastK = r.k, '<div class="ig-grp">' + esc(CATN[r.k] || '기타') + ' <b>' + a.filter(x => x.k === r.k).length + '곳</b></div>') : '') + '<div class="ig-row' + (SEL.has(r.a) ? ' sel' : '') + '"><input class="ig-ck" type="checkbox" data-a="' + esc(r.a) + '" aria-label="' + esc(r.n) + ' 선택"' + (SEL.has(r.a) ? ' checked' : '') + '><span class="ig-f">' + fmtF(r.f) + '</span>'
     + '<span class="ig-n"><b>' + esc(r.n) + '</b><span class="ig-tag">' + esc(r.c) + '</span>' + (r.pk ? '<span class="ig-pw">패키지 가능</span>' : '') + '</span>'
-    + '<span class="ig-p">' + priceH(r) + (ST.sort === 'eff' && r.p > 0 ? '<br><span class="ig-eff">1만 원당 ' + (r.f / r.p * 10000).toFixed(1) + '만 명</span>' : '') + '</span>'
+    + '<span class="ig-p">' + priceH(r) + (ST.sort === 'eff' && r.p > 0 ? '<br><span class="ig-eff">1만 원당 약 ' + Math.round(r.f / r.p * 10000).toLocaleString('ko-KR') + '명</span>' : '') + '</span>'
     + '<a class="ig-go" href="' + esc(r.u) + '" target="_blank" rel="noopener">인스타 보기 ↗</a></div>').join('')
     : '<p class="ig-empty">조건에 맞는 채널이 없습니다. 검색어와 카테고리를 넓히면 나옵니다.</p>';
   if (typeof selBar === 'function') selBar();

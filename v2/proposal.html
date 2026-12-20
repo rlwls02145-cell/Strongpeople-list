@@ -605,6 +605,23 @@
 <link rel="stylesheet" href="../assets/unify.css?v=7">
 <script src="./assets/unify.js?v=1" defer></script>
 <script src="./assets/power-threads.js?v=1" defer></script>
+<style id="hero-weapon-card">
+/* 히어로 우측 4대 무기 요약 카드(type 1·5) · 주 CTA 1개만 청록 채움 */
+.wcard{display:none}
+article.type[data-type="1"] .wcard,article.type[data-type="5"] .wcard{display:block;margin-top:18px;max-width:420px;padding:14px 16px;border:1px solid rgba(143,203,210,.45);border-radius:14px;background:rgba(255,255,255,.06)}
+.wcard>b{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;color:#8FCBD2;margin-bottom:8px}
+.wcard ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.wcard li a{display:flex;justify-content:space-between;gap:10px;color:#fff;font-size:14px;font-weight:600;line-height:1.5}
+.wcard li em{font-style:normal;font-weight:800;color:#8FCBD2;white-space:nowrap}
+@media (min-width:1100px){
+  article.type[data-type="1"] .hero-in,article.type[data-type="5"] .hero-in{position:relative}
+  article.type[data-type="1"] .hero-in>h1,article.type[data-type="1"] .hero-in>.hero-lede,article.type[data-type="5"] .hero-in>h1,article.type[data-type="5"] .hero-in>.hero-lede{max-width:calc(100% - 460px)}
+  article.type[data-type="1"] .wcard,article.type[data-type="5"] .wcard{position:absolute;right:clamp(18px,3.4vw,28px);top:6px;width:420px;margin-top:0}
+}
+html body article.type .hero .hero-act a.hero-cta.hero-cta.hero-cta.hero-cta{background:#8FCBD2!important;border-color:#8FCBD2!important;color:#0B0B0B!important}
+html body article.type .hero .hero-act a.hero-cta.hero-cta.hero-cta.hero-cta:hover{background:#A9DAE0!important;border-color:#A9DAE0!important}
+article.type[data-type="2"] .hero-alt{width:auto;min-height:auto;padding:0 2px;border:0;border-radius:0;text-decoration:underline;text-underline-offset:3px;color:rgba(255,255,255,.85);font-weight:600}
+</style>
 </head>
 <body data-type="1">
 <a class="skip" href="#main">본문으로 바로가기</a>
@@ -631,6 +648,7 @@
       <p class="hero-lede">인스타에서 보고, 네이버에서 검색하고, 후기를 본 뒤 결제합니다.
 한 군데만 비어도 광고비만 나갑니다.
 발견부터 결제 직전까지 한 팀이 이어 맡습니다.</p>
+      <aside class="wcard" aria-label="4대 무기 요약"><b>4대 무기 · 무료 결합</b><ul><li><a href="#t1-flow">카페 디럭스 이상 <em>1+1</em></a></li><li><a href="#t1-flow">핫딜 전 등급 <em>1+1</em></a></li><li><a href="#t1-flow">블로그 → 스레드 <em>1:1 무료</em></a></li><li><a href="#t1-flow">언론 PR → 블로그 <em>1:1 무료</em></a></li></ul></aside>
       <ol class="x12-cyc" aria-label="풀사이클 순서">
         <li><b>1 · 발견</b>인스타 221만</li>
         <li><b>2 · 확산</b>인플루언서 · 스레드</li>
@@ -640,7 +658,7 @@
       <div class="nums">
         <div class="num"><b>1+1</b><span>카페·핫딜 무료 추가 발행</span></div>
         <div class="num"><b>1:1</b><span>블로그·스레드·언론 PR 무료 결합</span></div>
-        <div class="num"><b><span>3,000</span><small>개+</small></b><span>자체 네이버 카페</span></div>
+        <div class="num"><b><span>3,000</span><small>개+</small></b><span>진행 가능 네이버 카페</span></div>
         <div class="num"><b>24<small>시간</small></b><span>댓글·쪽지 직접 응대</span></div>
       </div>
       <div class="hero-act">
@@ -681,7 +699,7 @@
         <article class="card">
           <span class="no">01</span>
           <h3>촬영부터 확산까지<br>한 팀이 돌립니다</h3>
-          <p>자사 스튜디오에서 촬영·제작하고, 직영 인스타와 자체 카페에 올립니다. 외주는 쓰지 않습니다.</p>
+          <p>자사 스튜디오에서 촬영·제작하고, 직영 인스타와 진행 가능 카페에 올립니다. 외주는 쓰지 않습니다.</p>
           <details class="mini-tg"><summary><span class="mn-ar" aria-hidden="true">▶</span>자세히</summary>
             <div class="mini-b"><p>기획사·촬영사·실행사를 따로 쓰면 수정 일정 조율에 시간이 더 듭니다.</p></div>
           </details>
@@ -1044,9 +1062,9 @@
 그때 후기가 비어 있으면 그대로 나갑니다.
 핫딜 뒤에 후기가 있어야 결제까지 갑니다.</p>
       <div class="nums">
-        <div class="num"><b><span data-count>169</span><small>곳</small></b><span>핫딜·커뮤니티 채널 (카페 49 · 커뮤니티 120)</span></div>
-        <div class="num"><b><span>3,000</span><small>개+</small></b><span>후기를 올릴 자체 네이버 카페</span></div>
-        <div class="num"><b><span data-count>221</span><small>만</small></b><span>직영 인스타 8개 페이지 팔로워</span></div>
+        <div class="num"><b><span>169</span><small>곳</small></b><span>핫딜·커뮤니티 채널 (카페 49 · 커뮤니티 120)</span></div>
+        <div class="num"><b><span>3,000</span><small>개+</small></b><span>후기를 올릴 진행 가능 네이버 카페</span></div>
+        <div class="num"><b><span>221</span><small>만</small></b><span>직영 인스타 8개 페이지 팔로워</span></div>
         <div class="num"><b>1+1</b><span>카페·핫딜 기본 추가 발행</span></div>
       </div>
       <div class="hm" aria-label="핫딜 후 네이버 검색 예시"><div class="hm-search"><i>N</i>브랜드명 후기<span>링크 클릭 → 결제 전 검색</span></div><div><b>핫딜 글</b> 유입 → <b>카페 후기</b> 노출 → 결제</div></div>
@@ -1382,7 +1400,7 @@
       <p class="hero-lede">그래서 후기는 만들지 않고, 병원 이름을 붙인 안내글만 올립니다.
 병원 위치·진료 안내·건강정보를 동네 카페·스레드·당근·병원 PR로 전합니다.</p>
       <div class="nums">
-        <div class="num"><b><span>3,000</span><small>개+</small></b><span>자체 네이버 카페</span></div>
+        <div class="num"><b><span>3,000</span><small>개+</small></b><span>진행 가능 네이버 카페</span></div>
         <div class="num"><b><span>100</span><small>곳</small></b><span>동시 진행 상한</span></div>
         <div class="num"><b>50~500<small>만 원</small></b><span>병의원 패키지 구성</span></div>
         <div class="num"><b>0<small>건</small></b><span>효과 보장 · 전후 사진</span></div>
@@ -1425,7 +1443,7 @@
         <article class="card">
           <span class="no">01</span>
           <h3>촬영부터 카페 게시까지<br>한 곳에서</h3>
-          <p>자사 스튜디오에서 촬영·제작합니다. 자체 네이버 카페 3,000개+도 내부에서 바로 돌립니다.</p>
+          <p>자사 스튜디오에서 촬영·제작합니다. 진행 가능 네이버 카페 3,000개+도 내부에서 바로 돌립니다.</p>
           <details class="mini-tg"><summary><span class="mn-ar" aria-hidden="true">▶</span>자세히</summary>
             <div class="mini-b"><p>촬영 업체와 실행사를 따로 쓰면 수정 일정 조율에 시간이 더 듭니다.</p></div>
           </details>
@@ -1990,9 +2008,10 @@
       <span class="tbadge">SNS 확산 · 직영 221만</span><br><p class="eyebrow"><i></i>그느드컴퍼니 × (주)강한사람들 · 인스타·메타 광고 집행 브랜드용</p>
       <h1 class="h1-t5">인스타에서 본 브랜드를 <br><em>사람들은 네이버에서</em><br><em>다시 찾아봅니다.</em></h1>
       <p class="hero-lede">직영 인스타 8개 페이지에 먼저 올리고, 네이버 검색에는 후기를 맞춰 둡니다.</p>
+      <aside class="wcard" aria-label="4대 무기 요약"><b>4대 무기 · 무료 결합</b><ul><li><a href="#t1-flow">카페 디럭스 이상 <em>1+1</em></a></li><li><a href="#t1-flow">핫딜 전 등급 <em>1+1</em></a></li><li><a href="#t1-flow">블로그 → 스레드 <em>1:1 무료</em></a></li><li><a href="#t1-flow">언론 PR → 블로그 <em>1:1 무료</em></a></li></ul></aside>
       <div class="nums">
-        <div class="num"><b><span data-count>221</span><small>만</small></b><span>직영 인스타 8개 페이지 팔로워</span></div>
-        <div class="num"><b><span data-count>8</span><small>개</small></b><span>직영 파워페이지</span></div>
+        <div class="num"><b><span>221</span><small>만</small></b><span>직영 인스타 8개 페이지 팔로워</span></div>
+        <div class="num"><b><span>8</span><small>개</small></b><span>직영 파워페이지</span></div>
         <div class="num"><b>1<small>팀</small></b><span>기획 → 확산 → 입소문 → 네이버 검색</span></div>
         <div class="num"><b><span>20</span><small>%</small></b><span>다중 게재 최대 할인</span></div>
       </div>
@@ -2009,7 +2028,7 @@
     <div class="proof-in">
       <div>
         <p class="proof-k">실측 · 직영 지면 뷰티 카드뉴스 1건</p>
-        <p class="proof-b"><b data-count>13.2만</b> 조회 · <b>4천</b> 공유</p>
+        <p class="proof-b"><b>13.2만</b> 조회 · <b>4천</b> 공유</p>
         <p class="proof-n">좋아요 1천보다 공유가 네 배 많았습니다. 게시물마다 편차가 커서 4.9천에 그친 글도 아래 캡처 모음에 둡니다.</p>
       </div>
       <button type="button" class="gal-i proof-img" data-src="../assets/img/insights/insight-02.png" data-cap="조회 13.2만 · 공유 4천 · 저장 679"><img src="../assets/img/insights/insight-02.png" alt="인스타 게시물 인사이트 캡처 — 조회 13.2만"><span>캡처 원본 · 누르면 크게 보기</span></button>

@@ -965,6 +965,7 @@
         <i>패키지 구성 보기 →</i>
       </a>
     </div>
+    <div style="max-width:var(--wrap,1320px);margin:0 auto;padding:0 clamp(18px,4vw,32px) clamp(18px,2.6vw,30px);box-sizing:border-box"><div data-power-threads data-calc style="min-width:0"></div></div>
   </section>
 
   <div class="shell">
@@ -1199,7 +1200,7 @@
         <div>
           <p class="kicker"><b>Contact</b> <i></i></p>
           <h2>업종에 맞는 페이지부터<br>고릅니다.</h2>
-          <p>업종과 브랜드만 보내세요.<br>기획안 1건은 무료입니다.</p>
+          <p>업종과 브랜드를 보내면<br>기획안 1건이 무료입니다.</p>
         </div>
         <div class="cta-actions">
           <a class="btn btn-primary" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a>
@@ -1554,7 +1555,7 @@ const PRODUCTS = [
 
   /* ═══ 04 운영 · 확산 ═══ */
   {
-    id:'ops', cat:'run', name:'인스타그램 운영 대행', price:'65만원~/월',
+    id:'manage', cat:'run', name:'인스타그램 운영 대행', price:'65만원~/월',
     tagline:'STANDARD 65만 · DELUXE 95만 · PREMIUM 125만',
     lead:'계정은 직접 굴리다 멈추기 쉽습니다. 기획부터 성과 리포트까지 매달 맡습니다.',
     meta:['월 정액','초기 세팅 포함','월간 성과 리포트'],
@@ -1809,7 +1810,7 @@ const XSELL = [
 const exSteps = (arr, cls) => `<div class="exb-steps${cls ? ' ' + cls : ''}">${arr.map(x => `<div class="exb-step"><em>${esc(x[0])}</em><b>${esc(x[1])}</b><p>${esc(x[2]).replace(/\n/g, '<br>')}</p></div>`).join('')}</div>`;
 const exShots = ids => `<div class="exb-shots">${ids.map(n => `<a href="${insSrc(n)}" target="_blank" rel="noopener"><img src="${insSrc(n)}" alt="인스타 게시물 인사이트 캡처 — ${esc(insCap(n))}" loading="lazy"><span>${esc(insCap(n))}</span></a>`).join('')}</div>`;
 const EXTRA = {
-  thread: () => (window.PowerThreads ? window.PowerThreads.calcHtml() + window.PowerThreads.html() : ''),
+  thread: () => (window.PowerThreads ? window.PowerThreads.html() : ''),
   content: () => {
     const G = [
       ['스탠다드','간편형 · 제품 단독 촬영',[['카드뉴스 예시','https://www.instagram.com/p/DTSSmg4lbe_/'],['릴스 예시','https://www.instagram.com/reel/DcSpRFqjlJ8/']]],
@@ -1920,7 +1921,7 @@ const GOALS = [
     price:'월 65만원부터',
     notice:'콘텐츠 운영과 관리 범위 기준으로 계약합니다.',
     recs:[
-      ['ops','인스타그램 운영 대행','65만원~/월','초기 세팅 + 월 업로드 + 리포트'],
+      ['manage','인스타그램 운영 대행','65만원~/월','초기 세팅 + 월 업로드 + 리포트'],
       ['follower','팔로워 작업','1만원~','글로벌 상위 등급 · 한국인'],
       ['rank','인스타그램 상위노출','문의','키워드별 단가 확인']
     ]

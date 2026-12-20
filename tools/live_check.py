@@ -30,6 +30,12 @@ PAGES = ["index", "cafe", "press", "products", "sns-products", "references", "re
 DATA_FILES = ["cafe_data.json", "press_data.json", "references_data.json", "data.json", "assets/recommended.json",
               "assets/mock.js", "assets/mock.css", "assets/csvdl.js", "assets/precision.css", "assets/precision.js", "assets/mobile.css", "assets/system.css", "assets/fx.js", "assets/fx.css", "assets/cta.js",
               "assets/og.png", "favicon.ico"]
+# v2 주요 경로(2026-12-20): 페이지는 ?client=1 로, 자산·데이터는 그대로 200·0바이트 아님 검사
+V2_PAGES = ["index", "products", "sns-products", "cafe", "press", "instagram", "references", "guide", "proposal",
+            "proposal-1", "proposal-2", "proposal-3", "proposal-4", "proposal-5",
+            "proposal-in-1", "proposal-in-2", "proposal-in-3", "proposal-in-4"]
+V2_FILES = ["v2/data.json", "v2/assets/cta.js", "v2/assets/mock.js", "v2/assets/nav.css", "v2/assets/nav.js",
+            "v2/assets/unify.js", "v2/assets/power-threads.js", "followers.json"]
 # 페이지에 이 문자열이 있어야 '새 버전이 반영됐다'고 본다
 MARKERS = {
     "proposal.html": ['class="mk"', "3,000"],
@@ -77,6 +83,7 @@ def check_yellow(base):
 def check_http(base, samples):
     fails = []
     targets = [f"{p}.html?client=1" for p in PAGES] + DATA_FILES
+    targets += [f"v2/{p}.html?client=1" for p in V2_PAGES] + V2_FILES
     for t in targets:
         for _ in range(samples):
             try:
