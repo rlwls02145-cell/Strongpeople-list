@@ -44,7 +44,7 @@
     for (var i = 0; i < n.length; i++) if (!n[i].firstChild) n[i].innerHTML = n[i].hasAttribute('data-calc') ? calcHtml() : html();
   };
 
-  /* ── 스레드 견적 계산기: 기본 N건 + 무료 1+1 N건 = 총 2N건 (체감 건당 ○○원) ── */
+  /* ── 스레드 견적 계산기: 기본 N건 + 무료 1+1 N건 = 총 2N건 ── */
   var T = [
     ['t1a', '1단계 · 일반 단순 배포 (원고 직접 제공)', 20000, 0, 1],
     ['t1b', '1단계 · 일반 단순 배포 (원고 작성 포함)', 23000, 0, 1],
@@ -56,19 +56,19 @@
   function calc(id, qty) {
     var t = null, i; for (i = 0; i < T.length; i++) if (T[i][0] === id) t = T[i];
     var n = Math.max(0, Math.min(9999, Math.floor(Number(qty)) || 0));
-    if (!t || !n) return { ok: false, msg: '건수를 입력하면 총 발행 건수와 체감 단가가 표시됩니다.' };
+    if (!t || !n) return { ok: false, msg: '건수를 입력하면 총 발행 건수가 표시됩니다.' };
     if (t[5] && n < t[5]) return { ok: false, msg: '최소 ' + t[5] + '건부터 진행합니다.' };
     var rate = t[4] ? (n >= 100 ? 20 : n >= 50 ? 15 : n >= 30 ? 10 : 0) : 0;
     var total = Math.round(n * t[2] * (100 - rate) / 100);
-    var free = t[3] ? n : 0, all = n + free, per = Math.round(total / all);
+    var free = t[3] ? n : 0, all = n + free;
     var txt = free
-      ? '기본 ' + nf(n) + '건 + 무료 1+1 ' + nf(free) + '건 = 총 ' + nf(all) + '건 (체감 건당 ' + nf(per) + '원)'
-      : '기본 ' + nf(n) + '건 = 총 ' + nf(all) + '건 (건당 ' + nf(per) + '원)';
+      ? '기본 ' + nf(n) + '건 + 무료 1+1 ' + nf(free) + '건 = 총 ' + nf(all) + '건'
+      : '기본 ' + nf(n) + '건 = 총 ' + nf(all) + '건';
     return { ok: true, txt: txt, total: total, rate: rate, free: free };
   }
   function calcHtml() {
     ensureCss();
-    return '<div class="pwt pwt-calc" data-pwt-calc><p class="pwt-h">스레드 견적 계산기 · 총 발행 건수 + 체감 단가</p>'
+    return '<div class="pwt pwt-calc" data-pwt-calc><p class="pwt-h">스레드 견적 계산기 · 총 발행 건수</p>'
       + '<div class="pwt-f"><select aria-label="스레드 단계">' + T.map(function (t) { return '<option value="' + t[0] + '">' + t[1] + ' · ' + nf(t[2]) + '원</option>'; }).join('') + '</select>'
       + '<label>건수 <input type="number" inputmode="numeric" min="1" max="9999" value="10" aria-label="건수"></label></div>'
       + '<p class="pwt-o" aria-live="polite">' + outHtml(calc('t1a', 10)) + '</p></div>';

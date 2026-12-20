@@ -1,16 +1,18 @@
-/* v2 상단 메뉴: 상품 | 채널 리스트 | 사례·가이드 3그룹을 배경·라벨·여백으로 구분 */
-html body .spnav .spg{display:inline-flex!important;align-items:center;gap:2px;flex:none;padding:3px 4px 3px 8px;border-radius:10px;background:var(--paper-2,#F2EFE9)!important;border:1px solid var(--line,#E0DCD4)}
-html body .spnav .spg[data-g="list"]{background:#EAF2F3!important;border-color:#C7DDE0}
-html body .spnav .spg[data-g="case"]{background:#F6F1E4!important;border-color:#E6DBBD}
-html body .spnav .spg::before{content:attr(data-label);flex:none;font-size:10.5px;font-weight:800;letter-spacing:-.01em;color:#6B665C;margin-right:4px;white-space:nowrap}
-html body .spnav .spg[data-g="list"]::before{color:#1E6C78}
-html body .spnav .spg[data-g="case"]::before{color:#8A6D1F}
-html body .spnav .spg+.spg,html body .spnav .spg+.kakao{margin-left:10px!important}
-html body .spnav .spg a{background:transparent;color:#2A2823}
-html body .spnav .spg a:hover{background:rgba(255,255,255,.75)!important}
-html body .spnav .spg a.on{background:#0B0B0B!important;color:#fff!important;box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.25);font-weight:800!important}
-@media (max-width:1100px){
-  html body .spnav .spg{padding:2px 3px 2px 6px}
-  html body .spnav .spg+.spg,html body .spnav .spg+.kakao{margin-left:6px!important}
-  html body .spnav .spg::before{font-size:10px;margin-right:2px}
+/* v2 상단 메뉴: [상품 ▾] [채널 리스트 ▾] [진행 사례] [작성 가이드] [카톡 상담] */
+html body .spnav .spd{position:relative;flex:none;display:inline-block}
+html body .spnav .spd-b{font:inherit;font-weight:700;font-size:inherit;cursor:pointer;border:1px solid var(--line,#E0DCD4);background:var(--paper-2,#F2EFE9);color:#2A2823;border-radius:10px;padding:8px 12px;white-space:nowrap}
+html body .spnav .spd[data-g="list"] .spd-b{background:#EAF2F3;border-color:#C7DDE0;color:#1E6C78}
+html body .spnav .spd.has-on .spd-b{background:#0B0B0B;color:#fff;border-color:#0B0B0B}
+html body .spnav .spd-b i{font-style:normal;font-size:.8em}
+html body .spnav .spd-m{display:none;position:absolute;left:0;top:100%;min-width:150px;padding:6px;margin-top:4px;background:#fff;border:1px solid var(--line,#E0DCD4);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:60}
+html body .spnav .spd:hover .spd-m,html body .spnav .spd.open .spd-m,html body .spnav .spd:focus-within .spd-m{display:block}
+html body .spnav .spd-m a{display:block!important;white-space:nowrap;padding:9px 12px!important;border-radius:8px;color:#2A2823;background:transparent}
+html body .spnav .spd-m a:hover{background:var(--paper-2,#F2EFE9)!important}
+html body .spnav .spd-m a.on{background:#0B0B0B!important;color:#fff!important;font-weight:800}
+html body .spnav{overflow:visible!important}
+@media (max-width:1100px){html body .spnav .spd-b{padding:6px 9px}html body .spnav .spd-m{position:fixed;left:8px;right:8px;top:auto;margin-top:6px}}
+@media (max-width:700px){
+  html body .spnav{flex-wrap:wrap!important;justify-content:center!important;gap:3px!important;overflow:visible!important;max-width:100%!important}
+  html body .spnav>a,html body .spnav .spd-b{height:30px!important;min-height:30px!important;padding:0 8px!important;font-size:12px!important;margin:0!important;white-space:nowrap}
+  html body .spnav .spd-b{display:inline-flex;align-items:center}
 }

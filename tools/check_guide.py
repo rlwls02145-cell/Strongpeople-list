@@ -252,15 +252,16 @@ def check_static_counts():
     rj = json.loads(rd("references_data.json"))
     tot = {k: sum(len(g["rows"]) for g in v) for k, v in rj.items()}
     want = {"stCafe": tot["cafe"], "cCafe": tot["cafe"], "shown": tot["cafe"], "stHot": tot["hotdeal"], "cHot": tot["hotdeal"],
+    # 2026-12-20: 루트(v1 라이브) references.html 은 수정 금지라 건수 대조는 v2 로 한다(루트는 별도 승인 후 갱신).
             "stThread": tot["thread"], "cThread": tot["thread"]}
-    for i, ln in enumerate(rd("references.html").splitlines(), 1):
+    for i, ln in enumerate(rd("v2/references.html").splitlines(), 1):
         for k, v in want.items():
             m = re.search(r'id="%s">(\d+)<' % k, ln)
             if m and int(m.group(1)) != v:
-                out.append(f"[건수] references.html:{i} #{k}={m.group(1)} ≠ references_data.json {v}")
+                out.append(f"[건수] v2/references.html:{i} #{k}={m.group(1)} ≠ references_data.json {v}")
         m = re.search(r'<span id="listSub">[^<]*?(\d+)건</span>', ln)
         if m and int(m.group(1)) != tot["cafe"]:
-            out.append(f"[건수] references.html:{i} #listSub={m.group(1)} ≠ 카페 {tot['cafe']}")
+            out.append(f"[건수] v2/references.html:{i} #listSub={m.group(1)} ≠ 카페 {tot['cafe']}")
     return out
 
 

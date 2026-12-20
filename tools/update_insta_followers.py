@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""인스타 164곳 팔로워 갱신 (AI 토큰·크레딧 0, 파이썬 표준 라이브러리만).
+"""인스타 채널 팔로워 갱신 (AI 토큰·크레딧 0, 파이썬 표준 라이브러리만).
 
 v2/instagram.html 은 페이지를 열 때 ../followers.json 을 받아 화면 값을 덮어쓴다.
 그래서 followers.json 만 최신이면 화면은 따라온다. 이 파일은 그 갱신 진입점이다.
 
-방법 1 (자동, 기본): 인스타 공식 Graph API — tools/update_followers.py 를 그대로 호출.
-  .github/workflows/sync-sheets.yml 이 매일 12:00 KST 에 이미 돌린다. Secrets IG_ACCESS_TOKEN·IG_USER_ID 필요.
-  토큰이 없거나 막히면(호출 한도·토큰 만료) 기존 숫자를 그대로 두고 정상 종료한다(안전 스킵).
-  프로필 화면 긁기는 쓰지 않는다(CLAUDE.md 규칙: 공식 API 만).
-  로컬 실행:  set IG_ACCESS_TOKEN=... & set IG_USER_ID=... & python tools/update_insta_followers.py
+방법 1 (자동, 기본): 각 채널 인스타 공개 프로필 URL에서 팔로워 수를 직접 읽어 반영(2026-12-20 대표 지시) — tools/update_followers.py 를 그대로 호출.
+  .github/workflows/sync-sheets.yml 이 매일 12:00 KST 에 돌린다. 토큰·Secrets 불필요.
+  읽기에 연속 3회 실패하면(차단·로그인 벽) 멈추고 기존 숫자를 그대로 둔다. 요청 간 딜레이 4초(IG_DELAY).
+  로컬 실행:  python tools/update_insta_followers.py
 
 방법 2 (수동 보정): 직원이 확인한 값을 CSV(계정,팔로워)로 받아 반영.
   python tools/update_insta_followers.py --csv 확인값.csv
   계정이 followers.json 에 없거나 값이 절반 미만·두 배 초과면 건너뛴다.
 
---check : 아무것도 쓰지 않고 164곳 계정 일치·오래된(14일 초과) 계정 수만 보고한다.
+--check : 아무것도 쓰지 않고 채널 계정 일치·오래된(14일 초과) 계정 수만 보고한다.
 """
 import csv
 import json

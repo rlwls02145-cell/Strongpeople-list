@@ -7,7 +7,7 @@
   if (nv && nv.scrollWidth > nv.clientWidth) nv.scrollLeft = Math.max(0, on.offsetLeft - (nv.clientWidth - on.offsetWidth) / 2);
   var cafes, media, spots;
   function fix(s) {
-    if (cafes) s = s.replace(/3,[01]\d\d(?=\s*곳)/g, cafes);
+    // 카페 수는 2026-12-20 대표 지시로 '3,000개+' 고정(데이터 건수로 덮어쓰지 않는다)
     if (media) s = s.replace(/\b1\d\d(?=개 (?:제휴 )?매체)/g, media);
     if (spots) s = s.replace(/\b2\d\d(?=개? ?지면)/g, spots);
     return s;

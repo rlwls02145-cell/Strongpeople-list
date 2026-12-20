@@ -488,6 +488,8 @@
   .script-hint { font-size: 11px; color: var(--ink-3); }
   @media (max-width: 719px) { .script-hint { display: none; } }
 
+  .b11-line { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; background: var(--accent, #1E6C78); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: -.02em; line-height: 1.4; word-break: keep-all; }
+  .b11-line b { flex: none; padding: 3px 9px; border-radius: 6px; background: #fff; color: var(--accent, #1E6C78); font-family: var(--mono, monospace); font-size: 13px; font-weight: 800; }
 </style>
 <style>
   /* ── 모바일 페이지 전환 바 + 회사 푸터 (6종 공통) ── */
@@ -568,22 +570,13 @@ html body .compare-scroll{max-height:360px}
 <header class="spbar">
   <div class="spbar-in">
     <nav class="spnav" aria-label="페이지 이동">
-      <div class="spg" data-g="prod" data-label="상품" role="group" aria-label="상품">
-        <a href="./products.html?client=1">전체 상품</a>
-        <a href="./sns-products.html?client=1">SNS 상품</a>
-      </div>
-      <div class="spg" data-g="list" data-label="채널 리스트" role="group" aria-label="채널 리스트">
-        <a href="./cafe.html?client=1">카페 리스트</a>
-        <a href="./index.html?client=1">핫딜 리스트</a>
-        <a href="./instagram.html?client=1">인스타 리스트</a>
-        <a href="./press.html?client=1" class="on" aria-current="page">언론사 리스트</a>
-      </div>
-      <div class="spg" data-g="case" data-label="사례·가이드" role="group" aria-label="사례·가이드">
-        <a href="./references.html?client=1">진행 사례</a>
-        <a href="./guide.html?client=1">작성 가이드</a>
-      </div>
+      <div class="spd" data-g="prod"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">상품 <i>▾</i></button><div class="spd-m"><a href="./products.html?client=1">전체 상품</a><a href="./sns-products.html?client=1">SNS 상품</a></div></div>
+      <div class="spd has-on" data-g="list"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">채널 리스트 <i>▾</i></button><div class="spd-m"><a href="./cafe.html?client=1">카페 리스트</a><a href="./index.html?client=1">핫딜 리스트</a><a href="./instagram.html?client=1">인스타 리스트</a><a href="./press.html?client=1" class="on" aria-current="page">언론사 리스트</a></div></div>
+      <a href="./references.html?client=1">진행 사례</a>
+      <a href="./guide.html?client=1">작성 가이드</a>
       <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
     </nav>
+    <script src="./assets/nav.js" defer></script>
   </div>
 </header>
 
@@ -598,6 +591,8 @@ html body .compare-scroll{max-height:360px}
       <button class="client-link internal" id="clientLink" type="button">고객용 링크</button>
     </div>
   </div>
+
+  <div class="b11-line"><b>1:1</b><span>언론 PR 1건당 블로그 배포 1건 무료.</span></div>
 
   <div class="notice-box" id="noticeBox">
     <button class="notice-btn" id="noticeToggle" type="button">
@@ -1391,7 +1386,9 @@ function quoteText(items, client) {
     return `- [${SQ_LABEL[it.src] || ''}] ${plainName(it.name)} × ${qty}회 (${won(it.price * qty)})`;
   });
   const header = client ? `[강한사람들 견적 문의 - ${client}]` : `[강한사람들 견적 문의]`;
-  return `${header}\n${lines.join('\n')}\n합계: ${won(sum)} (VAT 별도 / 포함 ${won(vatInc)})`;
+  const free = items.reduce((a, it) => a + (it.src === 'press' ? (Number(it.qty) || 1) : 0), 0);
+  const freeLine = free ? `\n(블로그 ${free}건 무료 포함)` : '';
+  return `${header}\n${lines.join('\n')}${freeLine}\n합계: ${won(sum)} (VAT 별도 / 포함 ${won(vatInc)})`;
 }
 
 function openQuoteModal() {

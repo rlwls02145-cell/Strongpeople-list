@@ -13,7 +13,9 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, "proposal.html")
+# --v2: v2/proposal.html 을 원본으로 v2/proposal-in-1~4.html 을 만든다(루트 라이브 파일은 건드리지 않는다).
+OUT = os.path.join(ROOT, "v2") if "--v2" in sys.argv else ROOT
+SRC = os.path.join(OUT, "proposal.html")
 SITE = "https://rlwls02145-cell.github.io/Strongpeople-list/"
 
 TALLY = "https://tally.so/r/GezMLZ?source=inbound"
@@ -35,6 +37,11 @@ def swap(html, old, new, count=1):
     if n != count:
         fail("원문 %d회(기대 %d회): %s" % (n, count, old[:60]))
     return html.replace(old, new)
+
+
+def swap_opt(html, old, new):
+    """v2 원본에서 문구가 이미 바뀌어 없으면 건너뛴다(있으면 1회 치환)."""
+    return html.replace(old, new) if html.count(old) == 1 else html
 
 
 def read(path):
@@ -141,9 +148,9 @@ def general_parts(src):
     p["t1-flow"] = swap(p["t1-flow"], "발향 안 돼서 환불할 뻔했는데", "발향 안 돼서 버릴 뻔했는데")
     w = p["t1-weapon"]
     w = swap(w, "자사 스튜디오에서 촬영·제작하고, 직영 인스타와 자체 카페에 올립니다. 외주는 쓰지 않습니다.", "자사 스튜디오에서 촬영·제작하고, 직영 인스타와 침투 가능한 네이버 카페 3,000곳 이상에 올립니다.")
-    p["t1-weapon"] = swap(w, "인스타 221만 · 카페 3,081곳", "인스타 221만 · 침투 가능한 네이버 카페 3,000곳 이상")
+    p["t1-weapon"] = swap(w, "인스타 221만 · " + ("카페 3,000개+" if "--v2" in sys.argv else "카페 3,081곳"), "인스타 221만 · 침투 가능한 네이버 카페 3,000곳 이상")
     p["t1-flow"] = swap(p["t1-flow"], "이후 순차 발행하고, 24시간 A/S까지 봅니다.", "이후 순차 발행합니다.")
-    p["t1-pkg"] = swap(p["t1-pkg"], "고정업체 모집 기간엔 특가를 적용합니다.", "패키지로 묶으면 단가가 내려갑니다.")
+    p["t1-pkg"] = swap_opt(p["t1-pkg"], "고정업체 모집 기간엔 특가를 적용합니다.", "패키지로 묶으면 단가가 내려갑니다.")
     return {k: no_ad_mark(v) for k, v in p.items()}
 
 
@@ -163,7 +170,7 @@ def in1(src):
             + why("in-new", "그 사이에<br>세 가지가 늘었습니다.", [
                 ("인스타 221만, 직영 8개 지면", '카페에 올리기 전에 <span class="fx-hl">먼저 눈에 띄게 만듭니다.</span> 일상의 모든것 64.6만부터 먹을까 9.2만까지 직접 운영합니다.'),
                 ("스레드 후킹 글", "첫 줄에서 손을 멈추게 하고 브랜드명은 마지막 타래에 꺼냅니다. 1건 20,000원부터, 최소 10건입니다."),
-                ("2단계 시차 전환형", "일상 질문 글로 댓글을 먼저 모으고 7~14일 뒤 추천 글로 고칩니다. 고친 글에는 광고 표시를 넣습니다. 10건 25만 원부터입니다.")], False)
+                ("2단계 시차 전환형", "일상 질문 글로 댓글을 먼저 모으고 7~14일 뒤 추천 글로 고칩니다. 10건 25만 원부터입니다.")], False)
             + mock("광고 본 사람이 검색창에 브랜드를 치면, 이렇게 보이는 것을 목표로 합니다.")
             + p["t1-weapon"] + p["t1-flow"] + p["t1-expand"] + p["t1-pkg"] + p["t1-insta"]
             + route("in-go", "Restart", "다시 시작하는 데 링크 하나면 됩니다.", [
@@ -208,17 +215,17 @@ def in3(src):
 def agency_parts(src):
     a = article(src, 4)
     p = {k: section(a, k) for k in ["t4-std", "t4-flow", "t4-expand", "t4-insta", "t4-terms", "t4-go"]}
-    p["t4-std"] = swap(p["t4-std"], "24시간 안에 삭제된 건은 1회 무상으로 다시 돌립니다.", "24시간 안에 삭제된 건은 1회 무상으로 다시 올립니다.")
+    p["t4-std"] = swap_opt(p["t4-std"], "24시간 안에 삭제된 건은 1회 무상으로 다시 돌립니다.", "24시간 안에 삭제된 건은 1회 무상으로 다시 올립니다.")
     p["t4-flow"] = swap(p["t4-flow"], "송출 후에는 환불이 되지 않습니다.", "송출 후에는 취소할 수 없습니다.")
     p["t4-flow"] = swap(p["t4-flow"], ' data-tab="insta">인스타</button>', ' data-tab="insta">인스타·스레드</button>')
     p["t4-expand"] = swap(p["t4-expand"], "클라이언트 항의가 오기 전에<br>올리는 방식부터 나눠 둡니다.", "클라이언트 글은<br>올리는 방식부터 나눠 둡니다.")
     p["t4-std"] = swap(p["t4-std"], "책임 소재를 따지기 전에 재발행합니다.", "1회 다시 올립니다.")
-    p["t4-flow"] = swap(p["t4-flow"], "+18,000원 · +50,000원", "+18,000원~ · +50,000원~")
+    p["t4-flow"] = swap_opt(p["t4-flow"], "+18,000원 · +50,000원", "+18,000원~ · +50,000원~")
     p["t4-go"] = swap(p["t4-go"], "단가부터 비교하세요. ", "")
     t = swap(p["t4-terms"], "대량 별도 조건 · 발행 링크 납품 · 선결제", "대량 별도 조건 · 발행 링크 납품 · 세금계산서")
     t = swap(t, "세금계산서 발행 · 선결제 기준", "세금계산서 발행")
     p["t4-terms"] = swap(t, "테스트 물량은 소량으로 먼저 돌려 보고 판단할 수 있습니다.", "카페·스레드는 최소 10건부터입니다.")
-    p["t4-flow"] = swap(p["t4-flow"], "VIP는 건당 +18,000원, VVIP는 +50,000원입니다.", "VIP는 건당 +18,000원부터, VVIP는 +50,000원부터입니다.")
+    p["t4-flow"] = swap_opt(p["t4-flow"], "VIP는 건당 +18,000원, VVIP는 +50,000원입니다.", "VIP는 건당 +18,000원부터, VVIP는 +50,000원부터입니다.")
     return {k: no_ad_mark(v) for k, v in p.items()}
 
 
@@ -351,7 +358,7 @@ def main():
     src = read(SRC)
     out = [build(src, n, f(src)) for n, f in enumerate([in1, in2, in3, in4], 1)]
     for name, html in out:
-        path = os.path.join(ROOT, name)
+        path = os.path.join(OUT, name)
         if "--check" in sys.argv:
             if not os.path.exists(path) or read(path) != html:
                 fail("%s 가 최신이 아닙니다. python tools/build_inbound.py 실행" % name)

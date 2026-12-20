@@ -29,11 +29,8 @@ jobs:
         env:
           PRESS_SHEET_ID: ${{ secrets.PRESS_SHEET_ID }}
         run: python tools/sync_press.py
-      - name: 인스타 팔로워 반영 (공식 API, 실패하면 기존 숫자 유지)
+      - name: 인스타 팔로워 반영 (각 채널 공개 프로필에서 직접 읽기, 실패하면 기존 숫자 유지)
         continue-on-error: true
-        env:
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: python tools/update_followers.py
       - name: 바뀐 것만 커밋
         env:

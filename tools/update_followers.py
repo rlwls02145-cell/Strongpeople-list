@@ -1,41 +1,48 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""followers.json 의 인스타 팔로워 수를 1,000명 단위로 갱신한다.
+"""followers.json 의 인스타 팔로워 수를 1,000명 단위로 갱신한다 (2026-12-20 대표 지시).
 
-인스타그램 공식 Graph API(business_discovery)만 쓴다. 프로필 화면은 긁지 않는다.
-필요한 값(저장소 Secrets): IG_ACCESS_TOKEN, IG_USER_ID (우리 인스타 비즈니스 계정)
-- 값이 없거나, 조회에 실패하거나, 비즈니스·크리에이터 계정이 아니면 기존 숫자를 그대로 둔다.
-- 어떤 경우에도 실패 코드로 끝내지 않는다.
-- 호출 한도에 걸리면 멈추고, 다음 실행 때 확인한 지 오래된 계정부터 이어서 본다.
+각 채널의 인스타 공개 프로필 주소(https://www.instagram.com/<계정>/)를 비로그인으로 열어
+페이지 메타(og:description)에 적힌 팔로워 수를 직접 읽는다. 토큰·Secrets 는 쓰지 않는다.
+- 로그인 벽·차단·형식 변경으로 읽지 못하면 그 채널은 기존 숫자를 유지한다.
+- 연속 3회 못 읽으면(차단으로 보고) 즉시 멈추고 다음 실행 때 확인한 지 오래된 계정부터 이어간다.
+- 요청 사이 딜레이를 두고, 어떤 경우에도 실패 코드로 끝내지 않는다.
+- 절반 미만·두 배 초과로 튀는 값은 잘못 읽은 것으로 보고 버린다(apply).
 """
-import json, os, re, time, urllib.error, urllib.parse, urllib.request
+import json, os, re, time, urllib.error, urllib.request
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 PATH = os.path.join(ROOT, 'followers.json')
-VERSION = os.environ.get('IG_API_VERSION') or 'v23.0'
-STOP_CODES = {4, 17, 32, 190, 613}   # 호출 한도 · 토큰 만료
+DELAY = float(os.environ.get('IG_DELAY') or 4)   # 요청 간 딜레이(초)
+MAX_MISS = 3                                     # 연속 실패 상한
+UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) '
+      'Chrome/124.0 Safari/537.36')
+UNIT = {'k': 1e3, 'K': 1e3, 'm': 1e6, 'M': 1e6, '천': 1e3, '만': 1e4, '억': 1e8}
 
 
 class Stop(Exception):
     pass
 
 
-def fetch(username, user_id, token):
-    fields = 'business_discovery.username(%s){followers_count}' % username
-    url = 'https://graph.facebook.com/%s/%s?%s' % (VERSION, user_id, urllib.parse.urlencode({'fields': fields}))
-    req = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + token})
+def parse_count(html):
+    """메타 설명에서 팔로워 수를 정수로. 못 찾으면 None."""
+    for pat in (r'([\d.,]+)\s*([KkMm천만억])?\s*(?:명)?\s*Followers', r'팔로워\s*([\d.,]+)\s*([KkMm천만억])?'):
+        m = re.search(pat, html)
+        if m:
+            try:
+                return int(float(m.group(1).replace(',', '')) * UNIT.get(m.group(2) or '', 1))
+            except ValueError:
+                return None
+    return None
+
+
+def fetch(username):
+    req = urllib.request.Request('https://www.instagram.com/%s/' % username,
+                                 headers={'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9'})
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
-            return json.load(r)['business_discovery']['followers_count']
-    except urllib.error.HTTPError as e:
-        try:
-            code = json.load(e).get('error', {}).get('code')
-        except ValueError:
-            code = None
-        if code in STOP_CODES or e.code == 429:
-            raise Stop('API 코드 %s' % code)
-        return None
-    except (OSError, ValueError, KeyError):
+            return parse_count(r.read(400000).decode('utf-8', 'ignore'))
+    except (OSError, ValueError):
         return None
 
 
@@ -51,28 +58,28 @@ def apply(entry, count):
 
 
 def main(get=fetch):
-    token, user_id = os.environ.get('IG_ACCESS_TOKEN'), os.environ.get('IG_USER_ID')
-    if not token or not user_id:
-        print('IG_ACCESS_TOKEN / IG_USER_ID 가 없어 팔로워 갱신을 건너뜁니다.')
-        return
     with open(PATH, encoding='utf-8') as f:
         data = json.load(f)
     today = time.strftime('%Y-%m-%d')
-    ok = changed = failed = 0
+    ok = changed = failed = miss = 0
     try:
         for name, entry in sorted(data['accounts'].items(), key=lambda kv: kv[1].get('checked') or ''):
             if not re.fullmatch(r'[A-Za-z0-9._]+', name):
                 continue
-            count = get(name, user_id, token)
-            entry['checked'] = today
+            count = get(name)
             if count is None:
                 failed += 1
-                continue
-            ok += 1
-            changed += apply(entry, count)
-            time.sleep(1)
+                miss += 1
+                if miss >= MAX_MISS:
+                    raise Stop('연속 %d회 읽기 실패(차단·로그인 벽 의심)' % MAX_MISS)
+            else:
+                miss = 0
+                ok += 1
+                entry['checked'] = today
+                changed += apply(entry, count)
+            time.sleep(DELAY)
     except Stop as e:
-        print('중단:', e, '— 남은 계정은 다음 실행 때 확인합니다.')
+        print('중단:', e, '— 남은 계정은 기존 숫자를 유지하고 다음 실행 때 확인합니다.')
     if ok:
         data['updated'] = today
     with open(PATH, 'w', encoding='utf-8', newline='\n') as f:

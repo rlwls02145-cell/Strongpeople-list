@@ -448,9 +448,8 @@ window.__recP = fetch('../assets/recommended.json', { cache: 'no-cache' }).then(
   table.price-tbl td.num, table.price-tbl th.num { text-align: right; font-family: 'Wanted Sans Variable', monospace; font-variant-numeric: tabular-nums; }
   table.price-tbl tbody tr:last-child td { border-bottom: none; }
   .price-note { margin: 6px 0 0; font-size: 11px; color: var(--ink-3); }
-  .b11-line { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft, #E8F3F4); border: 1px solid var(--accent, #1E6C78); font-size: 14px; line-height: 1.5; color: var(--ink); }
-  .b11-line b { font-weight: 800; color: var(--accent-ink, #1E6C78); }
-  .b11-line span { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+  .b11-line { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; background: var(--accent, #1E6C78); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: -.02em; line-height: 1.4; word-break: keep-all; }
+  .b11-line b { flex: none; padding: 3px 9px; border-radius: 6px; background: #fff; color: var(--accent, #1E6C78); font-family: var(--mono); font-size: 13px; font-weight: 800; }
   .price-list { margin: 0; padding-left: 16px; font-size: 11.5px; color: var(--ink-2); line-height: 1.6; }
 
   /* 체크박스 */
@@ -699,22 +698,13 @@ window.__recP = fetch('../assets/recommended.json', { cache: 'no-cache' }).then(
 <header class="spbar">
   <div class="spbar-in">
     <nav class="spnav" aria-label="페이지 이동">
-      <div class="spg" data-g="prod" data-label="상품" role="group" aria-label="상품">
-        <a href="./products.html?client=1">전체 상품</a>
-        <a href="./sns-products.html?client=1">SNS 상품</a>
-      </div>
-      <div class="spg" data-g="list" data-label="채널 리스트" role="group" aria-label="채널 리스트">
-        <a href="./cafe.html?client=1" class="on" aria-current="page">카페 리스트</a>
-        <a href="./index.html?client=1">핫딜 리스트</a>
-        <a href="./instagram.html?client=1">인스타 리스트</a>
-        <a href="./press.html?client=1">언론사 리스트</a>
-      </div>
-      <div class="spg" data-g="case" data-label="사례·가이드" role="group" aria-label="사례·가이드">
-        <a href="./references.html?client=1">진행 사례</a>
-        <a href="./guide.html?client=1">작성 가이드</a>
-      </div>
+      <div class="spd" data-g="prod"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">상품 <i>▾</i></button><div class="spd-m"><a href="./products.html?client=1">전체 상품</a><a href="./sns-products.html?client=1">SNS 상품</a></div></div>
+      <div class="spd has-on" data-g="list"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">채널 리스트 <i>▾</i></button><div class="spd-m"><a href="./cafe.html?client=1" class="on" aria-current="page">카페 리스트</a><a href="./index.html?client=1">핫딜 리스트</a><a href="./instagram.html?client=1">인스타 리스트</a><a href="./press.html?client=1">언론사 리스트</a></div></div>
+      <a href="./references.html?client=1">진행 사례</a>
+      <a href="./guide.html?client=1">작성 가이드</a>
       <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
     </nav>
+    <script src="./assets/nav.js" defer></script>
   </div>
 </header>
 
@@ -728,6 +718,8 @@ window.__recP = fetch('../assets/recommended.json', { cache: 'no-cache' }).then(
       <button class="client-link internal" id="clientLink" type="button">고객용 링크</button>
     </div>
   </div>
+
+  <div class="b11-line"><b>1+1</b><span>디럭스 이상 무료 추가. 1건 신청하면 1건이 더 올라갑니다.</span></div>
 
   <div class="toptools">
   <div class="notice-box" id="noticeBox">
@@ -747,7 +739,6 @@ window.__recP = fetch('../assets/recommended.json', { cache: 'no-cache' }).then(
         <div class="gcard"><h5>프리미엄</h5><p class="gc-d">원고 O · 수정2회 · 댓2+대댓2</p><dl><div><dt>1건</dt><dd>18,000원</dd></div><div><dt>50건 · 10%↓</dt><dd>810,000원</dd></div><div><dt>100건 · 15%↓</dt><dd>1,530,000원</dd></div><div><dt>200건 · 20%↓</dt><dd>2,880,000원</dd></div></dl><p class="gc-d">1+1 추가 발행 포함</p><div data-gsample="프리미엄"></div></div>
         <div class="gcard"><h5>로얄</h5><p class="gc-d">원고 O · 수정2회 · 댓5+대댓5</p><dl><div><dt>1건</dt><dd>35,000원</dd></div><div><dt>50건 · 10%↓</dt><dd>1,575,000원</dd></div><div><dt>100건 · 15%↓</dt><dd>2,975,000원</dd></div><div><dt>200건 · 20%↓</dt><dd>5,600,000원</dd></div></dl><p class="gc-d">1+1 추가 발행 포함</p><div data-gsample="로얄"></div></div>
       </div>
-      <p class="b11-line"><b>디럭스 이상 1+1 적용 시 체감 건당 8,000원~</b> <span>(200건 시 6,400원)</span></p>
       <p class="price-note">다량 현금 할인: 50건 10% · 100건 15% · 200건 이상 20%(최대 20%) / 1+1 추가 발행은 디럭스(16,000원) 이상 등급만 · 최소 진행 10건 · VAT 별도</p>
 
       <h4>고위험 업종 (병의원 · 코인 · 주식 · 금융 · 보험 · 법률 · 창업 · 부업)</h4>
@@ -1704,11 +1695,10 @@ function syncQInputs() {
     el.value = SEL.q[g] ? String(SEL.q[g]) : '';
   });
 }
-/* 기본 N건 + 무료 1+1 N건 = 총 2N건 (체감 건당 ○○원) */
+/* 기본 N건 + 무료 1+1 N건 = 총 2N건 */
 function realText(q) {
   const tot = q.N + q.plus;
-  const per = tot ? Math.round(q.total / tot) : 0;
-  return `기본 ${nf(q.N)}건 + 무료 1+1 ${nf(q.plus)}건 = 총 ${nf(tot)}건 (체감 건당 ${nf(per)}원)`;
+  return `기본 ${nf(q.N)}건 + 무료 1+1 ${nf(q.plus)}건 = 총 ${nf(tot)}건`;
 }
 function updateTotals() {
   const q = calcQuote();
