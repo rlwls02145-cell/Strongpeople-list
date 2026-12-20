@@ -2,14 +2,16 @@
 # -*- coding: utf-8 -*-
 """followers.json 의 인스타 팔로워 수를 1,000명 단위로 갱신한다 (2026-12-20 대표 지시).
 
-각 채널의 인스타 공개 프로필 주소(https://www.instagram.com/<계정>/)를 비로그인으로 열어
-페이지 메타(og:description)에 적힌 팔로워 수를 직접 읽는다. 토큰·Secrets 는 쓰지 않는다.
+로그인·세션 없이 비로그인 Playwright(크롬)로 각 채널의 공개 프로필
+(https://www.instagram.com/<계정>/)을 열어 페이지 메타(og:description)에 적힌 팔로워 수를 직접 읽는다.
+토큰·Secrets·쿠키는 쓰지 않는다.
 - 로그인 벽·차단·형식 변경으로 읽지 못하면 그 채널은 기존 숫자를 유지한다.
 - 연속 3회 못 읽으면(차단으로 보고) 즉시 멈추고 다음 실행 때 확인한 지 오래된 계정부터 이어간다.
 - 요청 사이 딜레이를 두고, 어떤 경우에도 실패 코드로 끝내지 않는다.
 - 절반 미만·두 배 초과로 튀는 값은 잘못 읽은 것으로 보고 버린다(apply).
+- 옵션: --dry (파일을 쓰지 않고 읽은 값만 출력) · --limit N (앞에서 N개만) · 환경변수 IG_DELAY(초)
 """
-import json, os, re, time, urllib.error, urllib.request
+import json, os, re, sys, time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 PATH = os.path.join(ROOT, 'followers.json')
@@ -36,14 +38,42 @@ def parse_count(html):
     return None
 
 
-def fetch(username):
-    req = urllib.request.Request('https://www.instagram.com/%s/' % username,
-                                 headers={'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9'})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return parse_count(r.read(400000).decode('utf-8', 'ignore'))
-    except (OSError, ValueError):
-        return None
+class Browser:
+    """비로그인 Playwright 크롬 한 개를 열어 두고 계정마다 새 탭으로 읽는다."""
+
+    def __init__(self):
+        from playwright.sync_api import sync_playwright
+        self._pw = sync_playwright().start()
+        self._br = self._pw.chromium.launch(headless=True)
+        self._ctx = self._br.new_context(user_agent=UA, locale='en-US', viewport={'width': 1280, 'height': 900})
+
+    def __call__(self, username):
+        page = self._ctx.new_page()
+        try:
+            page.goto('https://www.instagram.com/%s/' % username, wait_until='domcontentloaded', timeout=30000)
+            if '/accounts/login' in page.url:
+                return None
+            try:
+                page.wait_for_selector('meta[property="og:description"]', state='attached', timeout=8000)
+            except Exception:
+                pass
+            meta = page.get_attribute('meta[property="og:description"]', 'content', timeout=2000)
+            return parse_count(meta or '')
+        except Exception:
+            return None
+        finally:
+            page.close()
+
+    def close(self):
+        for o in (self._ctx, self._br):
+            try:
+                o.close()
+            except Exception:
+                pass
+        try:
+            self._pw.stop()
+        except Exception:
+            pass
 
 
 def apply(entry, count):
@@ -57,16 +87,23 @@ def apply(entry, count):
     return True
 
 
-def main(get=fetch):
+def main(get=None, dry=False, limit=0):
     with open(PATH, encoding='utf-8') as f:
         data = json.load(f)
     today = time.strftime('%Y-%m-%d')
     ok = changed = failed = miss = 0
+    own = get is None
+    if own:
+        get = Browser()
+    order = [kv for kv in sorted(data['accounts'].items(), key=lambda kv: kv[1].get('checked') or '')
+             if re.fullmatch(r'[A-Za-z0-9._]+', kv[0])]
+    if limit:
+        order = order[:limit]
     try:
-        for name, entry in sorted(data['accounts'].items(), key=lambda kv: kv[1].get('checked') or ''):
-            if not re.fullmatch(r'[A-Za-z0-9._]+', name):
-                continue
+        for name, entry in order:
             count = get(name)
+            if dry:
+                print(name, count)
             if count is None:
                 failed += 1
                 miss += 1
@@ -80,6 +117,12 @@ def main(get=fetch):
             time.sleep(DELAY)
     except Stop as e:
         print('중단:', e, '— 남은 계정은 기존 숫자를 유지하고 다음 실행 때 확인합니다.')
+    finally:
+        if own:
+            get.close()
+    if dry:
+        print('dry-run: 조회 성공 %d · 실패 %d (파일 미변경)' % (ok, failed))
+        return
     if ok:
         data['updated'] = today
     with open(PATH, 'w', encoding='utf-8', newline='\n') as f:
@@ -89,6 +132,7 @@ def main(get=fetch):
 
 if __name__ == '__main__':
     try:
-        main()
+        lim = int(sys.argv[sys.argv.index('--limit') + 1]) if '--limit' in sys.argv else 0
+        main(dry='--dry' in sys.argv, limit=lim)
     except Exception as e:  # 팔로워 갱신 때문에 워크플로가 실패하면 안 된다
-        print('팔로워 갱신 생략:', type(e).__name__)
+        print('팔로워 갱신 생략:', type(e).__name__, e)

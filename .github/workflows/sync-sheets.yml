@@ -29,8 +29,20 @@ jobs:
         env:
           PRESS_SHEET_ID: ${{ secrets.PRESS_SHEET_ID }}
         run: python tools/sync_press.py
-      - name: 인스타 팔로워 반영 (각 채널 공개 프로필에서 직접 읽기, 실패하면 기존 숫자 유지)
+      - name: 팔로워 갱신 대상 확인 (매주 월요일 KST 또는 수동 실행일 때만)
+        id: igweek
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(TZ=Asia/Seoul date +%u)" = "1" ]; then echo "run=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Playwright 설치 (팔로워 갱신용 비로그인 크롬)
+        if: steps.igweek.outputs.run == '1'
         continue-on-error: true
+        run: pip install playwright && playwright install --with-deps chromium
+      - name: 인스타 팔로워 반영 (비로그인 Playwright로 공개 프로필 직접 읽기, 실패하면 기존 숫자 유지)
+        if: steps.igweek.outputs.run == '1'
+        continue-on-error: true
+        timeout-minutes: 45
+        env:
+          IG_DELAY: '4'
         run: python tools/update_followers.py
       - name: 바뀐 것만 커밋
         env:

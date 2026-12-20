@@ -1777,6 +1777,7 @@ function cafeQuoteText() {
   const d = D.data;
   const q = calcQuote();
   const L = [];
+  if (q.plus) { L.push(`[혜택 적용: 디럭스 이상 ${nf(q.plus)}건 신청 + 무료 ${nf(q.plus)}건 = 총 ${nf(q.plus * 2)}건]`); }
   L.push('[강한사람들 카페 바이럴 견적]');
   L.push('');
   L.push(q.cafes.length ? `■ 선택 카페 ${q.cafes.length}곳 (총 ${nf(q.N)}건)` : `■ 선택 카페 없음 (카페 미지정 · 총 ${nf(q.N)}건)`);

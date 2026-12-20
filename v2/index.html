@@ -1378,7 +1378,8 @@ function quoteText(items, client) {
     : '주말·야간(18:00 이후) 발행: 미적용';
   const free = items.reduce((a, it) => a + (it.src === 'hot' && !/일반배포/.test(it.sub || '') ? qtyOf(it) : 0), 0);
   const cntLine = free ? `■ 총 건수: ${qty}건 (1+1 무료 ${free}건 포함 총 ${qty + free}건)` : `■ 총 건수: ${qty}건`;
-  return [head, '■ 선택 채널', ...lines, `${cntLine} · 채널 합계 ${won(base)}`, `■ 옵션`, opt,
+  const benefit = free ? [`[혜택 적용: ${free}건 신청 + 무료 ${free}건 = 총 ${free * 2}건]`] : [];
+  return [...benefit, head, '■ 선택 채널', ...lines, `${cntLine} · 채널 합계 ${won(base)}`, `■ 옵션`, opt,
     `■ 예상 합계: ${won(sum)} (VAT 별도 / VAT 포함 ${won(vat)})`].join('\n');
 }
 

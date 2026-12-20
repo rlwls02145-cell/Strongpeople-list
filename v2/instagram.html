@@ -749,7 +749,8 @@ const fmtF = n => !(n > 0) ? '<small>신규·별도 문의</small>' : n >= 10000
 const won = n => Number(n).toLocaleString('ko-KR');
 const priceH = r => r.p > 0 ? won(r.p) + '<small>원</small>' : '<small>별도 문의</small>';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ST = { q: '', k: -1, sort: 'cat', bud: 0, pw: new URLSearchParams(location.search).get('tier') === 'power' };
+const CAT0 = (() => { const v = new URLSearchParams(location.search).get('cat'); return v !== null && /^[0-7]$/.test(v) ? +v : -1; })();
+const ST = { q: '', k: CAT0, sort: 'cat', bud: 0, pw: new URLSearchParams(location.search).get('tier') === 'power' };
 const SEL = new Set();
 const KAKAO = 'https://pf.kakao.com/_xezeMn';
 let ROWS = DATA.rows;
