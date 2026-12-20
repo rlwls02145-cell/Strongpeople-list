@@ -78,6 +78,31 @@
   .ncell{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;row-gap:2px}
   .rb{display:inline-block;flex:none;white-space:nowrap;font-size:10.5px;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--rec-ink);background:var(--rec-chip);border-radius:999px;padding:3px 7px}
 
+  /* 원클릭 추천 세트 */
+  .setbar{margin:10px 0 0;border:1px solid var(--line);border-radius:10px;background:var(--card,var(--surface,#fff))}
+  .setbar>summary{cursor:pointer;list-style:none;padding:10px 14px;font-size:13px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px}
+  .setbar>summary::-webkit-details-marker{display:none}
+  .setbar>summary::after{content:"▾";margin-left:auto;color:var(--ink-3,#7B8899)}
+  .setbar[open]>summary::after{content:"▴"}
+  .setbar .xs-hint{font-size:11.5px;font-weight:500;color:var(--ink-3,#7B8899)}
+  .setbar .sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 12px 12px}
+  .setbar .sbtn{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper,#fff);color:var(--ink);font:inherit;cursor:pointer;min-width:0}
+  .setbar .sbtn:hover{border-color:var(--accent)}
+  .setbar .sbtn b{font-size:13.5px}
+  .setbar .sbtn span{font-size:11.5px;color:var(--ink-2,#41546B);line-height:1.45;word-break:keep-all}
+  .setbar .sbtn em{font-style:normal;font-weight:800;color:var(--accent-ink,var(--accent))}
+  @media (max-width:640px){.setbar .sets{grid-template-columns:1fr}}
+  .pop-badge{display:inline-block;flex:none;white-space:nowrap;font-size:10.5px;font-weight:700;line-height:1;color:var(--accent-ink,var(--accent));background:var(--card,var(--surface,#fff));border:1px solid var(--accent);border-radius:999px;padding:2px 6px}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
+    z-index:120;max-width:min(92vw,460px);text-align:center;
+    background:#0C1A2B;color:#F6F4EF;font-size:12.5px;font-weight:650;line-height:1.5;
+    padding:10px 16px;border-radius:11px;box-shadow:0 10px 28px rgba(12,26,43,.3);
+    opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
   *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{
@@ -705,6 +730,11 @@
       <option value="500000">건당 50만 원 이하</option>
     </select>
   </div>
+  <details class="setbar" id="setBar" open>
+    <summary>⚡ 원클릭 추천 세트 <span class="xs-hint">패키지 가능 파워페이지를 목적·예산별로 한 번에 선택</span></summary>
+    <div class="sets" id="setList"></div>
+  </details>
+
   <section class="filters" aria-label="카테고리 필터"><div class="frow"><div class="chips" id="chips"></div></div></section>
 
   <section class="ig-list" id="list">
@@ -753,6 +783,7 @@
     모든 표기 단가는 VAT 별도이며, 채널 사정과 일정에 따라 조정될 수 있습니다.</p>
   </footer>
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const DATA = {"rows":[{"n":"일상의 모든것","c":"정보·꿀팁·일상","k":1,"f":646000,"p":500000,"u":"https://www.instagram.com/daily.all_/","a":"daily.all_","pk":true,"t":"전체"},{"n":"언니의 꿀팁","c":"뷰티·패션","k":2,"f":530000,"p":500000,"u":"https://www.instagram.com/un_ni_tip/","a":"un_ni_tip","pk":false,"t":"전체"},{"n":"남녀생활백서","c":"정보·꿀팁·일상","k":1,"f":394000,"p":400000,"u":"https://www.instagram.com/menwgirl/","a":"menwgirl","pk":true,"t":"연애/전체"},{"n":"꿀팁저장소","c":"정보·꿀팁·일상","k":1,"f":340000,"p":500000,"u":"https://www.instagram.com/very_good_tip/","a":"very_good_tip","pk":false,"t":"전체/꿀팁"},{"n":"여행, 여기서 행복할 것","c":"여행·핫플","k":0,"f":332000,"p":600000,"u":"https://www.instagram.com/travel_behappyhere/","a":"travel_behappyhere","pk":true,"t":"여행, 핫플"},{"n":"이짓매거진","c":"엔터·연예","k":4,"f":330000,"p":700000,"u":"https://www.instagram.com/izitmag_/","a":"izitmag_","pk":false,"t":"매거진"},{"n":"아이돌이슈","c":"엔터·연예","k":4,"f":330000,"p":400000,"u":"https://www.instagram.com/idolissue/","a":"idolissue","pk":false,"t":"연예(엔터)"},{"n":"여행 다녀왔습니다","c":"여행·핫플","k":0,"f":324000,"p":600000,"u":"https://www.instagram.com/travelmenu1/","a":"travelmenu1","pk":false,"t":"여행, 핫플"},{"n":"오늘뭐입지?","c":"뷰티·패션","k":2,"f":260000,"p":400000,"u":"https://www.instagram.com/onl_ootd_/","a":"onl_ootd_","pk":false,"t":"패션"},{"n":"이슈포인트","c":"엔터·연예","k":4,"f":253000,"p":300000,"u":"https://www.instagram.com/issue__point/","a":"issue__point","pk":true,"t":"연애/전체"},{"n":"1일1핫플","c":"여행·핫플","k":0,"f":220000,"p":500000,"u":"https://www.instagram.com/1day_1hotplace/","a":"1day_1hotplace","pk":false,"t":"핫플"},{"n":"서울맛집(서울라이프)","c":"전국 맛집·지역","k":5,"f":216000,"p":500000,"u":"https://www.instagram.com/seoul_life___/","a":"seoul_life___","pk":false,"t":"서울"},{"n":"언니리스트","c":"뷰티·패션","k":2,"f":209000,"p":400000,"u":"https://www.instagram.com/unni_list/","a":"unni_list","pk":false,"t":"전체"},{"n":"제주 지역채널","c":"지역 채널","k":7,"f":208000,"p":300000,"u":"https://www.instagram.com/jeju.eats/","a":"jeju.eats","pk":false,"t":"제주도"},{"n":"먹킷리스트","c":"푸드·맛집","k":3,"f":205000,"p":700000,"u":"https://www.instagram.com/mukit_list/","a":"mukit_list","pk":false,"t":"푸드"},{"n":"대구 지역채널","c":"지역 채널","k":7,"f":204000,"p":300000,"u":"https://www.instagram.com/daegu_.eats/","a":"daegu_.eats","pk":false,"t":"경상도"},{"n":"언니의모든것","c":"뷰티·패션","k":2,"f":202000,"p":350000,"u":"https://www.instagram.com/unnies_all/","a":"unnies_all","pk":false,"t":"전체"},{"n":"입덕할래","c":"엔터·연예","k":4,"f":201000,"p":250000,"u":"https://www.instagram.com/ipdukhalrae/","a":"ipdukhalrae","pk":false,"t":"연예(엔터)"},{"n":"데이트코스","c":"정보·꿀팁·일상","k":1,"f":199000,"p":500000,"u":"https://www.instagram.com/datecourse123/","a":"datecourse123","pk":false,"t":"연애/전체"},{"n":"부산 지역채널","c":"지역 채널","k":7,"f":191000,"p":300000,"u":"https://www.instagram.com/busan_.eats/","a":"busan_.eats","pk":false,"t":""},{"n":"연예이슈","c":"엔터·연예","k":4,"f":190000,"p":300000,"u":"https://www.instagram.com/love_issuess/","a":"love_issuess","pk":false,"t":"연예(엔터)"},{"n":"오늘밥뭐먹을래","c":"푸드·맛집","k":3,"f":189000,"p":400000,"u":"https://www.instagram.com/5neul.bab/","a":"5neul.bab","pk":true,"t":"푸드"},{"n":"전주익산군산 지역채널","c":"지역 채널","k":7,"f":180000,"p":300000,"u":"https://www.instagram.com/jeonju.eats/","a":"jeonju.eats","pk":false,"t":"전라도"},{"n":"일상기록","c":"여행·핫플","k":0,"f":167000,"p":400000,"u":"https://www.instagram.com/rest_behappyhere/","a":"rest_behappyhere","pk":true,"t":"여행, 핫플, 일상"},{"n":"꿀팁리스트","c":"정보·꿀팁·일상","k":1,"f":154000,"p":300000,"u":"https://www.instagram.com/honey__list/","a":"honey__list","pk":false,"t":"전체/꿀팁"},{"n":"꿀정보통","c":"정보·꿀팁·일상","k":1,"f":144000,"p":350000,"u":"https://www.instagram.com/honey.tip_/","a":"honey.tip_","pk":false,"t":"전체/꿀팁"},{"n":"광주 지역채널","c":"지역 채널","k":7,"f":142000,"p":300000,"u":"https://www.instagram.com/gwangju.eats/","a":"gwangju.eats","pk":false,"t":""},{"n":"시간 훅가는 페이지","c":"정보·꿀팁·일상","k":1,"f":140000,"p":400000,"u":"https://www.instagram.com/si.hook/","a":"si.hook","pk":false,"t":"전체"},{"n":"꽃분이","c":"뷰티·패션","k":2,"f":137000,"p":400000,"u":"https://www.instagram.com/kkotbun_beauty/","a":"kkotbun_beauty","pk":true,"t":"뷰티&패션"},{"n":"꿀팁갤러리","c":"정보·꿀팁·일상","k":1,"f":136000,"p":300000,"u":"https://www.instagram.com/good_tip_gallery/","a":"good_tip_gallery","pk":false,"t":"전체/꿀팁"},{"n":"이슈 매거진","c":"정보·꿀팁·일상","k":1,"f":135000,"p":300000,"u":"https://www.instagram.com/issuemagazines/","a":"issuemagazines","pk":false,"t":"전체"},{"n":"오빠랑 여행갈래?","c":"여행·핫플","k":0,"f":132000,"p":700000,"u":"https://www.instagram.com/travel_ohwa/","a":"travel_ohwa","pk":false,"t":"여행, 핫플"},{"n":"언니이슈","c":"정보·꿀팁·일상","k":1,"f":127000,"p":350000,"u":"https://www.instagram.com/goodtip_doyoulike/","a":"goodtip_doyoulike","pk":false,"t":"전체/꿀팁"},{"n":"창원마산진해 지역채널","c":"지역 채널","k":7,"f":113000,"p":300000,"u":"https://www.instagram.com/changwon.eats/","a":"changwon.eats","pk":false,"t":""},{"n":"여자들의 필수꿀팁","c":"뷰티·패션","k":2,"f":108000,"p":350000,"u":"https://www.instagram.com/lady_good_tip/","a":"lady_good_tip","pk":false,"t":"전체"},{"n":"울산 지역채널","c":"지역 채널","k":7,"f":108000,"p":300000,"u":"https://www.instagram.com/ulsan.eats/","a":"ulsan.eats","pk":false,"t":""},{"n":"꿀팁이슈","c":"정보·꿀팁·일상","k":1,"f":107000,"p":300000,"u":"https://www.instagram.com/good_tip_issue/","a":"good_tip_issue","pk":false,"t":"전체/꿀팁"},{"n":"인생 치트키","c":"정보·꿀팁·일상","k":1,"f":106000,"p":350000,"u":"https://www.instagram.com/life_cheatkey/","a":"life_cheatkey","pk":false,"t":"전체"},{"n":"피드코리아","c":"정보·꿀팁·일상","k":1,"f":106000,"p":300000,"u":"https://www.instagram.com/feed_korea/","a":"feed_korea","pk":false,"t":"전체"},{"n":"너가 좋아할 이슈","c":"엔터·연예","k":4,"f":100000,"p":200000,"u":"https://www.instagram.com/neo.joii/","a":"neo.joii","pk":false,"t":"연예(엔터)"},{"n":"여수순천광양 지역채널","c":"지역 채널","k":7,"f":98000,"p":300000,"u":"https://www.instagram.com/yeosu.eats/","a":"yeosu.eats","pk":false,"t":""},{"n":"먹을까","c":"푸드·맛집","k":3,"f":92000,"p":300000,"u":"https://www.instagram.com/meogeulkka/","a":"meogeulkka","pk":true,"t":"푸드"},{"n":"청주맛집","c":"전국 맛집·지역","k":5,"f":90000,"p":350000,"u":"https://www.instagram.com/cjtaste_/","a":"cjtaste_","pk":false,"t":"청주"},{"n":"천안아산맛집","c":"전국 맛집·지역","k":5,"f":89000,"p":400000,"u":"https://www.instagram.com/cheonan_friends/","a":"cheonan_friends","pk":false,"t":"천안아산"},{"n":"대전라이프","c":"전국 맛집·지역","k":5,"f":88000,"p":350000,"u":"https://www.instagram.com/hungry_dj/","a":"hungry_dj","pk":false,"t":"대전"},{"n":"정읍고창부안 지역채널","c":"지역 채널","k":7,"f":88000,"p":300000,"u":"https://www.instagram.com/jeongeup.gochang.buan.eats/","a":"jeongeup.gochang.buan.eats","pk":false,"t":""},{"n":"강릉양양 지역채널","c":"지역 채널","k":7,"f":85000,"p":300000,"u":"https://www.instagram.com/gangneungyangyang.eats/","a":"gangneungyangyang.eats","pk":false,"t":"강원도"},{"n":"언니드루와","c":"뷰티·패션","k":2,"f":83000,"p":200000,"u":"https://www.instagram.com/unni_comeon/","a":"unni_comeon","pk":false,"t":"전체"},{"n":"경주 지역채널","c":"지역 채널","k":7,"f":81000,"p":300000,"u":"https://www.instagram.com/gyeongju.eats/","a":"gyeongju.eats","pk":false,"t":""},{"n":"원주 지역채널","c":"지역 채널","k":7,"f":80000,"p":300000,"u":"https://www.instagram.com/wonju.eats/","a":"wonju.eats","pk":false,"t":""},{"n":"고양 지역채널","c":"지역 채널","k":7,"f":77000,"p":300000,"u":"https://www.instagram.com/goyang.eats/","a":"goyang.eats","pk":false,"t":""},{"n":"청춘백과","c":"정보·꿀팁·일상","k":1,"f":76000,"p":300000,"u":"https://www.instagram.com/cheongchun_baeggwa/","a":"cheongchun_baeggwa","pk":false,"t":"전체"},{"n":"꿀팁정보특공대","c":"정보·꿀팁·일상","k":1,"f":74000,"p":300000,"u":"https://www.instagram.com/good_honeytip/","a":"good_honeytip","pk":false,"t":"전체/꿀팁"},{"n":"피드뷰티","c":"뷰티·패션","k":2,"f":73000,"p":300000,"u":"https://www.instagram.com/feed__beauty/","a":"feed__beauty","pk":false,"t":"뷰티"},{"n":"김해 지역채널","c":"지역 채널","k":7,"f":69000,"p":300000,"u":"https://www.instagram.com/gimhae.eats/","a":"gimhae.eats","pk":false,"t":""},{"n":"진주사천 지역채널","c":"지역 채널","k":7,"f":69000,"p":300000,"u":"https://www.instagram.com/jinju.eats/","a":"jinju.eats","pk":false,"t":""},{"n":"춘천 지역채널","c":"지역 채널","k":7,"f":69000,"p":300000,"u":"https://www.instagram.com/chuncheon.eats/","a":"chuncheon.eats","pk":false,"t":""},{"n":"huduck_gamja","c":"엔터·연예","k":4,"f":63000,"p":200000,"u":"https://www.instagram.com/huduck_gamja/","a":"huduck_gamja","pk":false,"t":"바이럴 / 배포용"},{"n":"경기광주 지역채널","c":"지역 채널","k":7,"f":57000,"p":300000,"u":"https://www.instagram.com/gyeonggi.gwangju.eats/","a":"gyeonggi.gwangju.eats","pk":false,"t":""},{"n":"목포남악 지역채널","c":"지역 채널","k":7,"f":57000,"p":300000,"u":"https://www.instagram.com/mokpo.eats/","a":"mokpo.eats","pk":false,"t":""},{"n":"서산당진태안 지역채널","c":"지역 채널","k":7,"f":56000,"p":300000,"u":"https://www.instagram.com/seosan.dangjin.taean.eats/","a":"seosan.dangjin.taean.eats","pk":false,"t":""},{"n":"충주 지역채널","c":"지역 채널","k":7,"f":56000,"p":300000,"u":"https://www.instagram.com/chungju.eats/","a":"chungju.eats","pk":false,"t":""},{"n":"동두천양주포천 지역채널","c":"지역 채널","k":7,"f":56000,"p":300000,"u":"https://www.instagram.com/yangju.pocheon.eats/","a":"yangju.pocheon.eats","pk":false,"t":""},{"n":"거제통영 지역채널","c":"지역 채널","k":7,"f":56000,"p":300000,"u":"https://www.instagram.com/geoje.eats/","a":"geoje.eats","pk":false,"t":""},{"n":"이천여주 지역채널","c":"지역 채널","k":7,"f":55000,"p":300000,"u":"https://www.instagram.com/icheon.yeoju.eats/","a":"icheon.yeoju.eats","pk":false,"t":""},{"n":"광명 지역채널","c":"지역 채널","k":7,"f":55000,"p":300000,"u":"https://www.instagram.com/gwangmyeong.eats/","a":"gwangmyeong.eats","pk":false,"t":""},{"n":"하남미사 지역채널","c":"지역 채널","k":7,"f":55000,"p":300000,"u":"https://www.instagram.com/hanammisa.eats/","a":"hanammisa.eats","pk":false,"t":""},{"n":"안동 지역채널","c":"지역 채널","k":7,"f":55000,"p":300000,"u":"https://www.instagram.com/andong.eats/","a":"andong.eats","pk":false,"t":""},{"n":"인싸노트","c":"정보·꿀팁·일상","k":1,"f":54000,"p":250000,"u":"https://www.instagram.com/inssa__note/","a":"inssa__note","pk":false,"t":"전체"},{"n":"성남분당판교맛집","c":"전국 맛집·지역","k":5,"f":53000,"p":350000,"u":"https://www.instagram.com/sbpmatzip/","a":"sbpmatzip","pk":false,"t":"성남분당판교"},{"n":"수원화성동탄","c":"전국 맛집·지역","k":5,"f":51000,"p":350000,"u":"https://www.instagram.com/food_suwon/","a":"food_suwon","pk":false,"t":"수원"},{"n":"구미김천맛집","c":"전국 맛집·지역","k":5,"f":49000,"p":400000,"u":"https://www.instagram.com/gumimatzip_/","a":"gumimatzip_","pk":false,"t":"구미김천"},{"n":"제주맛집","c":"전국 맛집·지역","k":5,"f":46000,"p":350000,"u":"https://www.instagram.com/jejumat/","a":"jejumat","pk":false,"t":"제주"},{"n":"부산맛집 (부산라이프)","c":"전국 맛집·지역","k":5,"f":45000,"p":350000,"u":"https://www.instagram.com/busan___life/","a":"busan___life","pk":false,"t":"부산"},{"n":"포항 지역채널","c":"지역 채널","k":7,"f":45000,"p":300000,"u":"https://www.instagram.com/pohang.eats/","a":"pohang.eats","pk":false,"t":""},{"n":"고양맛집","c":"전국 맛집·지역","k":5,"f":44000,"p":350000,"u":"https://www.instagram.com/food_ilsan/","a":"food_ilsan","pk":false,"t":"고양(일산)"},{"n":"김해맛집(창원양산)","c":"전국 맛집·지역","k":5,"f":44000,"p":350000,"u":"https://www.instagram.com/gimhaee/","a":"gimhaee","pk":false,"t":"김해창원양산"},{"n":"김천구미 지역채널","c":"지역 채널","k":7,"f":42000,"p":300000,"u":"https://www.instagram.com/gumi.eats/","a":"gumi.eats","pk":false,"t":""},{"n":"양산 지역채널","c":"지역 채널","k":7,"f":41000,"p":300000,"u":"https://www.instagram.com/yangsan.eats/","a":"yangsan.eats","pk":false,"t":""},{"n":"포항맛집","c":"전국 맛집·지역","k":5,"f":37000,"p":350000,"u":"https://www.instagram.com/ph_tasty/","a":"ph_tasty","pk":false,"t":"포항경주"},{"n":"아산맛집","c":"전국 맛집·지역","k":5,"f":36000,"p":350000,"u":"https://www.instagram.com/asan_matzip/","a":"asan_matzip","pk":false,"t":"아산"},{"n":"엄빠맵 인천","c":"키즈","k":6,"f":35000,"p":350000,"u":"https://www.instagram.com/momdadmap_incheon/","a":"momdadmap_incheon","pk":false,"t":"인천"},{"n":"엄빠맵 일산파주김포","c":"키즈","k":6,"f":33000,"p":350000,"u":"https://www.instagram.com/momdadmap_ilsan/","a":"momdadmap_ilsan","pk":false,"t":"일산파주김포"},{"n":"대구맵","c":"전국 맛집·지역","k":5,"f":31000,"p":350000,"u":"https://www.instagram.com/daegu_map/","a":"daegu_map","pk":false,"t":"대구"},{"n":"인천라이프","c":"전국 맛집·지역","k":5,"f":30000,"p":350000,"u":"https://www.instagram.com/incheon_life_/","a":"incheon_life_","pk":false,"t":"인천"},{"n":"세종맛집","c":"전국 맛집·지역","k":5,"f":30000,"p":350000,"u":"https://www.instagram.com/sejong_matzip/","a":"sejong_matzip","pk":false,"t":"세종"},{"n":"시간 때우는 페이지","c":"정보·꿀팁·일상","k":1,"f":29000,"p":200000,"u":"https://www.instagram.com/si.dde/","a":"si.dde","pk":false,"t":"전체"},{"n":"서울플레이스","c":"전국 맛집·지역","k":5,"f":28000,"p":350000,"u":"https://www.instagram.com/seoul_place__/","a":"seoul_place__","pk":false,"t":"서울"},{"n":"안산안양맛집","c":"전국 맛집·지역","k":5,"f":28000,"p":350000,"u":"https://www.instagram.com/ansanyeah/","a":"ansanyeah","pk":false,"t":"안산안양"},{"n":"엄빠맵 수원광교동탄","c":"키즈","k":6,"f":26000,"p":350000,"u":"https://www.instagram.com/momdadmap_suwon/","a":"momdadmap_suwon","pk":false,"t":"수원광교동탄"},{"n":"huduck_zip","c":"엔터·연예","k":4,"f":25000,"p":150000,"u":"https://www.instagram.com/huduck_zip/","a":"huduck_zip","pk":false,"t":"바이럴 / 배포용"},{"n":"서울데이트","c":"전국 맛집·지역","k":5,"f":24000,"p":350000,"u":"https://www.instagram.com/seoul_date__/","a":"seoul_date__","pk":false,"t":"서울"},{"n":"서울놀자","c":"전국 맛집·지역","k":5,"f":22000,"p":350000,"u":"https://www.instagram.com/seoul_nolja__/","a":"seoul_nolja__","pk":false,"t":"서울"},{"n":"팝업/전시","c":"전국 맛집·지역","k":5,"f":22000,"p":350000,"u":"https://www.instagram.com/seoul.place.mate/","a":"seoul.place.mate","pk":false,"t":"서울"},{"n":"부천맛집","c":"전국 맛집·지역","k":5,"f":21000,"p":350000,"u":"https://www.instagram.com/bucheon.matzip/","a":"bucheon.matzip","pk":false,"t":"부천"},{"n":"여수순천맛집","c":"전국 맛집·지역","k":5,"f":20000,"p":350000,"u":"https://www.instagram.com/yusuyeo_/","a":"yusuyeo_","pk":false,"t":"여수순천"},{"n":"용인라이프","c":"전국 맛집·지역","k":5,"f":15000,"p":350000,"u":"https://www.instagram.com/yongin_people/","a":"yongin_people","pk":false,"t":"용인"},{"n":"엄빠맵 서울","c":"키즈","k":6,"f":15000,"p":350000,"u":"https://www.instagram.com/momdadmap_seoul/","a":"momdadmap_seoul","pk":false,"t":"서울"},{"n":"일산 파주 김포 맛집","c":"전국 맛집·지역","k":5,"f":14000,"p":350000,"u":"https://www.instagram.com/ilsan.paju.gimpo/","a":"ilsan.paju.gimpo","pk":false,"t":"일산파주김포"},{"n":"울산맛집","c":"전국 맛집·지역","k":5,"f":14000,"p":350000,"u":"https://www.instagram.com/ulsan_matzzip/","a":"ulsan_matzzip","pk":false,"t":"울산"},{"n":"huduck_zzal","c":"엔터·연예","k":4,"f":13000,"p":150000,"u":"https://www.instagram.com/huduck_zzal/","a":"huduck_zzal","pk":false,"t":"바이럴 / 배포용"},{"n":"huduck_issue","c":"엔터·연예","k":4,"f":10000,"p":150000,"u":"https://www.instagram.com/huduck_issue/","a":"huduck_issue","pk":false,"t":"바이럴 / 배포용"},{"n":"엄빠맵 용인","c":"키즈","k":6,"f":9202,"p":350000,"u":"https://www.instagram.com/momdadmap_yongin/","a":"momdadmap_yongin","pk":false,"t":"용인"},{"n":"엄빠맵 부천","c":"키즈","k":6,"f":7913,"p":350000,"u":"https://www.instagram.com/momdadmap_bucheon/","a":"momdadmap_bucheon","pk":false,"t":"부천"},{"n":"엄빠맵 남양주","c":"키즈","k":6,"f":6809,"p":350000,"u":"https://www.instagram.com/momdadmap_namyangju/","a":"momdadmap_namyangju","pk":false,"t":"남양주"},{"n":"뽀용이","c":"뷰티·패션","k":2,"f":0,"p":0,"u":"https://www.instagram.com/bboyong._.cos/","a":"bboyong._.cos","pk":false,"t":"뷰티"}],"chips":[[0,"여행·핫플"],[1,"정보·꿀팁·일상"],[2,"뷰티·패션"],[3,"푸드·맛집"],[4,"엔터·연예"],[5,"전국 맛집·지역"],[6,"키즈"],[7,"지역 채널"]]};
@@ -793,13 +824,50 @@ function paintChips() {
   document.getElementById('chips').innerHTML = items.filter(i => { if (seen[i[0]]) return false; seen[i[0]] = 1; return true; }).map(i =>
     '<button type="button" class="chip' + ((i[0] === -2 ? ST.pw : (!ST.pw && ST.k === i[0])) ? ' on' : '') + '" data-k="' + i[0] + '"><span class="lg">' + esc(i[1]) + '</span><b>' + i[2] + '</b></button>').join('');
 }
+
+/* ---------- 원클릭 추천 세트 · 인기 배지 ---------- */
+const SETS = [
+  { label: '입문 세트', note: '첫 집행', a: ['issue__point', 'meogeulkka'] },
+  { label: '인기 세트', note: '패키지 가능 파워페이지', a: ['menwgirl', '5neul.bab', 'kkotbun_beauty'] },
+  { label: '집중 세트', note: '팔로워 상위 파워페이지', a: ['daily.all_', 'menwgirl', 'issue__point', '5neul.bab', 'rest_behappyhere'] }
+];
+function setToast(m) {
+  const el = document.getElementById('toast'); if (!el) return;
+  el.textContent = m; el.classList.add('on');
+  clearTimeout(setToast._t); setToast._t = setTimeout(() => el.classList.remove('on'), 2600);
+}
+function setRowsOf(st) { return st.a.map(h => ROWS.find(r => r.a === h)).filter(Boolean); }
+function renderSets() {
+  const box = document.getElementById('setList'); if (!box) return;
+  box.innerHTML = '';
+  SETS.forEach(st => {
+    const rows = setRowsOf(st); if (!rows.length) return;
+    const sum = rows.reduce((t, r) => t + (r.p > 0 ? r.p : 0), 0);
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'sbtn';
+    b.innerHTML = '<b></b><span></span>';
+    b.querySelector('b').textContent = st.label + ' · ' + Math.round(sum / 10000) + '만원';
+    b.querySelector('span').textContent = st.note + ' · ' + rows.length + '곳 1건씩 (VAT 별도)';
+    b.onclick = () => {
+      SEL.clear(); rows.forEach(r => SEL.add(r.a));
+      paint();
+      setToast(st.label + ' ' + rows.length + '곳(' + won(sum) + '원)을 선택했습니다 · 아래 [카톡 문의 문구 복사]');
+      document.getElementById('sel').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    };
+    box.appendChild(b);
+  });
+}
+function popSet() {
+  return new Set(ROWS.filter(r => r.f > 0 && r.p > 0).slice().sort((x, y) => y.f - x.f).slice(0, 5).map(r => r.a));
+}
 function paint() {
   const a = filtered();
+  const POP = popSet();
   document.getElementById('cnt').textContent = a.length + '곳' + (a.length === ROWS.length ? ' 전체' : ' / 전체 ' + ROWS.length + '곳');
   let lastK = null;
   document.getElementById('rows').innerHTML = a.length ? a.map(r =>
     (ST.sort === 'cat' && r.k !== lastK ? (lastK = r.k, '<div class="ig-grp">' + esc(CATN[r.k] || '기타') + ' <b>' + a.filter(x => x.k === r.k).length + '곳</b></div>') : '') + '<div class="ig-row' + (SEL.has(r.a) ? ' sel' : '') + '"><input class="ig-ck" type="checkbox" data-a="' + esc(r.a) + '" aria-label="' + esc(r.n) + ' 선택"' + (SEL.has(r.a) ? ' checked' : '') + '><span class="ig-f">' + fmtF(r.f) + '</span>'
-    + '<span class="ig-n"><b>' + esc(r.n) + '</b><span class="ig-tag">' + esc(r.c) + '</span>' + (r.pk ? '<span class="ig-pw">패키지 가능</span>' : '') + '</span>'
+    + '<span class="ig-n"><b>' + esc(r.n) + '</b>' + (POP.has(r.a) ? '<span class="pop-badge">인기</span>' : '') + '<span class="ig-tag">' + esc(r.c) + '</span>' + (r.pk ? '<span class="ig-pw">패키지 가능</span>' : '') + '</span>'
     + '<span class="ig-p">' + priceH(r) + (ST.sort === 'eff' && r.p > 0 ? '<br><span class="ig-eff">1만 원당 약 ' + Math.round(r.f / r.p * 10000).toLocaleString('ko-KR') + '명</span>' : '') + '</span>'
     + '<a class="ig-go" href="' + esc(r.u) + '" target="_blank" rel="noopener">인스타 보기 ↗</a></div>').join('')
     : '<p class="ig-empty">조건에 맞는 채널이 없습니다. 검색어와 카테고리를 넓히면 나옵니다.</p>';
@@ -857,7 +925,8 @@ document.getElementById('pp').addEventListener('click', e => {
   }
   card.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
 });
-head(); paintChips(); paint();
+head(); paintChips(); paint(); renderSets();
+if (window.innerWidth < 640) { const sb = document.getElementById('setBar'); if (sb) sb.open = false; }
 /* followers.json 수치가 화면 값보다 우선 — 다시 받아 덮어쓴다 */
 fetch('../followers.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {
   if (!j || !j.accounts) return;

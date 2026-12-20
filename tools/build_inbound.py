@@ -95,6 +95,31 @@ def hero(agency, eyebrow, h1, lede, items, extra=""):
             % (eyebrow, h1, lede)) + perk(agency) + extra + nums(items) + act + "    </div>\n  </section>\n"
 
 
+CMP_CSS = (".cmp1{margin-top:18px;border:1px solid #E0DCD4;border-radius:14px;overflow:hidden;background:#FBFAF7}"
+           ".cmp1 .r{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1.15fr);border-top:1px solid #E0DCD4}"
+           ".cmp1 .r:first-child{border-top:0;background:#F2EFE9;font-weight:800;font-size:13px}"
+           ".cmp1 .r>*{padding:14px 16px;line-height:1.55;word-break:keep-all;font-size:14.5px}"
+           ".cmp1 .r b{font-weight:800}.cmp1 .r .us{background:#EAF4F5;color:#0B3A41;font-weight:700}"
+           ".cmp1 .r:first-child .us{background:#1E6C78;color:#fff}.cmp1 .r .them{color:#4A4742}"
+           "@media (max-width:640px){.cmp1 .r{grid-template-columns:1fr 1fr}.cmp1 .r>.k{grid-column:1/-1;padding:10px 14px 0}"
+           ".cmp1 .r:first-child>.k{display:none}.cmp1 .r>*{font-size:13.5px;padding:8px 14px 12px}.cmp1 .r:first-child>*{padding:10px 14px}}")
+
+
+def compare(agency):
+    """인바운드 1초 비교표: 일반 실행사 vs 당사 4줄(고객이 다른 견적과 나란히 놓고 결정하도록)."""
+    rows = [("채널 운영", "대행사 외주 재위탁", "직접 실행 · 직영 인스타 8개 페이지 운영"),
+            ("기본 혜택", "건당 단가만 청구",
+             "카페·핫딜 <b>1+1</b>, 블로그→스레드·언론→블로그 <b>1:1</b> 무료 결합"),
+            ("착수·소통", "영업일 2~3일 대기", "평일 16시 전 요청 당일 처리 · 담당자 직통"),
+            ("원고·세팅", "추가 비용·별도 요청",
+             "대행사 양식에 맞춘 납품 · 가이드 링크로 작성" if agency else "업종 맞춤 기획 · 가이드 링크로 작성")]
+    body = "".join('      <div class="r" role="row"><b class="k">%s</b><span class="them">%s</span><span class="us">%s</span></div>\n' % r for r in rows)
+    return ('\n    <section class="sec cmp1-sec" id="in-cmp">\n      <h2>다른 견적과 나란히 놓고 보세요.</h2>\n'
+            '      <div class="cmp1" role="table" aria-label="일반 실행사와 강한사람들 비교">\n'
+            '      <div class="r" role="row"><span class="k">항목</span><span class="them">일반 실행사</span><span class="us">강한사람들</span></div>\n'
+            + body + "      </div>\n    </section>\n")
+
+
 def why(sec_id, title, cards, agency):
     cta = (('      <a class="why-cta" href="%s" target="_blank" rel="noopener">카톡으로 물량 보내기 <i aria-hidden="true">→</i></a>\n' % KAKAO)
            if agency else
@@ -171,6 +196,7 @@ def in1(src):
                 ("인스타 221만, 직영 8개 지면", '카페에 올리기 전에 <span class="fx-hl">먼저 눈에 띄게 만듭니다.</span> 일상의 모든것 64.6만부터 먹을까 9.2만까지 직접 운영합니다.'),
                 ("스레드 후킹 글", "첫 줄에서 손을 멈추게 하고 브랜드명은 마지막 타래에 꺼냅니다. 1건 20,000원부터, 최소 10건입니다."),
                 ("2단계 시차 전환형", "일상 질문 글로 댓글을 먼저 모으고 7~14일 뒤 추천 글로 고칩니다. 10건 25만 원부터입니다.")], False)
+            + compare(False)
             + jump([("in-new", "새로 붙은 것"), ("t1-weapon", "진행 기준"), ("t1-flow", "8단계"), ("t1-pkg", "패키지"), ("t1-insta", "인스타"), ("in-go", "시작하기")])
             + mock("광고 본 사람이 검색창에 브랜드를 치면, 이렇게 보이는 것을 목표로 합니다.")
             + p["t1-weapon"] + p["t1-flow"] + p["t1-expand"] + p["t1-pkg"] + p["t1-insta"]
@@ -198,6 +224,7 @@ def in3(src):
                 ("경쟁 상품 글은 오늘도 올라옵니다", '브랜드 이름을 쳐 보면 <span class="fx-hl">누구 글이 먼저 보이는지</span> 바로 확인됩니다.'),
                 ("원고 방향부터 바로 잡습니다", "상품 링크와 이번에 밀 것 하나만 알려 주세요. 긴 설명 자료는 필요 없습니다."),
                 ("100곳까지만 맡습니다", "담당 한 명이 맡는 곳이 늘면 원고가 복붙이 됩니다. 그래서 자리를 정해 둡니다.")], False)
+            + compare(False)
             + jump([("in-now", "이번에 할 것"), ("in-go", "진행 순서"), ("t1-flow", "8단계"), ("t1-pkg", "패키지"), ("t1-insta", "인스타")])
             + route("in-go", "Restart", "링크 받으면 이렇게 진행합니다.", [
                 ("01", "상품 링크 · 채널 확정", "1일차에 상담하고 채널을 정합니다."),
@@ -244,6 +271,7 @@ def in2(src):
                 ("재대행 없는 직접 실행", '원고와 수정 요청을 <span class="fx-hl">실행 담당자가 직접 받습니다.</span> ' + CUTOFF),
                 ("화이트라벨 납품", "대행사 로고·양식에 맞춰 발행 링크와 삭제·재발행 내역을 회차별로 넘깁니다."),
                 ("침투 가능한 네이버 카페 3,000곳 이상", "카페는 1건 10,000원(최소 30건)부터, 스레드는 1건 20,000원(최소 10건)부터입니다.")], True)
+            + compare(True)
             + p["t4-flow"] + mock("클라이언트 브랜드가 이렇게 보이는 것을 목표로 합니다.")
             + p["t4-std"] + p["t4-expand"] + p["t4-insta"] + p["t4-terms"] + p["t4-go"])
     return dict(agency=True, top=top, body=body,
@@ -267,6 +295,7 @@ def in4(src):
                 ("담당자 직통 · 당일 수정 대응", '수정 요청은 <span class="fx-hl">실행 담당자가 직접 받습니다.</span> ' + CUTOFF),
                 ("대량·고정 거래 조건", "월 물량이 정해지면 대행사 전용 단가로 조율합니다. 카페는 50·100·200·300건 구간 총액이 건당가보다 낮습니다."),
                 ("삭제되면 1회 무상 재발행", "24시간 안에 삭제된 글은 다시 올리고, 처리 내역을 보고서에 남깁니다.")], True)
+            + compare(True)
             + p["t4-std"] + p["t4-flow"] + mock("클라이언트 브랜드가 이렇게 보이는 것을 목표로 합니다.")
             + p["t4-expand"] + p["t4-insta"] + p["t4-terms"] + p["t4-go"])
     return dict(agency=True, top=top, body=body,
@@ -283,6 +312,7 @@ def build(src, n, spec):
     name = "proposal-in-%d.html" % n
 
     head = src[:src.index("\n<body")]
+    head = re.sub(r'<style id="case-prev">.*?</style>\n?', "", head, flags=re.S)  # 제안서 전용 사례 프리뷰 CSS는 인바운드에 불필요
     for pat, val in [(r"(<title>).*?(</title>)", spec["title"]),
                      (r'(<meta property="og:title" content=")[^"]*(")', spec["title"]),
                      (r'(<meta name="twitter:title" content=")[^"]*(")', spec["title"]),
@@ -295,7 +325,7 @@ def build(src, n, spec):
     head = swap(head, '<meta name="color-scheme"', '<meta name="robots" content="noindex,nofollow">\n<meta name="color-scheme"')
 
     # 첫 줄이 길어 표지(3D 책) 아랫줄이 잘리지 않게 인바운드에서만 글자를 줄인다
-    head = swap(head, "</head>", "<style>.bk .bk-t{font-size:.86em;line-height:1.4}.bk .bk-no{margin:.35em 0 .05em}.bk .bk-c li{line-height:1.3}@media (max-width:860px){.hero-in.has-bk>.bk{order:0}}.in-perk{margin:14px 0 4px;padding:12px 14px;border:1px solid #8FCBD2;color:#fff;font-weight:700;line-height:1.55;word-break:keep-all}.in-perk b{display:block;color:#8FCBD2;font-size:.82em}.in-perk span{display:block;margin-top:6px;font-weight:400;font-size:.86em;opacity:.85}</style>\n</head>")
+    head = swap(head, "</head>", "<style>.bk .bk-t{font-size:.86em;line-height:1.4}.bk .bk-no{margin:.35em 0 .05em}.bk .bk-c li{line-height:1.3}@media (max-width:860px){.hero-in.has-bk>.bk{order:0}}.in-perk{margin:14px 0 4px;padding:12px 14px;border:1px solid #8FCBD2;color:#fff;font-weight:700;line-height:1.55;word-break:keep-all}.in-perk b{display:block;color:#8FCBD2;font-size:.82em}.in-perk span{display:block;margin-top:6px;font-weight:400;font-size:.86em;opacity:.85}" + CMP_CSS + "</style>\n</head>")
     top = src[src.index("<body"):src.index("\n<nav class=\"pv\"")]
     top = swap(top, '<body data-type="1">', '<body data-type="%s">' % kind)
 
@@ -332,6 +362,7 @@ def build(src, n, spec):
     html = "\n".join([head, top, art, cta, tail])
     html = html.replace("GezMLZ?source=outbound", "GezMLZ?source=inbound")
     html = html.replace("<!DOCTYPE html>", "<!DOCTYPE html>\n<!-- %s : tools/build_inbound.py 가 만든 파일. 직접 고치지 않는다. -->" % name, 1)
+    html = re.sub(r'<script>\n/\* 실제 진행 사례 미니 프리뷰.*?</script>\n', '', html, flags=re.S)  # proposal 전용 사례 스크립트는 인바운드에 불필요
     gate(name, html, agency)
     return name, html
 

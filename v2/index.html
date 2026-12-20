@@ -78,6 +78,22 @@
   .ncell{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;row-gap:2px}
   .rb{display:inline-block;flex:none;white-space:nowrap;font-size:10.5px;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--rec-ink);background:var(--rec-chip);border-radius:999px;padding:3px 7px}
 
+  /* 원클릭 추천 세트 */
+  .setbar{margin:10px 0 0;border:1px solid var(--line);border-radius:10px;background:var(--card,var(--surface,#fff))}
+  .setbar>summary{cursor:pointer;list-style:none;padding:10px 14px;font-size:13px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px}
+  .setbar>summary::-webkit-details-marker{display:none}
+  .setbar>summary::after{content:"▾";margin-left:auto;color:var(--ink-3,#7B8899)}
+  .setbar[open]>summary::after{content:"▴"}
+  .setbar .xs-hint{font-size:11.5px;font-weight:500;color:var(--ink-3,#7B8899)}
+  .setbar .sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 12px 12px}
+  .setbar .sbtn{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper,#fff);color:var(--ink);font:inherit;cursor:pointer;min-width:0}
+  .setbar .sbtn:hover{border-color:var(--accent)}
+  .setbar .sbtn b{font-size:13.5px}
+  .setbar .sbtn span{font-size:11.5px;color:var(--ink-2,#41546B);line-height:1.45;word-break:keep-all}
+  .setbar .sbtn em{font-style:normal;font-weight:800;color:var(--accent-ink,var(--accent))}
+  @media (max-width:640px){.setbar .sets{grid-template-columns:1fr}}
+  .pop-badge{display:inline-block;flex:none;white-space:nowrap;font-size:10.5px;font-weight:700;line-height:1;color:var(--accent-ink,var(--accent));background:var(--card,var(--surface,#fff));border:1px solid var(--accent);border-radius:999px;padding:2px 6px}
+
   *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{
@@ -625,6 +641,11 @@
     <button type="button" class="csvbtn" id="csvBtn" title="지금 화면에 보이는 목록을 엑셀에서 열리는 CSV 파일로 저장합니다">엑셀(CSV) 내려받기</button>
   </div>
 
+  <details class="setbar" id="setBar" open>
+    <summary>⚡ 원클릭 추천 세트 <span class="xs-hint">누르면 견적함에 한 번에 담깁니다</span></summary>
+    <div class="sets" id="setList"></div>
+  </details>
+
   <section class="filters" aria-label="필터">
     <div class="frow">
       <div class="chips" id="chChips"></div>
@@ -1169,6 +1190,16 @@ function buildRows() {
       });
     });
   });
+  /* 인기 배지: 실집행 누적 순(recommended.json 순서) 상위만 — 카페 핫딜 3 · 커뮤니티 핫딜 3 · 일반배포 2 */
+  const POP_N = { cafe_hotdeal: 3, comm_hotdeal: 3, comm_general: 2 };
+  Object.keys(POP_N).forEach(k => {
+    let n = 0;
+    Array.from(REC[k]).forEach(nm => {
+      if (n >= POP_N[k]) return;
+      const row = ROWS.find(r => r.tab === k && r.rec && recNorm(r.name) === nm);
+      if (row) { row.pop = true; n++; }
+    });
+  });
 }
 
 const won = n => Number(n).toLocaleString('ko-KR') + '원';
@@ -1307,7 +1338,7 @@ function rowHtml(r, sel, compact) {
   const act = qty
     ? `<span class="qty"><button type="button" data-act="minus" data-key="${key}" aria-label="빼기">−</button><span>${qty}</span><button type="button" data-act="plus" data-key="${key}" aria-label="더하기">＋</button></span>`
     : `<button class="add" type="button" data-act="add" data-key="${key}">＋ 담기</button>`;
-  const badge = r.rec ? '<span class="rb">⭐ 추천</span>' : '';
+  const badge = r.pop ? '<span class="pop-badge">인기</span>' : (r.rec ? '<span class="rb">⭐ 추천</span>' : '');
   const b11 = (a => '<span class="asb ' + a[0] + '" title="' + a[2] + '">' + a[1] + '</span>')(asOf(r));
   return `<div class="row${qty ? ' sel' : ''}${r.rec ? ' rec' : ''}" data-key="${key}">
         <div class="pcell"><span class="price">${Number(r.price).toLocaleString('ko-KR')}<span class="u">원</span></span>${b11}</div>
@@ -1315,6 +1346,37 @@ function rowHtml(r, sel, compact) {
         <div class="mcell">${meta}</div>
         <div class="acell">${act}</div>
       </div>`;
+}
+
+
+/* ---------- 원클릭 추천 세트 ---------- */
+const SETS = [
+  { label: '입문 세트', note: '핫딜 첫 집행', items: [['cafe_hotdeal','레몬테라스'],['cafe_hotdeal','베베라운지'],['cafe_hotdeal','송파강동맘톡'],['cafe_hotdeal','세종맘놀이터'],['comm_hotdeal','셀프인테리어'],['comm_hotdeal','핫딜언니'],['comm_hotdeal','딜바다'],['comm_hotdeal','마이민트'],['comm_hotdeal','디시인사이드']] },
+  { label: '인기 세트', note: '자주 집행하는 채널', items: [['cafe_hotdeal','맘이베베'],['cafe_hotdeal','맘스홀릭베이비'],['cafe_hotdeal','레몬테라스'],['cafe_hotdeal','베베라운지'],['cafe_hotdeal','송파강동맘톡'],['cafe_hotdeal','부산맘'],['comm_hotdeal','핫딜언니'],['comm_hotdeal','딜바다'],['comm_hotdeal','인벤'],['comm_hotdeal','뽐뿌'],['comm_hotdeal','더쿠'],['comm_general','뽐뿌'],['comm_general','더쿠']] },
+  { label: '집중 세트', note: '카페·커뮤니티 전방위', items: [['cafe_hotdeal','맘이베베'],['cafe_hotdeal','맘스홀릭베이비'],['cafe_hotdeal','레몬테라스'],['cafe_hotdeal','베베라운지'],['cafe_hotdeal','송파강동맘톡'],['cafe_hotdeal','부산맘'],['cafe_hotdeal','꽃보다분당'],['cafe_hotdeal','다이렉트결혼준비'],['cafe_hotdeal','세종맘놀이터'],['cafe_hotdeal','아이러브맘'],['comm_hotdeal','핫딜언니'],['comm_hotdeal','딜바다'],['comm_hotdeal','인벤'],['comm_hotdeal','뽐뿌'],['comm_hotdeal','더쿠'],['comm_hotdeal','에펨코리아'],['comm_hotdeal','인스티즈'],['comm_hotdeal','정가거부'],['comm_general','뽐뿌'],['comm_general','더쿠'],['comm_general','에펨코리아'],['comm_general','네이트판'],['comm_general','디미토리'],['comm_general','인벤']] }
+];
+function setRows(st) {
+  return st.items.map(([tab, nm]) => ROWS.find(r => r.tab === tab && recNorm(r.name) === recNorm(nm))).filter(Boolean);
+}
+function manWon(n) { return Math.round(n / 10000) + '만원'; }
+function renderSets() {
+  const box = document.getElementById('setList'); if (!box) return;
+  box.innerHTML = '';
+  SETS.forEach(st => {
+    const rows = setRows(st); if (!rows.length) return;
+    const sum = rows.reduce((a, r) => a + r.price, 0);
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'sbtn';
+    b.innerHTML = '<b></b><span></span>';
+    b.querySelector('b').textContent = st.label + ' · ' + manWon(sum);
+    b.querySelector('span').textContent = st.note + ' · ' + rows.length + '곳 1건씩 (VAT 별도)';
+    b.onclick = () => {
+      rows.forEach(r => SQ.set({ src: 'hot', key: r.tab + ':' + r.no, name: r.name, sub: [SECTION_TITLE[r.tab], r.board].filter(Boolean).join(' · '), price: r.price, qty: 1 }));
+      renderList();
+      toast(st.label + ' ' + rows.length + '곳(' + won(sum) + ')을 견적함에 담았습니다');
+    };
+    box.appendChild(b);
+  });
 }
 
 function esc(s) {
@@ -1515,8 +1577,10 @@ function boot() {
   buildRows();
   renderChips();
   renderList();
+  renderSets();
 }
 /* 추천 목록(작은 정적 파일)을 먼저 받고 그린다. 1.2초 안에 못 받으면 추천 없이 먼저 그린 뒤 도착하면 다시 그린다 */
+if (window.innerWidth < 640) { const sb = document.getElementById('setBar'); if (sb) sb.open = false; }
 let recReady = false;
 const recFetch = fetch('../assets/recommended.json').then(r => r.ok ? r.json() : null).catch(() => null);
 Promise.race([recFetch, new Promise(res => setTimeout(() => res('late'), 1200))]).then(j => {
@@ -1548,6 +1612,7 @@ if (location.protocol.startsWith('http')) {
       buildRows();
       renderChips();
       renderList();
+      renderSets();
     })
     .catch(() => {});
 }

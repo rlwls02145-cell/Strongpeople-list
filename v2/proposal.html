@@ -622,6 +622,26 @@ html body article.type .hero .hero-act a.hero-cta.hero-cta.hero-cta.hero-cta{bac
 html body article.type .hero .hero-act a.hero-cta.hero-cta.hero-cta.hero-cta:hover{background:#A9DAE0!important;border-color:#A9DAE0!important}
 article.type[data-type="2"] .hero-alt{width:auto;min-height:auto;padding:0 2px;border:0;border-radius:0;text-decoration:underline;text-underline-offset:3px;color:rgba(255,255,255,.85);font-weight:600}
 </style>
+<style id="case-prev">
+/* 히어로 바로 아래 실제 사례 미니 프리뷰 3건 (references_data.json 실데이터) */
+.cases{background:var(--paper-2);border-bottom:1px solid var(--line)}
+.cases[hidden]{display:none}
+.cases .cs-in{max-width:var(--wrap);margin:0 auto;padding:22px clamp(18px,3.4vw,28px) 24px}
+.cases .cs-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.cases .cs-head b{font-size:15px;font-weight:800;color:var(--ink)}
+.cases .cs-head a{font-size:13px;font-weight:700;color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.cases .cs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cases .cs-card{display:flex;flex-direction:column;gap:7px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);text-decoration:none;min-width:0}
+.cases .cs-card:hover{border-color:var(--accent)}
+.cases .cs-top{display:flex;align-items:center;gap:6px;min-width:0;font-size:12px;color:var(--ink-2)}
+.cases .cs-tag{flex:none;padding:2px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;font-size:11px}
+.cases .cs-cn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.cases .cs-t{font-size:14.5px;font-weight:700;line-height:1.5;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cases .cs-m{margin-top:auto;font-size:13px;font-weight:800;color:var(--accent-ink)}
+.cases .cs-m i{font-style:normal;font-weight:600;color:var(--ink-3);margin-left:6px}
+.cases .cs-note{margin:10px 0 0;font-size:11.5px;color:var(--ink-3)}
+@media (max-width:760px){.cases .cs-grid{grid-template-columns:1fr}.cases .cs-in{padding:18px 18px 20px}}
+</style>
 </head>
 <body data-type="1">
 <a class="skip" href="#main">본문으로 바로가기</a>
@@ -667,6 +687,8 @@ article.type[data-type="2"] .hero-alt{width:auto;min-height:auto;padding:0 2px;b
       </div>
     </div>
   </section>
+
+  <section class="cases" data-cases="1" aria-label="실제 진행 사례 미리보기" hidden></section>
 
   <div class="wrap">
     <nav class="jump" aria-label="이 제안서의 목차">
@@ -1077,6 +1099,8 @@ article.type[data-type="2"] .hero-alt{width:auto;min-height:auto;padding:0 2px;b
     </div>
   </section>
 
+  <section class="cases" data-cases="2" aria-label="실제 진행 사례 미리보기" hidden></section>
+
   <div class="wrap">
     <nav class="jump" aria-label="이 제안서의 목차">
       <a href="#t2-flow">진행 구조</a>
@@ -1413,6 +1437,8 @@ article.type[data-type="2"] .hero-alt{width:auto;min-height:auto;padding:0 2px;b
     </div>
   </section>
 
+  <section class="cases" data-cases="3" aria-label="실제 진행 사례 미리보기" hidden></section>
+
   <div class="wrap">
     <nav class="jump" aria-label="이 제안서의 목차">
       <a href="#t3-weapon">저희 기준</a>
@@ -1642,6 +1668,8 @@ article.type[data-type="2"] .hero-alt{width:auto;min-height:auto;padding:0 2px;b
       </div>
     </div>
   </section>
+
+  <section class="cases" data-cases="4" aria-label="실제 진행 사례 미리보기" hidden></section>
 
   <div class="wrap">
     <nav class="jump" aria-label="이 제안서의 목차">
@@ -2034,6 +2062,8 @@ article.type[data-type="2"] .hero-alt{width:auto;min-height:auto;padding:0 2px;b
       <button type="button" class="gal-i proof-img" data-src="../assets/img/insights/insight-02.png" data-cap="조회 13.2만 · 공유 4천 · 저장 679"><img src="../assets/img/insights/insight-02.png" alt="인스타 게시물 인사이트 캡처 — 조회 13.2만"><span>캡처 원본 · 누르면 크게 보기</span></button>
     </div>
   </div>
+
+  <section class="cases" data-cases="5" aria-label="실제 진행 사례 미리보기" hidden></section>
 
   <div class="wrap">
     <nav class="jump" aria-label="이 제안서의 목차">
@@ -2733,6 +2763,71 @@ function run(r){(r||document).querySelectorAll('a[href]').forEach(f);}
 run();
 new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){
  if(n.nodeType!==1)return;if(n.matches&&n.matches('a[href]'))f(n);if(n.querySelectorAll)run(n);});});}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+<script>
+/* 실제 진행 사례 미니 프리뷰: ../references_data.json 에서 조회·댓글이 확인된 글만 뽑는다(값은 원본 그대로) */
+(function(){
+  var PLAN={ '1':['cafe','hotdeal','thread'], '2':['hotdeal','hotdeal','hotdeal'], '3':['cafe-q','danggeun','danggeun'], '4':['cafe','hotdeal','thread'], '5':['thread','thread','cafe'] };
+  var LINK={ cafe:'cafe', hotdeal:'hotdeal', thread:'thread', danggeun:'danggeun' };
+  var TAG={ cafe:'카페', 'cafe-q':'카페', hotdeal:'핫딜', thread:'스레드', danggeun:'당근' };
+  function views(r){ var m=/조회\s*([\d,]+)/.exec(r.m||''); return m?parseInt(m[1].replace(/,/g,''),10):0; }
+  function hasC(r){ var m=/댓글\s*(\d+)/.exec(r.m||''); return !!m&&parseInt(m[1],10)>=5; }
+  function flat(g){ var o=[]; (g||[]).forEach(function(x){ (x.rows||[]).forEach(function(r){ o.push(r); }); }); return o; }
+  function ok(r){ return r&&r.u&&r.n&&views(r)>0&&r.k!=='병의원'&&r.cat!=='병의원'; }
+  function build(D){
+    var pool={
+      cafe:flat(D.cafe).filter(function(r){return ok(r)&&hasC(r);}),
+      hotdeal:flat(D.hotdeal).filter(function(r){return ok(r)&&hasC(r);}),
+      thread:flat(D.thread).filter(ok),
+      danggeun:flat(D.danggeun).filter(function(r){return r.u&&r.n&&views(r)>0;})
+    };
+    pool['cafe-q']=flat(D.cafe).filter(function(r){return ok(r)&&hasC(r)&&/질문형|정보형/.test(r.t||'');});
+    Object.keys(pool).forEach(function(k){ pool[k].sort(function(a,b){return views(b)-views(a);}); });
+    return pool;
+  }
+  function pick(pool,kind,used,names){
+    var arr=pool[kind]||[];
+    for(var i=0;i<arr.length;i++){ var r=arr[i];
+      if(used[r.u]) continue;
+      if(kind==='hotdeal'&&names[r.cname]) continue;
+      used[r.u]=1; if(r.cname) names[r.cname]=1; return r; }
+    return null;
+  }
+  function cname(kind,r){ return r.cname || (kind==='thread'?'스레드':kind==='danggeun'?'당근마켓 동네생활':''); }
+  function card(kind,r){
+    var a=document.createElement('a'); a.className='cs-card'; a.href=r.u; a.target='_blank'; a.rel='noopener';
+    var top=document.createElement('div'); top.className='cs-top';
+    var tg=document.createElement('span'); tg.className='cs-tag'; tg.textContent=TAG[kind];
+    var cn=document.createElement('span'); cn.className='cs-cn'; cn.textContent=cname(kind,r)===TAG[kind]?'':cname(kind,r);
+    top.appendChild(tg); top.appendChild(cn);
+    var t=document.createElement('div'); t.className='cs-t'; t.textContent=r.n;
+    var m=document.createElement('div'); m.className='cs-m'; m.textContent=r.m;
+    var go=document.createElement('i'); go.textContent='원문 보기 ↗'; m.appendChild(go);
+    a.appendChild(top); a.appendChild(t); a.appendChild(m); return a;
+  }
+  function fill(D){
+    var pool=build(D);
+    document.querySelectorAll('section.cases[data-cases]').forEach(function(sec){
+      var type=sec.getAttribute('data-cases'), plan=PLAN[type]||PLAN['1'], used={}, names={}, cards=[];
+      plan.forEach(function(kind){ var r=pick(pool,kind,used,names); if(r) cards.push([kind,r]); });
+      if(cards.length<3){ sec.hidden=true; return; }
+      var first=cards[0][0].replace('-q',''); var tab=LINK[first]||'cafe';
+      var inn=document.createElement('div'); inn.className='cs-in';
+      var head=document.createElement('div'); head.className='cs-head';
+      var b=document.createElement('b'); b.textContent='실제로 올라간 글, 반응 그대로';
+      var more=document.createElement('a'); more.href='./references.html?client=1&tab='+tab; more.target='_blank'; more.rel='noopener'; more.textContent='전체 진행 사례 보기 →';
+      head.appendChild(b); head.appendChild(more);
+      var grid=document.createElement('div'); grid.className='cs-grid';
+      cards.forEach(function(c){ grid.appendChild(card(c[0],c[1])); });
+      inn.appendChild(head); inn.appendChild(grid);
+      var note=document.createElement('p'); note.className='cs-note'; note.textContent='조회·댓글은 원문 화면에서 확인한 수치입니다. 작성 시점에 따라 달라질 수 있습니다.';
+      if(type==='3'){ note.textContent='병의원은 질문형·정보형 글만 씁니다. 수치는 원문 화면에서 확인한 값입니다.'; }
+      inn.appendChild(note);
+      sec.textContent=''; sec.appendChild(inn); sec.hidden=false;
+    });
+  }
+  fetch('../references_data.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(D){ if(D) fill(D); }).catch(function(){});
 })();
 </script>
 </body>

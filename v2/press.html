@@ -227,6 +227,7 @@
   .pc-table th.th-act { width: 58px; text-align: right; }
   .pc-table th.th-spacer { width: auto; }
   .pc-table .td-name { font-weight: 700; color: var(--ink); white-space: nowrap; padding-right: 12px; }
+  .pop-badge{display:inline-block;flex:none;white-space:nowrap;font-size:10.5px;font-weight:700;line-height:1;color:var(--accent-ink,var(--accent));background:var(--surface);border:1px solid var(--accent);border-radius:999px;padding:2px 6px;margin-left:6px;vertical-align:1px}
   .stop-badge { display: inline-block; font-size: 10px; font-weight: 700; color: var(--ink-3); background: #F2EFE9; border: 1px solid #E0DCD4; border-radius: 4px; padding: 1px 5px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
   @media (prefers-color-scheme: dark) { .stop-badge { color: var(--ink-2); background: #2a2824; border-color: #3a3833; } }
   .pc-table .td-name .also { font-size: 10px; font-weight: 600; color: var(--ink-3); margin-left: 5px; white-space: nowrap; }
@@ -547,6 +548,7 @@ html body .extras-row>*{min-width:0;flex:none;grid-column:auto}
 html body .extras-row>#presetBar[open],html body .extras-row>#compareBox.open{grid-column:1/-1}
 html body .extras-row>#presetBar[open]{order:1}
 html body .extras-row>#compareBox.open{order:2}
+html body .cart-benefit{margin-top:3px;font-size:12px;font-weight:700;color:var(--accent-ink,var(--accent))}html body .cart-benefit[hidden]{display:none}html body .side-benefit{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;padding:6px 8px;border:1px dashed var(--line);border-radius:4px;background:var(--surface);font-size:12px;color:var(--ink)}html body .side-benefit .sb-tag{font-weight:700;color:var(--accent)}html body .side-benefit .sb-nm{font-weight:600;flex:1 1 auto;min-width:0}html body .side-benefit .sb-n,html body .side-benefit .sb-p{font-weight:700;white-space:nowrap}
 html body #presetBar{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:0}
 html body #presetBar>summary,html body #compareToggle{display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;height:38px;padding:0 12px;font-size:13px;font-weight:600;color:var(--ink);border-radius:4px}
 html body #presetBar>summary{justify-content:flex-start;gap:6px}
@@ -739,6 +741,7 @@ html body .compare-scroll{max-height:360px}
     <div class="cart-info">
       <div class="cart-count" id="cartCount">선택 0건</div>
       <div class="cart-total" id="cartTotal">₩0</div>
+      <div class="cart-benefit" id="cartBenefit" hidden></div>
     </div>
     <div class="cart-btns">
       <button class="btn-reset" id="cartReset" type="button">비우기</button>
@@ -954,6 +957,15 @@ function setName(el, n) {
     b.textContent = '발행 중단';
     el.appendChild(b);
   }
+}
+/* 업종별 추천 조합의 대표 지면 6곳만 '인기' 배지 (절제형) */
+function popBadge(el, r) {
+  const d = STATE.data; if (!d) return;
+  const hit = PRESETS.some(p => { const it = p.items[0]; return d.cats[r[0]] === it[0] && r[1] === it[1]; });
+  if (!hit) return;
+  const b = document.createElement('span');
+  b.className = 'pop-badge'; b.textContent = '인기';
+  el.appendChild(b);
 }
 function rowKey(r) { return r[0] + ':' + r[1]; }
 /* 지면(행) 수와 구분되는 고유 매체 수 */
@@ -1237,6 +1249,7 @@ function render() {
         </div>`;
       card.querySelector('.cat-tag').textContent = d.cats[r[0]];
       setName(card.querySelector('.card-name'), r[1]);
+      popBadge(card.querySelector('.card-name'), r);
       gpBox(card.querySelector('.card-name'), r[1]);
       card.querySelector('.members')?.remove();
       if (isSel) {
@@ -1303,6 +1316,7 @@ function render() {
         tr.querySelector('.td-cat').textContent = d.cats[r[0]];
         const nameEl = tr.querySelector('.td-name');
         setName(nameEl, r[1]);
+        popBadge(nameEl, r);
         gpBox(nameEl, r[1]);
         if (isSel) {
           tr.querySelector('.q-minus').onclick = (e) => { e.stopPropagation(); changeQty(key, -1); };
@@ -1359,6 +1373,10 @@ function updateCart() {
     bar.classList.add('show');
   }
 
+  const cb = document.getElementById('cartBenefit');
+  const pressN = items.reduce((a, it) => a + (it.src === 'press' ? (Number(it.qty) || 1) : 0), 0);
+  if (cb) { cb.hidden = !pressN; cb.textContent = pressN ? '[혜택] 블로그 단순 배포 1:1 무료 | ' + pressN + '건 | 0원' : ''; }
+
   const layout = document.getElementById('mainLayout');
   layout.classList.toggle('has-cart', items.length > 0);
   document.getElementById('sideCount').textContent = mix;
@@ -1386,6 +1404,15 @@ function updateCart() {
     row.querySelector('.q-plus').onclick = () => changeQtyId(it.id, 1);
     sideList.appendChild(row);
   });
+  const freeN = items.reduce((a, it) => a + (it.src === 'press' ? (Number(it.qty) || 1) : 0), 0);
+  if (freeN) {
+    const fr = document.createElement('div');
+    fr.className = 'side-benefit';
+    fr.id = 'sideBenefit';
+    fr.innerHTML = '<span class="sb-tag">혜택</span><span class="sb-nm">블로그 단순 배포 1:1 무료</span><span class="sb-n"></span><span class="sb-p">0원</span>';
+    fr.querySelector('.sb-n').textContent = freeN + '건';
+    sideList.appendChild(fr);
+  }
 }
 
 /* ---------- 견적서 ---------- */
