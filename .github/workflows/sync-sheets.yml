@@ -48,7 +48,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add data.json press_data.json cafe_data.json tools/sheet_snapshot.json followers.json v2/assets/followers.json press_sheet.json press_articles.json data/press_state.json
+          for f in data.json press_data.json cafe_data.json tools/sheet_snapshot.json followers.json v2/assets/followers.json press_sheet.json press_articles.json data/press_state.json; do [ -e "$f" ] && git add "$f"; done
           git diff --cached --quiet && { echo "변경 없음"; exit 0; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
