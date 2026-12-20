@@ -479,6 +479,30 @@ window.__recP = fetch('../assets/recommended.json', { cache: 'no-cache' }).then(
   .card.picked { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 
 
+  .gcards-open .gcards{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;align-items:start}
+  .gcard{padding:0!important}
+  .gcard>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:14px 16px}
+  .gcard>summary::-webkit-details-marker{display:none}
+  .gcard>summary h5{grid-column:1;font-size:17px}
+  .gcard .gc-core{grid-column:1;font-size:12.5px;color:var(--ink-2,#555)}
+  .gcard .gc-from{grid-column:2;grid-row:1;text-align:right;white-space:nowrap}
+  .gcard .gc-from b{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums}
+  .gcard .gc-from small{font-size:11px;color:var(--ink-3,#777);margin-left:3px}
+  .gcard .gp0,.gcard .gp1{grid-column:1;justify-self:start;margin-top:4px;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px}
+  .gcard .gp0{background:#F2EFE9;color:#7A736A}
+  .gcard .gp1{background:#E3F1F3;color:#1E6C78}
+  .gcard .gc-arr{grid-column:2;grid-row:2;justify-self:end;font-style:normal;color:var(--ink-3,#777);transition:transform .2s}
+  .gcard[open] .gc-arr{transform:rotate(180deg)}
+  .gcard[open]>summary{border-bottom:1px solid var(--line,#ddd)}
+  .gcard dl{padding:12px 16px 4px;gap:0}
+  .gcard dl div{align-items:center;padding:9px 0;border-bottom:1px dashed var(--line,#ddd)}
+  .gcard dl div:last-child{border-bottom:0}
+  .gcard dt{display:flex;align-items:center;gap:8px;color:var(--ink,#111)}
+  .gcard .gq{font-size:16px;font-weight:900}
+  .gcard .gr{font-style:normal;font-size:12.5px;font-weight:900;color:#fff;background:#D8261C;border-radius:6px;padding:2px 7px}
+  .gcard dd{font-size:15.5px;font-weight:800}
+  .gcard dl div:nth-child(n+2) dd{color:#C4231A}
+  .gcard [data-gsample]{padding:0 16px 14px}
   .gcards-open{margin:0 0 8px}
   .gcards-open .go-h{margin:0 0 6px;font-size:13px;color:var(--ink)}
   .gcards-open .go-h small{color:var(--ink-3);font-weight:600;font-size:11px}
@@ -754,12 +778,12 @@ window.__recP = fetch('../assets/recommended.json', { cache: 'no-cache' }).then(
   </div>
 
   <section class="gcards-open" aria-label="카페바이럴 등급별 단가표">
-    <p class="go-h"><b>카페바이럴 등급별 단가</b> <small>VAT 별도 · 최소 10건</small></p>
+    <p class="go-h"><b>카페바이럴 등급별 단가</b> <small>VAT 별도 · 최소 10건 · 누르면 건수별 금액표가 펼쳐집니다</small></p>
       <div class="gcards">
-      <div class="gcard"><h5>스탠다드</h5><p class="gc-d">원고 X · 댓1+대댓1</p><dl><div><dt>1건</dt><dd>13,000원</dd></div><div><dt>50건 · 10%↓</dt><dd>585,000원</dd></div><div><dt>100건 · 15%↓</dt><dd>1,105,000원</dd></div><div><dt>200건 · 20%↓</dt><dd>2,080,000원</dd></div></dl><p class="gc-d">1+1 미적용</p><div data-gsample="스탠다드"></div></div>
-      <div class="gcard"><h5>디럭스</h5><p class="gc-d">원고 O · 수정2회 · 댓1+대댓1</p><dl><div><dt>1건</dt><dd>16,000원</dd></div><div><dt>50건 · 10%↓</dt><dd>720,000원</dd></div><div><dt>100건 · 15%↓</dt><dd>1,360,000원</dd></div><div><dt>200건 · 20%↓</dt><dd>2,560,000원</dd></div></dl><p class="gc-d">1+1 추가 발행 포함</p><div data-gsample="디럭스"></div></div>
-      <div class="gcard"><h5>프리미엄</h5><p class="gc-d">원고 O · 수정2회 · 댓2+대댓2</p><dl><div><dt>1건</dt><dd>18,000원</dd></div><div><dt>50건 · 10%↓</dt><dd>810,000원</dd></div><div><dt>100건 · 15%↓</dt><dd>1,530,000원</dd></div><div><dt>200건 · 20%↓</dt><dd>2,880,000원</dd></div></dl><p class="gc-d">1+1 추가 발행 포함</p><div data-gsample="프리미엄"></div></div>
-      <div class="gcard"><h5>로얄</h5><p class="gc-d">원고 O · 수정2회 · 댓5+대댓5</p><dl><div><dt>1건</dt><dd>35,000원</dd></div><div><dt>50건 · 10%↓</dt><dd>1,575,000원</dd></div><div><dt>100건 · 15%↓</dt><dd>2,975,000원</dd></div><div><dt>200건 · 20%↓</dt><dd>5,600,000원</dd></div></dl><p class="gc-d">1+1 추가 발행 포함</p><div data-gsample="로얄"></div></div>
+      <details class="gcard"><summary><h5>스탠다드</h5><span class="gc-core">원고 직접 제공 · 댓글 1 + 대댓글 1</span><span class="gc-from"><b>13,000원</b><small>/ 1건</small></span><span class="gp0">1+1 미적용</span><i class="gc-arr" aria-hidden="true">▾</i></summary><dl><div><dt><b class="gq">1건</b></dt><dd>13,000원</dd></div><div><dt><b class="gq">50건</b><em class="gr">10% 할인</em></dt><dd>585,000원</dd></div><div><dt><b class="gq">100건</b><em class="gr">15% 할인</em></dt><dd>1,105,000원</dd></div><div><dt><b class="gq">200건</b><em class="gr">20% 할인</em></dt><dd>2,080,000원</dd></div></dl><div data-gsample="스탠다드"></div></details>
+      <details class="gcard"><summary><h5>디럭스</h5><span class="gc-core">원고 작성 · 수정 2회 · 댓글 1 + 대댓글 1</span><span class="gc-from"><b>16,000원</b><small>/ 1건</small></span><span class="gp1">1+1 추가 발행 포함</span><i class="gc-arr" aria-hidden="true">▾</i></summary><dl><div><dt><b class="gq">1건</b></dt><dd>16,000원</dd></div><div><dt><b class="gq">50건</b><em class="gr">10% 할인</em></dt><dd>720,000원</dd></div><div><dt><b class="gq">100건</b><em class="gr">15% 할인</em></dt><dd>1,360,000원</dd></div><div><dt><b class="gq">200건</b><em class="gr">20% 할인</em></dt><dd>2,560,000원</dd></div></dl><div data-gsample="디럭스"></div></details>
+      <details class="gcard"><summary><h5>프리미엄</h5><span class="gc-core">원고 작성 · 수정 2회 · 댓글 2 + 대댓글 2</span><span class="gc-from"><b>18,000원</b><small>/ 1건</small></span><span class="gp1">1+1 추가 발행 포함</span><i class="gc-arr" aria-hidden="true">▾</i></summary><dl><div><dt><b class="gq">1건</b></dt><dd>18,000원</dd></div><div><dt><b class="gq">50건</b><em class="gr">10% 할인</em></dt><dd>810,000원</dd></div><div><dt><b class="gq">100건</b><em class="gr">15% 할인</em></dt><dd>1,530,000원</dd></div><div><dt><b class="gq">200건</b><em class="gr">20% 할인</em></dt><dd>2,880,000원</dd></div></dl><div data-gsample="프리미엄"></div></details>
+      <details class="gcard"><summary><h5>로얄</h5><span class="gc-core">원고 작성 · 수정 2회 · 댓글 5 + 대댓글 5</span><span class="gc-from"><b>35,000원</b><small>/ 1건</small></span><span class="gp1">1+1 추가 발행 포함</span><i class="gc-arr" aria-hidden="true">▾</i></summary><dl><div><dt><b class="gq">1건</b></dt><dd>35,000원</dd></div><div><dt><b class="gq">50건</b><em class="gr">10% 할인</em></dt><dd>1,575,000원</dd></div><div><dt><b class="gq">100건</b><em class="gr">15% 할인</em></dt><dd>2,975,000원</dd></div><div><dt><b class="gq">200건</b><em class="gr">20% 할인</em></dt><dd>5,600,000원</dd></div></dl><div data-gsample="로얄"></div></details>
     </div>
   </section>
 
@@ -862,10 +886,6 @@ window.__recP = fetch('../assets/recommended.json', { cache: 'no-cache' }).then(
     </div>
   </div>
 
-  <details class="setbar" id="setBar" open>
-    <summary>⚡ 원클릭 추천 세트 <span class="xs-hint">자주 집행하는 카페 + 등급·건수를 견적함에 한 번에</span></summary>
-    <div class="sets" id="setList"></div>
-  </details>
 
   <div class="summary-bar">
     <span id="resultCount">불러오는 중...</span>
@@ -956,7 +976,7 @@ window.__recP = fetch('../assets/recommended.json', { cache: 'no-cache' }).then(
     <label class="sel-opt" for="selNight"><input type="checkbox" id="selNight"><span>주말 · 야간(18:00 이후) 발행 <small>+10,000원/건</small></span></label>
     <div class="sel-sum" id="selSum" aria-live="polite"></div>
     <div class="sel-btns">
-      <button class="btn-guide" id="selGuide" type="button">선택한 카페로 가이드 작성</button>
+      <button class="btn-guide" id="selGuide" type="button">담은 카페로 바로 작성 가이드 쓰기</button>
       <button class="btn-reset" id="selCart" type="button">견적함 담기</button>
       <button class="btn-copy" id="selCopy" type="button">전체 복사</button>
       <a class="btn-kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 문의</a>
@@ -968,7 +988,7 @@ window.__recP = fetch('../assets/recommended.json', { cache: 'no-cache' }).then(
 
 /* ===== 공유 견적함 (index.html · ./press.html · cafe.html 공통 localStorage) ===== */
 const SQ_KEY = 'sp_shared_quote_v1';
-const SQ_LABEL = { hot: '핫딜', press: '언론', cafe: '카페' };
+const SQ_LABEL = { hot: '핫딜', press: '언론', cafe: '카페', insta: '인스타' };
 const SQ = {
   read() {
     try {
@@ -1117,42 +1137,6 @@ function buildRec(d, rec) {
 const REC_BADGE = '<span class="rb">⭐ 추천</span>';
 const POP_BADGE = '<span class="pop-badge" style="margin-right:6px">인기</span>';
 let POP_LIST = [], POP_SET = new Set();
-const SETS = [
-  { label: '입문 세트', note: '카페 4곳', cafes: 4, q: { dlx: 30 } },
-  { label: '인기 세트', note: '카페 6곳', cafes: 6, q: { dlx: 40, prm: 20 } },
-  { label: '집중 세트', note: '카페 8곳', cafes: 8, q: { dlx: 70, prm: 50, royal: 5 } }
-];
-const SET_GN = { dlx: '디럭스', prm: '프리미엄', royal: '로얄' };
-function setTotal2(st) {
-  let n = 0, sub = 0;
-  Object.keys(st.q).forEach(g => { n += st.q[g]; sub += st.q[g] * PRICE[g]; });
-  return { n, total: Math.round(sub * (100 - discountRate(n)) / 100), rate: discountRate(n) };
-}
-function renderSets() {
-  const box = document.getElementById('setList'); if (!box) return;
-  box.innerHTML = '';
-  SETS.forEach(st => {
-    const t = setTotal2(st);
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'sbtn';
-    b.innerHTML = '<b></b><span></span>';
-    b.querySelector('b').textContent = st.label + ' · ' + Math.round(t.total / 10000) + '만원';
-    b.querySelector('span').textContent = Object.keys(st.q).map(g => SET_GN[g] + ' ' + st.q[g] + '건').join(' + ') + ' · ' + st.note + (t.rate ? ' · ' + t.rate + '% 할인 반영' : '') + ' · 1+1 무료 별도(VAT 별도)';
-    b.onclick = () => applyCafeSet(st);
-    box.appendChild(b);
-  });
-}
-function applyCafeSet(st) {
-  const list = POP_LIST.slice(0, st.cafes).map(c => IDX.get(c)).filter(i => i !== undefined);
-  if (!list.length) { sqToast('추천 세트를 만들 카페 정보를 불러오는 중입니다'); return; }
-  SEL.rows = list.slice(); SEL.cnt = {}; list.forEach(i => { SEL.cnt[i] = 0; });
-  SEL.q = { std: 0, dlx: 0, prm: 0, royal: 0 };
-  Object.keys(st.q).forEach(g => { SEL.q[g] = st.q[g]; SEL.last = g; });
-  SEL.night = false;
-  spreadToCafes(); saveSel(); refreshSelMarks(); renderSel();
-  document.getElementById('selCart').click();
-}
-
 /* ---------- 카페바이럴 등급 단가 ---------- */
 const GRADE_NAME = { std: '스탠다드', dlx: '디럭스', prm: '프리미엄', royal: '로얄' };
 const GRADE_DESC = {
@@ -1262,7 +1246,6 @@ function applyData(d, rec) {
   buildChips();
   renderList();
   renderSel();
-  renderSets();
 }
 
 function buildRecPanel() {
@@ -2005,7 +1988,6 @@ function bind() {
   window.addEventListener('resize', () => { applyView(); syncBarHeight(); });
 }
 
-if (window.innerWidth < 640) { const sb = document.getElementById('setBar'); if (sb) sb.open = false; }
 applyView();
 bind();
 Promise.all([window.__cafeP, window.__recP])

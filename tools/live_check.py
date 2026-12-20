@@ -35,7 +35,7 @@ V2_PAGES = ["index", "products", "sns-products", "cafe", "press", "instagram", "
             "proposal-1", "proposal-2", "proposal-3", "proposal-4", "proposal-5",
             "proposal-in-1", "proposal-in-2", "proposal-in-3", "proposal-in-4"]
 V2_FILES = ["v2/data.json", "v2/assets/cta.js", "v2/assets/mock.js", "v2/assets/nav.css", "v2/assets/nav.js",
-            "v2/assets/unify.js", "v2/assets/power-threads.js", "followers.json"]
+            "v2/assets/unify.js", "v2/assets/power-threads.js", "v2/assets/quote-guide.js", "followers.json"]
 # 페이지에 이 문자열이 있어야 '새 버전이 반영됐다'고 본다
 MARKERS = {
     "proposal.html": ['class="mk"', "3,000"],
@@ -115,9 +115,9 @@ def check_render(base):
     fails = []
     with sync_playwright() as pw:
         br = pw.chromium.launch()
-        for vw, vh, tag in ((1440, 900, "PC"), (390, 844, "모바일")):
+        for vw, vh, tag in ((1440, 900, "PC"), (820, 1180, "태블릿"), (390, 844, "모바일")):
             ctx = br.new_context(viewport={"width": vw, "height": vh})
-            for p in [f"{x}.html?client=1" for x in PAGES if x != "proposal"] + [f"proposal.html?type={i}&client=1" for i in range(1, 6)]:
+            for p in [f"{x}.html?client=1" for x in PAGES if x != "proposal"] + [f"proposal.html?type={i}&client=1" for i in range(1, 6)] + [f"v2/{x}.html?client=1" for x in V2_PAGES if x != "proposal"] + [f"v2/proposal.html?type={i}&client=1" for i in (1, 2, 4, 5)]:
                 pg = ctx.new_page()
                 errs, bad = [], []
                 pg.on("pageerror", lambda e, errs=errs: errs.append(str(e)[:80]))

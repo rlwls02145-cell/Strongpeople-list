@@ -92,6 +92,14 @@
   .setbar .sbtn span{font-size:11.5px;color:var(--ink-2,#41546B);line-height:1.45;word-break:keep-all}
   .setbar .sbtn em{font-style:normal;font-weight:800;color:var(--accent-ink,var(--accent))}
   @media (max-width:640px){.setbar .sets{grid-template-columns:1fr}}
+  .b11hero{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:14px 0 6px;padding:20px clamp(16px,3vw,28px);border-radius:16px;background:var(--accent,#1E6C78);color:#fff}
+  .b11hero .b11-tag{flex:none;padding:8px 16px;border-radius:10px;background:#FFD23F;color:#0B0B0B;font-family:var(--mono);font-size:clamp(22px,3vw,30px);font-weight:900;line-height:1}
+  .b11hero .b11-tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 260px}
+  .b11hero strong{font-size:clamp(20px,2.6vw,28px);font-weight:900;letter-spacing:-.03em;line-height:1.25}
+  .b11hero .b11-tx span{font-size:clamp(14px,1.5vw,17px);font-weight:700;opacity:.95}
+  .b11hero .b11-sub{font-style:normal;font-size:12.5px;opacity:.8}
+  .qfree{display:block;margin-top:2px;font-size:12.5px;font-weight:800;color:var(--accent-ink,#1E6C78)}.qfree[hidden]{display:none}
+  .qguide{border:0;border-radius:10px;background:#1E6C78;color:#fff;font:inherit;font-weight:800;font-size:12.5px;padding:0 12px;min-height:40px;cursor:pointer;line-height:1.25}
   .pop-badge{display:inline-block;flex:none;white-space:nowrap;font-size:10.5px;font-weight:700;line-height:1;color:var(--accent-ink,var(--accent));background:var(--card,var(--surface,#fff));border:1px solid var(--accent);border-radius:999px;padding:2px 6px}
 
   *,*::before,*::after{box-sizing:border-box}
@@ -605,6 +613,7 @@
       <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
     </nav>
     <script src="./assets/nav.js" defer></script>
+    <script src="./assets/quote-guide.js"></script>
   </div>
 </header>
 
@@ -612,7 +621,7 @@
   <div class="hero-in">
     <div class="hero-flex">
       <div>
-        <h1><span class="fx-hl">핫딜은 글보다, 올릴 곳이 먼저입니다.</span></h1>
+        <h1><span class="fx-hl">핫딜 글은 잘 써도, 올릴 곳을 잘못 고르면 묻힙니다.</span></h1>
         <div class="hero-act">
           <a class="hbtn p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기 <i>↗</i></a>
           <a class="hbtn g" href="#list">단가표 먼저 보기</a>
@@ -641,10 +650,11 @@
     <button type="button" class="csvbtn" id="csvBtn" title="지금 화면에 보이는 목록을 엑셀에서 열리는 CSV 파일로 저장합니다">엑셀(CSV) 내려받기</button>
   </div>
 
-  <details class="setbar" id="setBar" open>
-    <summary>⚡ 원클릭 추천 세트 <span class="xs-hint">누르면 견적함에 한 번에 담깁니다</span></summary>
-    <div class="sets" id="setList"></div>
-  </details>
+  <section class="b11hero" id="b11hero" aria-label="1+1 핫딜 무료 추가">
+    <b class="b11-tag">1+1</b>
+    <div class="b11-tx"><strong>1+1 핫딜 무료 추가</strong><span>1건 신청하면 1건이 더 올라갑니다</span></div>
+    <em class="b11-sub">일반배포 제외 · 하위 등급 무료 건은 상담 시 확정</em>
+  </section>
 
   <section class="filters" aria-label="필터">
     <div class="frow">
@@ -665,7 +675,6 @@
   </a>
 
   <section id="list">
-    <div class="b11bar" id="b11bar"><b>1+1</b><span>핫딜 전 등급 무료 추가. 1건 신청하면 1건이 더 올라갑니다.</span></div>
     <div class="listhead">
       <span class="cnt" id="cnt">불러오는 중…</span>
       <a class="reflink" href="./references.html?tab=hotdeal&client=1">핫딜 레퍼런스 ↗</a>
@@ -755,10 +764,12 @@
     <div class="qsum">
       <span class="c" id="qc">선택 0개</span>
       <span class="t" id="qt">0원<s>VAT 별도</s></span>
+      <span class="qfree" id="qfree" hidden></span>
     </div>
     <div class="qacts">
       <button class="qi" id="qclear" type="button" aria-label="선택 비우기" title="비우기">✕</button>
       <button class="qi" id="qsheet" type="button" aria-label="견적서 보기" title="견적서 보기">견적서</button>
+      <button class="qguide" id="qguide" type="button">담은 채널로 바로 작성 가이드 쓰기</button>
       <button class="qcopy" id="qcopy" type="button">견적 복사</button>
       <a class="qkakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
     </div>
@@ -803,7 +814,7 @@
 <script>
 /* ===== 공유 견적함 (index · press · cafe 공통 localStorage) ===== */
 const SQ_KEY = 'sp_shared_quote_v1';
-const SQ_LABEL = { hot: '핫딜', press: '언론', cafe: '카페' };
+const SQ_LABEL = { hot: '핫딜', press: '언론', cafe: '카페', insta: '인스타' };
 const SQ = {
   read() {
     try {
@@ -1349,36 +1360,6 @@ function rowHtml(r, sel, compact) {
 }
 
 
-/* ---------- 원클릭 추천 세트 ---------- */
-const SETS = [
-  { label: '입문 세트', note: '핫딜 첫 집행', items: [['cafe_hotdeal','레몬테라스'],['cafe_hotdeal','베베라운지'],['cafe_hotdeal','송파강동맘톡'],['cafe_hotdeal','세종맘놀이터'],['comm_hotdeal','셀프인테리어'],['comm_hotdeal','핫딜언니'],['comm_hotdeal','딜바다'],['comm_hotdeal','마이민트'],['comm_hotdeal','디시인사이드']] },
-  { label: '인기 세트', note: '자주 집행하는 채널', items: [['cafe_hotdeal','맘이베베'],['cafe_hotdeal','맘스홀릭베이비'],['cafe_hotdeal','레몬테라스'],['cafe_hotdeal','베베라운지'],['cafe_hotdeal','송파강동맘톡'],['cafe_hotdeal','부산맘'],['comm_hotdeal','핫딜언니'],['comm_hotdeal','딜바다'],['comm_hotdeal','인벤'],['comm_hotdeal','뽐뿌'],['comm_hotdeal','더쿠'],['comm_general','뽐뿌'],['comm_general','더쿠']] },
-  { label: '집중 세트', note: '카페·커뮤니티 전방위', items: [['cafe_hotdeal','맘이베베'],['cafe_hotdeal','맘스홀릭베이비'],['cafe_hotdeal','레몬테라스'],['cafe_hotdeal','베베라운지'],['cafe_hotdeal','송파강동맘톡'],['cafe_hotdeal','부산맘'],['cafe_hotdeal','꽃보다분당'],['cafe_hotdeal','다이렉트결혼준비'],['cafe_hotdeal','세종맘놀이터'],['cafe_hotdeal','아이러브맘'],['comm_hotdeal','핫딜언니'],['comm_hotdeal','딜바다'],['comm_hotdeal','인벤'],['comm_hotdeal','뽐뿌'],['comm_hotdeal','더쿠'],['comm_hotdeal','에펨코리아'],['comm_hotdeal','인스티즈'],['comm_hotdeal','정가거부'],['comm_general','뽐뿌'],['comm_general','더쿠'],['comm_general','에펨코리아'],['comm_general','네이트판'],['comm_general','디미토리'],['comm_general','인벤']] }
-];
-function setRows(st) {
-  return st.items.map(([tab, nm]) => ROWS.find(r => r.tab === tab && recNorm(r.name) === recNorm(nm))).filter(Boolean);
-}
-function manWon(n) { return Math.round(n / 10000) + '만원'; }
-function renderSets() {
-  const box = document.getElementById('setList'); if (!box) return;
-  box.innerHTML = '';
-  SETS.forEach(st => {
-    const rows = setRows(st); if (!rows.length) return;
-    const sum = rows.reduce((a, r) => a + r.price, 0);
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'sbtn';
-    b.innerHTML = '<b></b><span></span>';
-    b.querySelector('b').textContent = st.label + ' · ' + manWon(sum);
-    b.querySelector('span').textContent = st.note + ' · ' + rows.length + '곳 1건씩 (VAT 별도)';
-    b.onclick = () => {
-      rows.forEach(r => SQ.set({ src: 'hot', key: r.tab + ':' + r.no, name: r.name, sub: [SECTION_TITLE[r.tab], r.board].filter(Boolean).join(' · '), price: r.price, qty: 1 }));
-      renderList();
-      toast(st.label + ' ' + rows.length + '곳(' + won(sum) + ')을 견적함에 담았습니다');
-    };
-    box.appendChild(b);
-  });
-}
-
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
@@ -1424,6 +1405,7 @@ function totals() {
   return { items, qty, base, night, extra, sum, vat: Math.round(sum * 1.1) };
 }
 
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#qguide')) { if (!window.SPQG || !SPQG.go('hot')) toast('견적함에 담은 채널이 없습니다'); } });
 function updateBar() {
   const { items, qty, sum, night, extra } = totals();
   const bar = document.getElementById('qbar');
@@ -1434,6 +1416,8 @@ function updateBar() {
   document.getElementById('qnight').checked = night;
   document.getElementById('qnightx').textContent = night ? `+${won(extra)} (${qty}건 × ${won(NIGHT_FEE)})` : `건당 +${won(NIGHT_FEE)}`;
   document.getElementById('qt').innerHTML = `${won(sum)}<s>VAT 별도</s>`;
+  const fN = items.reduce((a, it) => a + (it.src === 'hot' && !/일반배포/.test(it.sub || '') ? qtyOf(it) : 0), 0);
+  const fe = document.getElementById('qfree'); fe.hidden = !fN; fe.textContent = fN ? `+${fN}건 1+1 무료 (하위 등급 · 상담 시 확정)` : '';
   bar.classList.add('on');
 }
 
@@ -1448,7 +1432,7 @@ function quoteText(items, client) {
     ? `주말·야간(18:00 이후) 발행: 적용 (+건당 ${won(NIGHT_FEE)} × 총 ${qty}건 = +${won(extra)})`
     : '주말·야간(18:00 이후) 발행: 미적용';
   const free = items.reduce((a, it) => a + (it.src === 'hot' && !/일반배포/.test(it.sub || '') ? qtyOf(it) : 0), 0);
-  if (free) lines.push(`- [혜택] 1+1 무료 추가 (${free}건 · 0원)`);
+  if (free) lines.push(`- [혜택] +${free}건 1+1 무료 (하위 등급 · 상담 시 확정 · 0원)`);
   const cntLine = free ? `■ 총 건수: ${qty}건 (1+1 무료 ${free}건 포함 총 ${qty + free}건)` : `■ 총 건수: ${qty}건`;
   const benefit = free ? [`[혜택 적용: ${free}건 신청 + 무료 ${free}건 = 총 ${free * 2}건]`] : [];
   return [...benefit, head, '■ 선택 채널', ...lines, `${cntLine} · 채널 합계 ${won(base)}`, `■ 옵션`, opt,
@@ -1491,7 +1475,7 @@ function paintModal() {
   const freeN = items.reduce((a, it) => a + (it.src === 'hot' && !/일반배포/.test(it.sub || '') ? qtyOf(it) : 0), 0);
   if (freeN) {
     const tr = document.createElement('tr'), nm = document.createElement('td'), nmB = document.createElement('b'), qd = document.createElement('td'), pd = document.createElement('td');
-    nmB.className = 'rnm'; nmB.textContent = '[혜택] 1+1 무료 추가'; nm.appendChild(nmB);
+    nmB.className = 'rnm'; nmB.textContent = '[혜택] +' + freeN + '건 1+1 무료 (하위 등급 · 상담 시 확정)'; nm.appendChild(nmB);
     qd.textContent = freeN + '건'; pd.style.fontWeight = '700'; pd.textContent = '0원';
     tr.append(nm, qd, pd);
     body.appendChild(tr);
@@ -1577,10 +1561,8 @@ function boot() {
   buildRows();
   renderChips();
   renderList();
-  renderSets();
 }
 /* 추천 목록(작은 정적 파일)을 먼저 받고 그린다. 1.2초 안에 못 받으면 추천 없이 먼저 그린 뒤 도착하면 다시 그린다 */
-if (window.innerWidth < 640) { const sb = document.getElementById('setBar'); if (sb) sb.open = false; }
 let recReady = false;
 const recFetch = fetch('../assets/recommended.json').then(r => r.ok ? r.json() : null).catch(() => null);
 Promise.race([recFetch, new Promise(res => setTimeout(() => res('late'), 1200))]).then(j => {
@@ -1612,7 +1594,6 @@ if (location.protocol.startsWith('http')) {
       buildRows();
       renderChips();
       renderList();
-      renderSets();
     })
     .catch(() => {});
 }

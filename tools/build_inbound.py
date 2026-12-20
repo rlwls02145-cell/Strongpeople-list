@@ -182,24 +182,21 @@ def general_parts(src):
 
 def in1(src):
     p = general_parts(src)
-    cycle = ('      <ol class="x12-cyc" aria-label="진행 4단계">\n'
-             "        <li><b>1 · 발견</b>인스타 221만</li>\n        <li><b>2 · 대화</b>스레드</li>\n"
-             "        <li><b>3 · 검색</b>네이버 카페</li>\n        <li><b>4 · 전환</b>7~14일 뒤 수정</li>\n      </ol>\n")
     top = hero(False, "(주)강한사람들 · 예전에 함께한 담당자께",
                "신상품 올렸는데 조용하면,<br><em>본 사람이 없는 겁니다.</em>",
                "인스타 221만에 먼저 띄우고, 스레드에서 말을 붙입니다.\n2단계 상품은 카페 글을 7~14일 뒤 추천 글로 고칩니다.\n상품 링크 하나면 원고 샘플 1건부터 보냅니다.",
                [('<span data-count>221</span><small>만</small>', "직영 인스타 8개 페이지 팔로워"),
                 ("<span>3,000</span><small>곳+</small>", "침투 가능한 네이버 카페"),
                 ("8<small>단계</small>", "촬영부터 언론 PR까지 한 팀"),
-                ("<span>31</span><small>%</small>", "패키지 최대 할인")], cycle)
+                ("<span>44</span><small>%</small>", "패키지 최대 혜택")])
     body = (why("in-new", "그 사이에<br>세 가지가 늘었습니다.", [
                 ("인스타 221만, 직영 8개 지면", '카페에 올리기 전에 <span class="fx-hl">먼저 눈에 띄게 만듭니다.</span> 일상의 모든것 64.6만부터 먹을까 9.2만까지 직접 운영합니다.'),
                 ("스레드 후킹 글", "첫 줄에서 손을 멈추게 하고 브랜드명은 마지막 타래에 꺼냅니다. 1건 20,000원부터, 최소 10건입니다."),
                 ("2단계 시차 전환형", "일상 질문 글로 댓글을 먼저 모으고 7~14일 뒤 추천 글로 고칩니다. 10건 25만 원부터입니다.")], False)
             + compare(False)
-            + jump([("in-new", "새로 붙은 것"), ("t1-weapon", "진행 기준"), ("t1-flow", "8단계"), ("t1-pkg", "패키지"), ("t1-insta", "인스타"), ("in-go", "시작하기")])
-            + mock("광고 본 사람이 검색창에 브랜드를 치면, 이렇게 보이는 것을 목표로 합니다.")
-            + p["t1-weapon"] + p["t1-flow"] + p["t1-expand"] + p["t1-pkg"] + p["t1-insta"]
+            + jump([("in-new", "새로 붙은 것"), ("t1-flow", "8단계"), ("t1-pkg", "패키지"), ("t1-insta", "인스타"), ("in-go", "시작하기")])
+            + p["t1-flow"] + p["t1-expand"] + p["t1-pkg"] + p["t1-insta"]
+            + mock("광고 본 사람이 검색창에 브랜드를 치면, 이렇게 보이는 것을 목표로 합니다.") + p["t1-weapon"]
             + route("in-go", "Restart", "다시 시작하는 데 링크 하나면 됩니다.", [
                 ("01", "상품 링크 보내기", "지금 팔고 있는 상품이나 이번에 밀고 싶은 것 하나만 알려 주세요."),
                 ("02", "비교 리포트와 맞춤 샘플 1건", "계약 얘기 전에 경쟁사 비교 리포트와 기획안·샘플부터 보냅니다. 비용은 없습니다."),
@@ -230,8 +227,8 @@ def in3(src):
                 ("01", "상품 링크 · 채널 확정", "1일차에 상담하고 채널을 정합니다."),
                 ("02", "원고 컨펌", "2일차에 원고를 보고 고칠 곳을 말씀해 주시면 됩니다."),
                 ("03", "순차 발행 · 삭제 시 1회 재진행", "24시간 안에 삭제된 글은 기존 원고로 1회 무상 재진행합니다.")])
-            + mock("검색창에서 이렇게 보이는 것을 목표로 합니다.")
-            + p["t1-weapon"] + p["t1-flow"] + p["t1-expand"] + p["t1-pkg"] + p["t1-insta"])
+            + p["t1-flow"] + p["t1-expand"] + p["t1-pkg"] + p["t1-insta"]
+            + mock("검색창에서 이렇게 보이는 것을 목표로 합니다.") + p["t1-weapon"])
     return dict(agency=False, top=top, body=body,
                 title="지금 브랜드 이름 쳐 보세요. 첫 화면에 누구 글이 뜹니까? | 강한사람들",
                 desc="원고 샘플 1건은 비용 없이 먼저 씁니다. 상품 링크 하나면 채널을 다시 잡습니다. 동시 관리 100곳 상한.",
@@ -350,7 +347,7 @@ def build(src, n, spec):
     tail, c = re.subn(r"<script>\n\(function \(\) \{\n  var TALLY = .*?\n</script>\n", "", tail, flags=re.S)
     if c != 1:
         fail("유형 전환 스크립트 %d회" % c)
-    tail = swap(tail, "var KEY = 'sp.proposal.toggles.v9';", "var KEY = 'sp.proposal.in%d.toggles.v1';" % n)
+    tail = swap(tail, "var KEY = 'sp.proposal.toggles.v10';", "var KEY = 'sp.proposal.in%d.toggles.v1';" % n)
     # precision.js 를 고쳤으므로 원본 버전보다 하나 올려 캐시를 비운다(원본 버전 번호는 수시로 바뀐다)
     tail, hit = re.subn(r"(\./assets/precision\.js\?v=)(\d+)", lambda m: m.group(1) + str(int(m.group(2)) + 1), tail)
     if hit != 1:

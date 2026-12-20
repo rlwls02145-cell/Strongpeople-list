@@ -16,11 +16,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://proposal.strongpeople-ad.com/assets/og.png">
 <meta name="twitter:title" content="인스타 채널 리스트 | (주)강한사람들">
-<meta name="twitter:description" content="인스타 106곳 단가와 팔로워를 한 화면에 모았습니다. 패키지 가능 파워페이지 8곳과 건당 단가를 함께 봅니다.">
-<meta name="description" content="인스타 106곳 단가와 팔로워를 한 화면에 모았습니다. 패키지 가능 파워페이지 8곳과 건당 단가를 함께 봅니다.">
+<meta name="twitter:description" content="인스타 106곳, 팔로워와 건당 단가를 나란히 놓았습니다. 패키지 가능 파워페이지 8곳과 건당 단가를 함께 봅니다.">
+<meta name="description" content="인스타 106곳, 팔로워와 건당 단가를 나란히 놓았습니다. 패키지 가능 파워페이지 8곳과 건당 단가를 함께 봅니다.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="인스타 채널 리스트 | (주)강한사람들">
-<meta property="og:description" content="인스타 106곳 단가와 팔로워를 한 화면에 모았습니다. 패키지 가능 파워페이지 8곳과 건당 단가를 함께 봅니다.">
+<meta property="og:description" content="인스타 106곳, 팔로워와 건당 단가를 나란히 놓았습니다. 패키지 가능 파워페이지 8곳과 건당 단가를 함께 봅니다.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
@@ -693,10 +693,9 @@
 
 <section class="hero">
   <div class="hero-in">
-    <h1><span class="fx-hl">인스타 <span id="hN">106</span>곳 단가와 팔로워를 한 화면에 모았습니다.</span></h1>
+    <h1><span class="fx-hl">인스타 <span id="hN">106</span>곳, 팔로워와 건당 단가를 나란히 놓았습니다.</span></h1>
     <div class="ig-sum">
       <div><b data-n="hN2">106곳</b><span>전체 채널</span></div>
-      <div><b id="hMin">150,000원</b><span>최저 건당 단가</span></div>
     </div>
     <div class="hero-act">
       <a class="hbtn p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">30초 신청하기 <i>↗</i></a>
@@ -794,6 +793,18 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp
 const CAT0 = (() => { const v = new URLSearchParams(location.search).get('cat'); return v !== null && /^[0-7]$/.test(v) ? +v : -1; })();
 const ST = { q: '', k: CAT0, sort: 'cat', bud: 0, pw: new URLSearchParams(location.search).get('tier') === 'power' };
 const SEL = new Set();
+/* 통합 견적함(sp_shared_quote_v1) 연동: 선택한 채널을 src:'insta' 항목으로 같이 저장 */
+const SQ_KEY = 'sp_shared_quote_v1';
+const SQI = {
+  read() { try { return JSON.parse(localStorage.getItem(SQ_KEY) || '[]') || []; } catch (e) { return []; } },
+  write(l) { try { localStorage.setItem(SQ_KEY, JSON.stringify(l)); } catch (e) {} },
+  sync() {
+    const keep = SQI.read().filter(x => x.src !== 'insta');
+    ROWS.filter(r => SEL.has(r.a)).forEach(r => keep.push({ id: 'insta:' + r.a, src: 'insta', key: r.a, name: r.n + ' (@' + r.a + ')', sub: '인스타 · ' + (CATN[r.k] || r.c || ''), price: r.p > 0 ? r.p : 0, qty: 1 }));
+    SQI.write(keep);
+  },
+  load() { SQI.read().filter(x => x.src === 'insta').forEach(x => SEL.add(x.key)); }
+};
 const KAKAO = 'https://pf.kakao.com/_xezeMn';
 let ROWS = DATA.rows;
 const CATN = {};
@@ -877,7 +888,6 @@ function head() {
   const tot = paintPP();
   document.getElementById('hN').textContent = ROWS.length;
   document.querySelector('[data-n=hN2]').textContent = ROWS.length + '곳';
-  document.getElementById('hMin').textContent = won(Math.min.apply(null, ROWS.filter(r => r.p > 0).map(r => r.p))) + '원';
   window.__ppTotal = tot;
 }
 document.getElementById('q').addEventListener('input', e => { ST.q = e.target.value; paint(); });
@@ -885,6 +895,7 @@ document.getElementById('qclr').addEventListener('click', () => { const i = docu
 document.getElementById('sort').addEventListener('change', e => { ST.sort = e.target.value; paint(); });
 document.getElementById('chips').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; const k = +b.dataset.k; ST.pw = k === -2; ST.k = k === -2 ? -1 : k; paintChips(); paint(); });
 function selBar() {
+  SQI.sync();
   const L = ROWS.filter(r => SEL.has(r.a));
   const sum = L.reduce((t, r) => t + (r.p > 0 ? r.p : 0), 0);
   const el = document.getElementById('sel');
@@ -925,6 +936,7 @@ document.getElementById('pp').addEventListener('click', e => {
   }
   card.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
 });
+SQI.load();
 head(); paintChips(); paint(); renderSets();
 if (window.innerWidth < 640) { const sb = document.getElementById('setBar'); if (sb) sb.open = false; }
 /* followers.json 수치가 화면 값보다 우선 — 다시 받아 덮어쓴다 */

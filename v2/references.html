@@ -414,6 +414,13 @@
     .hotview{display:flex;width:100%;margin:0 0 10px}
     .hotview .hv{flex:1;min-height:44px;font-size:13px}
   }
+  .tabcta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:28px 0 8px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--paper-2)}
+  .tabcta:empty{display:none}
+  .tcta-main{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;background:var(--accent,#1E6C78);color:#fff;font-size:15px;font-weight:800;letter-spacing:-.02em}
+  .tcta-main:hover{filter:brightness(.92)}
+  .tcta-sub{font-size:13.5px;font-weight:700;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+  @media (max-width:1100px){body .cards *,body table *,body .pcsec *,body .indrow *,body .hero-stats *{font-variant-numeric:tabular-nums}}
+  @media (max-width:640px){.tcta-main{flex:1 1 100%;justify-content:center}}
 </style>
 <style>
   /* 모바일 페이지 전환 바 (6종 공통) */
@@ -576,6 +583,7 @@ html body #indchips .tc{border-radius:4px}
     <p class="typebar" id="typebar" hidden><span id="typeText"></span><button type="button" id="typeAll">전체 글 보기</button></p>
     <div id="pcgroups"></div>
     <div class="cards" id="cards"></div>
+    <div class="tabcta" id="tabCta"></div>
     <div id="igIns"></div>
     <div id="empty"></div>
   </section>
@@ -1076,8 +1084,25 @@ function syncKakao() {
   const u = state.tab === 'insta' ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';
   document.querySelectorAll('a[data-kk]').forEach(a => { a.href = u; });
 }
+const TAB_CTA = {
+  cafe: ['카페 바이럴', './cafe.html?client=1', 'cafe'],
+  hotdeal: ['핫딜', './index.html?client=1', 'hotdeal'],
+  thread: ['스레드', './products.html?client=1#mc-thread', 'thread'],
+  danggeun: ['당근마켓', './products.html?client=1#v=danggeun', 'danggeun'],
+  insta: ['인스타 파워페이지', './instagram.html?client=1', ''],
+  blog: ['블로그 배포', './products.html?client=1#mc-blog_general', 'blog'],
+  press: ['언론 PR', './press.html?client=1', 'press']
+};
+function renderTabCta() {
+  const box = document.getElementById('tabCta'); if (!box) return;
+  const x = TAB_CTA[state.tab];
+  if (!x) { box.innerHTML = ''; return; }
+  box.innerHTML = '<a class="tcta-main" href="' + x[1] + '">' + x[0] + ' 단가·가이드 보기 <i>→</i></a>'
+    + (x[2] ? '<a class="tcta-sub" href="./guide.html?product=' + x[2] + '&client=1">작성 가이드만 보기</a>' : '');
+}
 function render() {
   syncKakao();
+  renderTabCta();
   const hasBest = !state.q.trim() && state.ind === -1 && !state.k && !state.type && renderBest();
   $('#best').hidden = !hasBest;
   const S = SECTIONS[state.tab];
