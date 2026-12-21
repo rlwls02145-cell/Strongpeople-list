@@ -7,7 +7,7 @@
   function toast() {
     var t = document.getElementById('toast');
     if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); t.style.cssText = 'position:fixed;left:50%;top:72px;transform:translateX(-50%);z-index:400;max-width:92vw;padding:10px 16px;border-radius:10px;background:#12233D;color:#fff;font-size:13px;font-weight:700;display:none'; document.body.appendChild(t); }
-    t.textContent = '상담 문구를 복사했습니다. 카톡 대화창에 붙여넣어 주십시오.';
+    t.textContent = '상담 문구를 복사했습니다. 카톡 대화창에 붙여넣으면 됩니다.';
     var own = t.style.display === 'none';
     if (own) t.style.display = 'block';
     t.classList.add('on', 'show');

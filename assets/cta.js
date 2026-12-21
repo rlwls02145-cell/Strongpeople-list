@@ -108,9 +108,9 @@
   document.body.classList.add('p-' + file);
   var KAKAO = (file === 'sns-products' || file === 'instagram') ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';
   var COPY = {
-    'index': ['어떤 채널부터 할지\n같이 정합니다.', '업종과 예산만 적어 주십시오.'],
-    'press': ['업종에 맞는 매체부터\n먼저 추립니다.', '업종과 예산만 적어 주십시오.'],
-    'cafe': ['어느 카페에 올려야 할지 모르겠으면\n업종·지역만 보내 주십시오.', '카톡에 한 줄이면 됩니다.']
+    'index': ['어떤 채널부터 할지\n같이 정합니다.', '업종과 예산만 적으면 됩니다.'],
+    'press': ['업종에 맞는 매체부터\n먼저 추립니다.', '업종과 예산만 적으면 됩니다.'],
+    'cafe': ['어느 카페에 올려야 할지 모르겠으면\n업종·지역만 보내면 됩니다.', '카톡에 한 줄이면 됩니다.']
   };
   var c = COPY[file];
   function a(href, label, cls) {

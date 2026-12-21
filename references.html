@@ -608,7 +608,7 @@ html body .indch .tc.on small{color:#8FCBD2}
 
   <main class="main">
   <section id="best" hidden aria-label="대표 베스트 사례">
-    <div class="best-h"><b>대표 베스트 사례</b><span>업종 구분 없이 조회수가 가장 높았던 글입니다. 아래에서 우리 업종 글을 이어서 찾아보십시오.</span></div>
+    <div class="best-h"><b>대표 베스트 사례</b><span>업종 구분 없이 조회수가 가장 높았던 글입니다. 아래에서 우리 업종 글을 이어서 확인할 수 있습니다.</span></div>
     <div class="bestgrid" id="bestGrid"></div>
   </section>
   <section id="list" aria-busy="true">
@@ -1263,7 +1263,7 @@ function render() {
   $('#igIns').innerHTML = state.tab === 'insta' ? insHTML() : '';
   igPosts();
   focusChannel();
-  $('#empty').innerHTML = rows.length ? '' : (q ? noHitHTML(state.q.trim()) : '<div class="empty"><b>해당하는 레퍼런스가 없습니다.</b><span>업종 칩을 바꾸거나 “치과”, “후기형”처럼 짧게 검색해 보십시오.</span></div>');
+  $('#empty').innerHTML = rows.length ? '' : (q ? noHitHTML(state.q.trim()) : '<div class="empty"><b>해당하는 레퍼런스가 없습니다.</b><span>업종 칩을 바꾸거나 “치과”, “후기형”처럼 짧게 검색하면 됩니다.</span></div>');
 }
 
 /* 카페 탭: 글 유형은 상단 한 줄 탭으로 고른다 */
@@ -1434,7 +1434,7 @@ fetch('./followers.json', {cache:'no-cache'}).then(function (r) { return r.ok ? 
   }); });
   render();
 }).catch(function () {});
-}).catch(function () { document.getElementById('empty').innerHTML = '<div class="empty"><b>레퍼런스를 불러오지 못했습니다.</b><span>새로고침해 주십시오.</span></div>'; });
+}).catch(function () { document.getElementById('empty').innerHTML = '<div class="empty"><b>레퍼런스를 불러오지 못했습니다.</b><span>새로고침하면 됩니다.</span></div>'; });
 </script>
 <script>
 /* 고객용 링크(?client=1) 전파 — 상단 내비·바로가기·하단 메뉴 전체 */

@@ -727,7 +727,7 @@ html body.sp-wide .spbenefit:has(.qh){flex-wrap:wrap;position:relative}
   </section>
 
   <section class="ig-cta" aria-label="상담">
-    <h2>업종을 보내 주십시오. <br>올릴 채널부터 골라 회신합니다.</h2>
+    <h2>업종만 보내면 됩니다. <br>올릴 채널부터 골라 회신합니다.</h2>
     <p>신청 후 24시간 내 맞춤 기획 샘플 1건 무료 · 계약 의무 없음</p>
     <div class="act">
       <a class="t" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a>
@@ -873,7 +873,7 @@ document.getElementById('rows').addEventListener('change', e => {
 document.getElementById('selRs').addEventListener('click', () => { SEL.clear(); paint(); selBar(); });
 document.getElementById('selCp').addEventListener('click', e => {
   const b = e.currentTarget; if (!SEL.size) return;
-  copyText(kakaoText()).then(() => { b.textContent = '복사됨 · 카톡 창에 붙여넣기'; window.open(KAKAO, '_blank', 'noopener'); }, () => { b.textContent = '복사 실패 · 직접 선택해 주십시오'; });
+  copyText(kakaoText()).then(() => { b.textContent = '복사됨 · 카톡 창에 붙여넣기'; window.open(KAKAO, '_blank', 'noopener'); }, () => { b.textContent = '복사 실패 · 직접 선택하면 됩니다'; });
   setTimeout(() => { b.textContent = '카톡 문의 문구 복사'; }, 3500);
 });
 document.getElementById('bud').addEventListener('change', e => { ST.bud = +e.target.value; paint(); });
@@ -883,7 +883,7 @@ document.getElementById('pp').addEventListener('click', e => {
   const open = !card.classList.contains('open');
   if (open && !box.dataset.done) {
     const list = (window.SP_IG_POSTS || {})[card.dataset.a.toLowerCase()];
-    box.innerHTML = list ? list.map((x, i) => '<a href="https://www.instagram.com/' + esc(x[0]) + '" target="_blank" rel="noopener">' + esc(x[1] || ((x[0].indexOf('reel/') === 0 ? '릴스 ' : '게시물 ') + (i + 1))) + '</a>').join('') : '<em>게시물 정보를 불러오는 중입니다. 잠시 뒤 다시 눌러 주십시오.</em>';
+    box.innerHTML = list ? list.map((x, i) => '<a href="https://www.instagram.com/' + esc(x[0]) + '" target="_blank" rel="noopener">' + esc(x[1] || ((x[0].indexOf('reel/') === 0 ? '릴스 ' : '게시물 ') + (i + 1))) + '</a>').join('') : '<em>게시물 정보를 불러오는 중입니다. 잠시 뒤 다시 누르면 됩니다.</em>';
     if (list) box.dataset.done = '1';
   }
   card.classList.toggle('open', open); b.setAttribute('aria-expanded', open);

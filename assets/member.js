@@ -96,7 +96,7 @@
       function fallback() {
         var t = document.createElement('textarea'); t.value = url; t.style.position = 'fixed'; t.style.opacity = '0';
         document.body.appendChild(t); t.select();
-        try { if (document.execCommand('copy')) done(); else prompt('길게 눌러 복사하십시오', url); } catch (x) { prompt('길게 눌러 복사하십시오', url); }
+        try { if (document.execCommand('copy')) done(); else prompt('길게 눌러 복사하면 됩니다', url); } catch (x) { prompt('길게 눌러 복사하면 됩니다', url); }
         t.remove();
       }
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, fallback); else fallback();

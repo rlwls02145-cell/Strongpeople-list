@@ -16,6 +16,7 @@ from voice import YO, mask  # noqa: E402
 VOICE_FILES = {"grades.js", "mock.js"}
 
 RULES = [
+    ("과도한 격식체", r"(?:하|주|보)십시오"),
     ("7~14일 뒤", r"7\s*~\s*14일"),
     ("시차 전환형", r"시차\s*전환형"),
     ("단가는 고정", r"단가는\s*고정"),

@@ -475,7 +475,7 @@ html body .g-cases .g-case{gap:10px;padding:20px;color:var(--ink);text-decoratio
       <form class="w-form" id="wForm" onsubmit="return false" autocomplete="off">
         <div id="wReq"></div>
         <div id="wOpt"></div>
-        <p class="w-file">자료·소개서는 [작성 내용 복사] 후 카톡 단톡방에 파일과 함께 올려 주십시오.</p>
+        <p class="w-file">자료·소개서는 [작성 내용 복사] 후 카톡 단톡방에 파일과 함께 올리면 됩니다.</p>
       </form>
       <details class="fb-d g-prev" id="gPrev"><summary>복사될 내용 미리보기</summary><textarea class="fb-out" id="wOut" readonly aria-label="복사될 작성 내용"></textarea></details>
     </section>
@@ -492,7 +492,7 @@ html body .g-cases .g-case{gap:10px;padding:20px;color:var(--ink);text-decoratio
             <tbody></tbody>
           </table>
         </div>
-        <p class="m-more" id="dgNone" aria-live="polite" hidden>검색 결과가 없습니다. 목록에 없어도 진행되니 동네 이름을 적어 주십시오.</p>
+        <p class="m-more" id="dgNone" aria-live="polite" hidden>검색 결과가 없습니다. 목록에 없어도 진행되니 동네 이름을 적으면 됩니다.</p>
         <button type="button" class="fb-btn dg-tg" id="dgTg" aria-expanded="false" aria-controls="dgTable"></button>
       </div>
     </section>
@@ -1416,8 +1416,8 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   var toastEl=$('#fbToast'),tt;
   function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('on');},3400);}
   function copy(text){
-    function ok(){var p=progress();toast(p[0]<p[1]?'복사했습니다. 필수 '+(p[1]-p[0])+'칸이 비어 있습니다.':'복사했습니다. 카톡 단톡방에 붙여넣고 파일도 함께 올려 주십시오.');}
-    function fail(){var o=$('#wOut');o.closest('details').open=true;o.scrollIntoView({block:'center'});o.focus();o.select();toast('복사가 막혀 있어 선택해 두었습니다. 길게 눌러 복사해 주십시오.');}
+    function ok(){var p=progress();toast(p[0]<p[1]?'복사했습니다. 필수 '+(p[1]-p[0])+'칸이 비어 있습니다.':'복사했습니다. 카톡 단톡방에 붙여넣고 파일도 함께 올리면 됩니다.');}
+    function fail(){var o=$('#wOut');o.closest('details').open=true;o.scrollIntoView({block:'center'});o.focus();o.select();toast('복사가 막혀 있어 선택해 두었습니다. 길게 눌러 복사하면 됩니다.');}
     var t=document.createElement('textarea'),done=false;
     t.value=text;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(t);
     try{t.select();t.setSelectionRange(0,t.value.length);done=document.execCommand('copy');}catch(e){}
@@ -1450,7 +1450,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     Object.keys(cur).forEach(function(k){if(keep(k))nx[k]=cur[k];});
     store.cafe=nx;render();
     var w=document.getElementById('write');if(w)w.scrollIntoView({block:'start'});
-    toast('○○ 부분을 실제 브랜드명으로 바꿔 주십시오.');
+    toast('○○ 부분을 실제 브랜드명으로 바꾸면 됩니다.');
   });
 
   /* ---------- 채널 리스트 연동: 카페 리스트 · 핫딜 리스트 · 언론사 리스트 ↔ 희망 카페/매체 칸 ---------- */

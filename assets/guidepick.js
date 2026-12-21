@@ -125,7 +125,7 @@
       document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.gp-wrap')) e.stopPropagation(); }, true);
       document.getElementById('selClear').onclick = function () { sel.clear(); paint(); if (FROM_GUIDE) save(); };
       document.getElementById('selGuide').onclick = function () {
-        if (!sel.size) { toast('가이드에 넣을 ' + cfg.noun + '을 먼저 체크해 주십시오'); return; }
+        if (!sel.size) { toast('가이드에 넣을 ' + cfg.noun + '을 먼저 체크하면 됩니다'); return; }
         save();
         var cl = new URLSearchParams(location.search).get('client') === '1' ? '&client=1' : '';
         location.href = './guide.html?product=' + cfg.product + cl + '&from=' + cfg.from;

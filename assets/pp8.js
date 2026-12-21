@@ -65,7 +65,7 @@
     });
     bar.querySelector('.pp8-copy').addEventListener('click', function () {
       var b = this, done = function () { b.textContent = '복사됨'; setTimeout(function () { b.textContent = '카톡 복사'; }, 1500); };
-      navigator.clipboard.writeText(text).then(done, function () { window.prompt('아래 문구를 복사하십시오', text); });
+      navigator.clipboard.writeText(text).then(done, function () { window.prompt('아래 문구를 복사하면 됩니다', text); });
     });
   }
   window.PP8 = {

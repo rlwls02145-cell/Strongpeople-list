@@ -682,7 +682,7 @@ html body.sp-wide .qbar .qacts .qguide{padding:0 16px}
       <summary>진행 절차</summary>
       <div class="body">
         <ol class="steps">
-          <li>‘견적 복사’를 눌러 카톡 상담에 붙여넣어 주십시오.</li>
+          <li>‘견적 복사’를 눌러 카톡 상담에 붙여넣으면 됩니다.</li>
           <li>원고·이미지랑 발행 일정을 정합니다. 영업일 1~2일이면 충분합니다.</li>
           <li>발행 후 게시 URL 전달, 24시간 뒤 살아 있는지까지 다시 봅니다.</li>
         </ol>
@@ -878,7 +878,7 @@ function copyText(text, okMsg) {
     let ok = false;
     try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
     document.body.removeChild(ta);
-    toast(ok ? okMsg : '복사가 차단되었습니다. 문구를 길게 눌러 복사해 주십시오.');
+    toast(ok ? okMsg : '복사가 차단되었습니다. 문구를 길게 눌러 복사하면 됩니다.');
   };
   if (navigator.clipboard && window.isSecureContext) {
     navigator.clipboard.writeText(text).then(() => toast(okMsg)).catch(fallback);
@@ -1292,14 +1292,14 @@ function renderList() {
       const rs = rows.filter(r => r.tab === k);
       const body = rs.length
         ? rs.map(r => rowHtml(r, sel, true)).join('')
-        : '<div class="col-empty">이 조건엔 없습니다. <br>금액대를 한 칸 넓혀 보십시오.</div>';
+        : '<div class="col-empty">이 조건엔 없습니다. <br>금액대를 한 칸 넓히면 됩니다.</div>';
       return `<section class="colcard" aria-label="${SECTION_TITLE[k]}">
         <div class="colhead"><h3 class="ct">${SECTION_TITLE[k]}</h3><span class="cn"><b>${rs.length}</b>곳</span></div>
         <div class="colbody"><div class="list">${body}</div></div>
       </section>`;
     }).join('');
   } else if (!rows.length) {
-    box.innerHTML = '<div class="list"><div class="empty">이 조합엔 채널이 없습니다. 금액대를 한 칸 넓혀 보십시오.</div></div>';
+    box.innerHTML = '<div class="list"><div class="empty">이 조합엔 채널이 없습니다. 금액대를 한 칸 넓히면 됩니다.</div></div>';
   } else {
     box.innerHTML = `<div class="list"><div class="lhead"><span>금액</span><span>채널명</span><span>게시판 · 회원</span><span>선택</span></div>${rows.map(r => rowHtml(r, sel, false)).join('')}</div>`;
   }

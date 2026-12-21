@@ -361,7 +361,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
   }
   function initMy() {
     $('mySave').addEventListener('click', function () {
-      var n = $('myName').value.trim(); if (!n) { $('myMsg').innerHTML = '<span class="warn">이름을 입력해 주십시오.</span>'; return; }
+      var n = $('myName').value.trim(); if (!n) { $('myMsg').innerHTML = '<span class="warn">이름을 입력해야 합니다.</span>'; return; }
       var o = { n: n, v: {}, k: {}, c1: Array.from(S.c1), subs: Array.from(S.subs), preset: S.preset, cl: S.cl, autoEx: S.autoEx };
       MY_IDS.forEach(function (id) { o.v[id] = $(id).value; }); MY_CKS.forEach(function (id) { o.k[id] = $(id).checked; });
       var l = myGet().filter(function (p) { return p.n !== n; }); l.unshift(o);
@@ -996,7 +996,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
   }
   function send(dry) {
     var bad = PV.filter(function (p) { return !p.match && !slugOf(p.url); });
-    if (bad.length) { $('sendMsg').innerHTML = '<span class="warn">미매칭 ' + bad.length + '건이 있습니다. 표의 미매칭 행에서 카페를 골라 주십시오.</span>'; return; }
+    if (bad.length) { $('sendMsg').innerHTML = '<span class="warn">미매칭 ' + bad.length + '건이 있습니다. 표의 미매칭 행에서 카페를 골라야 합니다.</span>'; return; }
     var nT = PV.filter(function (p) { return p.status === '탈퇴'; }).length;
     if (!dry && !confirm(PV.length + '건을 시트에 실제로 반영합니다(X ' + (PV.length - nT) + ' · T ' + nT + '). 계속할까요?')) return;
     $('sendMsg').textContent = '전송 중…';
@@ -1283,7 +1283,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
   }
   function dSearch() {
     var q = $('dQ').value.trim(), n = dNorm(q);
-    if (n.length === 1) { $('dMsg').innerHTML = '<span class="warn">2글자 이상 입력해 주십시오.</span>'; return; }
+    if (n.length === 1) { $('dMsg').innerHTML = '<span class="warn">2글자 이상 입력해야 합니다.</span>'; return; }
     var seq = ++D_SEQ;
     $('dMsg').textContent = '검색 중…';
     var local = function (why) {
@@ -1373,7 +1373,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     dKeyState(); dCartRender();
     $('tabD').addEventListener('click', function () { if (!D_POOL && !D_BASE.length) dSearch(); });
     $('dKeySave').addEventListener('click', function () {
-      var v = $('dKey').value.trim(); if (!v) { dKeyState('키를 입력해 주십시오.'); return; }
+      var v = $('dKey').value.trim(); if (!v) { dKeyState('키를 입력해야 합니다.'); return; }
       try { localStorage.setItem(D_KEY, v); } catch (e) { dKeyState('이 브라우저에 저장할 수 없습니다.'); return; }
       $('dKey').value = ''; dKeyState();
     });

@@ -200,7 +200,7 @@
   function hints() {
     [].forEach.call(document.querySelectorAll('.tblwrap'), function (w) {
       var n = w.nextElementSibling; if (n && n.classList.contains('tmx-hint')) return;
-      var p = document.createElement('p'); p.className = 'tmx-hint'; p.hidden = true; p.textContent = '← 좌우로 밀어 보십시오';
+      var p = document.createElement('p'); p.className = 'tmx-hint'; p.hidden = true; p.textContent = '← 좌우로 밀면 됩니다';
       w.parentNode.insertBefore(p, w.nextSibling);
     });
   }
