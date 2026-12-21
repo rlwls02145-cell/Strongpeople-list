@@ -226,6 +226,7 @@
   .pc-table th.th-act { width: 58px; text-align: right; }
   .pc-table th.th-spacer { width: auto; }
   .pc-table .td-name { font-weight: 700; color: var(--ink); white-space: nowrap; padding-right: 12px; }
+  .pop-badge{display:inline-block;flex:none;white-space:nowrap;font-size:10.5px;font-weight:700;line-height:1;color:var(--accent-ink,var(--accent));background:var(--surface);border:1px solid var(--accent);border-radius:999px;padding:2px 6px;margin-left:6px;vertical-align:1px}
   .stop-badge { display: inline-block; font-size: 10px; font-weight: 700; color: var(--ink-3); background: #F2EFE9; border: 1px solid #E0DCD4; border-radius: 4px; padding: 1px 5px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
   @media (prefers-color-scheme: dark) { .stop-badge { color: var(--ink-2); background: #2a2824; border-color: #3a3833; } }
   .pc-table .td-name .also { font-size: 10px; font-weight: 600; color: var(--ink-3); margin-left: 5px; white-space: nowrap; }
@@ -487,6 +488,12 @@
   .script-hint { font-size: 11px; color: var(--ink-3); }
   @media (max-width: 719px) { .script-hint { display: none; } }
 
+  .b11-line { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; background: var(--accent, #1E6C78); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: -.02em; line-height: 1.4; word-break: keep-all; }
+  .b11-chip { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--accent, #1E6C78); color: #fff; font-size: 12px; font-weight: 800; }
+  .b11-line b { flex: none; padding: 3px 9px; border-radius: 6px; background: #fff; color: var(--accent, #1E6C78); font-family: var(--mono, monospace); font-size: 13px; font-weight: 800; }
+
+.btn-guide{border:0;border-radius:10px;background:#1E6C78;color:#fff;font:inherit;font-weight:800;font-size:13px;padding:0 12px;min-height:40px;cursor:pointer;white-space:normal;line-height:1.3}
+.side-btns .btn-guide{flex:1 1 100%;order:5}
 </style>
 <style>
   /* ── 모바일 페이지 전환 바 + 회사 푸터 (6종 공통) ── */
@@ -521,8 +528,9 @@
 <style>.smp{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;text-decoration:underline;white-space:nowrap;color:inherit;opacity:.75;padding:4px 0}</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="./assets/unify.css?v=8">
+<link rel="stylesheet" href="./assets/nav.css?v=1">
 <script src="./assets/guidepick.js?v=2"></script>
-<script src="./assets/unify.js?v=2" defer></script>
+<script src="./assets/unify.js?v=3" defer></script>
 <style>
 /* 2026-12-17 컨트롤 줄맞춤·펼침 폭 통일 */
 html body .controls .search-row{display:flex!important;flex-wrap:wrap;align-items:stretch;gap:8px;min-width:0}
@@ -537,11 +545,9 @@ html body .controls>.mdrop:first-child{order:1}
 html body .controls>.mdrop:not(:first-child){order:2}
 html body .controls>.search-row{order:3;flex:1 1 560px}
 html body .controls>.tabs,html body .controls>.chips{order:4}
-html body .extras-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start;margin:0 0 8px}
-html body .extras-row>*{min-width:0;flex:none;grid-column:auto}
-html body .extras-row>#presetBar[open],html body .extras-row>#compareBox.open{grid-column:1/-1}
-html body .extras-row>#presetBar[open]{order:1}
-html body .extras-row>#compareBox.open{order:2}
+html body .extras-row{display:flex;gap:8px;align-items:flex-start;margin:0 0 8px}
+html body .extras-row>*{min-width:0;flex:1 1 0;align-self:flex-start}
+html body .cart-benefit{margin-top:3px;font-size:12px;font-weight:700;color:var(--accent-ink,var(--accent))}html body .cart-benefit[hidden]{display:none}html body .side-benefit{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;padding:6px 8px;border:1px dashed var(--line);border-radius:4px;background:var(--surface);font-size:12px;color:var(--ink)}html body .side-benefit .sb-tag{font-weight:700;color:var(--accent)}html body .side-benefit .sb-nm{font-weight:600;flex:1 1 auto;min-width:0}html body .side-benefit .sb-n,html body .side-benefit .sb-p{font-weight:700;white-space:nowrap}
 html body #presetBar{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:0}
 html body #presetBar>summary,html body #compareToggle{display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;height:38px;padding:0 12px;font-size:13px;font-weight:600;color:var(--ink);border-radius:4px}
 html body #presetBar>summary{justify-content:flex-start;gap:6px}
@@ -557,7 +563,27 @@ html body .compare-scroll{max-height:360px}
   html body .controls .search-box{flex:1 1 100%}
   html body .controls #scriptChip{flex:1 1 100%}
   html body .controls .mdrop{flex:1 1 100%;min-width:0}
-  html body .extras-row{grid-template-columns:1fr}
+  html body .extras-row{flex-direction:column}html body .extras-row>*{flex:none;width:100%}
+}
+</style>
+<style id="dock-fix">
+/* 하단 도크: 견적 바가 켜지면 플로팅 CTA(전화·카톡·샘플)와 맨 위로 버튼을 숨겨 겹치지 않게 한다 */
+body:has(.qbar.on) .spfab,body:has(.qbar.on) .spquick,body:has(.qbar.on) .sptop,body:has(.cart-bar.show) .spfab,body:has(.cart-bar.show) .spquick,body:has(.cart-bar.show) .sptop,body:has(#selBar:not([hidden])) .spfab,body:has(#selBar:not([hidden])) .spquick,body:has(#selBar:not([hidden])) .sptop,body:has(.ig-sel.on) .spfab,body:has(.ig-sel.on) .spquick,body:has(.ig-sel.on) .sptop{display:none!important}
+body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
+@media (max-width:640px){
+  .qbar-in{flex-wrap:wrap;row-gap:6px}
+  .qbar-in .qsum,.qbar-in .qacts{flex:1 1 100%}
+  .qacts{flex-wrap:wrap}
+  .qacts .qguide{order:-1;flex:1 1 100%;min-height:40px}
+  .qacts .qcopy,.qacts .qkakao{flex:1;text-align:center}
+  .cart-inner .cart-info,.cart-inner .cart-btns{flex:1 1 100%}
+  .cart-btns{flex-wrap:wrap}
+  .cart-btns .btn-guide{order:-1;flex:1 1 100%;min-height:40px}
+}
+@media (max-width:768px){
+  body.has-spquick .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
+  body:has(.qbar.on),body:has(.cart-bar.show){padding-bottom:calc(220px + env(safe-area-inset-bottom))}
+  body:has(.ig-sel.on){padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 }
 </style>
 </head>
@@ -566,17 +592,14 @@ html body .compare-scroll{max-height:360px}
 <header class="spbar">
   <div class="spbar-in">
     <nav class="spnav" aria-label="페이지 이동">
-      <a href="./products.html?client=1">전체 상품</a>
-      <a href="./sns-products.html?client=1">SNS 상품</a>
-      <span class="spnav-sep" aria-hidden="true"></span>
-      <a href="./cafe.html?client=1">카페 리스트</a>
-      <a href="./index.html?client=1">핫딜 리스트</a>
-      <a href="./press.html?client=1" class="on" aria-current="page">언론사 리스트</a>
-      <span class="spnav-sep" aria-hidden="true"></span>
+      <div class="spd" data-g="prod"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">상품 <i>▾</i></button><div class="spd-m"><a href="./products.html?client=1">전체 상품</a><a href="./sns-products.html?client=1">SNS 상품</a></div></div>
+      <div class="spd has-on" data-g="list"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">채널 리스트 <i>▾</i></button><div class="spd-m"><a href="./cafe.html?client=1">카페 리스트</a><a href="./index.html?client=1">핫딜 리스트</a><a href="./instagram.html?client=1">인스타 리스트</a><a href="./press.html?client=1" class="on" aria-current="page">언론사 리스트</a></div></div>
       <a href="./references.html?client=1">진행 사례</a>
       <a href="./guide.html?client=1">작성 가이드</a>
       <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
     </nav>
+    <script src="./assets/nav.js" defer></script>
+    <script src="./assets/quote-guide.js"></script>
   </div>
 </header>
 
@@ -591,6 +614,8 @@ html body .compare-scroll{max-height:360px}
       <button class="client-link internal" id="clientLink" type="button">고객용 링크</button>
     </div>
   </div>
+
+  <div class="b11-line"><b>1:1</b><span>언론 PR 1건당 블로그 단순 배포 1건 무료.</span></div>
 
   <div class="notice-box" id="noticeBox">
     <button class="notice-btn" id="noticeToggle" type="button">
@@ -670,6 +695,7 @@ html body .compare-scroll{max-height:360px}
       <div class="side-btns">
         <button class="btn-reset" id="sideReset" type="button">비우기</button>
         <button class="btn-copy" id="sideQuoteBtn" type="button">견적서</button>
+        <button class="btn-guide" id="sideGuide" type="button">담은 채널로 바로 작성 가이드 쓰기</button>
         <a class="btn-kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 문의</a>
       </div>
     </aside>
@@ -726,10 +752,12 @@ html body .compare-scroll{max-height:360px}
     <div class="cart-info">
       <div class="cart-count" id="cartCount">선택 0건</div>
       <div class="cart-total" id="cartTotal">₩0</div>
+      <div class="cart-benefit" id="cartBenefit" hidden></div>
     </div>
     <div class="cart-btns">
       <button class="btn-reset" id="cartReset" type="button">비우기</button>
       <button class="btn-copy" id="cartCopy" type="button">견적서 보기</button>
+      <button class="btn-guide" id="cartGuide" type="button">담은 채널로 바로 작성 가이드 쓰기</button>
       <a class="btn-kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 문의</a>
     </div>
   </div>
@@ -777,7 +805,7 @@ html body .compare-scroll{max-height:360px}
 
 /* ===== 공유 견적함 (index.html · press.html · cafe.html 공통 localStorage) ===== */
 const SQ_KEY = 'sp_shared_quote_v1';
-const SQ_LABEL = { hot: '핫딜', press: '언론', cafe: '카페' };
+const SQ_LABEL = { hot: '핫딜', press: '언론', cafe: '카페', insta: '인스타' };
 const SQ = {
   read() {
     try {
@@ -941,6 +969,15 @@ function setName(el, n) {
     b.textContent = '발행 중단';
     el.appendChild(b);
   }
+}
+/* 업종별 추천 조합의 대표 지면 6곳만 '인기' 배지 (절제형) */
+function popBadge(el, r) {
+  const d = STATE.data; if (!d) return;
+  const hit = PRESETS.some(p => { const it = p.items[0]; return d.cats[r[0]] === it[0] && r[1] === it[1]; });
+  if (!hit) return;
+  const b = document.createElement('span');
+  b.className = 'pop-badge'; b.textContent = '인기';
+  el.appendChild(b);
 }
 function rowKey(r) { return r[0] + ':' + r[1]; }
 /* 지면(행) 수와 구분되는 고유 매체 수 */
@@ -1224,6 +1261,7 @@ function render() {
         </div>`;
       card.querySelector('.cat-tag').textContent = d.cats[r[0]];
       setName(card.querySelector('.card-name'), r[1]);
+      popBadge(card.querySelector('.card-name'), r);
       gpBox(card.querySelector('.card-name'), r[1]);
       card.querySelector('.members')?.remove();
       if (isSel) {
@@ -1290,6 +1328,7 @@ function render() {
         tr.querySelector('.td-cat').textContent = d.cats[r[0]];
         const nameEl = tr.querySelector('.td-name');
         setName(nameEl, r[1]);
+        popBadge(nameEl, r);
         gpBox(nameEl, r[1]);
         if (isSel) {
           tr.querySelector('.q-minus').onclick = (e) => { e.stopPropagation(); changeQty(key, -1); };
@@ -1322,9 +1361,9 @@ function render() {
   const hint = document.getElementById('summaryHint');
   if (rows.length) {
     const prices = rows.map(r => r[2]);
-    hint.textContent = `최저 ${won(Math.min(...prices))} · 최고 ${won(Math.max(...prices))}`;
+    hint.innerHTML = `최저 ${won(Math.min(...prices))} · 최고 ${won(Math.max(...prices))} · <b class="b11-chip">블로그 1:1 무료</b>`;
   } else {
-    hint.textContent = '조건을 좁혀 원하는 매체만 빠르게 확인하세요';
+    hint.innerHTML = '조건을 좁혀 원하는 매체만 확인하세요 · <b class="b11-chip">블로그 1:1 무료</b>';
   }
   updateCart();
 }
@@ -1336,7 +1375,7 @@ function updateCart() {
   const vatInc = Math.round(sum * 1.1);
   const by = { hot: 0, press: 0, cafe: 0 };
   items.forEach(it => { by[it.src] = (by[it.src] || 0) + 1; });
-  const mix = ['hot', 'press', 'cafe'].filter(k => by[k]).map(k => SQ_LABEL[k] + ' ' + by[k]).join(' · ');
+  const mix = ['hot', 'press', 'cafe', 'insta'].filter(k => by[k]).map(k => SQ_LABEL[k] + ' ' + by[k]).join(' · ');
 
   const bar = document.getElementById('cartBar');
   if (items.length === 0) bar.classList.remove('show');
@@ -1345,6 +1384,10 @@ function updateCart() {
     document.getElementById('cartTotal').innerHTML = `${won(sum)} <span style="font-size:11px;font-weight:500;color:var(--ink-2)">(VAT포함 ${won(vatInc)})</span>`;
     bar.classList.add('show');
   }
+
+  const cb = document.getElementById('cartBenefit');
+  const pressN = items.reduce((a, it) => a + (it.src === 'press' ? (Number(it.qty) || 1) : 0), 0);
+  if (cb) { cb.hidden = !pressN; cb.textContent = pressN ? '[혜택] 블로그 단순 배포 +' + pressN + '건 무료 · 0원' : ''; }
 
   const layout = document.getElementById('mainLayout');
   layout.classList.toggle('has-cart', items.length > 0);
@@ -1373,6 +1416,16 @@ function updateCart() {
     row.querySelector('.q-plus').onclick = () => changeQtyId(it.id, 1);
     sideList.appendChild(row);
   });
+  const freeN = items.reduce((a, it) => a + (it.src === 'press' ? (Number(it.qty) || 1) : 0), 0);
+  if (freeN) {
+    const fr = document.createElement('div');
+    fr.className = 'side-benefit';
+    fr.id = 'sideBenefit';
+    fr.innerHTML = '<span class="sb-tag">혜택</span><span class="sb-nm"></span><span class="sb-n"></span><span class="sb-p">0원</span>';
+    fr.querySelector('.sb-nm').textContent = '블로그 단순 배포 +' + freeN + '건 무료';
+    fr.querySelector('.sb-n').textContent = '';
+    sideList.appendChild(fr);
+  }
 }
 
 /* ---------- 견적서 ---------- */
@@ -1384,7 +1437,10 @@ function quoteText(items, client) {
     return `- [${SQ_LABEL[it.src] || ''}] ${plainName(it.name)} × ${qty}회 (${won(it.price * qty)})`;
   });
   const header = client ? `[강한사람들 견적 문의 - ${client}]` : `[강한사람들 견적 문의]`;
-  return `${header}\n${lines.join('\n')}\n합계: ${won(sum)} (VAT 별도 / 포함 ${won(vatInc)})`;
+  const free = items.reduce((a, it) => a + (it.src === 'press' ? (Number(it.qty) || 1) : 0), 0);
+  const freeLine = free ? `\n- [혜택] 블로그 단순 배포 +${free}건 무료 · 0원` : '';
+  const benefit = free ? `[언론 PR ${free}건 + 블로그 단순 배포 ${free}건 무료]\n` : '';
+  return `${benefit}${header}\n${lines.join('\n')}${freeLine}\n합계: ${won(sum)} (VAT 별도 / 포함 ${won(vatInc)})`;
 }
 
 function openQuoteModal() {
@@ -1415,6 +1471,14 @@ function openQuoteModal() {
     tr.querySelector('.q-plus').onclick = () => changeQtyId(it.id, 1);
     rBody.appendChild(tr);
   });
+  const freeN = items.reduce((a, it) => a + (it.src === 'press' ? (Number(it.qty) || 1) : 0), 0);
+  if (freeN) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td class="r-name" style="font-weight:600"></td><td style="text-align:center"></td><td style="text-align:right;font-weight:700">0원</td>';
+    tr.children[0].textContent = '[혜택] 블로그 단순 배포 +' + freeN + '건 무료';
+    tr.children[1].textContent = '';
+    rBody.appendChild(tr);
+  }
 
   document.getElementById('quoteText').textContent =
     quoteText(items, document.getElementById('clientInput').value.trim());
@@ -1456,7 +1520,8 @@ function bind() {
   };
   document.getElementById('cartReset').onclick = () => clearAllPicks();
   document.getElementById('sideReset').onclick = () => clearAllPicks();
-  document.getElementById('cartCopy').onclick = openQuoteModal;
+  (function(){var go=function(){if(!window.SPQG||!SPQG.go('press'))alert('견적함에 담은 채널이 없습니다. 채널을 먼저 담아 주세요.');};['cartGuide','sideGuide'].forEach(function(i){var b=document.getElementById(i);if(b)b.addEventListener('click',go);});})();
+document.getElementById('cartCopy').onclick = openQuoteModal;
   document.getElementById('sideQuoteBtn').onclick = openQuoteModal;
   document.getElementById('quoteClose').onclick = () => document.getElementById('quoteModal').classList.remove('open');
   document.getElementById('quoteModal').onclick = (e) => {
@@ -1501,7 +1566,7 @@ fetch('./press_data.json?t=' + Date.now())
 <script>
 /* 고객용 링크(?client=1) 전파 — 상단 내비·바로가기·하단 메뉴 전체 */
 (function () {
-  var PAGE = /^(?:\.\/)?(?:index|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4])\.html$/;
+  var PAGE = /^(?:\.{1,2}\/)?(?:index|instagram|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4])\.html$/;
   if (new URLSearchParams(location.search).get('client') !== '1') return;
   document.documentElement.classList.add('client');
   function patch(a) {
@@ -1546,7 +1611,7 @@ document.getElementById('csvBtn').addEventListener('click', function () {
   }).catch(function () { alert('단가표를 불러오지 못했습니다. 새로고침 후 다시 눌러 주세요.'); });
 });
 </script>
-<script src="./assets/cta.js?v=13" defer></script>
+<script src="./assets/cta.js?v=16" defer></script>
 <script src="./assets/precision.js?v=14" defer></script>
 </body>
 </html>

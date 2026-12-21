@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>강한사람들 카페 총정리 리스트</title>
-<meta name="description" content="네이버 카페 3,081곳을 등급·업종별로 정리했어요. 카페 바이럴 1건 13,000원부터예요.">
+<meta name="description" content="네이버 카페 3,000개+를 등급·업종별로 정리했어요. 카페 바이럴 1건 13,000원부터예요.">
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
@@ -12,14 +12,14 @@
 <meta property="og:site_name" content="(주)강한사람들">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="강한사람들 카페 총정리 리스트">
-<meta property="og:description" content="네이버 카페 3,081곳을 등급·업종별로 정리했어요. 카페 바이럴 1건 13,000원부터예요.">
+<meta property="og:description" content="네이버 카페 3,000개+를 등급·업종별로 정리했어요. 카페 바이럴 1건 13,000원부터예요.">
 <meta property="og:image" content="https://proposal.strongpeople-ad.com/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://proposal.strongpeople-ad.com/assets/og.png">
 <meta name="twitter:title" content="강한사람들 카페 총정리 리스트">
-<meta name="twitter:description" content="네이버 카페 3,081곳을 등급·업종별로 정리했어요. 카페 바이럴 1건 13,000원부터예요.">
+<meta name="twitter:description" content="네이버 카페 3,000개+를 등급·업종별로 정리했어요. 카페 바이럴 1건 13,000원부터예요.">
 <script>
 /* 데이터 요청을 큰 스크립트보다 먼저 시작 — 매일 시트 동기화되므로 매번 최신 여부만 확인(no-cache) */
 window.__cafeP = fetch('./cafe_data.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
@@ -162,6 +162,8 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
   }
   .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
   .chip small { opacity: .65; font-weight: 600; margin-left: 2px; }
+
+  .pop-badge{display:inline-block;flex:none;white-space:nowrap;font-size:10.5px;font-weight:700;line-height:1;color:var(--accent-ink,var(--accent));background:var(--card,var(--surface,#fff));border:1px solid var(--accent);border-radius:999px;padding:2px 6px}
 
   .summary-bar {
     display: flex; justify-content: space-between; align-items: center; font-size: 11.5px;
@@ -447,6 +449,8 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
   table.price-tbl td.num, table.price-tbl th.num { text-align: right; font-family: 'Wanted Sans Variable', monospace; font-variant-numeric: tabular-nums; }
   table.price-tbl tbody tr:last-child td { border-bottom: none; }
   .price-note { margin: 6px 0 0; font-size: 11px; color: var(--ink-3); }
+  .b11-line { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; background: var(--accent, #1E6C78); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: -.02em; line-height: 1.4; word-break: keep-all; }
+  .b11-line b { flex: none; padding: 3px 9px; border-radius: 6px; background: #fff; color: var(--accent, #1E6C78); font-family: var(--mono); font-size: 13px; font-weight: 800; }
   .price-list { margin: 0; padding-left: 16px; font-size: 11.5px; color: var(--ink-2); line-height: 1.6; }
 
   /* 체크박스 */
@@ -459,6 +463,37 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
   .pc-table tbody tr.picked { background: var(--accent-soft); }
   .card.picked { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 
+
+  .gcards-open .gcards{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;align-items:start}
+  .gcard{padding:0!important}
+  .gcard>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:14px 16px}
+  .gcard>summary::-webkit-details-marker{display:none}
+  .gcard>summary h5{grid-column:1;font-size:17px}
+  .gcard .gc-core{grid-column:1;font-size:12.5px;color:var(--ink-2,#555)}
+  .gcard .gc-from{grid-column:2;grid-row:1;text-align:right;white-space:nowrap}
+  .gcard .gc-from b{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums}
+  .gcard .gc-from small{font-size:11px;color:var(--ink-3,#777);margin-left:3px}
+  .gcard .gp0,.gcard .gp1{grid-column:1;justify-self:start;margin-top:4px;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px}
+  .gcard .gp0{background:#F2EFE9;color:#7A736A}
+  .gcard .gp1{background:#E3F1F3;color:#1E6C78}
+  .gcard .gc-arr{grid-column:2;grid-row:2;justify-self:end;font-style:normal;color:var(--ink-3,#777);transition:transform .2s}
+  .gcard[open] .gc-arr{transform:rotate(180deg)}
+  .gcard[open]>summary{border-bottom:1px solid var(--line,#ddd)}
+  .gcard dl{padding:12px 16px 4px;gap:0}
+  .gcard dl div{align-items:center;padding:9px 0;border-bottom:1px dashed var(--line,#ddd)}
+  .gcard dl div:last-child{border-bottom:0}
+  .gcard dt{display:flex;align-items:center;gap:8px;color:var(--ink,#111)}
+  .gcard .gq{font-size:16px;font-weight:900}
+  .gcard .gr{font-style:normal;font-size:12.5px;font-weight:900;color:#fff;background:#D8261C;border-radius:6px;padding:2px 7px}
+  .gcard dd{font-size:15.5px;font-weight:800}
+  .gcard dl div:nth-child(n+2) dd{color:#C4231A}
+  .gcard [data-gsample]{padding:0 16px 14px}
+  .gcards-open{margin:0 0 8px}
+  .gcards-open .go-h{margin:0 0 6px;font-size:13px;color:var(--ink)}
+  .gcards-open .go-h small{color:var(--ink-3);font-weight:600;font-size:11px}
+  /* 하단 견적 바 기본 접힘 */
+  .sel-bar.fold .sel-in>:not(.sel-top){display:none}
+  .sel-fold{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:8px;font:inherit;font-size:11.5px;font-weight:700;padding:4px 9px;cursor:pointer}
   /* 선택 카페 하단 액션 바 */
   .sel-bar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
@@ -487,6 +522,8 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
   .sel-opt small { color: var(--ink-3); font-weight: 600; }
   .sel-sum { font-size: 11.5px; color: var(--ink-2); line-height: 1.5; word-break: keep-all; }
   .sel-sum span { white-space: nowrap; margin-right: 8px; display: inline-block; }
+  .sel-sum .plus1 { color: #1E6C78; font-weight: 700; white-space: normal; }
+  .sel-sum .plus1-no { color: var(--ink-2); white-space: normal; }
   .sel-sum .warn { color: var(--warn-ink); font-weight: 700; white-space: normal; }
   .sel-top .sel-amt {
     margin-left: auto; font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 800;
@@ -545,6 +582,8 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
     .rp-l .rm { font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
     .rp-l .rg { font-size: 10.5px; font-weight: 800; text-align: center; color: #1E6C78; }
     .rp-l .rg.vvip { color: #B26A00; }
+    .rp-l.fold li:nth-child(n+13) { display: none; }
+    .rp-more { display: block; width: 100%; margin: 8px 0 6px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-sub, #F2EFE9); color: var(--ink, #111); font-size: 12.5px; font-weight: 800; cursor: pointer; }
     .rp-l .rl { text-align: center; color: var(--ink-2); text-decoration: none; }
   }
   .cat-hint { max-width: 1400px; margin: 0 auto; padding: 0 16px 8px; font-size: 11.5px; color: var(--ink-2); word-break: keep-all; }
@@ -683,24 +722,27 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
 }</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="./assets/unify.css?v=8">
-<script src="./assets/unify.js?v=2" defer></script>
+<link rel="stylesheet" href="./assets/nav.css?v=1">
+<script src="./assets/unify.js?v=3" defer></script>
+<style id="dock-fix">
+/* 하단 도크: 선택 바가 켜지면 플로팅 CTA·맨 위로 버튼을 숨긴다 */
+body:has(.cart-bar.show) .spfab,body:has(.cart-bar.show) .spquick,body:has(.cart-bar.show) .sptop,body:has(#selBar:not([hidden])) .spfab,body:has(#selBar:not([hidden])) .spquick,body:has(#selBar:not([hidden])) .sptop{display:none!important}
+@media (max-width:640px){ .cart-inner .cart-info,.cart-inner .cart-btns{flex:1 1 100%} .cart-btns{flex-wrap:wrap} }
+</style>
+<style>@media (max-width:899px){.toptools>.gcards-open{grid-column:1/-1;min-width:0}}</style>
 </head>
 <body>
 
 <header class="spbar">
   <div class="spbar-in">
     <nav class="spnav" aria-label="페이지 이동">
-      <a href="./products.html?client=1">전체 상품</a>
-      <a href="./sns-products.html?client=1">SNS 상품</a>
-      <span class="spnav-sep" aria-hidden="true"></span>
-      <a href="./cafe.html?client=1" class="on" aria-current="page">카페 리스트</a>
-      <a href="./index.html?client=1">핫딜 리스트</a>
-      <a href="./press.html?client=1">언론사 리스트</a>
-      <span class="spnav-sep" aria-hidden="true"></span>
+      <div class="spd" data-g="prod"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">상품 <i>▾</i></button><div class="spd-m"><a href="./products.html?client=1">전체 상품</a><a href="./sns-products.html?client=1">SNS 상품</a></div></div>
+      <div class="spd has-on" data-g="list"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">채널 리스트 <i>▾</i></button><div class="spd-m"><a href="./cafe.html?client=1" class="on" aria-current="page">카페 리스트</a><a href="./index.html?client=1">핫딜 리스트</a><a href="./instagram.html?client=1">인스타 리스트</a><a href="./press.html?client=1">언론사 리스트</a></div></div>
       <a href="./references.html?client=1">진행 사례</a>
       <a href="./guide.html?client=1">작성 가이드</a>
       <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
     </nav>
+    <script src="./assets/nav.js" defer></script>
   </div>
 </header>
 
@@ -715,6 +757,8 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
     </div>
   </div>
 
+  <div class="b11-line"><b>1+1</b><span>디럭스 이상 무료 추가. 1건 신청하면 1건이 더 올라갑니다.</span></div>
+
   <div class="toptools">
   <div class="notice-box" id="noticeBox">
     <button class="notice-btn" id="noticeToggle" type="button">
@@ -724,16 +768,20 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
     <div class="notice-body" id="noticeBody"></div>
   </div>
 
-  <details class="price-sheet" id="priceSheet">
-    <summary>💸 <span class="wide">카페바이럴 등급별 </span>단가표 보기<span class="wide"> (VAT 별도)</span></summary>
-    <div class="price-body">
+  <section class="gcards-open" aria-label="카페바이럴 등급별 단가표">
+    <p class="go-h"><b>카페바이럴 등급별 단가</b> <small>VAT 별도 · 최소 10건 · 누르면 건수별 금액표가 펼쳐집니다</small></p>
       <div class="gcards">
-        <div class="gcard"><h5>스탠다드</h5><p class="gc-d">원고 X · 댓1+대댓1</p><dl><div><dt>1건</dt><dd>13,000원</dd></div><div><dt>50건</dt><dd>630,000원</dd></div><div><dt>100건</dt><dd>1,200,000원</dd></div><div><dt>200건</dt><dd>2,320,000원</dd></div><div><dt>300건</dt><dd>3,300,000원</dd></div></dl><div data-gsample="스탠다드"></div></div>
-        <div class="gcard"><h5>디럭스</h5><p class="gc-d">원고 O · 수정2회 · 댓1+대댓1</p><dl><div><dt>1건</dt><dd>16,000원</dd></div><div><dt>50건</dt><dd>780,000원</dd></div><div><dt>100건</dt><dd>1,500,000원</dd></div><div><dt>200건</dt><dd>2,920,000원</dd></div><div><dt>300건</dt><dd>4,200,000원</dd></div></dl><div data-gsample="디럭스"></div></div>
-        <div class="gcard"><h5>프리미엄</h5><p class="gc-d">원고 O · 수정2회 · 댓2+대댓2</p><dl><div><dt>1건</dt><dd>18,000원</dd></div><div><dt>50건</dt><dd>880,000원</dd></div><div><dt>100건</dt><dd>1,700,000원</dd></div><div><dt>200건</dt><dd>3,320,000원</dd></div><div><dt>300건</dt><dd>4,800,000원</dd></div></dl><div data-gsample="프리미엄"></div></div>
-        <div class="gcard"><h5>로얄</h5><p class="gc-d">원고 O · 수정2회 · 댓5+대댓5</p><dl><div><dt>1건</dt><dd>35,000원</dd></div><div><dt>50건</dt><dd>1,730,000원</dd></div><div><dt>100건</dt><dd>3,400,000원</dd></div><div><dt>200건</dt><dd>6,720,000원</dd></div><div><dt>300건</dt><dd>9,900,000원</dd></div></dl><div data-gsample="로얄"></div></div>
-      </div>
-      <p class="price-note">구간 할인: 50건 2만원 · 100건 10만원 · 200건 28만원 · 300건 60만원 / 최소 진행 10건 · VAT 별도</p>
+      <details class="gcard"><summary><h5>스탠다드</h5><span class="gc-core">원고 직접 제공 · 댓글 1 + 대댓글 1</span><span class="gc-from"><b>13,000원</b><small>/ 1건</small></span><span class="gp0">1+1 미적용</span><i class="gc-arr" aria-hidden="true">▾</i></summary><dl><div><dt><b class="gq">1건</b></dt><dd>13,000원</dd></div><div><dt><b class="gq">50건</b><em class="gr">10% 할인</em></dt><dd>585,000원</dd></div><div><dt><b class="gq">100건</b><em class="gr">15% 할인</em></dt><dd>1,105,000원</dd></div><div><dt><b class="gq">200건</b><em class="gr">20% 할인</em></dt><dd>2,080,000원</dd></div></dl><div data-gsample="스탠다드"></div></details>
+      <details class="gcard"><summary><h5>디럭스</h5><span class="gc-core">원고 작성 · 수정 2회 · 댓글 1 + 대댓글 1</span><span class="gc-from"><b>16,000원</b><small>/ 1건</small></span><span class="gp1">1+1 추가 발행 포함</span><i class="gc-arr" aria-hidden="true">▾</i></summary><dl><div><dt><b class="gq">1건</b></dt><dd>16,000원</dd></div><div><dt><b class="gq">50건</b><em class="gr">10% 할인</em></dt><dd>720,000원</dd></div><div><dt><b class="gq">100건</b><em class="gr">15% 할인</em></dt><dd>1,360,000원</dd></div><div><dt><b class="gq">200건</b><em class="gr">20% 할인</em></dt><dd>2,560,000원</dd></div></dl><div data-gsample="디럭스"></div></details>
+      <details class="gcard"><summary><h5>프리미엄</h5><span class="gc-core">원고 작성 · 수정 2회 · 댓글 2 + 대댓글 2</span><span class="gc-from"><b>18,000원</b><small>/ 1건</small></span><span class="gp1">1+1 추가 발행 포함</span><i class="gc-arr" aria-hidden="true">▾</i></summary><dl><div><dt><b class="gq">1건</b></dt><dd>18,000원</dd></div><div><dt><b class="gq">50건</b><em class="gr">10% 할인</em></dt><dd>810,000원</dd></div><div><dt><b class="gq">100건</b><em class="gr">15% 할인</em></dt><dd>1,530,000원</dd></div><div><dt><b class="gq">200건</b><em class="gr">20% 할인</em></dt><dd>2,880,000원</dd></div></dl><div data-gsample="프리미엄"></div></details>
+      <details class="gcard"><summary><h5>로얄</h5><span class="gc-core">원고 작성 · 수정 2회 · 댓글 5 + 대댓글 5</span><span class="gc-from"><b>35,000원</b><small>/ 1건</small></span><span class="gp1">1+1 추가 발행 포함</span><i class="gc-arr" aria-hidden="true">▾</i></summary><dl><div><dt><b class="gq">1건</b></dt><dd>35,000원</dd></div><div><dt><b class="gq">50건</b><em class="gr">10% 할인</em></dt><dd>1,575,000원</dd></div><div><dt><b class="gq">100건</b><em class="gr">15% 할인</em></dt><dd>2,975,000원</dd></div><div><dt><b class="gq">200건</b><em class="gr">20% 할인</em></dt><dd>5,600,000원</dd></div></dl><div data-gsample="로얄"></div></details>
+    </div>
+  </section>
+
+  <details class="price-sheet" id="priceSheet">
+    <summary>💸 <span class="wide">카페바이럴 등급별 </span>추가 옵션 · 업종별 단가 · 진행 기준<span class="wide"> 보기</span></summary>
+    <div class="price-body">
+      <p class="price-note">다량 현금 할인: 50건 10% · 100건 15% · 200건 이상 20%(최대 20%) / 1+1 추가 발행은 디럭스(16,000원) 이상 등급만 · 최소 진행 10건 · VAT 별도</p>
 
       <h4>고위험 업종 (병의원 · 코인 · 주식 · 금융 · 보험 · 법률 · 창업 · 부업)</h4>
       <div class="tbl-scroll"><table class="price-tbl">
@@ -780,10 +828,11 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
       </tbody></table>
       <h4>진행 기준</h4>
       <ul class="price-list">
-        <li>최소 10건부터 · 50 / 100 / 200 / 300건 구간 할인</li>
+        <li>최소 10건부터 · 50건 10% / 100건 15% / 200건 이상 20% 다량 현금 할인(최대 20%)</li>
+        <li>1+1 추가 발행: 디럭스(16,000원) 이상은 삭제율 낮은 별도 카페 1건이 1:1로 더 올라갑니다. 추가분은 A/S에서 제외되고, 스탠다드(13,000원)는 1+1이 없습니다.</li>
         <li>리스트 외 카페도 아래 인원 이상이면 추가금 없이 진행</li>
         <li>활성 카페 3만 명 이상 · 비활성 카페 5만 명 이상</li>
-        <li>24시간 이내 삭제된 게시글은 기존 원고로 1회 무상 A/S</li>
+        <li>1개월 이내 삭제된 게시글은 기존 원고로 1회 무상 A/S</li>
         <li>동일 카페에는 재발행할 수 없습니다.</li>
       </ul>
     </div>
@@ -828,6 +877,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
     </div>
   </div>
 
+
   <div class="summary-bar">
     <span id="resultCount">불러오는 중...</span>
     <span id="summaryHint">체크한 카페로 문의 문구가 바로 만들어져요</span>
@@ -842,7 +892,8 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
     <aside class="rec-panel" id="recPanel" aria-label="자주 쓰는 카페 바로가기" hidden>
       <div class="rp-h"><b>⭐ 자주 쓰는 카페</b><span id="recPanelN"></span></div>
       <p class="rp-s">발행 이력이 쌓인 카페입니다. 체크하면 왼쪽 표와 같이 선택됩니다.</p>
-      <ul class="rp-l" id="recPanelList"></ul>
+      <ul class="rp-l fold" id="recPanelList"></ul>
+      <button type="button" class="rp-more" id="recPanelMore" hidden aria-expanded="false"></button>
     </aside>
   </div>
 
@@ -894,11 +945,12 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<div class="sel-bar" id="selBar" hidden>
+<div class="sel-bar fold" id="selBar" hidden>
   <div class="sel-in">
     <div class="sel-top">
       <b>문의할 카페 <span class="n" id="selCount">0</span>곳 선택</b>
       <span class="sel-amt" id="selAmt">₩0 <small>~ VAT 별도</small></span>
+      <button class="sel-fold" id="selFold" type="button" aria-expanded="false">견적 펼치기 ▴</button>
       <button class="btn-reset" id="selClear" type="button">선택 비우기</button>
     </div>
     <details class="sel-list" id="selListBox">
@@ -915,7 +967,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
     <label class="sel-opt" for="selNight"><input type="checkbox" id="selNight"><span>주말 · 야간(18:00 이후) 발행 <small>+10,000원/건</small></span></label>
     <div class="sel-sum" id="selSum" aria-live="polite"></div>
     <div class="sel-btns">
-      <button class="btn-guide" id="selGuide" type="button">선택한 카페로 가이드 작성</button>
+      <button class="btn-guide" id="selGuide" type="button">담은 카페로 바로 작성 가이드 쓰기</button>
       <button class="btn-reset" id="selCart" type="button">견적함 담기</button>
       <button class="btn-copy" id="selCopy" type="button">전체 복사</button>
       <a class="btn-kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 문의</a>
@@ -925,9 +977,9 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
 
 <script>
 
-/* ===== 공유 견적함 (index.html · press.html · cafe.html 공통 localStorage) ===== */
+/* ===== 공유 견적함 (index.html · ./press.html · cafe.html 공통 localStorage) ===== */
 const SQ_KEY = 'sp_shared_quote_v1';
-const SQ_LABEL = { hot: '핫딜', press: '언론', cafe: '카페' };
+const SQ_LABEL = { hot: '핫딜', press: '언론', cafe: '카페', insta: '인스타' };
 const SQ = {
   read() {
     try {
@@ -1019,6 +1071,7 @@ window.sqToast = sqToast;
 window.sqCopy = sqCopy;
 
 const IS_CLIENT = new URLSearchParams(location.search).get('client') === '1';
+const IS_STAFF = !IS_CLIENT && new URLSearchParams(location.search).get('staff') === '1';   /* 내부 운영 메모(비실명·금지·진입불가)는 직원용 ?staff=1 에서만 */
 if (IS_CLIENT) document.documentElement.classList.add('client');
 function applyClientNav() {
   if (!IS_CLIENT) return;
@@ -1064,9 +1117,17 @@ function buildRec(d, rec) {
   /* '⭐ 자주 쓰는 카페' 탭: 시트 발행이력 누적 20건 이상(cafeList). 예전 파일(cafe)도 그대로 읽어 준다 */
   const names = new Set(((rec && (rec.cafeList || rec.cafe)) || []).map(recNorm));
   d.cafes.forEach(c => { if (names.has(recNorm(c[0])) || recFlag(c)) REC_SET.add(c); });
+  /* 인기 배지·추천 세트: 시트 발행이력 누적 순(cafeList 순서) 중 발행 가능·일반 등급·진입 가능 카페만 */
+  POP_LIST = [];
+  ((rec && (rec.cafeList || rec.cafe)) || []).forEach(nm => {
+    const c = d.cafes.find(x => recNorm(x[0]) === recNorm(nm));
+    if (c && c[9] === 'O' && !c[12] && !c[13] && !c[14] && !c[15] && POP_LIST.indexOf(c) < 0) POP_LIST.push(c);
+  });
+  POP_SET = new Set(POP_LIST.slice(0, 6));
 }
 const REC_BADGE = '<span class="rb">⭐ 추천</span>';
-
+const POP_BADGE = '<span class="pop-badge" style="margin-right:6px">인기</span>';
+let POP_LIST = [], POP_SET = new Set();
 /* ---------- 카페바이럴 등급 단가 ---------- */
 const GRADE_NAME = { std: '스탠다드', dlx: '디럭스', prm: '프리미엄', royal: '로얄' };
 const GRADE_DESC = {
@@ -1075,22 +1136,18 @@ const GRADE_DESC = {
   prm: '원고 포함 · 수정2회 · 댓글2+대댓글2',
   royal: '원고 포함 · 수정2회 · 댓글5+대댓글5'
 };
-const PRICE = {
-  std:   { 1: 13000, 50: 630000,  100: 1200000, 200: 2320000, 300: 3300000 },
-  dlx:   { 1: 16000, 50: 780000,  100: 1500000, 200: 2920000, 300: 4200000 },
-  prm:   { 1: 18000, 50: 880000,  100: 1700000, 200: 3320000, 300: 4800000 },
-  royal: { 1: 35000, 50: 1730000, 100: 3400000, 200: 6720000, 300: 9900000 }
-};
+const PRICE = { std: 13000, dlx: 16000, prm: 18000, royal: 35000 };      /* 건당 단가 */
+const PLUS1 = { std: false, dlx: true, prm: true, royal: true };               /* 1+1 추가 발행: 16,000원 이상 등급만 */
 const GRADES = ['std', 'dlx', 'prm', 'royal'];
 const FEE = { vip: 18000, vvip: 50000, night: 10000 };           /* 건당 가산 */
-const DISC = [[300, 600000], [200, 280000], [100, 100000], [50, 20000]]; /* 총 건수 도달 시 총액에서 차감 (직전 구간 값 유지) */
+const DISC = [[200, 20], [100, 15], [50, 10]]; /* 총 건수 도달 시 등급 합계에서 % 차감 (최대 20%, 직전 구간 유지) */
 const MIN_QTY = 10, CAP_G = 9999, CAP_C = 999, CAP_T = 9999; /* CAP_T: 카페 선택 시 총 건수 상한 */
 function toCount(v, max) {
   const n = Math.floor(Number(v));
   if (!isFinite(n) || n < 0) return 0;
   return Math.min(n, max);
 }
-function discountFor(total) {
+function discountRate(total) {
   for (let i = 0; i < DISC.length; i++) if (total >= DISC[i][0]) return DISC[i][1];
   return 0;
 }
@@ -1130,7 +1187,7 @@ function compact(n) {
 }
 function esc(t) { return String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
-/* guide.html 에서 [리스트에서 추가·수정]으로 돌아온 경우(?from=guide): sp_guide_cafes_v1 의 목록(guide 에서 × 로 지운 것 반영)을 선택 상태로 그대로 복원 */
+/* ./guide.html 에서 [리스트에서 추가·수정]으로 돌아온 경우(?from=guide): sp_guide_cafes_v1 의 목록(guide 에서 × 로 지운 것 반영)을 선택 상태로 그대로 복원 */
 let GUIDE_RESTORED = false;
 function restoreFromGuide(d) {
   if (GUIDE_RESTORED || new URLSearchParams(location.search).get('from') !== 'guide') return;
@@ -1202,6 +1259,12 @@ function buildRecPanel() {
     li.querySelector('.rl').href = c[1];
     ul.appendChild(li);
   });
+  const mb = document.getElementById('recPanelMore');
+  if (mb) {
+    const label = open => open ? '접기 ▴' : '더보기 ▾ (전체 ' + list.length.toLocaleString('ko-KR') + '곳)';
+    ul.classList.add('fold'); mb.hidden = list.length <= 12; mb.setAttribute('aria-expanded', 'false'); mb.textContent = label(false);
+    mb.onclick = () => { const open = ul.classList.toggle('fold') === false; mb.setAttribute('aria-expanded', String(open)); mb.textContent = label(open); };
+  }
 }
 function buildCatTabs() {
   const d = D.data;
@@ -1318,12 +1381,12 @@ function pubHtml(c) { return '<span class="' + (c[9] === 'O' ? 'pub-yes' : 'pub-
 function flagsHtml(c) {
   const out = [];
   if (c[10]) out.push('<span class="flag">핫딜게시판</span>');
-  if (!IS_CLIENT && c[17] === 'O') out.push('<span class="flag">비실명 가능</span>');
-  if (!IS_CLIENT && c[17] === 'X') out.push('<span class="flag no">비실명 불가</span>');
+  if (IS_STAFF && c[17] === 'O') out.push('<span class="flag">비실명 가능</span>');
+  if (IS_STAFF && c[17] === 'X') out.push('<span class="flag no">비실명 불가</span>');
   if (c[18]) out.push('<span class="flag">링크삽입</span>');
-  if (!IS_CLIENT && c[14]) out.push('<span class="flag no">금지: ' + esc(c[14]) + '</span>');
-  if (!IS_CLIENT && c[15]) out.push('<span class="flag no">진입불가</span>');
-  return out.join('');
+  if (IS_STAFF && c[14]) out.push('<span class="flag no">금지: ' + esc(c[14]) + '</span>');
+  if (IS_STAFF && c[15]) out.push('<span class="flag no">진입불가</span>');
+  return out.join(' ');
 }
 
 function applyView() {
@@ -1361,7 +1424,7 @@ function rowTr(c, n) {
   tr.querySelector('.td-cat').textContent = d.c1s[c[2]];
   tr.querySelector('.td-cat').title = d.c1s[c[2]];
   const tn = tr.querySelector('.td-name');
-  if (isRec) tn.innerHTML = REC_BADGE;
+  if (POP_SET.has(c)) tn.innerHTML = POP_BADGE; else if (isRec) tn.innerHTML = REC_BADGE;
   const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = c[0]; tn.appendChild(nm);
   const gchip = c[13] ? '<span class="flag grade vvip">VVIP</span>' : (c[12] ? '<span class="flag grade vip">VIP</span>' : '');
   const fl = gchip + flagsHtml(c);
@@ -1385,7 +1448,7 @@ function rowCard(c, n) {
   card.innerHTML = '<div class="card-head">'
     + '<label class="chk-wrap">' + chkHtml(idx) + '</label>'
     + '<div class="card-main"><div class="badges"><span class="no-tag">#' + n + '</span>'
-    + (isRec ? REC_BADGE : '') + '<span class="tag cat">' + esc(d.c1s[c[2]]) + '</span>' + gradeTag + '</div>'
+    + (POP_SET.has(c) ? POP_BADGE : (isRec ? REC_BADGE : '')) + '<span class="tag cat">' + esc(d.c1s[c[2]]) + '</span>' + gradeTag + '</div>'
     + '<h3 class="card-name"></h3><p class="card-sub"></p>'
     + '<div class="flags">' + flagsHtml(c) + '</div></div></div>'
     + '<div class="card-foot"><span class="meta">👥 <b>' + compact(c[6]) + '</b>'
@@ -1634,14 +1697,15 @@ function cafeKind(c) { return c[13] ? 'vvip' : (c[12] ? 'vip' : 'norm'); }
 function gradeLabel(c) { return { vvip: 'VVIP', vip: 'VIP', norm: '일반' }[cafeKind(c)]; }
 function nf(n) { return Number(n).toLocaleString('ko-KR'); }
 
-/* 견적 계산 — 단가표(PRICE[g][1])·건당 가산·총 건수 구간 할인 */
+/* 견적 계산 — 단가표(PRICE[g])·건당 가산·총 건수 구간 % 할인(등급 합계 기준)·1+1 */
 function calcQuote() {
   const d = D.data;
-  const out = { cafes: [], gl: [], N: 0, C: 0, sub: 0, vipC: 0, vvipC: 0, vipFee: 0, vvipFee: 0, night: 0, disc: 0, total: 0 };
+  const out = { cafes: [], gl: [], N: 0, C: 0, sub: 0, vipC: 0, vvipC: 0, vipFee: 0, vvipFee: 0, night: 0, disc: 0, rate: 0, plus: 0, total: 0 };
   GRADES.forEach(g => {
     const n = toCount(SEL.q[g], CAP_G);
-    const unit = PRICE[g][1];
+    const unit = PRICE[g];
     out.N += n; out.sub += n * unit;
+    if (PLUS1[g]) out.plus += n;
     if (n > 0) out.gl.push({ g, n, unit, sum: n * unit });
   });
   SEL.rows.forEach(i => {
@@ -1656,7 +1720,8 @@ function calcQuote() {
     if (k === 'vvip') { out.vvipC += n; out.vvipFee += fee; }
   });
   out.night = SEL.night ? out.N * FEE.night : 0;
-  out.disc = discountFor(out.N);
+  out.rate = discountRate(out.N);
+  out.disc = Math.round(out.sub * out.rate / 100);
   out.total = Math.max(0, out.sub + out.vipFee + out.vvipFee + out.night - out.disc);
   return out;
 }
@@ -1682,19 +1747,27 @@ function syncQInputs() {
     el.value = SEL.q[g] ? String(SEL.q[g]) : '';
   });
 }
+/* 기본 N건 + 무료 1+1 N건 = 총 2N건 */
+function realText(q) {
+  const tot = q.N + q.plus;
+  return `기본 ${nf(q.N)}건 + 무료 1+1 ${nf(q.plus)}건 = 총 ${nf(tot)}건`;
+}
 function updateTotals() {
   const q = calcQuote();
   const n = SEL.rows.length;
   document.getElementById('selAmt').innerHTML = (n || q.N)
     ? `${nf(q.total)}원 <small>~ VAT 별도</small>`
     : `— <small>카페를 체크하세요</small>`;
-  document.getElementById('selListN').textContent = n + '곳 · 총 ' + nf(q.N) + '건';
+  document.getElementById('selListN').textContent = n + '곳 · 총 ' + nf(q.N) + '건' + (q.plus ? ' (1+1 무료 ' + nf(q.plus) + '건 포함 · 총 ' + nf(q.N + q.plus) + '건 발행)' : '');
   const parts = [];
   if (q.N > 0) parts.push(`<span>등급 합계 ${nf(q.sub)}원 (${nf(q.N)}건)</span>`);
   if (q.vipFee) parts.push(`<span>VIP 가산 +${nf(q.vipFee)}원 (${nf(q.vipC)}건)</span>`);
   if (q.vvipFee) parts.push(`<span>VVIP 가산 +${nf(q.vvipFee)}원 (${nf(q.vvipC)}건)</span>`);
   if (q.night) parts.push(`<span>야간·주말 +${nf(q.night)}원</span>`);
-  if (q.disc) parts.push(`<span>구간 할인 -${nf(q.disc)}원</span>`);
+  if (q.disc) parts.push(`<span>다량 할인 ${q.rate}% -${nf(q.disc)}원</span>`);
+  if (q.plus) parts.unshift(`<span class="plus1">${realText(q)}</span>`);
+  if (q.plus) parts.push('<span>추가분 A/S 제외</span>');
+  else if (q.N > 0) parts.push('<span class="plus1-no">스탠다드는 1+1 미적용</span>');
   if (!q.N) parts.push('<span class="warn">등급별 건수를 입력해 주세요</span>');
   else if (q.N < MIN_QTY) parts.push(`<span class="warn">최소 진행 ${MIN_QTY}건부터입니다</span>`);
   document.getElementById('selSum').innerHTML = parts.join('');
@@ -1756,6 +1829,7 @@ function cafeQuoteText() {
   const d = D.data;
   const q = calcQuote();
   const L = [];
+  if (q.plus) { L.push(`[혜택 적용: 디럭스 이상 ${nf(q.plus)}건 신청 + 무료 ${nf(q.plus)}건 = 총 ${nf(q.plus * 2)}건]`); }
   L.push('[강한사람들 카페 바이럴 견적]');
   L.push('');
   L.push(q.cafes.length ? `■ 선택 카페 ${q.cafes.length}곳 (총 ${nf(q.N)}건)` : `■ 선택 카페 없음 (카페 미지정 · 총 ${nf(q.N)}건)`);
@@ -1770,6 +1844,7 @@ function cafeQuoteText() {
   if (q.gl.length) q.gl.forEach(x => L.push(`- ${GRADE_NAME[x.g]} (${GRADE_DESC[x.g]}) ${nf(x.n)}건 × ${nf(x.unit)}원 = ${nf(x.sum)}원`));
   else L.push('- 등급별 건수 미입력 (상담 시 확정)');
   L.push(`- 합계 ${nf(q.N)}건 / ${nf(q.sub)}원`);
+  if (q.plus) L.push(`- ${realText(q)}`);
   L.push('');
   L.push('■ 옵션');
   L.push(SEL.night
@@ -1778,8 +1853,11 @@ function cafeQuoteText() {
   if (q.vipFee) L.push(`- VIP 카페 가산: ${nf(q.vipC)}건 × ${nf(FEE.vip)}원 = +${nf(q.vipFee)}원`);
   if (q.vvipFee) L.push(`- VVIP 카페 가산: ${nf(q.vvipC)}건 × ${nf(FEE.vvip)}원 = +${nf(q.vvipFee)}원`);
   L.push('');
-  L.push('■ 구간 할인 (총 건수 기준)');
-  L.push(q.disc ? `- 총 ${nf(q.N)}건: -${nf(q.disc)}원` : '- 해당 없음 (50건부터 적용)');
+  L.push('■ 다량 현금 할인 (총 건수 기준, 등급 합계에 적용)');
+  L.push(q.disc ? `- 총 ${nf(q.N)}건: ${q.rate}% -${nf(q.disc)}원` : '- 해당 없음 (50건 10% · 100건 15% · 200건 이상 20%)');
+  L.push('');
+  L.push('■ 1+1 추가 발행');
+  L.push(q.plus ? `- 디럭스 이상 ${nf(q.plus)}건에 삭제율 낮은 별도 카페 ${nf(q.plus)}건 1:1 추가 (추가분 A/S 제외) · 총 ${nf(q.N + q.plus)}건 발행` : '- 해당 없음 (스탠다드는 1+1 미적용 · 디럭스 16,000원 이상 등급만 적용)');
   L.push('');
   L.push(`■ 예상 합계 ${nf(q.total)}원 (VAT 별도)`);
   if (q.N > 0 && q.N < MIN_QTY) L.push(`※ 최소 진행 ${MIN_QTY}건부터입니다.`);
@@ -1882,13 +1960,13 @@ function bind() {
     const q = calcQuote();
     if (!q.N) { sqToast('등급별 건수를 먼저 입력해 주세요'); return; }
     const gl = q.gl.map(x => `${GRADE_NAME[x.g]} ${x.n}건`).join(' + ');
-    const opt = [SEL.night ? '주말·야간(18:00 이후)' : '', q.vipFee ? 'VIP 가산' : '', q.vvipFee ? 'VVIP 가산' : '', q.disc ? '구간 할인' : ''].filter(Boolean);
+    const opt = [SEL.night ? '주말·야간(18:00 이후)' : '', q.vipFee ? 'VIP 가산' : '', q.vvipFee ? 'VVIP 가산' : '', q.disc ? '다량 할인 ' + q.rate + '%' : ''].filter(Boolean);
     const sig = q.cafes.map(x => x.i + 'x' + x.n).join(',') + '|' + q.gl.map(x => x.g + x.n).join(',') + '|' + (SEL.night ? 1 : 0);
     let h = 0;
     for (let k = 0; k < sig.length; k++) h = (h * 31 + sig.charCodeAt(k)) | 0;
     SQ.set({
       src: 'cafe', key: 'mix:' + (h >>> 0).toString(36) + ':' + q.N + ':' + q.cafes.length,
-      name: `카페 바이럴 ${q.N}건 · ${gl} (${q.cafes.length ? '희망 카페 ' + q.cafes.length + '곳' : '카페 미지정'})`,
+      name: `카페 바이럴 ${q.N}건${q.plus ? ' (+' + q.plus + '건 포함 · 총 ' + (q.N + q.plus) + '건 발행)' : ''} · ${gl} (${q.cafes.length ? '희망 카페 ' + q.cafes.length + '곳' : '카페 미지정'})`,
       sub: opt.length ? opt.join(' · ') : '',
       price: q.total, qty: 1,
       links: q.cafes.map(x => x.c[0] + ' (' + x.c[1] + ')')
@@ -1913,7 +1991,7 @@ Promise.all([window.__cafeP, window.__recP])
 <script>
 /* 고객용 링크(?client=1) 전파 — 상단 내비·바로가기·하단 메뉴 전체 */
 (function () {
-  var PAGE = /^(?:\.\/)?(?:index|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4])\.html$/;
+  var PAGE = /^(?:\.{1,2}\/)?(?:index|instagram|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4])\.html$/;
   if (new URLSearchParams(location.search).get('client') !== '1') return;
   document.documentElement.classList.add('client');
   function patch(a) {
@@ -1945,20 +2023,24 @@ document.getElementById('csvBtn').addEventListener('click', function () {
   var rows = filteredCafes().map(function (c) {
     var f = [];
     if (c[10]) f.push('핫딜게시판');
-    if (!IS_CLIENT && c[17] === 'O') f.push('비실명 가능');
-    if (!IS_CLIENT && c[17] === 'X') f.push('비실명 불가');
+    if (IS_STAFF && c[17] === 'O') f.push('비실명 가능');
+    if (IS_STAFF && c[17] === 'X') f.push('비실명 불가');
     if (c[18]) f.push('링크삽입');
-    if (!IS_CLIENT && c[14]) f.push('금지: ' + c[14]);
-    if (!IS_CLIENT && c[15]) f.push('진입불가');
+    if (IS_STAFF && c[14]) f.push('금지: ' + c[14]);
+    if (IS_STAFF && c[15]) f.push('진입불가');
     return [d.c1s[c[2]], c[0], c[3] || '', c[4] || '', c[6], c[9] === 'O' ? '가능' : '별도 문의', c[7] >= 0 ? d.ranks[c[7]] : '', c[13] ? 'VVIP' : (c[12] ? 'VIP' : ''), f.join(' / '), REC_SET.has(c) ? '추천' : '', c[1]];
   });
   window.spCsv('강한사람들_카페리스트', ['업종', '카페명', '2차', '지역', '회원수', '발행', '랭킹', '등급', '게시 조건', '추천', '링크'], rows);
 });
 </script>
-<script src="./assets/cta.js?v=13" defer></script>
+<script src="./assets/cta.js?v=16" defer></script>
 <script src="./assets/precision.js?v=14" defer></script>
 <script src="./assets/guidepick.js?v=2"></script>
 <script src="./assets/grades.js"></script>
 <script>[].forEach.call(document.querySelectorAll('[data-gsample]'),function(b){b.innerHTML=gradeSampleHTML(b.dataset.gsample);});</script>
+<script>
+(function(){var b=document.getElementById('selBar'),f=document.getElementById('selFold');if(!b||!f)return;
+f.addEventListener('click',function(){var c=b.classList.toggle('fold');f.setAttribute('aria-expanded',String(!c));f.textContent=c?'견적 펼치기 ▴':'접기 ▾';});})();
+</script>
 </body>
 </html>

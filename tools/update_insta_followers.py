@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """인스타 채널 팔로워 갱신 (AI 토큰·크레딧 0, 파이썬 표준 라이브러리만).
 
-v2/instagram.html 은 페이지를 열 때 ../followers.json 을 받아 화면 값을 덮어쓴다.
+instagram.html 은 페이지를 열 때 followers.json 을 받아 화면 값을 덮어쓴다.
 그래서 followers.json 만 최신이면 화면은 따라온다. 이 파일은 그 갱신 진입점이다.
 
 방법 1 (자동, 기본): 각 채널 인스타 공개 프로필 URL에서 팔로워 수를 직접 읽어 반영(2026-12-20 대표 지시) — tools/update_followers.py 를 그대로 호출.
@@ -26,7 +26,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 FOLLOWERS = os.path.join(ROOT, 'followers.json')
-PAGE = os.path.join(ROOT, 'v2', 'instagram.html')
+PAGE = os.path.join(ROOT, 'instagram.html')
 
 
 def load():

@@ -25,10 +25,10 @@ except Exception:
 # 커스텀 도메인(CNAME)이 열리면 그쪽, 아직 인증서 발급 전이면 github.io 로 점검한다(환경변수 LIVE_BASE 로 강제 가능).
 BASE = os.environ.get("LIVE_BASE") or "https://proposal.strongpeople-ad.com/"
 FALLBACK_BASE = "https://rlwls02145-cell.github.io/Strongpeople-list/"
-PAGES = ["index", "cafe", "press", "products", "sns-products", "references", "references-extra", "guide",
+PAGES = ["index", "instagram", "cafe", "press", "products", "sns-products", "references", "references-extra", "guide",
          "package-hotdeal", "proposal", "proposal-1", "proposal-2", "proposal-3", "proposal-4", "proposal-5", "proposal-in-1", "proposal-in-2", "proposal-in-3", "proposal-in-4"]
 DATA_FILES = ["cafe_data.json", "press_data.json", "references_data.json", "data.json", "assets/recommended.json",
-              "assets/mock.js", "assets/mock.css", "assets/csvdl.js", "assets/precision.css", "assets/precision.js", "assets/mobile.css", "assets/system.css", "assets/fx.js", "assets/fx.css", "assets/cta.js",
+              "assets/mock.js", "assets/nav.css", "assets/nav.js", "assets/unify.js", "assets/power-threads.js", "assets/quote-guide.js", "followers.json", "assets/mock.css", "assets/csvdl.js", "assets/precision.css", "assets/precision.js", "assets/mobile.css", "assets/system.css", "assets/fx.js", "assets/fx.css", "assets/cta.js",
               "assets/og.png", "favicon.ico"]
 # v2 주요 경로(2026-12-20): 페이지는 ?client=1 로, 자산·데이터는 그대로 200·0바이트 아님 검사
 V2_PAGES = ["index", "products", "sns-products", "cafe", "press", "instagram", "references", "guide", "proposal",
@@ -39,14 +39,14 @@ V2_FILES = ["v2/data.json", "v2/assets/cta.js", "v2/assets/mock.js", "v2/assets/
 # 페이지에 이 문자열이 있어야 '새 버전이 반영됐다'고 본다
 MARKERS = {
     "proposal.html": ['class="mk"', "3,000"],
-    "products.html": ['class="mk"'],
+    "products.html": ["assets/nav.js"],
     "cafe.html": ["recommended.json"],
     "references.html": ['data-tab="press"'],
     "index.html": ["og:image"],
     "assets/mock.js": ["mk-"],
 }
 # .mk(가상 검색화면)가 화면에 보여야 하는 곳
-MK_PAGES = ["proposal.html?type=1", "proposal.html?type=2", "proposal.html?type=3", "proposal.html?type=5", "products.html"]
+MK_PAGES = ["proposal.html?type=1", "proposal.html?type=2", "proposal.html?type=3", "proposal.html?type=5"]
 
 
 def fetch(url, binary=False):

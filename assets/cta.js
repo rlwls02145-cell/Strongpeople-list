@@ -17,12 +17,12 @@
   var s = document.createElement('script'); s.src = './assets/fx.js?v=4'; s.defer = true; if (!document.querySelector('script[src*="assets/fx.js"]')) document.head.appendChild(s);
 })();
 
-/* 가상 검색화면 전후 비교(.mk)가 있는 페이지에서만 mock.css/js 를 불러온다. */
+/* 가상 검색화면(.mk)이 있는 페이지에서만 mock.css/js 를 불러온다. */
 (function () {
   function load() {
     if (!document.querySelector('.mk')) return;
     if (!document.querySelector('link[href*="assets/mock.css"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = './assets/mock.css?v=3'; document.head.appendChild(l); }
-    if (!document.querySelector('script[src*="assets/mock.js"]')) { var s = document.createElement('script'); s.src = './assets/mock.js?v=2'; s.defer = true; document.head.appendChild(s); }
+    if (!document.querySelector('script[src*="assets/mock.js"]')) { var s = document.createElement('script'); s.src = './assets/mock.js?v=3'; s.defer = true; document.head.appendChild(s); }
     else if (window.mkArm) window.mkArm();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
@@ -100,7 +100,8 @@
   var TALLY = 'https://tally.so/r/GezMLZ' + (/proposal-in-/.test(location.pathname) ? '?source=inbound' : /proposal/.test(location.pathname) ? '?source=outbound' : '');
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
   document.body.classList.add('p-' + file);
-  var KAKAO = file === 'sns-products' ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';
+  var TEL = file === 'instagram' ? 'tel:01028784616' : 'tel:18009014';
+  var KAKAO = (file === 'sns-products' || file === 'instagram') ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';
   var COPY = {
     'index': ['어떤 채널부터 할지\n같이 정해요.', '업종과 예산만 적어 주세요.'],
     'press': ['업종에 맞는 매체부터\n먼저 추려요.', '업종과 예산만 적어 주세요.'],
@@ -120,7 +121,7 @@
   if (!c) return;
   end.className = 'spcta';
   end.setAttribute('aria-label', '무료 샘플 · 상담');
-  end.innerHTML = '<p class="spcta-k">FREE SAMPLE</p><h2>' + c[0].replace('\n', '<br>') + '</h2>'
+  end.innerHTML = '<p class="spcta-k">FREE SAMPLE</p><h2>' + c[0].replace('\n', ' <br>') + '</h2>'
     + '<p class="spcta-s">' + c[1] + '</p>'
     + '<div class="spcta-btns">' + a(TALLY, /proposal/.test(location.pathname) ? '30초 신청' : '무료 샘플 받기', 'p') + a(KAKAO, '카톡으로 물어보기') + '</div>'
     + '<p class="spcta-n">신청 후 24시간 내 맞춤 원고·기획 샘플 1건 무료 · 계약 의무 없음</p>';
@@ -147,7 +148,7 @@
   if (file === 'guide') return;   // 가이드는 자체 [작성 내용 복사] 바를 쓴다(카톡 채널 버튼 없음)
   var fab = document.createElement('div');
   fab.className = 'spfab off';
-  fab.innerHTML = agency ? a('tel:18009014', '전화 상담', 't') + a(KAKAO, '단가 비교 카톡', 'k') : a('tel:18009014', '전화 상담', 't') + a(KAKAO, '카톡 상담', 'k') + a(TALLY, /proposal/.test(location.pathname) ? '30초 신청' : '무료 샘플 받기', 'p');
+  fab.innerHTML = agency ? a(TEL, '전화 상담', 't') + a(KAKAO, '단가 비교 카톡', 'k') : a(TEL, '전화 상담', 't') + a(KAKAO, '카톡 상담', 'k') + a(TALLY, /proposal/.test(location.pathname) ? '30초 신청' : '무료 샘플 받기', 'p');
   document.body.appendChild(fab);
 
   // 견적함 바·모달처럼 바닥에 붙은 것이 있으면 비켜 준다.
@@ -188,8 +189,8 @@
       '" width="1000" height="1250" loading="lazy" alt="' + alt + '"></a><figcaption>' + cap + '</figcaption></figure>';
   }
   sec.innerHTML =
-    fig('assets/img/cards/card-jang.jpg', '강한사람들 장지선 팀장 명함. 대표번호 1800-9014, 휴대전화 010-9284-9609', '네이버·검색·언론 담당 · 장지선 팀장') +
-    fig('assets/img/cards/card-park.jpg', '그느드컴퍼니 박지현 팀장 명함. 대표번호 1800-9014, 휴대전화 010-2878-4616', '인스타·SNS 담당 · 박지현 팀장');
+    fig('./assets/img/cards/card-jang.jpg', '강한사람들 장지선 팀장 명함. 대표번호 1800-9014, 휴대전화 010-9284-9609', '네이버·검색·언론 담당 · 장지선 팀장') +
+    fig('./assets/img/cards/card-park.jpg', '그느드컴퍼니 박지현 팀장 명함. 대표번호 1800-9014, 휴대전화 010-2878-4616', '인스타·SNS 담당 · 박지현 팀장');
   var foot = document.querySelector('footer');
   if (foot && foot.parentNode) foot.parentNode.insertBefore(sec, foot);
   else document.body.appendChild(sec);
@@ -209,8 +210,8 @@
     var gb = document.createElement('nav');
     gb.className = 'spquick';
     gb.setAttribute('aria-label', '빠른 문의');
-    var gk = gf === 'sns-products' ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';
-    gb.innerHTML = '<a class="t" href="tel:18009014">전화 상담</a><a class="k" href="' + gk + '" target="_blank" rel="noopener">카톡 상담</a>' +
+    var gk = (gf === 'sns-products' || gf === 'instagram') ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';
+    gb.innerHTML = '<a class="t" href="' + (gf === 'instagram' ? 'tel:01028784616' : 'tel:18009014') + '">전화 상담</a><a class="k" href="' + gk + '" target="_blank" rel="noopener">카톡 상담</a>' +
       '<a class="p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a>';
     document.body.appendChild(gb);
     document.body.classList.add('has-spquick');

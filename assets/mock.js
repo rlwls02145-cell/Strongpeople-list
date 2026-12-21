@@ -1,4 +1,4 @@
-/* 가상 검색화면 전후 비교(.mk). 마크업: <div class="mk" data-scene="general|hotdeal|clinic|insta" data-brand="가상 브랜드명"></div>
+/* 가상 검색화면(.mk) — v2 분리본: 배지·문구 비노출(2026-12-20). 마크업: <div class="mk" data-scene="general|hotdeal|clinic|insta" data-brand="가상 브랜드명"></div>
    모든 문구는 가상 예시이며 실제 업체·효능·수치를 쓰지 않는다. 진행 후 화면의 글 제목은 실제 레퍼런스 탭으로 연결한다. */
 (function () {
   'use strict';
@@ -7,11 +7,11 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function href(k) { return './references.html?tab=' + REF[k] + '&client=1'; }
 
-  /* 진행 후 화면의 가상 글. k = 연결할 레퍼런스 종류, ad = 광고 표시 */
+  /* 진행 후 화면의 가상 글. k = 연결할 레퍼런스 종류, ad = 미사용 */
   function item(k, title, snip, src, ad) {
     var label = esc(title) + ' - 가상 예시 ' + REFNAME[k] + ' 글, 누르면 실제 레퍼런스(' + REFNAME[k] + ') 탭으로 이동';
     return '<a class="mk-it" href="' + href(k) + '" aria-label="' + label + '">' +
-      '<span class="mk-it-src">' + esc(src) + (ad ? '<em class="mk-ad">광고</em>' : '') + '</span>' +
+      '<span class="mk-it-src">' + esc(src) + '' + '</span>' +
       '<strong class="mk-it-t">' + esc(title) + '</strong>' +
       (snip ? '<span class="mk-it-s">' + esc(snip) + '</span>' : '') +
       '<span class="mk-ref">실제 레퍼런스 보기 ↗</span></a>';
@@ -68,7 +68,7 @@
   function clinic(S, B) {
     var cafe = [
       item('cafe', B + ' 첫 방문 전에 확인할 것', '예약 방법과 진료 시간을 문의하는 글입니다. 병원 안내를 바탕으로 작성했습니다.', '○○ 카페 · 질문', true),
-      item('cafe', B + ' 진료과목·진료시간 안내, 궁금한 점 물어보세요', '진료 전 문의가 많은 내용을 모았습니다. 병원 광고 글입니다.', '○○ 카페 · 안내', true)
+      item('cafe', B + ' 진료과목·진료시간 안내, 궁금한 점 물어보세요', '진료 전 문의가 많은 내용을 모았습니다.', '○○ 카페 · 안내', true)
     ];
     var news = [
       item('press', '[전문의 칼럼] 진료 전에 알아두면 좋은 상담 포인트', '', '○○메디컬뉴스'),
@@ -147,7 +147,7 @@
     el.__mk = { scene: scene, st: 'before', tab: 0 };
     el.setAttribute('data-scene', scene);
     el.innerHTML = '<div class="mk-win"><div class="mk-chrome"><i></i><i></i><i></i><span>' + URLS[scene] + '</span></div>' +
-      '<div class="mk-sw-wrap"><div class="mk-sw-row" role="tablist" aria-label="진행 전후 화면 전환">' +
+      '<div class="mk-sw-wrap"><div class="mk-sw-row" role="tablist" aria-label="진행 화면 전환">' +
       '<button type="button" class="mk-sw" role="tab" data-st="before" aria-selected="true">진행 전</button>' +
       '<button type="button" class="mk-sw" role="tab" data-st="after" aria-selected="false">진행 후</button></div></div>' +
       '<div class="mk-body"></div>' +

@@ -37,7 +37,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add references_data.json data/sync_state.json data/sync_pool.json tools/cafe_names.json
+          git add references_data.json data/sync_state.json data/sync_pool.json tools/cafe_names.json references.html v2/references.html
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git commit -m "chore: 레퍼런스 자동 동기화 반영 (신규 우수 글 덧붙임)"
           git -c rebase.autoStash=true pull --rebase origin main

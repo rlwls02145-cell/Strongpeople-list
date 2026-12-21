@@ -1354,9 +1354,12 @@ new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(fu
       var cur = pairs[i].a;
       if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2);
       if (move) {
-        var top = nav.getBoundingClientRect().top + window.pageYOffset;
-        var bar = document.querySelector('.topbar'), h = bar ? bar.offsetHeight : 0;
-        if (window.pageYOffset > top - h - 2) window.scrollTo({ top: Math.max(0, top - h - 1), behavior: 'auto' });
+        /* 실제 클릭 때만: 패널 시작점을 상단 고정 탭 바 바로 아래로. 탭 바보다 위에 있는 패널은 상단바 높이만 뺀다 */
+        var t = pairs[i].t, stick = parseFloat(getComputedStyle(nav).top) || 0;
+        var under = nav.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING;
+        var y = t.getBoundingClientRect().top + window.pageYOffset - stick - (under ? nav.offsetHeight : 0);
+        var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: calm ? 'auto' : 'smooth' });
       }
     }
     function indexOfTarget(el) {

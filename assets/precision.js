@@ -154,7 +154,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
-/* 파워페이지 8개: 행마다 '대표 게시물 4건' 펼침 (링크는 지정된 게시물 그대로) */
+/* 대표 파워페이지: 행마다 '대표 게시물 4건' 펼침 (링크는 지정된 게시물 그대로) */
 (function () {
   var D = {
     'daily.all_': [['p/DgCU9OZmC16/', '카드뉴스 · 좋아요 1.4천'], ['p/DgeHSTwgQQa/', '카드뉴스 · 좋아요 796'], ['reel/DgMoIRoinXh/', '릴스 · 조회 1.4천'], ['reel/Dgy7dCrj0Lr/', '릴스 · 조회 1.2천']],

@@ -29,6 +29,32 @@ def save_data(data, path=DATA_PATH):
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write("\n")
+    if os.path.abspath(path) == os.path.abspath(DATA_PATH):
+        sync_static_counts(data)
+
+
+def sync_static_counts(data, root=ROOT):
+    """references.html(루트·v2)의 첫 화면 고정 건수를 데이터 건수에 맞춘다(check_guide 건수 대조용)."""
+    tot = {k: sum(len(g["rows"]) for g in v) for k, v in data.items()}
+    ids = {"stCafe": "cafe", "cCafe": "cafe", "shown": "cafe", "stHot": "hotdeal", "cHot": "hotdeal",
+           "stThread": "thread", "cThread": "thread"}
+    changed = []
+    for rel in ("references.html", os.path.join("v2", "references.html")):
+        p = os.path.join(root, rel)
+        if not os.path.exists(p):
+            continue
+        with open(p, encoding="utf-8", newline="") as f:
+            old = f.read()
+        new = old
+        for i, k in ids.items():
+            new = re.sub(r'(id="%s">)\d+(<)' % i, lambda m, n=tot[k]: m.group(1) + str(n) + m.group(2), new)
+        new = re.sub(r'(<span id="listSub">)\d+(개 업종 · )\d+(건</span>)',
+                     lambda m: "%s%d%s%d%s" % (m.group(1), len(data["cafe"]), m.group(2), tot["cafe"], m.group(3)), new)
+        if new != old:
+            with open(p, "w", encoding="utf-8", newline="") as f:
+                f.write(new)
+            changed.append(rel)
+    return changed
 
 
 def load_json(path, default):

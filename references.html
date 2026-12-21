@@ -91,6 +91,11 @@
   .hero-stats div{text-align:right}
   .hero-stats b{display:block;font-size:22px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
   .hero-stats span{display:block;font-size:10.5px;color:rgba(243,246,251,.5);margin-top:2px}
+  .refperk{background:#1E6C78;color:#fff}
+  .refperk-in{max-width:1240px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .refperk p{flex:1 1 320px;font-size:14px;font-weight:700;letter-spacing:-.02em;line-height:1.45}
+  .refperk a{flex:none;background:#8FCBD2;color:#111;border-radius:999px;padding:9px 18px;font-size:13px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  @media (max-width:767px){.refperk-in{padding:9px 14px;gap:8px}.refperk p{font-size:12.5px}.refperk a{padding:8px 14px;font-size:12px}}
 
   /* ── controls ── */
   .wrap{max-width:1240px;margin:0 auto;padding:0 20px 100px}
@@ -181,6 +186,8 @@
   .pc-go{margin-left:auto;flex:none;font-size:11px;font-weight:700;color:var(--ink-3);white-space:nowrap}
   .pccard:hover .pc-go{color:var(--accent)}
   .rgw{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .ch-focus{outline:2px solid #1E6C78;outline-offset:2px}
+  .rgw:has(>.ch-focus){scroll-margin-top:90px}
   .rgw>a{flex:1}
   .pc-m,.r-m{display:block;margin-top:6px;font-size:12px;font-weight:800;letter-spacing:-.02em;color:var(--accent-ink);font-variant-numeric:tabular-nums}
   .r-m{margin-top:3px}
@@ -406,6 +413,13 @@
     .hotview{display:flex;width:100%;margin:0 0 10px}
     .hotview .hv{flex:1;min-height:44px;font-size:13px}
   }
+  .tabcta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:28px 0 8px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--paper-2)}
+  .tabcta:empty{display:none}
+  .tcta-main{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;background:var(--accent,#1E6C78);color:#fff;font-size:15px;font-weight:800;letter-spacing:-.02em}
+  .tcta-main:hover{filter:brightness(.92)}
+  .tcta-sub{font-size:13.5px;font-weight:700;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+  @media (max-width:1100px){body .cards *,body table *,body .pcsec *,body .indrow *,body .hero-stats *{font-variant-numeric:tabular-nums}}
+  @media (max-width:640px){.tcta-main{flex:1 1 100%;justify-content:center}}
 </style>
 <style>
   /* 모바일 페이지 전환 바 (6종 공통) */
@@ -428,7 +442,8 @@
 <link rel="stylesheet" href="./assets/precision.css?v=10">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <link rel="stylesheet" href="./assets/unify.css?v=8">
-<script src="./assets/unify.js?v=2" defer></script>
+<link rel="stylesheet" href="./assets/nav.css?v=1">
+<script src="./assets/unify.js?v=3" defer></script>
 <style>
 /* 2026-12-17 히어로 단순화 · 좌측 한 카드 · 업종 칩 균등 · 업종별 전체 보기 */
 html body .hero{padding-bottom:0}
@@ -461,17 +476,13 @@ html body #indchips .tc{border-radius:4px}
       <span>REFERENCE ARCHIVE</span>
     </a>
     <nav class="spnav" aria-label="페이지 이동">
-      <a href="./products.html?client=1">전체 상품</a>
-      <a href="./sns-products.html?client=1">SNS 상품</a>
-      <span class="spnav-sep" aria-hidden="true"></span>
-      <a href="./cafe.html?client=1">카페 리스트</a>
-      <a href="./index.html?client=1">핫딜 리스트</a>
-      <a href="./press.html?client=1">언론사 리스트</a>
-      <span class="spnav-sep" aria-hidden="true"></span>
+      <div class="spd" data-g="prod"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">상품 <i>▾</i></button><div class="spd-m"><a href="./products.html?client=1">전체 상품</a><a href="./sns-products.html?client=1">SNS 상품</a></div></div>
+      <div class="spd" data-g="list"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">채널 리스트 <i>▾</i></button><div class="spd-m"><a href="./cafe.html?client=1">카페 리스트</a><a href="./index.html?client=1">핫딜 리스트</a><a href="./instagram.html?client=1">인스타 리스트</a><a href="./press.html?client=1">언론사 리스트</a></div></div>
       <a href="./references.html?client=1" class="on" aria-current="page">진행 사례</a>
       <a href="./guide.html?client=1">작성 가이드</a>
       <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
     </nav>
+    <script src="./assets/nav.js" defer></script>
     <button class="internal" id="clientLink" type="button" style="font-size:11.5px;font-weight:650;color:var(--ink-3);padding:6px 8px">고객용 링크</button>
   </div>
 </header>
@@ -485,12 +496,16 @@ html body #indchips .tc{border-radius:4px}
       <h1>진행 사례</h1>
     </div>
     <div class="hero-stats" aria-label="레퍼런스 건수">
-      <div><b id="stCafe">555</b><span>카페 레퍼런스</span></div>
-      <div><b id="stHot">410</b><span>핫딜 레퍼런스</span></div>
-      <div><b id="stThread">48</b><span>스레드 레퍼런스</span></div>
+      <div><b id="stCafe">554</b><span>카페 레퍼런스</span></div>
+      <div><b id="stHot">395</b><span>핫딜 레퍼런스</span></div>
+      <div><b id="stThread">53</b><span>스레드 레퍼런스</span></div>
     </div>
   </div>
 </section>
+<div class="refperk"><div class="refperk-in">
+  <p>이 퀄리티 그대로 카페·핫딜 1+1 / 블로그→스레드·언론→블로그 1:1 무료</p>
+  <a href="https://tally.so/r/GezMLZ?source=references" target="_blank" rel="noopener">무료 샘플 받기</a>
+</div></div>
 
 <div class="wrap">
   <section class="indbar" aria-label="업종 통합 뷰">
@@ -512,9 +527,9 @@ html body #indchips .tc{border-radius:4px}
   <div class="side-in">
   <div class="controls">
     <div class="rtabs" role="tablist" aria-label="레퍼런스 구분">
-      <button class="tab on" role="tab" data-tab="cafe" aria-selected="true">☕ 카페 <b id="cCafe">555</b></button>
-      <button class="tab" role="tab" data-tab="hotdeal" aria-selected="false">🔥 핫딜 <b id="cHot">410</b></button>
-      <button class="tab" role="tab" data-tab="thread" aria-selected="false">🧵 스레드 <b id="cThread">48</b></button>
+      <button class="tab on" role="tab" data-tab="cafe" aria-selected="true">☕ 카페 <b id="cCafe">554</b></button>
+      <button class="tab" role="tab" data-tab="hotdeal" aria-selected="false">🔥 핫딜 <b id="cHot">395</b></button>
+      <button class="tab" role="tab" data-tab="thread" aria-selected="false">🧵 스레드 <b id="cThread">53</b></button>
       <button class="tab" role="tab" data-tab="danggeun" aria-selected="false">🥕 당근마켓 <b id="cDang">0</b></button>
       <button class="tab" role="tab" data-tab="insta" aria-selected="false">📸 인스타그램 <b id="cInsta">8</b></button>
       <button class="tab" role="tab" data-tab="blog" aria-selected="false">✍️ 블로그 배포 <b id="cBlog">61</b></button>
@@ -526,7 +541,7 @@ html body #indchips .tc{border-radius:4px}
         <input id="q" type="search" placeholder="브랜드·업종·글 유형으로 검색" autocomplete="off" aria-label="레퍼런스 검색">
         <button class="clr" id="clr" type="button" aria-label="검색어 지우기" hidden>✕</button>
       </label>
-      <p class="cnt"><b id="shown">555</b><span id="unit">건</span></p>
+      <p class="cnt"><b id="shown">554</b><span id="unit">건</span></p>
     </div>
   </div>
 
@@ -534,7 +549,7 @@ html body #indchips .tc{border-radius:4px}
     <summary>📌 삭제된 글 A/S</summary>
     <div class="note-body">
       <ul>
-        <li>카페 발행 건은 24시간 내 삭제되면 1회 무상 A/S예요.</li>
+        <li>카페 발행 건은 1개월 내 삭제되면 1회 무상 A/S예요.</li>
       </ul>
     </div>
   </details>
@@ -557,8 +572,8 @@ html body #indchips .tc{border-radius:4px}
     </div>
     <div class="list-head">
       <h2 id="listTitle">카페 진행 레퍼런스</h2>
-      <span id="listSub">18개 업종 · 555건</span>
-      <a class="lnk" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">업종별 추가 레퍼런스 요청 →</a>
+      <span id="listSub">18개 업종 · 554건</span>
+      <a class="lnk" data-kk href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">업종별 추가 레퍼런스 요청 →</a>
     </div>
     <div class="topchips" id="topchips" hidden>
       <div class="chiprow" id="grpchips" role="group" aria-label="업종 필터"></div>
@@ -567,6 +582,7 @@ html body #indchips .tc{border-radius:4px}
     <p class="typebar" id="typebar" hidden><span id="typeText"></span><button type="button" id="typeAll">전체 글 보기</button></p>
     <div id="pcgroups"></div>
     <div class="cards" id="cards"></div>
+    <div class="tabcta" id="tabCta"></div>
     <div id="igIns"></div>
     <div id="empty"></div>
   </section>
@@ -580,7 +596,7 @@ html body #indchips .tc{border-radius:4px}
     </div>
     <div class="cta-act">
       <a class="p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기 ↗</a>
-      <a class="g" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡 상담</a>
+      <a class="g" data-kk href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡 상담</a>
     </div>
   </section>
 
@@ -594,10 +610,10 @@ html body #indchips .tc{border-radius:4px}
 
 
 <script>
-/* 블로그 배포·언론 기사 — 기존 references-extra.html 에서 링크가 열리는 것만 옮김(중복 제거). 이 두 탭은 references_data.json 이 아니라 여기서 관리한다. */
+/* 블로그 배포·언론 기사 — 기존 ./references-extra.html 에서 링크가 열리는 것만 옮김(중복 제거). 이 두 탭은 ./references_data.json 이 아니라 여기서 관리한다. */
 const EXTRA = {"blog": [["[내돈내산] 헝그리볼로 간식 폭식 줄인 3주 사용 후기", "홈트·다이어트", "https://blog.naver.com/l8nhbttc/223850847173"], ["내돈내산 : 샐러드나 오트밀 담기 좋은 헝그리볼 후기", "홈트·다이어트", "https://blog.naver.com/e5sbq24l/223849887318"], ["통잠자고 싶으신분 추천 : 잠비에 리모드 매트리스 내돈내산 실사용 후기", "리빙", "https://blog.naver.com/w486svqa/223832408077"], ["6가지 모드로 변신하는 잠비에 리모드 매트리스 사용 후기 (내돈내산)", "리빙", "https://blog.naver.com/cr987d6z/223829677767"], ["[스피드 턴볼] 키친타월 안 써도 되는 주방 혁명템! 내돈내산 후기", "리빙", "https://blog.naver.com/xsuz8kd0/223829674386"], ["스트롱 제습서버, 집 안 여기저기 써보는 중!", "생활가전", "https://blog.naver.com/lady30792/223821052211"], ["스트롱 제습서버, 그냥 하나씩 놔봤는데 꽤 괜찮아요", "생활가전", "https://blog.naver.com/slow1437/223819531518"], ["다이어트 도시락통 내돈내산 리뷰 (글로리핏 커팅박스)", "홈트·다이어트", "https://blog.naver.com/y1svgh2n/223819545576"], ["글로리핏 커팅박스로 한달 -6kg 감량 후기 : 내돈내산", "홈트·다이어트", "https://m.blog.naver.com/oarpa8cw/223810311172"], ["닿자마자 시원한 미니멀룸 알래스카 쿨링 토퍼_ 내돈내산 찐후기", "리빙", "https://blog.naver.com/uhfxb6qe/223879314570"], ["잠비에 토퍼 리모드 매트리스 (내돈내산) ㅣ 장, 단점", "리빙", "https://blog.naver.com/53alrdku/223879496699"], ["잠비에 리모드 토퍼 매트리스 1달 실사용 후기 (내돈내산!)", "리빙", "https://blog.naver.com/ey6bm3so/223880464588"], ["여름 침구 추천_ 미니멀룸 알래스카 쿨링 토퍼 내돈내산 후기", "리빙", "https://blog.naver.com/iv0ucq1y/223881796742"], ["다 죽어가는 매트리스 환생시키는 잠비에 토퍼 내돈내산 ㅣ리모드 매트리스 리얼 사용 후기", "리빙", "https://blog.naver.com/rwverlyc/223882875364"], ["내 남자의 건강을 위한 전립선영양제로 관리하세요", "건기식", "https://blog.naver.com/fikg03gd/223879637179"], ["미니멀룸 : 여름 필수템 알래스카 쿨링 토퍼 (내돈내산)", "리빙", "https://blog.naver.com/xsuz8kd0/223882879244"], ["남친한테 차이고 -7kg 성공후기. 글로리핏 커팅박스 내돈내산", "홈트·다이어트", "https://blog.naver.com/iv0ucq1y/223882886937"], ["[내돈내산] 미니멀룸 알래스카 쿨링 토퍼 한달 사용 찐후기", "리빙", "https://blog.naver.com/rwverlyc/223889415193"], ["영구 사용 가능한 제습제 추천 : 스트롱 제습서버 v2 내돈내산", "생활가전", "https://blog.naver.com/ln836qso/223897848498"], ["[스트롱 제습서버 V2] (내돈내산)ㅣ습기 완벽 해결", "생활가전", "https://blog.naver.com/kyp04q4o/223896717064"], ["잠비에 토퍼 리모드 매트리스 (내돈내산) 1달 사용 후기", "리빙", "https://blog.naver.com/xsuz8kd0/223902405914"]], "press": [["어린이동아", "https://kids.donga.com/news/articleView.html?idxno=166025"], ["국민일보", "https://www.kmib.co.kr/article/view.asp?arcid=0028161131&code=61171811&cp=nv"], ["패션비즈", "https://fashionbiz.co.kr/article/216539"], ["전민일보", "https://www.jeonmin.co.kr/news/articleView.html?idxno=418415"], ["한경매거진", "https://magazine.hankyung.com/business/article/202505229385b"], ["한경매거진", "https://magazine.hankyung.com/business/article/202505229381b"], ["스타데일리뉴스", "https://www.stardailynews.co.kr/news/articleView.html?idxno=488094"], ["매일신문", "https://www.imaeil.com/page/view/2025052211245441422"], ["전민일보", "https://www.jeonmin.co.kr/news/articleView.html?idxno=418270"], ["경향신문", "https://www.khan.co.kr/article/202505221615018"], ["뉴스1", "https://www.news1.kr/industry/general-industry/5790972"], ["한국경제", "https://www.hankyung.com/article/202505217492O"], ["동아일보", "https://www.donga.com/news/Economy/article/all/20250521/131655107/1"], ["스타데일리뉴스", "https://www.stardailynews.co.kr/news/articleView.html?idxno=487953"], ["전민일보", "https://www.jeonmin.co.kr/news/articleView.html?idxno=418237"], ["새전북신문", "http://sjbnews.com/news/news.php?number=850603"], ["스타데일리뉴스", "https://www.stardailynews.co.kr/news/articleView.html?idxno=487935"], ["시선뉴스", "https://www.sisunnews.co.kr/news/articleView.html?idxno=224750"], ["경도신문", "http://www.kdpress.co.kr/news/articleView.html?idxno=137963"], ["IT비즈", "https://www.it-b.co.kr/news/articleView.html?idxno=81872"]]};
 
-/* 레퍼런스 데이터는 references_data.json. 새 건은 tools/sync_references.py(주 1회)가 덧붙이고, tools/check_links.py(매일)가 확실히 사라진 글만 지운다. */
+/* 레퍼런스 데이터는 ./references_data.json. 새 건은 tools/sync_references.py(주 1회)가 덧붙이고, tools/check_links.py(매일)가 확실히 사라진 글만 지운다. */
 Promise.all([
   fetch('./references_data.json', {cache:'no-cache'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
   fetch('./data.json?t=' + Date.now(), {cache:'no-cache'}).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
@@ -607,7 +623,7 @@ var DATA = res[0];
 var HOT_RATE = res[1];
 var NEWS = (res[2] && res[2].rows) || [];
 
-/* 인스타 탭: 직영 8개는 원래 개별 게시물 링크 그대로, 제작 예시는 확정된 대표 게시물 4건, 실측 인사이트 캡처 10장은 공통 토글 */
+/* 인스타 탭: 직영 지면은 원래 개별 게시물 링크 그대로, 제작 예시는 확정된 대표 게시물 4건, 실측 인사이트 캡처 10장은 공통 토글 */
 (function () {
   var P = 'https://www.instagram.com/';
   var CARD = [{n:'스탠다드 카드뉴스', k:'제품 단독·정보 전달형', u:P+'p/DTSSmg4lbe_/'}, {n:'디럭스 카드뉴스', k:'소품·배경 연출·기획형', u:P+'menwgirl/p/DfT3tEaj16i/'}];
@@ -625,7 +641,7 @@ function insHTML() {
   }).join('') + '</div></details>';
 }
 
-/* 직영 8개 행마다 대표 게시물 4건 토글 — 링크·수치 라벨은 assets/precision.js 의 SP_IG_POSTS(sns-products 와 동일 출처) */
+/* 직영 채널 행마다 대표 게시물 4건 토글 — 링크·수치 라벨은 ./assets/precision.js 의 SP_IG_POSTS(sns-products 와 동일 출처) */
 function igPosts() {
   const P = window.SP_IG_POSTS || {};
   document.querySelectorAll('a[data-h]').forEach(a => {
@@ -669,13 +685,13 @@ function igPosts() {
   DATA.press = Object.keys(months).sort().reverse().map(k => ({label: k === '0000-00' ? '📰 게시일 미기재' : '📰 ' + k.slice(0, 4) + '년 ' + Number(k.slice(5)) + '월', rows: months[k]}));
   const rest = NEWS.length ? [] : pressRows;  // 매체당 1건 목록이 있으면 예전 고정 링크는 섞지 않는다
   if (rest.length) DATA.press.push({label: '📰 이전 기사', rows: rest});
-  if (DATA.press.length) DATA.press[DATA.press.length - 1].note = '제휴 매체에 송출되어 포털에 노출된 기사예요. 단가는 매체와 업종에 따라 정해져요.';
+  if (DATA.press.length) DATA.press[DATA.press.length - 1].note = '매체에 송출되어 포털에 노출된 기사예요. 단가는 매체와 업종에 따라 정해져요.';
 })();
 
 const SECTIONS = {
-  cafe:    {title:'카페 진행 레퍼런스', unit:'건', indCol:'업종', nameCol:'브랜드 / 카페', note:'카페 진행 건은 실제 발행 링크 기준입니다. 24시간 내 삭제된 글은 1회 무상 A/S로 재발행합니다.', type:true},
+  cafe:    {title:'카페 진행 레퍼런스', unit:'건', indCol:'업종', nameCol:'브랜드 / 카페', note:'카페 진행 건은 실제 발행 링크 기준입니다. 1개월 내 삭제된 글은 1회 무상 A/S로 재발행합니다.', type:true},
   hotdeal: {title:'핫딜 레퍼런스', unit:'건', indCol:'업종', nameCol:'브랜드 / 품목', note:'핫딜형은 특가·구매 전환 목적의 글입니다. 최소 10건부터 진행합니다.', type:true},
-  thread:  {title:'스레드 레퍼런스', unit:'건', indCol:'구분', nameCol:'레퍼런스 예시', note:'스레드는 팔로워 등급 없이 콘텐츠 기준으로 진행합니다. 조회수·노출은 보장하지 않습니다.', type:false},
+  thread:  {title:'스레드 레퍼런스', unit:'건', indCol:'구분', nameCol:'레퍼런스 예시', note:'스레드는 1단계 일반 배포 20,000/23,000원 · 2단계 팔로워 2,000+ 80,000원 · 3단계 파워 스레드 1만+ 150,000원(+일반 1건 무료)으로 진행합니다. 조회수·노출은 보장하지 않습니다.', type:false},
   danggeun:{title:'당근마켓 레퍼런스', unit:'건', indCol:'업종', nameCol:'동네생활 글', note:'당근 동네생활에 올라간 실제 글입니다. 누르면 원문이 열립니다.', type:false},
   insta:   {title:'인스타그램 콘텐츠 레퍼런스', unit:'건', indCol:'형식', nameCol:'콘텐츠', note:'직영 지면 게시물과 직접 만든 카드뉴스·릴스입니다. 누르면 인스타 원문이 열립니다.', type:false},
   blog:    {title:'블로그 배포 레퍼런스', unit:'건', indCol:'구분', nameCol:'레퍼런스', note:'실제 게시된 블로그 글입니다. 누르면 원문이 열립니다.', type:false},
@@ -726,7 +742,6 @@ $('#cPress').textContent = totals.press;
 $('#stCafe').textContent = totals.cafe;
 $('#stHot').textContent = totals.hotdeal;
 $('#stThread').textContent = totals.thread;
-['#stCafe', '#stHot', '#stThread'].forEach(id => $(id).setAttribute('data-count', '')); /* 값이 채워진 뒤에만 카운트업 대상으로 */
 
 const TYPE_ORDER = ['질문형', '후기형', '정보형'];
 const TB_CLASS = {'후기형': 'r', '질문형': 'q', '정보형': 'i', '핫딜형': 'h'};
@@ -858,12 +873,15 @@ function sectionsOf(rows) {
 /* 업종별 기본 상위 2건만 보여주고 '전체 보기'로 펼친다(2026-12-17 대표 지시). 검색·업종 선택·세부 분류·인스타 탭은 전부 보인다 */
 const LIM = 2;
 const expKey = sc => state.tab + '|' + sc.gi;
+function foldSet(sc) {
+  const all = [];
+  sc.items.forEach(it => it.rows.forEach(r => all.push(r)));
+  return new Set(all.map((r, i) => [r, i]).sort((a, b) => viewsOf(b[0]) - viewsOf(a[0]) || a[1] - b[1]).slice(0, LIM).map(x => x[0]));
+}
 const canFold = sc => state.tab !== 'insta' && sc.n > LIM && !state.q.trim() && state.ind === -1 && !state.k;
 function visItems(sc) {
   if (!canFold(sc) || state.exp[expKey(sc)]) return sc.items;
-  const all = [];
-  sc.items.forEach(it => it.rows.forEach(r => all.push(r)));
-  const top = new Set(all.map((r, i) => [r, i]).sort((a, b) => viewsOf(b[0]) - viewsOf(a[0]) || a[1] - b[1]).slice(0, LIM).map(x => x[0]));
+  const top = foldSet(sc);
   return sc.items.map(it => Object.assign({}, it, {total: it.rows.length, rows: it.rows.filter(r => top.has(r))})).filter(it => it.rows.length);
 }
 function expBtn(sc) {
@@ -1060,7 +1078,30 @@ $('#indCopy').onclick = () => {
   });
 };
 
+/* 인스타 탭은 박지현 팀장(010-2878-4616) 채널, 나머지 탭은 강한사람들 대표 채널 */
+function syncKakao() {
+  const u = state.tab === 'insta' ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';
+  document.querySelectorAll('a[data-kk]').forEach(a => { a.href = u; });
+}
+const TAB_CTA = {
+  cafe: ['카페 바이럴', './cafe.html?client=1', 'cafe'],
+  hotdeal: ['핫딜', './index.html?client=1', 'hotdeal'],
+  thread: ['스레드', './products.html?client=1#mc-thread', 'thread'],
+  danggeun: ['당근마켓', './products.html?client=1#v=danggeun', 'danggeun'],
+  insta: ['인스타 파워페이지', './instagram.html?client=1', ''],
+  blog: ['블로그 배포', './products.html?client=1#mc-blog_general', 'blog'],
+  press: ['언론 PR', './press.html?client=1', 'press']
+};
+function renderTabCta() {
+  const box = document.getElementById('tabCta'); if (!box) return;
+  const x = TAB_CTA[state.tab];
+  if (!x) { box.innerHTML = ''; return; }
+  box.innerHTML = '<a class="tcta-main" href="' + x[1] + '">' + x[0] + ' 단가·가이드 보기 <i>→</i></a>'
+    + (x[2] ? '<a class="tcta-sub" href="./guide.html?product=' + x[2] + '&client=1">작성 가이드만 보기</a>' : '');
+}
 function render() {
+  syncKakao();
+  renderTabCta();
   const hasBest = !state.q.trim() && state.ind === -1 && !state.k && !state.type && renderBest();
   $('#best').hidden = !hasBest;
   const S = SECTIONS[state.tab];
@@ -1112,7 +1153,23 @@ function render() {
 
   $('#igIns').innerHTML = state.tab === 'insta' ? insHTML() : '';
   igPosts();
+  focusChannel();
   $('#empty').innerHTML = rows.length ? '' : '<div class="empty"><b>해당하는 레퍼런스가 없습니다.</b><span>업종 칩을 바꾸거나 “치과”, “후기형”처럼 짧게 검색해 보세요.</span></div>';
+}
+
+/* ?tab=insta&channel=<계정핸들> — 해당 채널 카드로 이동하고 대표 게시물 4건을 펼친다(렌더마다 다시 펼치고, 로드 직후 4초 안에는 렌더마다 다시 이동) */
+const chT0 = Date.now();
+function focusChannel() {
+  if (state.tab !== 'insta') return;
+  const ch = (new URLSearchParams(location.search).get('channel') || '').replace('@', '').trim().toLowerCase();
+  if (!ch) return;
+  const els = [...document.querySelectorAll('a[data-h]')].filter(a => a.dataset.h === ch);
+  const el = els.find(a => a.offsetParent !== null) || els[0];
+  if (!el) return;
+  els.forEach(a => { const d = a.parentNode.querySelector('details.rgp'); if (d) d.open = true; (a.closest('.pccard,.row') || a).classList.add('ch-focus'); });
+  if (Date.now() - chT0 < 4000 && el.offsetParent !== null) {
+    el.style.scrollMarginTop = '110px'; setTimeout(() => el.scrollIntoView({block: 'start'}), 80);
+  }
 }
 
 /* PC 와이드 뷰 — 업종별 섹션 헤더 → 유형 소제목 → 2~3열 카드 그리드 */
@@ -1236,7 +1293,7 @@ renderChips();
 renderIndChips();
 renderIndPanel();
 render();
-/* 직영 8개 채널명 옆에 현재 팔로워 수 — followers.json 기준 */
+/* 직영 채널명 옆에 현재 팔로워 수 — ./followers.json 기준 */
 fetch('./followers.json', {cache:'no-cache'}).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
   if (!d || !d.accounts) return;
   var man = function (n) { return (Math.round(n / 1000) / 10) + '만'; };
@@ -1251,7 +1308,7 @@ fetch('./followers.json', {cache:'no-cache'}).then(function (r) { return r.ok ? 
 <script>
 /* 고객용 링크(?client=1) 전파 — 상단 내비·바로가기·하단 메뉴 전체 */
 (function () {
-  var PAGE = /^(?:\.\/)?(?:index|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4])\.html$/;
+  var PAGE = /^(?:\.{1,2}\/)?(?:index|instagram|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4])\.html$/;
   if (new URLSearchParams(location.search).get('client') !== '1') return;
   document.documentElement.classList.add('client');
   function patch(a) {
@@ -1274,8 +1331,9 @@ fetch('./followers.json', {cache:'no-cache'}).then(function (r) { return r.ok ? 
   }, true);
 })();
 </script>
-<script src="./assets/cta.js?v=13" defer></script>
+<script src="./assets/cta.js?v=16" defer></script>
 <script src="./assets/precision.js?v=14" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
+
 </body>
 </html>

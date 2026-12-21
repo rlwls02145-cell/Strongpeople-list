@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""v2 고객 화면 금지·구버전 문구 차단 게이트 (2026-12-21 6차).
+"""고객 화면 금지·구버전 문구 차단 게이트 (2026-12-21 6차 · 루트 본배포 반영).
 
-    python tools/check_v2_copy.py        # v2/*.html · v2/assets/*.js 에 1건이라도 있으면 종료코드 1
+    python tools/check_v2_copy.py        # 루트·v2 의 *.html · assets/*.js 에 1건이라도 있으면 종료코드 1
 """
 import re
 import sys
@@ -27,8 +27,11 @@ RULES = [
 
 
 def main():
-    files = sorted((ROOT / "v2").glob("*.html")) + sorted((ROOT / "v2" / "assets").glob("*.js"))
-    if len(files) < 10:
+    files = []
+    for d in (ROOT, ROOT / "v2"):
+        files += [f for f in sorted(d.glob("*.html")) if f.name != "staff-cafe.html"]  # 사내 전용은 제외
+        files += sorted((d / "assets").glob("*.js"))
+    if len(files) < 40:
         print(f"FAIL check_v2_copy: 검사 대상이 {len(files)}개뿐입니다")
         sys.exit(1)
     errs = []

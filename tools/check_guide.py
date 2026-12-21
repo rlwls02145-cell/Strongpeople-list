@@ -3,7 +3,7 @@
 ④ 7개 상품 단독 뼈대(선택 화면·폼·예시·레퍼런스 1개) ⑤ 폐지 문구·보존 단가 ⑥ 폼 라벨=예시 라벨 ⑦ cafe.html 연동.
 ⑧ 제안서 패키지 카드 수치 = 정가표 계산값.
 사용: python tools/check_guide.py [guide.html | v2/guide.html]   (오류가 있으면 종료코드 1)
-v2/ 대상은 히어로에 도움말 1줄(p.gh-help)을 허용하고, 공정위 미표기 옵션이 없어야 한다."""
+루트·v2 공통: 히어로에 도움말 1줄(p.gh-help)을 허용하고, 공정위 미표기 옵션이 없어야 한다."""
 import re
 import sys
 from collections import Counter
@@ -14,8 +14,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parent.parent
 TARGET = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "guide.html"
-V2 = TARGET.parent.name == "v2"
-SITE = TARGET.parent if V2 else ROOT  # cafe·index·press 연동을 확인할 폴더
+SITE = TARGET.parent if TARGET.parent.name == "v2" else ROOT  # cafe·index·press 연동을 확인할 폴더
 
 BANNED = ["trustad", "어슬릭", "보쉬", "미닉스", "여신티켓", "트루세븐", "에코빌리티", "쎈텐", "린치핀", "위딘"]
 JAMO_RUN = re.compile(r"[ㄱ-ㅎ]{2,}")
@@ -68,7 +67,7 @@ REMOVED = ["필수 기재 항목 <span", "추가금 안내", "이 상품 작성�
 CAFE_REQ = ["브랜드·제품명", "카페 바이럴 등급", "유형별 건수", "강조 키워드·소구점", "브랜드·상품 설명"]
 # 보존 단가(문자열이 폼 정의에 그대로 있어야 한다)
 KEEP_PRICES = ["['vip','VIP 카페',18000]", "['vvip','VVIP 카페',50000]", "['night','주말·야간 발행',10000]",
-               "디럭스 35,000 · 프리미엄 40,000원/건", "['nodisclosure','공정위 문구 미표기',20000]",
+               "디럭스 35,000 · 프리미엄 40,000원/건", "nodisclosure",  # 폐지: 있으면 실패
                "15,000원", "25,000원", "35,000원", "60,000원", "20,000원/건", "23,000원/건"]
 
 
@@ -152,18 +151,18 @@ def main():
         if w in text:
             errs.append(f"[폐지 문구] '{w}' 이(가) 다시 들어옴 (줄 {line_of(text, text.index(w))})")
     for w in KEEP_PRICES:
-        if V2 and "nodisclosure" in w:
+        if "nodisclosure" in w:
             if "nodisclosure" in text or "공정위 문구 미표기" in text:
-                errs.append("[v2] 공정위 미표기 옵션이 다시 들어옴")
+                errs.append("[폐지] 공정위 미표기 옵션이 다시 들어옴")
         elif w not in text:
             errs.append(f"[단가 보존] '{w}' 이(가) 사라짐")
     # 히어로는 제목만: <section class="hero"> 안에 h1 외 p·span 금지
     hm = re.search(r'<section class="hero">(.*?)</section>', text, re.S)
     hero_body = hm.group(1) if hm else ""
-    if V2:  # v2: 제목 + 도움말 1줄
+    if hm:  # 제목 + 도움말 1줄
         hero_body = re.sub(r'<p class="gh-help">[^<]*</p>', "", hero_body, count=1)
     if not hm or "<h1" not in hero_body or re.search(r"<(p|span)\b", hero_body):
-        errs.append("[히어로] 제목(h1)만 남겨야 함" + (" (v2는 p.gh-help 1줄까지)" if V2 else ""))
+        errs.append("[히어로] 제목(h1)만 남겨야 함 (p.gh-help 1줄까지)")
     # cafe.html 연동·히어로
     cafe = (SITE / "cafe.html").read_text(encoding="utf-8")
     for w in ("selGuide", "sp_guide_cafes_v1", "guide.html?product=cafe"):
@@ -233,7 +232,7 @@ def main():
     errs += [f"[태그] 미닫힘 <{t}> (줄 {ln})" for t, ln in sc.stack]
 
     errs += check_static_counts()
-    errs += check_packages()
+    errs += check_packages(ROOT) + check_packages(ROOT / "v2")
 
     if errs:
         print(f"FAIL {TARGET.name}: {len(errs)}건")
@@ -263,20 +262,20 @@ def check_static_counts():
     rj = json.loads(rd("references_data.json"))
     tot = {k: sum(len(g["rows"]) for g in v) for k, v in rj.items()}
     want = {"stCafe": tot["cafe"], "cCafe": tot["cafe"], "shown": tot["cafe"], "stHot": tot["hotdeal"], "cHot": tot["hotdeal"],
-    # 2026-12-20: 루트(v1 라이브) references.html 은 수정 금지라 건수 대조는 v2 로 한다(루트는 별도 승인 후 갱신).
             "stThread": tot["thread"], "cThread": tot["thread"]}
-    for i, ln in enumerate(rd("v2/references.html").splitlines(), 1):
-        for k, v in want.items():
-            m = re.search(r'id="%s">(\d+)<' % k, ln)
-            if m and int(m.group(1)) != v:
-                out.append(f"[건수] v2/references.html:{i} #{k}={m.group(1)} ≠ references_data.json {v}")
-        m = re.search(r'<span id="listSub">[^<]*?(\d+)건</span>', ln)
-        if m and int(m.group(1)) != tot["cafe"]:
-            out.append(f"[건수] v2/references.html:{i} #listSub={m.group(1)} ≠ 카페 {tot['cafe']}")
+    for page in ("references.html", "v2/references.html"):
+        for i, ln in enumerate(rd(page).splitlines(), 1):
+            for k, v in want.items():
+                m = re.search(r'id="%s">(\d+)<' % k, ln)
+                if m and int(m.group(1)) != v:
+                    out.append(f"[건수] {page}:{i} #{k}={m.group(1)} ≠ references_data.json {v}")
+            m = re.search(r'<span id="listSub">[^<]*?(\d+)건</span>', ln)
+            if m and int(m.group(1)) != tot["cafe"]:
+                out.append(f"[건수] {page}:{i} #listSub={m.group(1)} ≠ 카페 {tot['cafe']}")
     return out
 
 
-# 제안서 패키지 정가표(1건, 원·VAT 별도). v2/proposal.html 단가표에 같은 금액이 있어야 한다.
+# 제안서 패키지 정가표(1건, 원·VAT 별도). proposal.html(루트·v2) 단가표에 같은 금액이 있어야 한다.
 PRICE = {"카페 바이럴 디럭스": 16000, "카페 후기 디럭스": 16000, "카페 핫딜 디럭스": 49000, "스탠다드": 39000,
          "디럭스": 49000, "커뮤니티 핫딜": 50000, "블로그": 25000, "스레드": 23000,
          "지역 맘카페 디럭스": 35000, "맘카페 디럭스": 35000, "당근 동네생활": 25000,
@@ -295,14 +294,15 @@ def plan_items(s):
     return out
 
 
-def check_packages():
+def check_packages(folder):
     out, seen = [], 0
-    base = (ROOT / "v2" / "proposal.html").read_text(encoding="utf-8")
+    rel = "v2/" if folder != ROOT else ""
+    base = (folder / "proposal.html").read_text(encoding="utf-8")
     for won in (16000, 23000, 25000, 35000, 39000, 49000, 50000):
         if f"{won:,}원" not in base:
-            out.append(f"[정가표] v2/proposal.html 에 {won:,}원 표기가 없음(PRICE 갱신 필요)")
+            out.append(f"[정가표] {rel}proposal.html 에 {won:,}원 표기가 없음(PRICE 갱신 필요)")
     num = lambda x: float(x.replace(",", ""))
-    for f in sorted((ROOT / "v2").glob("proposal*.html")):
+    for f in sorted(folder.glob("proposal*.html")):
         t = f.read_text(encoding="utf-8")
         for card in re.findall(r'<article class="pkx-c[^"]*".*?</article>', t, re.S):
             seen += 1
@@ -320,7 +320,7 @@ def check_packages():
                         free += int(fn)
                         free_won += PRICE[fname.strip() or ("스레드" if name == "블로그" else name)] * int(fn)
                 total = paid_won + free_won
-                where = f"{f.name} {budget // 10000}만원 카드"
+                where = f"{rel}{f.name} {budget // 10000}만원 카드"
                 if round(num(shown) * 10000) != total:
                     out.append(f"[패키지] {where}: 정가 총 {shown}만 ≠ 계산 {total / 10000:g}만")
                 if int(price) * 10000 != budget:
@@ -334,7 +334,7 @@ def check_packages():
                     if need not in plan:
                         out.append(f"[패키지] {where}: 상담 복사 문구에 '{need}' 없음")
             except (AttributeError, KeyError, ValueError) as e:
-                out.append(f"[패키지] {f.name} 카드를 읽지 못함: {type(e).__name__} {e}")
+                out.append(f"[패키지] {rel}{f.name} 카드를 읽지 못함: {type(e).__name__} {e}")
         # 병의원 추천·사다리 구성: 정가 합계 = 유료 구성 합, 무료 추가 상당액 = 무료 구성 합
         for plan in re.findall(r'data-plan="(\d+만 원 구성\|[^"]*정가 합계[^"]*)"', t):
             seen += 1
@@ -344,9 +344,9 @@ def check_packages():
                 a = sum(PRICE[k] * n for k, n in plan_items(paid_s))
                 b = sum(PRICE[k] * n for k, n in plan_items(free_s))
                 if not (a == num(paid_won) == int(man) * 10000) or b != num(free_won):
-                    out.append(f"[패키지] {f.name} {man}만원 구성: 표기 {paid_won}/{free_won} ≠ 계산 {a:,}/{b:,}")
+                    out.append(f"[패키지] {rel}{f.name} {man}만원 구성: 표기 {paid_won}/{free_won} ≠ 계산 {a:,}/{b:,}")
             except (AttributeError, KeyError, ValueError) as e:
-                out.append(f"[패키지] {f.name} 구성 문구를 읽지 못함: {type(e).__name__} {e}")
+                out.append(f"[패키지] {rel}{f.name} 구성 문구를 읽지 못함: {type(e).__name__} {e}")
     if seen < 8:
         out.append(f"[패키지] 검사한 구성이 {seen}개뿐(마크업 변경 확인)")
     return out

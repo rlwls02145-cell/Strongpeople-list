@@ -144,7 +144,8 @@
 <link rel="stylesheet" href="./assets/precision.css?v=10">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <link rel="stylesheet" href="./assets/unify.css?v=8">
-<script src="./assets/unify.js?v=2" defer></script>
+<script src="./assets/unify.js?v=3" defer></script>
+<link rel="stylesheet" href="./assets/nav.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
@@ -153,17 +154,13 @@
   <div class="topbar-in">
     <a class="brand" href="./products.html?client=1" aria-label="강한사람들 마케팅 상품 안내"><b>강한사람들<span class="client-badge">고객용</span></b><span>HOTDEAL PACKAGE</span></a>
     <nav class="spnav" aria-label="페이지 이동">
-      <a href="./products.html?client=1">전체 상품</a>
-      <a href="./sns-products.html?client=1">SNS 상품</a>
-      <span class="spnav-sep" aria-hidden="true"></span>
-      <a href="./cafe.html?client=1">카페 리스트</a>
-      <a href="./index.html?client=1">핫딜 리스트</a>
-      <a href="./press.html?client=1">언론사 리스트</a>
-      <span class="spnav-sep" aria-hidden="true"></span>
+      <div class="spd" data-g="prod"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">상품 <i>▾</i></button><div class="spd-m"><a href="./products.html?client=1">전체 상품</a><a href="./sns-products.html?client=1">SNS 상품</a></div></div>
+      <div class="spd" data-g="list"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">채널 리스트 <i>▾</i></button><div class="spd-m"><a href="./cafe.html?client=1">카페 리스트</a><a href="./index.html?client=1">핫딜 리스트</a><a href="./instagram.html?client=1">인스타 리스트</a><a href="./press.html?client=1">언론사 리스트</a></div></div>
       <a href="./references.html?client=1">진행 사례</a>
       <a href="./guide.html?client=1">작성 가이드</a>
       <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
     </nav>
+    <script src="./assets/nav.js" defer></script>
   </div>
 </header>
 
@@ -259,7 +256,7 @@
 
 <script>
 (function(){
-  const PAGE = /^(?:\.\/)?(?:index|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4])\.html$/;
+  const PAGE = /^(?:\.\/)?(?:index|instagram|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4])\.html$/;
   if (new URLSearchParams(location.search).get('client') !== '1') return;
   document.documentElement.classList.add('client');
   function patch(a){
@@ -278,7 +275,7 @@
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (a) patch(a); }, true);
 })();
 </script>
-<script src="./assets/cta.js?v=13" defer></script>
+<script src="./assets/cta.js?v=16" defer></script>
 <script src="./assets/precision.js?v=14" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 </body>

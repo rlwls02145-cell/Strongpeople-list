@@ -1,0 +1,1 @@
+(function(){var d=document;d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.spd-b');d.querySelectorAll('.spnav .spd.open').forEach(function(x){if(!b||x!==b.parentNode)x.classList.remove('open')});if(b){var p=b.parentNode;p.classList.toggle('open');b.setAttribute('aria-expanded',p.classList.contains('open'))}})})();
