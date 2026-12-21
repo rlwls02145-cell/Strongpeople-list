@@ -180,8 +180,22 @@ def general_parts(src):
     return {k: no_ad_mark(v) for k, v in p.items()}
 
 
+def merge_insta(p):
+    """8단계 07 토글의 대표 지면 묶음을 04 인스타 섹션 한 곳으로 옮긴다(중복 노출 제거)."""
+    found = re.findall(r'\n[ \t]*<div class="ig8">.*?</div>(?=\n[ \t]*<div class="ch-btns">)', p["t1-flow"], flags=re.S)
+    if len(found) != 1:
+        fail("대표 지면 묶음 %d회(기대 1회)" % len(found))
+    p["t1-flow"] = swap(p["t1-flow"].replace(found[0], ""), "아래 지면에서 저장과 공유가 붙는 곳을 골라, 처음 보게 만듭니다.",
+                        '저장과 공유가 붙는 지면을 골라, 처음 보게 만듭니다. 대표 지면은 <a href="#t1-insta">04 인스타</a>에 모았습니다.')
+    fold = ('      <details class="tg" style="margin-top:18px">\n'
+            '        <summary><span class="tg-ar" aria-hidden="true">▶</span><span class="tg-t">지면별 대표 게시물 보기</span></summary>\n'
+            '        <div class="tg-b">%s\n        </div>\n      </details>\n') % found[0]
+    p["t1-insta"] = swap(p["t1-insta"], '      <div class="x12-big">', fold + '      <div class="x12-big">')
+    return p
+
+
 def in1(src):
-    p = general_parts(src)
+    p = merge_insta(general_parts(src))
     top = hero(False, "(주)강한사람들 · 예전에 함께한 담당자께",
                "신상품 올렸는데 조용하면,<br><em>본 사람이 없는 겁니다.</em>",
                "인스타 221만에 먼저 띄우고, 스레드에서 말을 붙입니다.\n2단계 상품은 카페 글의 반응을 본 뒤 추천 글로 고칩니다.\n상품 링크 하나면 원고 샘플 1건부터 보냅니다.",
