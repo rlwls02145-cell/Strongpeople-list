@@ -1038,8 +1038,7 @@ html body .mc[data-id] .mc-tier .pr{font-size:20px;letter-spacing:-.05em}html bo
         </nav>
       </div>
       <div class="hero-foot">
-        <span>크몽 평점 <b>4.8</b> (리뷰 1,070건)</span>
-        <span>고객 만족도 <b>98%</b></span>
+        <span>고객 만족도 <b>98%</b> (크몽 리뷰 1,070건 · 평점 4.8 기준)</span>
         <span>상품 <b>24개</b> · 언론 <b>116곳</b></span>
         <span>크몽 누적 거래 <b>4,418건</b></span>
         <span>전 상품 <b>세금계산서 발행</b></span>
@@ -1184,7 +1183,7 @@ html body .mc[data-id] .mc-tier .pr{font-size:20px;letter-spacing:-.05em}html bo
         <div>
           <p class="kicker"><b>Contact</b> <i></i></p>
           <h2>기획안부터 받아 보고 <br>상품을 정하십시오.</h2>
-          <p>업종·지역·예산 세 가지만 보내면 됩니다.<br>24개 상품 중 먼저 할 것만 한 장으로 정리합니다. 비용은 없습니다.</p>
+          <p>업종·지역·예산 세 가지만 보내면 됩니다. <br>24개 상품 중 먼저 할 것만 한 장으로 정리합니다. 비용은 없습니다.</p>
         </div>
         <div class="cta-actions">
           <a class="btn btn-primary" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a>
@@ -1198,9 +1197,9 @@ html body .mc[data-id] .mc-tier .pr{font-size:20px;letter-spacing:-.05em}html bo
         <div class="foot-grid">
           <div>
             <b>(주)강한사람들</b>
-            <p>카페·핫딜·블로그·언론·스레드를 직접 집행하는 마케팅 실행사입니다. 크몽 누적 거래 4,418건, 평점 4.8점(리뷰 1,070건), 만족도 98%.<br><a href="https://kmong.com/@%EA%B0%95%ED%95%9C%EC%82%AC%EB%9E%8C%EB%93%A4" target="_blank" rel="noopener">크몽 후기 ↗</a> · <a href="https://strongpeople.co.kr/" target="_blank" rel="noopener">홈페이지 ↗</a> · <a href="https://blog.naver.com/strongpeople0" target="_blank" rel="noopener">블로그 ↗</a></p>
+            <p>카페·핫딜·블로그·언론·스레드를 직접 집행하는 마케팅 실행사입니다. 크몽 누적 거래 4,418건, 평점 4.8점(리뷰 1,070건), 만족도 98%. <br><a href="https://kmong.com/@%EA%B0%95%ED%95%9C%EC%82%AC%EB%9E%8C%EB%93%A4" target="_blank" rel="noopener">크몽 후기 ↗</a> · <a href="https://strongpeople.co.kr/" target="_blank" rel="noopener">홈페이지 ↗</a> · <a href="https://blog.naver.com/strongpeople0" target="_blank" rel="noopener">블로그 ↗</a></p>
             <p style="margin-top:10px">서울 영등포구 당산로 49길 22 현대리버사이드 2층 (당산역 도보 3분)</p>
-            <p class="foot-contact">대표번호 <a href="tel:18009014">1800-9014</a> · <a href="mailto:wkdwltjs26@strongpeople.co.kr">wkdwltjs26@strongpeople.co.kr</a><br>인스타·SNS <a href="mailto:qkrwl6309@strongpeople.co.kr">qkrwl6309@strongpeople.co.kr</a></p>
+            <p class="foot-contact">대표번호 <a href="tel:18009014">1800-9014</a> · <a href="mailto:wkdwltjs26@strongpeople.co.kr">wkdwltjs26@strongpeople.co.kr</a> <br>인스타·SNS <a href="mailto:qkrwl6309@strongpeople.co.kr">qkrwl6309@strongpeople.co.kr</a></p>
           </div>
           <div>
             <h4>단가표</h4>
@@ -1221,7 +1220,7 @@ html body .mc[data-id] .mc-tier .pr{font-size:20px;letter-spacing:-.05em}html bo
           </div>
         </div>
         <p class="foot-legal">
-          ※ 본 자료는 (주)강한사람들의 업무 협의 과정에서 제공되는 공식 자산입니다. 협력 업체는 없으며 무단 배포 및 2차 공유 시 법적 책임이 발생할 수 있습니다.<br>
+          ※ 본 자료는 (주)강한사람들의 업무 협의 과정에서 제공되는 공식 자산입니다. 협력 업체는 없으며 무단 배포 및 2차 공유 시 법적 책임이 발생할 수 있습니다. <br>
           ※ 표기 단가는 최저가 기준이며, 키워드·업종·수량에 따라 실제 견적은 달라집니다. 모든 단가는 VAT 별도입니다.
         </p>
       </footer>
@@ -2540,7 +2539,7 @@ function frameHTML(c){
   const chip = x => x.h
     ? '<a class="mc-type" href="' + esc(x.h) + '"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span></a>'
     : '<button type="button" class="mc-type" data-open="' + x.open + '"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span></button>';
-  return '<div class="mc-tiers">' + c.tiers.map(r => '<div class="mc-tier"><h4>' + esc(r[0]) + badgeHTML(r[1]) + '</h4><b class="pr">' + esc(r[2]) + '</b><p>' + esc(r[3]).replace(/\n/g,'<br>') + '</p>'
+  return '<div class="mc-tiers">' + c.tiers.map(r => '<div class="mc-tier"><h4>' + esc(r[0]) + badgeHTML(r[1]) + '</h4><b class="pr">' + esc(r[2]) + '</b><p>' + esc(r[3]).replace(/\n/g,' <br>') + '</p>'
       + (c.id === 'hotdeal' ? '<details class="mc-ch" data-tier="' + esc(r[0]) + '" hidden><summary>주요 채널 보기 ▾</summary><p></p></details>' : '') + '</div>').join('') + '</div>'
     + outHTML(c)
     + (c.off ? '<ul class="mc-off" aria-label="다량 할인">' + c.off.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '')
@@ -2554,7 +2553,7 @@ function frameHTML(c){
     + '<div class="mc-as"><p>' + esc(c.as) + '</p>' + qhHTML(c.cond, c.name + ' 진행 조건') + '</div>';
 }
 function mcHTML(c){
-  const body = '<p class="mc-hook">' + esc(c.hook).replace(/\n/g,'<br>') + '</p>' + (c.tiers ? frameHTML(c) : window.PP8.html({link:true}));
+  const body = '<p class="mc-hook">' + esc(c.hook).replace(/\n/g,' <br>') + '</p>' + (c.tiers ? frameHTML(c) : window.PP8.html({link:true}));
   const go = c.id === 'insta'
     ? '<a class="mc-go" href="./sns-products.html?client=1">SNS 전체 상품 보기 →</a><a class="mc-go sub" href="./instagram.html?client=1">채널 리스트 106곳 보기 →</a>'
     : c.guide ? '' : '<a class="mc-go" href="' + esc(c.go[1]) + '">' + esc(c.go[0]) + ' →</a>';
@@ -2598,7 +2597,7 @@ window.PP8.enhance($('#mainCards'));
     const hot = flat('hotdeal', g => !gen(g)), seen = {};
     const comm = hot.filter(r => !/cafe\.naver\.com/.test(r.u)).sort((a, b) => rank(b) - rank(a))
       .filter(r => { const k = r.cname || r.p; if (seen[k]) return false; seen[k] = 1; return true; });
-    fill('hotdeal', top(hot.filter(r => /cafe\.naver\.com/.test(r.u))).slice(0, 1).concat(comm.slice(0, 2), top(flat('hotdeal', gen)).slice(0, 1)));
+    fill('hotdeal', top(hot.filter(r => /cafe\.naver\.com/.test(r.u))).slice(0, 1).concat(comm.slice(0, 2), [flat('hotdeal', gen).find(r => r.u.includes('slrclub.com/v/free/41788011')) || top(flat('hotdeal', gen))[0]].filter(Boolean)));
     fill('thread', top(flat('thread')));
     fill('blog_general', top(flat('blog', g => /블로그/.test(g.label))));
   }).catch(() => {});

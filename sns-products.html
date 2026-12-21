@@ -990,7 +990,7 @@ html body .hero .fact span{display:block;margin-top:6px;font-size:13px;font-weig
     <div class="hero-in">
       <div class="hero-grid">
         <div class="hero-copy">
-          <h1>신제품은 팔로워 있는 페이지에<br><span class="hl">먼저 올려야 보입니다</span></h1>
+          <h1>신제품은 팔로워 있는 페이지에 <br><span class="hl">먼저 올려야 보입니다</span></h1>
           <p class="hero-lede">단가는 페이지마다 다릅니다. <br>업종만 보내 주시면 맞는 페이지부터 추려 드립니다.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a>
@@ -1013,7 +1013,7 @@ html body .hero .fact span{display:block;margin-top:6px;font-size:13px;font-weig
       <section class="sec pp8-sec" id="pp8" aria-labelledby="pp8Title">
         <div class="pp8-head">
           <p class="kicker"><b>Flagship</b> <i></i></p>
-          <h2 id="pp8Title">직접 운영하는 <em>대표 파워페이지</em><br>합산 팔로워 221만</h2>
+          <h2 id="pp8Title">직접 운영하는 <em>대표 파워페이지</em> <br>합산 팔로워 221만</h2>
         </div>
         <div id="pp8Box"></div>
         <script src="./assets/pp8.js?v=1"></script>
@@ -1169,8 +1169,8 @@ html body .hero .fact span{display:block;margin-top:6px;font-size:13px;font-weig
           </div>
         </div>
         <p class="foot-legal">
-          (주)강한사람들 · 그느드컴퍼니 | 서울 영등포구 당산로 49길 22 현대리버사이드 2층 | 대표번호 1800-9014<br>
-          SNS 상품 문의 박지현 팀장 010-2878-4616 · qkrwl6309@strongpeople.co.kr<br>
+          (주)강한사람들 · 그느드컴퍼니 | 서울 영등포구 당산로 49길 22 현대리버사이드 2층 | 대표번호 1800-9014 <br>
+          SNS 상품 문의 박지현 팀장 010-2878-4616 · qkrwl6309@strongpeople.co.kr <br>
           모든 표기 단가는 VAT 별도입니다. 채널 사정과 업로드 일정에 따라 조정될 수 있습니다.
         </p>
       </footer>
@@ -1698,7 +1698,7 @@ const XSELL = [
 ];
 
 /* 상품별 예시 블록 (표 바로 아래) */
-const exSteps = (arr, cls) => `<div class="exb-steps${cls ? ' ' + cls : ''}">${arr.map(x => `<div class="exb-step"><em>${esc(x[0])}</em><b>${esc(x[1])}</b><p>${esc(x[2]).replace(/\n/g, '<br>')}</p></div>`).join('')}</div>`;
+const exSteps = (arr, cls) => `<div class="exb-steps${cls ? ' ' + cls : ''}">${arr.map(x => `<div class="exb-step"><em>${esc(x[0])}</em><b>${esc(x[1])}</b><p>${esc(x[2]).replace(/\n/g, ' <br>')}</p></div>`).join('')}</div>`;
 const exShots = ids => `<div class="exb-shots">${ids.map(n => `<a href="${insSrc(n)}" target="_blank" rel="noopener"><img src="${insSrc(n)}" alt="인스타 게시물 인사이트 캡처 — ${esc(insCap(n))}" loading="lazy"><span>${esc(insCap(n))}</span></a>`).join('')}</div>`;
 const EXTRA = {
   content: () => {
@@ -1879,7 +1879,7 @@ function prodHTML(p) {
       ${p.guide ? `<div class="dnote">${esc(p.guide)}</div>` : ''}
       ${(p.warnings || []).length ? `<div class="sheet-block"><h4>알아두실 점</h4><ul class="notes warn">${p.warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>` : ''}
       <div class="prod-contact">
-        <p><b>박지현 팀장</b> · 010-2878-4616<br><a href="mailto:qkrwl6309@strongpeople.co.kr">qkrwl6309@strongpeople.co.kr</a></p>
+        <p><b>박지현 팀장</b> · 010-2878-4616 <br><a href="mailto:qkrwl6309@strongpeople.co.kr">qkrwl6309@strongpeople.co.kr</a></p>
         <div class="cc-row">
           <a href="${KAKAO}" target="_blank" rel="noopener">카톡 상담</a>
           <a href="tel:01028784616">전화 연결</a>

@@ -32,7 +32,7 @@ window.gradeSampleHTML = function (name) {
   return '<details class="gsample"><summary>' + e(name) + ' 예시 보기</summary><div class="gs-body">'
     + '<p class="gs-point">' + e(g.point) + '</p>'
     + '<p class="gs-title">' + e(g.title) + '</p>'
-    + '<p class="gs-text">' + e(g.body).replace(/\n/g, '<br>') + '</p>'
+    + '<p class="gs-text">' + e(g.body).replace(/\n/g, ' <br>') + '</p>'
     + '<ul>' + g.replies.map(function (r) { return '<li class="' + (r[0] === '대댓글' ? 're' : '') + '"><b>' + r[0] + '</b><span>' + e(r[1]) + '</span></li>'; }).join('') + '</ul>'
     + '<p class="gs-note">구성 예시예요. 실제 게시글이 아니에요.</p></div></details>';
 };

@@ -673,7 +673,7 @@ html body .qbar .qguide{white-space:nowrap}
   <section class="b11hero" id="b11hero" aria-label="1+1 핫딜 무료 추가">
     <b class="b11-tag">1+1</b>
     <div class="b11-tx"><strong>1+1 핫딜 무료 추가</strong></div>
-    <button type="button" class="qh" aria-expanded="false" aria-label="1+1 조건">!</button><span class="qh-pop" hidden>일반배포 제외<br>하위 등급 무료 건은 상담 시 확정</span>
+    <button type="button" class="qh" aria-expanded="false" aria-label="1+1 조건">!</button><span class="qh-pop" hidden>일반배포 제외 <br>하위 등급 무료 건은 상담 시 확정</span>
   </section>
 
   <section class="filters" aria-label="필터">
@@ -746,7 +746,7 @@ html body .qbar .qguide{white-space:nowrap}
     <div class="foot-grid">
       <div>
         <b>(주)강한사람들 · 그느드컴퍼니</b>
-        <p>네이버 카페 바이럴·핫딜·블로그·언론 홍보·스레드를 직접 집행하는 마케팅 실행사입니다.<br>
+        <p>네이버 카페 바이럴·핫딜·블로그·언론 홍보·스레드를 직접 집행하는 마케팅 실행사입니다. <br>
         서울 영등포구 당산로 49길 22 현대리버사이드 2층 (당산역 도보 3분)</p>
       </div>
       <div>
@@ -768,7 +768,7 @@ html body .qbar .qguide{white-space:nowrap}
         </ul>
       </div>
     </div>
-    <p class="foot-legal">(주)강한사람들 · 그느드컴퍼니 | 서울 영등포구 당산로 49길 22 현대리버사이드 2층 | 대표번호 1800-9014 | wkdwltjs26@strongpeople.co.kr<br>
+    <p class="foot-legal">(주)강한사람들 · 그느드컴퍼니 | 서울 영등포구 당산로 49길 22 현대리버사이드 2층 | 대표번호 1800-9014 | wkdwltjs26@strongpeople.co.kr <br>
     모든 표기 단가는 VAT 별도이며, 채널 사정과 일정에 따라 조정될 수 있습니다.</p>
   </footer>
 </main>
@@ -1318,7 +1318,7 @@ function renderList() {
       const rs = rows.filter(r => r.tab === k);
       const body = rs.length
         ? rs.map(r => rowHtml(r, sel, true)).join('')
-        : '<div class="col-empty">이 조건엔 없습니다.<br>금액대를 한 칸 넓혀 보십시오.</div>';
+        : '<div class="col-empty">이 조건엔 없습니다. <br>금액대를 한 칸 넓혀 보십시오.</div>';
       return `<section class="colcard" aria-label="${SECTION_TITLE[k]}">
         <div class="colhead"><h3 class="ct">${SECTION_TITLE[k]}</h3><span class="cn"><b>${rs.length}</b>곳</span></div>
         <div class="colbody"><div class="list">${body}</div></div>
