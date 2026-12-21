@@ -108,7 +108,7 @@
       bar = document.createElement('div'); bar.id = 'selBar'; bar.hidden = true;
       bar.innerHTML = '<div class="gp-in"><div class="gp-sum"><div class="gp-top"><b>선택한 ' + esc(cfg.noun) + ' <span id="gpN">0</span>곳</b>' + (cfg.showTotal ? '<span class="gp-tot" id="gpTot"></span>' : '') +
         '<button type="button" class="gp-clear" id="selClear">선택 비우기</button></div><div class="gp-names" id="gpNames"></div></div>' +
-        '<button type="button" class="gp-go" id="selGuide">선택한 ' + esc(cfg.noun) + '로 가이드 작성</button></div>';
+        '<button type="button" class="gp-go spdock-go" id="selGuide">선택한 ' + esc(cfg.noun) + '로 가이드 작성</button></div>';
       document.body.appendChild(bar);
       other = cfg.other ? document.querySelector(cfg.other) : null;
       if (other && window.MutationObserver) new MutationObserver(place).observe(other, { attributes: true, attributeFilter: ['class', 'style'] });

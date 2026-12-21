@@ -231,26 +231,6 @@
   .chip[disabled]{opacity:.35;pointer-events:none}
 
   /* ── reference banner ─────────────────────────── */
-  .refbanner{
-    display:flex;align-items:center;gap:14px;margin:16px 0 14px;
-    background:linear-gradient(100deg,#0E2A4A 0%,#15365C 58%,#1B4470 100%);
-    color:#fff;border-radius:16px;padding:16px 20px;
-    box-shadow:0 16px 34px -26px rgba(7,23,42,.9);
-    transition:transform .18s,box-shadow .18s;
-  }
-  .refbanner:hover{transform:translateY(-1px);box-shadow:0 20px 40px -24px rgba(7,23,42,.95)}
-  .rb-tag{
-    flex:none;font-family:var(--serif);font-size:9.5px;letter-spacing:.18em;
-    color:#9DBCFF;border:1px solid rgba(157,188,255,.34);border-radius:999px;padding:4px 9px;
-  }
-  .rb-main{min-width:0;flex:1}
-  .rb-main b{display:block;font-size:15px;font-weight:750;letter-spacing:-.015em;line-height:1.35;word-break:keep-all}
-  .rb-main b i{font-style:normal;color:#9DBCFF;margin-left:2px}
-  .rb-main span{display:block;margin-top:3px;font-size:12px;color:rgba(243,246,251,.66);line-height:1.5;word-break:keep-all}
-  .rb-go{
-    flex:none;font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:999px;
-    background:#fff;color:#0B1B2E;white-space:nowrap;
-  }
 
   /* ── list ─────────────────────────────────────── */
   .listhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 8px}
@@ -520,11 +500,6 @@
     .chip b{font-size:9.5px;margin-left:3px}
     .chip .lg{display:none}
     .chip .sm{display:inline}
-    .refbanner{margin:12px 0 11px;padding:13px 14px;gap:10px;border-radius:14px}
-    .rb-tag{display:none}
-    .rb-main b{font-size:13.5px;line-height:1.4}
-    .rb-main span{font-size:11px;margin-top:2px}
-    .rb-go{display:none}
     .listhead{padding:0 2px 7px}
     .listhead .hint{display:none}
     .list{border-radius:14px}
@@ -570,8 +545,8 @@
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <style>.hero{background:#0B0B0B}.hero::after{display:none}</style>
 <link rel="stylesheet" href="./assets/unify.css?v=8">
-<link rel="stylesheet" href="./assets/nav.css?v=5">
-<script src="./assets/guidepick.js?v=2"></script>
+<link rel="stylesheet" href="./assets/nav.css?v=6">
+<script src="./assets/guidepick.js?v=3"></script>
 <script src="./assets/unify.js?v=3" defer></script>
 <style>
 .hero{background:#0B0B0B}.hero::after{display:none}
@@ -665,8 +640,23 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
 </style>
 <style id="r9">.ig-cta .c{border:1px solid rgba(255,255,255,.35);color:#fff}</style>
 <link rel="stylesheet" href="./assets/space.css?v=3">
+<link rel="stylesheet" href="./assets/wide.css?v=3">
+<style id="ch15">
+/* 15차: 채널 리스트 4종(카페·핫딜·인스타·언론) 필터·버튼·표 공통 모양 */
+html body.sp-wide :is(.sortsel,.sort-sel,.mdrop,.sbox input,.search-row input,input[type=search],.tools .csvbtn,#csvBtn,.view-toggle,.script-chip,.bar1 select,.bar1 input[type=text],.bar1 button:not(.qh):not(.clear-btn),.bar1 label.chip){box-sizing:border-box;min-height:44px!important;border:1px solid rgba(0,0,0,.14)!important;border-radius:8px!important;background-color:#fff;font-size:13.5px}
+html body.sp-wide :is(.csvbtn,#csvBtn,.view-toggle,.script-chip,.bar1 button:not(.qh):not(.clear-btn)){font-weight:800;color:#12233D;cursor:pointer}
+html body.sp-wide :is(.csvbtn,#csvBtn,.view-toggle,.bar1 button:not(.qh):not(.clear-btn)):hover{border-color:#12233D!important}
+html body.sp-wide .script-chip[aria-pressed="true"]{background:#12233D;color:#fff}
+html body.sp-wide :is(.pc-table,.table-split table) thead th{background:#F2EFE9!important;color:#2B3650!important;font-size:12px!important;font-weight:800!important}
+html body.sp-wide :is(.pc-table,.table-split table) tbody tr:hover td{background:#F4F9FA}
+html body.sp-wide :is(.pc-table,.table-split table) td{font-size:13px}
+html body.sp-wide .spbenefit .qh{flex:none}
+html body.sp-wide .spbenefit .qh-pop{flex:1 1 100%;order:9}
+html body.sp-wide .spbenefit:has(.qh){flex-wrap:wrap;position:relative}
+@media (max-width:640px){html body.sp-wide .spbenefit>p{flex:1 1 180px}}
+</style>
 </head>
-<body>
+<body class="sp-wide">
 <a class="skip" href="#list">본문으로 바로가기</a>
 
 <header class="topbar">
@@ -701,6 +691,7 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
 </section>
 
 <main class="shell">
+  <div class="spbenefit" id="spBenefit"><i class="sp11">혜택</i><p>스토리 또는 하이라이트 중 1종 무료 · 2곳 이상 크로스 최대 20% 할인</p><a class="spbenefit-btn" href="./references.html?tab=insta&client=1">진행 사례 전체 보기 ↗</a></div>
   <section class="ig-pp" aria-labelledby="ppT">
     <h2 class="ig-h2" id="ppT">패키지 가능 <em>파워페이지</em></h2>
     <div class="ig-pp-g" id="pp"></div>
@@ -731,7 +722,7 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
   <section class="ig-list" id="list">
     <div class="ig-head"><span class="ig-cnt" id="cnt"></span></div>
     <div class="ig-wrap" id="rows"></div>
-    <div class="ig-sel" id="sel" role="region" aria-label="선택한 채널"><span id="selT"></span><div class="acts"><button type="button" class="rs" id="selRs">선택 해제</button><button type="button" class="cp" id="selCp">카톡 문의 문구 복사</button></div></div>
+    <div class="ig-sel" id="sel" role="region" aria-label="선택한 채널"><span id="selT"></span><div class="acts"><button type="button" class="rs" id="selRs">선택 해제</button><button type="button" class="cp spdock-copy" id="selCp">카톡용 요약 복사</button></div></div>
     <p class="ig-note">표기 단가는 건당 VAT 별도이며, 계정 사정과 일정에 따라 조정될 수 있습니다. 노출·도달 수치는 보장하지 않습니다.</p>
   </section>
 
@@ -932,7 +923,7 @@ fetch('./followers.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : nul
   }, true);
 })();
 </script>
-<script src="./assets/cta.js?v=22" defer></script>
+<script src="./assets/cta.js?v=23" defer></script>
 <script src="./assets/precision.js?v=17" defer></script>
 </body>
 </html>

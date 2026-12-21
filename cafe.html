@@ -443,8 +443,6 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
   table.price-tbl td.num, table.price-tbl th.num { text-align: right; font-family: 'Wanted Sans Variable', monospace; font-variant-numeric: tabular-nums; }
   table.price-tbl tbody tr:last-child td { border-bottom: none; }
   .price-note { margin: 6px 0 0; font-size: 11px; color: var(--ink-3); }
-  .b11-line { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; background: var(--accent, #1E6C78); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: -.02em; line-height: 1.4; word-break: keep-all; }
-  .b11-line b { flex: none; padding: 3px 9px; border-radius: 6px; background: #fff; color: var(--accent, #1E6C78); font-family: var(--mono); font-size: 13px; font-weight: 800; }
   .price-list { margin: 0; padding-left: 16px; font-size: 11.5px; color: var(--ink-2); line-height: 1.6; }
 
   /* 체크박스 */
@@ -710,7 +708,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
 }</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="./assets/unify.css?v=8">
-<link rel="stylesheet" href="./assets/nav.css?v=5">
+<link rel="stylesheet" href="./assets/nav.css?v=6">
 <script src="./assets/unify.js?v=3" defer></script>
 <style id="dock-fix">
 /* 하단 도크: 선택 바가 켜지면 플로팅 CTA·맨 위로 버튼을 숨긴다 */
@@ -749,15 +747,6 @@ html body .bar1 #listControls .chips{flex:0 0 auto!important;width:auto!importan
 </style>
 <link rel="stylesheet" href="./assets/space.css?v=3">
 <style id="r11">
-.refbanner{display:flex;align-items:center;gap:14px;margin:4px 0 14px;background:linear-gradient(100deg,#0E2A4A 0%,#15365C 58%,#1B4470 100%);color:#fff;border-radius:16px;padding:16px 20px;text-decoration:none}
-.rb-tag{flex:none;font-size:9.5px;letter-spacing:.18em;color:#9DBCFF;border:1px solid rgba(157,188,255,.34);border-radius:999px;padding:4px 9px}
-.rb-main{min-width:0;flex:1}
-.rb-main b{display:block;font-size:15px;font-weight:750;line-height:1.35;color:#fff}
-.rb-main b i{font-style:normal;color:#9DBCFF;margin-left:2px}
-.rb-main>span{display:block;margin-top:3px;font-size:12px;color:rgba(243,246,251,.7);line-height:1.5;word-break:keep-all}
-.rb-go{flex:none;font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:999px;background:#fff;color:#0B1B2E;white-space:nowrap}
-html body .b11-line{background:#0F3D45;padding:14px 16px;font-size:17px;font-weight:800;margin-bottom:14px}
-html body .b11-line b{background:#8FCBD2;color:#062B25;font-size:16px;padding:5px 12px}
 html body .toptools{row-gap:10px}
 html body .toptools>.notice-box,html body .toptools>.gcards-open{grid-column:1/-1}
 html body .toptools>.gcards-open{padding-top:16px}
@@ -784,9 +773,6 @@ html body .sel-acts .btn-kakao,html body .sel-acts .sel-fold{padding:7px 12px;fo
 .sel-btns .btn-reset,.sel-btns .btn-copy{flex:1 1 0}
 body.has-sel .spfloat,body.has-sel .sptop{display:none!important}
 @media (max-width:700px){
-  html body .b11-line{font-size:15px}
-  .refbanner{padding:13px 14px;gap:10px}
-  .rb-tag,.rb-go{display:none}
   html body .bar1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:24px}
   html body .bar1 .catbar{grid-column:1;grid-row:1;margin:0}
   html body .bar1 .controls,html body .bar1 #listControls,html body .bar1 #listControls .search-row{display:contents!important}
@@ -807,8 +793,53 @@ body.has-sel .spfloat,body.has-sel .sptop{display:none!important}
   .sel-acts>*{flex:1 1 0;text-align:center;justify-content:center}
 }
 </style>
+<link rel="stylesheet" href="./assets/wide.css?v=3">
+<style id="ch15">
+/* 15차: 채널 리스트 4종(카페·핫딜·인스타·언론) 필터·버튼·표 공통 모양 */
+html body.sp-wide :is(.sortsel,.sort-sel,.mdrop,.sbox input,.search-row input,input[type=search],.tools .csvbtn,#csvBtn,.view-toggle,.script-chip,.bar1 select,.bar1 input[type=text],.bar1 button:not(.qh):not(.clear-btn),.bar1 label.chip){box-sizing:border-box;min-height:44px!important;border:1px solid rgba(0,0,0,.14)!important;border-radius:8px!important;background-color:#fff;font-size:13.5px}
+html body.sp-wide :is(.csvbtn,#csvBtn,.view-toggle,.script-chip,.bar1 button:not(.qh):not(.clear-btn)){font-weight:800;color:#12233D;cursor:pointer}
+html body.sp-wide :is(.csvbtn,#csvBtn,.view-toggle,.bar1 button:not(.qh):not(.clear-btn)):hover{border-color:#12233D!important}
+html body.sp-wide .script-chip[aria-pressed="true"]{background:#12233D;color:#fff}
+html body.sp-wide :is(.pc-table,.table-split table) thead th{background:#F2EFE9!important;color:#2B3650!important;font-size:12px!important;font-weight:800!important}
+html body.sp-wide :is(.pc-table,.table-split table) tbody tr:hover td{background:#F4F9FA}
+html body.sp-wide :is(.pc-table,.table-split table) td{font-size:13px}
+html body.sp-wide .spbenefit .qh{flex:none}
+html body.sp-wide .spbenefit .qh-pop{flex:1 1 100%;order:9}
+html body.sp-wide .spbenefit:has(.qh){flex-wrap:wrap;position:relative}
+@media (max-width:640px){html body.sp-wide .spbenefit>p{flex:1 1 180px}}
+</style>
+<style id="ch15-cafe">
+html body.sp-wide #listBody{min-height:70vh}
+html body.sp-wide .main-layout.has-rec #listBody>.grp:first-child{margin-top:0!important;padding-top:0!important}
+html body.sp-wide .main-layout.has-rec #listBody>.grp:first-child>.grp-h{margin-top:0!important;padding-top:15px!important}
+html body.sp-wide .main-layout .rec-panel{margin-top:0!important}
+html body.sp-wide .rec-panel[hidden]{display:none!important}
+html body.sp-wide #selBar .sel-top{flex-wrap:nowrap;gap:10px}
+html body.sp-wide #selBar .sel-top>b,html body.sp-wide #selBar .sel-amt{white-space:nowrap}
+html body.sp-wide #selBar .sel-acts{display:flex;gap:6px;flex:none}
+html body.sp-wide #selBar .sel-acts .btn-guide{flex:none;width:auto;white-space:nowrap;padding:0 16px}
+html body.sp-wide #selBar .sel-acts .sel-fold{white-space:nowrap}
+html body.sp-wide #selBar .sel-q{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}
+@media (min-width:900px){
+  html body.sp-wide #selBar .sel-q label{flex-direction:row;align-items:center;gap:8px;white-space:nowrap}
+  html body.sp-wide #selBar .sel-q input{width:90px;margin-left:auto}
+}
+@media (max-width:640px){
+  html body.sp-wide #selBar .sel-top{gap:6px;font-size:11.5px}
+  html body.sp-wide #selBar .sel-amt{font-size:12px}
+  html body.sp-wide #selBar .sel-amt small{display:none}
+  html body.sp-wide #selBar .sel-b11{font-size:0;padding:2px 6px}
+  html body.sp-wide #selBar .sel-b11::after{content:'1+1';font-size:10.5px}
+  html body.sp-wide #selBar .sel-acts .btn-guide,html body.sp-wide #selBar .sel-acts .sel-fold{padding:0 8px;font-size:11.5px}
+  html body.sp-wide #selBar .sel-acts{margin-left:auto;width:auto}
+  html body.sp-wide #selBar .sel-top .sel-acts>button{flex:0 0 auto!important;width:auto!important;min-width:0}
+  html body.sp-wide #selBar .sel-top .sel-amt{margin-left:0}
+  html body.sp-wide #selBar .sel-q label{font-size:10.5px}
+  html body.sp-wide #selBar .sel-q label small{font-size:9.5px}
+}
+</style>
 </head>
-<body>
+<body class="sp-wide">
 
 <header class="spbar">
   <div class="spbar-in">
@@ -836,13 +867,7 @@ body.has-sel .spfloat,body.has-sel .sptop{display:none!important}
     </div>
   </div>
 
-  <a class="refbanner" href="./references.html?tab=cafe&client=1">
-    <span class="rb-tag">REFERENCE</span>
-    <span class="rb-main"><b>실제로 올라간 글 보기 <i>↗</i></b><span>카페에 실제로 올라간 질문형·정보형·후기형 글</span></span>
-    <span class="rb-go">바로가기</span>
-  </a>
-
-  <div class="b11-line"><b>1+1</b><span>디럭스 이상 무료 추가</span></div>
+  <div class="spbenefit" id="spBenefit"><i class="sp11">1+1</i><p>디럭스 이상 무료 추가</p><a class="spbenefit-btn" href="./references.html?tab=cafe&client=1">진행 사례 전체 보기 ↗</a></div>
 
   <div class="toptools">
   <div class="notice-box" id="noticeBox">
@@ -980,16 +1005,16 @@ body.has-sel .spfloat,body.has-sel .sptop{display:none!important}
   <div class="qh-pop barpop" id="qhMore" hidden>표에 회원 수·카페 등급(숲·열매 등)·지역 칸을 같이 펼쳐서 보여 줍니다. 지역 타겟팅이 필요할 때 켜고 고르시면 됩니다.</div>
   <div class="qh-pop barpop" id="qhAct" hidden>최근 글 리젠과 댓글 활동이 꾸준히 도는 카페 <span id="actN">1,159</span>곳을 추렸습니다.</div>
 
-  <div class="summary-bar">
+  <div class="summary-bar" hidden>
     <span id="resultCount">불러오는 중...</span>
   </div>
 
-  <div class="main-layout">
+  <div class="main-layout has-rec">
     <div class="list-col">
-      <div id="listBody"></div>
+      <div id="listBody"><div class="empty">카페 목록을 불러오는 중입니다</div></div>
       <div class="more-wrap" id="moreWrap" hidden><button class="more-btn" id="moreBtn" type="button"></button></div>
     </div>
-    <aside class="rec-panel" id="recPanel" aria-label="자주 쓰는 카페 바로가기" hidden>
+    <aside class="rec-panel" id="recPanel" aria-label="자주 쓰는 카페 바로가기">
       <div class="rp-h"><b>⭐ 자주 쓰는 카페</b><span id="recPanelN"></span></div>
       <p class="rp-s">발행 이력이 쌓인 카페입니다. 체크하면 왼쪽 표와 같이 선택됩니다.</p>
       <ul class="rp-l fold" id="recPanelList"></ul>
@@ -1050,11 +1075,10 @@ body.has-sel .spfloat,body.has-sel .sptop{display:none!important}
     <div class="sel-top">
       <b>선택 <span class="n" id="selCount">0</span>곳</b>
       <span class="sel-amt" id="selAmt">₩0~ <small>VAT 별도</small></span>
-      <span class="sel-b11">디럭스 이상 1+1 자동 추가</span>
+      <span class="sel-b11">디럭스 이상 1+1</span>
       <span class="sel-acts">
-        <button class="sel-fold" id="selFold" type="button" aria-expanded="false">견적 상세 ▴</button>
-        <button class="btn-guide" id="selGuide" type="button">가이드 쓰기</button>
-        <a class="btn-kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 문의</a>
+        <button class="sel-fold" id="selFold" type="button" aria-expanded="false">상세 ▴</button>
+        <button class="btn-guide spdock-go" id="selGuide" type="button">가이드 쓰기</button>
       </span>
     </div>
     <div class="sel-zone">
@@ -1067,13 +1091,13 @@ body.has-sel .spfloat,body.has-sel .sptop{display:none!important}
       <label class="sel-opt" for="selNight"><input type="checkbox" id="selNight"><span>주말 · 야간(18:00 이후) 발행 <small>+10,000원/건</small></span></label>
       <div class="sel-sum" id="selSum" aria-live="polite"></div>
     </div>
-    <details class="sel-list" id="selListBox" open>
+    <details class="sel-list" id="selListBox">
       <summary>선택한 카페 · <span id="selListN">0곳</span></summary>
       <ul class="sel-items" id="selItems"></ul>
     </details>
     <div class="sel-btns">
       <button class="btn-reset" id="selCart" type="button">견적함 담기</button>
-      <button class="btn-copy" id="selCopy" type="button">전체 복사</button>
+      <button class="btn-copy spdock-copy" id="selCopy" type="button">카톡용 요약 복사</button>
       <button class="btn-reset" id="selClear" type="button">선택 비우기</button>
     </div>
   </div>
@@ -2139,14 +2163,14 @@ document.getElementById('csvBtn').addEventListener('click', function () {
   window.spCsv('강한사람들_카페리스트', ['업종', '카페명', '2차', '지역', '회원수', '발행', '랭킹', '등급', '게시 조건', '추천', '링크'], rows);
 });
 </script>
-<script src="./assets/cta.js?v=22" defer></script>
+<script src="./assets/cta.js?v=23" defer></script>
 <script src="./assets/precision.js?v=17" defer></script>
-<script src="./assets/guidepick.js?v=2"></script>
+<script src="./assets/guidepick.js?v=3"></script>
 <script src="./assets/grades.js"></script>
 <script>[].forEach.call(document.querySelectorAll('[data-gsample]'),function(b){b.innerHTML=gradeSampleHTML(b.dataset.gsample);});</script>
 <script>
 (function(){var b=document.getElementById('selBar'),f=document.getElementById('selFold');if(!b||!f)return;
-f.addEventListener('click',function(){var c=b.classList.toggle('fold');f.setAttribute('aria-expanded',String(!c));f.textContent=c?'견적 상세 ▴':'접기 ▾';requestAnimationFrame(syncBarHeight);});})();
+f.addEventListener('click',function(){var c=b.classList.toggle('fold');f.setAttribute('aria-expanded',String(!c));f.textContent=c?'상세 ▴':'접기 ▾';requestAnimationFrame(syncBarHeight);});})();
 </script>
 </body>
 </html>

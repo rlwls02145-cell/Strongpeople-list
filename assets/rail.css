@@ -9,9 +9,9 @@ html body .sprail hr{flex:none;width:auto;margin:10px 4px;border:0;border-top:1p
 html body.has-rail main{padding-left:var(--rail-w)}
 /* 12차: 뷰 전환. 본문은 사이드바 바로 옆에 붙인다(가운데 정렬로 생기던 빈 갭 제거) */
 html body .sv-off,html body #main .sv.sv-off{display:none!important}
-html body.has-rail .shell,html body.has-rail .hero-in{margin-left:0!important;margin-right:auto!important;box-sizing:border-box}
-html body.has-rail .shell{max-width:1120px!important;padding:0 28px!important}
-html body.has-rail .hero-in{max-width:1120px!important;padding-left:28px!important;padding-right:28px!important}
+html body.has-rail .shell,html body.has-rail .hero-in{max-width:min(1520px,94vw)!important;margin:0 auto!important;box-sizing:border-box}
+html body.has-rail .shell{padding:0 28px!important}
+html body.has-rail .hero-in{padding-left:28px!important;padding-right:28px!important}
 html body.has-rail .content{max-width:none!important;margin:0!important;padding-bottom:40px!important}
 html body.has-rail .content :is(.sec,.cat-sec).sv{padding-top:28px!important;margin-top:0!important}
 html body.has-rail .content #main-products{padding-top:28px!important;margin-top:0!important}

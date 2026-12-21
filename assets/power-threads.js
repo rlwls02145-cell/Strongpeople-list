@@ -8,11 +8,11 @@
     ['일상의 모든것', '1.5만', 'daily.all_', '64.6만'],
     ['남녀생활백서', '1만', 'menwgirl', '39.4만']
   ];
-  var CSS = '.pwt{margin:16px 0;padding:14px 16px;border:1px solid var(--line,#ddd);border-radius:14px;background:var(--paper-2,#f5f5f5)}'
+  var CSS = '.pwt{margin:24px 0;padding:24px;line-height:1.7;border:1px solid var(--line,#ddd);border-radius:14px;background:var(--paper-2,#f5f5f5)}'
     + '.pwt-h{margin:0 0 4px;font-size:14px;font-weight:800;letter-spacing:-.02em;color:var(--ink,#111)}'
-    + '.pwt-s{margin:0 0 10px;font-size:12px;line-height:1.55;color:var(--ink-3,#777)}'
-    + '.pwt-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}'
-    + '.pwt-l li{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:10px;background:var(--paper,#fff);border:1px solid var(--line,#ddd);min-width:0}'
+    + '.pwt-s{margin:0 0 18px;font-size:12px;line-height:1.55;color:var(--ink-3,#777)}'
+    + '.pwt-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}'
+    + '.pwt-l li{display:flex;flex-direction:column;gap:10px;padding:18px 20px;border-radius:10px;background:var(--paper,#fff);border:1px solid var(--line,#ddd);min-width:0}'
     + '.pwt-n{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:var(--ink,#111)}'
     + '.pwt-n i{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:var(--accent,#1E6C78);border-radius:5px;padding:2px 6px}'
     + '.pwt-r{display:flex;flex-wrap:wrap;gap:6px}'
@@ -21,7 +21,7 @@
     + '.pwt-r a.ig{color:var(--ink-2,#444);background:transparent;border-color:var(--line,#ccc)}'
     + '.pwt-f{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.pwt-f select,.pwt-f input{min-height:40px;padding:6px 10px;border:1px solid var(--line,#ccc);border-radius:8px;background:var(--paper,#fff);color:var(--ink,#111);font:inherit;font-size:13px;max-width:100%}.pwt-f select{flex:1 1 260px;min-width:0}.pwt-f label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}.pwt-f input{width:90px}'
     + '.pwt-o{margin:6px 0 0;display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.5;color:var(--ink-2,#444)}.pwt-o b{font-size:14px;color:var(--accent-ink,#155059)}'
-    + '@media (max-width:640px){.pwt{padding:12px}.pwt-l{grid-template-columns:1fr}}';
+    + '@media (max-width:640px){.pwt{padding:16px}.pwt-l{grid-template-columns:1fr;gap:14px}.pwt-l li{padding:14px}}';
   function ensureCss() {
     if (document.getElementById('pwt-css')) return;
     var st = document.createElement('style'); st.id = 'pwt-css'; st.textContent = CSS;

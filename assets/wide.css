@@ -1,0 +1,78 @@
+/* 15차(2026-12-21 대표 지시): 8개 고객 페이지 공통 마감. body.sp-wide 만 대상. 폭·상단 메뉴·사이드바·혜택 띠·카드·견적 바는 여기서 정한다. */
+html body.sp-wide{--sp-w:min(1520px,94vw);--sp-mint:#8FCBD2;--sp-mint-ink:#08262B;--sp-line:rgba(0,0,0,.07);--sp-pad:22px;--wrap:1520px}
+
+/* 1) 폭 */
+@media (min-width:901px){
+  html body.sp-wide :is(.topbar-in,.spbar-in,.hero-in,.fxba-in,.why-in,.shell,.wrap,.proof-in,.cta-in,.pv-in,.pickbar-in,.qbar-in,.cart-inner,.sel-in,.qopt){max-width:var(--sp-w)!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+  html body.sp-wide header :is(.topbar-in,.spbar-in):is(.topbar-in,.spbar-in){max-width:var(--sp-w)!important}
+  html body.sp-wide:not(.has-rail) :is(.shell,.wrap){width:100%}
+  html body.sp-wide .content{max-width:none!important}
+}
+html body.sp-wide :is(td,th,.num,.price,.td-price,.qsum,.sel-in,.pickbar,.cart-bar,s,del,.spbenefit){font-variant-numeric:tabular-nums}
+
+/* 4) 상단 대메뉴: 대비·굵기·현재 위치 */
+html body.sp-wide header.topbar.topbar,html body.sp-wide header.spbar.spbar{background:#fff!important;border-bottom:2px solid #12233D!important}
+html body.sp-wide header .spnav.spnav>a:not(.kakao):not(.spsample),html body.sp-wide header .spnav.spnav .spd .spd-b{font-weight:800!important;color:#2B3650!important}
+html body.sp-wide header .spnav.spnav>a.on:not(.kakao):not(.spsample),html body.sp-wide header .spnav.spnav .spd.has-on .spd-b{color:#12233D!important;font-weight:900!important;background:#E9F4F5!important}
+html body.sp-wide header .spnav.spnav>a.on:not(.kakao):not(.spsample)::after,html body.sp-wide header .spnav.spnav .spd.has-on .spd-b::after{height:4px!important;background:#1E6C78!important}
+/* 4) 사이드바: 라벨 + 연한 패널 + 선택 항목 */
+html body.sp-wide .sprail{background:#F2EFE9;border-right:1px solid #DAD5CB}
+html body.sp-wide .sprail::before{content:'상품 목차';display:block;flex:none;padding:0 12px 8px;margin-bottom:4px;border-bottom:1px solid #DAD5CB;font-size:12px;font-weight:900;letter-spacing:.08em;color:#4A4742}
+html body.sp-wide .sprail a{position:relative}
+html body.sp-wide .sprail a:hover{background:#fff}
+html body.sp-wide .sprail a.on{background:#12233D;color:#fff;box-shadow:inset 4px 0 0 var(--sp-mint)}
+@media (max-width:900px){
+  html body.sp-wide .sprail::before{display:none}
+  html body.sp-wide .sprail a{background:#fff}
+  html body.sp-wide .sprail a.on{background:#12233D;box-shadow:inset 0 -3px 0 var(--sp-mint)}
+}
+
+/* 3) 1+1 배지: 히어로 시작가 카드와 상품 제목 옆에만 */
+html body.sp-wide .sp11{display:inline-block;flex:none;vertical-align:middle;padding:3px 9px;border-radius:6px!important;background:var(--sp-mint)!important;color:var(--sp-mint-ink)!important;border:0!important;font-style:normal;font-size:12px!important;font-weight:900;line-height:1.3;white-space:nowrap}
+html body.sp-wide h2 .sp11,html body.sp-wide h3 .sp11{margin-left:8px}
+
+/* 5) 상단 혜택 띠: <a|div class="spbenefit"><i class="sp11">1+1</i><p>문구</p><a|span class="spbenefit-btn">버튼</a|span></a|div> */
+html body.sp-wide .spbenefit{display:flex!important;align-items:center;gap:12px;box-sizing:border-box;width:100%;min-height:64px;margin:16px 0!important;padding:12px 20px!important;border:1px solid var(--sp-line)!important;border-radius:10px!important;background:#E9F4F5!important;color:#12233D!important;font-size:15px!important;font-weight:800;line-height:1.5;text-align:left;text-decoration:none}
+html body.sp-wide .spbenefit>p{flex:1 1 auto;min-width:0;margin:0!important;font-size:15px!important;font-weight:800;color:#12233D!important}
+html body.sp-wide .spbenefit .spbenefit-btn{display:inline-flex;flex:none;align-items:center;justify-content:center;box-sizing:border-box;height:38px;margin:0;padding:0 16px;border:1px solid #12233D!important;border-radius:8px!important;background:#fff!important;color:#12233D!important;font-size:13.5px!important;font-weight:800;white-space:nowrap;text-decoration:none}
+html body.sp-wide .spbenefit .spbenefit-btn:hover{background:#12233D!important;color:#fff!important}
+@media (max-width:640px){
+  html body.sp-wide .spbenefit{flex-wrap:wrap;gap:8px;padding:12px 14px!important;margin:12px 0!important}
+  html body.sp-wide .spbenefit>p{flex:1 1 200px;font-size:13.5px!important}
+  html body.sp-wide .spbenefit .spbenefit-btn{width:100%}
+}
+
+/* 6) 카드 마감: <격자 class="spgrid"> > <카드 class="spcard"> 안의 마지막 버튼 줄에 class="spfoot" */
+html body.sp-wide .spgrid{display:grid;align-items:stretch;gap:16px}
+html body.sp-wide .spcard{display:flex;flex-direction:column;box-sizing:border-box;min-width:0;padding:var(--sp-pad);background:var(--paper,#FBFAF7);border:1px solid var(--sp-line)!important;border-radius:10px!important;transition:border-color .2s,transform .2s}
+html body.sp-wide .spcard:hover{border-color:#12233D!important;transform:translateY(-2px)}
+html body.sp-wide .spcard>.spfoot{margin-top:auto!important;padding-top:14px}
+html body.sp-wide .sprow{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){html body.sp-wide .spcard{transition:none}html body.sp-wide .spcard:hover{transform:none}}
+
+/* 7) 견적함(상품 pickbar · 카페 selBar · 핫딜 qbar · 언론 cart-bar) 모양 통일 */
+html body.sp-wide :is(.pickbar,.qbar,.cart-bar,#selBar){background:#fff!important;border:0!important;border-top:2px solid #12233D!important;border-radius:0!important;box-shadow:0 -8px 24px rgba(18,35,61,.12)!important}
+html body.sp-wide :is(.pickbar,.qbar,.cart-bar,#selBar) :is(button:not(.qh),a.btn,.qacts a){min-height:42px;border-radius:8px!important;font-weight:800}
+html body.sp-wide :is(.pickbar,.qbar,.cart-bar,#selBar) .spdock-copy{background:var(--sp-mint)!important;border:1px solid var(--sp-mint)!important;color:var(--sp-mint-ink)!important}
+html body.sp-wide :is(.pickbar,.qbar,.cart-bar,#selBar) .spdock-go{background:#12233D!important;border:1px solid #12233D!important;color:#fff!important}
+
+/* 8) 하단 브릿지 카드 */
+html body .spbridge{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;box-sizing:border-box;width:min(1520px,94vw);margin:40px auto 24px;padding:0;background:none;border:0;position:static;height:auto}
+html body .spbridge a{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-content:start;align-items:center;box-sizing:border-box;min-width:0;height:auto!important;margin:0!important;padding:18px 20px!important;background:var(--paper,#FBFAF7)!important;border:1px solid rgba(0,0,0,.07)!important;border-radius:10px!important;color:#12233D!important;text-decoration:none;transition:border-color .2s,transform .2s}
+html body .spbridge a:hover{border-color:#12233D!important;transform:translateY(-2px)}
+html body .spbridge a.on{background:#E9F4F5!important;border-color:#8FCBD2!important}
+html body .spbridge i{font-style:normal;font-size:12px;font-weight:900;width:22px;height:22px;border-radius:50%;background:#8FCBD2;color:#08262B;display:inline-flex;align-items:center;justify-content:center}
+html body .spbridge b{font-size:15.5px;font-weight:900}
+html body .spbridge span{grid-column:1/-1;font-size:13px;color:#5B6576;line-height:1.5}
+@media (max-width:900px){html body .spbridge{grid-template-columns:repeat(2,minmax(0,1fr));width:auto;margin:28px 14px 16px;gap:10px}html body .spbridge a{padding:14px!important}}
+@media print{html body .spbridge{display:none}}
+/* 사이드바 페이지는 본문 칸 폭을 따른다 */
+@media (min-width:901px){html body.has-rail .spbridge{width:auto;margin-left:28px;margin-right:28px}}
+/* 사이드바 없는 페이지: 부모 칸 여백과 무관하게 화면 가운데 */
+html body.sp-wide:not(.has-rail) .spbridge{width:min(1520px,94vw);margin-left:calc(50% - min(760px,47vw));margin-right:0}
+@media (max-width:900px){html body.sp-wide:not(.has-rail) .spbridge{width:calc(100vw - 28px);margin-left:calc(50% - 50vw + 14px)}}
+/* sns-products: 파워페이지 뷰도 본문 칸을 채우고, 히어로 아래 여백 확보 */
+@media (min-width:901px){html body.sp-wide.has-rail .content .pp8-sec>*{max-width:none!important;margin-left:0!important;margin-right:0!important}}
+html body.sp-wide.p-sns-products .hero-in{padding-bottom:28px!important}
+/* 옛 128px 빈 열 제거(파워페이지 뷰) */
+@media (min-width:901px){html body.sp-wide.p-sns-products .content .pp8-sec{grid-template-columns:minmax(0,1fr)!important}html body.sp-wide.p-sns-products .content .pp8-sec>*{grid-column:1/-1!important}}

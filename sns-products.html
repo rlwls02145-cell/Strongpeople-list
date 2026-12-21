@@ -869,8 +869,8 @@
 </style>
 <link rel="stylesheet" href="./assets/unify.css?v=8">
 <link rel="stylesheet" href="./assets/pp8.css?v=1">
-<link rel="stylesheet" href="./assets/nav.css?v=5">
-<script src="./assets/power-threads.js?v=1"></script>
+<link rel="stylesheet" href="./assets/nav.css?v=6">
+<script src="./assets/power-threads.js?v=2"></script>
 <script src="./assets/unify.js?v=3" defer></script>
 <style id="r9">
 /* 9차: CONTENTS 세로 목차 → 상단 가로 탭 */
@@ -922,10 +922,6 @@ html body .hero .fact span{display:block;margin-top:6px;font-size:13px;font-weig
 .th-off{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;padding:0;list-style:none}
 .th-off li{padding:7px 14px;border-radius:999px;background:#F2F3F5;border:1px solid #8FCBD2;font-size:13px;font-weight:800;color:#08262B}
 @media (max-width:640px){.th-tiers{grid-template-columns:1fr}}
-.goal-lines{display:grid;gap:8px;margin:0 0 22px;padding:0;list-style:none}
-.goal-lines a{display:grid;grid-template-columns:minmax(120px,.8fr) minmax(0,1.4fr) minmax(0,1fr);gap:4px 14px;align-items:center;padding:12px 16px;border:1px solid var(--line,#E0DCD4);border-radius:10px;background:var(--paper-2,#F2EFE9);font-size:13.5px}
-.goal-lines b{font-weight:900}.goal-lines span{font-weight:700}.goal-lines em{font-style:normal;font-weight:800;color:#155059}
-@media (max-width:640px){.goal-lines a{grid-template-columns:1fr}}
 .plist{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 .plist .pl{min-width:0;padding:24px;border:1px solid var(--line,#E0DCD4);border-radius:16px;background:var(--paper,#FBFAF7)}
 .plist .pl .ptable{width:100%}
@@ -934,26 +930,54 @@ html body .hero .fact span{display:block;margin-top:6px;font-size:13px;font-weig
 .gd-h{margin:36px 0 6px;font-size:18px;font-weight:900}
 @media (max-width:640px){.plist .pl{padding:16px 12px}}
 </style>
-<link rel="stylesheet" href="./assets/rail.css?v=2">
+<link rel="stylesheet" href="./assets/rail.css?v=3">
 <style id="r12">
 .rg-title{margin:34px 0 4px;font-size:17px;font-weight:900}
 .th-tier .th-d{margin-top:10px;padding-top:10px;border-top:1px solid var(--line,#E0DCD4);color:var(--ink-2,#444)}
-.ptabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.ptabs button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:54px;padding:9px 14px;border:1px solid var(--line,#E0DCD4);border-radius:11px;background:#fff;color:#12233D;font:inherit;text-align:left;cursor:pointer}
-.ptabs b{font-size:13.5px;font-weight:800}.ptabs span{font-size:12px;font-weight:700;color:#155059}
-.ptabs button[aria-selected="true"]{background:#12233D;border-color:#12233D;color:#fff}.ptabs button[aria-selected="true"] span{color:#A9DAE0}
-.plist .pl[hidden]{display:none}
-.pfold{margin-top:10px;border:1px solid var(--line,#E0DCD4);border-radius:11px;background:#fff}
-.pfold>summary{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 14px;font-size:13.5px;font-weight:800;cursor:pointer;list-style:none}
-.pfold>summary::-webkit-details-marker{display:none}
-.pfold>summary::after{content:"+";font-size:18px;color:var(--ink-3,#777)}.pfold[open]>summary::after{content:"−"}
-.pfold>div{padding:0 14px 14px;min-width:0}
 .dc{display:inline-flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-end;gap:2px 7px}
 .dc s{font-weight:500;color:var(--ink-3,#888)}.dc strong{font-size:1.12em;font-weight:900}
+/* 15차 */
+.th-tiers{gap:20px}
+html body.sp-wide .th-tier{padding:24px;line-height:1.7}
+.th-tier p{font-size:14px;line-height:1.7}
+.th-off{gap:12px;margin:20px 0}
+.th-cases{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:12px}
+html body.sp-wide .th-case{padding:24px;color:#12233D;text-decoration:none;line-height:1.7}
+.th-case b{font-size:14.5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.th-case span{margin-top:8px;font-size:13px;color:#5B6576}.th-case em{font-style:normal;font-weight:800;font-size:13px;color:#155059}
+.th-all{margin:20px 0 0}.th-all a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid #12233D;border-radius:10px;background:#fff;color:#12233D;font-weight:800;text-decoration:none}
+.th-all a:hover{background:#12233D;color:#fff}
+.pc-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px;margin-top:12px}
+.pc-grid.pc-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pc-grid.pc-g2{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:28px}
+.pc h5{margin:0;font-size:16px;font-weight:900;line-height:1.5;color:#12233D}
+.pc-price{margin:10px 0 0;font-size:30px;font-weight:900;letter-spacing:-.03em;line-height:1.25;color:#12233D;font-variant-numeric:tabular-nums}
+.pc-price .dc{display:flex;justify-content:flex-start;gap:4px 10px}
+.pc-price .dc s{order:-1;flex:none;width:100%;font-size:15px}
+.pc-price .dc strong{font-size:30px}
+.pc-price .dc em{align-self:center;padding:3px 10px;border-radius:6px;font-size:13px}
+.pc ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px;line-height:1.6;color:#2B3650}
+.pc li small{display:block;font-size:12px;color:#716C65}
+.pc .specs{margin:12px 0 0}
+.pc-steps{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+.pc-steps li{display:flex;gap:12px}.pc-steps li>b{flex:none;width:24px;height:24px;border-radius:50%;background:#8FCBD2;color:#08262B;font-size:12px;display:flex;align-items:center;justify-content:center}
+.pc-steps strong{font-size:14.5px}.pc-steps p{margin:2px 0 0;font-size:13.5px;line-height:1.6;color:#4A4742}
+.plist .pl .prod-price{font-size:30px;color:#12233D}
+.plist .pl>header .prod-lead{margin-top:14px}
+.nv-cmp{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 24px}
+.nv-cmp h3{margin:0;font-size:22px;font-weight:900}.nv-q{margin:8px 0 14px;font-size:15px;font-weight:700;line-height:1.6}
+.nv-cmp dl{margin:0;display:grid;gap:8px}.nv-cmp dl div{display:flex;justify-content:space-between;gap:12px;font-size:14px;border-bottom:1px solid rgba(0,0,0,.07);padding-bottom:8px}.nv-cmp dt{color:#716C65}.nv-cmp dd{margin:0;font-weight:800;text-align:right}
+.nv-cmp a.spfoot{font-weight:800;color:#155059}
+html body.sp-wide .xs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+html body.sp-wide .xs{padding:28px;gap:10px}
+.xs-n{font-size:19px!important}.xs-p{font-size:28px!important;color:#12233D!important}.xs-d{font-size:14.5px!important;color:#2B3650!important}.xs-go{font-size:14px!important}
+@media (max-width:1100px){.pc-grid.pc-g3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.th-cases,.pc-grid.pc-g2,.nv-cmp,html body.sp-wide .xs-grid{grid-template-columns:minmax(0,1fr)}html body.sp-wide .th-tier,html body.sp-wide .th-case,html body.sp-wide .xs{padding:18px}.pc-price,.pc-price .dc strong{font-size:26px}}
 .dc em{padding:1px 8px;border-radius:999px;background:#8FCBD2;color:#08262B;font-style:normal;font-size:11px;font-weight:900;white-space:nowrap}
 </style>
+<link rel="stylesheet" href="./assets/wide.css?v=3">
 </head>
-<body class="has-rail">
+<body class="sp-wide has-rail">
 <a class="skip" href="#catalog">본문으로 바로가기</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
@@ -975,11 +999,11 @@ html body .hero .fact span{display:block;margin-top:6px;font-size:13px;font-weig
   </div>
 </header>
 <nav class="sprail" id="sprail" aria-label="SNS 상품 바로가기" data-next="다음 섹션 보기">
-  <a href="#pp8">대표 파워페이지 8</a>
-  <a href="#threads">스레드 1·2·3단계</a>
+  <a href="#pp8">대표 파워페이지</a>
+  <a href="#threads">스레드 마케팅</a>
   <a href="#cat-pkg">패키지</a>
   <a href="#cat-add">추가 상품</a>
-  <a href="#cat-make">콘텐츠 제작·배포</a>
+  <a href="#cat-make">촬영·제작·배포</a>
   <a href="#cat-naver">네이버 마케팅</a>
   <a href="#guide">진행 안내</a>
 </nav>
@@ -1016,7 +1040,7 @@ html body .hero .fact span{display:block;margin-top:6px;font-size:13px;font-weig
           <h2 id="pp8Title">직접 운영하는 <em>대표 파워페이지</em> <br>합산 팔로워 221만</h2>
         </div>
         <div id="pp8Box"></div>
-        <script src="./assets/pp8.js?v=1"></script>
+        <script src="./assets/pp8.js?v=2"></script>
         <script>PP8.mount(document.getElementById('pp8Box'), {calc: true});</script>
         <div class="pp8-foot">
           <a class="pp8-all" href="./instagram.html?client=1">채널 리스트 106곳 · 단가표 보기 <span aria-hidden="true">→</span></a>
@@ -1033,18 +1057,21 @@ html body .hero .fact span{display:block;margin-top:6px;font-size:13px;font-weig
       <section class="sec" id="threads">
         <div class="sec-head">
           <p class="kicker"><b>Threads</b> <i></i></p>
-          <h2>스레드 1·2·3단계</h2>
+          <h2>스레드 마케팅</h2>
         </div>
-        <div class="th-tiers">
-          <article class="th-tier"><h3>1단계 일반</h3><b>20,000원</b><p>원고를 주시면 20,000원 <br>원고 포함 23,000원</p><p class="th-d">일반 계정으로 여러 건 깔아 두는 단계입니다. 게시물 1건에 댓글 1개가 붙습니다.</p></article>
-          <article class="th-tier"><h3>2단계</h3><b>80,000원</b><p>팔로워 2,000+ 계정</p><p class="th-d">팔로워가 쌓인 계정에 올립니다. 1단계보다 먼저 읽힐 자리가 필요할 때 고릅니다.</p></article>
-          <article class="th-tier"><h3>3단계 파워 스레드 <i>1:1</i></h3><b>150,000원</b><p>팔로워 1만+ 계정 <br>일반 스레드 1건 무료</p><p class="th-d">아래 6곳 중에서 고릅니다. 계정을 눌러 직접 확인한 뒤 정하십시오.</p></article>
+        <div class="th-tiers spgrid">
+          <article class="th-tier spcard"><h3>1단계 일반</h3><b>20,000원</b><p>원고를 주시면 20,000원 <br>원고 포함 23,000원</p><p class="th-d">일반 계정으로 여러 건 깔아 두는 단계입니다. 게시물 1건에 댓글 1개가 붙습니다.</p></article>
+          <article class="th-tier spcard"><h3>2단계</h3><b>80,000원</b><p>팔로워 2,000+ 계정</p><p class="th-d">팔로워가 쌓인 계정에 올립니다. 1단계보다 먼저 읽힐 자리가 필요할 때 고릅니다.</p></article>
+          <article class="th-tier spcard"><h3>3단계 파워 스레드 <i>1:1</i></h3><b>150,000원</b><p>팔로워 1만+ 계정 <br>일반 스레드 1건 무료</p><p class="th-d">아래 6곳 중에서 고릅니다. 계정을 눌러 직접 확인한 뒤 정하십시오.</p></article>
         </div>
         <ul class="th-off" aria-label="1단계 다량 할인"><li>30건 -10%</li><li>50건 -15%</li><li>100건+ -20%</li></ul>
         <p class="tnote">할인은 1단계 기준 · 희망일 3일 전 접수 · VAT 별도. 조회수·좋아요·댓글은 글마다 다릅니다.</p>
         <div data-power-threads></div>
-        <p class="rg-more"><a href="./references.html?tab=thread&client=1">스레드 발행 사례 보기 →</a></p>
-        <div class="rg" id="rgThread"></div>
+        <div class="th-ref" id="rgThread">
+          <h3 class="rg-title">스레드 대표 사례</h3>
+          <div class="th-cases spgrid" id="thCases"></div>
+          <p class="th-all"><a href="./references.html?tab=thread&client=1">스레드 전체 사례 보기 →</a></p>
+        </div>
       </section>
 
       <!-- ── CATALOG ─────────────────────────────── -->
@@ -1154,7 +1181,7 @@ html body .hero .fact span{display:block;margin-top:6px;font-size:13px;font-weig
             <h4>상품</h4>
             <ul>
               <li><a href="#pp8">인스타 파워페이지</a></li>
-              <li><a href="#cat-make">콘텐츠 제작·배포</a></li>
+              <li><a href="#cat-make">촬영·제작·배포</a></li>
               <li><a href="#cat-naver">네이버 마케팅</a></li>
             </ul>
           </div>
@@ -1240,7 +1267,7 @@ const CATS = [
   {key:'pp',    no:'01', title:'인스타그램 파워페이지 채널 리스트', en:'POWER PAGE', hide:true, desc:''},
   {key:'pkg',   no:'02', title:'패키지', en:'PACKAGE', desc:'여러 페이지에 같이 올리거나 미리 끊어 두면 단가가 훨씬 내려갑니다.'},
   {key:'add',   no:'03', title:'추가 상품', en:'ADD-ON', desc:'파워페이지에 붙이는 옵션은 물론이고, 계정 운영·상위노출·체험단만 따로 맡기셔도 됩니다.'},
-  {key:'make',  no:'04', title:'콘텐츠 제작 · 배포', en:'CONTENT PRODUCTION', desc:'올릴 사진이랑 영상이 아예 없으셔도 됩니다. 저희 스튜디오에서 찍고, 쇼츠 30채널 배포까지 다 묶어 드립니다.'},
+  {key:'make',  no:'04', title:'촬영 · 제작 · 배포', en:'CONTENT PRODUCTION', desc:'올릴 사진이랑 영상이 아예 없으셔도 됩니다. 저희 스튜디오에서 기획하고 찍고 편집합니다.'},
   {key:'naver', no:'05', title:'네이버 마케팅', en:'NAVER', desc:'인스타 보고 네이버에 검색해 봤을 때 아무것도 안 나오면 거기서 끝입니다. 카페 확산까지 같이 갑니다.'}
 ];
 
@@ -1458,7 +1485,7 @@ const PRODUCTS = [
     notion:''
   },
   {
-    id:'shorts', cat:'make', name:'유튜브 쇼츠 배포', price:'3만원~/건',
+    id:'shorts', cat:'add', name:'유튜브 쇼츠 배포', price:'3만원~/건',
     tagline:'30채널 동시 배포 · 100건 3만원/건',
     lead:'짧은 영상 1편을 30개 채널에 올립니다. 영상이 없으면 제작부터 합니다.',
     meta:['30채널 동시 배포','자막·음악 포함','제작 포함 가능'],
@@ -1697,6 +1724,13 @@ const XSELL = [
   ['press','언론 홍보 마케팅','74,000원~','116개 매체 · 74,000원부터 · 블로그 단순 배포 1건 무료','116개 매체에 보도자료를 송출해 포털 기사로 노출합니다. 블로그 단순 배포 1건을 1:1로 무료 추가합니다.']
 ];
 
+const XLINE = {
+  cafe: '맘카페·지역카페 후기형 글 · 16,000원 이상 1+1',
+  hotdeal: '카페·커뮤니티 핫딜 게시판 · 전 등급 1+1',
+  blog_general: '블로거 후기 · 스레드 단순 배포 1건 무료',
+  press: '116개 매체 기사 송출 · 블로그 단순 배포 1건 무료'
+};
+
 /* 상품별 예시 블록 (표 바로 아래) */
 const exSteps = (arr, cls) => `<div class="exb-steps${cls ? ' ' + cls : ''}">${arr.map(x => `<div class="exb-step"><em>${esc(x[0])}</em><b>${esc(x[1])}</b><p>${esc(x[2]).replace(/\n/g, ' <br>')}</p></div>`).join('')}</div>`;
 const exShots = ids => `<div class="exb-shots">${ids.map(n => `<a href="${insSrc(n)}" target="_blank" rel="noopener"><img src="${insSrc(n)}" alt="인스타 게시물 인사이트 캡처 — ${esc(insCap(n))}" loading="lazy"><span>${esc(insCap(n))}</span></a>`).join('')}</div>`;
@@ -1890,41 +1924,54 @@ function prodHTML(p) {
   </article>`;
 }
 
-/* 패키지·추가 상품·제작·네이버: 단가와 조건을 카드 밖에 그대로 펼친다 */
-function openHTML(p, k) {
+/* 패키지·추가 상품·제작·네이버: 표 대신 큰 가격 카드, 조건은 전부 펼친다 */
+const priceCards = t => {
+  const h = t.head || [];
+  if (t.cls === 'g3') { /* 등급이 열인 표(운영 대행) */
+    const last = t.rows.length - 1;
+    return `<div class="sheet-block"><h4>${esc(t.title)}</h4><div class="pc-grid pc-g3 spgrid">${h.map((n, i) => `<div class="pc spcard"><h5>${esc(n)}</h5><p class="pc-price">월 ${esc(t.rows[last][i])}</p><ul>${[0, 3, 4].map(r => `<li>${esc(t.rows[r][i])}</li>`).join('')}</ul></div>`).join('')}</div><p class="tnote">${esc(t.rows[1][0])} · ${esc(t.rows[2][0])} 포함 · ${esc(t.note || '')}</p></div>`;
+  }
+  const iSale = h.findIndex(x => /^(할인가|패키지|금액|단가|추가 금액|광고 크레딧)$/.test(x));
+  const iList = h.findIndex(x => /^(정가|기존)$/.test(x));
+  const iQty = h.indexOf('수량') > 0 ? h.indexOf('수량') : -1;
+  const cards = t.rows.map(r => {
+    const title = r[0] + (iQty > -1 ? ' · ' + r[iQty] : '');
+    /* '정가 → 할인가' 칸이 있는 표(선결제 횟수권)는 첫 칸을 큰 가격으로 올린다 */
+    const arrow = v => String(v).indexOf('→') > -1 && wonOf(String(v).split('→')[0]);
+    const pair = v => dcHTML(...String(v).split('→').map(x => x.trim()));
+    const iArrow = iSale < 0 ? r.findIndex(arrow) : -1;
+    const price = iArrow > -1 ? `<small>${esc(h[iArrow])}</small>${pair(r[iArrow])}` : iSale < 0 ? (/보장/.test(h.join()) ? '문의' : '견적 문의') : iList > -1 ? dcHTML(r[iList], r[iSale]) : esc(r[iSale]);
+    const lines = r.map((c, i) => (i && i !== iSale && i !== iList && i !== iQty && i !== iArrow) ? `<li><small>${esc(h[i] || '')}</small>${arrow(c) ? pair(c) : esc(c)}</li>` : '').join('');
+    return `<div class="pc spcard"><h5>${esc(title)}</h5><p class="pc-price">${price}</p>${lines ? `<ul>${lines}</ul>` : ''}</div>`;
+  }).join('');
+  return `<div class="sheet-block"><h4>${esc(t.title)}</h4><div class="pc-grid spgrid">${cards}</div>${t.note ? `<p class="tnote">${esc(t.note)}</p>` : ''}</div>`;
+};
+function openHTML(p) {
   const list = (a, f) => (a || []).map(f).join('');
   const refs = list(p.refs, r => {
     const ext = /^https?:/.test(r[1]) || /\.png$/.test(r[1]);
     return `<li><a href="${esc(r[1])}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="rk">${esc(r[2] === '노션' ? '레퍼런스' : r[2])}</span><span class="rn">${esc(r[0])}</span><span class="rx">↗</span></a></li>`;
   });
-  const specs = (p.specs || []).length ? `<div class="sheet-block"><h4>진행 조건</h4><dl class="specs">${list(p.specs, x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`)}</dl></div>` : '';
-  const fold = (title, body) => body.trim() ? `<details class="pfold"><summary>${title}</summary><div>${body}</div></details>` : '';
-  const tables = list(p.tables, tableHTML);
+  const specs = (p.specs || []).length ? `<div class="pc spcard"><h5>진행 조건 · 제공 항목</h5><dl class="specs">${list(p.specs, x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`)}</dl></div>` : '';
+  const steps = (p.steps || []).length ? `<div class="pc spcard"><h5>진행 순서</h5><ol class="pc-steps">${list(p.steps, (x, i) => `<li><b>${i + 1}</b><div><strong>${esc(x[0])}</strong><p>${esc(x[1])}</p></div></li>`)}</ol></div>` : '';
   return `
-  <article class="prod pl" id="prod-${p.id}" data-id="${p.id}"${k ? ' hidden' : ''}>
+  <article class="prod pl" id="prod-${p.id}" data-id="${p.id}">
     <header>
       <div class="prod-top"><h3 class="prod-name">${p.name}</h3><span class="prod-price">${p.price}</span></div>
       <p class="prod-tag">${p.tagline}</p>
       <div class="card-meta">${p.meta.map(m => `<span>${m}</span>`).join('')}</div>
+      <p class="prod-lead">${p.lead}</p>
+      <p class="sheet-lead">${esc(p.summary)}</p>
     </header>
-    ${tables || specs}
-    ${fold('진행 조건·순서', `<p class="prod-lead">${p.lead}</p><p class="sheet-lead">${esc(p.summary)}</p>${tables ? specs : ''}`
-      + ((p.steps || []).length ? `<div class="sheet-block"><h4>진행 순서</h4><p class="pl-steps">${p.steps.map((x, i) => `<span><b>${i + 1}</b> ${esc(x[0])}</span>`).join('')}</p></div>` : '')
-      + list(p.flow, f => `<div class="sheet-block"><h4>${esc(f.h)}</h4><p class="sheet-lead" style="margin-top:0">${esc(f.p)}</p></div>`))}
-    ${EXTRA[p.id] ? fold('예시 보기', EXTRA[p.id]()) : ''}
-    ${fold('주의사항·레퍼런스', `<div class="dnote">${esc(p.priceNote)}</div>${p.guide ? `<div class="dnote">${esc(p.guide)}</div>` : ''}`
-      + ((p.warnings || []).length ? `<div class="sheet-block"><h4>알아두실 점</h4><ul class="notes warn">${list(p.warnings, w => `<li>${esc(w)}</li>`)}</ul></div>` : '')
-      + (refs ? `<div class="sheet-block"><h4>레퍼런스</h4><ul class="dreflist">${refs}</ul></div>` : ''))}
+    ${list(p.tables, priceCards)}
+    <div class="pc-grid pc-g2 spgrid">${specs}${steps}</div>
+    ${list(p.flow, f => `<div class="sheet-block"><h4>${esc(f.h)}</h4><p class="sheet-lead" style="margin-top:0">${esc(f.p)}</p></div>`)}
+    ${EXTRA[p.id] ? EXTRA[p.id]() : ''}
+    <div class="dnote">${esc(p.priceNote)}</div>${p.guide ? `<div class="dnote">${esc(p.guide)}</div>` : ''}
+    ${(p.warnings || []).length ? `<div class="sheet-block"><h4>알아두실 점</h4><ul class="notes warn">${list(p.warnings, w => `<li>${esc(w)}</li>`)}</ul></div>` : ''}
+    ${refs ? `<div class="sheet-block"><h4>레퍼런스</h4><ul class="dreflist">${refs}</ul></div>` : ''}
   </article>`;
 }
-/* 목적별 1줄 매칭(패키지 상단) */
-const GOAL_LINES = [
-  ['신제품 · 신메뉴', '카테고리 패키지', '3페이지 100만~200만원', 'pack-cross'],
-  ['브랜드 인지도', '선결제 정액권 · 4개 이상 크로스 20%', '대표 파워페이지 전체 200만~300만원', 'prepaid'],
-  ['구매 전환 · 검색', 'SNS 확산형 카페바이럴', '45만원 + 체험단 3.5만원/인', 'spread'],
-  ['내 계정 키우기', '인스타그램 운영 대행', '월 65만원부터', 'manage']
-];
-const goalLines = () => `<ul class="goal-lines">${GOAL_LINES.map(g => `<li><a href="#prod-${g[3]}"><b>${g[0]}</b><span>${g[1]}</span><em>${g[2]}</em></a></li>`).join('')}</ul>`;
 
 catalogBody.innerHTML = CATS.filter(c => !c.hide).map(c => {
   const items = PRODUCTS.filter(p => p.cat === c.key);
@@ -1939,28 +1986,28 @@ catalogBody.innerHTML = CATS.filter(c => !c.hide).map(c => {
         <h2>${c.title}</h2>
         <p class="cat-desc">${c.desc}</p>
       </div>
-      ${c.key === 'pkg' ? goalLines() : ''}
-      ${items.length > 1 ? `<div class="ptabs" role="tablist">${items.map((p, k) => `<button type="button" role="tab" data-tab="${p.id}" aria-selected="${!k}"><b>${p.name}</b><span>${p.price}</span></button>`).join('')}</div>` : ''}
       <div class="plist">${items.map(openHTML).join('')}</div>
     </section>`;
 }).join('') + `
     <div class="xs-wrap" id="xsell">
       <h3>인스타로 띄우고, 네이버로 검색될 때 잡습니다</h3>
       <p class="xs-lede">카페·핫딜·블로그·언론 글이 검색 결과를 채웁니다. 단가는 전체상품 페이지와 같습니다.</p>
-      <div class="xs-grid">
-        ${XSELL.map(x => `<a class="xs" href="./products.html?client=1#v=${x[0]}"><span class="xs-n">${x[1]}</span><span class="xs-p">${x[2]}</span><span class="xs-t">${x[3]}</span><span class="xs-d">${x[4]}</span><span class="xs-go">상세 보기 →</span></a>`).join('')}
+      <div class="xs-grid spgrid">
+        ${XSELL.map(x => `<a class="xs spcard" href="./products.html?client=1#v=${x[0]}"><span class="xs-n">${x[1]} <i class="sp11">1+1</i></span><span class="xs-p">${x[2]}</span><span class="xs-d">${XLINE[x[0]]}</span><span class="xs-go spfoot">상품 보기 →</span></a>`).join('')}
       </div>
     </div>`;
 
 (function () {
   const xs = $('#xsell'), nv = $('#cat-naver');
-  if (xs && nv) nv.appendChild(xs);
-  const pick = (sec, id) => {
-    sec.querySelectorAll('.ptabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id));
-    sec.querySelectorAll('.plist .pl').forEach(a => { a.hidden = a.dataset.id !== id; });
-  };
-  catalogBody.addEventListener('click', e => { const b = e.target.closest('.ptabs button'); if (b) pick(b.closest('.cat-sec'), b.dataset.tab); });
-  catalogBody.addEventListener('sv-reveal', e => { const a = e.target.closest('.pl'); if (a) pick(a.closest('.cat-sec'), a.dataset.id); });
+  if (xs && nv) {
+    nv.appendChild(xs);
+    const cmp = document.createElement('div');
+    cmp.className = 'nv-cmp spgrid';
+    const card = (t, q, rows, go, label) => `<div class="spcard"><h3>${t}</h3><p class="nv-q">${q}</p><dl>${rows.map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl><a class="spfoot" href="${go}">${label} →</a></div>`;
+    cmp.innerHTML = card('SNS 확산', '아직 아무도 모를 때, 먼저 보이게 합니다.', [['올리는 곳', '인스타 콘텐츠 · 네이버 카페'], ['대표 상품', 'SNS 확산형 카페바이럴'], ['시작 단가', '45만원~']], '#prod-spread', '세트 구성 보기')
+      + card('네이버 검색 방어', '광고 보고 검색했을 때, 읽을 글을 남깁니다.', [['올리는 곳', '카페 · 블로그 · 언론'], ['대표 상품', '네이버 카페 마케팅'], ['시작 단가', '13,000원~']], './products.html?client=1#v=cafe', '상품 보기');
+    nv.insertBefore(cmp, nv.querySelector('.plist'));
+  }
 })();
 
 /* ─────────────────────────────── 상세 모달 ─────────────────────────────── */
@@ -2065,13 +2112,9 @@ document.addEventListener('focusin', e => {
     if (shots.length) {
       h += `<details class="rg-fold"><summary>인스타 실측 인사이트 ${shots.length}장 <em>조회·공유 캡처</em></summary><div class="rg-g"><h3>조회·공유 캡처<em>${shots.length}건</em></h3><div class="rg-shots fx-swipe">${shots.map(r => `<a class="rg-shot fx-lift" href="${insSrc(r[0])}" target="_blank" rel="noopener"><img src="${insSrc(r[0])}" alt="인스타 게시물 인사이트 캡처 — ${esc(r[1])}" loading="lazy"><span>${esc(r[1])}</span>${SHOTBADGE[r[0]] ? `<span class="fx-badge">${SHOTBADGE[r[0]]}</span>` : ''}</a>`).join('')}</div></div></details>`;
     }
-    let thN = 0, thH = '';
-    thr.forEach(g => {
-      thN += g.rows.length;
-      thH += `<div class="rg-g"><h3>스레드 · ${esc(g.label.replace(/^\S+\s/, ''))}<em>${g.rows.length}건</em></h3><div class="rg-list fx-swipe">${g.rows.map(r => item(r.n, '', r.u)).join('')}</div></div>`;
-    });
-    const tb = $('#rgThread'); tb.innerHTML = thN ? `<details class="rg-fold"><summary>스레드 레퍼런스 <em>${thN}건</em></summary>${thH}<p class="rg-more"><a href="./references.html?tab=thread&client=1">스레드 발행 레퍼런스 ${thN}건 전체 보기</a></p></details>` : '';
-    if (window.spPatchAll) window.spPatchAll(tb);
+    const cases = thr.reduce((a, g) => a.concat(g.rows), []).slice(0, 3);
+    $('#thCases').innerHTML = cases.map(r => `<a class="th-case spcard" href="${esc(r.u)}" target="_blank" rel="noopener"><b>${esc(r.n)}</b>${r.m ? `<span>${esc(r.m)}</span>` : ''}<em class="spfoot">원본 보기 ↗</em></a>`).join('');
+    if (window.spPatchAll) window.spPatchAll($('#rgThread'));
     h += '<p class="rg-more">카페·핫딜·블로그 레퍼런스는 <a href="./references.html?tab=insta&client=1">인스타 발행 레퍼런스</a>에 있습니다.</p>';
     box.innerHTML = h;
     if (window.spPatchAll) window.spPatchAll(box);
@@ -2134,7 +2177,7 @@ onScroll();
 })();
 </script>
 <script src="./assets/views.js?v=1"></script>
-<script src="./assets/cta.js?v=22" defer></script>
+<script src="./assets/cta.js?v=23" defer></script>
 <script src="./assets/precision.js?v=18" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 <style>

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """guide.html 자동 검수: ① 타사 실명·상호·브랜드 초성 누출 ② 프리미엄 예시의 댓글2/대댓글2 존재 ③ 중복 id·미닫힘 태그
-④ 7개 상품 단독 뼈대(선택 화면·폼·예시·레퍼런스 1개) ⑤ 폐지 문구·보존 단가 ⑥ 폼 라벨=예시 라벨 ⑦ cafe.html 연동.
+④ 7개 상품 단독 뼈대(선택 화면·폼·예시·레퍼런스 1개) ⑤ 폐지 문구·단가 문구 0건 ⑥ 폼 라벨=예시 라벨 ⑦ cafe.html 연동.
 ⑧ 제안서 패키지 카드 수치 = 정가표 계산값.
 사용: python tools/check_guide.py [guide.html]   (오류가 있으면 종료코드 1)
 히어로에 도움말 1줄(p.gh-help)을 허용하고, 공정위 미표기 옵션이 없어야 한다."""
@@ -65,10 +65,8 @@ REMOVED = ["필수 기재 항목 <span", "추가금 안내", "이 상품 작성�
            "처음부터 다 볼 필요", "기준</p>", "id=\"pk\"", "id=\"pkList\""]
 # 1호기 client_copy 가 읽는 카페 바이럴 필수 라벨(이름·순서 고정)
 CAFE_REQ = ["브랜드·제품명", "카페 바이럴 등급", "유형별 건수", "강조 키워드·소구점", "브랜드·상품 설명"]
-# 보존 단가(문자열이 폼 정의에 그대로 있어야 한다)
-KEEP_PRICES = ["['vip','VIP 카페',18000]", "['vvip','VVIP 카페',50000]", "['night','주말·야간 발행',10000]",
-               "디럭스 35,000 · 프리미엄 40,000원/건", "nodisclosure",  # 폐지: 있으면 실패
-               "15,000원", "25,000원", "35,000원", "60,000원", "20,000원/건", "23,000원/건"]
+# 작성 가이드는 확정 고객용: 단가·1+1·할인 설명을 넣지 않는다(15차)
+NO_PRICE = [r"원/건", r"\(\+[\d,]+원", r"1\+1", r"다량\s*(현금\s*)?할인", r"추가금 항목", "nodisclosure", "공정위 문구 미표기"]
 
 
 def form_defs(text):
@@ -150,12 +148,9 @@ def main():
     for w in REMOVED:
         if w in text:
             errs.append(f"[폐지 문구] '{w}' 이(가) 다시 들어옴 (줄 {line_of(text, text.index(w))})")
-    for w in KEEP_PRICES:
-        if "nodisclosure" in w:
-            if "nodisclosure" in text or "공정위 문구 미표기" in text:
-                errs.append("[폐지] 공정위 미표기 옵션이 다시 들어옴")
-        elif w not in text:
-            errs.append(f"[단가 보존] '{w}' 이(가) 사라짐")
+    for pat in NO_PRICE:
+        for m in re.finditer(pat, text):
+            errs.append(f"[단가·할인 문구] '{m.group()}' (줄 {line_of(text, m.start())})")
     # 히어로는 제목만: <section class="hero"> 안에 h1 외 p·span 금지
     hm = re.search(r'<section class="hero">(.*?)</section>', text, re.S)
     hero_body = hm.group(1) if hm else ""
@@ -239,7 +234,7 @@ def main():
         for e in errs:
             print(" -", e)
         sys.exit(1)
-    print(f"PASS {TARGET.name}: 금지어·초성 · 프리미엄 예시 · 7개 상품 단독 뼈대 · 폐지 문구 · 단가 보존 · 예시 라벨 일치 · cafe 연동 · id·태그 이상 없음")
+    print(f"PASS {TARGET.name}: 금지어·초성 · 프리미엄 예시 · 7개 상품 단독 뼈대 · 폐지 문구 · 단가 문구 0건 · 예시 라벨 일치 · cafe 연동 · id·태그 이상 없음")
 
 
 def check_static_counts():

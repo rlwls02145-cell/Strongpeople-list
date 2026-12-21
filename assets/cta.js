@@ -323,3 +323,27 @@ document.addEventListener('click', function (e) {
   b.setAttribute('aria-expanded', String(open));
 });
 
+/* 15차: 하단 공통 브릿지 카드 — 상품 → 채널 리스트 → 진행 사례 → 작성 가이드 */
+(function () {
+  if (!document.body.classList.contains('sp-wide') || document.querySelector('.spbridge')) return;
+  var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
+  var client = document.documentElement.classList.contains('client') || /[?&]client=1/.test(location.search);
+  var STEPS = [
+    ['상품', '무엇을 맡길지 고릅니다', 'products', ['products', 'sns-products']],
+    ['채널 리스트', '올릴 곳과 단가를 봅니다', 'cafe', ['cafe', 'index', 'instagram', 'press']],
+    ['진행 사례', '실제 발행 글을 확인합니다', 'references', ['references']],
+    ['작성 가이드', '원고 방향을 적어 보냅니다', 'guide', ['guide']]
+  ];
+  var nav = document.createElement('nav');
+  nav.className = 'spbridge';
+  nav.setAttribute('aria-label', '다음 단계');
+  nav.innerHTML = STEPS.map(function (s, i) {
+    var here = s[3].indexOf(file) >= 0;
+    return '<a href="./' + s[2] + '.html' + (client ? '?client=1' : '') + '"' + (here ? ' class="on" aria-current="page"' : '') + '><i>' + (i + 1) + '</i><b>' + s[0] + ' →</b><span>' + s[1] + '</span></a>';
+  }).join('');
+  var at = document.querySelector('.spband') || document.querySelector('.spcards') || document.querySelector('footer');
+  if (at && at.parentNode) at.parentNode.insertBefore(nav, at);
+  else document.body.appendChild(nav);
+  var shell = nav.closest('.shell');
+  if (shell && shell.tagName !== 'MAIN') shell.parentNode.insertBefore(nav, shell.nextSibling);
+})();

@@ -387,6 +387,23 @@ html:not([data-item="all"]) body{padding-bottom:74px}
 }
 @media (max-width:719px){.w-nums{grid-template-columns:1fr}.fee-top label{flex-basis:100%}.fee-tg{margin-left:auto}.g-ref .fb-btn{width:100%}}
 @media (max-width:480px){.gbar-p{font-size:11.5px}.gbar .fb-btn{padding:0 12px;font-size:13px}.gbar .gbar-tel{display:none}html.sp-member .gbar .gbar-tel{display:inline-flex}}
+/* 15차: 와이드 1520 · 7종 공통 */
+.gcol{max-width:none}
+html body .gp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:20px!important}
+html body .gmain .spbridge{width:auto;margin:40px 0 24px}
+.gp-card{min-width:0;padding:22px;border-color:rgba(0,0,0,.07);border-radius:10px;transition:border-color .2s,transform .2s}
+.gp-card:hover{transform:translateY(-2px)}
+.g-pick,.g-chip,.w-nums input{font-variant-numeric:tabular-nums}
+.w-must{font-style:normal;font-size:10.5px;font-weight:800;margin-left:4px;padding:1px 6px;border-radius:4px;background:#8FCBD2;color:#08262B}
+#write .fb-chips.w-col{flex-direction:column;align-items:stretch;gap:8px}
+.w-col .fb-chip{width:100%;box-sizing:border-box}
+.g-cases{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}
+html body .g-cases .g-case{gap:10px;padding:20px;color:var(--ink);text-decoration:none}
+.g-case i{align-self:flex-start;font-style:normal;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:6px;background:var(--paper-2);border:1px solid var(--line)}
+.g-case b{font-size:14.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.g-case span{font-size:12px;color:var(--ink-3);overflow-wrap:anywhere}
+@media (min-width:1024px){html:not([data-item="all"]) #gprod{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,clamp(380px,32%,500px))}}
+@media (max-width:899px){html body .gp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px!important}.g-cases{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>
 (function(){
@@ -400,11 +417,12 @@ html:not([data-item="all"]) body{padding-bottom:74px}
 })();
 </script>
 <link rel="stylesheet" href="./assets/unify.css?v=8">
-<link rel="stylesheet" href="./assets/nav.css?v=5">
+<link rel="stylesheet" href="./assets/nav.css?v=6">
 <script src="./assets/unify.js?v=3" defer></script>
 <link rel="stylesheet" href="./assets/space.css?v=3">
+<link rel="stylesheet" href="./assets/wide.css?v=3">
 </head>
-<body>
+<body class="sp-wide">
 <a class="skip" href="#content">본문으로 바로가기</a>
 
 <header class="topbar">
@@ -453,10 +471,7 @@ html:not([data-item="all"]) body{padding-bottom:74px}
       <h2>작성 양식</h2>
       <p class="sec-lede">필수 칸만 채우고 [작성 내용 복사]를 눌러 단톡방에 붙입니다.</p>
       <div class="w-prog" role="status"><b id="wProgT">0/0 입력 완료</b><span><i id="wProgF"></i></span></div>
-      <div class="note" data-for="cafe"><b>1+1 혜택·다량 할인</b> — 디럭스(16,000원) 이상은 같은 건수만큼 별도 카페 1건이 무료로 추가 발행됩니다(1:1 매칭, 추가분은 A/S 제외). 스탠다드(13,000원)는 1+1이 없습니다. 다량 현금 할인은 50건 10% · 100건 15% · 200건 이상 20%입니다.</div>
-      <div class="note b11-ban" data-for="blog"><b>블로그 배포 시 스레드 단순 배포 1건 무료 포함</b> — 블로그 1건마다 스레드 1건이 무료로 더해집니다(1:1, 내부 작성).</div>
-      <div class="note b11-ban" data-for="press"><b>언론 PR 시 기사 재구성 블로그 배포 1건 무료 포함</b> — 언론 기사 1건마다 블로그 단순 배포 1건이 무료로 더해집니다(1:1).</div>
-      <div class="note" data-for="hotdeal"><b>전 등급 1+1</b> — 핫딜은 39,000 · 49,000 · 59,000 · 89,000원 전 등급에 1+1이 적용됩니다. 원고는 내부에서 작성하므로 별도 원고를 받지 않습니다.</div>
+      <div class="note" data-for="hotdeal">핫딜 원고는 내부에서 작성하므로 원고를 따로 보내지 않아도 됩니다.</div>
       <form class="w-form" id="wForm" onsubmit="return false" autocomplete="off">
         <div id="wReq"></div>
         <div id="wOpt"></div>
@@ -485,6 +500,7 @@ html:not([data-item="all"]) body{padding-bottom:74px}
     <!-- ③ 잘된 예시 -->
     <section class="sec gex" id="gEx">
       <div class="g-exh"><h2>잘된 예시</h2><a id="wRef" class="g-more" href="./references.html?tab=cafe" target="_blank" rel="noopener">전체 사례 더 보기 ↗</a></div>
+      <div id="gCases" hidden><h3 class="g-h3">실제 진행 사례</h3><div class="g-cases spgrid"></div></div>
       <h3 class="g-h3">간단 예시</h3>
       <div class="ex g-simple"><div class="ex-b" id="wExample"></div></div>
 
@@ -770,7 +786,7 @@ html:not([data-item="all"]) body{padding-bottom:74px}
 
 <span class="dim">댓1 : 혼자서도 할 수 있나요? / 작성자 : 저는 혼자 했고, 자를 때만 시간이 걸렸어요.</span></div>
         </div></details>
-        <div class="note"><b>분량별 옵션</b> — 기본형 200~300자(포함) · 프리미엄 400~500자(+5,000원) · 프로페셔널 1,000~1,100자(+10,000원) · 엘리트 5,000자 이상(+100,000원). 건당 금액입니다.</div>
+        <div class="note"><b>분량별 옵션</b> — 기본형 200~300자(포함) · 프리미엄 400~500자 · 프로페셔널 1,000~1,100자 · 엘리트 5,000자 이상. 건당 금액입니다.</div>
         <h3 class="g-h3">요청·보고 양식</h3>
         <details class="fb-d" id="report"><summary>데일리 요청·보고 양식</summary><div class="g-in">
         <p class="desc">매일 요청 내용과 작업 결과를 주고받는 양식입니다. 빨간 테두리 = 클라이언트 작성(요청). 파란 테두리 = 강한사람들 작성(작업 여부).</p>
@@ -788,7 +804,7 @@ html:not([data-item="all"]) body{padding-bottom:74px}
         </div>
         <div class="grid2">
           <div class="mini"><b>진행 건수</b><p>이번 달에 요청한 총 건수와 잔여 건수를 함께 적습니다.</p></div>
-          <div class="mini"><b>현재 지출 광고비</b><p>광고비를 함께 쓰는 경우 참고용으로 적습니다. 댓글 단가와는 별개입니다.</p></div>
+          <div class="mini"><b>현재 지출 광고비</b><p>광고비를 함께 쓰는 경우 참고용으로 적습니다.</p></div>
         </div>
         </div></details>
       </div>
@@ -856,11 +872,11 @@ html:not([data-item="all"]) body{padding-bottom:74px}
       </div>
 
       <div data-for="thread" id="thread">
-        <div class="note b11-ban g-tiers"><b>스레드 등급 3단계</b>
-          <span>1단계 · 일반 단순 배포 20,000원(원고 직접 제공) / 23,000원(원고 포함)</span>
-          <span>2단계 · 팔로워 2,000명 이상 80,000원</span>
-          <span>3단계 · 파워 스레드(팔로워 1만+) 150,000원, 일반 스레드 1건 무료</span>
-          <span>다량 현금 할인 : 30건 10% · 50건 15% · 100건 이상 20% · 도달·조회수는 보장하지 않습니다.</span></div>
+        <div class="note g-tiers"><b>스레드 등급 3단계</b>
+          <span>1단계 · 일반 단순 배포</span>
+          <span>2단계 · 팔로워 2,000명 이상</span>
+          <span>3단계 · 파워 스레드(팔로워 1만+)</span>
+          <span>도달·조회수는 보장하지 않습니다.</span></div>
         <h3 class="g-h3">풀버전 예시</h3>
         <details class="fb-d"><summary>스레드 유형별 글 예시</summary><div class="ex"><div class="ex-b">[질문형]
 다음 주 출장 3박인데 호텔 가운 까끌까끌한 거 진짜 싫음ㅠ
@@ -886,7 +902,7 @@ html:not([data-item="all"]) body{padding-bottom:74px}
 내부 블로그 진행 건수 : 1등급 10건 · 2등급 5건 (총 15건)
 키워드 : 메인 당산 필라테스 / 서브 당산역 필라테스, 직장인 저녁반
 제품·업체 설명 : 당산역 도보 3분. 6:1 소그룹 수업, 평일 밤 10시까지 운영. 첫 방문자 체험 수업 가능.
-원고 작성 : 원고 대필 요청 (+10,000원/건)
+원고 작성 : 원고 대필 요청
 링크 : https://… (지도)
 
 [꼭 넣을 내용]
@@ -907,7 +923,7 @@ html:not([data-item="all"]) body{padding-bottom:74px}
 송출 희망일 : 12월 22일 오전
 노출 키워드 : 제목 ○○ 선크림 / 본문 무기자차, 지성 피부
 기사 컨셉 : 겨울 자외선 차단 수요에 맞춘 신제품 출시
-기사 팩트 : 12월 15일 출시 · 50ml · 무기자차 · 자사몰 판매 · 출시 기념 1+1 (12월 31일까지)
+기사 팩트 : 12월 15일 출시 · 50ml · 무기자차 · 자사몰 판매 · 출시 기념 사은품 증정 (12월 31일까지)
 홈페이지·링크 자료 : https://…
 희망 매체 : 추천 받기
 
@@ -915,8 +931,7 @@ html:not([data-item="all"]) body{padding-bottom:74px}
 제품 사진, 대표 멘트 1~2문장
 
 [확인]
-효과를 단정하거나 근거 없는 최상급 표현은 싣지 않습니다.
-원고 작성을 맡기면 +20,000원/건입니다.</div></div></details>
+효과를 단정하거나 근거 없는 최상급 표현은 싣지 않습니다.</div></div></details>
       </div>
 
       <div data-for="hotdeal" id="hotdeal">
@@ -1033,7 +1048,7 @@ html:not([data-item="all"]) body{padding-bottom:74px}
     <!-- ④ 마무리 -->
     <section class="sec" id="gRef">
       <div class="g-end">
-        <h2>상품을 확인하고 바로 작성합니다</h2>
+        <h2>여기까지 적으셨으면 반은 끝난 겁니다</h2>
         <p class="g-ref"><a class="fb-btn" id="wProd" href="./products.html">상품 보러 가기</a><a class="fb-btn p" href="#write" id="wGo">가이드 작성하러 가기</a></p>
       </div>
     </section>
@@ -1055,7 +1070,7 @@ html:not([data-item="all"]) body{padding-bottom:74px}
         인스타·SNS <a href="mailto:qkrwl6309@strongpeople.co.kr">qkrwl6309@strongpeople.co.kr</a></p>
       </div>
     </div>
-    <p style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line-2);font-size:11px">※ 본 자료는 (주)강한사람들의 업무 협의 과정에서 제공되는 공식 자산입니다. 무단 배포 및 2차 공유 시 법적 책임이 발생할 수 있습니다. 모든 표기 단가는 VAT 별도입니다.</p>
+    <p style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line-2);font-size:11px">※ 본 자료는 (주)강한사람들의 업무 협의 과정에서 제공되는 공식 자산입니다. 무단 배포 및 2차 공유 시 법적 책임이 발생할 수 있습니다.</p>
   </footer>
 </div>
 
@@ -1128,7 +1143,6 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
 (function(){
   var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
   var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
-  var won=function(n){return n.toLocaleString('ko-KR')+'원';};
   var ITEM=document.documentElement.getAttribute('data-item')||'all';
   var CLIENT=new URLSearchParams(location.search).get('client')==='1';
 
@@ -1139,7 +1153,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
       {id:'grade',l:'카페 바이럴 등급',t:'radio',o:['디럭스','프리미엄','로얄'],hint:'디럭스 = 댓글 1 + 대댓글 1 · 프리미엄 = 댓글 2 + 대댓글 2 · 로얄 = 댓글 5 + 대댓글 5'},
       {id:'cnt',l:'유형별 건수',t:'nums',o:[['q','질문형'],['r','후기형'],['i','정보형']],hint:'숫자만 적습니다. 최소 10건부터 진행합니다. 예) 질문형 5 · 후기형 3 · 정보형 2'},
       {id:'kw',l:'강조 키워드·소구점',t:'text',ph:'예) 지성 피부 / 덜 번들거림 / 눈 시림 적음'},
-      {id:'desc',l:'브랜드·상품 설명',t:'area',ph:'예) 무기자차인데 백탁이 옅음. 차별점·이벤트 (가격·할인율은 원고에 넣길 원할 때만)'}],
+      {id:'desc',l:'브랜드·상품 설명',t:'area',ph:'예) 무기자차인데 백탁이 옅음. 차별점·이벤트'}],
      opt:[{id:'minus',l:'고객이 허락한 사소한 단점·아쉬움 1가지 (선택)',t:'text',ph:'예) 가격이 조금 비싼 편, 1인분씩 개별 포장이라 박스가 큼 등 — 실제 후기 톤 반영용',hint:'허락받은 사소한 점 1가지만 적습니다. 효능·안전 관련 내용은 적지 않습니다.'},{id:'url',l:'참고 URL',t:'text',ph:'예) https://… (자사몰·스마트스토어)'},{id:'cafes',l:'희망 카페 (카페명 + URL)',t:'area',ph:'예) 파우더룸 (https://cafe.naver.com/…)  ※ 아래에서 카페 리스트에서 선택한 카페를 불러올 수 있습니다'},{id:'tone',l:'원고 예시·어투',t:'area',ph:'예) 30대 직장인 말투, ~요체'},
       {id:'ptarget',l:'주력 1순위 키워드 / 주 타겟층',t:'text',ph:'예) 등드름 세제 / 학생 자녀를 둔 40대 여성'},
       {id:'otherch',l:'현재 운영 중인 타 채널',t:'text',ph:'예) 인스타그램 @…, 유튜브 @…'},
@@ -1150,17 +1164,17 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
      opt:[{id:'minus',l:'고객이 허락한 사소한 단점·아쉬움 1가지 (선택)',t:'text',ph:'예) 가격이 조금 비싼 편, 1인분씩 개별 포장이라 박스가 큼 등 — 실제 후기 톤 반영용',hint:'허락받은 사소한 점 1가지만 적습니다. 효능·안전 관련 내용은 적지 않습니다.'},{id:'cafes',l:'희망 카페 (카페명 + URL)',t:'area',ph:'예) 파우더룸 (https://cafe.naver.com/…)  ※ 아래에서 카페 리스트에서 선택한 카페를 불러올 수 있습니다'},{id:'goal',l:'목적 (여러 개 선택)',t:'check',o:['인지도·브랜딩','구매 전환·유입','신뢰·후기 확보','이벤트·프로모션'],hint:'해당하는 것을 모두 누릅니다.'},{id:'concept',l:'소구점·컨셉',t:'text',ph:'예) 효과보다 고르는 기준을 앞세움'},{id:'tone',l:'어투 설정',t:'text',ph:'예) ~요체, 부드러운 공감형'},{id:'caution',l:'참고·주의사항 (쓰면 안 되는 표현)',t:'area',ph:'예) 의학적 효능 표현·"100%" 금지'}]},
     thread:{label:'스레드',req:[
       {id:'name',l:'브랜드·제품명',t:'text',ph:'예) ○○ 리커버리 잠옷'},
-      {id:'tier',l:'스레드 등급',t:'radio',o:['1단계 · 일반 단순 배포','2단계 · 팔로워 2,000명 이상 (80,000원/건)','3단계 · 파워 스레드 팔로워 1만+ (150,000원/건 · 일반 1건 무료)'],hint:'고르지 않으면 1단계로 진행합니다. 위 원고 방식 단가(20,000/23,000원)는 1단계 기준이고, 2·3단계는 계정 등급 단가가 적용됩니다.'},
+      {id:'tier',l:'스레드 등급',t:'radio',req:1,o:['1단계 · 일반 단순 배포','2단계 · 팔로워 2,000명 이상','3단계 · 파워 스레드 팔로워 1만+']},
       {id:'cnt',l:'유형별 건수',t:'nums',o:[['q','질문형'],['r','후기형'],['i','정보형']],hint:'후기형은 실제 사용 내용이 있을 때 진행합니다. 예) 질문형 2 · 후기형 2 · 정보형 1'},
-      {id:'writer',l:'원고 방식',t:'radio',o:['원고 직접 제공 (20,000원/건)','원고 작성 포함 (23,000원/건)'],hint:'1단계(일반 단순 배포) 기준 단가입니다. 직접 제공은 발행 3일 전까지 원고를 보냅니다. 2·3단계는 위 “스레드 등급”에서 고릅니다.'},
+      {id:'writer',l:'원고 방식',t:'radio',o:['원고 직접 제공','원고 작성 포함'],hint:'직접 제공은 발행 3일 전까지 원고를 보냅니다.'},
       {id:'kw',l:'강조 키워드·소구점',t:'text',ph:'예) 편한 착용감 / 출장용 / 가벼운 부피'},{id:'desc',l:'브랜드·상품 설명',t:'area',ph:'예) 접으면 파우치에 들어가는 상하의 세트'}],
      opt:[{id:'minus',l:'고객이 허락한 사소한 단점·아쉬움 1가지 (선택)',t:'text',ph:'예) 가격이 조금 비싼 편, 1인분씩 개별 포장이라 박스가 큼 등 — 실제 후기 톤 반영용',hint:'허락받은 사소한 점 1가지만 적습니다. 효능·안전 관련 내용은 적지 않습니다.'},{id:'goal',l:'목적 (여러 개 선택)',t:'check',o:['인지도·브랜딩','구매 전환·유입','신뢰·후기 확보','이벤트·프로모션'],hint:'해당하는 것을 모두 누릅니다.'},{id:'url',l:'참고 URL',t:'text',ph:'예) https://… (제품 페이지)'},{id:'tone',l:'원고 예시·어투',t:'area',ph:'예) 친구에게 말하듯 짧게, ~음체'}]},
     blog:{label:'블로그 배포',req:[
       {id:'name',l:'브랜드·제품명',t:'text',ph:'예) ○○ 필라테스 당산점'},
-      {id:'grade',l:'내부 블로그 진행 건수',t:'nums',o:[['g1','1등급 (포스팅 개수 30~50개) · 15,000원','1등급(30~50)'],['g2','2등급 (포스팅 개수 50~80개) · 25,000원','2등급(50~80)'],['g3','3등급 (포스팅 개수 80~100개) · 35,000원','3등급(80~100)'],['g4','최블 · 60,000원','최블']],hint:'등급별 건수를 숫자로 적습니다. 최블은 최상위 블로그입니다. 예) 1등급 10 · 2등급 5'},
+      {id:'grade',l:'내부 블로그 진행 건수',t:'nums',o:[['g1','1등급 (포스팅 개수 30~50개)','1등급(30~50)'],['g2','2등급 (포스팅 개수 50~80개)','2등급(50~80)'],['g3','3등급 (포스팅 개수 80~100개)','3등급(80~100)'],['g4','최블','최블']],hint:'등급별 건수를 숫자로 적습니다. 최블은 최상위 블로그입니다. 예) 1등급 10 · 2등급 5'},
       {id:'kw',l:'키워드',t:'text',ph:'메인 1개 + 서브·지역명. 예) 당산 필라테스 / 직장인 저녁반'},
       {id:'desc',l:'제품·업체 설명',t:'area',ph:'예) 당산역 도보 3분, 6:1 소그룹, 첫 체험 가능'},
-      {id:'writer',l:'원고 작성',t:'radio',o:['원고 전달 (직접 작성)','원고 대필 요청 (+10,000원/건)'],hint:'기본은 공정위(대가) 안내 문구를 넣습니다.'}],
+      {id:'writer',l:'원고 작성',t:'radio',o:['원고 전달 (직접 작성)','원고 대필 요청'],hint:'기본은 공정위(대가) 안내 문구를 넣습니다.'}],
      opt:[{id:'minus',l:'고객이 허락한 사소한 단점·아쉬움 1가지 (선택)',t:'text',ph:'예) 가격이 조금 비싼 편, 1인분씩 개별 포장이라 박스가 큼 등 — 실제 후기 톤 반영용',hint:'허락받은 사소한 점 1가지만 적습니다. 효능·안전 관련 내용은 적지 않습니다.'},{id:'url',l:'링크 (제품·지도)',t:'text',ph:'예) https://… (지도 링크)'},{id:'must',l:'꼭 넣을 내용',t:'area',ph:'예) 위치, 수업 시간대, 예약 방법'},{id:'not',l:'꼭 뺄 내용',t:'area',ph:'예) 체중 감량 효과를 단정하는 표현'}]},
     press:{label:'언론 PR',req:[
       {id:'name',l:'의뢰 업체명 (정식 상호)',t:'text',ph:'예) (주)○○'},{id:'date',l:'송출 희망일',t:'text',ph:'예) 12월 22일 오전'},
@@ -1179,18 +1193,18 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   var REVIEW={id:'review',l:'실제 소비자 후기 붙여넣기 (선택)',t:'area',hint:'판매 페이지 주소가 막혀 있을 때 후기를 그대로 붙입니다. 작성자 이름·연락처는 지웁니다.'};
   /* 추가금: 건수를 적으면 합계를 함께 출력한다 */
   var FEE={
-    cafe:[['vip','VIP 카페',18000],['vvip','VVIP 카페',50000],['night','주말·야간 발행',10000]],
-    'cafe-sns':[['vip','VIP 카페',18000],['vvip','VVIP 카페',50000],['night','주말·야간 발행',10000]],thread:[['night','주말·야간 발행',10000]],blog:[['night','주말·야간 발행',10000]],
-    hotdeal:[['night','주말·야간 발행',10000]],danggeun:[['night','주말·야간 발행',10000]],press:[['script','원고 작성 요청',20000]]
+    cafe:[['vip','VIP 카페'],['vvip','VVIP 카페'],['night','주말·야간 발행']],
+    'cafe-sns':[['vip','VIP 카페'],['vvip','VVIP 카페'],['night','주말·야간 발행']],thread:[['night','주말·야간 발행']],blog:[['night','주말·야간 발행']],
+    hotdeal:[['night','주말·야간 발행']],danggeun:[['night','주말·야간 발행']],press:[['script','원고 작성 요청']]
   };
   var RISK='고위험 업종 (병의원·코인·주식·금융·보험·법률·창업·부업)';
   var CLINIC='병의원입니다';
   /* 추가금 토글 설명 (links: 실제 진행 카페 리스트) */
   var FEEHELP={
-    vip:{t:'가입·등업에 리소스가 많이 들고 활동 정지율이 높아 별도 단가로 안내하는 등급입니다. 카페 리스트의 VIP 탭에서 실제 진행 카페를 확인합니다.',a:[['VIP 카페 리스트 보기','cafe.html?tab=vip']]},
-    vvip:{t:'가입·등업에 리소스가 더 많이 들고 활동 정지율이 높아 별도 단가로 안내하는 등급입니다. 진행 전 가능 여부를 확인하며, VVIP 탭에서 실제 진행 카페를 볼 수 있습니다.',a:[['VVIP 카페 리스트 보기','cafe.html?tab=vvip']]},
-    night:{t:'토·일 또는 18:00 이후에 올리는 발행입니다. 평일 낮 발행은 추가금이 없습니다.'},
-    script:{t:'기사 원고까지 맡길 때 붙습니다. 원고를 직접 주시면 단가표 금액 그대로입니다.'}
+    vip:{t:'가입·등업에 리소스가 많이 들고 활동 정지율이 높아 따로 안내하는 등급입니다. 카페 리스트의 VIP 탭에서 실제 진행 카페를 확인합니다.',a:[['VIP 카페 리스트 보기','cafe.html?tab=vip']]},
+    vvip:{t:'가입·등업에 리소스가 더 많이 들고 활동 정지율이 높아 따로 안내하는 등급입니다. 진행 전 가능 여부를 확인하며, VVIP 탭에서 실제 진행 카페를 볼 수 있습니다.',a:[['VVIP 카페 리스트 보기','cafe.html?tab=vvip']]},
+    night:{t:'토·일 또는 18:00 이후에 올리는 발행입니다.'},
+    script:{t:'기사 원고까지 맡길 때 적습니다. 원고를 직접 주시면 비워 둡니다.'}
   };
 
   var EX={
@@ -1203,7 +1217,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     danggeun:'브랜드·제품(서비스)명 : ○○ 에어컨 청소\n희망 동네 (시·구·동) : 영등포구 당산동, 양평동\n유형별 건수 : 질문형 3건 · 후기형 2건\n강조 키워드·소구점 : 벽걸이 1대 45,000원, 주말 방문 가능\n브랜드·상품 설명 : 분해 세척 사진 안내, 당일 예약 가능'
   };
   /* 상품별 레퍼런스 탭 */
-  var REFTAB={cafe:'cafe','cafe-sns':'cafe',thread:'thread',blog:'blog',press:'press',hotdeal:'hotdeal',danggeun:'danggeun'};
+  var REFTAB={cafe:'cafe','cafe-sns':'insta',thread:'thread',blog:'blog',press:'press',hotdeal:'hotdeal',danggeun:'danggeun'};
 
   /* 선택 화면: 상품 영역·하단 바를 DOM 에서 뺀다 */
   if(!F[ITEM]){
@@ -1233,6 +1247,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   function total(f){return f.o.reduce(function(a,o){return a+num(f.id+'_'+o[0]);},0);}
   /* 비율 프리셋: [이름, 가중치(질문, 후기, 정보)] */
   function presets(f){
+    if(type==='thread')return [['질문·후기 반반',[1,1,0]],['질문형만',[1,0,0]],['후기형만',[0,1,0]]];
     return f.o.length>2
       ?[['질문 5 : 후기 3 : 정보 2',[5,3,2]],['질문 위주 7 : 2 : 1',[7,2,1]],['질문·정보 반반',[1,0,1]],['질문형만',[1,0,0]]]
       :[['질문 6 : 후기 4',[6,4]],['질문·후기 반반',[1,1]],['질문형만',[1,0]]];
@@ -1259,8 +1274,8 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
       h+='<span class="l">'+esc(f.l)+'</span><div class="fb-chips">'+f.o.map(function(o){
         return '<label class="fb-chip"><input type="checkbox" data-multi="'+f.id+'" value="'+esc(o)+'"'+(picked.indexOf(o)>-1?' checked':'')+'><span>'+esc(o)+'</span></label>';}).join('')+'</div>';
     }else if(f.t==='radio'){
-      h+='<span class="l">'+esc(f.l)+'</span><div class="fb-chips">'+f.o.map(function(o){
-        return '<label class="fb-chip"><input type="radio" name="'+fid+'" data-k="'+f.id+'" value="'+esc(o)+'"'+(val(f.id)===o?' checked':'')+'><span>'+esc(o)+'</span></label>';}).join('')+'</div>';
+      h+='<span class="l">'+esc(f.l)+(f.req?' <i class="w-must">필수</i>':'')+'</span><div class="fb-chips'+(f.req?' w-col':'')+'">'+f.o.map(function(o){
+        return '<label class="fb-chip"><input type="radio"'+(f.req?' required':'')+' name="'+fid+'" data-k="'+f.id+'" value="'+esc(o)+'"'+(val(f.id)===o?' checked':'')+'><span>'+esc(o)+'</span></label>';}).join('')+'</div>';
     }else if(f.t==='nums'){
       h+='<span class="l">'+esc(f.l)+'</span>';
       if(f.id==='cnt')h+='<div class="w-pre" role="group" aria-label="비율 한 번에 채우기">'+presets(f).map(function(p){
@@ -1280,7 +1295,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   function feeRow(x){
     var k='fee_'+x[0],hp=FEEHELP[x[0]]||{t:''},pid='feep_'+x[0];
     var links=(hp.a||[]).map(function(a){return '<a href="'+cl(a[1])+'" target="_blank" rel="noopener">'+esc(a[0])+' ↗</a>';}).join('');
-    return '<div class="fee-row"><div class="fee-top"><label><span>'+esc(x[1])+' +'+won(x[2])+'/건</span><input type="number" min="0" inputmode="numeric" data-k="'+k+'" value="'+esc(val(k))+'" placeholder="0건" aria-label="'+esc(x[1])+' 건수"></label>'
+    return '<div class="fee-row"><div class="fee-top"><label><span>'+esc(x[1])+'</span><input type="number" min="0" inputmode="numeric" data-k="'+k+'" value="'+esc(val(k))+'" placeholder="0건" aria-label="'+esc(x[1])+' 건수"></label>'
       +'<button type="button" class="fee-tg" data-tg="'+pid+'" aria-expanded="false" aria-controls="'+pid+'">설명 보기</button></div>'
       +'<div class="fee-p" id="'+pid+'" hidden>'+esc(hp.t)+(links?'<br>'+links:'')+'</div></div>';
   }
@@ -1293,13 +1308,13 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     var open=(had&&had.open)||d.opt.concat([REVIEW]).some(filled)||(FEE[type]||[]).some(function(x){return num('fee_'+x[0]);})||!!(CFG&&(readList()||[]).length);
     var h='';
     if(type==='cafe'){
-      h+='<div class="chk-grp"><label class="fb-chip"><input type="checkbox" data-k="risk"'+(val('risk')?' checked':'')+'><span>'+esc(RISK)+'</span></label><small>고위험 업종 단가: 디럭스 35,000 · 프리미엄 40,000원/건 (로얄은 상담)</small>'
+      h+='<div class="chk-grp"><label class="fb-chip"><input type="checkbox" data-k="risk"'+(val('risk')?' checked':'')+'><span>'+esc(RISK)+'</span></label>'
         +'<label class="fb-chip"><input type="checkbox" data-k="clinic"'+(val('clinic')?' checked':'')+'><span>'+esc(CLINIC)+'</span></label><small>병의원은 후기형을 진행하지 않습니다. 체크하면 후기형 칸이 잠깁니다.</small></div>';
     }
     h+='<details class="fb-d w-more"'+(open?' open':'')+'><summary>+ 추가 옵션 적기 (선택)</summary><div class="w-more-in">'
       +d.opt.map(function(f){return field(f)+(type==='cafe'&&f.id==='cafes'?OFF:'');}).join('')+field(REVIEW);
     if(fee.length){
-      h+='<p class="w-h">추가금 항목 <i>VAT 별도</i></p><div class="fee-list">'+fee.map(feeRow).join('')+'</div>';
+      h+='<p class="w-h">추가 옵션</p><div class="fee-list">'+fee.map(feeRow).join('')+'</div>';
     }
     h+='</div></details>';
     $('#wOpt').innerHTML=h;
@@ -1346,15 +1361,11 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     d.req.forEach(function(f){L=L.concat(lines(f));});
     var opt=d.opt.concat([REVIEW]).filter(function(f){return String(val(f.id)).trim();});
     if(opt.length){L.push('','■ 선택');opt.forEach(function(f){L=L.concat(lines(f));});}
-    var add=[],sum=0;
+    var add=[];
     if(type==='cafe'&&val('clinic'))add.push('병의원: 해당 (후기형 제외)');
-    if(type==='cafe'&&val('risk'))add.push('고위험 업종: 해당 (고위험 단가 적용)');
-    (FEE[type]||[]).forEach(function(x){var n=num('fee_'+x[0]);if(n){sum+=n*x[2];add.push(x[1]+': '+n+'건 × '+won(x[2])+' = '+won(n*x[2]));}});
-    if(type==='blog'&&/대필/.test(val('writer'))){
-      var c=num('grade_g1')+num('grade_g2')+num('grade_g3')+num('grade_g4');
-      if(c){sum+=c*10000;add.push('원고 대필: '+c+'건 × 10,000원 = '+won(c*10000));}
-    }
-    if(add.length){L.push('','■ 추가금 (VAT 별도)');L=L.concat(add);if(sum)L.push('추가금 합계: '+won(sum));}
+    if(type==='cafe'&&val('risk'))add.push('고위험 업종: 해당');
+    (FEE[type]||[]).forEach(function(x){var n=num('fee_'+x[0]);if(n)add.push(x[1]+': '+n+'건');});
+    if(add.length){L.push('','■ 추가금 (VAT 별도)');L=L.concat(add);}
     L.push('','■ 첨부: 자료·소개서는 이 글과 함께 단톡방에 파일로 올립니다.');
     return L.join('\n');
   }
@@ -1414,7 +1425,12 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     if(done)return ok();
     if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(ok,fail);else fail();
   }
-  $$('#gCopy,#gCopy2').forEach(function(b){b.addEventListener('click',function(){update();copy($('#wOut').value);});});
+  $$('#gCopy,#gCopy2').forEach(function(b){b.addEventListener('click',function(){
+    update();
+    var miss=F[type].req.filter(function(f){return f.req&&!filled(f);})[0];
+    if(miss){var w=$('.w-f[data-f="'+miss.id+'"]',form);if(w)w.scrollIntoView({block:'center'});toast(miss.l+'을 먼저 고르십시오.');return;}
+    copy($('#wOut').value);
+  });});
   /* 미리보기: PC 는 오른쪽 고정 열, 좁은 화면은 작성 칸 아래 접이식 */
   var mq=window.matchMedia('(min-width:1024px)'),prev=$('#gPrev'),home=prev.parentNode;
   function place(){
@@ -1442,7 +1458,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     cafe:{key:'sp_guide_cafes_v1',fid:'cafes',page:'cafe.html',from:'cafe',sep:'\n',noun:'카페',
       line:function(x){return x.u?x.n+' ('+x.u+')':x.n;},id:function(x){return x.u||x.n;},label:function(x){return x.n;}},
     hotdeal:{key:'sp_guide_hotdeal_v1',fid:'media',page:'index.html',from:'hotdeal',sep:' / ',noun:'채널',
-      line:function(x){var m=[x.t,x.b,x.p?won(Number(x.p)):''].filter(Boolean).join(' · ');return m?x.n+' ('+m+')':x.n;},
+      line:function(x){var m=[x.t,x.b].filter(Boolean).join(' · ');return m?x.n+' ('+m+')':x.n;},
       id:function(x){return x.k||x.n;},label:function(x){return x.n+(x.b?' · '+x.b:'');}},
     press:{key:'sp_guide_press_v1',fid:'media',page:'./press.html',from:'press',sep:' / ',noun:'매체',
       line:function(x){return x.n;},id:function(x){return x.k||x.n;},label:function(x){return x.n;}}
@@ -1523,6 +1539,28 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   var gl=$('.g-load');if(gl)gl.addEventListener('click',function(){syncFromList(false);});
 
   render();
+  cases();
+  /* 실제 진행 사례: 데이터에 있는 건과 값만 싣는다. 불러오지 못하면 칸을 숨겨 둔다 */
+  function cases(){
+    var press=type==='press',key={cafe:'cafe','cafe-sns':'insta',thread:'thread',blog:'blog',hotdeal:'hotdeal',danggeun:'danggeun'}[type];
+    fetch(press?'./press_articles.json':'./references_data.json').then(function(r){return r.ok?r.json():null;}).then(function(d){
+      if(!d)return;
+      var seen=function(x){var m=String(x.m||'').match(/[\d,]+/);return x.v||(m?+m[0].replace(/,/g,''):0);},list=[];
+      if(press)list=(d.rows||[]).slice().sort(function(a,b){return String(b.d).localeCompare(String(a.d));});
+      else{
+        var groups=(d[key]||[]).map(function(g){return (g.rows||[]).filter(function(x){return x.n&&x.u&&!/병의원/.test((x.cat||'')+(x.k||''));});}).filter(function(g){return g.length;});
+        if(!groups.length)groups=(d[key]||[]).map(function(g){return g.rows||[];});
+        if(key==='cafe'||key==='insta')for(var i=0;i<3&&list.length<3;i++)groups.forEach(function(g){if(list.length<3&&g[i])list.push(g[i]);});
+        else list=[].concat.apply([],groups).sort(function(a,b){return seen(b)-seen(a);});
+      }
+      list=list.slice(0,3);if(!list.length)return;
+      $('#gCases .g-cases').innerHTML=list.map(function(x){
+        var badge=press?x.c:(x.t||x.k||''),meta=(press?[x.p,x.d]:[x.cname||(key==='insta'?x.k:''),x.m]).filter(Boolean).join(' · ');
+        return '<a class="spcard g-case" href="'+esc(x.u)+'" target="_blank" rel="noopener">'+(badge?'<i>'+esc(badge)+'</i>':'')+'<b>'+esc(x.n)+'</b><span class="spfoot">'+esc(meta)+' ↗</span></a>';
+      }).join('');
+      $('#gCases').hidden=false;
+    }).catch(function(){});
+  }
   if(CFG){
     var sp=new URLSearchParams(location.search);
     if(sp.get('from')===CFG.from){
@@ -1544,7 +1582,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
 })();
 
 </script>
-<script src="./assets/cta.js?v=22" defer></script>
+<script src="./assets/cta.js?v=23" defer></script>
 <script src="./assets/precision.js?v=17" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 

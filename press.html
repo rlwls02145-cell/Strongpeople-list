@@ -488,9 +488,7 @@
   .script-hint { font-size: 11px; color: var(--ink-3); }
   @media (max-width: 719px) { .script-hint { display: none; } }
 
-  .b11-line { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; background: var(--accent, #1E6C78); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: -.02em; line-height: 1.4; word-break: keep-all; }
   .b11-chip { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--accent, #1E6C78); color: #fff; font-size: 12px; font-weight: 800; }
-  .b11-line b { flex: none; padding: 3px 9px; border-radius: 6px; background: #fff; color: var(--accent, #1E6C78); font-family: var(--mono, monospace); font-size: 13px; font-weight: 800; }
 
 .btn-guide{border:0;border-radius:10px;background:#1E6C78;color:#fff;font:inherit;font-weight:800;font-size:13px;padding:0 12px;min-height:40px;cursor:pointer;white-space:normal;line-height:1.3}
 .side-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -531,8 +529,8 @@
 <style>.smp{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;text-decoration:underline;white-space:nowrap;color:inherit;opacity:.75;padding:4px 0}</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="./assets/unify.css?v=8">
-<link rel="stylesheet" href="./assets/nav.css?v=5">
-<script src="./assets/guidepick.js?v=2"></script>
+<link rel="stylesheet" href="./assets/nav.css?v=6">
+<script src="./assets/guidepick.js?v=3"></script>
 <script src="./assets/unify.js?v=3" defer></script>
 <style>
 /* 2026-12-17 컨트롤 줄맞춤·펼침 폭 통일 */
@@ -590,10 +588,6 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
 </style>
 <link rel="stylesheet" href="./assets/space.css?v=3">
 <style id="r11">
-html body .b11-line{background:#0F3D45;color:#fff;font-size:17px;font-weight:800;padding:14px 16px}
-html body .b11-line b{background:#8FCBD2;color:#062B25;font-size:16px;padding:5px 12px}
-html body .b11-line span{color:#fff}
-@media (max-width:700px){html body .b11-line{font-size:14.5px}}
 @media (max-width:1599px){html body .main-layout.has-cart .table-split.cols-2{grid-template-columns:minmax(0,1fr)!important}}
 /* 견적함이 열린 2단 표: 단가·선택 열이 잘리지 않게 여백을 줄이고 매체명은 줄바꿈 */
 html body .main-layout.has-cart .table-split.cols-2 table{width:100%!important;min-width:0!important;table-layout:auto!important}
@@ -602,8 +596,48 @@ html body .main-layout.has-cart .table-split.cols-2 :is(.th-cat,.th-name,.th-pri
 html body .main-layout.has-cart .table-split.cols-2 .td-name{white-space:normal!important;word-break:keep-all;overflow-wrap:anywhere}
 html body .main-layout.has-cart .table-split.cols-2 :is(.th-spacer,.th-spacer~td,td:last-child){width:0!important;padding:0!important}
 </style>
+<link rel="stylesheet" href="./assets/wide.css?v=3">
+<style id="ch15">
+/* 15차: 채널 리스트 4종(카페·핫딜·인스타·언론) 필터·버튼·표 공통 모양 */
+html body.sp-wide :is(.sortsel,.sort-sel,.mdrop,.sbox input,.search-row input,input[type=search],.tools .csvbtn,#csvBtn,.view-toggle,.script-chip,.bar1 select,.bar1 input[type=text],.bar1 button:not(.qh):not(.clear-btn),.bar1 label.chip){box-sizing:border-box;min-height:44px!important;border:1px solid rgba(0,0,0,.14)!important;border-radius:8px!important;background-color:#fff;font-size:13.5px}
+html body.sp-wide :is(.csvbtn,#csvBtn,.view-toggle,.script-chip,.bar1 button:not(.qh):not(.clear-btn)){font-weight:800;color:#12233D;cursor:pointer}
+html body.sp-wide :is(.csvbtn,#csvBtn,.view-toggle,.bar1 button:not(.qh):not(.clear-btn)):hover{border-color:#12233D!important}
+html body.sp-wide .script-chip[aria-pressed="true"]{background:#12233D;color:#fff}
+html body.sp-wide :is(.pc-table,.table-split table) thead th{background:#F2EFE9!important;color:#2B3650!important;font-size:12px!important;font-weight:800!important}
+html body.sp-wide :is(.pc-table,.table-split table) tbody tr:hover td{background:#F4F9FA}
+html body.sp-wide :is(.pc-table,.table-split table) td{font-size:13px}
+html body.sp-wide .spbenefit .qh{flex:none}
+html body.sp-wide .spbenefit .qh-pop{flex:1 1 100%;order:9}
+html body.sp-wide .spbenefit:has(.qh){flex-wrap:wrap;position:relative}
+@media (max-width:640px){html body.sp-wide .spbenefit>p{flex:1 1 180px}}
+</style>
+<style id="ch15-press">
+html body.sp-wide .pgrade{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:-6px 0 12px;font-size:13px;font-weight:700;color:#12233D;font-variant-numeric:tabular-nums}
+html body.sp-wide .pgrade span{padding:5px 12px;border:1px solid rgba(0,0,0,.1);border-radius:8px;background:#fff;white-space:nowrap}
+html body.sp-wide .controls{padding:10px 12px!important;align-items:center}
+html body.sp-wide .extras-row{flex-direction:column;align-items:stretch}
+html body.sp-wide .extras-row>*{flex:none!important;width:100%;align-self:stretch!important}
+html body.sp-wide #presetBar[open] .preset-list{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:12px}
+html body.sp-wide #presetBar .preset-btn{width:100%;height:100%;margin:0;padding:16px 18px;align-items:flex-start;text-align:left;gap:6px;font:inherit;color:#12233D;background:#FBFAF7;cursor:pointer}
+html body.sp-wide #presetBar .preset-btn b{font-size:14.5px}
+html body.sp-wide #presetBar .preset-btn span{font-size:12px;line-height:1.55;color:#5B6576}
+html body.sp-wide #presetBar .preset-btn em{font-style:normal;font-size:14px;font-weight:900;color:#155059}
+html body.sp-wide .cmp-table{table-layout:fixed;width:100%}
+html body.sp-wide .cmp-table :is(th,td):first-child{width:200px}
+html body.sp-wide .cmp-table td{vertical-align:middle}
+html body.sp-wide .cmp-table td+td{display:grid;grid-template-columns:repeat(auto-fill,184px);grid-auto-rows:34px;gap:6px}
+html body.sp-wide .cmp-table .cmp-pill{display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;width:184px;height:34px;margin:0;padding:0 8px;font-size:11.5px;white-space:nowrap;overflow:hidden}
+@media (max-width:700px){
+  html body.sp-wide #presetBar[open] .preset-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body.sp-wide #presetBar .preset-btn{padding:12px}
+  html body.sp-wide .cmp-table :is(th,td):first-child{width:96px}
+  html body.sp-wide .cmp-table .cmp-name{white-space:normal}
+  html body.sp-wide .cmp-table td+td{grid-template-columns:minmax(0,1fr)}
+  html body.sp-wide .cmp-table .cmp-pill{width:100%}
+}
+</style>
 </head>
-<body>
+<body class="sp-wide">
 
 <header class="spbar">
   <div class="spbar-in">
@@ -627,13 +661,13 @@ html body .main-layout.has-cart .table-split.cols-2 :is(.th-spacer,.th-spacer~td
       <h1>언론사 매체 단가표</h1>
     </div>
     <div class="hero-links">
-      <a class="tally newslink" href="./references.html?tab=press&client=1" target="_blank" rel="noopener">최신 언론 기사 보기 ↗</a>
       <a class="tally" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener" title="신청 후 24시간 내 맞춤 원고·기획 샘플 1건 무료 · 계약 의무 없음">무료 샘플 받기</a>
       <button class="client-link internal" id="clientLink" type="button">고객용 링크</button>
     </div>
   </div>
 
-  <div class="b11-line"><b>1:1</b><span>언론 PR 1건당 블로그 단순 배포 1건 무료.</span></div>
+  <div class="spbenefit" id="spBenefit"><i class="sp11">1+1</i><p>언론 PR 1건당 블로그 단순 배포 1건 무료.</p><a class="spbenefit-btn" href="./references.html?tab=press&client=1">진행 사례 전체 보기 ↗</a></div>
+  <p class="pgrade"><b>등급</b> <span>실속 74,000원~</span> <span>표준 80,000~115,000원</span> <span>프리미엄 120,000원~(최대 500,000원)</span></p>
 
   <div class="notice-box" id="noticeBox">
     <button class="notice-btn" id="noticeToggle" type="button">
@@ -672,7 +706,7 @@ html body .main-layout.has-cart .table-split.cols-2 :is(.th-spacer,.th-spacer~td
   <div class="extras-row">
   <details class="preset-bar" id="presetBar">
     <summary>⚡ 추천 조합 <span class="xs-hint">업종별 6종</span></summary>
-    <div class="preset-list" id="presetList"></div>
+    <div class="preset-list spgrid" id="presetList"></div>
   </details>
 
   <div class="compare-box" id="compareBox">
@@ -713,8 +747,8 @@ html body .main-layout.has-cart .table-split.cols-2 :is(.th-spacer,.th-spacer~td
       <div class="side-btns">
         <button class="btn-reset" id="sideReset" type="button">비우기</button>
         <button class="btn-copy" id="sideQuoteBtn" type="button">견적서</button>
-        <button class="btn-guide" id="sideGuide" type="button">담은 채널로 바로 작성 가이드 쓰기</button>
-        <a class="btn-kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 문의</a>
+        <button class="btn-guide spdock-go" id="sideGuide" type="button">가이드 쓰기</button>
+        <button class="btn-copy spdock-copy" id="sideSum" type="button">카톡용 요약 복사</button>
       </div>
     </aside>
   </div>
@@ -775,8 +809,8 @@ html body .main-layout.has-cart .table-split.cols-2 :is(.th-spacer,.th-spacer~td
     <div class="cart-btns">
       <button class="btn-reset" id="cartReset" type="button">비우기</button>
       <button class="btn-copy" id="cartCopy" type="button">견적서 보기</button>
-      <button class="btn-guide" id="cartGuide" type="button">담은 채널로 바로 작성 가이드 쓰기</button>
-      <a class="btn-kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 문의</a>
+      <button class="btn-guide spdock-go" id="cartGuide" type="button">가이드 쓰기</button>
+      <button class="btn-copy spdock-copy" id="cartSum" type="button">카톡용 요약 복사</button>
     </div>
   </div>
 </div>
@@ -1088,8 +1122,8 @@ function renderPresets() {
     const total = p.items.reduce((acc, [c, m]) => acc + (pickRow(c, m) ? 1 : 0), 0);
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'preset-btn';
-    btn.textContent = `${p.label} (${total}매체 · ${Math.round(sum / 10000)}만)`;
+    btn.className = 'preset-btn spcard';
+    btn.innerHTML = `<b>${p.label}</b><span>${p.items.filter(([c, m]) => pickRow(c, m)).map(([, m]) => m).join(' · ')}</span><em class="spfoot">${total}매체 · ${Math.round(sum / 10000)}만</em>`;
     btn.onclick = () => applyPreset(p);
     bar.appendChild(btn);
   });
@@ -1537,6 +1571,11 @@ function bind() {
     document.getElementById('compareArrow').textContent = open ? '▴' : '▾';
   };
   document.getElementById('cartReset').onclick = () => clearAllPicks();
+  ['cartSum','sideSum'].forEach(function (id) { document.getElementById(id).onclick = function () {
+    var items = SQ.all();
+    if (!items.length) { sqToast('견적함에 담은 채널이 없습니다'); return; }
+    sqCopy(quoteText(items, ''), '견적 문구를 복사했습니다. 카톡 대화창에 붙여넣어 주십시오.');
+  }; });
   document.getElementById('sideReset').onclick = () => clearAllPicks();
   (function(){var go=function(){if(!window.SPQG||!SPQG.go('press'))alert('견적함에 담은 채널이 없습니다. 채널을 먼저 담아 주십시오.');};['cartGuide','sideGuide'].forEach(function(i){var b=document.getElementById(i);if(b)b.addEventListener('click',go);});})();
 document.getElementById('cartCopy').onclick = openQuoteModal;
@@ -1629,7 +1668,7 @@ document.getElementById('csvBtn').addEventListener('click', function () {
   }).catch(function () { alert('단가표를 불러오지 못했습니다. 새로고침 후 다시 눌러 주십시오.'); });
 });
 </script>
-<script src="./assets/cta.js?v=22" defer></script>
+<script src="./assets/cta.js?v=23" defer></script>
 <script src="./assets/precision.js?v=17" defer></script>
 </body>
 </html>

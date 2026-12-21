@@ -77,12 +77,6 @@
   .ncell{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;row-gap:2px}
   .rb{display:inline-block;flex:none;white-space:nowrap;font-size:10.5px;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--rec-ink);background:var(--rec-chip);border-radius:999px;padding:3px 7px}
 
-  .b11hero{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:14px 0 6px;padding:20px clamp(16px,3vw,28px);border-radius:16px;background:var(--accent,#1E6C78);color:#fff}
-  .b11hero .b11-tag{flex:none;padding:8px 16px;border-radius:10px;background:#8FCBD2;color:#0B0B0B;font-family:var(--mono);font-size:clamp(22px,3vw,30px);font-weight:900;line-height:1}
-  .b11hero .b11-tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 260px}
-  .b11hero strong{font-size:clamp(20px,2.6vw,28px);font-weight:900;letter-spacing:-.03em;line-height:1.25}
-  .b11hero .b11-tx span{font-size:clamp(14px,1.5vw,17px);font-weight:700;opacity:.95}
-  .b11hero .b11-sub{font-style:normal;font-size:12.5px;opacity:.8}
   .qfree{display:block;margin-top:2px;font-size:12.5px;font-weight:800;color:var(--accent-ink,#1E6C78)}.qfree[hidden]{display:none}
   .qguide{border:0;border-radius:10px;background:#1E6C78;color:#fff;font:inherit;font-weight:800;font-size:12.5px;padding:0 12px;min-height:40px;cursor:pointer;line-height:1.25}
   .pop-badge{display:inline-block;flex:none;white-space:nowrap;font-size:10.5px;font-weight:700;line-height:1;color:var(--accent-ink,var(--accent));background:var(--card,var(--surface,#fff));border:1px solid var(--accent);border-radius:999px;padding:2px 6px}
@@ -227,26 +221,6 @@
   .chip[disabled]{opacity:.35;pointer-events:none}
 
   /* ── reference banner ─────────────────────────── */
-  .refbanner{
-    display:flex;align-items:center;gap:14px;margin:16px 0 14px;
-    background:linear-gradient(100deg,#0E2A4A 0%,#15365C 58%,#1B4470 100%);
-    color:#fff;border-radius:16px;padding:16px 20px;
-    box-shadow:0 16px 34px -26px rgba(7,23,42,.9);
-    transition:transform .18s,box-shadow .18s;
-  }
-  .refbanner:hover{transform:translateY(-1px);box-shadow:0 20px 40px -24px rgba(7,23,42,.95)}
-  .rb-tag{
-    flex:none;font-family:var(--serif);font-size:9.5px;letter-spacing:.18em;
-    color:#9DBCFF;border:1px solid rgba(157,188,255,.34);border-radius:999px;padding:4px 9px;
-  }
-  .rb-main{min-width:0;flex:1}
-  .rb-main b{display:block;font-size:15px;font-weight:750;letter-spacing:-.015em;line-height:1.35;word-break:keep-all}
-  .rb-main b i{font-style:normal;color:#9DBCFF;margin-left:2px}
-  .rb-main span{display:block;margin-top:3px;font-size:12px;color:rgba(243,246,251,.66);line-height:1.5;word-break:keep-all}
-  .rb-go{
-    flex:none;font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:999px;
-    background:#fff;color:#0B1B2E;white-space:nowrap;
-  }
 
   /* ── list ─────────────────────────────────────── */
   .listhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 8px}
@@ -516,11 +490,6 @@
     .chip b{font-size:9.5px;margin-left:3px}
     .chip .lg{display:none}
     .chip .sm{display:inline}
-    .refbanner{margin:12px 0 11px;padding:13px 14px;gap:10px;border-radius:14px}
-    .rb-tag{display:none}
-    .rb-main b{font-size:13.5px;line-height:1.4}
-    .rb-main span{font-size:11px;margin-top:2px}
-    .rb-go{display:none}
     .listhead{padding:0 2px 7px}
     .listhead .hint{display:none}
     .list{border-radius:14px}
@@ -566,8 +535,8 @@
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <style>.hero{background:#0B0B0B}.hero::after{display:none}</style>
 <link rel="stylesheet" href="./assets/unify.css?v=8">
-<link rel="stylesheet" href="./assets/nav.css?v=5">
-<script src="./assets/guidepick.js?v=2"></script>
+<link rel="stylesheet" href="./assets/nav.css?v=6">
+<script src="./assets/guidepick.js?v=3"></script>
 <script src="./assets/unify.js?v=3" defer></script>
 <style id="dock-fix">
 /* 하단 도크: 견적 바가 켜지면 플로팅 CTA(전화·카톡·샘플)와 맨 위로 버튼을 숨겨 겹치지 않게 한다 */
@@ -614,8 +583,28 @@ html body .qbar .qguide{white-space:nowrap}
   html body .qbar .qacts .qkakao{order:4}
 }
 </style>
+<link rel="stylesheet" href="./assets/wide.css?v=3">
+<style id="ch15">
+/* 15차: 채널 리스트 4종(카페·핫딜·인스타·언론) 필터·버튼·표 공통 모양 */
+html body.sp-wide :is(.sortsel,.sort-sel,.mdrop,.sbox input,.search-row input,input[type=search],.tools .csvbtn,#csvBtn,.view-toggle,.script-chip,.bar1 select,.bar1 input[type=text],.bar1 button:not(.qh):not(.clear-btn),.bar1 label.chip){box-sizing:border-box;min-height:44px!important;border:1px solid rgba(0,0,0,.14)!important;border-radius:8px!important;background-color:#fff;font-size:13.5px}
+html body.sp-wide :is(.csvbtn,#csvBtn,.view-toggle,.script-chip,.bar1 button:not(.qh):not(.clear-btn)){font-weight:800;color:#12233D;cursor:pointer}
+html body.sp-wide :is(.csvbtn,#csvBtn,.view-toggle,.bar1 button:not(.qh):not(.clear-btn)):hover{border-color:#12233D!important}
+html body.sp-wide .script-chip[aria-pressed="true"]{background:#12233D;color:#fff}
+html body.sp-wide :is(.pc-table,.table-split table) thead th{background:#F2EFE9!important;color:#2B3650!important;font-size:12px!important;font-weight:800!important}
+html body.sp-wide :is(.pc-table,.table-split table) tbody tr:hover td{background:#F4F9FA}
+html body.sp-wide :is(.pc-table,.table-split table) td{font-size:13px}
+html body.sp-wide .spbenefit .qh{flex:none}
+html body.sp-wide .spbenefit .qh-pop{flex:1 1 100%;order:9}
+html body.sp-wide .spbenefit:has(.qh){flex-wrap:wrap;position:relative}
+@media (max-width:640px){html body.sp-wide .spbenefit>p{flex:1 1 180px}}
+</style>
+<style id="ch15-dock">
+html body.sp-wide .qbar .qacts .qcopy{display:inline-flex;align-items:center;justify-content:center;width:auto;padding:0 14px;white-space:nowrap;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+html body.sp-wide .qbar .qacts .qguide{padding:0 16px}
+@media (max-width:640px){html body.sp-wide .qbar .qacts .qcopy{flex:1 1 0;order:3;padding:0 8px}}
+</style>
 </head>
-<body>
+<body class="sp-wide">
 <a class="skip" href="#list">본문으로 바로가기</a>
 
 <header class="topbar">
@@ -657,6 +646,7 @@ html body .qbar .qguide{white-space:nowrap}
 </section>
 
 <main class="shell">
+  <div class="spbenefit" id="spBenefit"><i class="sp11">1+1</i><p>핫딜 올린 건수만큼 무료 추가</p><button type="button" class="qh" aria-expanded="false" aria-label="1+1 조건">!</button><span class="qh-pop" hidden>일반배포 제외 <br>하위 등급 무료 건은 상담 시 확정</span><a class="spbenefit-btn" href="./references.html?tab=hotdeal&client=1">진행 사례 전체 보기 ↗</a></div>
   <div class="tools">
     <div class="sbox">
       <input id="q" type="search" placeholder="채널 이름으로 검색" autocomplete="off" aria-label="채널 검색">
@@ -670,13 +660,7 @@ html body .qbar .qguide{white-space:nowrap}
     <button type="button" class="csvbtn" id="csvBtn" title="지금 화면에 보이는 목록을 엑셀에서 열리는 CSV 파일로 저장합니다">엑셀(CSV) 내려받기</button>
   </div>
 
-  <section class="b11hero" id="b11hero" aria-label="1+1 핫딜 무료 추가">
-    <b class="b11-tag">1+1</b>
-    <div class="b11-tx"><strong>1+1 핫딜 무료 추가</strong></div>
-    <button type="button" class="qh" aria-expanded="false" aria-label="1+1 조건">!</button><span class="qh-pop" hidden>일반배포 제외 <br>하위 등급 무료 건은 상담 시 확정</span>
-  </section>
-
-  <section class="filters" aria-label="필터">
+<section class="filters" aria-label="필터">
     <div class="frow">
       <div class="chips" id="chChips"></div>
     </div>
@@ -684,15 +668,6 @@ html body .qbar .qguide{white-space:nowrap}
       <div class="chips" id="bdChips"></div>
     </div>
   </section>
-
-  <a class="refbanner" href="./references.html?tab=hotdeal&client=1">
-    <span class="rb-tag">REFERENCE</span>
-    <span class="rb-main">
-      <b>실제로 올라간 글 보기 <i>↗</i></b>
-      <span id="rbCounts">카페·핫딜·스레드 실제 글</span>
-    </span>
-    <span class="rb-go">바로가기</span>
-  </a>
 
   <section id="list">
     <div class="listhead">
@@ -784,9 +759,8 @@ html body .qbar .qguide{white-space:nowrap}
     <div class="qacts">
       <button class="qi" id="qclear" type="button" aria-label="선택 비우기" title="비우기">✕</button>
       <button class="qi" id="qsheet" type="button" aria-label="견적서 보기" title="견적서 보기">견적서</button>
-      <button class="qguide" id="qguide" type="button">가이드 쓰기</button>
-      <button class="qcopy" id="qcopy" type="button" hidden>견적 복사</button>
-      <a class="qkakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
+      <button class="qguide spdock-go" id="qguide" type="button">가이드 쓰기</button>
+      <button class="qcopy spdock-copy" id="qcopy" type="button">카톡용 요약 복사</button>
     </div>
   </div>
 </div>
@@ -1592,12 +1566,6 @@ window.addEventListener('storage', e => { if (e.key === SQ_KEY && recReady) { re
 
 /* 최신 data.json 반영 (실패해도 내장 데이터로 동작) */
 if (location.protocol.startsWith('http')) {
-  /* 레퍼런스 배너 건수 — ./references_data.json 실제 행 수 */
-  fetch('./references_data.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => {
-    if (!d) return;
-    const n = k => (d[k] || []).reduce((a, g) => a + g.rows.length, 0);
-    document.getElementById('rbCounts').textContent = `카페 ${n('cafe')} · 핫딜 ${n('hotdeal')} · 스레드 ${n('thread')}건, 원문으로 바로 열립니다`;
-  }).catch(() => {});
   fetch('./data.json?t=' + Date.now())
     .then(r => r.ok ? r.json() : null)
     .then(remote => {
@@ -1650,7 +1618,7 @@ document.getElementById('csvBtn').addEventListener('click', function () {
   window.spCsv('강한사람들_핫딜커뮤니티_단가표', ['구분', '채널명', '게시판', '단가(원, VAT 별도)', '회원수', '링크', '추천'], rows);
 });
 </script>
-<script src="./assets/cta.js?v=22" defer></script>
+<script src="./assets/cta.js?v=23" defer></script>
 <script src="./assets/precision.js?v=17" defer></script>
 </body>
 </html>

@@ -24,7 +24,7 @@
       + '<div class="pp8-num1"><span class="pp8-f">' + a[2] + '</span><span class="pp8-p">건당 ' + a[3] + '만원</span></div></div>'
       + '<div class="pp8-l2"><p class="pp8-d">' + esc(a[4]) + '</p><span class="pp8-story">스토리/하이라이트 1종 무료</span>'
       + (th ? '<a class="pp8-th" href="https://www.threads.com/@' + a[1] + '" target="_blank" rel="noopener">스레드 ' + th[1] + ' ↗</a>' : '') + '</div>'
-      + '<div class="pp8-l3"><p class="pp8-perf"></p>'
+      + '<div class="pp8-l3"><p class="pp8-perf"><a href="https://www.instagram.com/' + a[1] + '/" target="_blank" rel="noopener">게시물 보기 ↗</a></p>'
       + (o.link
         ? '<a class="pp8-btn" href="./sns-products.html?' + (CLQ ? CLQ : '') + '#powerpage">상세·단가</a>'
         : '<button class="pp8-btn" type="button" data-explore="' + a[6] + '" data-q="' + esc(a[0]) + '">상세·단가</button>')
@@ -36,17 +36,6 @@
     if (!cards.length) return;
     fetch('./followers.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
       cards.forEach(function (c) { var x = d.accounts[c.dataset.h]; if (x && x.followers) c.querySelector('.pp8-f').textContent = (Math.round(x.followers / 1000) / 10) + '만'; });
-    }).catch(function () {});
-    fetch('./data/insta_posts.json').then(function (r) { return r.json(); }).then(function (d) {
-      cards.forEach(function (c) {
-        var a = (d.accounts || []).filter(function (x) { return x.h === c.dataset.h; })[0];
-        if (!a) return;
-        var best = function (k) { return a.posts.filter(function (p) { return p[k]; }).sort(function (x, y) { return y[k] - x[k]; })[0]; };
-        var v = best('views'), l = best('likes'), p = v || l;
-        if (!p) return;
-        c.querySelector('.pp8-perf').innerHTML = '<a href="https://www.instagram.com/' + esc(p.u) + '" target="_blank" rel="noopener">'
-          + (v ? '릴스 조회 ' + man(v.views) : '') + (v && l ? ' · ' : '') + (l ? '좋아요 ' + man(l.likes) : '') + ' ↗</a>';
-      });
     }).catch(function () {});
   }
   function calcBar(box) {
