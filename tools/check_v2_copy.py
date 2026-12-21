@@ -47,6 +47,9 @@ RULES = [
 # 대표가 문장 그대로 확정한 문구(2026-12-22, 15차 2-1). 이 파일·이 문장만 ~요체 검사에서 뺀다.
 YO_OK = {'products.html': ('업종에 맞는 채널부터 골라 보세요.',)}
 
+# 대표 지정 문구(2026-12-22, 15차 2-3): 스레드 1단계 안내 한 줄만 '1+1 미적용' 검사에서 뺀다.
+ONEPLUS_OK = '단독 주문 시 1+1 미적용 · 3단계 주문 시 무료 제공'
+
 
 def main():
     files = []
@@ -67,9 +70,10 @@ def main():
                 errs.append(f"[~요체] {f.relative_to(ROOT).as_posix()}:{n} …{text[max(0, m.start() - 30): m.end() + 10].strip()}…")
         for n, line in enumerate(text.splitlines(), 1):
             for name, pat in RULES:
-                m = re.search(pat, line)
+                hay = line.replace(ONEPLUS_OK, '') if name == '1+1 미적용' and f.name in ('products.html', 'sns-products.html') else line
+                m = re.search(pat, hay)
                 if m:
-                    ctx = line[max(0, m.start() - 30): m.end() + 30].strip()
+                    ctx = hay[max(0, m.start() - 30): m.end() + 30].strip()
                     errs.append(f"[{name}] {f.relative_to(ROOT).as_posix()}:{n} …{ctx}…")
     if errs:
         print(f"FAIL check_v2_copy: {len(errs)}건")
