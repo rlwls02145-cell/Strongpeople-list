@@ -61,13 +61,13 @@ html body{--accent-soft:#F2EFE9;--shadow:none}
 @media (prefers-color-scheme: dark){html body{--accent-soft:#1D1C1A}}
 
 /* 1) 카드·박스: 14~18px → 6px, 그림자 대신 1px 선 */
-html body :is(.block,.chnl,.controls,.disc,.ex,.exbox,.expop-box,.fb-d,.fb-fb,.fb-form,.fb-result,.gcard,.goal,.indbar,.indrow,.infos,.list,.mc,.mc-money,.mc-variants,.meeting,.mini,.n4c,.note,.dnote,.olist,.olist-foot,.pk,.pk-list,.pk-price,.pk-save,.pkg,.policy,.receipt,.receipt-box,.refbanner,.sheet-diff,.side-cta,.toc-cta,.upg-item,.empty,.qrow,.qtext,.pdf,.colcard,.card,.pccard,.pp8-card,.proof .proof-img,.spcards img,.bc img,.modal,.sheet,.mdl,.pickbar,.fx-ba-sec .fx-ba,#best){border-radius:6px!important}
+html body :is(.block,.chnl,.controls,.disc,.ex,.exbox,.expop-box,.fb-d,.fb-fb,.fb-form,.fb-result,.gcard,.goal,.indbar,.indrow,.infos,.list,.mc,.mc-money,.mc-variants,.meeting,.mini,.n4c,.note,.dnote,.olist,.olist-foot,.pk,.pk-list,.pk-price,.pk-save,.pkg,.policy,.receipt,.receipt-box,.refbanner,.sheet-diff,.side-cta,.toc-cta,.upg-item,.empty,.qrow,.qtext,.pdf,.colcard,.card,.pccard,.proof .proof-img,.spcards img,.bc img,.modal,.sheet,.mdl,.pickbar,.fx-ba-sec .fx-ba,#best){border-radius:6px!important}
 html body :is(.cta,.hero,.fb-toast,.fb-row select,.fb-in input,.fb-in textarea,.fb-fb textarea,.fb-out,.sbox input,.sortsel,.tab,.typebar,.row,.scroll-x,.ig8 a,.indcopy,.qcopy,.qi,.more-btn,.rec-cta,.t3-kv li,.live a,.ch-btns a,.spquick a,.hm-search){border-radius:4px!important}
 
 /* 2) 그림자 제거: 호버 띄우기·블러 그림자·오프셋 그림자 → 선 */
-html body :is(.colcard,.controls,.card:hover,.mc:hover,.pccard:hover,.pp8-card:hover,.refbanner:hover,.side-cta,.fx-ba-sec .fx-ba,.fx-lift:hover,.btn-primary:hover,.goal[aria-selected="true"],.modal,.sheet,.mdl,.pickbar,.sptop,.tg.core,.x12-big a,.x12-big a.alt,.rg-shot .fx-badge){box-shadow:none!important}
+html body :is(.colcard,.controls,.card:hover,.mc:hover,.pccard:hover,.refbanner:hover,.side-cta,.fx-ba-sec .fx-ba,.fx-lift:hover,.btn-primary:hover,.goal[aria-selected="true"],.modal,.sheet,.mdl,.pickbar,.sptop,.tg.core,.x12-big a,.x12-big a.alt,.rg-shot .fx-badge){box-shadow:none!important}
 html body :is(.colcard,.controls,.refbanner,.side-cta,.fx-ba-sec .fx-ba,.pickbar){border:1px solid var(--line,#E0DCD4)}
-html body :is(.card:hover,.mc:hover,.pccard:hover,.pp8-card:hover,.refbanner:hover){border-color:var(--ink-3,#716C65)!important}
+html body :is(.card:hover,.mc:hover,.pccard:hover,.refbanner:hover){border-color:var(--ink-3,#716C65)!important}
 html body :is(.tg.core,.x12-big a,.x12-big a.alt){border:1px solid var(--ink,#101010)!important}
 html body .eyebrow i{box-shadow:none!important}
 

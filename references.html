@@ -221,7 +221,7 @@
   .r-meta .tb{margin-right:7px}
   .tb.r{--tb-bg:#E2EBFF;--tb-fg:#173C9C;--tb-dot:#2F63E0}
   .tb.q{--tb-bg:#DDF2E4;--tb-fg:#14603A;--tb-dot:#1F9D5C}
-  .tb.i{--tb-bg:#EAF4F5;--tb-fg:#1E6C78;--tb-dot:#1E6C78}
+  .tb.i{--tb-bg:#F2F3F5;--tb-fg:#1E6C78;--tb-dot:#1E6C78}
   .tb.h{--tb-bg:#F8E0E7;--tb-fg:#8A1B38;--tb-dot:#C93A5E}
   @media (prefers-color-scheme:dark){
     .tb{--tb-bg:#1E2B3A;--tb-fg:#B9C5D3;--tb-dot:#8593A5}
@@ -286,11 +286,6 @@
   @media (min-width:1024px){
     .layout{display:grid;grid-template-columns:266px minmax(0,1fr);gap:28px;align-items:start;margin-top:20px}
     .side{position:sticky;top:calc(var(--topbar) + 16px)}
-    .side-in{max-height:calc(100vh - var(--topbar) - 34px);overflow-y:auto;overscroll-behavior:contain;padding:0 4px 4px 0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-    .side-in::-webkit-scrollbar{width:6px}
-    .side-in::-webkit-scrollbar-track{background:transparent}
-    .side-in::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
-    .side-in:hover::-webkit-scrollbar-thumb{background:var(--ink-3)}
     .controls{position:static;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);-webkit-backdrop-filter:none;backdrop-filter:none;padding:12px;margin:0 0 10px}
     .rtabs{flex-direction:column;overflow:visible;gap:3px;padding-bottom:0}
     .tab{width:100%;justify-content:space-between;border-radius:9px;padding:9px 11px;font-size:13px}
@@ -469,9 +464,39 @@ html body .indbar-top{gap:10px}
 html body .typetabs{gap:10px}
 html body .typetabs button{min-height:48px;padding:0 24px;font-size:16px;border:2px solid var(--line)}
 html body .typetabs button small{font-size:12px;font-weight:800;color:#1E6C78;margin-left:4px}
-html body .typetabs button[aria-selected="true"]{background:#0F3D45;border-color:#39D2B4;color:#fff}
-html body .typetabs button[aria-selected="true"] small{color:#5EF0CF}
+html body .typetabs button[aria-selected="true"]{background:#0F3D45;border-color:#8FCBD2;color:#fff}
+html body .typetabs button[aria-selected="true"] small{color:#8FCBD2}
 @media (max-width:700px){html body .typetabs{gap:6px}html body .typetabs button{padding:0 13px;font-size:14px}}
+</style>
+<style id="v12-ref">
+html body .side-in .rtabs{gap:4px!important;margin:0}
+html body .side-in .controls{margin-bottom:8px}
+html body .side-in .tab{min-height:36px;padding:7px 11px}
+@media (min-width:1024px){html body .indbar-act{flex:1 1 0;min-width:0;flex-wrap:nowrap}}
+html body .cards{gap:14px}
+html body .pcgrid{gap:14px}
+html body .pcgrid:has(>.rgw){row-gap:22px}
+html body .rgw{gap:10px}
+html body .pcsec+.pcsec{margin-top:24px}
+html body .pccard,html body .cards .row,html body .pick-l .row,html body .bestgrid>a{padding:14px 16px}
+html body .indbar-act .srow{display:flex;align-items:center;gap:8px;margin:0;flex:1 1 280px;min-width:0;max-width:100%;box-sizing:border-box}
+html body .indbar-act .srow .search{flex:1 1 0;width:auto;min-width:0;margin:0}
+html body .indbar-act .srow .cnt{margin:0;white-space:nowrap}
+html body .endcard{margin-top:34px;padding:28px 24px;border:1px solid var(--line,#E0DCD4);border-radius:18px;background:var(--paper,#FBFAF7);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+html body .endcard h3{font-size:19px;font-weight:800;letter-spacing:-.04em;line-height:1.35}
+html body .endcard-act{display:flex;gap:14px;flex-wrap:wrap}
+html body .endcard-act a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:1px solid #12233D;border-radius:999px;font-size:13.5px;font-weight:800;color:#12233D;background:#fff}
+html body .endcard-act a.p{background:#12233D;color:#fff}
+html body .nohit{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:36px 16px}
+html body .nohit b{word-break:keep-all}
+html body .nohit-go{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border-radius:999px;background:#FEE500;color:#191919;font-size:13.5px;font-weight:800}
+html body .pick-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 14px}
+html body .pick-h h2{font-size:18px}
+html body .pick-h a{font-size:13px;font-weight:700;text-decoration:underline}
+html body .pick-l{display:grid;gap:14px}
+html body .pick-l .r-name{white-space:normal}
+html.pickmode .indbar,html.pickmode #indpanel,html.pickmode .layout,html.pickmode .hero-stats,html.pickmode .endcard{display:none!important}
+@media (max-width:700px){html body .indbar-act .srow{flex:1 1 100%;width:100%;flex-wrap:nowrap}html body .indbar-act .srow .search{height:44px}html body .endcard-act,html body .endcard-act a{width:100%}}
 </style>
 </head>
 <body>
@@ -517,6 +542,7 @@ html body .typetabs button[aria-selected="true"] small{color:#5EF0CF}
 </div></div>
 
 <div class="wrap">
+  <section id="picked" hidden aria-label="선별 진행 사례"></section>
   <section class="indbar" aria-label="업종 통합 뷰">
     <div class="indbar-top">
       <div class="indbar-t">
@@ -525,6 +551,14 @@ html body .typetabs button[aria-selected="true"] small{color:#5EF0CF}
       </div>
       <div class="indbar-act">
         <div class="indchips" id="indchips" role="group" aria-label="업종 고르기"></div>
+        <div class="srow">
+          <label class="search" for="q">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input id="q" type="search" placeholder="브랜드·업종·글 유형으로 검색" autocomplete="off" aria-label="레퍼런스 검색">
+            <button class="clr" id="clr" type="button" aria-label="검색어 지우기" hidden>✕</button>
+          </label>
+          <p class="cnt"><b id="shown">552</b><span id="unit">건</span></p>
+        </div>
         <button type="button" class="indcopy" id="indCopy" disabled>📋 고객 전달용 묶음 복사</button>
       </div>
     </div>
@@ -543,14 +577,6 @@ html body .typetabs button[aria-selected="true"] small{color:#5EF0CF}
       <button class="tab" role="tab" data-tab="insta" aria-selected="false">📸 인스타그램 <b id="cInsta">8</b></button>
       <button class="tab" role="tab" data-tab="blog" aria-selected="false">✍️ 블로그 배포 <b id="cBlog">61</b></button>
       <button class="tab" role="tab" data-tab="press" aria-selected="false">📰 언론 기사 <b id="cPress">150</b></button>
-    </div>
-    <div class="srow">
-      <label class="search" for="q">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-        <input id="q" type="search" placeholder="브랜드·업종·글 유형으로 검색" autocomplete="off" aria-label="레퍼런스 검색">
-        <button class="clr" id="clr" type="button" aria-label="검색어 지우기" hidden>✕</button>
-      </label>
-      <p class="cnt"><b id="shown">552</b><span id="unit">건</span></p>
     </div>
   </div>
 
@@ -591,21 +617,17 @@ html body .typetabs button[aria-selected="true"] small{color:#5EF0CF}
     <p class="typebar" id="typebar" hidden><span id="typeText"></span><button type="button" id="typeAll">전체 글 보기</button></p>
     <div id="pcgroups"></div>
     <div class="cards" id="cards"></div>
-    <div class="tabcta" id="tabCta"></div>
     <div id="igIns"></div>
     <div id="empty"></div>
   </section>
   </main>
   </div>
 
-  <section class="cta">
-    <div>
-      <h3>내 업종 기획안은<br>이렇게 나옵니다</h3>
-      <p>업종과 제품만 알려 주십시오.<br>원고 샘플 1건을 먼저 써서 보냅니다.</p>
-    </div>
-    <div class="cta-act">
-      <a class="p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기 ↗</a>
-      <a class="g" data-kk href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡 상담</a>
+  <section class="endcard" aria-label="단가와 작성 가이드">
+    <h3>내 업종 기획안은<br>이렇게 나옵니다</h3>
+    <div class="endcard-act">
+      <a class="p" id="endList" href="./cafe.html?client=1">카페 단가·채널 리스트 보기</a>
+      <a class="g" id="endGuide" href="./guide.html?product=cafe&amp;client=1">작성 가이드 보기</a>
     </div>
   </section>
 
@@ -618,6 +640,29 @@ html body .typetabs button[aria-selected="true"] small{color:#5EF0CF}
 </div>
 
 
+<script>
+/* 선별 공유 링크: #pick=base64(UTF-8 JSON {v:1, items:[[제목, 카페, 날짜, URL]]}) — 주소에 담긴 건만 보여 준다 */
+(function () {
+  const h = () => String(location.hash).indexOf('#pick=') === 0 ? location.hash.slice(6) : '';
+  addEventListener('hashchange', () => location.reload());
+  if (!h()) return;
+  const e = s => String(s == null ? '' : s).slice(0, 200).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let items = [];
+  try {
+    const bin = atob(h().replace(/-/g, '+').replace(/_/g, '/'));
+    const j = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+    items = (j.items || []).filter(x => Array.isArray(x) && /^https?:\/\//i.test(String(x[3] || ''))).slice(0, 5);
+  } catch (err) {}
+  if (!items.length) return;
+  document.documentElement.classList.add('pickmode');
+  const box = document.getElementById('picked');
+  box.innerHTML = '<div class="pick-h"><h2>요청하신 진행 사례 ' + items.length + '건</h2><a href="./references.html?client=1">전체 사례 보기</a></div><div class="pick-l">'
+    + items.map(x => '<a class="row" href="' + e(x[3]) + '" target="_blank" rel="noopener noreferrer"><span class="r-main"><span class="r-name">' + e(x[0]) + '</span><span class="r-meta"><span>' + e([x[1], x[2]].filter(Boolean).join(' · ')) + '</span></span></span><span class="r-go">보기 <i>↗</i></span></a>').join('')
+    + '</div>';
+  box.querySelectorAll('.row').forEach((a, i) => { a.href = String(items[i][3]); });
+  box.hidden = false;
+})();
+</script>
 <script>
 /* 블로그 배포·언론 기사 — 기존 ./references-extra.html 에서 링크가 열리는 것만 옮김(중복 제거). 이 두 탭은 ./references_data.json 이 아니라 여기서 관리한다. */
 /* voice:start: 실제 게시글 제목(원문 그대로) */
@@ -996,7 +1041,7 @@ function renderIndChips() {
   box.innerHTML = chips.join('');
   box.querySelectorAll('.tc').forEach(b => b.onclick = () => {
     state.indView = b.dataset.ind || '';
-    syncURL(); renderIndChips(); renderIndPanel();
+    syncURL(); renderIndChips(); render(); renderIndPanel();
   });
   $('#indCopy').disabled = !state.indView;
 
@@ -1023,8 +1068,12 @@ function renderIndPanel() {
   }
   const x = INDUSTRIES[key];
   const counts = IND_CHANNELS.filter(ch => x.byTab[ch.tab]).map(ch => `${indChanName(ch.label)} ${x.byTab[ch.tab]}건`).join(' · ');
+  const q = state.q.trim().toLowerCase();
+  const hit = it => !q || [it.r.n, it.r.b, it.r.k, it.r.t, it.r.cname, it.group].filter(Boolean).join(' ').toLowerCase().includes(q);
+  let found = 0;
   const secs = IND_CHANNELS.map(ch => {
-    const list = indSorted(x).filter(it => it.tab === ch.tab);
+    const list = indSorted(x).filter(it => it.tab === ch.tab && hit(it));
+    found += list.length;
     if (!list.length) return '';
     const top = list.slice(0, 10);
     return `<section class="indsec">
@@ -1035,11 +1084,12 @@ function renderIndPanel() {
   panel.innerHTML = `<div class="indhead">
       <div><h2>${esc(key)} 통합 레퍼런스</h2><p>${esc(counts)}</p></div>
       <button type="button" class="indback" id="indBack">← 일반 탭 보기</button>
-    </div>${secs}
+    </div>${secs || (q ? noHitHTML(state.q.trim()) : '')}
     <p class="indnote">조회수는 글에 표시된 수치 기준입니다. 인스타그램은 업종 구분 없이 지면·형식별로 제공되어 이 화면에서 제외했습니다.</p>`;
   panel.hidden = false;
   if (layout) layout.style.display = 'none';
-  $('#indBack').onclick = () => { state.indView = ''; syncURL(); renderIndChips(); renderIndPanel(); };
+  if (q) $('#shown').textContent = found;
+  $('#indBack').onclick = () => { state.indView = ''; syncURL(); renderIndChips(); renderIndPanel(); render(); };
 }
 /* 묶음 복사 맨 아래 단가표·제안서 1줄 — 업종(병의원)이 먼저, 그다음 보고 있던 채널 탭. 병의원에는 핫딜·인스타 쪽 링크를 보내지 않는다 */
 const SITE = new URL('./', location.href).href;   /* 배포 주소를 코드에 적지 않고, 지금 열린 페이지 기준으로 만든다 */
@@ -1100,7 +1150,7 @@ function syncKakao() {
   document.querySelectorAll('a[data-kk]').forEach(a => { a.href = u; });
 }
 const TAB_CTA = {
-  cafe: ['카페 바이럴', './cafe.html?client=1', 'cafe'],
+  cafe: ['카페', './cafe.html?client=1', 'cafe'],
   hotdeal: ['핫딜', './index.html?client=1', 'hotdeal'],
   thread: ['스레드', './products.html?client=1#mc-thread', 'thread'],
   danggeun: ['당근마켓', './products.html?client=1#v=danggeun', 'danggeun'],
@@ -1108,16 +1158,27 @@ const TAB_CTA = {
   blog: ['블로그 배포', './products.html?client=1#mc-blog_general', 'blog'],
   press: ['언론 PR', './press.html?client=1', 'press']
 };
-function renderTabCta() {
-  const box = document.getElementById('tabCta'); if (!box) return;
-  const x = TAB_CTA[state.tab];
-  if (!x) { box.innerHTML = ''; return; }
-  box.innerHTML = '<a class="tcta-main" href="' + x[1] + '">' + x[0] + ' 상품 보러 가기 <i>→</i></a>'
-    + (x[2] ? '<a class="tcta-sub" href="./guide.html?product=' + x[2] + '&client=1">가이드 작성하러 가기</a>' : '');
+function renderEndCard() {
+  const x = TAB_CTA[state.tab] || TAB_CTA.cafe;
+  $('#endList').href = x[1];
+  $('#endList').textContent = x[0] + ' 단가·채널 리스트 보기';
+  $('#endGuide').href = './guide.html?' + (x[2] ? 'product=' + x[2] + '&' : '') + 'client=1';
 }
+/* 검색 0건: 전체 발행 이력에서 찾아 보내는 상담으로 연결 */
+function noHitHTML(word) {
+  const kk = state.tab === 'insta' ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';
+  return `<div class="empty nohit"><b>전체 16,000건+ 발행 이력 중 해당 업종 실제 사례를 바로 보내드립니다</b>
+    <a class="nohit-go" data-plan data-word="${esc(word)}" href="${kk}" target="_blank" rel="noopener">['${esc(word)}' 진행 사례 카톡 요청하기]</a></div>`;
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('.nohit-go');
+  if (!a) return;
+  const msg = `[강한사람들 상담 문의]\n'${a.dataset.word}' 진행 사례를 요청합니다.\n업종 / 브랜드:`;
+  copyText(msg, () => { a.textContent = '요청 문구를 복사했습니다. 카톡에 붙여넣어 주십시오.'; });
+});
 function render() {
   syncKakao();
-  renderTabCta();
+  renderEndCard();
   const hasBest = !state.q.trim() && state.ind === -1 && !state.k && !state.type && renderBest();
   $('#best').hidden = !hasBest;
   const S = SECTIONS[state.tab];
@@ -1171,7 +1232,7 @@ function render() {
   $('#igIns').innerHTML = state.tab === 'insta' ? insHTML() : '';
   igPosts();
   focusChannel();
-  $('#empty').innerHTML = rows.length ? '' : '<div class="empty"><b>해당하는 레퍼런스가 없습니다.</b><span>업종 칩을 바꾸거나 “치과”, “후기형”처럼 짧게 검색해 보십시오.</span></div>';
+  $('#empty').innerHTML = rows.length ? '' : (q ? noHitHTML(state.q.trim()) : '<div class="empty"><b>해당하는 레퍼런스가 없습니다.</b><span>업종 칩을 바꾸거나 “치과”, “후기형”처럼 짧게 검색해 보십시오.</span></div>');
 }
 
 /* 카페 탭: 글 유형은 상단 한 줄 탭으로 고른다 */
@@ -1278,9 +1339,10 @@ function onQuery() {
   state.q = qInput.value;
   $('#clr').hidden = !state.q;
   render();
+  if (state.indView) renderIndPanel();
 }
 ['input', 'keyup', 'search', 'change'].forEach(ev => qInput.addEventListener(ev, onQuery));
-$('#clr').onclick = () => { qInput.value = ''; state.q = ''; $('#clr').hidden = true; render(); qInput.focus(); };
+$('#clr').onclick = () => { qInput.value = ''; onQuery(); qInput.focus(); };
 
 /* 고객용 모드 */
 const IS_CLIENT = new URLSearchParams(location.search).get('client') === '1';

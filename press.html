@@ -35,7 +35,7 @@
     --warn-bg: #F2EFE9;
     --warn-line: #E0DCD4;
     --warn-ink: #4A4742;
-    --good-bg: #ecfdf5; --good-ink: #047857;
+    --good-bg: #F2F3F5; --good-ink: #1E6C78;
     --shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
   }
   @media (prefers-color-scheme: dark) {
@@ -53,7 +53,7 @@
       --warn-bg: rgba(143,203,210, 0.12);
       --warn-line: rgba(143,203,210, 0.3);
       --warn-ink: #8FCBD2;
-      --good-bg: rgba(16, 185, 129, 0.14); --good-ink: #6ee7b7;
+      --good-bg: rgba(16, 185, 129, 0.14); --good-ink: #8FCBD2;
       --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
     }
   }
@@ -83,7 +83,7 @@
   .hero-sub { margin: 0; font-size: 11px; color: rgba(255,255,255,0.9); }
   .hero-pill {
     display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: -0.01em;
-    background: #DDF0F2; color: #1E6C78; border-radius: 5px; padding: 1px 6px; vertical-align: 1px;
+    background: #ECEEF1; color: #1E6C78; border-radius: 5px; padding: 1px 6px; vertical-align: 1px;
   }
   .hero-links { display: flex; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; margin-left: auto; }
   .hero-links::-webkit-scrollbar { display: none; }
@@ -456,15 +456,15 @@
   }
   .src-tag.s-hot { background: #fee2e2; color: #b91c1c; }
   .src-tag.s-press { background: #dbeafe; color: #1e40af; }
-  .src-tag.s-cafe { background: #dcfce7; color: #047857; }
+  .src-tag.s-cafe { background: #dcfce7; color: #1E6C78; }
   @media (prefers-color-scheme: dark) {
     .src-tag.s-hot { background: rgba(239,68,68,.24); color: #fca5a5; }
     .src-tag.s-press { background: rgba(59,130,246,.24); color: #93c5fd; }
-    .src-tag.s-cafe { background: rgba(16,185,129,.24); color: #6ee7b7; }
+    .src-tag.s-cafe { background: rgba(16,185,129,.24); color: #8FCBD2; }
   }
   .script-tag {
     display: inline-block; font-size: 9.5px; font-weight: 800; color: #b45309;
-    background: #EAF4F5; border-radius: 4px; padding: 0 4px; margin-left: 3px; vertical-align: 1px;
+    background: #F2F3F5; border-radius: 4px; padding: 0 4px; margin-left: 3px; vertical-align: 1px;
   }
   @media (prefers-color-scheme: dark) {
     .script-tag { background: rgba(143,203,210,.24); color: #8FCBD2; }
@@ -481,7 +481,7 @@
 
   .script-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 7px; }
   .script-row .script-chip { font-weight: 800; }
-  .script-row .script-chip.active { background: #EAF4F5; border-color: #1E6C78; color: #1E6C78; }
+  .script-row .script-chip.active { background: #F2F3F5; border-color: #1E6C78; color: #1E6C78; }
   @media (prefers-color-scheme: dark) {
     .script-row .script-chip.active { background: rgba(143,203,210,.24); border-color: #1E6C78; color: #8FCBD2; }
   }
@@ -591,10 +591,16 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
 <link rel="stylesheet" href="./assets/space.css?v=3">
 <style id="r11">
 html body .b11-line{background:#0F3D45;color:#fff;font-size:17px;font-weight:800;padding:14px 16px}
-html body .b11-line b{background:#5EF0CF;color:#062B25;font-size:16px;padding:5px 12px}
+html body .b11-line b{background:#8FCBD2;color:#062B25;font-size:16px;padding:5px 12px}
 html body .b11-line span{color:#fff}
 @media (max-width:700px){html body .b11-line{font-size:14.5px}}
 @media (max-width:1599px){html body .main-layout.has-cart .table-split.cols-2{grid-template-columns:minmax(0,1fr)!important}}
+/* 견적함이 열린 2단 표: 단가·선택 열이 잘리지 않게 여백을 줄이고 매체명은 줄바꿈 */
+html body .main-layout.has-cart .table-split.cols-2 table{width:100%!important;min-width:0!important;table-layout:auto!important}
+html body .main-layout.has-cart .table-split.cols-2 :is(th,td){padding-left:5px!important;padding-right:5px!important;min-width:0!important}
+html body .main-layout.has-cart .table-split.cols-2 :is(.th-cat,.th-name,.th-price,.th-act,.th-no){width:auto!important}
+html body .main-layout.has-cart .table-split.cols-2 .td-name{white-space:normal!important;word-break:keep-all;overflow-wrap:anywhere}
+html body .main-layout.has-cart .table-split.cols-2 :is(.th-spacer,.th-spacer~td,td:last-child){width:0!important;padding:0!important}
 </style>
 </head>
 <body>

@@ -98,7 +98,7 @@ CMP_CSS = (".cmp1{margin-top:18px;border:1px solid #E0DCD4;border-radius:14px;ov
            ".cmp1 .r{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1.15fr);border-top:1px solid #E0DCD4}"
            ".cmp1 .r:first-child{border-top:0;background:#F2EFE9;font-weight:800;font-size:13px}"
            ".cmp1 .r>*{padding:14px 16px;line-height:1.55;word-break:keep-all;font-size:14.5px}"
-           ".cmp1 .r b{font-weight:800}.cmp1 .r .us{background:#EAF4F5;color:#0B3A41;font-weight:700}"
+           ".cmp1 .r b{font-weight:800}.cmp1 .r .us{background:#F2F3F5;color:#0B3A41;font-weight:700}"
            ".cmp1 .r:first-child .us{background:#1E6C78;color:#fff}.cmp1 .r .them{color:#4A4742}"
            "@media (max-width:640px){.cmp1 .r{grid-template-columns:1fr 1fr}.cmp1 .r>.k{grid-column:1/-1;padding:10px 14px 0}"
            ".cmp1 .r:first-child>.k{display:none}.cmp1 .r>*{font-size:13.5px;padding:8px 14px 12px}.cmp1 .r:first-child>*{padding:10px 14px}}")

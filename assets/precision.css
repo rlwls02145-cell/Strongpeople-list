@@ -199,8 +199,6 @@ html body .hero h1 .hl,html body .hero h1 .fx-hl{background:none!important;backg
 .pkg,
 .policy,
 .pp8-all,
-.pp8-btn,
-.pp8-card,
 .pp8-kpi span{border-radius:3px!important}
 .preset-btn,
 .price,
@@ -315,8 +313,7 @@ a{border-radius:3px!important}
 .modal,
 .pc-table tbody tr.rec td:first-child,
 .pccard:hover,
-.pickbar,
-.pp8-card:hover{box-shadow:none!important}
+.pickbar{box-shadow:none!important}
 .price-sheet,
 .qbar,
 .refbanner,
@@ -349,16 +346,16 @@ html body .ig8 .ig8l a:nth-last-child(-n+2){border-bottom:0}
 @media (max-width:767px){html body .ig8 .ig8l{grid-template-columns:1fr}html body .ig8 .ig8l a:nth-child(odd){border-right:0}html body .ig8 .ig8l a:nth-last-child(2){border-bottom:1px solid var(--line)}html body .ig8d>summary b{font-size:11.5px;letter-spacing:-.04em}}
 
 /* 대표 게시물 4건 토글: 채널명과 같은 줄 */
-html body .pp8-nl{grid-area:n;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-width:0}
-html body .pp8-nl .pp8-n{margin:0}
-html body .pp8-pt{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:0 10px;border:1px solid var(--line);border-radius:3px;background:var(--card,#fff);font:inherit;font-size:12px;font-weight:700;color:var(--accent-ink);cursor:pointer}
-html body .pp8-pt:hover{border-color:var(--accent)}
-html body .pp8-pt i{font-style:normal;transition:transform .15s}
-html body .pp8-pt[aria-expanded="true"] i{transform:rotate(180deg)}
-html body .pp8-posts-x>summary{display:none}
-html body .pp8-posts-x{margin-top:8px}
-@media (max-width:768px){html body .pp8-pt{min-height:36px}}
-@media (min-width:1024px){html body .pp8-nl{flex-wrap:nowrap}html body .pp8-nl .pp8-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+
+
+
+
+
+
+
+@media (max-width:768px){}
+@media (min-width:1024px){}
 
 /* ── PC(1024px 이상) 전용: 본문 폭·카드 안쪽 여백·카드/섹션 간격을 넓힌다. 모바일(768px 이하)은 그대로. ── */
 @media (min-width:1024px){
@@ -376,31 +373,31 @@ html body .pp8-posts-x{margin-top:8px}
   html body.p-references .pcgrid{gap:12px}
   html body.p-references .pccard{padding-top:15px;padding-bottom:15px}
   html body.p-references .pcsec{margin-top:30px}
-  html body.p-sns-products :is(.pp8-card){padding-top:18px!important;padding-bottom:18px!important}
+  
   html body.p-sns-products .sec,html body.p-products .sec,html body.p-index .sec{padding-top:clamp(52px,4.6vw,76px)}
   html body.p-proposal .sec{padding-top:clamp(50px,4.4vw,70px)}
 }
 
 /* sns-products: 채널명은 절대 자르지 않는다. 토글은 컴팩트하게 같은 줄에 */
-html body .pp8-nl{flex-wrap:nowrap;gap:8px}
-html body .pp8-nl .pp8-n{flex:none;overflow:visible;text-overflow:clip;white-space:nowrap;min-width:0}
-html body .pp8-pt{min-height:28px;padding:0 8px;font-size:11.5px;gap:3px;white-space:nowrap}
+
+
+
 @media (min-width:1024px){
-  html body .pp8-hd,html body .pp8-card{grid-template-columns:34px minmax(250px,1.7fr) 72px minmax(0,1.3fr) minmax(0,.9fr) 140px;column-gap:14px}
-  html body .pp8-nl .pp8-n{overflow:visible;text-overflow:clip}
+  
+  
 }
 @media (max-width:768px){
-  html body .pp8-nl{gap:6px}
-  html body .pp8-nl .pp8-n{font-size:13.5px;letter-spacing:-.05em}
-  html body .pp8-pt{min-height:32px;padding:0 6px;font-size:10.5px;gap:2px}
-  html body .pp8-nl{gap:5px}
+  
+  
+  
+  
 }
 @media (min-width:1024px){html body .ig8 .ig8l{grid-template-columns:repeat(4,minmax(0,1fr))}html body .ig8 .ig8l a:nth-child(odd){border-right:0}html body .ig8 .ig8l a{border-right:1px solid var(--line);border-bottom:0}html body .ig8 .ig8l a:last-child{border-right:0}}
 
 /* sns-products: 대표 8개 — 게시물 토글은 인스타 아이디 아래 줄, 8행 모두 같은 왼쪽 선 */
-html body .pp8-card .pp8-h{display:block;line-height:1.5}
-html body .pp8-card .pp8-h>a{display:inline-block}
-html body .pp8-card .pp8-h .pp8-pt{display:flex;margin:8px 0 0;width:max-content}
+
+
+
 
 /* sns-products: 여백·줄간격·문장 줄바꿈 */
 html body.p-sns-products .sec-head{margin-bottom:34px}
@@ -435,4 +432,4 @@ html body.p-sns-products .content .cards>.card .card-lead,html body.p-sns-produc
 /* 전 페이지: 하단 고정 바에 마지막 줄이 가리지 않게 */
 html body{padding-bottom:96px}
 @media (max-width:768px){html body{padding-bottom:112px}}
-html body .pp8-pl .pp8-num{display:inline-block!important;width:fit-content!important;max-width:100%;justify-self:start;align-self:flex-start;flex:0 0 auto}
+

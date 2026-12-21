@@ -355,6 +355,36 @@ html[data-item="danggeun"] [data-for]:not([data-for~="danggeun"]){display:none!i
 .gbar .fb-btn{min-height:46px;padding:0 16px;white-space:nowrap}
 html:not([data-item="all"]) body{padding-bottom:74px}
 .fb-toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+/* 12차: PC 좌(입력)·우(미리보기) 2단 */
+.g-side{display:none}
+.g-tiers>span{display:block;margin-top:4px;font-weight:600}
+.g-exh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.g-more{flex:none;font-size:13px;font-weight:700;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+.g-more:hover{border-color:var(--ink);color:var(--ink)}
+.g-end{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:clamp(22px,3vw,34px);text-align:center}
+.g-end h2{margin:0 0 16px!important;font-size:18px!important}
+.g-end .g-ref{justify-content:center;margin:0}
+.w-more{margin:4px 0 20px}
+.w-more>.w-more-in{padding:16px 14px 2px}
+.w-pre{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.w-pre button{min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper-2);font-size:12px;font-weight:700;color:var(--ink-2)}
+.w-pre button:hover{border-color:var(--ink);color:var(--ink)}
+.w-sum{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--ink-2)}.w-sum b{color:var(--ink);font-size:15px}
+@media (min-width:1024px){
+  html:not([data-item="all"]) #gprod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:32px;max-width:1200px}
+  .g-left{min-width:0}
+  .g-side{display:flex;flex-direction:column;gap:10px;position:sticky;top:76px;align-self:start;min-width:0}
+  .g-side-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-3)}
+  .g-side-h b{font-size:14px;color:var(--ink)}
+  .g-side .g-prev{margin:0}
+  .g-side .g-prev>summary{display:none}
+  .g-side .g-prev .fb-out{height:calc(100vh - 240px);min-height:220px}
+  .g-side .fb-btn{width:100%;min-height:48px}
+  .g-side-tel{font-size:12.5px;text-align:center;color:var(--ink-2)}
+  .gbar{display:none}
+  html:not([data-item="all"]) body{padding-bottom:0}
+  .fb-toast{bottom:24px}
+}
 @media (max-width:719px){.w-nums{grid-template-columns:1fr}.fee-top label{flex-basis:100%}.fee-tg{margin-left:auto}.g-ref .fb-btn{width:100%}}
 @media (max-width:480px){.gbar-p{font-size:11.5px}.gbar .fb-btn{padding:0 12px;font-size:13px}.gbar .gbar-tel{display:none}html.sp-member .gbar .gbar-tel{display:inline-flex}}
 </style>
@@ -415,15 +445,15 @@ html:not([data-item="all"]) body{padding-bottom:74px}
   </section>
 
   <div id="gprod" class="gcol">
+  <div class="g-left">
     <p class="g-back"><a href="./guide.html">← 다른 상품 고르기</a></p>
 
     <!-- ① 작성 양식 -->
     <section class="sec" id="write">
       <h2>작성 양식</h2>
-      <p class="sec-lede">필수 칸만 채우고 하단 [작성 내용 복사]를 눌러 단톡방에 붙입니다.</p>
+      <p class="sec-lede">필수 칸만 채우고 [작성 내용 복사]를 눌러 단톡방에 붙입니다.</p>
       <div class="w-prog" role="status"><b id="wProgT">0/0 입력 완료</b><span><i id="wProgF"></i></span></div>
       <div class="note" data-for="cafe"><b>1+1 혜택·다량 할인</b> — 디럭스(16,000원) 이상은 같은 건수만큼 별도 카페 1건이 무료로 추가 발행됩니다(1:1 매칭, 추가분은 A/S 제외). 스탠다드(13,000원)는 1+1이 없습니다. 다량 현금 할인은 50건 10% · 100건 15% · 200건 이상 20%입니다.</div>
-      <div class="note" data-for="thread"><b>스레드 3단계 · 다량 할인</b> — 1단계 일반 단순 배포 20,000원(원고 직접 제공) / 23,000원(작성 포함), 2단계 팔로워 2,000명 이상 80,000원, 3단계 파워 스레드(1만 이상) 150,000원이며 일반 스레드 1건이 무료로 더해집니다(1+1). 도달·조회수는 보장하지 않습니다. 다량 현금 할인은 30건 10% · 50건 15% · 100건 이상 20%입니다. 2·3단계는 아래 선택 항목 '스레드 등급'에서 고르고, 고르지 않으면 1단계로 진행합니다.</div>
       <div class="note b11-ban" data-for="blog"><b>블로그 배포 시 스레드 단순 배포 1건 무료 포함</b> — 블로그 1건마다 스레드 1건이 무료로 더해집니다(1:1, 내부 작성).</div>
       <div class="note b11-ban" data-for="press"><b>언론 PR 시 기사 재구성 블로그 배포 1건 무료 포함</b> — 언론 기사 1건마다 블로그 단순 배포 1건이 무료로 더해집니다(1:1).</div>
       <div class="note" data-for="hotdeal"><b>전 등급 1+1</b> — 핫딜은 39,000 · 49,000 · 59,000 · 89,000원 전 등급에 1+1이 적용됩니다. 원고는 내부에서 작성하므로 별도 원고를 받지 않습니다.</div>
@@ -432,7 +462,7 @@ html:not([data-item="all"]) body{padding-bottom:74px}
         <div id="wOpt"></div>
         <p class="w-file">자료·소개서는 [작성 내용 복사] 후 카톡 단톡방에 파일과 함께 올려 주십시오.</p>
       </form>
-      <details class="fb-d g-prev"><summary>복사될 내용 미리보기</summary><textarea class="fb-out" id="wOut" readonly aria-label="복사될 작성 내용"></textarea></details>
+      <details class="fb-d g-prev" id="gPrev"><summary>복사될 내용 미리보기</summary><textarea class="fb-out" id="wOut" readonly aria-label="복사될 작성 내용"></textarea></details>
     </section>
 
     <section class="sec" id="danggeun" data-for="danggeun">
@@ -454,7 +484,7 @@ html:not([data-item="all"]) body{padding-bottom:74px}
 
     <!-- ③ 잘된 예시 -->
     <section class="sec gex" id="gEx">
-      <h2>잘된 예시</h2>
+      <div class="g-exh"><h2>잘된 예시</h2><a id="wRef" class="g-more" href="./references.html?tab=cafe" target="_blank" rel="noopener">전체 사례 더 보기 ↗</a></div>
       <h3 class="g-h3">간단 예시</h3>
       <div class="ex g-simple"><div class="ex-b" id="wExample"></div></div>
 
@@ -826,7 +856,11 @@ html:not([data-item="all"]) body{padding-bottom:74px}
       </div>
 
       <div data-for="thread" id="thread">
-        <div class="note b11-ban"><b>스레드 등급 3단계</b> — 1단계 일반 단순 배포 / 2단계 팔로워 2,000명 이상 / 3단계 파워 스레드(팔로워 1만+, 일반 스레드 1건 무료). 작성 양식 '스레드 등급'에서 고릅니다.</div>
+        <div class="note b11-ban g-tiers"><b>스레드 등급 3단계</b>
+          <span>1단계 · 일반 단순 배포 20,000원(원고 직접 제공) / 23,000원(원고 포함)</span>
+          <span>2단계 · 팔로워 2,000명 이상 80,000원</span>
+          <span>3단계 · 파워 스레드(팔로워 1만+) 150,000원, 일반 스레드 1건 무료</span>
+          <span>다량 현금 할인 : 30건 10% · 50건 15% · 100건 이상 20% · 도달·조회수는 보장하지 않습니다.</span></div>
         <h3 class="g-h3">풀버전 예시</h3>
         <details class="fb-d"><summary>스레드 유형별 글 예시</summary><div class="ex"><div class="ex-b">[질문형]
 다음 주 출장 3박인데 호텔 가운 까끌까끌한 거 진짜 싫음ㅠ
@@ -996,12 +1030,20 @@ html:not([data-item="all"]) body{padding-bottom:74px}
       </div>
     </section>
 
-    <!-- ④ 레퍼런스 -->
+    <!-- ④ 마무리 -->
     <section class="sec" id="gRef">
-      <h2>레퍼런스</h2>
-      <p class="g-ref"><a class="fb-btn" id="wProd" href="./products.html">상품 보러 가기</a><a class="fb-btn p" href="#write" id="wGo">가이드 작성하러 가기</a></p>
-      <p class="g-ref-sub"><a id="wRef" href="./references.html?tab=cafe" target="_blank" rel="noopener">이 상품 레퍼런스 보기 ↗</a></p>
+      <div class="g-end">
+        <h2>상품을 확인하고 바로 작성합니다</h2>
+        <p class="g-ref"><a class="fb-btn" id="wProd" href="./products.html">상품 보러 가기</a><a class="fb-btn p" href="#write" id="wGo">가이드 작성하러 가기</a></p>
+      </div>
     </section>
+  </div>
+  <aside class="g-side" id="gSide" aria-label="복사될 작성 내용">
+    <div class="g-side-h"><b>카톡 복사 미리보기</b><span id="gProg2">필수 0/5 완료</span></div>
+    <div id="gSlot"></div>
+    <button type="button" class="fb-btn p" id="gCopy2">작성 내용 복사</button>
+    <a class="g-side-tel" href="tel:18009014">전화 상담 1800-9014</a>
+  </aside>
   </div>
 
   <footer class="foot">
@@ -1108,10 +1150,11 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
      opt:[{id:'minus',l:'고객이 허락한 사소한 단점·아쉬움 1가지 (선택)',t:'text',ph:'예) 가격이 조금 비싼 편, 1인분씩 개별 포장이라 박스가 큼 등 — 실제 후기 톤 반영용',hint:'허락받은 사소한 점 1가지만 적습니다. 효능·안전 관련 내용은 적지 않습니다.'},{id:'cafes',l:'희망 카페 (카페명 + URL)',t:'area',ph:'예) 파우더룸 (https://cafe.naver.com/…)  ※ 아래에서 카페 리스트에서 선택한 카페를 불러올 수 있습니다'},{id:'goal',l:'목적 (여러 개 선택)',t:'check',o:['인지도·브랜딩','구매 전환·유입','신뢰·후기 확보','이벤트·프로모션'],hint:'해당하는 것을 모두 누릅니다.'},{id:'concept',l:'소구점·컨셉',t:'text',ph:'예) 효과보다 고르는 기준을 앞세움'},{id:'tone',l:'어투 설정',t:'text',ph:'예) ~요체, 부드러운 공감형'},{id:'caution',l:'참고·주의사항 (쓰면 안 되는 표현)',t:'area',ph:'예) 의학적 효능 표현·"100%" 금지'}]},
     thread:{label:'스레드',req:[
       {id:'name',l:'브랜드·제품명',t:'text',ph:'예) ○○ 리커버리 잠옷'},
+      {id:'tier',l:'스레드 등급',t:'radio',o:['1단계 · 일반 단순 배포','2단계 · 팔로워 2,000명 이상 (80,000원/건)','3단계 · 파워 스레드 팔로워 1만+ (150,000원/건 · 일반 1건 무료)'],hint:'고르지 않으면 1단계로 진행합니다. 위 원고 방식 단가(20,000/23,000원)는 1단계 기준이고, 2·3단계는 계정 등급 단가가 적용됩니다.'},
       {id:'cnt',l:'유형별 건수',t:'nums',o:[['q','질문형'],['r','후기형'],['i','정보형']],hint:'후기형은 실제 사용 내용이 있을 때 진행합니다. 예) 질문형 2 · 후기형 2 · 정보형 1'},
-      {id:'writer',l:'원고 방식',t:'radio',o:['원고 직접 제공 (20,000원/건)','원고 작성 포함 (23,000원/건)'],hint:'1단계(일반 단순 배포) 기준 단가입니다. 직접 제공은 발행 3일 전까지 원고를 보냅니다. 2·3단계는 아래 선택 항목 “스레드 등급”에서 고릅니다.'},
+      {id:'writer',l:'원고 방식',t:'radio',o:['원고 직접 제공 (20,000원/건)','원고 작성 포함 (23,000원/건)'],hint:'1단계(일반 단순 배포) 기준 단가입니다. 직접 제공은 발행 3일 전까지 원고를 보냅니다. 2·3단계는 위 “스레드 등급”에서 고릅니다.'},
       {id:'kw',l:'강조 키워드·소구점',t:'text',ph:'예) 편한 착용감 / 출장용 / 가벼운 부피'},{id:'desc',l:'브랜드·상품 설명',t:'area',ph:'예) 접으면 파우치에 들어가는 상하의 세트'}],
-     opt:[{id:'minus',l:'고객이 허락한 사소한 단점·아쉬움 1가지 (선택)',t:'text',ph:'예) 가격이 조금 비싼 편, 1인분씩 개별 포장이라 박스가 큼 등 — 실제 후기 톤 반영용',hint:'허락받은 사소한 점 1가지만 적습니다. 효능·안전 관련 내용은 적지 않습니다.'},{id:'tier',l:'스레드 등급',t:'radio',o:['1단계 · 일반 단순 배포','2단계 · 팔로워 2,000명 이상 (80,000원/건)','3단계 · 파워 스레드 팔로워 1만+ (150,000원/건 · 일반 1건 무료)'],hint:'고르지 않으면 1단계로 진행합니다. 위 원고 방식 단가(20,000/23,000원)는 1단계 기준이고, 2·3단계는 계정 등급 단가가 적용됩니다.'},{id:'goal',l:'목적 (여러 개 선택)',t:'check',o:['인지도·브랜딩','구매 전환·유입','신뢰·후기 확보','이벤트·프로모션'],hint:'해당하는 것을 모두 누릅니다.'},{id:'url',l:'참고 URL',t:'text',ph:'예) https://… (제품 페이지)'},{id:'tone',l:'원고 예시·어투',t:'area',ph:'예) 친구에게 말하듯 짧게, ~음체'}]},
+     opt:[{id:'minus',l:'고객이 허락한 사소한 단점·아쉬움 1가지 (선택)',t:'text',ph:'예) 가격이 조금 비싼 편, 1인분씩 개별 포장이라 박스가 큼 등 — 실제 후기 톤 반영용',hint:'허락받은 사소한 점 1가지만 적습니다. 효능·안전 관련 내용은 적지 않습니다.'},{id:'goal',l:'목적 (여러 개 선택)',t:'check',o:['인지도·브랜딩','구매 전환·유입','신뢰·후기 확보','이벤트·프로모션'],hint:'해당하는 것을 모두 누릅니다.'},{id:'url',l:'참고 URL',t:'text',ph:'예) https://… (제품 페이지)'},{id:'tone',l:'원고 예시·어투',t:'area',ph:'예) 친구에게 말하듯 짧게, ~음체'}]},
     blog:{label:'블로그 배포',req:[
       {id:'name',l:'브랜드·제품명',t:'text',ph:'예) ○○ 필라테스 당산점'},
       {id:'grade',l:'내부 블로그 진행 건수',t:'nums',o:[['g1','1등급 (포스팅 개수 30~50개) · 15,000원','1등급(30~50)'],['g2','2등급 (포스팅 개수 50~80개) · 25,000원','2등급(50~80)'],['g3','3등급 (포스팅 개수 80~100개) · 35,000원','3등급(80~100)'],['g4','최블 · 60,000원','최블']],hint:'등급별 건수를 숫자로 적습니다. 최블은 최상위 블로그입니다. 예) 1등급 10 · 2등급 5'},
@@ -1156,7 +1199,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     blog:'브랜드·제품명 : ○○ 필라테스 당산점\n내부 블로그 진행 건수 : 1등급 10건 · 2등급 5건\n키워드 : 당산 필라테스 / 당산역 필라테스 / 직장인 저녁반\n제품·업체 설명 : 당산역 도보 3분, 6:1 소그룹, 첫 체험 1만 원, 평일 22시까지\n원고 작성 : 대필 요청\n꼭 넣을 내용 : 주차 가능 여부, 예약 방법\n꼭 뺄 내용 : 감량 수치 약속',
     press:'의뢰 업체명 : (주)○○\n송출 희망일 : 12월 22일 오전\n노출 키워드 : ○○ 선크림 / 무기자차 / 지성 피부\n기사 컨셉 : 겨울에도 자외선 차단을 찾는 수요에 맞춘 신제품 출시\n기사 팩트 : 12월 15일 출시, 50ml 18,000원, 자사몰·올리브영 판매, 인체적용시험 완료(보고서 첨부)',
     hotdeal:'상품 링크 : https://… (네이버 쇼핑 최저가 노출 중)\n메인 상품 : ○○ 국산 유자청 1kg 2병\n최종가 : 16,000원 (쿠폰 2,000원 적용, 무료배송)\n희망 매체 : 맘스홀릭 / 맘이베베\n희망 일시 : 12월 22일 17시 30분\n\n좋은 점 : 첫 줄에 올릴 최종가와 구성이 바로 보입니다.',
-    thread:'브랜드·제품명 : ○○ 리커버리 잠옷\n유형별 건수 : 질문형 2건 · 후기형 2건 · 정보형 1건\n원고 방식 : 작성 포함\n강조 키워드·소구점 : 편한 착용감, 출장용, 가벼운 부피\n스레드 등급 : 1단계 · 일반 단순 배포',
+    thread:'브랜드·제품명 : ○○ 리커버리 잠옷\n스레드 등급 : 1단계 · 일반 단순 배포\n유형별 건수 : 질문형 2건 · 후기형 2건 · 정보형 1건\n원고 방식 : 작성 포함\n강조 키워드·소구점 : 편한 착용감, 출장용, 가벼운 부피',
     danggeun:'브랜드·제품(서비스)명 : ○○ 에어컨 청소\n희망 동네 (시·구·동) : 영등포구 당산동, 양평동\n유형별 건수 : 질문형 3건 · 후기형 2건\n강조 키워드·소구점 : 벽걸이 1대 45,000원, 주말 방문 가능\n브랜드·상품 설명 : 분해 세척 사진 안내, 당일 예약 가능'
   };
   /* 상품별 레퍼런스 탭 */
@@ -1187,6 +1230,27 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   function num(id){var n=parseInt(val(id),10);return n>0?Math.min(n,99999):0;}
   function cl(u){return './'+u+(CLIENT?(u.indexOf('?')>-1?'&':'?')+'client=1':'');}
 
+  function total(f){return f.o.reduce(function(a,o){return a+num(f.id+'_'+o[0]);},0);}
+  /* 비율 프리셋: [이름, 가중치(질문, 후기, 정보)] */
+  function presets(f){
+    return f.o.length>2
+      ?[['질문 5 : 후기 3 : 정보 2',[5,3,2]],['질문 위주 7 : 2 : 1',[7,2,1]],['질문·정보 반반',[1,0,1]],['질문형만',[1,0,0]]]
+      :[['질문 6 : 후기 4',[6,4]],['질문·후기 반반',[1,1]],['질문형만',[1,0]]];
+  }
+  /* 적어 둔 합계를 유지해 나눈다. 합계가 최소 수량보다 적으면 최소 수량으로 채운다 */
+  function applyPreset(w){
+    var f=F[type].req.filter(function(x){return x.id==='cnt';})[0];if(!f)return;
+    var min=type==='cafe'?10:5,t=Math.max(total(f),min);
+    if(type==='cafe'&&val('clinic')&&w.length>1)w[1]=0;
+    var sw=w.reduce(function(a,b){return a+b;},0),part=w.map(function(x){return t*x/sw;}),n=part.map(Math.floor);
+    var left=t-n.reduce(function(a,b){return a+b;},0);
+    part.map(function(x,i){return [x-n[i],i];}).sort(function(a,b){return b[0]-a[0]||a[1]-b[1];}).slice(0,left).forEach(function(x){n[x[1]]++;});
+    f.o.forEach(function(o,i){
+      var k=f.id+'_'+o[0],v=n[i]?String(n[i]):'';set(k,v);
+      var el=$('[data-k="'+k+'"]',form);if(el)el.value=v;
+    });
+    update();
+  }
   function field(f){
     var h='<div class="w-f" data-f="'+f.id+'">';
     var fid='w_'+f.id;
@@ -1198,9 +1262,13 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
       h+='<span class="l">'+esc(f.l)+'</span><div class="fb-chips">'+f.o.map(function(o){
         return '<label class="fb-chip"><input type="radio" name="'+fid+'" data-k="'+f.id+'" value="'+esc(o)+'"'+(val(f.id)===o?' checked':'')+'><span>'+esc(o)+'</span></label>';}).join('')+'</div>';
     }else if(f.t==='nums'){
-      h+='<span class="l">'+esc(f.l)+'</span><div class="w-nums">'+f.o.map(function(o){
+      h+='<span class="l">'+esc(f.l)+'</span>';
+      if(f.id==='cnt')h+='<div class="w-pre" role="group" aria-label="비율 한 번에 채우기">'+presets(f).map(function(p){
+        return '<button type="button" data-pre="'+p[1].join(',')+'">'+esc(p[0])+'</button>';}).join('')+'</div>';
+      h+='<div class="w-nums">'+f.o.map(function(o){
         var k=f.id+'_'+o[0];
-        return '<label>'+esc(o[1])+'<input type="number" min="0" inputmode="numeric" data-k="'+k+'" value="'+esc(val(k))+'" placeholder="0"></label>';}).join('')+'</div>';
+        return '<label>'+esc(o[1])+'<input type="number" min="0" inputmode="numeric" data-k="'+k+'" value="'+esc(val(k))+'" placeholder="0"></label>';}).join('')+'</div>'
+        +'<p class="w-sum" aria-live="polite">합계 <b data-sum="'+f.id+'">'+total(f)+'</b>건</p>';
     }else{
       h+='<label for="'+fid+'">'+esc(f.l)+'</label>'+(f.t==='area'
         ?'<textarea id="'+fid+'" data-k="'+f.id+'" placeholder="'+esc(f.ph||'')+'">'+esc(val(f.id))+'</textarea>'
@@ -1221,14 +1289,19 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     $('#wReq').innerHTML='<p class="w-h">필수 기재 항목 <i>'+d.req.length+'개</i></p>'+d.req.map(field).join('');
     var fee=FEE[type]||[];
     var OFF='<p class="w-note">오프라인 매장 홍보라면 영업시간, 예약 방식(네이버 예약 등), 주소, 위치 기준점(‘○○ 옆’), 취급 품목·판매 실적 수치를 요청사항에 함께 적습니다.</p>';
-    var h='<p class="w-h">선택 항목</p>'+d.opt.map(function(f){return field(f)+(type==='cafe'&&f.id==='cafes'?OFF:'');}).join('')+field(REVIEW);
+    var had=$('.w-more',form);
+    var open=(had&&had.open)||d.opt.concat([REVIEW]).some(filled)||(FEE[type]||[]).some(function(x){return num('fee_'+x[0]);})||!!(CFG&&(readList()||[]).length);
+    var h='';
     if(type==='cafe'){
       h+='<div class="chk-grp"><label class="fb-chip"><input type="checkbox" data-k="risk"'+(val('risk')?' checked':'')+'><span>'+esc(RISK)+'</span></label><small>고위험 업종 단가: 디럭스 35,000 · 프리미엄 40,000원/건 (로얄은 상담)</small>'
         +'<label class="fb-chip"><input type="checkbox" data-k="clinic"'+(val('clinic')?' checked':'')+'><span>'+esc(CLINIC)+'</span></label><small>병의원은 후기형을 진행하지 않습니다. 체크하면 후기형 칸이 잠깁니다.</small></div>';
     }
+    h+='<details class="fb-d w-more"'+(open?' open':'')+'><summary>+ 추가 옵션 적기 (선택)</summary><div class="w-more-in">'
+      +d.opt.map(function(f){return field(f)+(type==='cafe'&&f.id==='cafes'?OFF:'');}).join('')+field(REVIEW);
     if(fee.length){
       h+='<p class="w-h">추가금 항목 <i>VAT 별도</i></p><div class="fee-list">'+fee.map(feeRow).join('')+'</div>';
     }
+    h+='</div></details>';
     $('#wOpt').innerHTML=h;
     $('#wExample').textContent=EX[type];
     var ref=$('#wRef');if(ref)ref.setAttribute('href','./references.html?tab='+REFTAB[type]+(CLIENT?'&client=1':''));
@@ -1292,6 +1365,8 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     $('#gFill').style.width=(p[0]/p[1]*100)+'%';
     var pt=$('#wProgT'),pf=$('#wProgF');if(pt)pt.textContent=p[0]+'/'+p[1]+' 입력 완료';if(pf)pf.style.width=(p[0]/p[1]*100)+'%';
     F[type].req.forEach(function(f){var el=$('.w-f[data-f="'+f.id+'"]',form);if(el)el.classList.toggle('done',filled(f));});
+    var p2=$('#gProg2');if(p2)p2.textContent='필수 '+p[0]+'/'+p[1]+' 완료';
+    F[type].req.forEach(function(f){var b=$('[data-sum="'+f.id+'"]',form);if(b)b.textContent=total(f);});
     $('#wOut').value=compose();
     persist();
   }
@@ -1314,6 +1389,10 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     var x=e.target.closest&&e.target.closest('.g-x');if(!x)return;
     removeItem(x.getAttribute('data-id'));
   });
+  form.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-pre]');if(!b)return;
+    applyPreset(b.getAttribute('data-pre').split(',').map(Number));
+  });
   /* 추가금 설명 토글 */
   form.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('.fee-tg');if(!b)return;
@@ -1335,7 +1414,14 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     if(done)return ok();
     if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(ok,fail);else fail();
   }
-  $('#gCopy').addEventListener('click',function(){update();copy($('#wOut').value);});
+  $$('#gCopy,#gCopy2').forEach(function(b){b.addEventListener('click',function(){update();copy($('#wOut').value);});});
+  /* 미리보기: PC 는 오른쪽 고정 열, 좁은 화면은 작성 칸 아래 접이식 */
+  var mq=window.matchMedia('(min-width:1024px)'),prev=$('#gPrev'),home=prev.parentNode;
+  function place(){
+    if(mq.matches){$('#gSlot').appendChild(prev);prev.open=true;}
+    else if(prev.parentNode!==home){home.appendChild(prev);prev.open=false;}
+  }
+  mq.addEventListener('change',place);place();
 
   /* 예시 → 작성 칸 채우기 (카페 바이럴) */
   document.addEventListener('click',function(e){
@@ -1406,7 +1492,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     want.forEach(function(x){if(cur.indexOf(x)<0)cur.push(x);});
     meta.loaded[type]=want;setText(cur);chanUi();update();
     toast(CFG.noun+' '+l.length+'곳을 ‘'+(type==='hotdeal'||type==='press'?'희망 매체':'희망 카페')+'’ 칸에 채웠습니다.');
-    if(auto===true){var w=$('.w-f[data-f="'+CFG.fid+'"]',form);if(w)w.scrollIntoView({block:'center'});}
+    if(auto===true){var m=$('.w-more',form);if(m)m.open=true;var w=$('.w-f[data-f="'+CFG.fid+'"]',form);if(w)w.scrollIntoView({block:'center'});}
   }
   function syncEmpty(){
     var old=loadedLines();

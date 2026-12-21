@@ -29,7 +29,7 @@ PAGES = ["index", "instagram", "cafe", "press", "products", "sns-products", "ref
          "package-hotdeal", "proposal", "proposal-1", "proposal-2", "proposal-3", "proposal-4", "proposal-5", "proposal-in-1", "proposal-in-2", "proposal-in-3", "proposal-in-4"]
 DATA_FILES = ["cafe_data.json", "press_data.json", "references_data.json", "data.json", "assets/recommended.json",
               "assets/mock.js", "assets/space.css", "assets/kakao-ctx.js", "assets/nav.css", "assets/nav.js", "assets/unify.js", "assets/power-threads.js", "assets/quote-guide.js", "followers.json", "assets/mock.css", "assets/csvdl.js", "assets/precision.css", "assets/precision.js", "assets/mobile.css", "assets/system.css", "assets/fx.js", "assets/fx.css", "assets/cta.js",
-              "assets/rail.css", "assets/rail.js", "data/insta_posts.json", "press_articles.json",
+              "assets/rail.css", "assets/views.js", "assets/pp8.js", "assets/pp8.css", "data/insta_posts.json", "press_articles.json",
               "assets/og.png", "favicon.ico"]
 # v2/ 는 루트로 보내는 리다이렉트만 남았다
 V2_REDIRECTS = ["index", "products", "sns-products", "cafe", "press", "instagram", "references", "guide", "proposal",
@@ -38,8 +38,8 @@ V2_REDIRECTS = ["index", "products", "sns-products", "cafe", "press", "instagram
 # 페이지에 이 문자열이 있어야 '새 버전이 반영됐다'고 본다
 MARKERS = {
     "proposal.html": ['class="mk"', "3,000"],
-    "products.html": ["assets/nav.js", 'class="sprail"'],
-    "sns-products.html": ['class="sprail"'],
+    "products.html": ["assets/nav.js", 'class="sprail"', "assets/views.js", "assets/pp8.js"],
+    "sns-products.html": ['class="sprail"', "assets/views.js", "assets/pp8.js"],
     "cafe.html": ["recommended.json"],
     "references.html": ['data-tab="press"', "PRESS_CATS"],
     "press_articles.json": ['"c"'],
@@ -104,6 +104,49 @@ def check_http(base, samples):
         for n in needles:
             if n not in body:
                 fails.append(f"{path}: 표식 없음 → {n}")
+    return fails
+
+
+# 뷰 전환 페이지: 사이드바를 하나씩 눌러 '1개만 보임 · 페이지·표 가로 넘침 0' 을 본다
+VIEW_PAGES = ["products.html?client=1", "sns-products.html?client=1"]
+VIEW_JS = """id => {
+  const d = document.documentElement, vis = [...document.querySelectorAll('.sv')].filter(e => e.offsetParent).map(e => e.id);
+  if (vis.join() !== id) return '보이는 섹션 ' + vis.join(',');
+  if (d.scrollWidth > d.clientWidth) return '가로 넘침 ' + d.scrollWidth + '>' + d.clientWidth;
+  const t = [...document.querySelectorAll('.tscroll,table')].find(e => e.offsetParent && e.clientWidth && e.scrollWidth > e.clientWidth + 1);
+  if (t) return '표 가로 넘침 ' + t.scrollWidth + '>' + t.clientWidth;
+  const r = document.querySelector('.sprail').getBoundingClientRect();
+  if (innerWidth > 900 && document.querySelector('.content').getBoundingClientRect().left - r.right > 60) return '사이드바와 본문 사이 빈 갭';
+  return '';
+}"""
+
+
+def check_views(br, base):
+    fails = []
+    for vw, vh, tag in ((1280, 800, "PC1280"), (390, 844, "모바일")):
+        ctx = br.new_context(viewport={"width": vw, "height": vh})
+        for p in VIEW_PAGES:
+            pg = ctx.new_page()
+            errs = []
+            pg.on("pageerror", lambda e, errs=errs: errs.append(str(e)[:80]))
+            try:
+                pg.goto(base + p, wait_until="networkidle", timeout=45000)
+                pg.wait_for_timeout(1200)
+                ids = pg.eval_on_selector_all(".sprail a", "e => e.map(a => a.getAttribute('href').slice(1))")
+                if not ids:
+                    fails.append(f"[{tag}] {p}: 사이드바 메뉴 없음")
+                for i in ids:
+                    pg.click(f'.sprail a[href="#{i}"]', timeout=5000)
+                    pg.wait_for_timeout(300)
+                    bad = pg.evaluate(VIEW_JS, i)
+                    if bad:
+                        fails.append(f"[{tag}] {p} #{i}: {bad}")
+                if errs:
+                    fails.append(f"[{tag}] {p}: 스크립트 에러 {errs[0]}")
+            except Exception as e:  # noqa: BLE001
+                fails.append(f"[{tag}] {p}: 뷰 전환 점검 실패 ({str(e)[:70]})")
+            pg.close()
+        ctx.close()
     return fails
 
 
@@ -192,6 +235,7 @@ def check_render(base):
                     fails.append(f"[{tag}] {p}: 가상 화면 점검 실패 ({str(e)[:70]})")
                 pg.close()
             ctx.close()
+        fails += check_views(br, base)
         br.close()
     return fails
 

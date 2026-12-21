@@ -181,14 +181,14 @@
         box.appendChild(l);
       });
       d.appendChild(box); card.appendChild(d);
-      /* 토글 버튼은 인스타 아이디 바로 아래 줄에 둔다 (펼침 목록은 아래 전체 폭) */
-      var hd = card.querySelector('.pp8-h');
+      /* 토글 버튼은 카드 셋째 줄(성과·상세 옆)에 둔다 (펼침 목록은 아래 전체 폭) */
+      var hd = card.querySelector('.pp8-l3');
       if (hd) {
         var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pp8-pt';
         bt.setAttribute('aria-expanded', 'false'); bt.innerHTML = '게시물 4건<i aria-hidden="true">▾</i>';
         bt.addEventListener('click', function () { d.open = !d.open; });
         d.addEventListener('toggle', function () { bt.setAttribute('aria-expanded', d.open ? 'true' : 'false'); });
-        hd.appendChild(bt); d.classList.add('pp8-posts-x');
+        hd.insertBefore(bt, hd.querySelector('.pp8-btn')); d.classList.add('pp8-posts-x');
       }
     });
   }

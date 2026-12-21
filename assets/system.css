@@ -28,35 +28,35 @@
 .card-price,.mc .mc-start,.prod-price{font-family:var(--mono,"Wanted Sans Variable",monospace);font-variant-numeric:tabular-nums}
 
 /* ── 8개 파워페이지: 미디어 킷 인덱스 (표) ── */
-.pp8-hd,.pp8-card{display:grid;grid-template-columns:34px minmax(0,1.5fr) 78px minmax(0,1.5fr) minmax(0,1fr) 150px;column-gap:16px;align-items:center}
-.pp8-hd{padding:9px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-family:var(--mono,"Wanted Sans Variable",monospace);font-size:11px;letter-spacing:.04em;color:var(--ink-3);margin-top:18px}
-.pp8-hd span:nth-child(3){text-align:right}
-.pp8-grid{display:block!important;margin-top:0!important;gap:0!important}
-.pp8-card{padding:14px 0!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important;grid-template-areas:"no n f d r b" "no h f d r b"}
-.pp8-card:hover{background:var(--paper-2)!important}
-.pp8-card .pp8-no{grid-area:no;position:static;font-family:var(--mono,"Wanted Sans Variable",monospace);font-size:13px;color:var(--ink-3)}
-.pp8-card .pp8-n{grid-area:n;margin:0;font-size:16px}
-.pp8-card .pp8-h{grid-area:h;margin:3px 0 0;font-size:12px}
-.pp8-card .pp8-f{grid-area:f;position:static;text-align:right;font-family:var(--mono,"Wanted Sans Variable",monospace);font-variant-numeric:tabular-nums;font-size:15px;font-weight:700}
-.pp8-card .pp8-d{grid-area:d;margin:0;font-size:13px;line-height:1.55}
-.pp8-card .pp8-row{grid-area:r;display:flex;flex-direction:column;gap:2px;margin:0;border:0;padding:0}
-.pp8-card .pp8-p{font-family:var(--mono,"Wanted Sans Variable",monospace);font-variant-numeric:tabular-nums;font-weight:700}
-.pp8-card .pp8-btn{grid-area:b;margin:0;white-space:nowrap}
-.pp8-posts{grid-column:1/-1;margin-top:4px}
-.pp8-posts>summary{cursor:pointer;display:inline-flex;align-items:center;min-height:30px;padding:0 2px;font-size:12.5px;font-weight:700;color:var(--accent-ink);list-style:none}
-.pp8-posts>summary::-webkit-details-marker{display:none}
-.pp8-posts>summary::after{content:" ▾";margin-left:4px}
-.pp8-posts[open]>summary::after{content:" ▴"}
-.pp8-pl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.pp8-pl a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:56px;padding:10px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12.5px;font-weight:600}
-.pp8-pl a span{font-family:var(--mono,"Wanted Sans Variable",monospace);font-size:11px;font-weight:400;color:var(--ink-3)}
-.pp8-pl a:hover{background:var(--paper-2)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 @media (max-width:768px){
-  .pp8-hd{display:none}
-  .pp8-card{grid-template-columns:30px minmax(0,1fr) auto;grid-template-areas:"no n f" "no h h" "no d d" "no r r" "b b b";row-gap:4px}
-  .pp8-card .pp8-row{flex-direction:row;gap:12px}
-  .pp8-card .pp8-btn{width:100%;min-height:44px;margin-top:8px}
-  .pp8-pl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  
+  
+  
+  
+  
 }
 
 /* ── 티어 매트릭스 (제안서 패키지 비교) ── */
@@ -93,8 +93,8 @@
 /* 제안서 카드류도 헤어라인 칸으로 */
 article.type .card,article.type .why article,article.type .reco{border-radius:0!important;box-shadow:none!important}
 
-@media (max-width:768px){.pp8-posts>summary{min-height:44px}}
-.pp8-card .pp8-h{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+@media (max-width:768px){}
+
 
 /* ── products: 주력 6종 배경 통일 · 하위 옵션 패널을 그리드 안으로 · 추가 옵션 표 글자 줄바꿈 ── */
 html body .mcards>.mc:first-child,html body .mcards>.mc:last-child{background:transparent!important;background-image:none!important}
@@ -108,8 +108,8 @@ html body .otag,html body .oname{white-space:normal!important;overflow:visible!i
 /* ── v6: 스위스 그리드 매트릭스(PC) · 금액 탭 스위치(모바일) ── */
 .tiermx table{border-top:1px solid var(--ink)}
 .tiermx th,.tiermx td{border-radius:0}
-.tiermx thead th.tmx-rec{border-top:4px solid #1E6C78;background:#EAF4F5}
-.tiermx td.tmx-rec,.tiermx tfoot td.tmx-rec{background:#EAF4F5}
+.tiermx thead th.tmx-rec{border-top:4px solid #1E6C78;background:#F2F3F5}
+.tiermx td.tmx-rec,.tiermx tfoot td.tmx-rec{background:#F2F3F5}
 .tiermx .tmx-rec .tmx-r{color:#1E6C78;font-weight:700}
 .tiermx .tmx-rec .tmx-p{color:#1E6C78}
 .tiermx .tmx-d{color:#1E6C78}
@@ -151,7 +151,7 @@ html body .jump a{flex:none;font-size:11.5px;padding:0 10px;min-height:36px}
   .tg.core>summary{position:relative;padding-right:224px;align-items:center}
   .tg.core>summary .core-b{position:absolute;right:16px;top:50%;margin:0;transform:translateY(-50%)}
 }
-html body .bridge,html body .x12-bridge{font-size:12.5px;line-height:1.75;padding:9px 12px;border-left:2px solid #BFE0E4;border-radius:0 8px 8px 0;background:#F7F6F2;color:#3A3F42;font-weight:500}
+html body .bridge,html body .x12-bridge{font-size:12.5px;line-height:1.75;padding:9px 12px;border-left:2px solid #DDE1E6;border-radius:0 8px 8px 0;background:#F7F6F2;color:#3A3F42;font-weight:500}
 
 /* ── v6: 8개 지면 바로가기 · 버튼 카드 높이 통일 ── */
 html body .ig8>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
@@ -163,7 +163,7 @@ html body .ch-btns{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-i
 html body .ch-btns a{min-height:76px}
 html body .ch-btns a b::after{content:"\00a0↗";white-space:nowrap}
 html body .ch-btns a:only-child,html body .ch-btns a:last-child:nth-child(odd){grid-column:1/-1}
-.pp8-pl a{min-height:56px}
+
 
 /* ── v7: 모바일 목차 칩 390px 한 화면에 다 들어가게 · 8개 지면 이름 말줄임 방지 ── */
 @media (max-width:768px){

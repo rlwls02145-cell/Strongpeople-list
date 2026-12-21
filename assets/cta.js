@@ -185,7 +185,7 @@
     + '.spfloat a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:60px;height:60px;border-radius:50%!important;background:#fff;color:#12233D;border:1px solid #DDE2E9;box-shadow:0 6px 18px rgba(18,35,61,.18);font-size:10px;font-weight:800;line-height:1;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}'
     + '.spfloat a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'
     + '.spfloat a.k{background:#12233D;border-color:#12233D;color:#fff}'
-    + '.spfloat a.p{background:#39D2B4;border-color:#39D2B4;color:#08262B}'
+    + '.spfloat a.p{background:#8FCBD2;border-color:#8FCBD2;color:#08262B}'
     + '.spfloat a:hover{filter:brightness(.94)}'
     + '@media (max-width:768px){.spfloat{right:10px;gap:8px}.spfloat a{width:52px;height:52px;font-size:9px}.spfloat a svg{width:19px;height:19px}}'
     /* 하단 도크: 견적·선택 바가 켜지면 플로팅과 맨 위로 버튼을 숨긴다 */

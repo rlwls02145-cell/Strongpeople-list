@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>사내 카페 도구 · 강한사람들</title>
 <style>
-:root{--ink:#1c2b2e;--mut:#5d6f73;--line:#d9e4e6;--bg:#f4f8f8;--card:#fff;--mint:#8FCBD2;--deep:#1E6C78;--bad:#b3261e;--ok:#1b7a4b}
+:root{--ink:#1c2b2e;--mut:#5d6f73;--line:#DDE1E6;--bg:#F5F6F7;--card:#fff;--mint:#8FCBD2;--deep:#1E6C78;--bad:#b3261e;--ok:#1b7a4b}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 .wrap{max-width:1180px;margin:0 auto;padding:16px 14px 60px}
@@ -38,7 +38,7 @@ label.ck{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
 table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px}
 th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-th{background:#eef5f6;position:sticky;top:0}
+th{background:#F2F3F5;position:sticky;top:0}
 td.n,th.n{text-align:right}
 .cnt{font-weight:700;color:var(--deep)}
 .hide{display:none!important}
@@ -48,7 +48,7 @@ td.n,th.n{text-align:right}
 .badge.on{background:#e3f4ea;border-color:#9bd3b3;color:var(--ok)}.badge.wn{background:#fff3df;border-color:#f0c77a;color:#8a5a00}
 .acc{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;background:#fff}
 .acc .l1{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.cp{border:1px dashed var(--deep);background:#f3fafb;border-radius:6px;padding:2px 8px;cursor:pointer;font:inherit;font-weight:700;color:var(--deep)}
+.cp{border:1px dashed var(--deep);background:#F5F6F7;border-radius:6px;padding:2px 8px;cursor:pointer;font:inherit;font-weight:700;color:var(--deep)}
 .mini{padding:4px 10px;font-size:12px;border-radius:6px;border:1px solid var(--deep);background:#fff;color:var(--deep);font-weight:700;cursor:pointer}
 .mini.t{border-color:#777;color:#555}
 .pmchip{display:inline-flex;gap:4px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:2px 4px 2px 10px;background:#fff}
@@ -64,6 +64,7 @@ td.n,th.n{text-align:right}
     <button role="tab" id="tabA" aria-selected="true" data-t="A">A · 카페리스트 .xlsx 추출</button>
     <button role="tab" id="tabB" aria-selected="false" data-t="B">B · 활정·등급하락·탈퇴 시트 반영</button>
     <button role="tab" id="tabC" aria-selected="false" data-t="C">C · 발행 가능 계정 찾기</button>
+    <button role="tab" id="tabD" aria-selected="false" data-t="D">D · 전체 레퍼런스 검색</button>
   </div>
   <p class="note" id="loadMsg">카페 데이터를 불러오는 중…</p>
 
@@ -186,6 +187,21 @@ td.n,th.n{text-align:right}
     <div class="card"><h2>최근 반영 이력 <span class="note">(최근 20건 · 잘못 누른 건은 [되돌리기])</span> <button class="btn sec" type="button" data-hrefresh style="padding:3px 10px;margin-left:6px">새로고침</button></h2>
       <div class="tw"><table class="histT"><thead><tr><th>시각</th><th>카페</th><th>계정 ID</th><th>변경</th><th></th></tr></thead><tbody></tbody></table></div></div>
   </section>
+
+  <!-- ───────── 탭 D ───────── -->
+  <section id="paneD" class="hide">
+    <div class="card">
+      <h2>전체 레퍼런스 검색 <span class="note">(최근 3개월 발행분 + 공개 레퍼런스 · 조회 기준 미달 건 포함 · 카페명·글 제목·분류)</span></h2>
+      <div class="row"><input type="text" id="dQ" class="grow" placeholder="예: 골프, 필라테스 (2글자 이상)" autocomplete="off" maxlength="30"><button class="btn" id="dGo" type="button">검색</button></div>
+      <p class="note" id="dMsg"></p>
+    </div>
+    <div class="card">
+      <h2>고객에게 보낼 사례 <span class="note" id="dCnt">3~5건 선택</span></h2>
+      <div class="row"><button class="btn" id="dCopy" type="button" disabled>카톡 복사</button><button class="btn sec" id="dLink" type="button" disabled>맞춤 공유 링크 생성</button></div>
+      <p class="note" id="dOut" style="word-break:break-all"></p>
+      <div class="tw" style="margin-top:10px;max-height:520px"><table id="dTb"><thead><tr><th>선택</th><th>발행일</th><th>카페</th><th>글 제목</th><th>분류</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
 </div>
 
 <div id="guard" class="hide">사내 전용 페이지입니다. 고객용 화면에서는 열리지 않습니다.</div>
@@ -265,6 +281,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
       $('paneA').classList.toggle('hide', t !== 'A');
       $('paneB').classList.toggle('hide', t !== 'B');
       $('paneC').classList.toggle('hide', t !== 'C');
+      $('paneD').classList.toggle('hide', t !== 'D');
       if (t === 'B' || t === 'C') loadHist();
     });
   });
@@ -538,7 +555,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     var rowHtml = function (c) { var off = EXC.has(keyOf(c)); return '<tr' + (off ? ' style="opacity:.45;text-decoration:line-through"' : '') + '><td><input type="checkbox" data-k="' + esc(keyOf(c)) + '"' + (off ? '' : ' checked') + ' aria-label="이 카페 포함"></td>' + toRow(c).map(function (v, i) { return '<td class="' + (i === 6 ? 'n' : '') + '">' + esc(i === 6 && v ? v.toLocaleString() : v) + '</td>'; }).join('') + '</tr>'; };
     var band = function (t) { return '<tr><td colspan="10" style="background:#D9EAD3;font-weight:700;white-space:normal">' + esc(t) + '</td></tr>'; };
     r.all.forEach(function (g) {
-      if (r.all.length > 1 && (g.upper.length + g.lower.length)) html.push('<tr><td colspan="10" style="background:#eef5f6;font-weight:700">시트: ' + esc(g.name) + '</td></tr>');
+      if (r.all.length > 1 && (g.upper.length + g.lower.length)) html.push('<tr><td colspan="10" style="background:#F2F3F5;font-weight:700">시트: ' + esc(g.name) + '</td></tr>');
       html.push(band(BANNER_TOP));
       g.upper.forEach(function (c) { if (shown < LIM) { html.push(rowHtml(c)); shown++; } else cut = true; });
       if (g.lower.length) {
@@ -964,6 +981,68 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
       }).catch(function (er) { $('cMsg').innerHTML = '<span class="warn">전송 실패: ' + esc(er.message) + '</span>'; st.disabled = false; });
     }
   }
+
+  /* ═════════ 탭 D · 전체 레퍼런스 검색 ═════════
+     저장소의 공개 자료(최근 3개월 발행 피드 + 레퍼런스)에서만 찾는다. 업체명(brand)은 읽지 않는다. */
+  var D_ITEMS = [], D_SEL = [], D_DATA = null;
+  var dNorm = function (s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); };
+  function dLoad() {
+    if (D_DATA) return Promise.resolve(D_DATA);
+    var get = function (u) { return fetch(u + '?_=' + Date.now()).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
+    return Promise.all([get('data/cafe_feed.json'), get('references_data.json')]).then(function (a) {
+      var rows = (a[0].items || []).map(function (x) { return { date: x.date, cafe: x.cafe, title: x.title, url: x.url, category: x.category_raw }; });
+      Object.keys(a[1]).forEach(function (k) { (a[1][k] || []).forEach(function (g) { (g.rows || []).forEach(function (r) {
+        rows.push({ date: '', cafe: r.cname || '', title: r.n || '', url: r.u || '', category: g.label || '' });
+      }); }); });
+      return (D_DATA = rows);
+    });
+  }
+  function dShow(items, total) {
+    D_ITEMS = items; D_SEL = [];
+    $('dMsg').textContent = '검색 결과 ' + total + '건' + (total > items.length ? ' 중 최신 ' + items.length + '건' : '');
+    $('dOut').textContent = '';
+    $('dTb').querySelector('tbody').innerHTML = items.map(function (x, i) {
+      var link = /^https?:\/\//i.test(x.url) ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.title || x.url) + '</a>' : esc(x.title);
+      return '<tr><td><input type="checkbox" data-d="' + i + '" aria-label="선택"></td><td>' + esc(x.date) + '</td><td>' + esc(x.cafe) + '</td><td style="white-space:normal;min-width:240px">' + link + '</td><td>' + esc(x.category) + '</td></tr>';
+    }).join('');
+    dSync();
+  }
+  function dSync() {
+    var ok = D_SEL.length > 0 && D_SEL.length >= Math.min(3, D_ITEMS.length);
+    $('dCnt').textContent = D_SEL.length + '건 선택 (3~5건)';
+    $('dCopy').disabled = !ok; $('dLink').disabled = !ok;
+  }
+  function dSearch() {
+    var n = dNorm($('dQ').value);
+    if (n.length < 2) { $('dMsg').innerHTML = '<span class="warn">2글자 이상 입력해 주십시오.</span>'; return; }
+    $('dMsg').textContent = '검색 중…';
+    dLoad().then(function (rows) {
+      var seen = {};
+      var hit = rows.filter(function (x) { if (!x.url || seen[x.url] || dNorm(x.title + x.cafe + x.category).indexOf(n) < 0) return false; seen[x.url] = 1; return true; })
+        .sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+      dShow(hit.slice(0, 50), hit.length);
+    }).catch(function (e) { $('dMsg').innerHTML = '<span class="warn">검색 실패: ' + esc(e.message) + '</span>'; });
+  }
+  function dPicked() { return D_SEL.map(function (i) { return D_ITEMS[i]; }); }
+  function dB64(t) { var b = new TextEncoder().encode(t), s = ''; b.forEach(function (c) { s += String.fromCharCode(c); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  $('dGo').addEventListener('click', dSearch);
+  $('dQ').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) dSearch(); });
+  $('dTb').addEventListener('change', function (e) {
+    var c = e.target.closest('input[data-d]'); if (!c) return;
+    var i = +c.getAttribute('data-d');
+    if (c.checked) { if (D_SEL.length >= 5) { c.checked = false; $('dOut').textContent = '최대 5건까지 고를 수 있습니다.'; return; } D_SEL.push(i); }
+    else D_SEL = D_SEL.filter(function (x) { return x !== i; });
+    dSync();
+  });
+  $('dCopy').addEventListener('click', function () {
+    var t = '[강한사람들] 진행 사례\n\n' + dPicked().map(function (x, i) { return (i + 1) + '. ' + x.title + (x.cafe ? ' · ' + x.cafe : '') + '\n' + x.url; }).join('\n\n');
+    copyText(t, function (ok) { $('dOut').textContent = ok ? '카톡 문구를 복사했습니다.' : '복사에 실패했습니다.'; });
+  });
+  $('dLink').addEventListener('click', function () {
+    var items = dPicked().filter(function (x) { return /^https?:\/\//i.test(x.url); }).map(function (x) { return [x.title, x.cafe, x.date, x.url]; });
+    var u = new URL('references.html?client=1', location.href).href + '#pick=' + dB64(JSON.stringify({ v: 1, items: items }));
+    copyText(u, function (ok) { $('dOut').innerHTML = (ok ? '링크를 복사했습니다. ' : '') + '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.length > 90 ? u.slice(0, 90) + '…' : u) + '</a>'; });
+  });
 })();
 </script>
 </body>

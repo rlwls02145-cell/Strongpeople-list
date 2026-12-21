@@ -1,0 +1,37 @@
+/* 대표 파워페이지 8 · 2열×4줄, 카드 안 3줄 계층 */
+html body .pp8-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+html body .pp8-card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:16px;border:1px solid var(--line,#E0DCD4);border-radius:14px;background:var(--paper,#FBFAF7);text-align:left}
+.pp8-card p,.pp8-card h3{margin:0}
+.pp8-l1{display:flex;align-items:center;gap:10px}
+.pp8-ck{display:flex;align-items:center;justify-content:center;width:28px;height:28px;margin:-4px;cursor:pointer}
+.pp8-ck input{width:18px;height:18px;accent-color:#1E6C78}
+.pp8-card .pp8-no{font-size:11px;font-weight:800;color:var(--ink-3,#777)}
+.pp8-id{flex:1;min-width:0}
+.pp8-card .pp8-n{font-size:16px;font-weight:900;line-height:1.35;letter-spacing:-.03em}
+.pp8-card .pp8-n a{color:inherit;text-decoration:none}
+.pp8-card .pp8-h{font-size:12px;color:var(--ink-3,#777);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp8-card .pp8-h a{color:inherit;text-decoration:none}
+.pp8-num1{display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap}
+.pp8-card .pp8-f{font-size:24px;font-weight:900;line-height:1.15;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.pp8-card .pp8-p{font-size:13px;font-weight:800;color:#155059}
+.pp8-l2{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pp8-card .pp8-d{flex:1 1 100%;font-size:13px;font-weight:600;line-height:1.5;color:var(--ink-2,#444)}
+.pp8-story,.pp8-th{padding:3px 9px;border:1px solid var(--line,#E0DCD4);border-radius:999px;background:#fff;font-size:11.5px;font-weight:700;color:var(--ink-2,#444);text-decoration:none}
+.pp8-l3{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line,#E0DCD4)}
+.pp8-card .pp8-perf{flex:1 1 140px;min-width:0;font-size:12.5px;font-weight:800}
+.pp8-perf a{color:#1E6C78;text-decoration:none}
+html body .pp8-card :is(.pp8-btn,.pp8-pt){display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:36px;margin:0;padding:0 12px;border:1px solid var(--line,#E0DCD4);border-radius:9px;background:#fff;color:var(--ink,#111);font:inherit;font-size:12.5px;font-weight:800;text-decoration:none;cursor:pointer}
+html body .pp8-card .pp8-btn{background:#12233D;border-color:#12233D;color:#fff}
+.pp8-pt i{margin-left:4px;font-style:normal}
+.pp8-posts>summary{display:none}
+.pp8-pl{display:grid;gap:6px}
+.pp8-pl a{display:block;padding:9px 12px;border:1px solid var(--line,#E0DCD4);border-radius:9px;background:#fff;font-size:12.5px;font-weight:700;color:var(--ink,#111);text-decoration:none}
+.pp8-bar{position:fixed;left:calc(var(--rail-w,0px) + 12px);right:12px;bottom:12px;z-index:120;display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:860px;margin:0 auto;padding:12px 16px;border-radius:14px;background:#12233D;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.pp8-bar[hidden]{display:none}
+.pp8-bar p{flex:1 1 220px;margin:0;font-size:14px;font-weight:700;line-height:1.5}
+.pp8-bar s{opacity:.6;margin:0 4px}.pp8-bar strong{font-size:19px;font-weight:900}
+.pp8-bar em{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;background:#8FCBD2;color:#08262B;font-style:normal;font-size:12px;font-weight:900}
+.pp8-bar button{min-height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:9px;background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.pp8-bar .pp8-copy{background:#8FCBD2;border-color:#8FCBD2;color:#08262B}
+.pp8-bar .pp8-copy:disabled{opacity:.45;cursor:default}
+@media (max-width:760px){.pp8-card .pp8-perf{flex-basis:100%}html body .pp8-card .pp8-l3>:is(.pp8-btn,.pp8-pt){flex:1}html body .pp8-grid{grid-template-columns:minmax(0,1fr)}html body .pp8-card{padding:13px 12px}.pp8-card .pp8-f{font-size:21px}}

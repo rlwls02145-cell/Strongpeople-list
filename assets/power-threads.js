@@ -1,11 +1,11 @@
 /* 파워 스레드(팔로워 1만+) 6개 계정 클릭 리스트 — [data-power-threads] 자리에 그리고, window.PowerThreads.html()로도 쓴다 */
 (function () {
   var A = [
-    ['여행여기서행복할것', '4.7만', 'travel_behappyhere', '33.2만'],
+    ['여행, 여기서 행복할 것', '4.7만', 'travel_behappyhere', '33.2만'],
     ['일상기록', '2.7만', 'rest_behappyhere', '16.7만'],
     ['오늘밥뭐먹을래', '1.6만', '5neul.bab', '18.9만'],
     ['이슈포인트', '1.5만', 'issue__point', '25.3만'],
-    ['일상의모든것', '1.5만', 'daily.all_', '64.6만'],
+    ['일상의 모든것', '1.5만', 'daily.all_', '64.6만'],
     ['남녀생활백서', '1만', 'menwgirl', '39.4만']
   ];
   var CSS = '.pwt{margin:16px 0;padding:14px 16px;border:1px solid var(--line,#ddd);border-radius:14px;background:var(--paper-2,#f5f5f5)}'
@@ -16,7 +16,7 @@
     + '.pwt-n{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:var(--ink,#111)}'
     + '.pwt-n i{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:var(--accent,#1E6C78);border-radius:5px;padding:2px 6px}'
     + '.pwt-r{display:flex;flex-wrap:wrap;gap:6px}'
-    + '.pwt-r a{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;line-height:1.2;text-decoration:none;color:var(--accent-ink,#155059);background:var(--accent-soft,#E7F0F1);border:1px solid rgba(30,108,120,.28)}'
+    + '.pwt-r a{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;line-height:1.2;text-decoration:none;color:var(--accent-ink,#155059);background:var(--accent-soft,#F2F3F5);border:1px solid rgba(30,108,120,.28)}'
     + '.pwt-r a b{font-weight:800;color:var(--ink,#111)}'
     + '.pwt-r a.ig{color:var(--ink-2,#444);background:transparent;border-color:var(--line,#ccc)}'
     + '.pwt-f{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.pwt-f select,.pwt-f input{min-height:40px;padding:6px 10px;border:1px solid var(--line,#ccc);border-radius:8px;background:var(--paper,#fff);color:var(--ink,#111);font:inherit;font-size:13px;max-width:100%}.pwt-f select{flex:1 1 260px;min-width:0}.pwt-f label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}.pwt-f input{width:90px}'
