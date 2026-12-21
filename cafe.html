@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>강한사람들 카페 총정리 리스트</title>
-<meta name="description" content="네이버 카페 3,000개+를 등급·업종별로 정리했어요. 카페 바이럴 1건 13,000원부터예요.">
+<meta name="description" content="네이버 카페 3,000개+를 등급·업종별로 정리했습니다. 카페 바이럴 1건 13,000원부터입니다.">
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
@@ -12,14 +12,14 @@
 <meta property="og:site_name" content="(주)강한사람들">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="강한사람들 카페 총정리 리스트">
-<meta property="og:description" content="네이버 카페 3,000개+를 등급·업종별로 정리했어요. 카페 바이럴 1건 13,000원부터예요.">
+<meta property="og:description" content="네이버 카페 3,000개+를 등급·업종별로 정리했습니다. 카페 바이럴 1건 13,000원부터입니다.">
 <meta property="og:image" content="https://proposal.strongpeople-ad.com/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://proposal.strongpeople-ad.com/assets/og.png">
 <meta name="twitter:title" content="강한사람들 카페 총정리 리스트">
-<meta name="twitter:description" content="네이버 카페 3,000개+를 등급·업종별로 정리했어요. 카페 바이럴 1건 13,000원부터예요.">
+<meta name="twitter:description" content="네이버 카페 3,000개+를 등급·업종별로 정리했습니다. 카페 바이럴 1건 13,000원부터입니다.">
 <script>
 /* 데이터 요청을 큰 스크립트보다 먼저 시작 — 매일 시트 동기화되므로 매번 최신 여부만 확인(no-cache) */
 window.__cafeP = fetch('./cafe_data.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
@@ -730,6 +730,7 @@ body:has(.cart-bar.show) .spfab,body:has(.cart-bar.show) .spquick,body:has(.cart
 @media (max-width:640px){ .cart-inner .cart-info,.cart-inner .cart-btns{flex:1 1 100%} .cart-btns{flex-wrap:wrap} }
 </style>
 <style>@media (max-width:899px){.toptools>.gcards-open{grid-column:1/-1;min-width:0}}</style>
+<link rel="stylesheet" href="./assets/space.css?v=2">
 </head>
 <body>
 
@@ -880,7 +881,7 @@ body:has(.cart-bar.show) .spfab,body:has(.cart-bar.show) .spquick,body:has(.cart
 
   <div class="summary-bar">
     <span id="resultCount">불러오는 중...</span>
-    <span id="summaryHint">체크한 카페로 문의 문구가 바로 만들어져요</span>
+    <span id="summaryHint">체크한 카페로 문의 문구가 바로 만들어집니다</span>
     <button type="button" class="csvbtn" id="csvBtn" title="지금 화면에 보이는 목록을 엑셀에서 열리는 CSV 파일로 저장합니다">엑셀(CSV) 내려받기</button>
   </div>
 
@@ -901,7 +902,7 @@ body:has(.cart-bar.show) .spfab,body:has(.cart-bar.show) .spquick,body:has(.cart
     <div class="sf-in">
       <div class="sf-brand">
         <b>(주)강한사람들 · 그느드컴퍼니</b>
-        <p>네이버 카페바이럴·핫딜·블로그·언론홍보·스레드를 직접 집행해요.</p>
+        <p>네이버 카페바이럴·핫딜·블로그·언론홍보·스레드를 직접 집행합니다.</p>
         <p>서울 영등포구 당산로 49길 22 현대리버사이드 2층 (당산역 도보 3분)</p>
       </div>
       <div class="sf-col">
@@ -963,7 +964,7 @@ body:has(.cart-bar.show) .spfab,body:has(.cart-bar.show) .spquick,body:has(.cart
       <label for="qPrm">프리미엄 <small>18,000원</small><input id="qPrm" data-g="prm" type="number" inputmode="numeric" min="0" max="9999" step="1" placeholder="0" aria-label="프리미엄 건수"></label>
       <label for="qRoyal">로얄 <small>35,000원</small><input id="qRoyal" data-g="royal" type="number" inputmode="numeric" min="0" max="9999" step="1" placeholder="0" aria-label="로얄 건수"></label>
     </div>
-    <p class="sel-hint">카페별 건수와 등급 칸은 서로 자동으로 맞춰져요.</p>
+    <p class="sel-hint">카페별 건수와 등급 칸은 서로 자동으로 맞춰집니다.</p>
     <label class="sel-opt" for="selNight"><input type="checkbox" id="selNight"><span>주말 · 야간(18:00 이후) 발행 <small>+10,000원/건</small></span></label>
     <div class="sel-sum" id="selSum" aria-live="polite"></div>
     <div class="sel-btns">
@@ -1059,7 +1060,7 @@ function sqCopy(text, okMsg) {
     let ok = false;
     try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
     document.body.removeChild(ta);
-    sqToast(ok ? okMsg : '복사가 차단되었습니다. 문구를 길게 눌러 복사해 주세요.');
+    sqToast(ok ? okMsg : '복사가 차단되었습니다. 문구를 길게 눌러 복사해 주십시오.');
   };
   if (navigator.clipboard && window.isSecureContext) {
     navigator.clipboard.writeText(text)
@@ -1087,7 +1088,7 @@ function bindClientLink() {
   btn.onclick = () => {
     const u = new URL(location.href);
     u.searchParams.set('client', '1');
-    sqCopy(u.toString(), '고객용 링크를 복사했습니다. 이 링크를 고객에게 보내세요.');
+    sqCopy(u.toString(), '고객용 링크를 복사했습니다. 이 링크를 고객에게 보내십시오.');
   };
 }
 applyClientNav();
@@ -1221,7 +1222,7 @@ function applyData(d, rec) {
 
   const nb = document.getElementById('noticeBody');
   nb.innerHTML = '<p>' + esc(String(d.notice).split('\n').filter(l => l.indexOf('발행 가능 여부') < 0).join('\n')) + '</p>' +
-    '<p>※ 일정은 카페마다 달라서 상담 때 알려요.</p>';
+    '<p>※ 일정은 카페마다 달라서 상담 때 알립니다.</p>';
 
   IDX.clear();
   d.cafes.forEach((c, i) => IDX.set(c, i));
@@ -1261,7 +1262,7 @@ function buildRecPanel() {
   });
   const mb = document.getElementById('recPanelMore');
   if (mb) {
-    const label = open => open ? '접기 ▴' : '더보기 ▾ (전체 ' + list.length.toLocaleString('ko-KR') + '곳)';
+    const label = open => open ? '접기 ▴' : '더보기 ▾';
     ul.classList.add('fold'); mb.hidden = list.length <= 12; mb.setAttribute('aria-expanded', 'false'); mb.textContent = label(false);
     mb.onclick = () => { const open = ul.classList.toggle('fold') === false; mb.setAttribute('aria-expanded', String(open)); mb.textContent = label(open); };
   }
@@ -1277,7 +1278,7 @@ function buildCatTabs() {
   const hotN = d.cafes.filter(c => c[10]).length;
   const recN = d.cafes.filter(c => REC_SET.has(c)).length;
   const tabs = [];
-  tabs.push('<button class="cattab' + (D.cat === -1 && !D.special ? ' active' : '') + '" data-kind="all" type="button">업종 전체 <small>' + base.length.toLocaleString('ko-KR') + '</small></button>');
+  tabs.push('<button class="cattab' + (D.cat === -1 && !D.special ? ' active' : '') + '" data-kind="all" type="button">업종 전체 <small>' + (base.length === d.cafes.length ? '3,000+' : base.length.toLocaleString('ko-KR')) + '</small></button>');
   d.c1s.forEach((label, i) => {
     tabs.push('<button class="cattab' + (D.cat === i ? ' active' : '') + '" data-kind="cat" data-i="' + i + '" type="button">'
       + esc(label) + ' <small>' + (counts[i] || 0).toLocaleString('ko-KR') + '</small></button>');
@@ -1289,7 +1290,7 @@ function buildCatTabs() {
   wrap.innerHTML = tabs.join('');
   buildRecPanel();
   const hint = document.getElementById('catHint');
-  if (hint) hint.textContent = '업종 숫자는 전체 ' + d.cafes.length.toLocaleString('ko-KR') + '곳 기준입니다';
+  if (hint) hint.textContent = '업종 숫자는 전체 카페 3,000개+ 기준입니다';
   wrap.querySelectorAll('.cattab').forEach(b => {
     b.onclick = () => {
       const k = b.dataset.kind;
@@ -1487,7 +1488,7 @@ function renderList() {
 
   if (!rows.length) {
     R = null;
-    body.innerHTML = '<div class="empty">조건에 맞는 카페가 없어요. 업종이나 필터를 조금 넓혀 보세요.</div>';
+    body.innerHTML = '<div class="empty">조건에 맞는 카페가 없습니다. 업종이나 필터를 조금 넓혀 보십시오.</div>';
     document.getElementById('resultCount').innerHTML = '조건에 맞는 카페 <b>0</b>곳';
     return;
   }
@@ -1502,7 +1503,7 @@ function renderList() {
   });
   if (D.cat === -1 && !D.special) {
     /* 전체 탭: 업종 묶음 없이 통합 표 하나로 (정렬은 위 선택 그대로) */
-    groups.push({ rec: false, title: '전체 카페', cat: -1, list: rows, note: '업종은 표의 업종 열에서 확인하세요' });
+    groups.push({ rec: false, title: '전체 카페', cat: -1, list: rows, note: '업종은 표의 업종 열에서 확인하십시오' });
   } else Array.from(byCat.keys()).sort((a, b) => a - b).forEach(k => {
     groups.push({ rec: false, title: d.c1s[k] || '기타', cat: k, list: byCat.get(k), note: D.special ? SPECIAL_LABEL[D.special] : '' });
   });
@@ -1510,8 +1511,8 @@ function renderList() {
   R = { token: (R ? R.token : 0) + 1, groups, gi: 0, ri: 0, done: 0, total: rows.length, view, body };
   groups.forEach(g => { g.el = null; });
   document.getElementById('resultCount').innerHTML =
-    (rows.length === d.cafes.length ? '전체 ' : '') + '<b>' + rows.length.toLocaleString('ko-KR') + '</b>곳'
-    + (rows.length === d.cafes.length ? '' : ' · 전체 ' + d.cafes.length.toLocaleString('ko-KR') + '곳');
+    (rows.length === d.cafes.length ? '전체 <b>3,000개+</b>' : '<b>' + rows.length.toLocaleString('ko-KR') + '</b>곳')
+    + (rows.length === d.cafes.length ? '' : ' · 전체 3,000개+');
 
   renderMore(FIRST_ROWS);
 }
@@ -1574,7 +1575,7 @@ function watchMore() {
   const left = remainingRows();
   if (!left) { wrap.hidden = true; if (moreIO) moreIO.disconnect(); return; }
   wrap.hidden = false;
-  btn.textContent = '아래 카페 ' + left.toLocaleString('ko-KR') + '곳이 이어서 나옵니다 (눌러서 바로 보기)';
+  btn.textContent = '아래 카페가 이어서 나옵니다 (눌러서 바로 보기)';
   if (!('IntersectionObserver' in window)) {
     requestAnimationFrame(() => renderMore(CHUNK));
     return;
@@ -1757,7 +1758,7 @@ function updateTotals() {
   const n = SEL.rows.length;
   document.getElementById('selAmt').innerHTML = (n || q.N)
     ? `${nf(q.total)}원 <small>~ VAT 별도</small>`
-    : `— <small>카페를 체크하세요</small>`;
+    : `— <small>카페를 체크하십시오</small>`;
   document.getElementById('selListN').textContent = n + '곳 · 총 ' + nf(q.N) + '건' + (q.plus ? ' (1+1 무료 ' + nf(q.plus) + '건 포함 · 총 ' + nf(q.N + q.plus) + '건 발행)' : '');
   const parts = [];
   if (q.N > 0) parts.push(`<span>등급 합계 ${nf(q.sub)}원 (${nf(q.N)}건)</span>`);
@@ -1768,7 +1769,7 @@ function updateTotals() {
   if (q.plus) parts.unshift(`<span class="plus1">${realText(q)}</span>`);
   if (q.plus) parts.push('<span>추가분 A/S 제외</span>');
   else if (q.N > 0) parts.push('<span class="plus1-no">스탠다드는 1+1 미적용</span>');
-  if (!q.N) parts.push('<span class="warn">등급별 건수를 입력해 주세요</span>');
+  if (!q.N) parts.push('<span class="warn">등급별 건수를 입력해 주십시오</span>');
   else if (q.N < MIN_QTY) parts.push(`<span class="warn">최소 진행 ${MIN_QTY}건부터입니다</span>`);
   document.getElementById('selSum').innerHTML = parts.join('');
   requestAnimationFrame(syncBarHeight);
@@ -1943,11 +1944,11 @@ function bind() {
     renderSel();
   };
   document.getElementById('selCopy').onclick = () => {
-    if (!SEL.rows.length && !gradeSum()) { sqToast('문의할 카페를 먼저 체크해 주세요'); return; }
-    sqCopy(cafeQuoteText(), `선택한 ${SEL.rows.length}곳 견적을 복사했습니다. 카톡에 붙여넣으세요.`);
+    if (!SEL.rows.length && !gradeSum()) { sqToast('문의할 카페를 먼저 체크해 주십시오'); return; }
+    sqCopy(cafeQuoteText(), `선택한 ${SEL.rows.length}곳 견적을 복사했습니다. 카톡에 붙여넣으십시오.`);
   };
   document.getElementById('selGuide').onclick = () => {
-    if (!SEL.rows.length) { sqToast('가이드에 넣을 카페를 먼저 체크해 주세요'); return; }
+    if (!SEL.rows.length) { sqToast('가이드에 넣을 카페를 먼저 체크해 주십시오'); return; }
     const list = SEL.rows.map(i => D.data && D.data.cafes[i]).filter(Boolean).map(c => ({ n: c[0], u: c[1] || '' }));
     const payload = JSON.stringify({ t: Date.now(), list });
     try { sessionStorage.setItem('sp_guide_cafes_v1', payload); } catch (e) {}
@@ -1958,7 +1959,7 @@ function bind() {
   };
   document.getElementById('selCart').onclick = () => {
     const q = calcQuote();
-    if (!q.N) { sqToast('등급별 건수를 먼저 입력해 주세요'); return; }
+    if (!q.N) { sqToast('등급별 건수를 먼저 입력해 주십시오'); return; }
     const gl = q.gl.map(x => `${GRADE_NAME[x.g]} ${x.n}건`).join(' + ');
     const opt = [SEL.night ? '주말·야간(18:00 이후)' : '', q.vipFee ? 'VIP 가산' : '', q.vvipFee ? 'VVIP 가산' : '', q.disc ? '다량 할인 ' + q.rate + '%' : ''].filter(Boolean);
     const sig = q.cafes.map(x => x.i + 'x' + x.n).join(',') + '|' + q.gl.map(x => x.g + x.n).join(',') + '|' + (SEL.night ? 1 : 0);
@@ -1985,7 +1986,7 @@ Promise.all([window.__cafeP, window.__recP])
   .then(function (v) { applyData(v[0], v[1]); })
   .catch(err => {
     document.getElementById('resultCount').textContent = '데이터를 불러오지 못했습니다.';
-    document.getElementById('listBody').innerHTML = '<div class="empty">카페 데이터를 불러오지 못했어요.<br>(' + err.message + ')</div>';
+    document.getElementById('listBody').innerHTML = '<div class="empty">카페 데이터를 불러오지 못했습니다.<br>(' + err.message + ')</div>';
   });
 </script>
 <script>
@@ -2033,8 +2034,8 @@ document.getElementById('csvBtn').addEventListener('click', function () {
   window.spCsv('강한사람들_카페리스트', ['업종', '카페명', '2차', '지역', '회원수', '발행', '랭킹', '등급', '게시 조건', '추천', '링크'], rows);
 });
 </script>
-<script src="./assets/cta.js?v=16" defer></script>
-<script src="./assets/precision.js?v=14" defer></script>
+<script src="./assets/cta.js?v=18" defer></script>
+<script src="./assets/precision.js?v=16" defer></script>
 <script src="./assets/guidepick.js?v=2"></script>
 <script src="./assets/grades.js"></script>
 <script>[].forEach.call(document.querySelectorAll('[data-gsample]'),function(b){b.innerHTML=gradeSampleHTML(b.dataset.gsample);});</script>

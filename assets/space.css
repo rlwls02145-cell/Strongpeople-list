@@ -1,0 +1,41 @@
+/* 9차(2026-12-21 대표 지시): 표·카드·버튼·섹션 여백 확대. 모든 고객 페이지가 마지막에 불러온다.
+   여백만 바꾼다(색·글꼴·배치는 각 페이지 스타일이 정본). 상단 메뉴·아이콘+글자 간격은 건드리지 않는다. */
+
+/* 표 */
+html body table th, html body table td { padding:12px 16px !important; line-height:1.6 !important; }
+
+/* 카드·그리드 */
+html body :is(.cards,.grid,.wgrid,.gal,.nums,.ops,.kid,.stat-row,.x12-tier,.ch5,.ch5c,.pg8,.cross,.live,.why-grid,.ladder,
+  .goals,.policy-grid,.disc-grid,.qprices,.pkg-items,.upg-list,.olist,.sheet-diff dl,
+  .bestgrid,.pcgrid,.indlist,.hero-tables,
+  .pp8-grid,.pp8-kpi,.chx-groups,.prodnav,.rg-shot,.exb-shots,
+  .ig-grid,.ig-sum,.b11-tiers,.gp-grid,.svc,.cols3,.side-items,.preset-list,.cases) { gap:14px !important; }
+html body :is(.card,.pccard,.ig-card,.gp-card,.pkx-c,.cs-card,.reco-p,.x12-card) { row-gap:14px !important; }
+
+/* 칩·버튼 묶음 */
+html body :is(.tabs,.chips,.filter-row,.search-row,.controls,.toptools,.side-btns,.cart-btns,.modal-tabs,.card-actions,
+  .sel-btns,.sel-opt,.sel-q,.fb-chips,.fb-acts,.fb-ex-btns,.g-acts,.g-chips,.hero-chips,.chk-grp,.cta-act,.cta-actions,
+  .hero-act,.hero-actions,.hero-cta,.hero-links,.actcell,.qacts,.mtabs,.sheet-foot,.mc-subs,.mc-links,.pb-chips,.pb-act,
+  .chnl-row,.secref,.vip-links,.why-chips,.ch-btns,.jump,.flow,.t5-chips,.t4tab-bar,.rtabs,.srow,.chiprow,.indchips,
+  .indbar-act,.mob-cta,.tcta-main,.card-refs,.prod-act,.chx-search,.pp8-foot,.rec-cta,.ig-sel .acts,.ig-cta .act,
+  .b11box ul,.pkx-l,.lb-f,.why-cta) { gap:14px !important; }
+
+/* 섹션·소제목·버튼 줄 위아래 */
+html body :is(main,.wrap,article.type) > section + section { margin-top:40px; }
+html body :is(section,.sec,.tg-b,.mini-b) > h3 { margin-top:32px; margin-bottom:24px; }
+html body :is(section,.sec) > h3:first-child { margin-top:0; }
+html body :is(.hero-act,.hero-actions,.hero-cta,.cta-act,.cta-actions,.g-acts,.mc-links) { margin-top:24px !important; }
+
+/* 본문 칸 밖 맨 아래로 옮긴 회사 푸터 */
+html body .spcards + footer.foot { max-width:var(--wrap,1320px); margin:0 auto; padding-left:clamp(20px,4vw,40px); padding-right:clamp(20px,4vw,40px); }
+
+/* 모바일: 가로 스크롤 버튼 줄이 본문 칸 폭을 밀어내지 않게 한다 */
+@media (max-width:899px) {
+  html body :is(.shell,.content,.content > .sec,.mcards,.mc,.mc-out) { min-width:0; }
+  html body main > .shell { width:100% !important; }
+  html body.p-products .shell, html body .shell:has(#main-products) { grid-template-columns:minmax(0,1fr) !important; }
+}
+
+@media (max-width:640px) {
+  html body table th, html body table td { padding:10px 12px !important; }
+}

@@ -9,6 +9,11 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from voice import YO, mask  # noqa: E402
+
+# 고객 말투 예시만 모아 둔 생성기 (원고 견본이라 `~요`체 검사에서 통째로 제외)
+VOICE_FILES = {"grades.js", "mock.js"}
 
 RULES = [
     ("7~14일 뒤", r"7\s*~\s*14일"),
@@ -23,6 +28,9 @@ RULES = [
     ("기사 워싱", r"기사\s*워싱"),
     ("공정위 미표기", r"공정위.*미표기|nodisclosure"),
     ("직영 계정 수", r"직영\s*(인스타\s*)?8|8개\s*(페이지|지면)|파워페이지\s*8(곳|개)"),
+    ("가구매", r"가구매"),
+    ("옛 카페 수", r"(3,081|2,981|(?<!\d)(3081|2981)\s*(곳|개))"),
+    ("24시간 이내", r"24시간\s*이내"),
 ]
 
 
@@ -36,7 +44,14 @@ def main():
         sys.exit(1)
     errs = []
     for f in files:
-        for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+        text = f.read_text(encoding="utf-8")
+        # `~요`체는 루트 대외 화면만(v2/ 는 미리보기 사본)
+        if f.name not in VOICE_FILES and "v2" not in f.relative_to(ROOT).parts:
+            masked = mask(text, f.suffix == ".html")
+            for m in YO.finditer(masked):
+                n = masked.count("\n", 0, m.start()) + 1
+                errs.append(f"[~요체] {f.relative_to(ROOT).as_posix()}:{n} …{text[max(0, m.start() - 30): m.end() + 10].strip()}…")
+        for n, line in enumerate(text.splitlines(), 1):
             for name, pat in RULES:
                 m = re.search(pat, line)
                 if m:

@@ -28,7 +28,7 @@ FALLBACK_BASE = "https://rlwls02145-cell.github.io/Strongpeople-list/"
 PAGES = ["index", "instagram", "cafe", "press", "products", "sns-products", "references", "references-extra", "guide",
          "package-hotdeal", "proposal", "proposal-1", "proposal-2", "proposal-3", "proposal-4", "proposal-5", "proposal-in-1", "proposal-in-2", "proposal-in-3", "proposal-in-4"]
 DATA_FILES = ["cafe_data.json", "press_data.json", "references_data.json", "data.json", "assets/recommended.json",
-              "assets/mock.js", "assets/nav.css", "assets/nav.js", "assets/unify.js", "assets/power-threads.js", "assets/quote-guide.js", "followers.json", "assets/mock.css", "assets/csvdl.js", "assets/precision.css", "assets/precision.js", "assets/mobile.css", "assets/system.css", "assets/fx.js", "assets/fx.css", "assets/cta.js",
+              "assets/mock.js", "assets/space.css", "assets/kakao-ctx.js", "assets/nav.css", "assets/nav.js", "assets/unify.js", "assets/power-threads.js", "assets/quote-guide.js", "followers.json", "assets/mock.css", "assets/csvdl.js", "assets/precision.css", "assets/precision.js", "assets/mobile.css", "assets/system.css", "assets/fx.js", "assets/fx.css", "assets/cta.js",
               "assets/og.png", "favicon.ico"]
 # v2 주요 경로(2026-12-20): 페이지는 ?client=1 로, 자산·데이터는 그대로 200·0바이트 아님 검사
 V2_PAGES = ["index", "products", "sns-products", "cafe", "press", "instagram", "references", "guide", "proposal",

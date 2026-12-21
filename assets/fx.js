@@ -122,11 +122,11 @@
     var v = VAR[box.getAttribute('data-variant')] || VAR.base;
     var items = v.items.map(function (x) { return '<div class="fx-ba-item"><i>' + x[0] + '</i><span>' + x[1] + '</span></div>'; }).join('');
     box.innerHTML =
-      '<div class="fx-ba-cap"><span>예시 화면 · 실제 업체가 아닙니다</span><span>가운데 바를 좌우로 밀어 보세요</span></div>' +
+      '<div class="fx-ba-cap"><span>예시 화면 · 실제 업체가 아닙니다</span><span>가운데 바를 좌우로 밀어 보십시오</span></div>' +
       '<div class="fx-ba-stage">' +
         '<div class="fx-ba-pane b"><span class="fx-ba-tag">진행 후</span><div class="fx-ba-q">🔍 ' + v.q + '</div>' + items + '</div>' +
         '<div class="fx-ba-pane a"><span class="fx-ba-tag">진행 전</span><div class="fx-ba-q">🔍 ' + v.q + '</div>' +
-          '<div class="fx-ba-empty"><b>' + v.beforeNote + '</b>검색해도 볼 글이 없어요</div></div>' +
+          '<div class="fx-ba-empty"><b>' + v.beforeNote + '</b>검색해도 볼 글이 없습니다</div></div>' +
         '<div class="fx-ba-bar" role="slider" tabindex="0" aria-label="진행 전후 비교" aria-valuemin="0" aria-valuemax="100" aria-valuenow="32"></div>' +
       '</div>';
     var stage = box.querySelector('.fx-ba-stage'), bar = box.querySelector('.fx-ba-bar'), drag = false;

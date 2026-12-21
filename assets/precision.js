@@ -177,6 +177,7 @@
       list.forEach(function (x, i) {
         var l = document.createElement('a'); l.href = 'https://www.instagram.com/' + x[0]; l.target = '_blank'; l.rel = 'noopener';
         l.textContent = x[1] || ((x[0].indexOf('reel/') === 0 ? '릴스 ' : '게시물 ') + (i + 1));
+        l.innerHTML = l.textContent.replace(/(조회 계정|조회|좋아요|저장|공유|댓글) ([0-9.,]+[만천]?)/, '<b class="pp8-num">$1 $2</b>');
         box.appendChild(l);
       });
       d.appendChild(box); card.appendChild(d);
@@ -199,7 +200,7 @@
   function hints() {
     [].forEach.call(document.querySelectorAll('.tblwrap'), function (w) {
       var n = w.nextElementSibling; if (n && n.classList.contains('tmx-hint')) return;
-      var p = document.createElement('p'); p.className = 'tmx-hint'; p.hidden = true; p.textContent = '← 좌우로 밀어 보세요';
+      var p = document.createElement('p'); p.className = 'tmx-hint'; p.hidden = true; p.textContent = '← 좌우로 밀어 보십시오';
       w.parentNode.insertBefore(p, w.nextSibling);
     });
   }

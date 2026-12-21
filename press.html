@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>강한사람들 언론사 매체 단가표</title>
-<meta name="description" content="언론사 지면을 업종별로 모은 단가표예요. 원고 작성 시 건당 +20,000원, VAT 별도예요.">
+<meta name="description" content="언론사 지면을 업종별로 모은 단가표입니다. 원고 작성 시 건당 +20,000원, VAT 별도입니다.">
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
@@ -12,14 +12,14 @@
 <meta property="og:site_name" content="(주)강한사람들">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="강한사람들 언론사 매체 단가표">
-<meta property="og:description" content="언론사 지면을 업종별로 모은 단가표예요. 원고 작성 시 건당 +20,000원, VAT 별도예요.">
+<meta property="og:description" content="언론사 지면을 업종별로 모은 단가표입니다. 원고 작성 시 건당 +20,000원, VAT 별도입니다.">
 <meta property="og:image" content="https://proposal.strongpeople-ad.com/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://proposal.strongpeople-ad.com/assets/og.png">
 <meta name="twitter:title" content="강한사람들 언론사 매체 단가표">
-<meta name="twitter:description" content="언론사 지면을 업종별로 모은 단가표예요. 원고 작성 시 건당 +20,000원, VAT 별도예요.">
+<meta name="twitter:description" content="언론사 지면을 업종별로 모은 단가표입니다. 원고 작성 시 건당 +20,000원, VAT 별도입니다.">
 <style>
   :root {
     --bg: #FBFAF7;
@@ -493,7 +493,10 @@
   .b11-line b { flex: none; padding: 3px 9px; border-radius: 6px; background: #fff; color: var(--accent, #1E6C78); font-family: var(--mono, monospace); font-size: 13px; font-weight: 800; }
 
 .btn-guide{border:0;border-radius:10px;background:#1E6C78;color:#fff;font:inherit;font-weight:800;font-size:13px;padding:0 12px;min-height:40px;cursor:pointer;white-space:normal;line-height:1.3}
-.side-btns .btn-guide{flex:1 1 100%;order:5}
+.side-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.side-btns .btn-guide{grid-column:1/-1;order:-1}
+.side-btns button,.side-btns a{display:flex;align-items:center;justify-content:center;min-width:0;padding-left:4px;padding-right:4px;white-space:nowrap}
+.side-btns .btn-guide{white-space:normal;padding:0 10px}
 </style>
 <style>
   /* ── 모바일 페이지 전환 바 + 회사 푸터 (6종 공통) ── */
@@ -586,6 +589,7 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
   body:has(.ig-sel.on){padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 }
 </style>
+<link rel="stylesheet" href="./assets/space.css?v=2">
 </head>
 <body>
 
@@ -663,7 +667,7 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
       <span id="compareArrow">▾</span>
     </button>
     <div class="compare-body">
-      <p class="cmp-note">같은 매체도 지면(업종)마다 단가가 달라요. 초록색이 최저가고, 매체명을 누르면 그 업종 항목이 견적에 담겨요.</p>
+      <p class="cmp-note">같은 매체도 지면(업종)마다 단가가 다릅니다. 초록색이 최저가고, 매체명을 누르면 그 업종 항목이 견적에 담깁니다.</p>
       <div class="compare-scroll">
         <table class="cmp-table">
           <thead>
@@ -678,7 +682,7 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
 
   <div class="summary-bar">
     <span id="resultCount">불러오는 중...</span>
-    <span id="summaryHint">매체를 누르거나 + 담기로 견적을 계산해요</span>
+    <span id="summaryHint">매체를 누르거나 + 담기로 견적을 계산합니다</span>
     <button type="button" class="csvbtn" id="csvBtn" title="업종별 언론사·금액 단가표를 엑셀에서 열리는 CSV 파일로 저장합니다">단가표 엑셀(CSV) 내려받기</button>
   </div>
 
@@ -795,7 +799,7 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
       </div>
     </div>
     <div id="textPane" style="display:none">
-      <p class="modal-hint">아래 내용을 복사해 카톡 문의에 붙여넣어 주세요.</p>
+      <p class="modal-hint">아래 내용을 복사해 카톡 문의에 붙여넣어 주십시오.</p>
       <div class="quote-text" id="quoteText"></div>
     </div>
   </div>
@@ -885,7 +889,7 @@ function sqCopy(text, okMsg) {
     let ok = false;
     try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
     document.body.removeChild(ta);
-    sqToast(ok ? okMsg : '복사가 차단되었습니다. 문구를 길게 눌러 복사해 주세요.');
+    sqToast(ok ? okMsg : '복사가 차단되었습니다. 문구를 길게 눌러 복사해 주십시오.');
   };
   if (navigator.clipboard && window.isSecureContext) {
     navigator.clipboard.writeText(text)
@@ -912,7 +916,7 @@ function bindClientLink() {
   btn.onclick = () => {
     const u = new URL(location.href);
     u.searchParams.set('client', '1');
-    sqCopy(u.toString(), '고객용 링크를 복사했습니다. 이 링크를 고객에게 보내세요.');
+    sqCopy(u.toString(), '고객용 링크를 복사했습니다. 이 링크를 고객에게 보내십시오.');
   };
 }
 applyClientNav();
@@ -1006,7 +1010,7 @@ function applyData(d) {
   STATE.script = SQ.bySrc('press').some(it => it.script);
   document.getElementById('noticeBody').textContent =
     '· 원고 작성 요청 시 건당 +20,000원이 추가됩니다 (원고 없이 진행 시 단가 그대로).\n' + d.notice +
-    '\n\n· 모든 단가는 VAT 별도이며 상시 변동됩니다.\n· 리스트에 없는 매체는 이름만 보내세요. 바로 확인합니다.';
+    '\n\n· 모든 단가는 VAT 별도이며 상시 변동됩니다.\n· 리스트에 없는 매체는 이름만 보내십시오. 바로 확인합니다.';
   document.title = '강한사람들 언론사 매체 단가표';
   renderTabs();
   renderChips();
@@ -1228,8 +1232,8 @@ function render() {
   tableArea.innerHTML = '';
 
   if (rows.length === 0) {
-    grid.innerHTML = '<div class="empty">조건에 맞는 매체가 없어요. 검색어나 업종·단가 필터를 바꿔 보세요.</div>';
-    tableArea.innerHTML = '<div class="empty">조건에 맞는 매체가 없어요.</div>';
+    grid.innerHTML = '<div class="empty">조건에 맞는 매체가 없습니다. 검색어나 업종·단가 필터를 바꿔 보십시오.</div>';
+    tableArea.innerHTML = '<div class="empty">조건에 맞는 매체가 없습니다.</div>';
   } else {
     const frag = document.createDocumentFragment();
     shown.forEach((r, idx) => {
@@ -1363,7 +1367,7 @@ function render() {
     const prices = rows.map(r => r[2]);
     hint.innerHTML = `최저 ${won(Math.min(...prices))} · 최고 ${won(Math.max(...prices))} · <b class="b11-chip">블로그 1:1 무료</b>`;
   } else {
-    hint.innerHTML = '조건을 좁혀 원하는 매체만 확인하세요 · <b class="b11-chip">블로그 1:1 무료</b>';
+    hint.innerHTML = '조건을 좁혀 원하는 매체만 확인하십시오 · <b class="b11-chip">블로그 1:1 무료</b>';
   }
   updateCart();
 }
@@ -1520,7 +1524,7 @@ function bind() {
   };
   document.getElementById('cartReset').onclick = () => clearAllPicks();
   document.getElementById('sideReset').onclick = () => clearAllPicks();
-  (function(){var go=function(){if(!window.SPQG||!SPQG.go('press'))alert('견적함에 담은 채널이 없습니다. 채널을 먼저 담아 주세요.');};['cartGuide','sideGuide'].forEach(function(i){var b=document.getElementById(i);if(b)b.addEventListener('click',go);});})();
+  (function(){var go=function(){if(!window.SPQG||!SPQG.go('press'))alert('견적함에 담은 채널이 없습니다. 채널을 먼저 담아 주십시오.');};['cartGuide','sideGuide'].forEach(function(i){var b=document.getElementById(i);if(b)b.addEventListener('click',go);});})();
 document.getElementById('cartCopy').onclick = openQuoteModal;
   document.getElementById('sideQuoteBtn').onclick = openQuoteModal;
   document.getElementById('quoteClose').onclick = () => document.getElementById('quoteModal').classList.remove('open');
@@ -1559,8 +1563,8 @@ fetch('./press_data.json?t=' + Date.now())
   .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
   .then(applyData)
   .catch(err => {
-    document.getElementById('resultCount').textContent = '데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
-    document.getElementById('cardGrid').innerHTML = '<div class="empty">단가표 데이터를 불러오지 못했어요.<br>(' + err.message + ')</div>';
+    document.getElementById('resultCount').textContent = '데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주십시오.';
+    document.getElementById('cardGrid').innerHTML = '<div class="empty">단가표 데이터를 불러오지 못했습니다.<br>(' + err.message + ')</div>';
   });
 </script>
 <script>
@@ -1608,11 +1612,11 @@ document.getElementById('csvBtn').addEventListener('click', function () {
       rows.push(row);
     }
     window.spCsv('강한사람들_언론매체_단가표', head, [sub].concat(rows));
-  }).catch(function () { alert('단가표를 불러오지 못했습니다. 새로고침 후 다시 눌러 주세요.'); });
+  }).catch(function () { alert('단가표를 불러오지 못했습니다. 새로고침 후 다시 눌러 주십시오.'); });
 });
 </script>
-<script src="./assets/cta.js?v=16" defer></script>
-<script src="./assets/precision.js?v=14" defer></script>
+<script src="./assets/cta.js?v=18" defer></script>
+<script src="./assets/precision.js?v=16" defer></script>
 </body>
 </html>
 

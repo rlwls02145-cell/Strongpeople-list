@@ -664,8 +664,11 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
   body:has(.ig-sel.on){padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 }
 </style>
+<style id="r9">.ig-cta .c{border:1px solid rgba(255,255,255,.35);color:#fff}
+@media (max-width:768px){body.has-spquick{padding-bottom:76px}body.has-spquick .spfab{display:none!important}}</style>
+<link rel="stylesheet" href="./assets/space.css?v=2">
 </head>
-<body>
+<body class="has-spquick">
 <a class="skip" href="#list">본문으로 바로가기</a>
 
 <header class="topbar">
@@ -687,12 +690,13 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
 
 <section class="hero">
   <div class="hero-in">
-    <h1><span class="fx-hl">인스타 <span id="hN">106</span>곳, 팔로워와 건당 단가를 나란히 놓았습니다.</span></h1>
+    <h1><span class="fx-hl">인스타 <span id="hN">106</span>곳 팔로워 · 건당 단가</span></h1>
     <div class="ig-sum">
       <div><b data-n="hN2">106곳</b><span>전체 채널</span></div>
+      <div><b>15~70만 원</b><span>건당 단가 · VAT 별도</span></div>
     </div>
     <div class="hero-act">
-      <a class="hbtn p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">30초 신청하기 <i>↗</i></a>
+      <a class="hbtn p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기 <i>↗</i></a>
       <a class="hbtn g" href="#ppT">대표 파워페이지 보기</a>
     </div>
   </div>
@@ -734,11 +738,12 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
   </section>
 
   <section class="ig-cta" aria-label="상담">
-    <h2>브랜드와 업종만 보내면<br>맞는 채널과 단가를 회신합니다.</h2>
+    <h2>업종을 보내 주십시오.<br>올릴 채널부터 골라 회신합니다.</h2>
     <p>신청 후 24시간 내 맞춤 기획 샘플 1건 무료 · 계약 의무 없음</p>
     <div class="act">
-      <a class="t" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">30초 신청하기</a>
+      <a class="t" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a>
       <a class="k" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
+      <a class="c" href="tel:01028784616">전화 상담 010-2878-4616</a>
     </div>
   </section>
 
@@ -772,6 +777,11 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
     모든 표기 단가는 VAT 별도이며, 채널 사정과 일정에 따라 조정될 수 있습니다.</p>
   </footer>
 </main>
+<nav class="spquick" aria-label="빠른 문의">
+  <a class="t" href="tel:01028784616">전화 상담</a>
+  <a class="k" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">카톡 상담</a>
+  <a class="p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a>
+</nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -880,7 +890,7 @@ document.getElementById('rows').addEventListener('change', e => {
 document.getElementById('selRs').addEventListener('click', () => { SEL.clear(); paint(); selBar(); });
 document.getElementById('selCp').addEventListener('click', e => {
   const b = e.currentTarget; if (!SEL.size) return;
-  copyText(kakaoText()).then(() => { b.textContent = '복사됨 · 카톡 창에 붙여넣기'; window.open(KAKAO, '_blank', 'noopener'); }, () => { b.textContent = '복사 실패 · 직접 선택해 주세요'; });
+  copyText(kakaoText()).then(() => { b.textContent = '복사됨 · 카톡 창에 붙여넣기'; window.open(KAKAO, '_blank', 'noopener'); }, () => { b.textContent = '복사 실패 · 직접 선택해 주십시오'; });
   setTimeout(() => { b.textContent = '카톡 문의 문구 복사'; }, 3500);
 });
 document.getElementById('bud').addEventListener('change', e => { ST.bud = +e.target.value; paint(); });
@@ -890,7 +900,7 @@ document.getElementById('pp').addEventListener('click', e => {
   const open = !card.classList.contains('open');
   if (open && !box.dataset.done) {
     const list = (window.SP_IG_POSTS || {})[card.dataset.a.toLowerCase()];
-    box.innerHTML = list ? list.map((x, i) => '<a href="https://www.instagram.com/' + esc(x[0]) + '" target="_blank" rel="noopener">' + esc(x[1] || ((x[0].indexOf('reel/') === 0 ? '릴스 ' : '게시물 ') + (i + 1))) + '</a>').join('') : '<em>게시물 정보를 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요.</em>';
+    box.innerHTML = list ? list.map((x, i) => '<a href="https://www.instagram.com/' + esc(x[0]) + '" target="_blank" rel="noopener">' + esc(x[1] || ((x[0].indexOf('reel/') === 0 ? '릴스 ' : '게시물 ') + (i + 1))) + '</a>').join('') : '<em>게시물 정보를 불러오는 중입니다. 잠시 뒤 다시 눌러 주십시오.</em>';
     if (list) box.dataset.done = '1';
   }
   card.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
@@ -930,7 +940,8 @@ fetch('./followers.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : nul
   }, true);
 })();
 </script>
-<script src="./assets/cta.js?v=16" defer></script>
-<script src="./assets/precision.js?v=14" defer></script>
+<script src="./assets/cta.js?v=18" defer></script>
+<script src="./assets/precision.js?v=16" defer></script>
+<script src="./assets/kakao-ctx.js?v=1" defer></script>
 </body>
 </html>

@@ -103,9 +103,9 @@
   var TEL = file === 'instagram' ? 'tel:01028784616' : 'tel:18009014';
   var KAKAO = (file === 'sns-products' || file === 'instagram') ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';
   var COPY = {
-    'index': ['어떤 채널부터 할지\n같이 정해요.', '업종과 예산만 적어 주세요.'],
-    'press': ['업종에 맞는 매체부터\n먼저 추려요.', '업종과 예산만 적어 주세요.'],
-    'cafe': ['어느 카페에 올려야 할지 모르겠으면\n업종·지역만 보내 주세요.', '카톡에 한 줄이면 돼요.']
+    'index': ['어떤 채널부터 할지\n같이 정합니다.', '업종과 예산만 적어 주십시오.'],
+    'press': ['업종에 맞는 매체부터\n먼저 추립니다.', '업종과 예산만 적어 주십시오.'],
+    'cafe': ['어느 카페에 올려야 할지 모르겠으면\n업종·지역만 보내 주십시오.', '카톡에 한 줄이면 됩니다.']
   };
   var c = COPY[file];
   /* 대행사 제안서(type=4)는 무료 샘플 대신 전화·카톡 직통 */
@@ -197,6 +197,12 @@
   /* 목차 옆 좁은 본문 칸 안이면 칸 밖(전체 폭)으로 뺀다 */
   var shell = sec.closest('.shell');
   if (shell && shell.tagName !== 'MAIN' && shell.parentNode) shell.parentNode.insertBefore(sec, shell.nextSibling);
+  /* 회사 푸터는 항상 맨 아래: 끝 CTA → 담당자 명함 → 푸터 */
+  var last = document.querySelector('footer.foot');
+  if (!last || /guide\.html$/.test(location.pathname)) return;
+  var band = document.querySelector('.spband');
+  if (band && (sec.compareDocumentPosition(band) & Node.DOCUMENT_POSITION_FOLLOWING)) band.parentNode.insertBefore(sec, band.nextSibling);
+  sec.parentNode.insertBefore(last, sec.nextSibling);
 })();
 
 /* 제안서 모바일(768px 이하) 하단 고정 퀵 바: 카톡 상담 · 전체 단가표. 유형별로 도착 링크를 바꾼다. */

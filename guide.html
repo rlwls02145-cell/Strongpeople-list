@@ -15,8 +15,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://proposal.strongpeople-ad.com/assets/og.png">
 <meta name="twitter:title" content="가이드 | (주)강한사람들">
-<meta name="twitter:description" content="카페 바이럴·SNS확장형·스레드·블로그·언론·핫딜·당근 작성 양식과 잘된 예시를 상품별로 따로 열어 봅니다.">
-<meta name="description" content="카페 바이럴·SNS확장형·스레드·블로그·언론·핫딜·당근 작성 양식과 잘된 예시를 상품별로 따로 열어 봅니다.">
+<meta name="twitter:description" content="카페 바이럴·SNS 확장형·스레드·블로그·언론·핫딜·당근 작성 양식과 잘된 예시를 상품별로 따로 열어 봅니다.">
+<meta name="description" content="카페 바이럴·SNS 확장형·스레드·블로그·언론·핫딜·당근 작성 양식과 잘된 예시를 상품별로 따로 열어 봅니다.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="가이드 | (주)강한사람들">
 <meta property="og:description" content="필수 칸만 채우고 [작성 내용 복사]를 눌러 단톡방에 붙입니다.">
@@ -251,8 +251,8 @@
   .fb-d{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden}
   .fb-d>summary,details.block>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:10px 14px;font-size:13.5px;font-weight:700;letter-spacing:-.02em}
   .fb-d>summary::-webkit-details-marker,details.block>summary::-webkit-details-marker{display:none}
-  .fb-d>summary::after,details.block>summary::after{content:"펼치기 +";flex:none;font-size:11.5px;font-weight:600;color:var(--accent-ink)}
-  .fb-d[open]>summary::after,details.block[open]>summary::after{content:"접기 −"}
+  .fb-d>summary::after,details.block>summary::after{content:"+";flex:none;font-size:11.5px;font-weight:600;color:var(--accent-ink)}
+  .fb-d[open]>summary::after,details.block[open]>summary::after{content:"−"}
   .fb-d[open]>summary,details.block[open]>summary{border-bottom:1px solid var(--line);background:var(--paper-2)}
   .fb-d .ex{margin:0;border:0;border-radius:0}
   .fb-d .ex-h{border-top:0}
@@ -372,6 +372,7 @@ html:not([data-item="all"]) body{padding-bottom:74px}
 <link rel="stylesheet" href="./assets/unify.css?v=8">
 <link rel="stylesheet" href="./assets/nav.css?v=1">
 <script src="./assets/unify.js?v=3" defer></script>
+<link rel="stylesheet" href="./assets/space.css?v=2">
 </head>
 <body>
 <a class="skip" href="#content">본문으로 바로가기</a>
@@ -400,10 +401,10 @@ html:not([data-item="all"]) body{padding-bottom:74px}
 <div class="wrap gmain" id="content">
 
   <section id="gpick" aria-label="상품 선택">
-    <p class="gp-t">상품을 고르세요</p>
+    <p class="gp-t">상품을 고르십시오</p>
     <div class="gp-grid">
       <a class="gp-card" href="./guide.html?product=cafe"><b>카페 바이럴</b><span>질문·후기·정보 글과 댓글</span></a>
-      <a class="gp-card" href="./guide.html?product=cafe-sns"><b>SNS확장형</b><span>카페 글을 카드뉴스·인스타로 확장</span></a>
+      <a class="gp-card" href="./guide.html?product=cafe-sns"><b>SNS 확장형</b><span>카페 글을 카드뉴스·인스타로 확장</span></a>
       <a class="gp-card" href="./guide.html?product=thread"><b>스레드</b><span>짧은 글 1건에 댓글 1개</span></a>
       <a class="gp-card" href="./guide.html?product=blog"><b>블로그</b><span>등급별 블로거 배포</span></a>
       <a class="gp-card" href="./guide.html?product=press"><b>언론</b><span>보도자료 작성·송출</span></a>
@@ -428,7 +429,7 @@ html:not([data-item="all"]) body{padding-bottom:74px}
       <form class="w-form" id="wForm" onsubmit="return false" autocomplete="off">
         <div id="wReq"></div>
         <div id="wOpt"></div>
-        <p class="w-file">자료·소개서는 [작성 내용 복사] 후 카톡 단톡방에 파일과 함께 올려 주세요.</p>
+        <p class="w-file">자료·소개서는 [작성 내용 복사] 후 카톡 단톡방에 파일과 함께 올려 주십시오.</p>
       </form>
       <details class="fb-d g-prev"><summary>복사될 내용 미리보기</summary><textarea class="fb-out" id="wOut" readonly aria-label="복사될 작성 내용"></textarea></details>
     </section>
@@ -445,7 +446,7 @@ html:not([data-item="all"]) body{padding-bottom:74px}
             <tbody></tbody>
           </table>
         </div>
-        <p class="m-more" id="dgNone" aria-live="polite" hidden>검색 결과가 없습니다. 목록에 없어도 진행되니 동네 이름을 적어 주세요.</p>
+        <p class="m-more" id="dgNone" aria-live="polite" hidden>검색 결과가 없습니다. 목록에 없어도 진행되니 동네 이름을 적어 주십시오.</p>
         <button type="button" class="fb-btn dg-tg" id="dgTg" aria-expanded="false" aria-controls="dgTable"></button>
       </div>
     </section>
@@ -1323,8 +1324,8 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   var toastEl=$('#fbToast'),tt;
   function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('on');},3400);}
   function copy(text){
-    function ok(){var p=progress();toast(p[0]<p[1]?'복사했습니다. 필수 '+(p[1]-p[0])+'칸이 비어 있습니다.':'복사했습니다. 카톡 단톡방에 붙여넣고 파일도 함께 올려 주세요.');}
-    function fail(){var o=$('#wOut');o.closest('details').open=true;o.scrollIntoView({block:'center'});o.focus();o.select();toast('복사가 막혀 있어 선택해 두었습니다. 길게 눌러 복사해 주세요.');}
+    function ok(){var p=progress();toast(p[0]<p[1]?'복사했습니다. 필수 '+(p[1]-p[0])+'칸이 비어 있습니다.':'복사했습니다. 카톡 단톡방에 붙여넣고 파일도 함께 올려 주십시오.');}
+    function fail(){var o=$('#wOut');o.closest('details').open=true;o.scrollIntoView({block:'center'});o.focus();o.select();toast('복사가 막혀 있어 선택해 두었습니다. 길게 눌러 복사해 주십시오.');}
     var t=document.createElement('textarea'),done=false;
     t.value=text;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(t);
     try{t.select();t.setSelectionRange(0,t.value.length);done=document.execCommand('copy');}catch(e){}
@@ -1340,12 +1341,12 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     var d;try{d=JSON.parse(b.getAttribute('data-fill'));}catch(x){return;}
     var cur=store.cafe||{},keep=function(k){return k==='risk'||k==='riskauto'||k==='clinic'||k==='cafes'||k.indexOf('fee_')===0;};
     var has=Object.keys(cur).some(function(k){return !keep(k)&&String(cur[k]).trim()!=='';});
-    if(has&&!window.confirm('작성 칸에 적어 둔 내용이 있습니다. 이 예시로 바꿀까요?\n(고위험 업종·병의원 체크와 추가금 입력은 그대로 유지됩니다.)'))return;
+    if(has&&!window.confirm('작성 칸에 적어 둔 내용이 있습니다. 이 예시로 바꾸시겠습니까?\n(고위험 업종·병의원 체크와 추가금 입력은 그대로 유지됩니다.)'))return;
     var nx={};Object.keys(d).forEach(function(k){nx[k]=d[k];});
     Object.keys(cur).forEach(function(k){if(keep(k))nx[k]=cur[k];});
     store.cafe=nx;render();
     var w=document.getElementById('write');if(w)w.scrollIntoView({block:'start'});
-    toast('○○ 부분을 실제 브랜드명으로 바꿔 주세요.');
+    toast('○○ 부분을 실제 브랜드명으로 바꿔 주십시오.');
   });
 
   /* ---------- 채널 리스트 연동: 카페 리스트 · 핫딜 리스트 · 언론사 리스트 ↔ 희망 카페/매체 칸 ---------- */
@@ -1397,7 +1398,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   /* 리스트의 선택을 칸에 반영: 이번 목록에서 빠진 옛 자동 줄은 지우고 새 줄만 더한다(손으로 적은 줄은 그대로) */
   function syncFromList(auto){
     var l=readList();
-    if(!l||!l.length){if(!auto)toast('불러올 '+CFG.noun+'이 없습니다. 리스트에서 먼저 고르세요.');if(auto&&l){syncEmpty();}return;}
+    if(!l||!l.length){if(!auto)toast('불러올 '+CFG.noun+'이 없습니다. 리스트에서 먼저 고르십시오.');if(auto&&l){syncEmpty();}return;}
     var want=l.map(CFG.line),old=loadedLines();
     var cur=splitTxt(val(CFG.fid)).filter(function(x){return old.indexOf(x)<0||want.indexOf(x)>-1;});
     want.forEach(function(x){if(cur.indexOf(x)<0)cur.push(x);});
@@ -1455,8 +1456,8 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
 })();
 
 </script>
-<script src="./assets/cta.js?v=16" defer></script>
-<script src="./assets/precision.js?v=14" defer></script>
+<script src="./assets/cta.js?v=18" defer></script>
+<script src="./assets/precision.js?v=16" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 
 <script>

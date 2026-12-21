@@ -81,7 +81,7 @@
       + '#spStaff button+button{background:#fff;color:#111}'
       + '@media (max-width:760px){#spStaff .g{grid-template-columns:repeat(2,minmax(0,1fr))}}';
     document.head.appendChild(st);
-    box.innerHTML = '<b class="h">직원용 · 내 이름의 버튼을 눌러 복사한 뒤 고객에게 보내세요 (이 칸은 고객 링크에 보이지 않습니다)</b><div class="g">'
+    box.innerHTML = '<b class="h">직원용 · 내 이름의 버튼을 눌러 복사한 뒤 고객에게 보내십시오 (이 칸은 고객 링크에 보이지 않습니다)</b><div class="g">'
       + Object.keys(TEAM).map(function (k) {
         return '<div class="c"><span>' + TEAM[k][0] + ' · ' + TEAM[k][1] + '</span>'
           + '<button type="button" data-u="products.html?client=1&m=' + k + '">단가표 링크 복사</button>'
@@ -96,7 +96,7 @@
       function fallback() {
         var t = document.createElement('textarea'); t.value = url; t.style.position = 'fixed'; t.style.opacity = '0';
         document.body.appendChild(t); t.select();
-        try { if (document.execCommand('copy')) done(); else prompt('길게 눌러 복사하세요', url); } catch (x) { prompt('길게 눌러 복사하세요', url); }
+        try { if (document.execCommand('copy')) done(); else prompt('길게 눌러 복사하십시오', url); } catch (x) { prompt('길게 눌러 복사하십시오', url); }
         t.remove();
       }
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, fallback); else fallback();

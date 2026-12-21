@@ -208,6 +208,10 @@ def normalize_existing(data, cache):
     return changed
 
 
+# 대표 지시(2026-12-21)로 영구 제외한 글. 다시 수집돼도 싣지 않는다.
+EXCLUDE_TITLES = ("예나 봤는데", "공짜로 가져가라는 지하철 광고")
+
+
 def is_blocked(tab, cat):
     return cat in BLOCKED_CATS.get(tab, ())
 
@@ -215,6 +219,12 @@ def is_blocked(tab, cat):
 def drop_blocked(data):
     """카페·스레드·핫딜의 병의원 행(수동 행 포함)을 제거한다. 지운 건수를 돌려준다."""
     removed = 0
+    for tab in list(data):
+        for g in data[tab]:
+            n0 = len(g["rows"])
+            g["rows"] = [r for r in g["rows"] if not any(x in str(r.get("n", "")) for x in EXCLUDE_TITLES)]
+            removed += n0 - len(g["rows"])
+        data[tab] = [g for g in data[tab] if g["rows"]]
     for tab, cats in BLOCKED_CATS.items():
         keep = []
         for g in data.get(tab, []):

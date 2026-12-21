@@ -82,7 +82,7 @@ def hero(agency, eyebrow, h1, lede, items, extra=""):
         act = ('      <div class="hero-act">\n'
                '        <a class="hero-cta" href="%s" target="_blank" rel="noopener">카톡으로 물량 보내기 <i aria-hidden="true">→</i></a>\n'
                '        <a class="hero-alt" href="tel:18009014">전화 1800-9014</a>\n'
-               '        <p class="hero-sub">클라이언트 업종과 대략 물량만 적어 주세요.</p>\n'
+               '        <p class="hero-sub">클라이언트 업종과 대략 물량만 적어 주십시오.</p>\n'
                '      </div>\n') % KAKAO
     else:
         act = ('      <div class="hero-act">\n'
@@ -114,7 +114,7 @@ def compare(agency):
             ("원고·세팅", "추가 비용·별도 요청",
              "대행사 양식에 맞춘 납품 · 가이드 링크로 작성" if agency else "업종 맞춤 기획 · 가이드 링크로 작성")]
     body = "".join('      <div class="r" role="row"><b class="k">%s</b><span class="them">%s</span><span class="us">%s</span></div>\n' % r for r in rows)
-    return ('\n    <section class="sec cmp1-sec" id="in-cmp">\n      <h2>다른 견적과 나란히 놓고 보세요.</h2>\n'
+    return ('\n    <section class="sec cmp1-sec" id="in-cmp">\n      <h2>다른 견적과 나란히 놓고 보십시오.</h2>\n'
             '      <div class="cmp1" role="table" aria-label="일반 실행사와 강한사람들 비교">\n'
             '      <div class="r" role="row"><span class="k">항목</span><span class="them">일반 실행사</span><span class="us">강한사람들</span></div>\n'
             + body + "      </div>\n    </section>\n")
@@ -212,20 +212,20 @@ def in1(src):
             + p["t1-flow"] + p["t1-expand"] + p["t1-pkg"] + p["t1-insta"]
             + mock("광고 본 사람이 검색창에 브랜드를 치면, 이렇게 보이는 것을 목표로 합니다.") + p["t1-weapon"]
             + route("in-go", "Restart", "다시 시작하는 데 링크 하나면 됩니다.", [
-                ("01", "상품 링크 보내기", "지금 팔고 있는 상품이나 이번에 밀고 싶은 것 하나만 알려 주세요."),
+                ("01", "상품 링크 보내기", "지금 팔고 있는 상품이나 이번에 밀고 싶은 것 하나만 알려 주십시오."),
                 ("02", "비교 리포트와 맞춤 샘플 1건", "계약 얘기 전에 경쟁사 비교 리포트와 기획안·샘플부터 보냅니다. 비용은 없습니다."),
                 ("03", "30분 미팅", "서울 당산역 사무실·수도권 방문 또는 비대면 줌(Zoom)으로 합니다.")]))
     return dict(agency=False, top=top, body=body,
                 title="신상품 올렸는데 조용하면, 본 사람이 없는 겁니다 | 강한사람들",
                 desc="대표 인스타 파워페이지 합산 221만 팔로워, 스레드 후킹 글, 2단계 전환형까지. 상품 링크 하나면 원고 샘플 1건부터 보냅니다.",
                 cta=("FREE SAMPLE", "예전 그 상품,<br>지금 방식으로 1건 써 보겠습니다.",
-                     "상품 링크부터 보내 주세요.\n경쟁사 비교 리포트와 무료 기획안·맞춤 샘플 1건을 보냅니다."))
+                     "상품 링크부터 보내 주십시오.\n경쟁사 비교 리포트와 무료 기획안·맞춤 샘플 1건을 보냅니다."))
 
 
 def in3(src):
-    p = general_parts(src)
+    p = merge_insta(general_parts(src))
     top = hero(False, "(주)강한사람들 · 함께 작업한 담당자께",
-               "지금 브랜드 이름 쳐 보세요.<br><em>첫 화면에 누구 글이 뜹니까?</em>",
+               "지금 브랜드 이름 쳐 보십시오.<br><em>첫 화면에 누구 글이 뜹니까?</em>",
                "원고 1건은 비용 없이 먼저 씁니다.\n업종 설명부터 다시 하실 필요 없이 링크 하나면 됩니다.\n동시에 맡는 곳은 100곳까지입니다.",
                [("1<small>건</small>", "무료 원고·기획 샘플"),
                 ("<span>100</span><small>곳</small>", "동시 관리 상한"),
@@ -233,7 +233,7 @@ def in3(src):
                 ("<span data-count>221</span><small>만</small>", "대표 인스타 파워페이지 합산 팔로워")])
     body = (why("in-now", "검색 첫 화면은<br>매일 새 글로 바뀝니다.", [
                 ("경쟁 상품 글은 오늘도 올라옵니다", '브랜드 이름을 쳐 보면 <span class="fx-hl">누구 글이 먼저 보이는지</span> 바로 확인됩니다.'),
-                ("원고 방향부터 바로 잡습니다", "상품 링크와 이번에 밀 것 하나만 알려 주세요. 긴 설명 자료는 필요 없습니다."),
+                ("원고 방향부터 바로 잡습니다", "상품 링크와 이번에 밀 것 하나만 알려 주십시오. 긴 설명 자료는 필요 없습니다."),
                 ("100곳까지만 맡습니다", "담당 한 명이 맡는 곳이 늘면 원고가 복붙이 됩니다. 그래서 자리를 정해 둡니다.")], False)
             + compare(False)
             + jump([("in-now", "이번에 할 것"), ("in-go", "진행 순서"), ("t1-flow", "8단계"), ("t1-pkg", "패키지"), ("t1-insta", "인스타")])
@@ -244,7 +244,7 @@ def in3(src):
             + p["t1-flow"] + p["t1-expand"] + p["t1-pkg"] + p["t1-insta"]
             + mock("검색창에서 이렇게 보이는 것을 목표로 합니다.") + p["t1-weapon"])
     return dict(agency=False, top=top, body=body,
-                title="지금 브랜드 이름 쳐 보세요. 첫 화면에 누구 글이 뜹니까? | 강한사람들",
+                title="지금 브랜드 이름 쳐 보십시오. 첫 화면에 누구 글이 뜹니까? | 강한사람들",
                 desc="원고 샘플 1건은 비용 없이 먼저 씁니다. 상품 링크 하나면 채널을 다시 잡습니다. 동시 관리 100곳 상한.",
                 cta=("FREE SAMPLE", "이번 주에 올릴 원고,<br>1건 먼저 써서 보냅니다.",
                      "상품 링크 하나면 됩니다.\n경쟁사 비교 리포트와 무료 기획안·맞춤 샘플 1건을 보냅니다."))
@@ -260,7 +260,8 @@ def agency_parts(src):
     p["t4-expand"] = swap(p["t4-expand"], "클라이언트 항의가 오기 전에<br>올리는 방식부터 나눠 둡니다.", "클라이언트 글은<br>올리는 방식부터 나눠 둡니다.")
     p["t4-std"] = swap(p["t4-std"], "책임 소재를 따지기 전에 재발행합니다.", "1회 다시 올립니다.")
     p["t4-flow"] = swap_opt(p["t4-flow"], "+18,000원 · +50,000원", "+18,000원~ · +50,000원~")
-    p["t4-go"] = swap(p["t4-go"], "단가부터 비교하세요. ", "")
+    # v2/ 사본 원본은 아직 옛 말투라 두 문구를 모두 받는다
+    p["t4-go"] = swap(p["t4-go"], "단가부터 비교하세요. " if OUT != ROOT else "단가부터 비교하십시오. ", "")
     t = swap(p["t4-terms"], "대량 별도 조건 · 발행 링크 납품 · 선결제", "대량 별도 조건 · 발행 링크 납품 · 세금계산서")
     t = swap(t, "세금계산서 발행 · 선결제 기준", "세금계산서 발행")
     p["t4-terms"] = swap(t, "테스트 물량은 소량으로 먼저 돌려 보고 판단할 수 있습니다.", "카페는 최소 30건, 스레드는 최소 10건부터입니다.")
@@ -312,7 +313,7 @@ def in4(src):
     return dict(agency=True, top=top, body=body,
                 title="실행사가 답이 없으면, 욕은 대행사가 먹습니다 | 강한사람들",
                 desc="평일 16시 전 수정 요청 당일 처리, 대량·고정 물량은 대행사 전용 조건. 네이버 카페 3,000곳 이상·스레드·블로그·언론 직접 실행.",
-                cta=("PARTNER", "이번 달 물량,<br>카톡으로 보내 주세요.",
+                cta=("PARTNER", "이번 달 물량,<br>카톡으로 보내 주십시오.",
                      "클라이언트 업종과 건수만 적으시면 됩니다.\n화이트라벨 제안서 원본과 파트너 전용 세컨드 단가표를 보냅니다."))
 
 
