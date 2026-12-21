@@ -29,10 +29,10 @@ window.gradeSampleHTML = function (name) {
   var g = window.GRADE_SAMPLES[name];
   if (!g) return '';
   var e = function (s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
-  return '<details class="gsample"><summary>' + e(name) + ' 예시 보기</summary><div class="gs-body">'
+  var lab = function (t) { return '<span class="gs-lab">[' + t + ']</span>'; };
+  return '<details class="gsample"><summary>' + e(name) + ' 예시 보기</summary><div class="gs-body" tabindex="0" role="region" aria-label="' + e(name) + ' 구성 예시">'
     + '<p class="gs-point">' + e(g.point) + '</p>'
-    + '<p class="gs-title">' + e(g.title) + '</p>'
-    + '<p class="gs-text">' + e(g.body).replace(/\n/g, ' <br>') + '</p>'
-    + '<ul>' + g.replies.map(function (r) { return '<li class="' + (r[0] === '대댓글' ? 're' : '') + '"><b>' + r[0] + '</b><span>' + e(r[1]) + '</span></li>'; }).join('') + '</ul>'
-    + '<p class="gs-note">구성 예시입니다. 실제 게시글이 아닙니다.</p></div></details>';
+    + '<div class="gs-sec">' + lab('제목') + '<p class="gs-title">' + e(g.title) + '</p></div>'
+    + '<div class="gs-sec">' + lab('내용') + '<p class="gs-text">' + e(g.body).replace(/\n/g, ' <br>') + '</p></div>'
+    + '<ul>' + g.replies.map(function (r) { return '<li class="' + (r[0] === '대댓글' ? 're' : '') + '"><b>[' + r[0] + ']</b><span>' + e(r[1]) + '</span></li>'; }).join('') + '</ul></div></details>';
 };

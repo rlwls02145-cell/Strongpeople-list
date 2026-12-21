@@ -524,7 +524,7 @@
   .dreflist .rx{flex:none;font-size:10.5px;color:var(--ink-3)}
   .notes li{position:relative;padding-left:13px;font-size:12.5px;line-height:1.65;color:var(--ink-2);margin-bottom:6px}
   .notes li::before{content:"–";position:absolute;left:0;top:0;color:var(--ink-3)}
-  .notes.warn li::before{content:"!";color:var(--accent);font-weight:800;font-size:10.5px;top:1px}
+  .notes.warn li::before{content:"–"}
   .sheet-foot{flex:none;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;padding:12px clamp(16px,3vw,22px);padding-bottom:calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:color-mix(in srgb,var(--paper) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
   .sheet-foot .btn{padding:12px 15px;font-size:12.5px;border-radius:11px}
   .sheet-foot .btn-ghost{border:1px solid var(--line);color:var(--ink-2);background:var(--card)}
@@ -795,7 +795,7 @@
   @media (max-width:900px){.pkcards{grid-template-columns:1fr}}
   @media (max-width:767px){.pk{padding:18px 16px 14px}.pk h3{font-size:17px}.pk-save{min-width:96px}.pk-save b{font-size:15px}.pk-price strong{font-size:19px}}
 </style>
-<link rel="stylesheet" href="./assets/site.css?v=4">
+<link rel="stylesheet" href="./assets/site.css?v=5">
 <link rel="stylesheet" href="./assets/editorial.css">
 <link rel="stylesheet" href="./assets/precision.css?v=41">
 <link rel="stylesheet" href="./assets/mobile.css?v=3">
@@ -842,10 +842,10 @@ html body .content{width:100%;max-width:1040px;margin:0 auto}
 </style>
 <link rel="stylesheet" href="./assets/unify.css?v=8">
 <link rel="stylesheet" href="./assets/pp8.css?v=2">
-<link rel="stylesheet" href="./assets/nav.css?v=6">
+<link rel="stylesheet" href="./assets/nav.css?v=7">
 <link rel="stylesheet" href="./assets/rail.css?v=3">
 <script src="./assets/unify.js?v=3" defer></script>
-<script src="./assets/power-threads.js?v=3"></script>
+<script src="./assets/power-threads.js?v=4"></script>
 <style>
 /* 2026-12-17 히어로 단순화·아이보리·카드 액션 2개·모달 탭 줄바꿈 */
 html body .hero :is(.hero-facts,.fact){background:var(--paper-2)!important;border-color:var(--line)!important;color:var(--ink)!important}
@@ -1065,7 +1065,7 @@ html body #mainCards .mc:not([data-id="insta"]) .mc-act>.pick{order:2}
   html body #mainCards .mc:not([data-id="insta"]) .mc-act>.mc-open{grid-column:1}
 }
 </style>
-<link rel="stylesheet" href="./assets/wide.css?v=3">
+<link rel="stylesheet" href="./assets/wide.css?v=4">
 </head>
 <body class="sp-wide has-rail">
 <a class="skip" href="#main-products">본문으로 바로가기</a>
@@ -1271,8 +1271,8 @@ html body #mainCards .mc:not([data-id="insta"]) .mc-act>.pick{order:2}
       <section class="cta" aria-label="상담 안내">
         <div>
           <p class="kicker"><b>Contact</b> <i></i></p>
-          <h2>기획안부터 받아 보고 <br>상품을 정하면 됩니다.</h2>
-          <p>업종·지역·예산 세 가지만 보내면 됩니다. <br>24개 상품 중 먼저 할 것만 한 장으로 정리합니다. 비용은 없습니다.</p>
+          <h2>상품 고르기 어려우면 <br>업종과 예산만 보내면 됩니다.</h2>
+          <p>지역까지 적으면 먼저 진행할 상품을 한 장으로 정리해 보냅니다. <br>상담 비용은 없습니다.</p>
         </div>
         <div class="cta-actions">
           <a class="btn btn-primary" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a>
@@ -1361,7 +1361,7 @@ html body #mainCards .mc:not([data-id="insta"]) .mc-act>.pick{order:2}
   </div>
 </div>
 
-<script src="./assets/grades.js"></script>
+<script src="./assets/grades.js?v=2"></script>
 <script src="./assets/pp8.js?v=3"></script>
 <script>
 const KAKAO = 'https://pf.kakao.com/_dMQyG';
@@ -3199,7 +3199,7 @@ onScroll();
   });
 })();
 </script>
-<script src="./assets/cta.js?v=24" defer></script>
+<script src="./assets/cta.js?v=25" defer></script>
 <script src="./assets/precision.js?v=19" defer></script>
 <script>
 /* `예시 보기` 버튼은 바로 이동하지 않고 작성 예시를 먼저 펼친다 */

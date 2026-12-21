@@ -18,12 +18,19 @@
     + '.snsic{display:inline-flex;flex:none;gap:4px}'
     + '.snsic a{display:inline-flex;align-items:center;justify-content:center;gap:2px;min-width:38px;min-height:32px;border:1px solid var(--line,#ccc);border-radius:8px;background:var(--paper,#fff);color:var(--accent-ink,#155059);font-size:11px;font-weight:800;text-decoration:none}'
     + '.snsic a:hover{border-color:#8FCBD2}'
+    + '.pwt-c{display:flex;flex-wrap:wrap;gap:8px}.pwt-c a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:8px;font-size:13px;text-decoration:none;font-variant-numeric:tabular-nums}.pwt-c a.th{background:#111;border:1px solid #111;color:#fff}.pwt-c a.ig{background:#fff;border:1px solid #D6297B;color:#A01D5C}'
     + '.pwt-f{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.pwt-f select,.pwt-f input{min-height:40px;padding:6px 10px;border:1px solid var(--line,#ccc);border-radius:8px;background:var(--paper,#fff);color:var(--ink,#111);font:inherit;font-size:13px;max-width:100%}.pwt-f select{flex:1 1 260px;min-width:0}.pwt-f label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}.pwt-f input{width:90px}'
     + '.pwt-o{margin:6px 0 0;display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.5;color:var(--ink-2,#444)}.pwt-o b{font-size:14px;color:var(--accent-ink,#155059)}'
     + '@media (max-width:640px){.pwt{padding:16px}.pwt-l{grid-template-columns:1fr;gap:14px}.pwt-l li{padding:14px}}';
   var IG = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor" stroke="none"/></svg>';
+  var IG_C = IG.replace('stroke="currentColor"', 'stroke="url(#pwt-ig)"').replace('fill="currentColor"', 'fill="#D6297B"').replace('aria-hidden="true">', 'aria-hidden="true"><defs><linearGradient id="pwt-ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D6297B"/><stop offset="1" stop-color="#962FBF"/></linearGradient></defs>');
   var TH = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M15.8 8.4v5.4a2.6 2.6 0 0 0 5.2 0V12a9 9 0 1 0-4 7.5"/></svg>';
-  /* 계정명 옆 아이콘 링크(파워 스레드 목록·pp8 카드 공용) */
+  /* 파워 스레드 목록: 채널별 아이콘 + 팔로워 수 */
+  function chips(a) {
+    var one = function (cls, href, label, svg, n) { return '<a class="' + cls + '" href="' + href + '" target="_blank" rel="noopener" aria-label="' + a[0] + ' ' + label + ' 팔로워 ' + n + ' 새 창" title="' + label + '">' + svg + '<b>' + n + '</b><span aria-hidden="true">↗</span></a>'; };
+    return '<span class="pwt-c">' + one('th', 'https://www.threads.com/@' + a[2], '스레드', TH, a[1]) + one('ig', 'https://www.instagram.com/' + a[2] + '/', '인스타그램', IG_C, a[3]) + '</span>';
+  }
+  /* 계정명 옆 아이콘 링크(pp8 카드 공용) */
   function icons(handle, name, threads) {
     ensureCss();
     var a = function (href, label, svg) { return '<a href="' + href + '" target="_blank" rel="noopener" aria-label="' + name + ' ' + label + ' 새 창" title="' + label + '">' + svg + '<span aria-hidden="true">↗</span></a>'; };
@@ -39,7 +46,7 @@
     return '<div class="pwt"><p class="pwt-h">파워 스레드 계정 6곳 · 팔로워 1만+ · 눌러서 직접 확인</p>'
       + '<p class="pwt-s">3단계 파워 스레드 150,000원 · 일반 스레드 1건 무료. 같은 지면의 인스타 계정도 바로 열어볼 수 있습니다. 도달수·조회수는 보장하지 않습니다.</p>'
       + '<ul class="pwt-l">' + A.map(function (a, i) {
-        return '<li><span class="pwt-n"><i>' + (i + 1) + '</i>' + a[0] + icons(a[2], a[0], true) + '</span></li>';
+        return '<li><span class="pwt-n"><i>' + (i + 1) + '</i>' + a[0] + '</span>' + chips(a) + '</li>';
       }).join('') + '</ul></div>';
   }
   window.PowerThreads = { html: html, list: A, icons: icons };

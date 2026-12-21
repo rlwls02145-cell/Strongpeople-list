@@ -134,6 +134,11 @@
   /* 끝 CTA 를 화면 전체 폭으로. 목차 옆 본문 칸에 있으면 칸 밖으로 뺀다 */
   end.classList.add('spband');
   var shell = end.closest('.shell');
+  /* sp-wide 페이지는 본문·브릿지와 같은 폭의 상자(wide.css). 사이드바 페이지는 본문 칸 안에 그대로 둔다. */
+  if (document.body.classList.contains('sp-wide')) {
+    if (!document.body.classList.contains('has-rail') && shell && shell.tagName !== 'MAIN') shell.parentNode.insertBefore(end, shell.nextSibling);
+    return;
+  }
   if (shell && shell.tagName !== 'MAIN') shell.parentNode.insertBefore(end, shell.nextSibling);
   function bleed() {
     end.style.marginLeft = end.style.marginRight = '0px';
@@ -166,7 +171,7 @@
   else document.body.appendChild(sec);
   /* 목차 옆 좁은 본문 칸 안이면 칸 밖(전체 폭)으로 뺀다 */
   var shell = sec.closest('.shell');
-  if (shell && shell.tagName !== 'MAIN' && shell.parentNode) shell.parentNode.insertBefore(sec, shell.nextSibling);
+  if (shell && shell.tagName !== 'MAIN' && shell.parentNode && !document.body.classList.contains('has-rail')) shell.parentNode.insertBefore(sec, shell.nextSibling);
   /* 회사 푸터는 항상 맨 아래: 끝 CTA → 담당자 명함 → 푸터 */
   var last = document.querySelector('footer.foot');
   if (!last || /guide\.html$/.test(location.pathname)) return;
@@ -323,27 +328,33 @@ document.addEventListener('click', function (e) {
   b.setAttribute('aria-expanded', String(open));
 });
 
-/* 15차: 하단 공통 브릿지 카드 — 상품 → 채널 리스트 → 진행 사례 → 작성 가이드 */
+/* 15차: 하단 공통 브릿지 — 상품 → 채널 리스트 → 진행 사례 → 작성 가이드. 카드를 누르면 하위 목록이 펼쳐진다. 진행 사례·작성 가이드 페이지에는 두지 않는다. */
 (function () {
   if (!document.body.classList.contains('sp-wide') || document.querySelector('.spbridge')) return;
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
+  if (file === 'references' || file === 'guide') return;
   var client = document.documentElement.classList.contains('client') || /[?&]client=1/.test(location.search);
   var STEPS = [
-    ['상품', '무엇을 맡길지 고릅니다', 'products', ['products', 'sns-products']],
-    ['채널 리스트', '올릴 곳과 단가를 봅니다', 'cafe', ['cafe', 'index', 'instagram', 'press']],
-    ['진행 사례', '실제 발행 글을 확인합니다', 'references', ['references']],
-    ['작성 가이드', '원고 방향을 적어 보냅니다', 'guide', ['guide']]
+    ['상품', '무엇을 맡길지 고릅니다', ['products', 'sns-products'], [['products', '전체 상품'], ['sns-products', 'SNS 상품']]],
+    ['채널 리스트', '올릴 곳과 단가를 봅니다', ['cafe', 'index', 'instagram', 'press'], [['cafe', '카페 리스트'], ['index', '핫딜 리스트'], ['instagram', '인스타 리스트'], ['press', '언론사 리스트']]],
+    ['진행 사례', '실제 발행 글을 확인합니다', ['references'], [['references?tab=cafe', '카페'], ['references?tab=hotdeal', '핫딜'], ['references?tab=thread', '스레드'], ['references?tab=blog', '블로그'], ['references?tab=press', '언론 기사']]],
+    ['작성 가이드', '원고 방향을 적어 보냅니다', ['guide'], [['guide?product=cafe', '카페 바이럴'], ['guide?product=cafe-sns', 'SNS 확산형'], ['guide?product=thread', '스레드'], ['guide?product=blog', '블로그'], ['guide?product=press', '언론'], ['guide?product=hotdeal', '핫딜'], ['guide?product=danggeun', '당근']]]
   ];
+  function url(p) {
+    var parts = p.split('?'), q = [parts[1], client ? 'client=1' : ''].filter(Boolean).join('&');
+    return './' + parts[0] + '.html' + (q ? '?' + q : '');
+  }
   var nav = document.createElement('nav');
   nav.className = 'spbridge';
   nav.setAttribute('aria-label', '다음 단계');
   nav.innerHTML = STEPS.map(function (s, i) {
-    var here = s[3].indexOf(file) >= 0;
-    return '<a href="./' + s[2] + '.html' + (client ? '?client=1' : '') + '"' + (here ? ' class="on" aria-current="page"' : '') + '><i>' + (i + 1) + '</i><b>' + s[0] + ' →</b><span>' + s[1] + '</span></a>';
+    var here = s[2].indexOf(file) >= 0;
+    return '<details name="spbridge"' + (here ? ' class="on"' : '') + '><summary><i>' + (i + 1) + '</i><b>' + s[0] + ' <em aria-hidden="true">▾</em></b><span>' + s[1] + '</span></summary><ul>'
+      + s[3].map(function (l) { return '<li><a href="' + url(l[0]) + '"' + (l[0] === file ? ' aria-current="page"' : '') + '>' + l[1] + ' →</a></li>'; }).join('') + '</ul></details>';
   }).join('');
   var at = document.querySelector('.spband') || document.querySelector('.spcards') || document.querySelector('footer');
   if (at && at.parentNode) at.parentNode.insertBefore(nav, at);
   else document.body.appendChild(nav);
   var shell = nav.closest('.shell');
-  if (shell && shell.tagName !== 'MAIN') shell.parentNode.insertBefore(nav, shell.nextSibling);
+  if (shell && shell.tagName !== 'MAIN' && !document.body.classList.contains('has-rail')) shell.parentNode.insertBefore(nav, shell.nextSibling);
 })();

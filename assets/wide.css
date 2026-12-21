@@ -3,8 +3,7 @@ html body.sp-wide{--sp-w:min(1520px,94vw);--sp-mint:#8FCBD2;--sp-mint-ink:#08262
 
 /* 1) 폭 */
 @media (min-width:901px){
-  html body.sp-wide :is(.topbar-in,.spbar-in,.hero-in,.fxba-in,.why-in,.shell,.wrap,.proof-in,.cta-in,.pv-in,.pickbar-in,.qbar-in,.cart-inner,.sel-in,.qopt){max-width:var(--sp-w)!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
-  html body.sp-wide header :is(.topbar-in,.spbar-in):is(.topbar-in,.spbar-in){max-width:var(--sp-w)!important}
+  html body.sp-wide :is(.hero-in,.fxba-in,.why-in,.shell,.wrap,.proof-in,.cta-in,.pv-in,.pickbar-in,.qbar-in,.cart-inner,.sel-in,.qopt){max-width:var(--sp-w)!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
   html body.sp-wide:not(.has-rail) :is(.shell,.wrap){width:100%}
   html body.sp-wide .content{max-width:none!important}
 }
@@ -57,17 +56,25 @@ html body.sp-wide :is(.pickbar,.qbar,.cart-bar,#selBar) .spdock-copy{background:
 html body.sp-wide :is(.pickbar,.qbar,.cart-bar,#selBar) .spdock-go{background:#12233D!important;border:1px solid #12233D!important;color:#fff!important}
 
 /* 8) 하단 브릿지 카드 */
-html body .spbridge{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;box-sizing:border-box;width:min(1520px,94vw);margin:40px auto 24px;padding:0;background:none;border:0;position:static;height:auto}
-html body .spbridge a{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-content:start;align-items:center;box-sizing:border-box;min-width:0;height:auto!important;margin:0!important;padding:18px 20px!important;background:var(--paper,#FBFAF7)!important;border:1px solid rgba(0,0,0,.07)!important;border-radius:10px!important;color:#12233D!important;text-decoration:none;transition:border-color .2s,transform .2s}
-html body .spbridge a:hover{border-color:#12233D!important;transform:translateY(-2px)}
-html body .spbridge a.on{background:#E9F4F5!important;border-color:#8FCBD2!important}
+html body .spbridge{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start;box-sizing:border-box;width:min(1520px,94vw);margin:40px auto 24px;padding:0;background:none;border:0;position:static;height:auto}
+html body .spbridge details{box-sizing:border-box;min-width:0;margin:0;background:var(--paper,#FBFAF7);border:1px solid rgba(0,0,0,.12);border-radius:10px;overflow:hidden}
+html body .spbridge details:hover,html body .spbridge details[open]{border-color:#12233D}
+html body .spbridge details.on{background:#E9F4F5;border-color:#8FCBD2}
+html body .spbridge summary{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;padding:18px 20px;cursor:pointer;list-style:none;color:#12233D}
+html body .spbridge summary::-webkit-details-marker{display:none}
+html body .spbridge em{font-style:normal;font-size:12px;display:inline-block}
+html body .spbridge details[open] em{transform:rotate(180deg)}
+html body .spbridge ul{list-style:none;margin:0;padding:6px 12px 10px;border-top:1px solid rgba(0,0,0,.1)}
+html body .spbridge li{margin:0;padding:0}
+html body .spbridge li a{display:flex;align-items:center;min-height:40px;padding:0 8px;border-radius:6px;font-size:14px;font-weight:700;color:#12233D;text-decoration:none}
+html body .spbridge li a:hover,html body .spbridge li a[aria-current]{background:#fff;text-decoration:underline}
 html body .spbridge i{font-style:normal;font-size:12px;font-weight:900;width:22px;height:22px;border-radius:50%;background:#8FCBD2;color:#08262B;display:inline-flex;align-items:center;justify-content:center}
 html body .spbridge b{font-size:15.5px;font-weight:900}
 html body .spbridge span{grid-column:1/-1;font-size:13px;color:#5B6576;line-height:1.5}
-@media (max-width:900px){html body .spbridge{grid-template-columns:repeat(2,minmax(0,1fr));width:auto;margin:28px 14px 16px;gap:10px}html body .spbridge a{padding:14px!important}}
+@media (max-width:900px){html body .spbridge{grid-template-columns:repeat(2,minmax(0,1fr));width:auto;margin:28px 14px 16px;gap:10px}html body .spbridge summary{padding:14px}}
 @media print{html body .spbridge{display:none}}
 /* 사이드바 페이지는 본문 칸 폭을 따른다 */
-@media (min-width:901px){html body.has-rail .spbridge{width:auto;margin-left:28px;margin-right:28px}}
+html body.sp-wide.has-rail .content .spbridge{width:auto;margin-left:0;margin-right:0}
 /* 사이드바 없는 페이지: 부모 칸 여백과 무관하게 화면 가운데 */
 html body.sp-wide:not(.has-rail) .spbridge{width:min(1520px,94vw);margin-left:calc(50% - min(760px,47vw));margin-right:0}
 @media (max-width:900px){html body.sp-wide:not(.has-rail) .spbridge{width:calc(100vw - 28px);margin-left:calc(50% - 50vw + 14px)}}
@@ -76,3 +83,30 @@ html body.sp-wide:not(.has-rail) .spbridge{width:min(1520px,94vw);margin-left:ca
 html body.sp-wide.p-sns-products .hero-in{padding-bottom:28px!important}
 /* 옛 128px 빈 열 제거(파워페이지 뷰) */
 @media (min-width:901px){html body.sp-wide.p-sns-products .content .pp8-sec{grid-template-columns:minmax(0,1fr)!important}html body.sp-wide.p-sns-products .content .pp8-sec>*{grid-column:1/-1!important}}
+
+/* 2-4: 공통 하단 — 끝 CTA 상자 · 명함 · 가로형 푸터. 폭은 본문·브릿지와 같다. */
+html body.sp-wide .spband{width:min(1520px,94vw)!important;margin:32px auto 0!important;border-radius:14px!important;padding-left:clamp(18px,3vw,40px)!important;padding-right:clamp(18px,3vw,40px)!important}
+html body.sp-wide.has-rail .content .spband{width:auto!important;margin-left:0!important;margin-right:0!important}
+html body.sp-wide .spcards{width:min(1520px,94vw);max-width:1240px;padding:0;gap:20px}
+html body.sp-wide.has-rail .content .spcards{width:100%}
+html body.sp-wide .spcards a{display:block;overflow:hidden;aspect-ratio:700/840;border:1px solid rgba(0,0,0,.12);border-radius:14px;background:#e4e4e4}
+html body.sp-wide .spcards img{width:142.857%;max-width:none;margin:-32.86% 0 0 -21.43%;border:0;border-radius:0}
+html body.sp-wide .spcards figcaption{font-size:14.5px;font-weight:700}
+html body.sp-wide footer:is(.foot,.site-foot){box-sizing:border-box;width:min(1520px,94vw);max-width:none;margin:24px auto 0;padding:16px 0 24px}
+html body.sp-wide.has-rail .content footer.foot{width:auto;margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+html body.sp-wide footer :is(.foot-grid,.sf-in){display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 32px}
+html body.sp-wide footer :is(.foot-grid,.sf-in)>div{flex:0 1 auto;min-width:0}
+html body.sp-wide footer :is(.foot-grid,.sf-in)>div:first-child{flex:1 1 440px}
+html body.sp-wide footer :is(.foot-grid,.sf-in)>div:first-child :is(p,a,span){max-width:none;margin-top:2px}
+html body.sp-wide footer :is(.foot-grid,.sf-in)>div:not(:first-child){display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+html body.sp-wide footer :is(.foot-grid,.sf-in) h4{flex:none;margin:0}
+html body.sp-wide footer :is(.foot-grid,.sf-in) ul{display:flex;flex-wrap:wrap;gap:2px 12px;margin:0;padding:0;list-style:none}
+html body.sp-wide footer :is(.foot-grid,.sf-in) li{margin:0}
+@media (max-width:700px){html body.sp-wide .spcards{width:calc(100vw - 20px)}html body.sp-wide.has-rail .content .spcards{width:100%}html body.sp-wide footer :is(.foot-grid,.sf-in)>div{flex:1 1 100%!important}}
+
+/* 사이드바가 없으면 부모 안쪽 여백과 무관하게 화면 가운데에 맞춘다(브릿지와 같은 식). */
+html body.sp-wide:not(.has-rail) .spband,html body.sp-wide:not(.has-rail) footer:is(.foot,.site-foot){margin-left:calc(50% - min(760px,47vw))!important;margin-right:0!important}
+@media (max-width:900px){html body.sp-wide:not(.has-rail) :is(.spband,.spcards,footer.foot,footer.site-foot){width:calc(100vw - 28px)!important;max-width:none!important;margin-left:calc(50% - 50vw + 14px)!important;margin-right:0!important}}
+
+html body.sp-wide footer .foot-legal{max-width:none!important}
+@media (min-width:901px){html body.sp-wide .spband{padding-right:76px!important}} /* 우측 플로팅 버튼 자리 */

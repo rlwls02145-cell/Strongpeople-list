@@ -3,7 +3,7 @@
 html:has(body){--nav-h:60px}
 html:has(body:not(.p-proposal)){--topbar:60px!important}
 html body header.topbar.topbar,html body header.spbar.spbar{display:block!important;position:sticky!important;top:0!important;z-index:95!important;height:auto!important;margin:0!important;padding:0!important;background:rgba(255,255,255,.88)!important;-webkit-backdrop-filter:saturate(160%) blur(12px)!important;backdrop-filter:saturate(160%) blur(12px)!important;border:0!important;border-bottom:1px solid #E3E7ED!important;box-shadow:none!important}
-html body header :is(.topbar-in,.spbar-in):is(.topbar-in,.spbar-in){display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:12px!important;height:59px!important;width:100%!important;max-width:1320px!important;margin:0 auto!important;padding:0 20px!important;box-sizing:border-box}
+html body header :is(.topbar-in,.spbar-in):is(.topbar-in,.spbar-in){display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:12px!important;height:59px!important;width:100%!important;max-width:none!important;margin:0!important;padding:0 24px!important;box-sizing:border-box}
 html body header.topbar .brand.brand,html body header.spbar .brand.brand{display:flex!important;flex:0 0 auto!important;width:auto!important;max-width:none!important;grid-column:auto!important;align-items:center;margin:0;padding:0;min-width:0;text-decoration:none}
 html body header .brand.brand b{display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:17px;font-weight:900;letter-spacing:.02em;color:#12233D;line-height:1;white-space:nowrap}
 html body header .brand.brand>span{display:none!important}
