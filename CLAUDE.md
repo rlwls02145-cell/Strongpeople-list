@@ -383,6 +383,6 @@
 - `tools/live_check.py --render`는 1280·390px에서 메뉴별 뷰 전환·가로 넘침·표 넘침·사이드바 간격을 검사한다.
 
 ## 2026-12-21 루트 15차 (대표 지시)
-- 8개 고객 페이지(products·sns-products·references·guide·cafe·press·index·instagram)는 `body.sp-wide` + `assets/wide.css`로 폭 `min(1520px,94vw)` 중앙 정렬. 폭·혜택 띠(`.spbenefit`)·카드 마감·견적 바 모양은 이 파일 한 곳에서 고친다.
+- 9개 고객 페이지(products·sns-products·references·guide·cafe·press·index·instagram·package-hotdeal)는 `body.sp-wide` + `assets/wide.css`로 폭 `min(1520px,94vw)` 중앙 정렬. 폭·혜택 띠(`.spbenefit`)·카드 마감·견적 바 모양은 이 파일 한 곳에서 고친다.
 - 하단 브릿지 카드(상품 → 채널 리스트 → 진행 사례 → 작성 가이드)는 `assets/cta.js`가 붙인다.
 - 작성 가이드 화면에는 단가·1+1·할인 설명을 넣지 않는다(확정 고객용).

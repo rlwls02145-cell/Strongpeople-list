@@ -1413,9 +1413,9 @@ function render() {
   const hint = document.getElementById('summaryHint');
   if (rows.length) {
     const prices = rows.map(r => r[2]);
-    hint.innerHTML = `최저 ${won(Math.min(...prices))} · 최고 ${won(Math.max(...prices))} · <b class="b11-chip">블로그 1:1 무료</b>`;
+    hint.innerHTML = `최저 ${won(Math.min(...prices))} · 최고 ${won(Math.max(...prices))} · <b class="b11-chip">블로그 1+1 무료</b>`;
   } else {
-    hint.innerHTML = '조건을 좁혀 원하는 매체만 확인하십시오 · <b class="b11-chip">블로그 1:1 무료</b>';
+    hint.innerHTML = '조건을 좁혀 원하는 매체만 확인하십시오 · <b class="b11-chip">블로그 1+1 무료</b>';
   }
   updateCart();
 }
@@ -1668,7 +1668,7 @@ document.getElementById('csvBtn').addEventListener('click', function () {
   }).catch(function () { alert('단가표를 불러오지 못했습니다. 새로고침 후 다시 눌러 주십시오.'); });
 });
 </script>
-<script src="./assets/cta.js?v=23" defer></script>
+<script src="./assets/cta.js?v=24" defer></script>
 <script src="./assets/precision.js?v=17" defer></script>
 </body>
 </html>
