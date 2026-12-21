@@ -568,13 +568,23 @@ html body .compare-scroll{max-height:360px}
 }
 </style>
 <style id="dock-fix">
-/* 모바일 하단 도크: 빠른 문의 바(.spquick) 위에 견적 바를 쌓아 서로 가리지 않게 한다 */
+/* 하단 도크: 견적 바가 켜지면 플로팅 CTA(전화·카톡·샘플)와 맨 위로 버튼을 숨겨 겹치지 않게 한다 */
+body:has(.qbar.on) .spfab,body:has(.qbar.on) .spquick,body:has(.qbar.on) .sptop,body:has(.cart-bar.show) .spfab,body:has(.cart-bar.show) .spquick,body:has(.cart-bar.show) .sptop,body:has(#selBar:not([hidden])) .spfab,body:has(#selBar:not([hidden])) .spquick,body:has(#selBar:not([hidden])) .sptop,body:has(.ig-sel.on) .spfab,body:has(.ig-sel.on) .spquick,body:has(.ig-sel.on) .sptop{display:none!important}
+body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
+@media (max-width:640px){
+  .qbar-in{flex-wrap:wrap;row-gap:6px}
+  .qbar-in .qsum,.qbar-in .qacts{flex:1 1 100%}
+  .qacts{flex-wrap:wrap}
+  .qacts .qguide{order:-1;flex:1 1 100%;min-height:40px}
+  .qacts .qcopy,.qacts .qkakao{flex:1;text-align:center}
+  .cart-inner .cart-info,.cart-inner .cart-btns{flex:1 1 100%}
+  .cart-btns{flex-wrap:wrap}
+  .cart-btns .btn-guide{order:-1;flex:1 1 100%;min-height:40px}
+}
 @media (max-width:768px){
-  body.has-spquick .qbar,body.has-spquick .cart-bar{bottom:calc(60px + env(safe-area-inset-bottom));z-index:74;padding-bottom:10px}
-  body.has-spquick .ig-sel{bottom:calc(68px + env(safe-area-inset-bottom))}
   body.has-spquick .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
-  body.has-spquick:has(.qbar.on),body.has-spquick:has(.cart-bar.show){padding-bottom:calc(200px + env(safe-area-inset-bottom))}
-  body.has-spquick:has(.ig-sel.on){padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+  body:has(.qbar.on),body:has(.cart-bar.show){padding-bottom:calc(220px + env(safe-area-inset-bottom))}
+  body:has(.ig-sel.on){padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 }
 </style>
 </head>

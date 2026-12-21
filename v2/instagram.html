@@ -16,11 +16,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://proposal.strongpeople-ad.com/assets/og.png">
 <meta name="twitter:title" content="인스타 채널 리스트 | (주)강한사람들">
-<meta name="twitter:description" content="인스타 106곳, 팔로워와 건당 단가를 나란히 놓았습니다. 패키지 가능 파워페이지 8곳과 건당 단가를 함께 봅니다.">
-<meta name="description" content="인스타 106곳, 팔로워와 건당 단가를 나란히 놓았습니다. 패키지 가능 파워페이지 8곳과 건당 단가를 함께 봅니다.">
+<meta name="twitter:description" content="인스타 106곳, 팔로워와 건당 단가를 나란히 놓았습니다. 패키지 가능 파워페이지와 건당 단가를 함께 봅니다.">
+<meta name="description" content="인스타 106곳, 팔로워와 건당 단가를 나란히 놓았습니다. 패키지 가능 파워페이지와 건당 단가를 함께 봅니다.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="인스타 채널 리스트 | (주)강한사람들">
-<meta property="og:description" content="인스타 106곳, 팔로워와 건당 단가를 나란히 놓았습니다. 패키지 가능 파워페이지 8곳과 건당 단가를 함께 봅니다.">
+<meta property="og:description" content="인스타 106곳, 팔로워와 건당 단가를 나란히 놓았습니다. 패키지 가능 파워페이지와 건당 단가를 함께 봅니다.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
@@ -78,20 +78,6 @@
   .ncell{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;row-gap:2px}
   .rb{display:inline-block;flex:none;white-space:nowrap;font-size:10.5px;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--rec-ink);background:var(--rec-chip);border-radius:999px;padding:3px 7px}
 
-  /* 원클릭 추천 세트 */
-  .setbar{margin:10px 0 0;border:1px solid var(--line);border-radius:10px;background:var(--card,var(--surface,#fff))}
-  .setbar>summary{cursor:pointer;list-style:none;padding:10px 14px;font-size:13px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px}
-  .setbar>summary::-webkit-details-marker{display:none}
-  .setbar>summary::after{content:"▾";margin-left:auto;color:var(--ink-3,#7B8899)}
-  .setbar[open]>summary::after{content:"▴"}
-  .setbar .xs-hint{font-size:11.5px;font-weight:500;color:var(--ink-3,#7B8899)}
-  .setbar .sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 12px 12px}
-  .setbar .sbtn{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper,#fff);color:var(--ink);font:inherit;cursor:pointer;min-width:0}
-  .setbar .sbtn:hover{border-color:var(--accent)}
-  .setbar .sbtn b{font-size:13.5px}
-  .setbar .sbtn span{font-size:11.5px;color:var(--ink-2,#41546B);line-height:1.45;word-break:keep-all}
-  .setbar .sbtn em{font-style:normal;font-weight:800;color:var(--accent-ink,var(--accent))}
-  @media (max-width:640px){.setbar .sets{grid-template-columns:1fr}}
   .pop-badge{display:inline-block;flex:none;white-space:nowrap;font-size:10.5px;font-weight:700;line-height:1;color:var(--accent-ink,var(--accent));background:var(--card,var(--surface,#fff));border:1px solid var(--accent);border-radius:999px;padding:2px 6px}
 
   .toast{
@@ -660,14 +646,23 @@
 </style>
 
 <style id="dock-fix">
-/* 모바일 하단 도크: 빠른 문의 바(.spquick) 위에 견적 바를 쌓아 서로 가리지 않게 한다 */
+/* 하단 도크: 견적 바가 켜지면 플로팅 CTA(전화·카톡·샘플)와 맨 위로 버튼을 숨겨 겹치지 않게 한다 */
+body:has(.qbar.on) .spfab,body:has(.qbar.on) .spquick,body:has(.qbar.on) .sptop,body:has(.cart-bar.show) .spfab,body:has(.cart-bar.show) .spquick,body:has(.cart-bar.show) .sptop,body:has(#selBar:not([hidden])) .spfab,body:has(#selBar:not([hidden])) .spquick,body:has(#selBar:not([hidden])) .sptop,body:has(.ig-sel.on) .spfab,body:has(.ig-sel.on) .spquick,body:has(.ig-sel.on) .sptop{display:none!important}
+body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
+@media (max-width:640px){
+  .qbar-in{flex-wrap:wrap;row-gap:6px}
+  .qbar-in .qsum,.qbar-in .qacts{flex:1 1 100%}
+  .qacts{flex-wrap:wrap}
+  .qacts .qguide{order:-1;flex:1 1 100%;min-height:40px}
+  .qacts .qcopy,.qacts .qkakao{flex:1;text-align:center}
+  .cart-inner .cart-info,.cart-inner .cart-btns{flex:1 1 100%}
+  .cart-btns{flex-wrap:wrap}
+  .cart-btns .btn-guide{order:-1;flex:1 1 100%;min-height:40px}
+}
 @media (max-width:768px){
-  body.has-spquick .qbar,body.has-spquick .cart-bar{bottom:calc(60px + env(safe-area-inset-bottom));z-index:74;padding-bottom:10px}
-  body.has-spquick .ig-sel{bottom:calc(68px + env(safe-area-inset-bottom))}
   body.has-spquick .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
-  body.has-spquick:has(.qbar.on),body.has-spquick:has(.cart-bar.show){padding-bottom:calc(200px + env(safe-area-inset-bottom))}
-  body.has-spquick:has(.ig-sel.on){padding-bottom:calc(190px + env(safe-area-inset-bottom))}
-  body.has-spquick:has(.ig-sel.on) .sptop{bottom:calc(190px + env(safe-area-inset-bottom))!important}
+  body:has(.qbar.on),body:has(.cart-bar.show){padding-bottom:calc(220px + env(safe-area-inset-bottom))}
+  body:has(.ig-sel.on){padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 }
 </style>
 </head>
@@ -699,14 +694,14 @@
     </div>
     <div class="hero-act">
       <a class="hbtn p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">30초 신청하기 <i>↗</i></a>
-      <a class="hbtn g" href="#ppT">파워페이지 8곳 보기</a>
+      <a class="hbtn g" href="#ppT">대표 파워페이지 보기</a>
     </div>
   </div>
 </section>
 
 <main class="shell">
   <section class="ig-pp" aria-labelledby="ppT">
-    <h2 class="ig-h2" id="ppT">패키지 가능 <em>파워페이지 8곳</em></h2>
+    <h2 class="ig-h2" id="ppT">패키지 가능 <em>파워페이지</em></h2>
     <div class="ig-pp-g" id="pp"></div>
   </section>
 
@@ -724,15 +719,11 @@
     </select>
     <select class="sortsel" id="bud" aria-label="건당 예산">
       <option value="0">건당 예산 전체</option>
-      <option value="200000">건당 20만 원 이하</option>
-      <option value="300000">건당 30만 원 이하</option>
-      <option value="500000">건당 50만 원 이하</option>
+      <option value="200000">20만 원 이하</option>
+      <option value="300000">30만 원 이하</option>
+      <option value="500000">50만 원 이하</option>
     </select>
   </div>
-  <details class="setbar" id="setBar" open>
-    <summary>⚡ 원클릭 추천 세트 <span class="xs-hint">패키지 가능 파워페이지를 목적·예산별로 한 번에 선택</span></summary>
-    <div class="sets" id="setList"></div>
-  </details>
 
   <section class="filters" aria-label="카테고리 필터"><div class="frow"><div class="chips" id="chips"></div></div></section>
 
@@ -830,44 +821,13 @@ function filtered() {
 }
 function paintChips() {
   const cnt = {}; ROWS.forEach(r => { cnt[r.k] = (cnt[r.k] || 0) + 1; });
-  const items = [[-1, '전체', ROWS.length], [-2, '파워페이지 8곳', ROWS.filter(r => r.pk).length]].concat(DATA.chips.map(c => [c[0], c[1], cnt[c[0]] || 0]));
+  const items = [[-1, '전체', ROWS.length], [-2, '대표 파워페이지', '']].concat(DATA.chips.map(c => [c[0], c[1], cnt[c[0]] || 0]));
   const seen = {};
   document.getElementById('chips').innerHTML = items.filter(i => { if (seen[i[0]]) return false; seen[i[0]] = 1; return true; }).map(i =>
     '<button type="button" class="chip' + ((i[0] === -2 ? ST.pw : (!ST.pw && ST.k === i[0])) ? ' on' : '') + '" data-k="' + i[0] + '"><span class="lg">' + esc(i[1]) + '</span><b>' + i[2] + '</b></button>').join('');
 }
 
-/* ---------- 원클릭 추천 세트 · 인기 배지 ---------- */
-const SETS = [
-  { label: '입문 세트', note: '첫 집행', a: ['issue__point', 'meogeulkka'] },
-  { label: '인기 세트', note: '패키지 가능 파워페이지', a: ['menwgirl', '5neul.bab', 'kkotbun_beauty'] },
-  { label: '집중 세트', note: '팔로워 상위 파워페이지', a: ['daily.all_', 'menwgirl', 'issue__point', '5neul.bab', 'rest_behappyhere'] }
-];
-function setToast(m) {
-  const el = document.getElementById('toast'); if (!el) return;
-  el.textContent = m; el.classList.add('on');
-  clearTimeout(setToast._t); setToast._t = setTimeout(() => el.classList.remove('on'), 2600);
-}
-function setRowsOf(st) { return st.a.map(h => ROWS.find(r => r.a === h)).filter(Boolean); }
-function renderSets() {
-  const box = document.getElementById('setList'); if (!box) return;
-  box.innerHTML = '';
-  SETS.forEach(st => {
-    const rows = setRowsOf(st); if (!rows.length) return;
-    const sum = rows.reduce((t, r) => t + (r.p > 0 ? r.p : 0), 0);
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'sbtn';
-    b.innerHTML = '<b></b><span></span>';
-    b.querySelector('b').textContent = st.label + ' · ' + Math.round(sum / 10000) + '만원';
-    b.querySelector('span').textContent = st.note + ' · ' + rows.length + '곳 1건씩 (VAT 별도)';
-    b.onclick = () => {
-      SEL.clear(); rows.forEach(r => SEL.add(r.a));
-      paint();
-      setToast(st.label + ' ' + rows.length + '곳(' + won(sum) + '원)을 선택했습니다 · 아래 [카톡 문의 문구 복사]');
-      document.getElementById('sel').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    };
-    box.appendChild(b);
-  });
-}
+/* ---------- 인기 배지 ---------- */
 function popSet() {
   return new Set(ROWS.filter(r => r.f > 0 && r.p > 0).slice().sort((x, y) => y.f - x.f).slice(0, 5).map(r => r.a));
 }
@@ -937,8 +897,7 @@ document.getElementById('pp').addEventListener('click', e => {
   card.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
 });
 SQI.load();
-head(); paintChips(); paint(); renderSets();
-if (window.innerWidth < 640) { const sb = document.getElementById('setBar'); if (sb) sb.open = false; }
+head(); paintChips(); paint();
 /* followers.json 수치가 화면 값보다 우선 — 다시 받아 덮어쓴다 */
 fetch('../followers.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {
   if (!j || !j.accounts) return;

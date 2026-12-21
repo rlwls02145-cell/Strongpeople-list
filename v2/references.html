@@ -550,7 +550,7 @@ html body #indchips .tc{border-radius:4px}
     <summary>📌 삭제된 글 A/S</summary>
     <div class="note-body">
       <ul>
-        <li>카페 발행 건은 24시간 내 삭제되면 1회 무상 A/S예요.</li>
+        <li>카페 발행 건은 1개월 내 삭제되면 1회 무상 A/S예요.</li>
       </ul>
     </div>
   </details>
@@ -624,7 +624,7 @@ var DATA = res[0];
 var HOT_RATE = res[1];
 var NEWS = (res[2] && res[2].rows) || [];
 
-/* 인스타 탭: 직영 8개는 원래 개별 게시물 링크 그대로, 제작 예시는 확정된 대표 게시물 4건, 실측 인사이트 캡처 10장은 공통 토글 */
+/* 인스타 탭: 직영 지면은 원래 개별 게시물 링크 그대로, 제작 예시는 확정된 대표 게시물 4건, 실측 인사이트 캡처 10장은 공통 토글 */
 (function () {
   var P = 'https://www.instagram.com/';
   var CARD = [{n:'스탠다드 카드뉴스', k:'제품 단독·정보 전달형', u:P+'p/DTSSmg4lbe_/'}, {n:'디럭스 카드뉴스', k:'소품·배경 연출·기획형', u:P+'menwgirl/p/DfT3tEaj16i/'}];
@@ -642,7 +642,7 @@ function insHTML() {
   }).join('') + '</div></details>';
 }
 
-/* 직영 8개 행마다 대표 게시물 4건 토글 — 링크·수치 라벨은 ../assets/precision.js 의 SP_IG_POSTS(sns-products 와 동일 출처) */
+/* 직영 채널 행마다 대표 게시물 4건 토글 — 링크·수치 라벨은 ../assets/precision.js 의 SP_IG_POSTS(sns-products 와 동일 출처) */
 function igPosts() {
   const P = window.SP_IG_POSTS || {};
   document.querySelectorAll('a[data-h]').forEach(a => {
@@ -690,7 +690,7 @@ function igPosts() {
 })();
 
 const SECTIONS = {
-  cafe:    {title:'카페 진행 레퍼런스', unit:'건', indCol:'업종', nameCol:'브랜드 / 카페', note:'카페 진행 건은 실제 발행 링크 기준입니다. 24시간 내 삭제된 글은 1회 무상 A/S로 재발행합니다.', type:true},
+  cafe:    {title:'카페 진행 레퍼런스', unit:'건', indCol:'업종', nameCol:'브랜드 / 카페', note:'카페 진행 건은 실제 발행 링크 기준입니다. 1개월 내 삭제된 글은 1회 무상 A/S로 재발행합니다.', type:true},
   hotdeal: {title:'핫딜 레퍼런스', unit:'건', indCol:'업종', nameCol:'브랜드 / 품목', note:'핫딜형은 특가·구매 전환 목적의 글입니다. 최소 10건부터 진행합니다.', type:true},
   thread:  {title:'스레드 레퍼런스', unit:'건', indCol:'구분', nameCol:'레퍼런스 예시', note:'스레드는 1단계 일반 배포 20,000/23,000원 · 2단계 팔로워 2,000+ 80,000원 · 3단계 파워 스레드 1만+ 150,000원(+일반 1건 무료)으로 진행합니다. 조회수·노출은 보장하지 않습니다.', type:false},
   danggeun:{title:'당근마켓 레퍼런스', unit:'건', indCol:'업종', nameCol:'동네생활 글', note:'당근 동네생활에 올라간 실제 글입니다. 누르면 원문이 열립니다.', type:false},
@@ -1294,7 +1294,7 @@ renderChips();
 renderIndChips();
 renderIndPanel();
 render();
-/* 직영 8개 채널명 옆에 현재 팔로워 수 — ../followers.json 기준 */
+/* 직영 채널명 옆에 현재 팔로워 수 — ../followers.json 기준 */
 fetch('../followers.json', {cache:'no-cache'}).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
   if (!d || !d.accounts) return;
   var man = function (n) { return (Math.round(n / 1000) / 10) + '만'; };
