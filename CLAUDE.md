@@ -378,5 +378,6 @@
 - 할인 표는 정가 취소선 + 굵은 할인가 + 할인 폭 배지(sns `tableHTML`의 `dcHTML`).
 - `references.html`: 검색창은 본문 상단, 0건이면 카톡 요청 버튼, `#pick=` 선별 공유 링크. `press.html` 견적함이 열려도 표가 잘리지 않는다.
 - `guide.html`: PC 2단(입력 / 복사 미리보기 sticky), 선택 항목 접이식, 유형별 건수 비율 칩·합계. `스레드 등급`은 필수 항목(항목 이름·id 불변). PC에서는 하단 `.gbar` 대신 우측 패널 버튼.
-- `staff-cafe.html` 탭 D `전체 레퍼런스 검색`: 현재는 공개 자료(`data/cafe_feed.json` 최근 3개월 + `references_data.json`)만 검색한다. 16,000건+ 전체 이력(Apps Script) 연동은 미구현.
+- `staff-cafe.html` 탭 D `전체 레퍼런스 검색`(14차): 포털 `GET https://portal.strongpeople-ad.com/api/references/search?q=&limit=`를 사내 접속 키(입력칸 → localStorage, `X-Board-Token` 헤더 · 코드·저장소에 키 금지)와 함께 먼저 부르고, 키 미입력·미응답·오류면 로컬 풀(`data/cafe_feed.json` 최근 3개월 + `references_data.json`)로 자동 전환해 어느 풀인지 표시한다. 2026-12-21 확인: 포털에 이 API와 CORS 허용이 아직 없어 로컬 풀로만 동작한다. 분류는 17개 대분류 고정 칩 + 세부·제목 키워드 칩(`D_RULES`·`D_SYN`·`D_WORDS`), 선택은 1건 이상 무제한·재검색해도 유지, `#pick=`은 `title`·5번째 칸(반응 수치)을 선택적으로 싣는다.
+- **`-ad.com` 사내 예외(2026-12-21 대표 승인)**: `portal.strongpeople-ad.com`은 사내 전용 `staff-cafe.html`(`?client=1` 물리 차단)의 API 호출에만 쓴다. 고객용 페이지·이메일 표기 금지는 그대로다.
 - `tools/live_check.py --render`는 1280·390px에서 메뉴별 뷰 전환·가로 넘침·표 넘침·사이드바 간격을 검사한다.
