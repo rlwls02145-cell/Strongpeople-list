@@ -265,10 +265,10 @@
   @media (max-width:1023px){.fb-wrap{grid-template-columns:1fr}.fb-result{position:static}.fb-out{height:420px}}
   @media (max-width:560px){.fb-bar .fb-btn{flex:1 1 100%}.fb-chip{font-size:13px}}
 </style>
-<link rel="stylesheet" href="./assets/site.css?v=3">
+<link rel="stylesheet" href="./assets/site.css?v=4">
 <link rel="stylesheet" href="./assets/editorial.css">
 <link rel="stylesheet" href="./assets/fx.css?v=5">
-<link rel="stylesheet" href="./assets/precision.css?v=10">
+<link rel="stylesheet" href="./assets/precision.css?v=40">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <style>
 /* 5차: 여백 확대·입력 진행 바 */
@@ -346,7 +346,7 @@ html[data-item="danggeun"] [data-for]:not([data-for~="danggeun"]){display:none!i
 .g-saved{margin:10px 0 0;font-size:13px;line-height:1.7;color:var(--ink-2)}.g-saved[hidden]{display:none}
 .g-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.g-acts [hidden]{display:none}
 .gex .fb-d{margin-top:8px}.gex .note{margin-top:10px}
-.g-ref{display:flex}.g-ref .fb-btn{min-width:240px}
+.g-ref{display:flex;flex-wrap:wrap;gap:10px}.g-ref-sub{margin-top:10px;font-size:13px;text-decoration:underline}.g-ref .fb-btn{min-width:240px}
 .gbar{position:fixed;left:0;right:0;bottom:0;z-index:120;background:color-mix(in srgb,var(--paper) 96%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom))}
 .gbar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
 .gbar-p{flex:1;min-width:0;font-size:12.5px;font-weight:750;white-space:nowrap}
@@ -370,9 +370,9 @@ html:not([data-item="all"]) body{padding-bottom:74px}
 })();
 </script>
 <link rel="stylesheet" href="./assets/unify.css?v=8">
-<link rel="stylesheet" href="./assets/nav.css?v=1">
+<link rel="stylesheet" href="./assets/nav.css?v=2">
 <script src="./assets/unify.js?v=3" defer></script>
-<link rel="stylesheet" href="./assets/space.css?v=2">
+<link rel="stylesheet" href="./assets/space.css?v=3">
 </head>
 <body>
 <a class="skip" href="#content">본문으로 바로가기</a>
@@ -386,6 +386,7 @@ html:not([data-item="all"]) body{padding-bottom:74px}
       <a href="./references.html?client=1">진행 사례</a>
       <a href="./guide.html?client=1" class="on" aria-current="page">작성 가이드</a>
       <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
+      <a class="spsample" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a>
     </nav>
     <script src="./assets/nav.js" defer></script>
   </div>
@@ -459,7 +460,7 @@ html:not([data-item="all"]) body{padding-bottom:74px}
 
       <div data-for="cafe" id="cafe">
         <h3 class="g-h3">풀버전 예시</h3>
-        <p class="g-lede">상호·제품명은 ○○로 가렸습니다. 펼쳐서 필요한 부분만 가져다 씁니다.</p>
+        <p class="g-lede">상호·제품명은 ○○로 가렸습니다.</p>
         <details class="fb-d"><summary>질문형 (디럭스) · 뷰티</summary><div class="ex"><div class="ex-b">브랜드·제품명 : ○○ 순한 선크림 (무기자차)
 업종 / 목적 : 뷰티·화장품 / 구매 전환
 유형별 건수 : 질문형 10건
@@ -917,7 +918,7 @@ html:not([data-item="all"]) body{padding-bottom:74px}
 
       <div data-for="danggeun" id="danggeun-guide">
         <h3 class="g-h3">풀버전 예시</h3>
-        <p class="g-lede">상호·제품명은 ○○로 가렸습니다. 펼쳐서 필요한 부분만 가져다 씁니다.</p>
+        <p class="g-lede">상호·제품명은 ○○로 가렸습니다.</p>
         <details class="fb-d"><summary>질문형 · 동네 식당</summary><div class="ex"><div class="ex-b">브랜드·제품(서비스)명 : ○○ 수제 돈가스
 업종 / 목적 : 외식 / 방문 유입
 유형별 건수 : 질문형 5건
@@ -998,7 +999,8 @@ html:not([data-item="all"]) body{padding-bottom:74px}
     <!-- ④ 레퍼런스 -->
     <section class="sec" id="gRef">
       <h2>레퍼런스</h2>
-      <p class="g-ref"><a class="fb-btn p" id="wRef" href="./references.html?tab=cafe" target="_blank" rel="noopener">이 상품 레퍼런스 보러 가기 →</a></p>
+      <p class="g-ref"><a class="fb-btn" id="wProd" href="./products.html">상품 보러 가기</a><a class="fb-btn p" href="#write" id="wGo">가이드 작성하러 가기</a></p>
+      <p class="g-ref-sub"><a id="wRef" href="./references.html?tab=cafe" target="_blank" rel="noopener">이 상품 레퍼런스 보기 ↗</a></p>
     </section>
   </div>
 
@@ -1456,8 +1458,8 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
 })();
 
 </script>
-<script src="./assets/cta.js?v=18" defer></script>
-<script src="./assets/precision.js?v=16" defer></script>
+<script src="./assets/cta.js?v=19" defer></script>
+<script src="./assets/precision.js?v=17" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 
 <script>
@@ -1487,6 +1489,18 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t&&t.closest('.ex-hide,.ex-hide *')){var bx=t.parentElement;if(bx&&bx.__exOpen)bx.__exOpen(true);}}}
   window.addEventListener('load',function(){setTimeout(run,300);});
   window.addEventListener('hashchange',run);
+})();
+</script>
+<script>
+/* 하단 버튼: 지금 보는 상품에 맞춰 상품 안내 링크·이름을 바꾼다 */
+(function(){
+  var q=new URLSearchParams(location.search), t=q.get('product')||q.get('type')||q.get('item');
+  var M={cafe:['카페 바이럴','#mc-cafe'],'cafe-sns':['SNS확장형','#v=up_sns'],thread:['스레드','#mc-thread'],blog:['블로그','#mc-blog_general'],press:['언론 PR','#mc-press'],hotdeal:['핫딜','#mc-hotdeal'],danggeun:['당근','#v=danggeun']};
+  var m=M[t], a=document.getElementById('wProd');
+  if(!m||!a)return;
+  a.textContent=m[0]+' 상품 보러 가기';
+  a.setAttribute('href','./products.html'+(q.get('client')==='1'?'?client=1':'')+m[1]);
+  if(t==='danggeun')document.getElementById('wGo').setAttribute('href','#danggeun');
 })();
 </script>
 </body>

@@ -30,12 +30,10 @@ PAGES = ["index", "instagram", "cafe", "press", "products", "sns-products", "ref
 DATA_FILES = ["cafe_data.json", "press_data.json", "references_data.json", "data.json", "assets/recommended.json",
               "assets/mock.js", "assets/space.css", "assets/kakao-ctx.js", "assets/nav.css", "assets/nav.js", "assets/unify.js", "assets/power-threads.js", "assets/quote-guide.js", "followers.json", "assets/mock.css", "assets/csvdl.js", "assets/precision.css", "assets/precision.js", "assets/mobile.css", "assets/system.css", "assets/fx.js", "assets/fx.css", "assets/cta.js",
               "assets/og.png", "favicon.ico"]
-# v2 주요 경로(2026-12-20): 페이지는 ?client=1 로, 자산·데이터는 그대로 200·0바이트 아님 검사
-V2_PAGES = ["index", "products", "sns-products", "cafe", "press", "instagram", "references", "guide", "proposal",
-            "proposal-1", "proposal-2", "proposal-3", "proposal-4", "proposal-5",
-            "proposal-in-1", "proposal-in-2", "proposal-in-3", "proposal-in-4"]
-V2_FILES = ["v2/data.json", "v2/assets/cta.js", "v2/assets/mock.js", "v2/assets/nav.css", "v2/assets/nav.js",
-            "v2/assets/unify.js", "v2/assets/power-threads.js", "v2/assets/quote-guide.js", "followers.json"]
+# v2/ 는 루트로 보내는 리다이렉트만 남았다
+V2_REDIRECTS = ["index", "products", "sns-products", "cafe", "press", "instagram", "references", "guide", "proposal",
+                "proposal-1", "proposal-2", "proposal-3", "proposal-4", "proposal-5",
+                "proposal-in-1", "proposal-in-2", "proposal-in-3", "proposal-in-4"]
 # 페이지에 이 문자열이 있어야 '새 버전이 반영됐다'고 본다
 MARKERS = {
     "proposal.html": ['class="mk"', "3,000"],
@@ -83,7 +81,7 @@ def check_yellow(base):
 def check_http(base, samples):
     fails = []
     targets = [f"{p}.html?client=1" for p in PAGES] + DATA_FILES
-    targets += [f"v2/{p}.html?client=1" for p in V2_PAGES] + V2_FILES
+    targets += [f"v2/{p}.html?client=1" for p in V2_REDIRECTS]
     for t in targets:
         for _ in range(samples):
             try:
@@ -117,7 +115,7 @@ def check_render(base):
         br = pw.chromium.launch()
         for vw, vh, tag in ((1440, 900, "PC"), (820, 1180, "태블릿"), (390, 844, "모바일")):
             ctx = br.new_context(viewport={"width": vw, "height": vh})
-            for p in [f"{x}.html?client=1" for x in PAGES if x != "proposal"] + [f"proposal.html?type={i}&client=1" for i in range(1, 6)] + [f"v2/{x}.html?client=1" for x in V2_PAGES if x != "proposal"] + [f"v2/proposal.html?type={i}&client=1" for i in (1, 2, 4, 5)]:
+            for p in [f"{x}.html?client=1" for x in PAGES if x != "proposal"] + [f"proposal.html?type={i}&client=1" for i in range(1, 6)]:
                 pg = ctx.new_page()
                 errs, bad = [], []
                 pg.on("pageerror", lambda e, errs=errs: errs.append(str(e)[:80]))
@@ -137,6 +135,39 @@ def check_render(base):
                         fails.append(f"[{tag}] {p}: 요청 실패 {bad[0]}")
                 except Exception as e:  # noqa: BLE001
                     fails.append(f"[{tag}] {p}: 열기 실패 ({str(e)[:70]})")
+                pg.close()
+            # v2 옛 주소는 쿼리를 그대로 달고 루트로 넘어가야 한다
+            pg = ctx.new_page()
+            try:
+                pg.goto(base + "v2/products.html?client=1", wait_until="load", timeout=45000)
+                pg.wait_for_url(lambda u: "/v2/" not in u and "client=1" in u, timeout=10000)
+            except Exception as e:  # noqa: BLE001
+                fails.append(f"[{tag}] v2/products.html: 루트로 이동하지 않음 ({str(e)[:60]})")
+            pg.close()
+            # 세로 플로팅: 3개(대행사 2개)가 세로로, 화면 안에, 맨 위로 버튼과 겹치지 않게
+            for p, want in (("instagram.html?client=1", 3), ("products.html?client=1", 3), ("cafe.html?client=1", 3), ("proposal.html?type=4&client=1", 2)):
+                pg = ctx.new_page()
+                try:
+                    pg.goto(base + p, wait_until="networkidle", timeout=45000)
+                    pg.evaluate("window.scrollTo(0, 900)")
+                    pg.wait_for_timeout(900)
+                    bad_f = pg.evaluate("""want => {
+                      const f = document.querySelector('.spfloat');
+                      if (!f || f.classList.contains('off') || getComputedStyle(f).display === 'none') return '플로팅 없음';
+                      const r = [...f.querySelectorAll('a')].map(a => a.getBoundingClientRect());
+                      if (r.length !== want) return '버튼 ' + r.length + '개';
+                      for (let i = 0; i < r.length; i++) {
+                        if (r[i].right > innerWidth || r[i].bottom > innerHeight) return '화면 밖';
+                        if (i && r[i].top < r[i - 1].bottom) return '세로 겹침';
+                      }
+                      const t = document.querySelector('.sptop.on');
+                      if (t && t.getBoundingClientRect().bottom > r[0].top && t.getBoundingClientRect().right > r[0].left) return '맨 위로 버튼과 겹침';
+                      return '';
+                    }""", want)
+                    if bad_f:
+                        fails.append(f"[{tag}] {p}: {bad_f}")
+                except Exception as e:  # noqa: BLE001
+                    fails.append(f"[{tag}] {p}: 플로팅 점검 실패 ({str(e)[:60]})")
                 pg.close()
             # 가상 검색화면: 보이고, '진행 후'로 바꾸면 references 탭 링크가 나오는지
             for p in MK_PAGES:

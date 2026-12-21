@@ -478,8 +478,6 @@
     .cta-actions{margin-top:4px}
     .foot-grid{grid-template-columns:1fr;gap:24px}
     .content{padding-bottom:112px}
-    /* 하단 퀵 바(.spquick)는 site.css. 맨 끝 여백만 맞춘다 */
-    body.has-spquick .content{padding-bottom:24px}
   }
   @media (prefers-color-scheme: dark){
     .goal[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#08131F;box-shadow:0 16px 30px -22px rgba(0,0,0,.9)}
@@ -837,10 +835,10 @@
     .prod-contact{flex-direction:column;align-items:flex-start}
   }
 </style>
-<link rel="stylesheet" href="./assets/site.css?v=3">
+<link rel="stylesheet" href="./assets/site.css?v=4">
 <link rel="stylesheet" href="./assets/editorial.css">
 <link rel="stylesheet" href="./assets/fx.css?v=5">
-<link rel="stylesheet" href="./assets/precision.css?v=10">
+<link rel="stylesheet" href="./assets/precision.css?v=40">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <link rel="stylesheet" href="./assets/system.css?v=10">
 <style>
@@ -870,7 +868,7 @@
   @media print{.mdl-root{display:none !important}}
 </style>
 <link rel="stylesheet" href="./assets/unify.css?v=8">
-<link rel="stylesheet" href="./assets/nav.css?v=1">
+<link rel="stylesheet" href="./assets/nav.css?v=2">
 <script src="./assets/unify.js?v=3" defer></script>
 <style id="r9">
 /* 9차: CONTENTS 세로 목차 → 상단 가로 탭 */
@@ -889,9 +887,9 @@ html body .pp8-card .pp8-h{display:flex!important;flex-direction:column;align-it
 html body .pp8-card .pp8-h .pp8-pt{margin:0!important;align-self:flex-start!important;position:static!important;left:auto!important;transform:none!important}
 .pp8-num{display:inline-block;margin-left:4px;padding:2px 8px;border-radius:999px;background:#1E6C78;color:#fff;font-weight:800}
 </style>
-<link rel="stylesheet" href="./assets/space.css?v=2">
+<link rel="stylesheet" href="./assets/space.css?v=3">
 </head>
-<body class="has-spquick">
+<body>
 <a class="skip" href="#catalog">본문으로 바로가기</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
@@ -907,6 +905,7 @@ html body .pp8-card .pp8-h .pp8-pt{margin:0!important;align-self:flex-start!impo
       <a href="./references.html?client=1">진행 사례</a>
       <a href="./guide.html?client=1">작성 가이드</a>
       <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
+      <a class="spsample" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a>
     </nav>
     <script src="./assets/nav.js" defer></script>
   </div>
@@ -1109,7 +1108,7 @@ html body .pp8-card .pp8-h .pp8-pt{margin:0!important;align-self:flex-start!impo
         <div class="sec-head">
           <p class="kicker"><b>Reference</b> <i></i></p>
           <h2 id="rgTitle">SNS·인스타 주요 레퍼런스 모음</h2>
-          <p class="sec-lede">누르면 원본 게시물로 이동합니다.</p>
+          
         </div>
         <div class="rg" id="rgBody"></div>
       </section>
@@ -1125,7 +1124,7 @@ html body .pp8-card .pp8-h .pp8-pt{margin:0!important;align-self:flex-start!impo
         <div class="sec-head">
           <p class="kicker"><b>06</b> Goal <i></i></p>
           <h2>지금 뭐가 급하십니까?</h2>
-          <p class="sec-lede">목적 하나만 고르면 구성과 금액이 바로 뜹니다.</p>
+          
         </div>
         <div class="goals" role="tablist" aria-label="SNS 광고 목적 선택" id="goalTabs"></div>
         <div class="goal-panel" id="goalPanel" role="tabpanel" aria-live="polite"></div>
@@ -1265,11 +1264,6 @@ html body .pp8-card .pp8-h .pp8-pt{margin:0!important;align-self:flex-start!impo
   </div>
 </main>
 
-<nav class="spquick mob-cta" aria-label="빠른 문의">
-  <a class="t" href="tel:18009014">전화 상담</a>
-  <a class="k" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">카톡 상담</a>
-  <a class="p" href="./products.html?client=1">전체 상품 보기</a>
-</nav>
 
 <!-- ── 상품 상세 모달 ───────────────────────────────── -->
 <div class="mdl-root" id="mdlRoot" inert>
@@ -1801,7 +1795,7 @@ const EXTRA = {
     ];
     return `<div class="sheet-block"><h4>등급별 제작 예시</h4>
       <div class="grade3">${G.map(g => `<div class="grade"><b>${g[0]}</b><small>${g[1]}</small><ul>${g[2].map(l => `<li><a href="${l[1]}" target="_blank" rel="noopener">${l[0]}<i>↗</i></a></li>`).join('')}</ul></div>`).join('')}</div>
-      <p class="tnote">누르면 인스타그램 원본 게시물로 이동합니다.</p></div>
+      </div>
       <div class="sheet-block"><h4>카페·F&amp;B 제작 릴스 사례</h4>
       <div class="grade3 g4">${[['사례 1','https://www.instagram.com/p/DYUKGP2D5j0/'],['사례 2','https://www.instagram.com/reel/DW0y4MakeZJ/'],['사례 3','https://www.instagram.com/reel/DW0zn69kmuo/'],['사례 4','https://www.instagram.com/reel/DYOf0q7jSO2/']].map(c => `<div class="grade" style="padding:10px"><ul style="margin-top:0"><li><a href="${c[1]}" target="_blank" rel="noopener">${c[0]}<i>↗</i></a></li></ul></div>`).join('')}</div></div>`;
   },
@@ -2335,8 +2329,8 @@ onScroll();
   }, true);
 })();
 </script>
-<script src="./assets/cta.js?v=18" defer></script>
-<script src="./assets/precision.js?v=16" defer></script>
+<script src="./assets/cta.js?v=19" defer></script>
+<script src="./assets/precision.js?v=17" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 <style>
 /* 2026-12-17 히어로 지표 아이보리 · 파워페이지 행 정렬 · 카드 3열 · 레퍼런스 칩 균등 */

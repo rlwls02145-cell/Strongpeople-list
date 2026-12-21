@@ -13,8 +13,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# --v2: v2/proposal.html 을 원본으로 v2/proposal-in-1~4.html 을 만든다(루트 라이브 파일은 건드리지 않는다).
-OUT = os.path.join(ROOT, "v2") if "--v2" in sys.argv else ROOT
+OUT = ROOT
 SRC = os.path.join(OUT, "proposal.html")
 SITE = "https://rlwls02145-cell.github.io/Strongpeople-list/"
 
@@ -86,7 +85,7 @@ def hero(agency, eyebrow, h1, lede, items, extra=""):
                '      </div>\n') % KAKAO
     else:
         act = ('      <div class="hero-act">\n'
-               '        <a class="hero-cta" href="%s" target="_blank" rel="noopener">30초 신청하고 무료 샘플 받기 <i aria-hidden="true">→</i></a>\n'
+               '        <a class="hero-cta" href="%s" target="_blank" rel="noopener">무료 샘플 받기 <i aria-hidden="true">→</i></a>\n'
                '        <a class="hero-alt" href="%s" target="_blank" rel="noopener">카톡으로 바로 묻기</a>\n'
                '        <p class="hero-sub">칸 3개 + 채널 선택이면 끝납니다.</p>\n'
                '      </div>\n') % (TALLY, KAKAO)
@@ -123,7 +122,7 @@ def compare(agency):
 def why(sec_id, title, cards, agency):
     cta = (('      <a class="why-cta" href="%s" target="_blank" rel="noopener">카톡으로 물량 보내기 <i aria-hidden="true">→</i></a>\n' % KAKAO)
            if agency else
-           ('      <a class="why-cta" href="%s" target="_blank" rel="noopener">30초 신청하기 <i aria-hidden="true">→</i></a>\n' % TALLY))
+           ('      <a class="why-cta" href="%s" target="_blank" rel="noopener">무료 샘플 받기 <i aria-hidden="true">→</i></a>\n' % TALLY))
     body = "".join("        <article><h3>%s</h3><p>%s</p></article>\n" % c for c in cards)
     return ('\n    <section class="sec why-sec" id="%s">\n      <h2>%s</h2>\n      <div class="why">\n' % (sec_id, title)
             + body + "      </div>\n" + cta + "    </section>\n")
@@ -340,6 +339,10 @@ def build(src, n, spec):
     head = swap(head, "</head>", "<style>.bk .bk-t{font-size:.86em;line-height:1.4}.bk .bk-no{margin:.35em 0 .05em}.bk .bk-c li{line-height:1.3}@media (max-width:860px){.hero-in.has-bk>.bk{order:0}}.in-perk{margin:14px 0 4px;padding:12px 14px;border:1px solid #8FCBD2;color:#fff;font-weight:700;line-height:1.55;word-break:keep-all}.in-perk b{display:block;color:#8FCBD2;font-size:.82em}.in-perk span{display:block;margin-top:6px;font-weight:400;font-size:.86em;opacity:.85}" + CMP_CSS + "</style>\n</head>")
     top = src[src.index("<body"):src.index("\n<nav class=\"pv\"")]
     top = swap(top, '<body data-type="1">', '<body data-type="%s">' % kind)
+    if agency:
+        top, c = re.subn(r'\r?\n[ \t]*<a class="spsample"[^\n]*?</a>', '', top)
+        if c != 1:
+            fail("대행사 상단 샘플 버튼 %d회" % c)
 
     art = ('<article class="type" data-type="%s" data-cover="%d">\n%s\n  <div class="wrap">\n%s  </div>\n</article>\n'
            % (kind, n, spec["top"], renumber(spec["body"])))
@@ -350,7 +353,7 @@ def build(src, n, spec):
                 '      <a href="tel:18009014">전화 1800-9014</a>\n') % KAKAO
         note = "담당자 직통 <b>wkdwltjs26@strongpeople.co.kr</b>"
     else:
-        btns = ('      <a class="p" href="%s" target="_blank" rel="noopener">30초 신청하기</a>\n'
+        btns = ('      <a class="p" href="%s" target="_blank" rel="noopener">무료 샘플 받기</a>\n'
                 '      <a href="%s" target="_blank" rel="noopener">카카오톡으로 문의</a>\n') % (TALLY, KAKAO)
         note = "칸 3개 · 비용 없음 · 표기 금액은 <b>VAT 별도</b>"
     cta = ('<section class="cta" id="cta" aria-label="상담">\n  <div class="cta-in">\n    <div>\n'

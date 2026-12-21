@@ -30,3 +30,17 @@ html body .spnav .spd.open .spd-b{box-shadow:0 0 0 2px rgba(30,108,120,.35)}
 @media (max-width:1100px){html body:not(.p-proposal) .spnav>a,html body .spnav .spd-b{height:34px!important;min-height:34px!important;padding:0 11px!important;font-size:14px!important}}
 @media (max-width:700px){html body:not(.p-proposal) .spnav>a,html body .spnav .spd-b{height:30px!important;min-height:30px!important;padding:0 8px!important;font-size:12px!important}}
 html body:not(.p-proposal) .spnav>a.kakao.kakao{border-radius:10px!important}
+
+/* 10차: 상단 메뉴 브랜드 톤 통일(화이트 · 다크 네이비 · 민트 1색) + 무료 샘플 받기 */
+html body .spnav.spnav>a.spnav-a,html body .spnav.spnav>a,html body .spnav.spnav>a.kakao.kakao,html body .spnav.spnav .spd .spd-b{background:#fff!important;color:#12233D!important;border:1px solid #DDE2E9!important;border-radius:8px!important;font-weight:700!important}
+html body .spnav.spnav>a.on,html body .spnav.spnav .spd.has-on .spd-b{background:#12233D!important;border-color:#12233D!important;color:#fff!important}
+html body .spnav.spnav>a.spsample.spsample{background:#39D2B4!important;border-color:#39D2B4!important;color:#08262B!important;font-weight:800!important}
+html body .spnav .spd-m a.on{background:#12233D!important}
+@media (max-width:700px){html body .spnav.spnav{flex-wrap:nowrap!important;gap:3px!important;justify-content:center!important}}
+@media (max-width:430px){
+  html body:not(.p-proposal) .spnav.spnav>a,html body .spnav.spnav .spd .spd-b{padding:0 5px!important;font-size:11px!important;letter-spacing:-.04em}
+  html body .spnav.spnav .spd-b i{display:none}
+  html body:not(.p-proposal) :is(.topbar-in,.spbar-in){padding-left:6px!important;padding-right:6px!important}
+}
+@media (max-width:359px){html body .spnav.spnav{justify-content:flex-start!important;overflow-x:auto!important}}
+

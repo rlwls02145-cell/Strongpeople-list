@@ -17,7 +17,7 @@ html body :is(.tabs,.chips,.filter-row,.search-row,.controls,.toptools,.side-btn
   .sel-btns,.sel-opt,.sel-q,.fb-chips,.fb-acts,.fb-ex-btns,.g-acts,.g-chips,.hero-chips,.chk-grp,.cta-act,.cta-actions,
   .hero-act,.hero-actions,.hero-cta,.hero-links,.actcell,.qacts,.mtabs,.sheet-foot,.mc-subs,.mc-links,.pb-chips,.pb-act,
   .chnl-row,.secref,.vip-links,.why-chips,.ch-btns,.jump,.flow,.t5-chips,.t4tab-bar,.rtabs,.srow,.chiprow,.indchips,
-  .indbar-act,.mob-cta,.tcta-main,.card-refs,.prod-act,.chx-search,.pp8-foot,.rec-cta,.ig-sel .acts,.ig-cta .act,
+  .indbar-act,.tcta-main,.card-refs,.prod-act,.chx-search,.pp8-foot,.rec-cta,.ig-sel .acts,.ig-cta .act,
   .b11box ul,.pkx-l,.lb-f,.why-cta) { gap:14px !important; }
 
 /* 섹션·소제목·버튼 줄 위아래 */

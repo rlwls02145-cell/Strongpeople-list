@@ -275,7 +275,6 @@
   .cta-act a.g{border:1px solid rgba(255,255,255,.28);color:#fff}
   .foot{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:11px;line-height:1.85;color:var(--ink-3)}
   .foot .nb{white-space:nowrap}
-  .mob-cta{display:none}
 
   .pcgrid>.pccard:last-child:nth-child(odd){grid-column:1/-1}
   @media (min-width:1240px){
@@ -334,20 +333,6 @@
     .cnt{font-size:11px}
     .row{padding:10px 12px;border-radius:10px}
     .r-name{font-size:13.5px}
-    .mob-cta{
-      display:flex;align-items:center;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:55;
-      padding:9px 12px calc(9px + env(safe-area-inset-bottom));
-      background:color-mix(in srgb,var(--paper) 94%,transparent);
-      -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);
-    }
-    .mob-cta-txt{display:none}
-    .mob-cta-txt b{display:block;font-size:12px;font-weight:750;letter-spacing:-.03em}
-    .mob-cta-txt span{font-size:10.5px;color:var(--ink-3)}
-    .mob-cta{gap:6px}
-    .mob-cta a{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;background:var(--ink);color:var(--paper);border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;text-decoration:none}
-    .mob-cta a.t{background:#8FCBD2;color:#0B0B0B}
-    .mob-cta a.k{background:#FEE500;color:#111}
-    .mob-cta a.s{background:var(--card);color:var(--ink);border:1px solid var(--line)}
   }
   @media (max-width:400px){
     .hero-stats b{font-size:15px}
@@ -369,8 +354,6 @@
   .indcopy{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-size:12.5px;font-weight:750;white-space:nowrap}
   .indcopy:hover{filter:brightness(1.06)}
   .indcopy:disabled{opacity:.45;cursor:not-allowed;filter:none}
-  .indhint{margin:8px 0 0;font-size:11.5px;color:var(--ink-3);line-height:1.5}
-  .indhint[hidden]{display:none}
   .indchips{display:flex;flex-wrap:wrap;gap:6px}
   #indpanel{margin:0 0 8px}
   #indpanel[hidden]{display:none}
@@ -436,13 +419,13 @@
     .controls{top:99px}
   }
 </style>
-<link rel="stylesheet" href="./assets/site.css?v=3">
+<link rel="stylesheet" href="./assets/site.css?v=4">
 <link rel="stylesheet" href="./assets/editorial.css">
 <link rel="stylesheet" href="./assets/fx.css?v=5">
-<link rel="stylesheet" href="./assets/precision.css?v=10">
+<link rel="stylesheet" href="./assets/precision.css?v=40">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <link rel="stylesheet" href="./assets/unify.css?v=8">
-<link rel="stylesheet" href="./assets/nav.css?v=1">
+<link rel="stylesheet" href="./assets/nav.css?v=2">
 <script src="./assets/unify.js?v=3" defer></script>
 <style>
 /* 2026-12-17 히어로 단순화 · 좌측 한 카드 · 업종 칩 균등 · 업종별 전체 보기 */
@@ -478,7 +461,7 @@ html body .refperk p{display:flex;align-items:center;gap:18px}
 .typetabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#FBFAF7}
 @media (max-width:767px){.rp-big{font-size:32px;padding:8px 12px}.refperk p span{font-size:13.5px}}
 </style>
-<link rel="stylesheet" href="./assets/space.css?v=2">
+<link rel="stylesheet" href="./assets/space.css?v=3">
 </head>
 <body>
 <a class="skip" href="#list">본문으로 바로가기</a>
@@ -495,6 +478,7 @@ html body .refperk p{display:flex;align-items:center;gap:18px}
       <a href="./references.html?client=1" class="on" aria-current="page">진행 사례</a>
       <a href="./guide.html?client=1">작성 가이드</a>
       <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
+      <a class="spsample" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a>
     </nav>
     <script src="./assets/nav.js" defer></script>
     <button class="internal" id="clientLink" type="button" style="font-size:11.5px;font-weight:650;color:var(--ink-3);padding:6px 8px">고객용 링크</button>
@@ -526,14 +510,14 @@ html body .refperk p{display:flex;align-items:center;gap:18px}
     <div class="indbar-top">
       <div class="indbar-t">
         <b>🔎 업종 통합 뷰</b>
-        <span>업종 하나를 고르면 카페·핫딜·스레드·블로그의 조회수 상위 레퍼런스를 한 화면에 모아 보여 줍니다.</span>
       </div>
       <div class="indbar-act">
         <div class="indchips" id="indchips" role="group" aria-label="업종 고르기"></div>
+        <button type="button" class="qh" data-qh="indTip" aria-expanded="false" aria-label="업종 통합 뷰 안내">?</button>
         <button type="button" class="indcopy" id="indCopy" disabled>📋 고객 전달용 묶음 복사</button>
       </div>
     </div>
-    <p class="indhint" id="indHint">업종을 고르면 채널별 상위 사례 2건과 원문 링크를 한 번에 복사할 수 있습니다.</p>
+    <span class="qh-pop" id="indTip" hidden>업종을 고르면 카페·핫딜·스레드·블로그의 조회수 상위 사례가 한 화면에 모입니다. 채널별 상위 2건과 원문 링크를 한 번에 복사할 수 있습니다.</span>
   </section>
   <section id="indpanel" hidden aria-label="업종 통합 레퍼런스"></section>
   <div class="layout">
@@ -708,10 +692,10 @@ const SECTIONS = {
   cafe:    {title:'카페 진행 레퍼런스', unit:'건', indCol:'업종', nameCol:'브랜드 / 카페', note:'카페 진행 건은 실제 발행 링크 기준입니다. 1개월 내 삭제된 글은 1회 무상 A/S로 재발행합니다.', type:true},
   hotdeal: {title:'핫딜 레퍼런스', unit:'건', indCol:'업종', nameCol:'브랜드 / 품목', note:'핫딜형은 특가·구매 전환 목적의 글입니다. 최소 10건부터 진행합니다.', type:true},
   thread:  {title:'스레드 레퍼런스', unit:'건', indCol:'구분', nameCol:'레퍼런스 예시', note:'스레드는 1단계 일반 배포 20,000/23,000원 · 2단계 팔로워 2,000+ 80,000원 · 3단계 파워 스레드 1만+ 150,000원(+일반 1건 무료)으로 진행합니다. 조회수·노출은 보장하지 않습니다.', type:false},
-  danggeun:{title:'당근마켓 레퍼런스', unit:'건', indCol:'업종', nameCol:'동네생활 글', note:'당근 동네생활에 올라간 실제 글입니다. 누르면 원문이 열립니다.', type:false},
-  insta:   {title:'인스타그램 콘텐츠 레퍼런스', unit:'건', indCol:'형식', nameCol:'콘텐츠', note:'직영 지면 게시물과 직접 만든 카드뉴스·릴스입니다. 누르면 인스타 원문이 열립니다.', type:false},
-  blog:    {title:'블로그 배포 레퍼런스', unit:'건', indCol:'구분', nameCol:'레퍼런스', note:'실제 게시된 블로그 글입니다. 누르면 원문이 열립니다.', type:false},
-  press:   {title:'언론 기사 레퍼런스', unit:'건', indCol:'게시월', nameCol:'기사', note:'실제 송출된 기사입니다. 누르면 원문이 열립니다.', type:false}
+  danggeun:{title:'당근마켓 레퍼런스', unit:'건', indCol:'업종', nameCol:'동네생활 글', note:'당근 동네생활에 올라간 실제 글입니다.', type:false},
+  insta:   {title:'인스타그램 콘텐츠 레퍼런스', unit:'건', indCol:'형식', nameCol:'콘텐츠', note:'직영 지면 게시물과 직접 만든 카드뉴스·릴스입니다.', type:false},
+  blog:    {title:'블로그 배포 레퍼런스', unit:'건', indCol:'구분', nameCol:'레퍼런스', note:'실제 게시된 블로그 글입니다.', type:false},
+  press:   {title:'언론 기사 레퍼런스', unit:'건', indCol:'게시월', nameCol:'기사', note:'실제 송출된 기사입니다.', type:false}
 };
 
 const $ = s => document.querySelector(s);
@@ -1004,7 +988,7 @@ function renderIndChips() {
     syncURL(); renderIndChips(); renderIndPanel();
   });
   $('#indCopy').disabled = !state.indView;
-  $('#indHint').hidden = !!state.indView;
+
 }
 function indRowHTML(it, i, key, ch) {
   const r = it.r;
@@ -1367,8 +1351,8 @@ fetch('./followers.json', {cache:'no-cache'}).then(function (r) { return r.ok ? 
   }, true);
 })();
 </script>
-<script src="./assets/cta.js?v=18" defer></script>
-<script src="./assets/precision.js?v=16" defer></script>
+<script src="./assets/cta.js?v=19" defer></script>
+<script src="./assets/precision.js?v=17" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 
 </body>

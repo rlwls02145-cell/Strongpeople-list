@@ -9,8 +9,7 @@ html body .mc:first-child,html body .mc:last-child{background:var(--card)!import
 html body .eyebrow,html body .hero .eyebrow{color:rgba(242,239,233,.72)!important}
 html body .eyebrow i{background:#8FCBD2!important;box-shadow:none!important;border-radius:0!important;width:6px!important;height:6px!important}
 button,.btn,input,select,textarea{border-radius:3px}
-.spcta-btns a,.spfab,.spfab a,.mdrop,.hero-cta,.csvbtn{border-radius:3px!important}
-.spfab{box-shadow:none!important;border:1px solid rgba(242,239,233,.2)}
+.spcta-btns a,.mdrop,.hero-cta,.csvbtn{border-radius:3px!important}
 .mdrop{border-radius:3px!important}
 
 /* 가격 칩: 채움 없이 숫자만 (표처럼 읽히게) */
@@ -172,7 +171,6 @@ html body .hero h1 .hl,html body .hero h1 .fx-hl{background:none!important;backg
 .mdrop,
 .meeting,
 .mini,
-.mob-cta a,
 .mobnav a,
 .mobtoc a,
 .modal,
@@ -264,11 +262,8 @@ html body .hero h1 .hl,html body .hero h1 .fx-hl{background:none!important;backg
 .sortsel,
 .spcards img,
 .spcta-btns a{border-radius:3px!important}
-.spfab,
-.spfab a,
 .spnav a,
 .spnav a.kakao,
-.spquick a,
 .svc div,
 .t3-big,
 .t3-kv li,
@@ -330,8 +325,6 @@ a{border-radius:3px!important}
 .sel-bar,
 .sheet,
 .side-cta,
-.spfab,
-.spquick,
 .sptop,
 .steps li::before{box-shadow:none!important}
 .table-panel,
@@ -442,4 +435,4 @@ html body.p-sns-products .content .cards>.card .card-lead,html body.p-sns-produc
 /* 전 페이지: 하단 고정 바에 마지막 줄이 가리지 않게 */
 html body{padding-bottom:96px}
 @media (max-width:768px){html body{padding-bottom:112px}}
-@media (max-width:768px){html body.has-spquick{padding-bottom:calc(112px + env(safe-area-inset-bottom))}}
+html body .pp8-pl .pp8-num{display:inline-block!important;width:fit-content!important;max-width:100%;justify-self:start;align-self:flex-start;flex:0 0 auto}

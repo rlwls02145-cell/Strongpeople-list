@@ -2,8 +2,8 @@
 """guide.html 자동 검수: ① 타사 실명·상호·브랜드 초성 누출 ② 프리미엄 예시의 댓글2/대댓글2 존재 ③ 중복 id·미닫힘 태그
 ④ 7개 상품 단독 뼈대(선택 화면·폼·예시·레퍼런스 1개) ⑤ 폐지 문구·보존 단가 ⑥ 폼 라벨=예시 라벨 ⑦ cafe.html 연동.
 ⑧ 제안서 패키지 카드 수치 = 정가표 계산값.
-사용: python tools/check_guide.py [guide.html | v2/guide.html]   (오류가 있으면 종료코드 1)
-루트·v2 공통: 히어로에 도움말 1줄(p.gh-help)을 허용하고, 공정위 미표기 옵션이 없어야 한다."""
+사용: python tools/check_guide.py [guide.html]   (오류가 있으면 종료코드 1)
+히어로에 도움말 1줄(p.gh-help)을 허용하고, 공정위 미표기 옵션이 없어야 한다."""
 import re
 import sys
 from collections import Counter
@@ -14,7 +14,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parent.parent
 TARGET = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "guide.html"
-SITE = TARGET.parent if TARGET.parent.name == "v2" else ROOT  # cafe·index·press 연동을 확인할 폴더
+SITE = ROOT  # cafe·index·press 연동을 확인할 폴더
 
 BANNED = ["trustad", "어슬릭", "보쉬", "미닉스", "여신티켓", "트루세븐", "에코빌리티", "쎈텐", "린치핀", "위딘"]
 JAMO_RUN = re.compile(r"[ㄱ-ㅎ]{2,}")
@@ -232,7 +232,7 @@ def main():
     errs += [f"[태그] 미닫힘 <{t}> (줄 {ln})" for t, ln in sc.stack]
 
     errs += check_static_counts()
-    errs += check_packages(ROOT) + check_packages(ROOT / "v2")
+    errs += check_packages(ROOT)
 
     if errs:
         print(f"FAIL {TARGET.name}: {len(errs)}건")
@@ -263,7 +263,7 @@ def check_static_counts():
     tot = {k: sum(len(g["rows"]) for g in v) for k, v in rj.items()}
     want = {"stCafe": tot["cafe"], "cCafe": tot["cafe"], "shown": tot["cafe"], "stHot": tot["hotdeal"], "cHot": tot["hotdeal"],
             "stThread": tot["thread"], "cThread": tot["thread"]}
-    for page in ("references.html", "v2/references.html"):
+    for page in ("references.html",):
         for i, ln in enumerate(rd(page).splitlines(), 1):
             for k, v in want.items():
                 m = re.search(r'id="%s">(\d+)<' % k, ln)
@@ -275,7 +275,7 @@ def check_static_counts():
     return out
 
 
-# 제안서 패키지 정가표(1건, 원·VAT 별도). proposal.html(루트·v2) 단가표에 같은 금액이 있어야 한다.
+# 제안서 패키지 정가표(1건, 원·VAT 별도). proposal.html 단가표에 같은 금액이 있어야 한다.
 PRICE = {"카페 바이럴 디럭스": 16000, "카페 후기 디럭스": 16000, "카페 핫딜 디럭스": 49000, "스탠다드": 39000,
          "디럭스": 49000, "커뮤니티 핫딜": 50000, "블로그": 25000, "스레드": 23000,
          "지역 맘카페 디럭스": 35000, "맘카페 디럭스": 35000, "당근 동네생활": 25000,
@@ -296,7 +296,7 @@ def plan_items(s):
 
 def check_packages(folder):
     out, seen = [], 0
-    rel = "v2/" if folder != ROOT else ""
+    rel = ""
     base = (folder / "proposal.html").read_text(encoding="utf-8")
     for won in (16000, 23000, 25000, 35000, 39000, 49000, 50000):
         if f"{won:,}원" not in base:

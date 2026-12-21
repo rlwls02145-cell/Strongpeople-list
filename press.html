@@ -523,15 +523,15 @@
     .sf-brand { grid-column: 1 / -1; }
   }
 </style>
-<link rel="stylesheet" href="./assets/site.css?v=3">
+<link rel="stylesheet" href="./assets/site.css?v=4">
 <link rel="stylesheet" href="./assets/editorial.css">
-<link rel="stylesheet" href="./assets/precision.css?v=10">
+<link rel="stylesheet" href="./assets/precision.css?v=40">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <style>.hero{background:#0B0B0B}.hero::after{display:none}</style>
 <style>.smp{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;text-decoration:underline;white-space:nowrap;color:inherit;opacity:.75;padding:4px 0}</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="./assets/unify.css?v=8">
-<link rel="stylesheet" href="./assets/nav.css?v=1">
+<link rel="stylesheet" href="./assets/nav.css?v=2">
 <script src="./assets/guidepick.js?v=2"></script>
 <script src="./assets/unify.js?v=3" defer></script>
 <style>
@@ -571,7 +571,7 @@ html body .compare-scroll{max-height:360px}
 </style>
 <style id="dock-fix">
 /* 하단 도크: 견적 바가 켜지면 플로팅 CTA(전화·카톡·샘플)와 맨 위로 버튼을 숨겨 겹치지 않게 한다 */
-body:has(.qbar.on) .spfab,body:has(.qbar.on) .spquick,body:has(.qbar.on) .sptop,body:has(.cart-bar.show) .spfab,body:has(.cart-bar.show) .spquick,body:has(.cart-bar.show) .sptop,body:has(#selBar:not([hidden])) .spfab,body:has(#selBar:not([hidden])) .spquick,body:has(#selBar:not([hidden])) .sptop,body:has(.ig-sel.on) .spfab,body:has(.ig-sel.on) .spquick,body:has(.ig-sel.on) .sptop{display:none!important}
+body:has(.qbar.on) .spfloat,body:has(.qbar.on) .sptop,body:has(.cart-bar.show) .spfloat,body:has(.cart-bar.show) .sptop,body:has(#selBar:not([hidden])) .spfloat,body:has(#selBar:not([hidden])) .sptop,body:has(.ig-sel.on) .spfloat,body:has(.ig-sel.on) .sptop{display:none!important}
 body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
 @media (max-width:640px){
   .qbar-in{flex-wrap:wrap;row-gap:6px}
@@ -584,12 +584,11 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
   .cart-btns .btn-guide{order:-1;flex:1 1 100%;min-height:40px}
 }
 @media (max-width:768px){
-  body.has-spquick .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
   body:has(.qbar.on),body:has(.cart-bar.show){padding-bottom:calc(220px + env(safe-area-inset-bottom))}
   body:has(.ig-sel.on){padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 }
 </style>
-<link rel="stylesheet" href="./assets/space.css?v=2">
+<link rel="stylesheet" href="./assets/space.css?v=3">
 </head>
 <body>
 
@@ -601,6 +600,7 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
       <a href="./references.html?client=1">진행 사례</a>
       <a href="./guide.html?client=1">작성 가이드</a>
       <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
+      <a class="spsample" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a>
     </nav>
     <script src="./assets/nav.js" defer></script>
     <script src="./assets/quote-guide.js"></script>
@@ -667,7 +667,7 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
       <span id="compareArrow">▾</span>
     </button>
     <div class="compare-body">
-      <p class="cmp-note">같은 매체도 지면(업종)마다 단가가 다릅니다. 초록색이 최저가고, 매체명을 누르면 그 업종 항목이 견적에 담깁니다.</p>
+      <p class="cmp-note">초록색이 최저가 <button type="button" class="qh" aria-expanded="false" aria-label="단가 차이 안내">?</button><span class="qh-pop" hidden>같은 매체도 지면(업종)마다 단가가 다릅니다</span></p>
       <div class="compare-scroll">
         <table class="cmp-table">
           <thead>
@@ -1615,8 +1615,8 @@ document.getElementById('csvBtn').addEventListener('click', function () {
   }).catch(function () { alert('단가표를 불러오지 못했습니다. 새로고침 후 다시 눌러 주십시오.'); });
 });
 </script>
-<script src="./assets/cta.js?v=18" defer></script>
-<script src="./assets/precision.js?v=16" defer></script>
+<script src="./assets/cta.js?v=19" defer></script>
+<script src="./assets/precision.js?v=17" defer></script>
 </body>
 </html>
 

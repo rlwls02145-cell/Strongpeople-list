@@ -1,9 +1,9 @@
 name: check-guide
 on:
   push:
-    paths: ['*.html', 'assets/**', 'v2/**', 'tools/**', '*.json', '.github/workflows/check-guide.yml']
+    paths: ['*.html', 'assets/**', 'tools/**', '*.json', '.github/workflows/check-guide.yml']
   pull_request:
-    paths: ['*.html', 'assets/**', 'v2/**', 'tools/**', '*.json', '.github/workflows/check-guide.yml']
+    paths: ['*.html', 'assets/**', 'tools/**', '*.json', '.github/workflows/check-guide.yml']
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -13,8 +13,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tools/check_guide.py
-      - run: python tools/check_guide.py v2/guide.html
       - run: python tools/check_v2_copy.py
       - run: python tools/build_inbound.py --check
-      - run: python tools/build_inbound.py --v2 --check
       - run: python tools/test_channel_names.py

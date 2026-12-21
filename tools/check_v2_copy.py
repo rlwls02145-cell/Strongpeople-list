@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""고객 화면 금지·구버전 문구 차단 게이트 (2026-12-21 6차 · 루트 본배포 반영).
+"""고객 화면 금지·구버전 문구 차단 게이트 (2026-12-21 10차 · 루트 정본).
 
-    python tools/check_v2_copy.py        # 루트·v2 의 *.html · assets/*.js 에 1건이라도 있으면 종료코드 1
+    python tools/check_v2_copy.py        # 루트의 *.html · assets/*.js 에 1건이라도 있으면 종료코드 1
 """
 import re
 import sys
@@ -31,22 +31,24 @@ RULES = [
     ("가구매", r"가구매"),
     ("옛 카페 수", r"(3,081|2,981|(?<!\d)(3081|2981)\s*(곳|개))"),
     ("24시간 이내", r"24시간\s*이내"),
+    ("옛 카페 수 3,080", r"3,080|(?<!\d)3080\s*(곳|개)"),
+    ("30초 신청", r"30초\s*신청"),
+    ("조작 안내", r"누르면 .*펼쳐집니다"),
+    ("1+1 부연", r"1건 신청하면 1건이 더 올라갑니다"),
 ]
 
 
 def main():
     files = []
-    for d in (ROOT, ROOT / "v2"):
-        files += [f for f in sorted(d.glob("*.html")) if f.name != "staff-cafe.html"]  # 사내 전용은 제외
-        files += sorted((d / "assets").glob("*.js"))
-    if len(files) < 40:
+    files += [f for f in sorted(ROOT.glob("*.html")) if f.name != "staff-cafe.html"]  # 사내 전용은 제외
+    files += sorted((ROOT / "assets").glob("*.js"))
+    if len(files) < 25:
         print(f"FAIL check_v2_copy: 검사 대상이 {len(files)}개뿐입니다")
         sys.exit(1)
     errs = []
     for f in files:
         text = f.read_text(encoding="utf-8")
-        # `~요`체는 루트 대외 화면만(v2/ 는 미리보기 사본)
-        if f.name not in VOICE_FILES and "v2" not in f.relative_to(ROOT).parts:
+        if f.name not in VOICE_FILES:
             masked = mask(text, f.suffix == ".html")
             for m in YO.finditer(masked):
                 n = masked.count("\n", 0, m.start()) + 1

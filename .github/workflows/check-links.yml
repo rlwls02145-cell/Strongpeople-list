@@ -27,7 +27,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add references_data.json data/link_state.json references.html v2/references.html
+          git add references_data.json data/link_state.json references.html
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git commit -m "chore: 레퍼런스 링크 일일 검사 반영 (사라진 글 제거·상태 갱신)"
           git pull --rebase origin main

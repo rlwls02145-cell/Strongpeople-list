@@ -564,13 +564,13 @@
     .add{font-size:11px;padding:6px 8px}
   }
 </style>
-<link rel="stylesheet" href="./assets/site.css?v=3">
+<link rel="stylesheet" href="./assets/site.css?v=4">
 <link rel="stylesheet" href="./assets/editorial.css">
-<link rel="stylesheet" href="./assets/precision.css?v=10">
+<link rel="stylesheet" href="./assets/precision.css?v=40">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <style>.hero{background:#0B0B0B}.hero::after{display:none}</style>
 <link rel="stylesheet" href="./assets/unify.css?v=8">
-<link rel="stylesheet" href="./assets/nav.css?v=1">
+<link rel="stylesheet" href="./assets/nav.css?v=2">
 <script src="./assets/guidepick.js?v=2"></script>
 <script src="./assets/unify.js?v=3" defer></script>
 <style>
@@ -646,7 +646,7 @@
 
 <style id="dock-fix">
 /* 하단 도크: 견적 바가 켜지면 플로팅 CTA(전화·카톡·샘플)와 맨 위로 버튼을 숨겨 겹치지 않게 한다 */
-body:has(.qbar.on) .spfab,body:has(.qbar.on) .spquick,body:has(.qbar.on) .sptop,body:has(.cart-bar.show) .spfab,body:has(.cart-bar.show) .spquick,body:has(.cart-bar.show) .sptop,body:has(#selBar:not([hidden])) .spfab,body:has(#selBar:not([hidden])) .spquick,body:has(#selBar:not([hidden])) .sptop,body:has(.ig-sel.on) .spfab,body:has(.ig-sel.on) .spquick,body:has(.ig-sel.on) .sptop{display:none!important}
+body:has(.qbar.on) .spfloat,body:has(.qbar.on) .sptop,body:has(.cart-bar.show) .spfloat,body:has(.cart-bar.show) .sptop,body:has(#selBar:not([hidden])) .spfloat,body:has(#selBar:not([hidden])) .sptop,body:has(.ig-sel.on) .spfloat,body:has(.ig-sel.on) .sptop{display:none!important}
 body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
 @media (max-width:640px){
   .qbar-in{flex-wrap:wrap;row-gap:6px}
@@ -659,16 +659,14 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
   .cart-btns .btn-guide{order:-1;flex:1 1 100%;min-height:40px}
 }
 @media (max-width:768px){
-  body.has-spquick .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
   body:has(.qbar.on),body:has(.cart-bar.show){padding-bottom:calc(220px + env(safe-area-inset-bottom))}
   body:has(.ig-sel.on){padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 }
 </style>
-<style id="r9">.ig-cta .c{border:1px solid rgba(255,255,255,.35);color:#fff}
-@media (max-width:768px){body.has-spquick{padding-bottom:76px}body.has-spquick .spfab{display:none!important}}</style>
-<link rel="stylesheet" href="./assets/space.css?v=2">
+<style id="r9">.ig-cta .c{border:1px solid rgba(255,255,255,.35);color:#fff}</style>
+<link rel="stylesheet" href="./assets/space.css?v=3">
 </head>
-<body class="has-spquick">
+<body>
 <a class="skip" href="#list">본문으로 바로가기</a>
 
 <header class="topbar">
@@ -683,6 +681,7 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
       <a href="./references.html?client=1">진행 사례</a>
       <a href="./guide.html?client=1">작성 가이드</a>
       <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
+      <a class="spsample" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a>
     </nav>
     <script src="./assets/nav.js" defer></script>
   </div>
@@ -777,11 +776,6 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
     모든 표기 단가는 VAT 별도이며, 채널 사정과 일정에 따라 조정될 수 있습니다.</p>
   </footer>
 </main>
-<nav class="spquick" aria-label="빠른 문의">
-  <a class="t" href="tel:01028784616">전화 상담</a>
-  <a class="k" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">카톡 상담</a>
-  <a class="p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a>
-</nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -940,8 +934,8 @@ fetch('./followers.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : nul
   }, true);
 })();
 </script>
-<script src="./assets/cta.js?v=18" defer></script>
-<script src="./assets/precision.js?v=16" defer></script>
+<script src="./assets/cta.js?v=19" defer></script>
+<script src="./assets/precision.js?v=17" defer></script>
 <script src="./assets/kakao-ctx.js?v=1" defer></script>
 </body>
 </html>

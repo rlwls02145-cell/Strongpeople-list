@@ -100,7 +100,6 @@
   var TALLY = 'https://tally.so/r/GezMLZ' + (/proposal-in-/.test(location.pathname) ? '?source=inbound' : /proposal/.test(location.pathname) ? '?source=outbound' : '');
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
   document.body.classList.add('p-' + file);
-  var TEL = file === 'instagram' ? 'tel:01028784616' : 'tel:18009014';
   var KAKAO = (file === 'sns-products' || file === 'instagram') ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';
   var COPY = {
     'index': ['어떤 채널부터 할지\n같이 정합니다.', '업종과 예산만 적어 주십시오.'],
@@ -108,10 +107,6 @@
     'cafe': ['어느 카페에 올려야 할지 모르겠으면\n업종·지역만 보내 주십시오.', '카톡에 한 줄이면 됩니다.']
   };
   var c = COPY[file];
-  /* 대행사 제안서(type=4)는 무료 샘플 대신 전화·카톡 직통 */
-  var agency = /^proposal(-in-[24])?$/.test(file) && document.body.getAttribute('data-type') === '4';
-  
-
   function a(href, label, cls) {
     return '<a class="' + (cls || '') + '" href="' + href + '"' + (/^tel:/.test(href) ? '' : ' target="_blank" rel="noopener"') + '>' + label + '</a>';
   }
@@ -123,7 +118,7 @@
   end.setAttribute('aria-label', '무료 샘플 · 상담');
   end.innerHTML = '<p class="spcta-k">FREE SAMPLE</p><h2>' + c[0].replace('\n', ' <br>') + '</h2>'
     + '<p class="spcta-s">' + c[1] + '</p>'
-    + '<div class="spcta-btns">' + a(TALLY, /proposal/.test(location.pathname) ? '30초 신청' : '무료 샘플 받기', 'p') + a(KAKAO, '카톡으로 물어보기') + '</div>'
+    + '<div class="spcta-btns">' + a(TALLY, '무료 샘플 받기', 'p') + a(KAKAO, '카톡으로 물어보기') + '</div>'
     + '<p class="spcta-n">신청 후 24시간 내 맞춤 원고·기획 샘플 1건 무료 · 계약 의무 없음</p>';
   var foot = document.querySelector('footer');
   if (foot && foot.parentNode) foot.parentNode.insertBefore(end, foot);
@@ -145,37 +140,6 @@
   addEventListener('resize', bleed);
   addEventListener('load', bleed);
 
-  if (file === 'guide') return;   // 가이드는 자체 [작성 내용 복사] 바를 쓴다(카톡 채널 버튼 없음)
-  var fab = document.createElement('div');
-  fab.className = 'spfab off';
-  fab.innerHTML = agency ? a(TEL, '전화 상담', 't') + a(KAKAO, '단가 비교 카톡', 'k') : a(TEL, '전화 상담', 't') + a(KAKAO, '카톡 상담', 'k') + a(TALLY, /proposal/.test(location.pathname) ? '30초 신청' : '무료 샘플 받기', 'p');
-  document.body.appendChild(fab);
-
-  // 견적함 바·모달처럼 바닥에 붙은 것이 있으면 비켜 준다.
-  function bottomBusy() {
-    var els = document.elementsFromPoint(innerWidth / 2, innerHeight - 8);
-    for (var i = 0; i < els.length; i++) {
-      for (var e = els[i]; e && e !== document.body && e !== document.documentElement; e = e.parentElement) {
-        if (e === fab) break;
-        if (getComputedStyle(e).position === 'fixed') return true;
-      }
-    }
-    return false;
-  }
-  var queued = false;
-  function update() {
-    queued = false;
-    var r = end.getBoundingClientRect();
-    var endSeen = r.top < innerHeight && r.bottom > 0;
-    var scroller = [].some.call(document.querySelectorAll('*[data-spscroll]'), function (s) { return s.scrollTop > 500; });
-    fab.classList.toggle('off', endSeen || bottomBusy());
-  }
-  function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
-  addEventListener('scroll', queue, { passive: true, capture: true });
-  addEventListener('resize', queue);
-  document.addEventListener('click', function () { setTimeout(queue, 60); });
-  update();
-  addEventListener('load', function () { setTimeout(update, 200); });
 })();
 
 /* 하단 담당자 명함 2장(전 페이지 공통). proposal.html 은 유형별로 숨기는 자체 .bc 가 있어 건너뛴다. */
@@ -205,39 +169,69 @@
   sec.parentNode.insertBefore(last, sec.nextSibling);
 })();
 
-/* 제안서 모바일(768px 이하) 하단 고정 퀵 바: 카톡 상담 · 전체 단가표. 유형별로 도착 링크를 바꾼다. */
+/* 우측 하단 세로 플로팅: 전화 · 카톡 · 무료 샘플. 전 페이지 공통(작성 가이드는 [작성 내용 복사] 바만 쓴다). */
 (function () {
-  var isProp = /proposal/.test(location.pathname);
-  if (/guide\.html/.test(location.pathname) || document.querySelector('.gbar')) return;
-  if (!isProp && document.querySelector('.spquick')) return;   // products·sns-products·references 는 자체 하단 바가 있다
-  if (!isProp) {
-    /* 그 밖의 모든 페이지: 제안서와 같은 하단 바 (전화 상담 · 카톡 상담 · 신청) — 모바일 768px 이하에서 늘 보인다 */
-    var gf = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
-    var gb = document.createElement('nav');
-    gb.className = 'spquick';
-    gb.setAttribute('aria-label', '빠른 문의');
-    var gk = (gf === 'sns-products' || gf === 'instagram') ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';
-    gb.innerHTML = '<a class="t" href="' + (gf === 'instagram' ? 'tel:01028784616' : 'tel:18009014') + '">전화 상담</a><a class="k" href="' + gk + '" target="_blank" rel="noopener">카톡 상담</a>' +
-      '<a class="p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a>';
-    document.body.appendChild(gb);
-    document.body.classList.add('has-spquick');
-    return;
+  var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
+  if (file === 'guide' || document.querySelector('.gbar')) return;
+  var css = document.createElement('style');
+  css.textContent = '.spfloat{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:72;display:flex;flex-direction:column;gap:10px;transition:opacity .2s,transform .2s}'
+    + '.spfloat.off{opacity:0;transform:translateY(8px);pointer-events:none}'
+    + '.spfloat a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:60px;height:60px;border-radius:50%!important;background:#fff;color:#12233D;border:1px solid #DDE2E9;box-shadow:0 6px 18px rgba(18,35,61,.18);font-size:10px;font-weight:800;line-height:1;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}'
+    + '.spfloat a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'
+    + '.spfloat a.k{background:#12233D;border-color:#12233D;color:#fff}'
+    + '.spfloat a.p{background:#39D2B4;border-color:#39D2B4;color:#08262B}'
+    + '.spfloat a:hover{filter:brightness(.94)}'
+    + '@media (max-width:768px){.spfloat{right:10px;gap:8px}.spfloat a{width:52px;height:52px;font-size:9px}.spfloat a svg{width:19px;height:19px}}'
+    /* 하단 도크: 견적·선택 바가 켜지면 플로팅과 맨 위로 버튼을 숨긴다 */
+    + ['.qbar.on', '.cart-bar.show', '#selBar:not([hidden])', '.ig-sel.on', '.pickbar:not([hidden])'].map(function (s) {
+      return 'body:has(' + s + ') .spfloat,body:has(' + s + ') .sptop';
+    }).join(',') + '{display:none!important}'
+    + '@media print{.spfloat{display:none}}';
+  document.head.appendChild(css);
+  var ICON = {
+    t: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+    k: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c5 0 9 3.1 9 7s-4 7-9 7c-.8 0-1.6-.1-2.3-.2L5 21l1.2-4C4.2 15.7 3 13.5 3 11c0-3.9 4-7 9-7z"/></svg>',
+    p: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7S10.5 3 8 4s0 3 4 3M12 7s1.5-4 4-3 0 3-4 3"/></svg>'
+  };
+  var nav = document.createElement('nav');
+  nav.className = 'spfloat';
+  nav.setAttribute('aria-label', '빠른 문의');
+  function a(cls, href, label, aria) {
+    return '<a class="' + cls + '" href="' + href + '" aria-label="' + aria + '"' + (/^tel:/.test(href) ? '' : ' target="_blank" rel="noopener"') + '>' + ICON[cls] + '<span>' + label + '</span></a>';
   }
-  var bar = document.createElement('nav');
-  bar.className = 'spquick';
-  bar.setAttribute('aria-label', '빠른 문의');
-  var KAK = { 5: 'https://pf.kakao.com/_xezeMn' }, DEF_K = 'https://pf.kakao.com/_dMQyG';
-  var PRICE = { 1: ['products.html', '전체 단가표'], 2: ['index.html', '핫딜 단가표'], 3: ['products.html', '전체 상품'], 4: ['products.html', '공급 단가표'], 5: ['sns-products.html', 'SNS 상품'] };
-  function client() { return '?client=1'; }
   function render() {
-    var t = +(document.body.getAttribute('data-type') || 1), pr = PRICE[t] || PRICE[1];
-    bar.innerHTML = '<a class="t" href="tel:18009014">전화 상담</a><a class="k" href="' + (KAK[t] || DEF_K) + '" target="_blank" rel="noopener">카톡 상담</a>' +
-      '<a class="p" href="./' + pr[0] + client() + '">' + pr[1] + ' 보기</a>';
+    var type = +(document.body.getAttribute('data-type') || 0), prop = /^proposal/.test(file);
+    var agency = prop && type === 4;
+    var tel = file === 'instagram' ? 'tel:01028784616' : 'tel:18009014';
+    var kakao = (file === 'sns-products' || file === 'instagram' || (prop && type === 5)) ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';
+    var src = /proposal-in-/.test(location.pathname) ? '?source=inbound' : prop ? '?source=outbound' : '';
+    nav.innerHTML = a('t', tel, '전화', '전화 상담') + a('k', kakao, '카톡', '카카오톡 상담')
+      + (agency ? '' : a('p', 'https://tally.so/r/GezMLZ' + src, '무료 샘플', '무료 샘플 받기'));
   }
   render();
   new MutationObserver(render).observe(document.body, { attributes: true, attributeFilter: ['data-type'] });
-  document.body.appendChild(bar);
-  document.body.classList.add('has-spquick');
+  document.body.appendChild(nav);
+
+  // 바닥에 붙은 바·모달이 있거나, 모바일에서 끝 CTA 가 보이면 비켜 준다.
+  function busy() {
+    var els = document.elementsFromPoint(innerWidth / 2, innerHeight - 8);
+    for (var i = 0; i < els.length; i++) {
+      for (var e = els[i]; e && e !== document.body && e !== document.documentElement; e = e.parentElement) {
+        if (e !== nav && getComputedStyle(e).position === 'fixed') return true;
+      }
+    }
+    var end = document.querySelector('.spband');
+    if (end && innerWidth <= 768) { var r = end.getBoundingClientRect(); if (r.top < innerHeight - 120 && r.bottom > innerHeight - 200) return true; }
+    return false;
+  }
+  var queued = false;
+  function update() { queued = false; nav.classList.toggle('off', busy()); }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', queue, { passive: true, capture: true });
+  addEventListener('resize', queue);
+  document.addEventListener('click', function () { setTimeout(queue, 60); });
+  update();
+  addEventListener('load', function () { setTimeout(update, 200); });
 })();
 
 /* 맨 위로(↑): 9개 페이지 공통. 아래에 붙은 상담 버튼·견적함 바가 있으면 그 위에 올라선다. */
@@ -258,7 +252,7 @@
     queued = false;
     b.classList.toggle('on', scrollY > 600);
     var base = 16;
-    [].forEach.call(document.querySelectorAll('.spfab:not(.off), .spquick, .mob-cta, .pickbar, .dock, .cartbar, .quote-bar, .gbar, #selBar, #cartBar'), function (e) {
+    [].forEach.call(document.querySelectorAll('.spfloat:not(.off), .pickbar, .dock, .cartbar, .quote-bar, .gbar, #selBar, #cartBar'), function (e) {
       var st = getComputedStyle(e), r = e.getBoundingClientRect();
       if (st.position !== 'fixed' || st.display === 'none' || st.visibility === 'hidden' || +st.opacity === 0) return;
       if (r.height && r.right > innerWidth - 64 && r.top < innerHeight && r.bottom > innerHeight - 140) base = Math.max(base, innerHeight - r.top + 10);
@@ -270,7 +264,7 @@
         if (st.position === 'fixed' && r.height < 200) { base = Math.max(base, innerHeight - r.top + 10); break; }
       }
     });
-    b.style.bottom = (base + (innerWidth <= 768 ? 40 : 0)) + 'px';
+    b.style.bottom = base + 'px';
   }
   var queued = false;
   function queue() { if (!queued) { queued = true; setTimeout(place, 80); } }
@@ -305,3 +299,21 @@
     }, true);
   });
 })();
+
+/* ? · ! 도움말 열고 닫기: 버튼 바로 다음(또는 data-qh 로 지정한) 패널 */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.qh');
+  [].forEach.call(document.querySelectorAll('.qh[aria-expanded="true"]'), function (x) {
+    if (x === b || (e.target.closest && e.target.closest('.qh-pop'))) return;
+    x.setAttribute('aria-expanded', 'false');
+    var p = x.getAttribute('data-qh') ? document.getElementById(x.getAttribute('data-qh')) : x.nextElementSibling;
+    if (p) p.hidden = true;
+  });
+  if (!b) return;
+  var pop = b.getAttribute('data-qh') ? document.getElementById(b.getAttribute('data-qh')) : b.nextElementSibling;
+  if (!pop) return;
+  var open = pop.hidden;
+  pop.hidden = !open;
+  b.setAttribute('aria-expanded', String(open));
+});
+

@@ -34,12 +34,12 @@ def save_data(data, path=DATA_PATH):
 
 
 def sync_static_counts(data, root=ROOT):
-    """references.html(루트·v2)의 첫 화면 고정 건수를 데이터 건수에 맞춘다(check_guide 건수 대조용)."""
+    """references.html의 첫 화면 고정 건수를 데이터 건수에 맞춘다(check_guide 건수 대조용)."""
     tot = {k: sum(len(g["rows"]) for g in v) for k, v in data.items()}
     ids = {"stCafe": "cafe", "cCafe": "cafe", "shown": "cafe", "stHot": "hotdeal", "cHot": "hotdeal",
            "stThread": "thread", "cThread": "thread"}
     changed = []
-    for rel in ("references.html", os.path.join("v2", "references.html")):
+    for rel in ("references.html",):
         p = os.path.join(root, rel)
         if not os.path.exists(p):
             continue
