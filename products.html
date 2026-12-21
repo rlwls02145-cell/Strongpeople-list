@@ -841,11 +841,11 @@ html body .content{width:100%;max-width:1040px;margin:0 auto}
 }
 </style>
 <link rel="stylesheet" href="./assets/unify.css?v=8">
-<link rel="stylesheet" href="./assets/pp8.css?v=1">
+<link rel="stylesheet" href="./assets/pp8.css?v=2">
 <link rel="stylesheet" href="./assets/nav.css?v=6">
 <link rel="stylesheet" href="./assets/rail.css?v=3">
 <script src="./assets/unify.js?v=3" defer></script>
-<script src="./assets/power-threads.js?v=2"></script>
+<script src="./assets/power-threads.js?v=3"></script>
 <style>
 /* 2026-12-17 히어로 단순화·아이보리·카드 액션 2개·모달 탭 줄바꿈 */
 html body .hero :is(.hero-facts,.fact){background:var(--paper-2)!important;border-color:var(--line)!important;color:var(--ink)!important}
@@ -989,8 +989,20 @@ html body .mc[data-id="cafe"] .mc-tier{padding:28px 22px}
 html body .mc[data-id="cafe"] .mc-tier h4{font-size:17px}
 html body .mc[data-id="cafe"] .mc-tier .pr{font-size:clamp(26px,2.7vw,40px);white-space:nowrap}
 .mc-base{margin-top:26px}
-.mc-exb{margin-top:auto;min-height:40px;border:1px solid #1E6C78;border-radius:8px;background:var(--card);font:inherit;font-size:13px;font-weight:800;color:#155059;cursor:pointer}
-.mc-exb:hover{background:#E9F4F5}
+@media (max-width:640px){html body .ptable.pt-hl{font-size:11.5px}html body .ptable.pt-hl :is(th,td){padding:8px 4px;white-space:normal;word-break:keep-all}}
+.mc-tier .gsample{margin-top:auto;padding-top:0;border-top:0}
+.mc-tier .gsample>summary{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);list-style:none;font-size:12.5px;font-weight:800;color:#155059}
+.mc-tier .gsample>summary::-webkit-details-marker{display:none}
+.mc-tier .gsample[open]>summary span{transform:rotate(180deg)}
+.mc-tier .gs-body{margin-top:8px;font-size:12px;line-height:1.6}
+.mc-tier .gs-body p{font-size:12px}
+.mc-tier .gs-body .gs-title{font-size:13px}
+.mc-tier .gs-body li{padding:6px 8px}
+.mc-tier .gs-body li.re{margin-left:10px}
+.mc-tiers:has(.gsample[open]){align-items:start}
+.mc-tier .mc-bf{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink-3)}
+.mc-tier .mc-bf.on{display:flex;align-items:center;gap:7px;font-size:14.5px;font-weight:900;color:#155059}
+html body .mc-tier .mc-bf .sp11{font-size:14px!important;padding:4px 10px}
 .xlist{margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
 .xrow{display:grid;grid-template-columns:minmax(130px,180px) minmax(0,1fr) auto 84px;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
 .xrow:last-child{border-bottom:0}
@@ -1153,7 +1165,7 @@ html body #mainCards .mc:not([data-id="insta"]) .mc-act>.pick{order:2}
           <p class="sec-lede">카페·핫딜·블로그·스레드 조합. 500만 원에는 언론 PR이 들어갑니다. (VAT 별도)</p>
         </div>
         <div class="pkcards spgrid" id="pkCards"></div>
-        <p class="pk-note">정가는 각 상품 1건 단가에 건수를 곱한 값입니다. 다량 현금 할인과는 중복 적용되지 않습니다. 수량은 빼거나 늘려서 다시 짤 수 있고, 카페 1+1 추가분은 A/S에서 제외됩니다. <a href="./guide.html?client=1" target="_blank" rel="noopener">작성 가이드 보기 ↗</a></p>
+        <p class="pk-note">정가는 각 상품 1건 단가에 건수를 곱한 값입니다. 수량별 추가 할인과는 중복 적용되지 않습니다. 수량은 빼거나 늘려서 다시 짤 수 있고, 카페 무료 추가분은 A/S에서 제외됩니다. <a href="./guide.html?client=1" target="_blank" rel="noopener">작성 가이드 보기 ↗</a></p>
       </section>
 
       <!-- ── 04 진행 안내 ─────────────────────────── -->
@@ -1350,7 +1362,7 @@ html body #mainCards .mc:not([data-id="insta"]) .mc-act>.pick{order:2}
 </div>
 
 <script src="./assets/grades.js"></script>
-<script src="./assets/pp8.js?v=2"></script>
+<script src="./assets/pp8.js?v=3"></script>
 <script>
 const KAKAO = 'https://pf.kakao.com/_dMQyG';
 const NOTION_MAIN = './guide.html?client=1';
@@ -2201,10 +2213,10 @@ const PRODUCTS = [
     summary:'1단계 일반 단순 배포, 2단계 팔로워 2,000명 이상 계정, 3단계 파워 스레드(팔로워 1만 명 이상)로 나뉩니다. 주말·야간 발행은 건당 +10,000원입니다.',
     priceNote:'VAT 별도. 1단계는 원고 제공 여부로 나뉘고, 파워 스레드는 일반 단순 배포 1건이 무료로 붙습니다.',
     tables:[
-      { title:'3단계 단가', head:['단계','구성','단가'],
-        rows:[['1단계 · 일반 단순 배포','원고 직접 제공 · 댓글 1개 포함','20,000'],['1단계 · 일반 단순 배포','원고 작성 포함 · 댓글 1개 포함','23,000'],['2단계 · 팔로워 2,000명 이상 계정','게시 1건','80,000'],['3단계 · 파워 스레드 (팔로워 1만 명 이상)','게시 1건 + 일반 단순 배포 1건 무료 (1+1)','150,000']],
+      { title:'3단계 단가', head:['단계','계정 조건','원고·댓글','단가','1+1'], hl:true,
+        rows:[['1단계','일반 계정','원고 제공 · 댓글 1','20,000','1+1 · 3단계의 무료분'],['1단계','일반 계정','원고 포함 · 댓글 1','23,000','—'],['2단계','팔로워 2,000명 이상','게시 1건','80,000','—'],['3단계','파워 · 팔로워 1만 명 이상','게시 1건','150,000','1+1 · 일반 1건 무료']],
         note:'주말·야간 발행 +10,000원/건. 도달수·조회수는 글마다 다릅니다.' },
-      { title:'다량 현금 할인', head:['수량','할인','원고 직접 제공','원고 작성 포함'],
+      { title:'수량별 추가 할인', head:['수량','할인','원고 직접 제공','원고 작성 포함'],
         rows:[['30건','10%','18,000','20,700'],['50건','15%','17,000','19,500'],['100건 이상','20%','16,000','18,400']],
         note:'1단계 기준 건당 금액입니다. 할인은 최대 20%까지입니다.' }
     ],
@@ -2370,15 +2382,21 @@ PRODUCTS.forEach(p => { P[p.id] = p; });
 const catOf = k => CATS.find(c => c.key === k);
 
 /* ─────────────────────────────── 목적별 추천 ─────────────────────────────── */
-/* 판매가 고정 · 유료·무료·총 건수는 5건 단위(15차). line: [채널, 유료 건, 정가 단가, 무료 이름, 무료 건, 무료 정가 단가, 한 줄] */
+/* 판매가 고정 · 기본·무료 추가·총 건수는 5건 단위(15차). line: [채널, 기본 건, 정가 단가, 무료 이름, 무료 건, 무료 정가 단가, 한 줄] */
 const PK_LINE = (cafe, hot, blog, th, press) => [
   ['카페 바이럴 디럭스', cafe, 16000, '카페', cafe, 16000, '원고 포함 · 댓글1+대댓글1 · 추가분은 별도 카페, A/S 제외'],
   ['카페 핫딜 디럭스', hot, 49000, '스탠다드 카페 핫딜', hot, 39000, '원고 내부 작성 · 디럭스 1건당 스탠다드 1건'],
   ['블로그 배포 2단계', blog, 25000, '스레드 단순 배포', blog, 23000, '블로그 1건당 스레드 1건 · 내부 작성'],
   ['스레드 배포', th, 23000, '', 0, 0, '원고 작성 포함']
 ].concat(press ? [['언론 PR', press, 94000, '블로그 단순 배포', press, 25000, '74,000원 + 원고 작성 20,000원 · 116개 매체']] : []);
-const PK_RECS = [['cafe','카페 단가 자세히'],['hotdeal','핫딜 등급별 단가'],['blog_general','블로그 단가 자세히'],['press','언론 매체 단가']];
-const GOALS = [['b50', 50, PK_LINE(10, 5, 5, 5, 0)], ['b150', 150, PK_LINE(45, 10, 10, 10, 0)], ['b200', 200, PK_LINE(50, 10, 10, 20, 0)], ['b500', 500, PK_LINE(110, 30, 35, 35, 5)]]
+const PK_RECS = [['cafe','카페 등급별 단가 보기'],['hotdeal','핫딜 등급별 단가 보기'],['blog_general','블로그 단계별 단가 보기'],['press','언론 매체별 단가 보기']];
+/* 패키지 무료 보너스: 카페·스레드 무료 추가 건수를 더한다. l[7]=보너스 건수 */
+const PK_BONUS = (lines, cafe, th) => {
+  lines[0][4] += cafe; lines[0][7] = cafe;
+  lines[3][3] = '스레드 단순 배포'; lines[3][4] += th; lines[3][5] = 23000; lines[3][7] = th;
+  return lines;
+};
+const GOALS = [['b50', 50, PK_LINE(5, 5, 5, 5, 0)], ['b150', 150, PK_BONUS(PK_LINE(45, 10, 10, 10, 0), 15, 5)], ['b200', 200, PK_BONUS(PK_LINE(50, 10, 10, 20, 0), 35, 30)], ['b500', 500, PK_BONUS(PK_LINE(110, 30, 35, 35, 5), 90, 75)]]
   .map(g => ({id:g[0], short:g[1] + '만 원 패키지', price:g[1] * 10000, lines:g[2]}));
 
 
@@ -2429,10 +2447,10 @@ const MAIN_CARDS = [
   {
     id:'thread', no:'04', name:'스레드 마케팅', ch:'파워 스레드 6곳', badge:'1:1',
     hook:'각 잡고 만든 카드뉴스보다, 대충 쓴 것 같은 스레드 4줄이 훨씬 잘 퍼집니다.\n요즘 입소문은 여기서 터집니다.',
-    tiers:[['1단계 일반','','20,000원','원고를 주시면 20,000원\n원고 포함 23,000원\n일반 계정 대량 배포'],['2단계','','80,000원','팔로워 2,000+ 계정\n먼저 읽힐 자리가 필요할 때'],['3단계 파워 스레드','1:1','150,000원','아래 팔로워 1만+ 파워 계정 6곳\n일반 1건 무료']],
+    tiers:[['1단계 일반','','20,000원','원고 포함 시 23,000원 · 일반 계정','1+1 · 3단계 주문 시 무료 제공'],['2단계','','80,000원','팔로워 2,000명 이상 계정','게시 1건'],['3단계 파워 스레드','1:1','150,000원','팔로워 1만+ 파워 계정 6곳','1+1 · 일반 1건 무료']],
     off:['30건 -10%','50건 -15%','100건+ -20%'],
     note:'3단계 1건당 일반 1건 무료 · 할인은 1단계 기준 · 희망일 3일 전 접수 · VAT 별도',
-    as:'발행 링크를 모아 보고서로 전달 · 주말·야간 발행 +10,000원/건',
+    as:'발행 링크를 모아 보고서로 전달',
     cond:['조회수는 글마다 다릅니다'],
     types:[],
     go:null
@@ -2447,7 +2465,7 @@ const MAIN_CARDS = [
     types:[
       {t:'실속', d:'74,000원~', h:'./press.html?client=1'},
       {t:'표준', d:'80,000~115,000원', h:'./press.html?client=1'},
-      {t:'프리미엄', d:'120,000원~ (최대 500,000원)', h:'./press.html?client=1'}
+      {t:'프리미엄', d:'120,000원~', h:'./press.html?client=1'}
     ],
     typeNote:'업종별 고정가가 아니라 매체 등급·노출력별 단가입니다. 의료·뷰티·창업 등 전 업종은 매체 리스트에서 고릅니다.',
     go:['언론사 리스트 보기','./press.html?client=1']
@@ -2498,7 +2516,8 @@ function frameHTML(c){
     : '<button type="button" class="mc-type" data-open="' + x.open + '"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span></button>';
   return (c.id === 'cafe' ? '<h4 class="mc-h4 mc-base">일반형 · 후기·질문·정보형 1건 단가</h4>' : '')
     + '<div class="mc-tiers">' + c.tiers.map(r => '<div class="mc-tier"><h4>' + esc(r[0]) + '</h4><b class="pr">' + esc(r[2]) + '</b><p>' + esc(r[3]).replace(/\n/g,' <br>') + '</p>'
-      + (c.id === 'cafe' ? '<button type="button" class="mc-exb" data-open="cafe" data-sample="' + esc(r[0]) + '">예시 보기</button>' : '')
+      + (c.id === 'thread' && r.length > 4 ? '<p class="mc-bf' + (r[4].indexOf('1+1') === 0 ? ' on' : '') + '">' + (r[4].indexOf('1+1') === 0 ? '<i class="sp11">1+1</i>' + esc(r[4].slice(3).replace(/^[ ·]+/, '')) : esc(r[4])) + '</p>' : '')
+      + (c.id === 'cafe' && window.gradeSampleHTML ? window.gradeSampleHTML(r[0]).replace(/<summary>[^<]*<\/summary>/, '<summary>예시 보기 <span aria-hidden="true">▾</span></summary>') : '')
       + (c.id === 'hotdeal' ? '<details class="mc-ch" data-tier="' + esc(r[0]) + '" hidden><summary>주요 채널 보기 ▾</summary><p></p></details>' : '') + '</div>').join('') + '</div>'
     + outHTML(c)
     + (c.off ? '<ul class="mc-off" aria-label="다량 할인">' + c.off.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '')
@@ -2512,14 +2531,13 @@ function frameHTML(c){
     + '<div class="mc-cases" data-best="' + c.id + '" hidden></div>'
     + '<div class="mc-as"><p>' + esc(c.as) + '</p>' + qhHTML(c.cond, c.name + ' 진행 조건') + '</div>';
 }
-/* 확장 옵션 4종(4줄 리스트). 스토리텔링형·막배포형은 아래 한 줄 버튼 */
+/* 확장 옵션 3종(3줄 리스트). 스토리텔링형·막배포형은 아래 한 줄 버튼 */
 function extHTML(){
   const row = (name, desc, price, btn) => '<li class="xrow"><b class="xn">' + name + '</b><span class="xd">' + desc + '</span><b class="xp">' + price + '</b>' + btn + '</li>';
   const open = id => '<button type="button" class="xbtn" data-open="' + id + '">자세히</button>';
   const short = {up_convert:'일상 글로 올린 뒤 추천글로 수정', up_info:'정보를 정리해 올리는 글', up_sns:'Top N 카드뉴스에 제품 1개 삽입'};
-  return '<h4 class="mc-h4">확장 옵션 4종</h4><ul class="xlist" id="viral-upgrade">'
+  return '<h4 class="mc-h4">확장 옵션 3종</h4><ul class="xlist" id="viral-upgrade">'
     + CAFE_TYPES.slice(0, 3).map(t => row(t[1], short[t[0]], t[3], open(t[0]))).join('')
-    + row('맞춤 · 대형 카페', '카페 지정 · VIP·VVIP 대형 카페 발행', '+18,000원~ / 건', '<a class="xbtn" href="./cafe.html?tab=vip&client=1" title="VIP +18,000원 · VVIP +50,000원">자세히</a>')
     + '</ul><p class="mc-etc">그 밖의 유형 '
     + CAFE_TYPES.slice(3).map(t => '<button type="button" data-open="' + t[0] + '">' + t[1] + ' · ' + t[3] + '</button>').join('') + '</p>';
 }
@@ -2745,17 +2763,18 @@ function pkHTML(g){
   const sum = f => g.lines.reduce((t, l) => t + f(l), 0);
   const paid = sum(l => l[1]), gift = sum(l => l[4]);
   const list = sum(l => l[1] * l[2] + l[4] * l[5]);
-  const pct = Math.floor((1 - g.price / list) * 100);
+  const pct = Math.round((1 - g.price / list) * 100);
+  const unit = Math.round(g.price / (paid + gift));
   return '<article class="pk spcard" data-pk="' + g.id + '">'
     + '<h3>' + esc(g.short) + '</h3>'
     + '<div class="pk-money2"><strong>' + faNum(g.price) + '<em>원</em></strong><span class="pk-off">' + pct + '%↓</span>'
-    +   '<p>정가 <s>' + faNum(list) + '원</s> · <b>' + faNum(list - g.price) + '원 할인</b></p></div>'
-    + '<ul class="pk-grid">' + g.lines.map(l => '<li><b>' + esc(l[0]) + '</b><span class="n">' + l[1] + '건' + (l[4] ? ' <i>+ 무료 ' + l[4] + '건</i>' : '') + '</span>'
-        + (l[4] ? '<em>무료: ' + esc(l[3]) + '</em>' : '') + '<small>' + esc(l[6]) + '</small></li>').join('') + '</ul>'
-    + '<div class="spfoot"><p class="pk-sum"><span>유료 <b>' + paid + '건</b> + 무료 <b>' + gift + '건</b> = 총 <b>' + (paid + gift) + '건</b></span><span>정가 대비 <b>' + pct + '%↓</b></span></p>'
-    + '<details class="pk-more"><summary>진행 절차 · 함께 쓰는 상품</summary>'
-    +   '<div class="pkg-meta"><div class="pkg-steps"><h4>진행 절차</h4><ol>' + ['브랜드 정보·가이드','채널·수량 조정','콘텐츠 제작·업로드','결과 리포트'].map(t => '<li>' + t + '</li>').join('') + '</ol></div></div>'
-    +   '<div class="recs"><h4>함께 쓰는 상품</h4><ul class="rec-list">' + PK_RECS.map(r => {
+    +   '<p>정가 <s>' + faNum(list) + '원</s> · <b>' + faNum(list - g.price) + '원 할인</b> · 건당 약 <b>' + faNum(unit) + '원</b></p></div>'
+    + '<ul class="pk-grid">' + g.lines.map(l => '<li><b>' + esc(l[0]) + '</b><span class="n">' + l[1] + '건' + (l[4] ? ' <i>+ 무료 추가 ' + l[4] + '건</i>' : '') + '</span>'
+        + (l[4] ? '<em>무료 추가: ' + esc(l[3]) + (l[7] ? ' · 패키지 보너스 ' + l[7] + '건 포함' : '') + '</em>' : '') + '<small>' + esc(l[6]) + '</small></li>').join('') + '</ul>'
+    + '<div class="spfoot"><p class="pk-sum"><span>기본 <b>' + paid + '건</b> + 무료 추가 <b>' + gift + '건</b> = 총 <b>' + (paid + gift) + '건</b></span><span>정가 대비 <b>' + pct + '%↓</b></span></p>'
+    + '<details class="pk-more"><summary>진행 순서 · 함께 보면 좋은 상품</summary>'
+    +   '<div class="pkg-meta"><div class="pkg-steps"><h4>진행 순서</h4><ol>' + ['브랜드 정보 전달','채널·수량 확정','원고 작성 후 발행','발행 링크 보고'].map(t => '<li>' + t + '</li>').join('') + '</ol></div></div>'
+    +   '<div class="recs"><h4>함께 보면 좋은 상품</h4><ul class="rec-list">' + PK_RECS.map(r => {
           const p = P[r[0]];
           return '<li><button class="rec-item" type="button" data-id="' + p.id + '">'
             + '<span class="rec-name">' + esc(p.name) + '</span><span class="rec-price">' + esc(p.price) + '</span>'
@@ -2773,7 +2792,7 @@ const TYPE_META = {
   '1+1 추가 발행':      {chip:'1+1',      no:'혜택',    title:'1+1 — 디럭스 이상 추가 발행'},
   '핫딜 1+1':          {chip:'1+1',      no:'혜택',    title:'핫딜 1+1 — 전 등급 추가 발행'},
   '3단계 단가':         {chip:'3단계',    no:'단가',    title:'스레드 — 3단계 단가'},
-  '다량 현금 할인':      {chip:'다량 할인', no:'할인',    title:'다량 현금 할인 — 1단계 기준 · 최대 20%'},
+  '수량별 추가 할인':    {chip:'수량 할인', no:'할인',    title:'수량별 추가 할인 — 1단계 기준 · 최대 20%'},
   '고위험 업종 단가':    {chip:'고위험',   no:'유형 02', title:'고위험 업종 — 병의원·금융·법률'},
   '2단계 전환형 바이럴':  {chip:'전환형',   no:'유형 03', title:'전환형 — 일상 글에서 검색형 글로'},
   '정보공유형 바이럴':    {chip:'정보공유형', no:'유형 04', title:'정보공유형 — 검색하는 사람에게 먼저'},
@@ -2883,8 +2902,9 @@ function tableHTML(t){
           }).join('') + '</ul>' + (t.samples && window.gradeSampleHTML ? gradeSampleHTML(r[0]) : '') + '</div>';
     }).join('') + '</div>';
   }
-  return '<table class="ptable"><thead><tr>' + t.head.map(h => '<th>' + esc(h) + '</th>').join('')
-    + '</tr></thead><tbody>' + t.rows.map(r => '<tr>' + r.map((c, i) => '<td' + (i === 0 ? ' class="nm"' : '') + '>' + esc(c) + '</td>').join('') + '</tr>').join('')
+  const cell = (c, i) => t.hl && i === t.head.length - 1 && c.indexOf('1+1') === 0 ? '<i class="sp11">1+1</i> ' + esc(c.slice(3).replace(/^[ ·]+/, '')) : esc(c);
+  return '<table class="ptable' + (t.hl ? ' pt-hl' : '') + '"><thead><tr>' + t.head.map(h => '<th>' + esc(h) + '</th>').join('')
+    + '</tr></thead><tbody>' + t.rows.map(r => '<tr>' + r.map((c, i) => '<td' + (i === 0 ? ' class="nm"' : '') + '>' + cell(c, i) + '</td>').join('') + '</tr>').join('')
     + '</tbody></table>';
 }
 function discHTML(t){
@@ -3051,14 +3071,6 @@ function openSheet(id){
   $('#sheetScroll').scrollTop = 0;
   setTimeout(() => $('.sheet').focus(), 60);
 }
-/* 등급 카드의 [예시 보기]: 상세 화면에서 그 등급 예시를 펼친 채로 보여 준다 */
-function showSample(name){
-  const el = $$('#sheetBody .gsample').find(d => d.querySelector('summary').textContent.indexOf(name) === 0);
-  if (!el) return;
-  el.open = true;
-  const sc = $('#sheetScroll');
-  sc.scrollTop += el.closest('.qrow').getBoundingClientRect().top - sc.getBoundingClientRect().top - $('#sheetChips').offsetHeight - 8;
-}
 function closeSheet(){
   root.classList.remove('open');
   root.setAttribute('inert', '');
@@ -3097,9 +3109,9 @@ document.addEventListener('click', e => {
   if (unpick){ pqRemove(unpick.dataset.unpick); return; }
   if (e.target.closest('a')) return;
   const opener = e.target.closest('[data-open]');
-  if (opener){ openSheet(opener.dataset.open); if (opener.dataset.sample) showSample(opener.dataset.sample); return; }
+  if (opener){ openSheet(opener.dataset.open); return; }
   const card = e.target.closest('.mc');
-  if (card && e.target.closest('a,.qh,.qh-pop,.mc-ch,.xlist,.pp8-card,.mc-out,summary,select,input,label')) return;
+  if (card && e.target.closest('a,.qh,.qh-pop,.mc-ch,.xlist,.pp8-card,.mc-out,.gsample,summary,select,input,label')) return;
   if (card){ openSheet(card.dataset.id); return; }
   const row = e.target.closest('.orow');
   if (row){ openSheet(row.dataset.id); return; }
@@ -3188,7 +3200,7 @@ onScroll();
 })();
 </script>
 <script src="./assets/cta.js?v=24" defer></script>
-<script src="./assets/precision.js?v=18" defer></script>
+<script src="./assets/precision.js?v=19" defer></script>
 <script>
 /* `예시 보기` 버튼은 바로 이동하지 않고 작성 예시를 먼저 펼친다 */
 (function(){

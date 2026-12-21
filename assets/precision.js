@@ -154,7 +154,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
-/* 대표 파워페이지: 행마다 '대표 게시물 4건' 펼침 (링크는 지정된 게시물 그대로) */
+/* 대표 파워페이지: 행마다 대표 게시물 4건 상시 표시 (링크는 지정된 게시물 그대로) */
 (function () {
   var D = {
     'daily.all_': [['p/DgCU9OZmC16/', '카드뉴스 · 좋아요 1.4천'], ['p/DgeHSTwgQQa/', '카드뉴스 · 좋아요 796'], ['reel/DgMoIRoinXh/', '릴스 · 조회 1.4천'], ['reel/Dgy7dCrj0Lr/', '릴스 · 조회 1.2천']],
@@ -169,10 +169,9 @@
   window.SP_IG_POSTS = D;
   function init() {
     [].forEach.call(document.querySelectorAll('.pp8-card'), function (card) {
-      var a = card.querySelector('.pp8-h a'); if (!a || card.querySelector('.pp8-posts')) return;
-      var m = a.getAttribute('href').match(/instagram\.com\/([^\/?]+)/); var list = m && D[m[1].toLowerCase()]; if (!list) return;
-      var d = document.createElement('details'); d.className = 'pp8-posts';
-      var s = document.createElement('summary'); s.textContent = '대표 게시물 4건'; d.appendChild(s);
+      if (card.querySelector('.pp8-posts')) return;
+      var list = D[(card.dataset.h || '').toLowerCase()]; if (!list) return;
+      var d = document.createElement('div'); d.className = 'pp8-posts';
       var box = document.createElement('div'); box.className = 'pp8-pl';
       list.forEach(function (x, i) {
         var l = document.createElement('a'); l.href = 'https://www.instagram.com/' + x[0]; l.target = '_blank'; l.rel = 'noopener';
@@ -181,15 +180,6 @@
         box.appendChild(l);
       });
       d.appendChild(box); card.appendChild(d);
-      /* 토글 버튼은 카드 셋째 줄(성과·상세 옆)에 둔다 (펼침 목록은 아래 전체 폭) */
-      var hd = card.querySelector('.pp8-l3');
-      if (hd) {
-        var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pp8-pt';
-        bt.setAttribute('aria-expanded', 'false'); bt.innerHTML = '게시물 4건<i aria-hidden="true">▾</i>';
-        bt.addEventListener('click', function () { d.open = !d.open; });
-        d.addEventListener('toggle', function () { bt.setAttribute('aria-expanded', d.open ? 'true' : 'false'); });
-        hd.insertBefore(bt, hd.querySelector('.pp8-btn')); d.classList.add('pp8-posts-x');
-      }
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

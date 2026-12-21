@@ -20,11 +20,11 @@
       + '<div class="pp8-l1">'
       + (o.calc ? '<label class="pp8-ck"><input type="checkbox" value="' + i + '" aria-label="' + esc(a[0]) + ' 묶음에 담기"></label>' : '')
       + '<span class="pp8-no">0' + (i + 1) + '</span><div class="pp8-id"><h3 class="pp8-n"><a href="./instagram.html?tier=power' + (CLQ ? '&' + CLQ : '') + '">' + esc(a[0]) + '</a></h3>'
-      + '<p class="pp8-h"><a href="https://www.instagram.com/' + a[1] + '/" target="_blank" rel="noopener">@' + a[1] + ' ↗</a></p></div>'
-      + '<div class="pp8-num1"><span class="pp8-f">' + a[2] + '</span><span class="pp8-p">건당 ' + a[3] + '만원</span></div></div>'
+      + (window.PowerThreads ? window.PowerThreads.icons(a[1], esc(a[0]), !!th) : '') + '</div>'
+      + '<div class="pp8-num1"><span class="pp8-fr"><small>팔로워</small> <span class="pp8-f">' + a[2] + '</span></span><span class="pp8-p">' + (a[3] * 10000).toLocaleString('ko-KR') + '원</span></div></div>'
       + '<div class="pp8-l2"><p class="pp8-d">' + esc(a[4]) + '</p><span class="pp8-story">스토리/하이라이트 1종 무료</span>'
-      + (th ? '<a class="pp8-th" href="https://www.threads.com/@' + a[1] + '" target="_blank" rel="noopener">스레드 ' + th[1] + ' ↗</a>' : '') + '</div>'
-      + '<div class="pp8-l3"><p class="pp8-perf"><a href="https://www.instagram.com/' + a[1] + '/" target="_blank" rel="noopener">게시물 보기 ↗</a></p>'
+      + '</div>'
+      + '<div class="pp8-l3">'
       + (o.link
         ? '<a class="pp8-btn" href="./sns-products.html?' + (CLQ ? CLQ : '') + '#powerpage">상세·단가</a>'
         : '<button class="pp8-btn" type="button" data-explore="' + a[6] + '" data-q="' + esc(a[0]) + '">상세·단가</button>')

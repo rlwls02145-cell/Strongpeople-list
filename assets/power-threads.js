@@ -9,19 +9,26 @@
     ['남녀생활백서', '1만', 'menwgirl', '39.4만']
   ];
   var CSS = '.pwt{margin:24px 0;padding:24px;line-height:1.7;border:1px solid var(--line,#ddd);border-radius:14px;background:var(--paper-2,#f5f5f5)}'
-    + '.pwt-h{margin:0 0 4px;font-size:14px;font-weight:800;letter-spacing:-.02em;color:var(--ink,#111)}'
+    + '.pwt-h{margin:0 0 6px;font-size:19px;font-weight:900;letter-spacing:-.02em;color:var(--ink,#111)}'
     + '.pwt-s{margin:0 0 18px;font-size:12px;line-height:1.55;color:var(--ink-3,#777)}'
     + '.pwt-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}'
     + '.pwt-l li{display:flex;flex-direction:column;gap:10px;padding:18px 20px;border-radius:10px;background:var(--paper,#fff);border:1px solid var(--line,#ddd);min-width:0}'
-    + '.pwt-n{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:var(--ink,#111)}'
+    + '.pwt-n{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px;font-weight:800;color:var(--ink,#111)}'
     + '.pwt-n i{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:var(--accent,#1E6C78);border-radius:5px;padding:2px 6px}'
-    + '.pwt-r{display:flex;flex-wrap:wrap;gap:6px}'
-    + '.pwt-r a{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;line-height:1.2;text-decoration:none;color:var(--accent-ink,#155059);background:var(--accent-soft,#F2F3F5);border:1px solid rgba(30,108,120,.28)}'
-    + '.pwt-r a b{font-weight:800;color:var(--ink,#111)}'
-    + '.pwt-r a.ig{color:var(--ink-2,#444);background:transparent;border-color:var(--line,#ccc)}'
+    + '.snsic{display:inline-flex;flex:none;gap:4px}'
+    + '.snsic a{display:inline-flex;align-items:center;justify-content:center;gap:2px;min-width:38px;min-height:32px;border:1px solid var(--line,#ccc);border-radius:8px;background:var(--paper,#fff);color:var(--accent-ink,#155059);font-size:11px;font-weight:800;text-decoration:none}'
+    + '.snsic a:hover{border-color:#8FCBD2}'
     + '.pwt-f{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.pwt-f select,.pwt-f input{min-height:40px;padding:6px 10px;border:1px solid var(--line,#ccc);border-radius:8px;background:var(--paper,#fff);color:var(--ink,#111);font:inherit;font-size:13px;max-width:100%}.pwt-f select{flex:1 1 260px;min-width:0}.pwt-f label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}.pwt-f input{width:90px}'
     + '.pwt-o{margin:6px 0 0;display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.5;color:var(--ink-2,#444)}.pwt-o b{font-size:14px;color:var(--accent-ink,#155059)}'
     + '@media (max-width:640px){.pwt{padding:16px}.pwt-l{grid-template-columns:1fr;gap:14px}.pwt-l li{padding:14px}}';
+  var IG = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor" stroke="none"/></svg>';
+  var TH = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M15.8 8.4v5.4a2.6 2.6 0 0 0 5.2 0V12a9 9 0 1 0-4 7.5"/></svg>';
+  /* 계정명 옆 아이콘 링크(파워 스레드 목록·pp8 카드 공용) */
+  function icons(handle, name, threads) {
+    ensureCss();
+    var a = function (href, label, svg) { return '<a href="' + href + '" target="_blank" rel="noopener" aria-label="' + name + ' ' + label + ' 새 창" title="' + label + '">' + svg + '<span aria-hidden="true">↗</span></a>'; };
+    return '<span class="snsic">' + (threads ? a('https://www.threads.com/@' + handle, '스레드', TH) : '') + a('https://www.instagram.com/' + handle + '/', '인스타그램', IG) + '</span>';
+  }
   function ensureCss() {
     if (document.getElementById('pwt-css')) return;
     var st = document.createElement('style'); st.id = 'pwt-css'; st.textContent = CSS;
@@ -32,13 +39,10 @@
     return '<div class="pwt"><p class="pwt-h">파워 스레드 계정 6곳 · 팔로워 1만+ · 눌러서 직접 확인</p>'
       + '<p class="pwt-s">3단계 파워 스레드 150,000원 · 일반 스레드 1건 무료. 같은 지면의 인스타 계정도 바로 열어볼 수 있습니다. 도달수·조회수는 보장하지 않습니다.</p>'
       + '<ul class="pwt-l">' + A.map(function (a, i) {
-        return '<li><span class="pwt-n"><i>' + (i + 1) + '</i>' + a[0] + '</span><span class="pwt-r">'
-          + '<a href="https://www.threads.com/@' + a[2] + '" target="_blank" rel="noopener">스레드 <b>' + a[1] + '</b> · 스레드 보기 ↗</a>'
-          + '<a class="ig" href="https://www.instagram.com/' + a[2] + '/" target="_blank" rel="noopener">인스타 <b>' + a[3] + '</b> · 인스타 보기 ↗</a>'
-          + '</span></li>';
+        return '<li><span class="pwt-n"><i>' + (i + 1) + '</i>' + a[0] + icons(a[2], a[0], true) + '</span></li>';
       }).join('') + '</ul></div>';
   }
-  window.PowerThreads = { html: html, list: A };
+  window.PowerThreads = { html: html, list: A, icons: icons };
   var fill = function () {
     var n = document.querySelectorAll('[data-power-threads]');
     for (var i = 0; i < n.length; i++) if (!n[i].firstChild) n[i].innerHTML = n[i].hasAttribute('data-calc') ? calcHtml() : html();
