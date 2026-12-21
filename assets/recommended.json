@@ -170,7 +170,8 @@
     "일산아지매",
     "캠핑퍼스트",
     "자영업자의 쉼터",
-    "헤이든"
+    "헤이든",
+    "전주,전북사람들"
   ],
   "cafe": [
     "강남엄마목동엄마",
@@ -221,19 +222,19 @@
     "디시인사이드",
     "디미토리"
   ],
-  "updated_at": "2026-12-18",
-  "generated_at": "2026-12-18 18:25",
+  "updated_at": "2026-12-21",
+  "generated_at": "2026-12-21 12:16",
   "source": "appsscript",
   "threshold": {
     "cafe": 20,
     "hotdeal": 20
   },
   "counts": {
-    "cafeList": 171,
+    "cafeList": 172,
     "cafe": 21,
     "commHotdeal": 13,
     "commGeneral": 9,
-    "sheet_cafe": 170,
+    "sheet_cafe": 171,
     "sheet_hotdeal": 27
   },
   "unmatched": {
