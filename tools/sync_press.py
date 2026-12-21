@@ -96,6 +96,23 @@ def is_own(title):
     return "강한사람들" in (title or "")
 
 
+# 기사 분야: 제목+매체명 낱말로 가른다. 위에서부터 먼저 걸리는 분야, 없으면 '라이프·교육·기타'.
+PRESS_CATS = (
+    ("의료·바이오·건강", r"병원|의원|치과|한의|피부과|성형|의료|의학|약국|제약|바이오|건강|헬스|진료|치료|수술|탈모|임플란트|영양제|건기식|유산균|다이어트|환자|메디|마운자로|위고비"),
+    ("뷰티·코스메틱", r"뷰티|화장품|코스메|스킨|샴푸|세럼|크림|앰플|마스크팩|향수|네일|메이크업|클렌징|선케어|헤어|바디케어"),
+    ("푸드·유통", r"식품|푸드|음식|치킨|찜닭|카페|커피|베이커리|식당|맛집|외식|프랜차이즈|창업|밀키트|음료|주류|막걸리|유통|편의점|마트|백화점|무신사|입점|드롭|한우|김치|간식|소스|분식|반찬|도시락|셰프"),
+    ("기업·IT", r"기업|IT|AI|플랫폼|솔루션|소프트웨어|SaaS|앱|시스템|데이터|클라우드|스타트업|투자|ESG|MOU|업무협약|협력|산업|공사|전자|반도체|로봇|물류|금융|핀테크|특허|R&D|수상|대표이사"),
+)
+ETC_CAT = "라이프·교육·기타"
+
+
+def press_cat(title, media=""):
+    for name, pat in PRESS_CATS:
+        if re.search(pat, title or ""):
+            return name
+    return ETC_CAT
+
+
 def latest_per_media(rows):
     """매체마다 게시일이 가장 늦은 기사 1건만 남긴다(게시일이 없으면 가장 뒤)."""
     best = {}
@@ -122,6 +139,8 @@ def main():
         raise SystemExit("[sync_press] 확인된 기사가 %d/%d 뿐이라 파일을 바꾸지 않습니다" % (len(good), len(items)))
     n_good = len(good)
     good = latest_per_media(good)
+    for a in good:
+        a["c"] = press_cat(a["n"], a["p"])
     rc.save_json(OUT_NEWS, {"updated": datetime.date.today().isoformat(), "rows": good}, indent=1)
     rc.save_json(STATE, state)
     print("단가표 %d개 업종 %d행 · 기사 %d건 중 확인 %d건 → 매체당 최신 %d건" % (len(cats), sum(len(c["items"]) for c in cats), len(items), n_good, len(good)))

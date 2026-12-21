@@ -29,6 +29,7 @@ PAGES = ["index", "instagram", "cafe", "press", "products", "sns-products", "ref
          "package-hotdeal", "proposal", "proposal-1", "proposal-2", "proposal-3", "proposal-4", "proposal-5", "proposal-in-1", "proposal-in-2", "proposal-in-3", "proposal-in-4"]
 DATA_FILES = ["cafe_data.json", "press_data.json", "references_data.json", "data.json", "assets/recommended.json",
               "assets/mock.js", "assets/space.css", "assets/kakao-ctx.js", "assets/nav.css", "assets/nav.js", "assets/unify.js", "assets/power-threads.js", "assets/quote-guide.js", "followers.json", "assets/mock.css", "assets/csvdl.js", "assets/precision.css", "assets/precision.js", "assets/mobile.css", "assets/system.css", "assets/fx.js", "assets/fx.css", "assets/cta.js",
+              "assets/rail.css", "assets/rail.js", "data/insta_posts.json", "press_articles.json",
               "assets/og.png", "favicon.ico"]
 # v2/ 는 루트로 보내는 리다이렉트만 남았다
 V2_REDIRECTS = ["index", "products", "sns-products", "cafe", "press", "instagram", "references", "guide", "proposal",
@@ -37,9 +38,11 @@ V2_REDIRECTS = ["index", "products", "sns-products", "cafe", "press", "instagram
 # 페이지에 이 문자열이 있어야 '새 버전이 반영됐다'고 본다
 MARKERS = {
     "proposal.html": ['class="mk"', "3,000"],
-    "products.html": ["assets/nav.js"],
+    "products.html": ["assets/nav.js", 'class="sprail"'],
+    "sns-products.html": ['class="sprail"'],
     "cafe.html": ["recommended.json"],
-    "references.html": ['data-tab="press"'],
+    "references.html": ['data-tab="press"', "PRESS_CATS"],
+    "press_articles.json": ['"c"'],
     "index.html": ["og:image"],
     "assets/mock.js": ["mk-"],
 }

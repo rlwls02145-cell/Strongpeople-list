@@ -566,7 +566,7 @@
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <style>.hero{background:#0B0B0B}.hero::after{display:none}</style>
 <link rel="stylesheet" href="./assets/unify.css?v=8">
-<link rel="stylesheet" href="./assets/nav.css?v=2">
+<link rel="stylesheet" href="./assets/nav.css?v=5">
 <script src="./assets/guidepick.js?v=2"></script>
 <script src="./assets/unify.js?v=3" defer></script>
 <style id="dock-fix">
@@ -590,6 +590,30 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
 }
 </style>
 <link rel="stylesheet" href="./assets/space.css?v=3">
+<style id="r11">
+html body .qbar{padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+html body .qbar-in{flex-wrap:wrap;row-gap:6px;column-gap:12px}
+html body .qbar .qsum{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1 1 auto}
+html body .qbar .qsum .c{font-size:12.5px;color:var(--ink)}
+html body .qbar .qfree{margin:0;font-size:12px;font-weight:800;color:#062B25;background:#8FF2DA;border-radius:999px;padding:3px 10px;white-space:nowrap}
+html body .qbar .qfree[hidden]{display:none}
+.qnl{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer;white-space:nowrap}
+.qnl input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+html body .qbar .qguide{white-space:nowrap}
+@media (max-width:700px){
+  html body .qbar-in .qsum{flex:1 1 100%;gap:6px}
+  html body .qbar .qsum .t{font-size:16px}
+  html body .qbar .qsum .t s{display:none}
+  html body .qbar-in .qnl{flex:1 1 100%;justify-content:flex-end;margin-top:-2px}
+  html body .qbar-in .qacts{flex:1 1 100%;gap:6px}
+  html body .qbar .qacts .qguide,html body .qbar .qacts .qkakao{flex:1 1 0;text-align:center}
+  html body .qbar .qacts #qclear{order:1}
+  html body .qbar .qacts #qsheet{order:2;width:auto!important;font-size:12.5px!important;padding:0 10px!important}
+  html body .qbar .qacts #qsheet::before,html body .qbar .qacts #qsheet::after{content:none!important}
+  html body .qbar .qacts .qguide{order:3}
+  html body .qbar .qacts .qkakao{order:4}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#list">본문으로 바로가기</a>
@@ -597,7 +621,7 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="./index.html?client=1" aria-label="강한사람들 핫딜·커뮤니티 단가표">
-      <b>강한사람들<span class="client-badge client-only">고객용</span></b>
+      <b>STRONGPEOPLE<span class="client-badge client-only">고객용</span></b>
       <span class="t">HOTDEAL &amp; COMMUNITY RATE</span>
     </a>
     <nav class="spnav" aria-label="페이지 이동">
@@ -673,7 +697,6 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
   <section id="list">
     <div class="listhead">
       <span class="cnt" id="cnt">불러오는 중…</span>
-      <a class="reflink" href="./references.html?tab=hotdeal&client=1">핫딜 레퍼런스 ↗</a>
       
     </div>
     <div class="cols" id="rows"></div>
@@ -751,21 +774,18 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
 </main>
 
 <div class="qbar" id="qbar">
-  <div class="qopt">
-    <label for="qnight"><input type="checkbox" id="qnight"> 주말 · 야간(18:00 이후) 발행</label>
-    <span class="ext" id="qnightx">건당 +10,000원</span>
-  </div>
   <div class="qbar-in">
     <div class="qsum">
       <span class="c" id="qc">선택 0개</span>
       <span class="t" id="qt">0원<s>VAT 별도</s></span>
       <span class="qfree" id="qfree" hidden></span>
     </div>
+    <label class="qnl" for="qnight"><input type="checkbox" id="qnight"> 야간·주말(+1만)<span id="qnightx" hidden></span></label>
     <div class="qacts">
       <button class="qi" id="qclear" type="button" aria-label="선택 비우기" title="비우기">✕</button>
       <button class="qi" id="qsheet" type="button" aria-label="견적서 보기" title="견적서 보기">견적서</button>
-      <button class="qguide" id="qguide" type="button">담은 채널로 바로 작성 가이드 쓰기</button>
-      <button class="qcopy" id="qcopy" type="button">견적 복사</button>
+      <button class="qguide" id="qguide" type="button">가이드 쓰기</button>
+      <button class="qcopy" id="qcopy" type="button" hidden>견적 복사</button>
       <a class="qkakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
     </div>
   </div>
@@ -1300,7 +1320,7 @@ function renderList() {
         ? rs.map(r => rowHtml(r, sel, true)).join('')
         : '<div class="col-empty">이 조건엔 없습니다.<br>금액대를 한 칸 넓혀 보십시오.</div>';
       return `<section class="colcard" aria-label="${SECTION_TITLE[k]}">
-        <div class="colhead"><h3 class="ct">${SECTION_TITLE[k]}</h3>${k === 'comm_general' ? '' : '<a class="reflink" href="./references.html?tab=hotdeal&client=1" aria-label="' + SECTION_TITLE[k] + ' 레퍼런스 보기">레퍼런스 ↗</a>'}<span class="cn"><b>${rs.length}</b>곳</span></div>
+        <div class="colhead"><h3 class="ct">${SECTION_TITLE[k]}</h3><span class="cn"><b>${rs.length}</b>곳</span></div>
         <div class="colbody"><div class="list">${body}</div></div>
       </section>`;
     }).join('');
@@ -1407,12 +1427,12 @@ function updateBar() {
   if (!items.length) { bar.classList.remove('on'); return; }
   const hot = items.filter(i => i.src === 'hot').length;
   document.getElementById('qc').textContent =
-    `선택 ${qty}건 · ${hot}개 채널` + (items.length - hot ? ` + 다른 상품 ${items.length - hot}개` : '');
+    `선택 ${hot}곳 · ${qty}건` + (items.length - hot ? ` + 다른 상품 ${items.length - hot}개` : '');
   document.getElementById('qnight').checked = night;
   document.getElementById('qnightx').textContent = night ? `+${won(extra)} (${qty}건 × ${won(NIGHT_FEE)})` : `건당 +${won(NIGHT_FEE)}`;
-  document.getElementById('qt').innerHTML = `${won(sum)}<s>VAT 별도</s>`;
+  document.getElementById('qt').innerHTML = `₩${Number(sum).toLocaleString('ko-KR')}<s>VAT 별도</s>`;
   const fN = items.reduce((a, it) => a + (it.src === 'hot' && !/일반배포/.test(it.sub || '') ? qtyOf(it) : 0), 0);
-  const fe = document.getElementById('qfree'); fe.hidden = !fN; fe.textContent = fN ? `+${fN}건 1+1 무료 (하위 등급 · 상담 시 확정)` : '';
+  const fe = document.getElementById('qfree'); fe.hidden = !fN; fe.textContent = fN ? `1+1 +${fN}건 무료` : ''; fe.title = '무료분은 하위 등급 · 상담 시 확정';
   bar.classList.add('on');
 }
 
@@ -1630,7 +1650,7 @@ document.getElementById('csvBtn').addEventListener('click', function () {
   window.spCsv('강한사람들_핫딜커뮤니티_단가표', ['구분', '채널명', '게시판', '단가(원, VAT 별도)', '회원수', '링크', '추천'], rows);
 });
 </script>
-<script src="./assets/cta.js?v=19" defer></script>
+<script src="./assets/cta.js?v=22" defer></script>
 <script src="./assets/precision.js?v=17" defer></script>
 </body>
 </html>

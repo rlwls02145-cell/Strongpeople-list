@@ -570,7 +570,7 @@
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <style>.hero{background:#0B0B0B}.hero::after{display:none}</style>
 <link rel="stylesheet" href="./assets/unify.css?v=8">
-<link rel="stylesheet" href="./assets/nav.css?v=2">
+<link rel="stylesheet" href="./assets/nav.css?v=5">
 <script src="./assets/guidepick.js?v=2"></script>
 <script src="./assets/unify.js?v=3" defer></script>
 <style>
@@ -672,7 +672,7 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="./instagram.html?client=1" aria-label="강한사람들 인스타 채널 리스트">
-      <b>강한사람들<span class="client-badge client-only">고객용</span></b>
+      <b>STRONGPEOPLE<span class="client-badge client-only">고객용</span></b>
       <span class="t">INSTAGRAM CHANNEL LIST</span>
     </a>
     <nav class="spnav" aria-label="페이지 이동">
@@ -689,10 +689,9 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
 
 <section class="hero">
   <div class="hero-in">
-    <h1><span class="fx-hl">인스타 <span id="hN">106</span>곳 팔로워 · 건당 단가</span></h1>
+    <h1><span class="fx-hl">인스타 채널 리스트</span></h1>
     <div class="ig-sum">
       <div><b data-n="hN2">106곳</b><span>전체 채널</span></div>
-      <div><b>15~70만 원</b><span>건당 단가 · VAT 별도</span></div>
     </div>
     <div class="hero-act">
       <a class="hbtn p" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기 <i>↗</i></a>
@@ -849,7 +848,6 @@ function paint() {
 }
 function head() {
   const tot = paintPP();
-  document.getElementById('hN').textContent = ROWS.length;
   document.querySelector('[data-n=hN2]').textContent = ROWS.length + '곳';
   window.__ppTotal = tot;
 }
@@ -934,8 +932,7 @@ fetch('./followers.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : nul
   }, true);
 })();
 </script>
-<script src="./assets/cta.js?v=19" defer></script>
+<script src="./assets/cta.js?v=22" defer></script>
 <script src="./assets/precision.js?v=17" defer></script>
-<script src="./assets/kakao-ctx.js?v=1" defer></script>
 </body>
 </html>

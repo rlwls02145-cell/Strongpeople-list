@@ -868,7 +868,8 @@
   @media print{.mdl-root{display:none !important}}
 </style>
 <link rel="stylesheet" href="./assets/unify.css?v=8">
-<link rel="stylesheet" href="./assets/nav.css?v=2">
+<link rel="stylesheet" href="./assets/nav.css?v=5">
+<script src="./assets/power-threads.js?v=1"></script>
 <script src="./assets/unify.js?v=3" defer></script>
 <style id="r9">
 /* 9차: CONTENTS 세로 목차 → 상단 가로 탭 */
@@ -888,15 +889,60 @@ html body .pp8-card .pp8-h .pp8-pt{margin:0!important;align-self:flex-start!impo
 .pp8-num{display:inline-block;margin-left:4px;padding:2px 8px;border-radius:999px;background:#1E6C78;color:#fff;font-weight:800}
 </style>
 <link rel="stylesheet" href="./assets/space.css?v=3">
+<style>
+/* 11차: 왼쪽 레일 · 밝은 2×2 · 대표 8곳 4×2 · 스레드 3단계 · 바깥 펼침 */
+html body .shell{display:block!important}
+html body .content{width:100%;max-width:1040px;margin:0 auto}
+html body .hero .hero-facts{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;border:0!important;background:transparent!important;max-width:none}
+html body .hero .fact{padding:18px 16px;border:1px solid var(--line,#E0DCD4)!important;border-radius:14px!important;background:var(--paper,#FBFAF7)!important}
+html body .hero .fact b{display:block;font-size:30px;font-weight:900;line-height:1.1;color:#12233D!important}
+html body .hero .fact span{display:block;margin-top:6px;font-size:13px;font-weight:700;color:#4A5468!important}
+.fact span i{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:999px;background:#39D2B4;color:#08262B;font-style:normal;font-size:11.5px;font-weight:900}
+html body .pp8-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px;border:0!important}
+html body .pp8-card{display:flex!important;flex-direction:column;align-items:flex-start!important;gap:7px;min-width:0;margin:0;padding:16px 14px!important;border:1px solid var(--line,#E0DCD4)!important;border-radius:14px!important;background:var(--paper,#FBFAF7)!important}
+html body .pp8-card>*{margin:0;align-self:flex-start!important;text-align:left}
+html body .pp8-card .pp8-f{font-size:26px;font-weight:900}
+html body .pp8-card .pp8-n{font-size:15.5px;line-height:1.4}
+html body .pp8-card .pp8-row{display:flex;flex-wrap:wrap;gap:4px 8px}
+html body .pp8-card .pp8-btn{margin-top:auto;align-self:stretch!important}
+.pp8-tags{display:flex;flex-wrap:wrap;gap:6px}
+.pp8-story,.pp8-th{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:1.5}
+.pp8-story{background:#E9FAF6;border:1px solid #39D2B4;color:#08262B}
+html body .pp8-th{background:#12233D;color:#fff!important}
+.pp8-perf{font-size:12.5px;font-weight:800;line-height:1.5}
+@media (max-width:1100px){html body .pp8-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:480px){html body .pp8-grid{gap:8px}html body .pp8-card{padding:12px 10px!important}html body .pp8-card .pp8-f{font-size:21px}}
+.th-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.th-tier{padding:18px 16px;border:1px solid var(--line,#E0DCD4);border-radius:14px;background:var(--paper-2,#F2EFE9)}
+.th-tier h3{margin:0 0 8px;font-size:15px;font-weight:800}
+.th-tier h3 i{display:inline-block;margin-left:4px;padding:1px 9px;border-radius:999px;background:#39D2B4;color:#08262B;font-style:normal;font-size:12px;font-weight:900}
+.th-tier b{display:block;font-size:30px;font-weight:900;letter-spacing:-.04em}
+.th-tier p{margin:8px 0 0;font-size:13px;font-weight:600;line-height:1.6}
+.th-off{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;padding:0;list-style:none}
+.th-off li{padding:7px 14px;border-radius:999px;background:#E9FAF6;border:1px solid #39D2B4;font-size:13px;font-weight:800;color:#08262B}
+@media (max-width:640px){.th-tiers{grid-template-columns:1fr}}
+.goal-lines{display:grid;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.goal-lines a{display:grid;grid-template-columns:minmax(120px,.8fr) minmax(0,1.4fr) minmax(0,1fr);gap:4px 14px;align-items:center;padding:12px 16px;border:1px solid var(--line,#E0DCD4);border-radius:10px;background:var(--paper-2,#F2EFE9);font-size:13.5px}
+.goal-lines b{font-weight:900}.goal-lines span{font-weight:700}.goal-lines em{font-style:normal;font-weight:800;color:#155059}
+@media (max-width:640px){.goal-lines a{grid-template-columns:1fr}}
+.plist{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.plist .pl{min-width:0;padding:24px;border:1px solid var(--line,#E0DCD4);border-radius:16px;background:var(--paper,#FBFAF7)}
+.plist .pl .ptable{width:100%}
+.pl-steps{display:flex;flex-wrap:wrap;gap:8px}
+.pl-steps span{padding:7px 12px;border-radius:999px;background:var(--paper-2,#F2EFE9);font-size:12.5px;font-weight:700}
+.gd-h{margin:36px 0 6px;font-size:18px;font-weight:900}
+@media (max-width:640px){.plist .pl{padding:16px 12px}}
+</style>
+<link rel="stylesheet" href="./assets/rail.css?v=1">
 </head>
-<body>
+<body class="has-rail">
 <a class="skip" href="#catalog">본문으로 바로가기</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="./sns-products.html?client=1" aria-label="그느드컴퍼니 SNS 마케팅 상품 안내">
-      <b>그느드컴퍼니<span class="client-badge">고객용</span></b>
+      <b>STRONGPEOPLE<span class="client-badge">고객용</span></b>
       <span>SNS MARKETING CATALOGUE</span>
     </a>
     <nav class="spnav" aria-label="페이지 이동">
@@ -910,23 +956,14 @@ html body .pp8-card .pp8-h .pp8-pt{margin:0!important;align-self:flex-start!impo
     <script src="./assets/nav.js" defer></script>
   </div>
 </header>
-<div class="sp-bn" role="note">인스타 파워페이지 · <b>단독 진행 시 스토리 또는 하이라이트 중 1종 지원</b> · 표기 단가 VAT 별도</div>
-
-
-
-
-<nav class="chapbar" id="chapbar" aria-label="챕터 이동">
-  <div class="chapbar-in">
-    <a href="#pp8" class="on"><b>★</b>인스타 파워페이지</a>
-    <a href="#refglance"><b>R</b>레퍼런스</a>
-    <a href="#cat-pkg"><b>02</b>패키지</a>
-    <a href="#cat-add"><b>03</b>추가 상품</a>
-    <a href="#cat-make"><b>04</b>콘텐츠 제작·배포</a>
-    <a href="#cat-naver"><b>05</b>네이버 마케팅</a>
-    <a href="#goals"><b>06</b>목적별 추천</a>
-    <a href="#process"><b>07</b>진행 절차</a>
-    <a href="#policy"><b>08</b>운영 원칙</a>
-  </div>
+<nav class="sprail" id="sprail" aria-label="SNS 상품 바로가기">
+  <a href="#pp8">대표 파워페이지 8</a>
+  <a href="#threads">스레드 1·2·3단계</a>
+  <a href="#cat-pkg">패키지</a>
+  <a href="#cat-add">추가 상품</a>
+  <a href="#cat-make">콘텐츠 제작·배포</a>
+  <a href="#cat-naver">네이버 마케팅</a>
+  <a href="#guide">진행 안내</a>
 </nav>
 
 <main id="main">
@@ -936,91 +973,30 @@ html body .pp8-card .pp8-h .pp8-pt{margin:0!important;align-self:flex-start!impo
       <div class="hero-grid">
         <div class="hero-copy">
           <h1>신제품은 팔로워 있는 페이지에<br><span class="hl">먼저 올려야 보입니다</span></h1>
-          <p class="hero-lede">
-            단가는 페이지마다 다릅니다.<br>
-            업종을 보내 주십시오. 올릴 페이지부터 골라 회신합니다.
-          </p>
+          <p class="hero-lede">단가는 페이지마다 다릅니다.<br>업종만 보내 주시면 맞는 페이지부터 추려 드립니다.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a>
             <a class="btn btn-ghost" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
           </div>
-          <div class="hero-tables">
-            <span class="lbl">바로가기</span>
-            <a href="#cat-pkg">패키지 <i>↗</i></a>
-            <a href="#pp8">대표 파워페이지 8 <i>↗</i></a>
-            <a href="./instagram.html?client=1">채널 리스트 <i>↗</i></a>
-            <a href="#cat-make">콘텐츠 제작 <i>↗</i></a>
-            <a href="./references.html?tab=insta&client=1">발행 레퍼런스 <i>↗</i></a>
-          </div>
         </div>
         <aside class="hero-facts" aria-label="그느드컴퍼니 주요 지표">
-          <div class="fact"><b>8</b><span>직접 운영 파워페이지</span></div>
-          <div class="fact"><b>221만</b><span>대표 파워페이지 합산 팔로워</span></div>
-          <div class="fact"><b>106</b><span>전체 보유 인스타 채널</span></div>
-          <div class="fact"><b>1<em>종</em></b><span>단독 진행 시 스토리 또는 하이라이트 지원</span></div>
+          <div class="fact"><b>221만</b><span>대표 8곳 합산</span></div>
+          <div class="fact"><b>106곳</b><span>전체 채널</span></div>
+          <div class="fact"><b>1종</b><span>스토리·하이라이트 <i>무료 지원</i></span></div>
+          <div class="fact"><b>원스톱</b><span>자사 스튜디오</span></div>
         </aside>
       </div>
-      <div class="hero-foot">
-        <span>파워페이지 <b>건당 15~70만원</b> (전체 106곳 기준)</span>
-        <span>인스타 조건 <b>스토리 또는 하이라이트 1종</b></span>
-        <span>당산역 3분 <b>방문 미팅 가능</b></span>
-      </div>
-    </div>
-  </section>
-
-  <section class="hlc" aria-label="이 페이지 핵심 강점 2가지">
-    <div class="hlc-in">
-      <a class="hlc-c" href="#pp8">
-        <span class="hlc-k">인스타 조건</span>
-        <b class="hlc-t">단독 진행 시 <br>스토리 또는 하이라이트 중 1종 지원</b>
-        <span class="hlc-d">직접 운영하는 대표 파워페이지 기준입니다. 패키지·운영 대행은 구성에 따라 다릅니다.</span>
-        <i>대표 파워페이지 보기 →</i>
-      </a>
-      <a class="hlc-c" href="./instagram.html?client=1">
-        <span class="hlc-k">채널 리스트 · 106곳</span>
-        <b class="hlc-t">팔로워와 건당 단가를 <br>표 하나로 비교합니다</b>
-        <span class="hlc-d">카테고리별로 보고, 마음에 드는 채널은 견적함에 담습니다.</span>
-        <i>인스타 채널 리스트 →</i>
-      </a>
     </div>
   </section>
 
   <div class="shell">
-    <!-- ── TOC ───────────────────────────────────── -->
-    <aside class="toc" aria-label="목차">
-      <p class="toc-t">CONTENTS</p>
-      <nav>
-        <a class="toc-link on" href="#pp8"><b>★</b>대표 8개</a>
-        <a class="toc-link" href="#refglance"><b>R</b>레퍼런스</a>
-        <a class="toc-link" href="#cat-pkg"><b>02</b>패키지</a>
-        <a class="toc-link" href="#cat-add"><b>03</b>추가 상품</a>
-        <a class="toc-link" href="#cat-make"><b>04</b>콘텐츠 제작·배포</a>
-        <a class="toc-link" href="#cat-naver"><b>05</b>네이버 마케팅</a>
-        <a class="toc-link" href="#goals"><b>06</b>목적별 추천</a>
-        <a class="toc-link" href="#process"><b>07</b>진행 절차</a>
-        <a class="toc-link" href="#policy"><b>08</b>운영 원칙</a>
-      </nav>
-      <div class="toc-cta">
-        <p>채널이 너무 많아<br>고르기 어렵다면</p>
-        <a href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">카톡으로 상담</a>
-      </div>
-    </aside>
-
     <div class="content">
       <!-- ── 00 POWER PAGE 8 ─────────────────────── -->
       <section class="sec pp8-sec" id="pp8" aria-labelledby="pp8Title">
         <div class="pp8-head">
           <p class="kicker"><b>Flagship</b> <i></i></p>
           <h2 id="pp8Title">직접 운영하는 <em>대표 파워페이지</em><br>합산 팔로워 221만</h2>
-          <p class="pp8-lede"><b><span class="fx-hl">단독 진행 시 스토리 또는 하이라이트 중 1종 지원</span></b></p>
-          <div class="pp8-kpi">
-            <span>대표 운영 <b>8개</b></span>
-            <span>전체 보유 채널 <b>106곳</b></span>
-            <span>대표 파워페이지 단가 <b>30~60만원</b> (대표 8개 기준)</span>
-          </div>
-          <p class="pp8-igl"><a href="./instagram.html?client=1">전체 인스타 채널 106곳 보기 →</a></p>
         </div>
-        <div class="pp8-hd" aria-hidden="true"><span>No</span><span>채널</span><span>팔로워</span><span>소개</span><span>분류 · 단가</span><span></span></div>
         <div class="pp8-grid">
           <article class="pp8-card">
             <span class="pp8-no">01</span>
@@ -1096,9 +1072,7 @@ html body .pp8-card .pp8-h .pp8-pt{margin:0!important;align-self:flex-start!impo
           </article>
         </div>
         <div class="pp8-foot">
-          <button class="pp8-all" id="pp8All" type="button">채널 리스트 <span aria-hidden="true">→</span></button>
-          <a class="pp8-all" href="./instagram.html?client=1" style="text-decoration:none;display:inline-flex;align-items:center">106곳 단가표로 보기 <span aria-hidden="true">→</span></a>
-          <p class="pp8-note">나머지 페이지는 팔로워와 단가를 비교해 고릅니다.</p>
+          <a class="pp8-all" href="./instagram.html?client=1">채널 리스트 106곳 · 단가표 보기 <span aria-hidden="true">→</span></a>
         </div>
       </section>
 
@@ -1107,34 +1081,38 @@ html body .pp8-card .pp8-h .pp8-pt{margin:0!important;align-self:flex-start!impo
       <section class="sec" id="refglance" aria-labelledby="rgTitle">
         <div class="sec-head">
           <p class="kicker"><b>Reference</b> <i></i></p>
-          <h2 id="rgTitle">SNS·인스타 주요 레퍼런스 모음</h2>
+          <h2 id="rgTitle">대표 파워페이지 레퍼런스</h2>
           
         </div>
         <div class="rg" id="rgBody"></div>
       </section>
 
-      <hr class="area-line" aria-hidden="true">
+      <!-- ── 스레드 1·2·3단계 ───────────────── -->
+      <section class="sec" id="threads">
+        <div class="sec-head">
+          <p class="kicker"><b>Threads</b> <i></i></p>
+          <h2>스레드 1·2·3단계</h2>
+        </div>
+        <div class="th-tiers">
+          <article class="th-tier"><h3>1단계 일반</h3><b>20,000원</b><p>원고를 주시면 20,000원<br>원고 포함 23,000원</p></article>
+          <article class="th-tier"><h3>2단계</h3><b>80,000원</b><p>팔로워 2,000+ 계정</p></article>
+          <article class="th-tier"><h3>3단계 파워 스레드 <i>1:1</i></h3><b>150,000원</b><p>팔로워 1만+ 계정<br>일반 스레드 1건 무료</p></article>
+        </div>
+        <ul class="th-off" aria-label="1단계 다량 할인"><li>30건 -10%</li><li>50건 -15%</li><li>100건+ -20%</li></ul>
+        <p class="tnote">할인은 1단계 기준 · 희망일 3일 전 접수 · VAT 별도. 조회수·좋아요·댓글은 글마다 다릅니다.</p>
+        <div data-power-threads></div>
+        <p class="rg-more"><a href="./references.html?tab=thread&client=1">스레드 발행 사례 보기 →</a></p>
+      </section>
+
       <!-- ── CATALOG ─────────────────────────────── -->
       <div id="catalog"></div>
 
       <div id="catalogBody"></div>
 
-      <!-- ── 01 GOAL ─────────────────────────────── -->
-      <section class="sec" id="goals">
-        <div class="sec-head">
-          <p class="kicker"><b>06</b> Goal <i></i></p>
-          <h2>지금 뭐가 급하십니까?</h2>
-          
-        </div>
-        <div class="goals" role="tablist" aria-label="SNS 광고 목적 선택" id="goalTabs"></div>
-        <div class="goal-panel" id="goalPanel" role="tabpanel" aria-live="polite"></div>
-      </section>
-
-
       <!-- ── 05 PROCESS ──────────────────────────── -->
-      <section class="sec" id="process">
+      <section class="sec" id="guide">
         <div class="sec-head">
-          <p class="kicker"><b>07</b> Process <i></i></p>
+          <p class="kicker"><b>Guide</b> <i></i></p>
           <h2>결제 후 링크 전달까지 카톡 방 하나로 진행합니다</h2>
           <p class="sec-lede">채널 확정, 소재 전달, 컨펌·업로드, 링크 전달 순서입니다. 진행은 카톡 1:1 방에 바로바로 올라옵니다.</p>
         </div>
@@ -1160,15 +1138,8 @@ html body .pp8-card .pp8-h .pp8-pt{margin:0!important;align-self:flex-start!impo
             <p>업로드 링크를 전달하고, 원하면 도달·저장·공유 수치까지 붙입니다.</p>
           </li>
         </ol>
-      </section>
-
-      <!-- ── 06 POLICY ───────────────────────────── -->
-      <section class="sec" id="policy">
-        <div class="sec-head">
-          <p class="kicker"><b>08</b> Standard <i></i></p>
-          <h2>진행 전 꼭 확인해 두실 기준입니다</h2>
-          <p class="sec-lede">수정은 기획안 1회, 제작본 2회까지입니다.</p>
-        </div>
+        <h3 class="gd-h">진행 전 확인</h3>
+        <p class="sec-lede">수정은 기획안 1회, 제작본 2회까지입니다.</p>
         <div class="policy-grid">
           <div class="policy">
             <h3><span>A</span>단가 · 결제</h3>
@@ -1324,10 +1295,10 @@ const CH = [{"key":"travel","label":"여행 · 핫플 · 숙소","short":"여행
 
 const CATS = [
   {key:'pp',    no:'01', title:'인스타그램 파워페이지 채널 리스트', en:'POWER PAGE', hide:true, desc:''},
-  {key:'pkg',   no:'02', title:'패키지', en:'PACKAGE', desc:'여러 페이지를 묶거나 선결제로 단가를 낮춥니다.<br>카테고리 패키지와 정액권·월간 패키지를 한곳에 모았습니다.'},
-  {key:'add',   no:'03', title:'추가 상품', en:'ADD-ON', desc:'파워페이지 업로드에 붙이는 옵션과 계정 운영·상위노출·체험단입니다.<br>단독으로도 진행합니다.'},
-  {key:'make',  no:'04', title:'콘텐츠 제작 · 배포', en:'CONTENT PRODUCTION', desc:'카드뉴스와 릴스를 기획부터 촬영·편집까지 만듭니다.<br>유튜브 쇼츠는 30채널 동시 배포로 올립니다.'},
-  {key:'naver', no:'05', title:'네이버 마케팅', en:'NAVER', desc:'인스타에 올린 콘텐츠를 카페에 이어 올려 네이버 검색에 남깁니다.<br>카페·핫딜·블로그·언론은 전체 상품에서 봅니다.'}
+  {key:'pkg',   no:'02', title:'패키지', en:'PACKAGE', desc:'여러 페이지에 같이 올리거나 미리 끊어 두면 단가가 훨씬 내려갑니다.'},
+  {key:'add',   no:'03', title:'추가 상품', en:'ADD-ON', desc:'파워페이지에 붙이는 옵션은 물론이고, 계정 운영·상위노출·체험단만 따로 맡기셔도 됩니다.'},
+  {key:'make',  no:'04', title:'콘텐츠 제작 · 배포', en:'CONTENT PRODUCTION', desc:'올릴 사진이랑 영상이 아예 없으셔도 됩니다. 저희 스튜디오에서 찍고, 쇼츠 30채널 배포까지 다 묶어 드립니다.'},
+  {key:'naver', no:'05', title:'네이버 마케팅', en:'NAVER', desc:'인스타 보고 네이버에 검색해 봤을 때 아무것도 안 나오면 거기서 끝입니다. 카페 확산까지 같이 갑니다.'}
 ];
 
 const PRODUCTS = [
@@ -1821,87 +1792,6 @@ const EXTRA = {
 };
 
 
-const GOALS = [
-  {
-    id:'launch', no:'01', t:'신제품 · 신메뉴', s:'짧은 기간에 최대 도달',
-    badge:'NEW LAUNCH', ig:['뷰티·패션 채널 보기','cat=2'],
-    title:'신제품은 비교하고 저장해 둘 카드뉴스가 반응이 오래 갑니다.',
-    tag:'출시 2주 안에 알리려면 페이지를 나누는 편이 낫습니다. 같은 제작본을 성격이 다른 3~4곳에 올리면 됩니다.',
-    purpose:'“신제품 나왔는데 아는 사람이 없어요”',
-    items:[
-      ['페이지','도달(일상의모든것) + 비교(남녀생활백서) + 타겟(뷰티=꽃분이 / 푸드=오늘밥뭐먹을래)'],
-      ['콘텐츠','카드뉴스 제작 2 또는 3 (기획·제작 포함)'],
-      ['서비스','업로드 채널 전부 스토리 1회 + 크로스 할인 15~20%'],
-      ['기간','업로드 일정은 상담 시 확정']
-    ],
-    price:'3페이지 기준 100만~200만원',
-    notice:'카드뉴스는 한 번만 만들고, 페이지가 늘어도 썸네일만 바꿉니다. 제작비는 거의 그대로입니다.',
-    recs:[
-      ['pack-cross','카테고리 패키지','50만원~','4개 카테고리 중 브랜드에 맞는 페이지 묶음'],
-      ['content','콘텐츠 기획·촬영·제작','카드뉴스·릴스','스탠다드/디럭스/프리미엄'],
-      ['addon','스토리·DM 옵션','3천원~','랜딩 유도와 참여 회수']
-    ]
-  },
-  {
-    id:'aware', no:'02', t:'브랜드 인지도', s:'많이 보이는 게 목적',
-    badge:'AWARENESS', ig:['대표 파워페이지 보기','tier=power'],
-    title:'대표 인스타 파워페이지, 합산 팔로워 221만입니다.',
-    tag:'페이지마다 반응이 좋은 콘텐츠가 다릅니다. 4개 이상 묶으면 20% 할인과 스토리 4회가 붙습니다.',
-    purpose:'“우리 브랜드를 아는 사람이 너무 적어요”',
-    items:[
-      ['페이지','일상의모든것 · 남녀생활백서 · 여행여기서행복할것 · 이슈포인트'],
-      ['콘텐츠','단순 업로드 또는 카드뉴스 제작 1'],
-      ['서비스','4개 이상 크로스 20% + 스토리 4회'],
-      ['확장','유튜브 쇼츠 30채널 배포로 영상 도달까지']
-    ],
-    price:'대표 파워페이지 전체 기준 200만~300만원',
-    notice:'도달이 큰 페이지와 저장률이 높은 페이지를 섞어 쓰는 편이 낫습니다.',
-    recs:[
-      ['powerpage','인스타 파워페이지','20만원~','106곳 채널 중 골라서'],
-      ['prepaid','선결제 정액권','180만원~','매달 반복 노출이면 이쪽이 단가가 낮습니다'],
-      ['shorts','유튜브 쇼츠 배포','3만원~/건','30채널 동시 배포']
-    ]
-  },
-  {
-    id:'convert', no:'03', t:'구매 전환 · 검색', s:'보고 나서 검색할 때',
-    badge:'CONVERSION', ig:['푸드·맛집 채널 보기','cat=3'],
-    title:'인스타에서 본 브랜드를 네이버에 검색했을 때, 비어 있으면 안 됩니다.',
-    tag:'관심이 생긴 고객은 결제 전에 검색합니다.',
-    purpose:'“인스타 보고 검색했는데 후기가 하나도 없대요”',
-    items:[
-      ['1단계','인스타 파워페이지 업로드 (발견)'],
-      ['2단계','SNS 확산형 카페바이럴 10건 (검색 검증)'],
-      ['3단계','인스타 체험단·기자단 (실사용 후기)'],
-    ],
-    price:'45만원 + 체험단 3.5만원/인',
-    notice:'카페는 본문 링크를 넣기 어렵습니다. 최종 구매 링크는 블로그·자사몰로 연결하는 구성이 안전합니다.',
-    recs:[
-      ['spread','SNS 확산형 카페바이럴','45만원~','인스타 콘텐츠를 카페 10건에'],
-      ['review','인스타 체험단·기자단','3.5만원~/인','실사용 후기 콘텐츠']
-    ]
-  },
-  {
-    id:'grow', no:'04', t:'내 계정 키우기', s:'팔로워를 내 계정에 직접 쌓을 때',
-    badge:'OWNED CHANNEL', ig:['정보·꿀팁·일상 채널 보기','cat=1'],
-    title:'매달 페이지 빌리던 돈을 내 계정에 씁니다.',
-    tag:'운영 대행은 기획부터 성과 리포트까지 매달 맡습니다. 팔로워 작업은 계정 숫자를 먼저 채울 때 씁니다.',
-    purpose:'“페이지 빌리는 돈이 매달 나가요”',
-    items:[
-      ['기본','운영 대행 STANDARD (월 65만원 · 10건 업로드)'],
-      ['확장','DELUXE 95만 / PREMIUM 125만'],
-      ['보조','팔로워 작업 (글로벌 상위 등급 → 한국인)'],
-      ['검색','인스타 상위노출 (키워드별 문의)']
-    ],
-    price:'월 65만원부터',
-    notice:'콘텐츠 운영과 관리 범위 기준으로 계약합니다.',
-    recs:[
-      ['manage','인스타그램 운영 대행','65만원~/월','초기 세팅 + 월 업로드 + 리포트'],
-      ['follower','팔로워 작업','1만원~','글로벌 상위 등급 · 한국인'],
-      ['rank','인스타그램 상위노출','문의','키워드별 단가 확인']
-    ]
-  }
-];
-
 /* ─────────────────────────────── 유틸 ─────────────────────────────── */
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
@@ -1913,53 +1803,6 @@ function mark(text, q) {
   const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
   return esc(text).replace(re, '<mark>$1</mark>');
 }
-
-/* ─────────────────────────────── 목적별 추천 ─────────────────────────────── */
-const goalTabs = $('#goalTabs'), goalPanel = $('#goalPanel');
-goalTabs.innerHTML = GOALS.map((g, i) => `
-  <button class="goal" role="tab" data-g="${g.id}" aria-selected="${i === 0}">
-    <span class="g-no">${g.no}</span>
-    <span class="g-t">${g.t}</span>
-    <span class="g-s">${g.s}</span>
-  </button>`).join('');
-
-function renderGoal(id, animate) {
-  const g = GOALS.find(x => x.id === id) || GOALS[0];
-  $$('.goal').forEach(b => b.setAttribute('aria-selected', String(b.dataset.g === g.id)));
-  goalPanel.classList.toggle('swap', !!animate);
-  goalPanel.innerHTML = `
-    <div class="pkg">
-      <span class="pkg-badge">${g.badge}</span>
-      <h3>${g.title}</h3>
-      <p class="pkg-tag">${g.tag}</p>
-      <p class="pkg-price"><strong>${g.price}</strong></p>
-      <p class="pkg-purpose" style="border-top:0;padding-top:0;margin-top:14px"><span>${g.purpose}</span></p>
-      <ul class="pkg-items" style="margin-top:2px">
-        ${g.items.map(([k, v]) => `<li><strong>${k}</strong><span>${v}</span></li>`).join('')}
-      </ul>
-      <p class="pkg-note">${g.notice}</p>
-    </div>
-    <div class="recs">
-      <h4>이 구성에 들어가는 상품</h4>
-      <ul class="rec-list">
-        ${g.recs.map(([pid, name, price, why]) => `
-          <li>
-            <a class="rec-item" href="#${pid === 'refglance' ? 'refglance' : 'prod-' + pid}">
-              <span class="rec-name">${name}</span>
-              <span class="rec-price">${price}</span>
-              <span class="rec-why">${why}</span>
-            </a>
-          </li>`).join('')}
-      </ul>
-      <a class="rec-cta rec-ig" href="./instagram.html?client=1&${g.ig[1]}">${g.ig[0]} ↗</a>
-      <a class="rec-cta" href="${KAKAO}" target="_blank" rel="noopener">이 구성으로 상담하기 →</a>
-    </div>`;
-}
-goalTabs.addEventListener('click', e => {
-  const b = e.target.closest('.goal');
-  if (b) renderGoal(b.dataset.g, true);
-});
-renderGoal('launch', false);
 
 /* ─────────────────────────────── 카탈로그 ─────────────────────────────── */
 const catalogBody = $('#catalogBody');
@@ -2091,6 +1934,42 @@ function prodHTML(p) {
   </article>`;
 }
 
+/* 패키지·추가 상품·제작·네이버: 단가와 조건을 카드 밖에 그대로 펼친다 */
+function openHTML(p) {
+  const list = (a, f) => (a || []).map(f).join('');
+  const refs = list(p.refs, r => {
+    const ext = /^https?:/.test(r[1]) || /\.png$/.test(r[1]);
+    return `<li><a href="${esc(r[1])}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="rk">${esc(r[2] === '노션' ? '레퍼런스' : r[2])}</span><span class="rn">${esc(r[0])}</span><span class="rx">↗</span></a></li>`;
+  });
+  return `
+  <article class="prod pl" id="prod-${p.id}" data-id="${p.id}">
+    <header>
+      <div class="prod-top"><h3 class="prod-name">${p.name}</h3><span class="prod-price">${p.price}</span></div>
+      <p class="prod-tag">${p.tagline}</p>
+      <p class="prod-lead">${p.lead}</p>
+      <div class="card-meta">${p.meta.map(m => `<span>${m}</span>`).join('')}</div>
+    </header>
+    <p class="sheet-lead">${esc(p.summary)}</p>
+    ${list(p.tables, tableHTML)}
+    <div class="dnote">${esc(p.priceNote)}</div>
+    ${EXTRA[p.id] ? EXTRA[p.id]() : ''}
+    ${(p.specs || []).length ? `<div class="sheet-block"><h4>진행 조건</h4><dl class="specs">${list(p.specs, x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`)}</dl></div>` : ''}
+    ${(p.steps || []).length ? `<div class="sheet-block"><h4>진행 순서</h4><p class="pl-steps">${p.steps.map((x, i) => `<span><b>${i + 1}</b> ${esc(x[0])}</span>`).join('')}</p></div>` : ''}
+    ${list(p.flow, f => `<div class="sheet-block"><h4>${esc(f.h)}</h4><p class="sheet-lead" style="margin-top:0">${esc(f.p)}</p></div>`)}
+    ${p.guide ? `<div class="dnote">${esc(p.guide)}</div>` : ''}
+    ${refs ? `<div class="sheet-block"><h4>레퍼런스</h4><ul class="dreflist">${refs}</ul></div>` : ''}
+    ${(p.warnings || []).length ? `<div class="sheet-block"><h4>알아두실 점</h4><ul class="notes warn">${list(p.warnings, w => `<li>${esc(w)}</li>`)}</ul></div>` : ''}
+  </article>`;
+}
+/* 목적별 1줄 매칭(패키지 상단) */
+const GOAL_LINES = [
+  ['신제품 · 신메뉴', '카테고리 패키지', '3페이지 100만~200만원', 'pack-cross'],
+  ['브랜드 인지도', '선결제 정액권 · 4개 이상 크로스 20%', '대표 파워페이지 전체 200만~300만원', 'prepaid'],
+  ['구매 전환 · 검색', 'SNS 확산형 카페바이럴', '45만원 + 체험단 3.5만원/인', 'spread'],
+  ['내 계정 키우기', '인스타그램 운영 대행', '월 65만원부터', 'manage']
+];
+const goalLines = () => `<ul class="goal-lines">${GOAL_LINES.map(g => `<li><a href="#prod-${g[3]}"><b>${g[0]}</b><span>${g[1]}</span><em>${g[2]}</em></a></li>`).join('')}</ul>`;
+
 catalogBody.innerHTML = CATS.filter(c => !c.hide).map(c => {
   const items = PRODUCTS.filter(p => p.cat === c.key);
   return `
@@ -2104,20 +1983,8 @@ catalogBody.innerHTML = CATS.filter(c => !c.hide).map(c => {
         <h2>${c.title}</h2>
         <p class="cat-desc">${c.desc}</p>
       </div>
-      <div class="cards">
-        ${items.map(p => `
-          <article class="card" data-id="${p.id}" tabindex="0" role="button" aria-label="${p.name} 상세 보기">
-            <div class="card-top">
-              <h3 class="card-name">${p.name}</h3>
-              <span class="card-price">${p.price}</span>
-            </div>
-            <p class="card-tag">${p.tagline}</p>
-            <p class="card-lead">${p.lead}</p>
-            <div class="card-meta">${p.meta.map(m => `<span>${m}</span>`).join('')}</div>
-            ${cardRefs(p)}
-            <div class="card-more">자세히 보기 <i>→</i></div>
-          </article>`).join('')}
-      </div>
+      ${c.key === 'pkg' ? goalLines() : ''}
+      <div class="plist">${items.map(openHTML).join('')}</div>
     </section>`;
 }).join('') + `
     <section class="xs-wrap" id="xsell">
@@ -2174,7 +2041,7 @@ function closeModal() {
 }
 function hashProduct() {
   const m = location.hash.match(/^#(?:prod-)?([A-Za-z0-9_-]+)$/);
-  return m && P[m[1]] ? m[1] : null;
+  return m && P[m[1]] && P[m[1]].cat === 'pp' ? m[1] : null;
 }
 function syncHash() {
   const id = hashProduct();
@@ -2185,23 +2052,6 @@ window.addEventListener('hashchange', syncHash);
 window.addEventListener('popstate', syncHash);
 setTimeout(syncHash, 60);
 
-catalogBody.addEventListener('click', e => {
-  if (e.target.closest('a')) return;
-  const card = e.target.closest('.card');
-  if (card) openModal(card.dataset.id);
-});
-catalogBody.addEventListener('keydown', e => {
-  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')) {
-    e.preventDefault();
-    openModal(e.target.dataset.id);
-  }
-});
-goalPanel.addEventListener('click', e => {
-  const a = e.target.closest('a.rec-item');
-  if (!a) return;
-  e.preventDefault();
-  openModal(a.getAttribute('href').replace('#prod-', ''));
-});
 document.addEventListener('click', e => {
   if (e.target.closest('[data-close]')) closeModal();
 });
@@ -2279,28 +2129,40 @@ const pp8All = $('#pp8All');
 if (pp8All) pp8All.addEventListener('click', () => openExplorer(null, ''));
 
 /* ─────────────────────────────── 스크롤 상태 ─────────────────────────────── */
-const links = $$('.toc-link'), chapLinks = $$('.chapbar a');
-const targets = [...$$('.sec[id], .cat-sec[id]')];
-function setActive(id) {
-  [...links, ...chapLinks].forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
-  const on = chapLinks.find(a => a.getAttribute('href') === '#' + id), box = on && on.parentElement;
-  if (box && box.scrollWidth > box.clientWidth) {
-    const left = on.offsetLeft - (box.clientWidth - on.offsetWidth) / 2;
-    if (Math.abs(box.scrollLeft - left) > 40) box.scrollTo({left: Math.max(0, left), behavior: 'smooth'});
-  }
-}
 function onScroll() {
-  const st = window.scrollY + 200;
-  let cur2 = targets[0] ? targets[0].id : '';
-  targets.forEach(t => { if (t.offsetTop <= st) cur2 = t.id; });
-  setActive(cur2);
-  const h = document.documentElement;
-  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
-  const bar = document.getElementById('progress');
-  if (bar) bar.style.width = Math.min(100, pct) + '%';
+  const h = document.documentElement, bar = document.getElementById('progress');
+  if (bar) bar.style.width = Math.min(100, (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100) + '%';
 }
 window.addEventListener('scroll', onScroll, {passive: true});
 onScroll();
+
+/* 대표 8곳 카드: 스토리·하이라이트 배지 · 스레드 링크(6곳) · 실측 성과 1줄(data/insta_posts.json) */
+(function () {
+  const th = {};
+  ((window.PowerThreads && window.PowerThreads.list) || []).forEach(a => { th[a[2]] = a[1]; });
+  const cards = $$('.pp8-card').map(card => {
+    const h = card.querySelector('.pp8-h a').textContent.replace(/[@↗\s]/g, '');
+    const tags = document.createElement('p'); tags.className = 'pp8-tags';
+    tags.innerHTML = '<span class="pp8-story">스토리/하이라이트 1종</span>'
+      + (th[h] ? `<a class="pp8-th" href="https://www.threads.com/@${esc(h)}" target="_blank" rel="noopener">스레드 ${esc(th[h])} ↗</a>` : '');
+    card.querySelector('.pp8-row').insertAdjacentElement('afterend', tags);
+    const perf = document.createElement('p'); perf.className = 'pp8-perf'; perf.hidden = true;
+    tags.insertAdjacentElement('afterend', perf);
+    return {h, perf};
+  });
+  const man = n => n >= 10000 ? (Math.round(n / 1000) / 10) + '만' : n.toLocaleString('ko-KR');
+  fetch('./data/insta_posts.json').then(r => r.json()).then(d => {
+    cards.forEach(c => {
+      const a = (d.accounts || []).find(x => x.h === c.h);
+      if (!a) return;
+      const best = k => a.posts.filter(p => p[k]).sort((x, y) => y[k] - x[k])[0];
+      const v = best('views'), l = best('likes'), p = v || l;
+      if (!p) return;
+      c.perf.innerHTML = `<a href="https://www.instagram.com/${esc(p.u)}" target="_blank" rel="noopener">${v ? '릴스 조회 ' + man(v.views) : ''}${v && l ? ' · ' : ''}${l ? '게시물 좋아요 ' + man(l.likes) : ''} ↗</a>`;
+      c.perf.hidden = false;
+    });
+  }).catch(() => {});
+})();
 </script>
 <script>
 /* 고객용 링크(?client=1) 전파 — 상단 내비·바로가기·하단 메뉴 전체 */
@@ -2329,7 +2191,8 @@ onScroll();
   }, true);
 })();
 </script>
-<script src="./assets/cta.js?v=19" defer></script>
+<script src="./assets/rail.js?v=1"></script>
+<script src="./assets/cta.js?v=22" defer></script>
 <script src="./assets/precision.js?v=17" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 <style>
@@ -2354,6 +2217,5 @@ html body .card-refs .cr-k{margin:0 0 -2px;align-self:auto}
 html body .card-refs .rchip{box-sizing:border-box;width:100%;height:30px;padding:0 10px;border-radius:4px;background:var(--paper-2);gap:6px;overflow:hidden}
 html body .card-refs .rchip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
 </style>
-<script src="./assets/kakao-ctx.js?v=1" defer></script>
 </body>
 </html>

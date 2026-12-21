@@ -4,6 +4,12 @@
   var s = document.createElement('script'); s.src = './assets/member.js?v=1'; document.head.appendChild(s);
 })();
 
+/* 카톡 상담 클릭 시 보던 상품·담은 채널 문구 복사(전 페이지) */
+(function () {
+  if (window.SPKakaoCtx || document.querySelector('script[src*="assets/kakao-ctx.js"]')) return;
+  var s = document.createElement('script'); s.src = './assets/kakao-ctx.js?v=2'; document.head.appendChild(s);
+})();
+
 /* 무료 샘플 신청 모달(Tally 임베드). ?apply=1 또는 #sample-form 으로 바로 열린다. */
 (function () {
   if (window.SPApply || document.querySelector('script[src*="assets/apply.js"]')) return;

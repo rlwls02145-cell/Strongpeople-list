@@ -821,42 +821,19 @@
   .cur-f img{display:block;width:100%;height:170px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line)}
   .cur-f span{display:block;margin-top:4px;font-size:11.5px;line-height:1.5;color:var(--ink-3)}
 </style>
-<style id="secTabs">
-html.tabbed .content>.sec{display:none}
-html.tabbed .content>.sec.tab-on{display:block;padding-top:clamp(20px,3vw,34px)}
-@media print{html.tabbed .content>.sec{display:block}.chapbar{display:none!important}}
-/* 목차는 상단 챕터 바 1회만 — 측면에는 문의 박스만 둔다 */
-/* 1+1 상품 5버튼 + 상품 단독 탭 */
-html.tabbed #main-products :is(.mc,.subcard,.mc-out):not(.mc-on){display:none}
-html.tabbed #main-products .mcards{grid-template-columns:1fr}
-html.tabbed #main-products .mc.mc-on{display:flex;flex-direction:column;padding:22px 24px 16px;background:var(--card)}
-
-html.tabbed #main-products .mc.mc-on .mc-hook{margin-top:12px;min-height:0;max-width:none}
-html.tabbed #main-products .mc.mc-on .mc-links{margin-top:12px;padding-top:0}
-@media (max-width:767px){html.tabbed #main-products .mc.mc-on{padding:17px 16px 14px}}
-@media print{html.tabbed #main-products :is(.mc,.subcard,.mc-out){display:block!important}}
-
-html.tabbed #main-products>.sec-head{display:none}
-html body .shell{display:block!important}
-html.tabbed #main-products{display:block!important}
-html body .content{width:100%;max-width:1040px;margin:0 auto}
-html.tabbed .content>.sec#main-products.tab-on{padding-top:14px}
-
+<style id="r11tab">
 .toast{left:auto!important;right:16px;bottom:auto!important;top:100px;transform:translateY(-8px)!important}
 .toast.on{transform:translateY(0)!important}
 .pb-chip{cursor:default}
 .pb-chip select{font:inherit;font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:1px 2px}
 .pb-chip button{font-size:9.5px;color:var(--ink-3);padding:0 0 0 2px}
 .pb-sum{display:block;margin:2px 0}
+html body .shell{display:block!important}
+html body .content{width:100%;max-width:1040px;margin:0 auto}
 @media (max-width:767px){
-  .toast{right:10px;top:96px}
-  /* 모바일: 히어로 압축 + 상품을 위로, 강점 소개는 상품 뒤로 */
-  main#main{display:flex;flex-direction:column}
-  main#main>.hero{order:0}
-  main#main>.shell{order:1}
-  main#main>:not(.hero):not(.shell){order:2}
-  html body .hero{padding-top:12px!important;padding-bottom:6px!important}
-  html body .hero .eyebrow,html body .hero .hero-lede,html body .hero .hero-tables,html body .hero .hero-foot{display:none!important}
+  .toast{right:10px;top:110px}
+  html body .hero{padding-top:12px!important;padding-bottom:10px!important}
+  html body .hero .eyebrow,html body .hero .hero-lede,html body .hero .hero-foot{display:none!important}
   html body .hero h1{font-size:19px;margin:0}
   html body .hero .hero-actions{margin-top:8px}
   html body .hero .hero-actions .btn{padding:8px 6px;font-size:12px}
@@ -864,7 +841,8 @@ html.tabbed .content>.sec#main-products.tab-on{padding-top:14px}
 }
 </style>
 <link rel="stylesheet" href="./assets/unify.css?v=8">
-<link rel="stylesheet" href="./assets/nav.css?v=2">
+<link rel="stylesheet" href="./assets/nav.css?v=5">
+<link rel="stylesheet" href="./assets/rail.css?v=1">
 <script src="./assets/unify.js?v=3" defer></script>
 <script src="./assets/power-threads.js?v=1"></script>
 <style>
@@ -885,20 +863,20 @@ html body .mc-act .pick[aria-pressed="true"]{background:var(--accent);border-col
 </style>
 <style>
 /* 5차: 카드 여백·가격 강조·자세히 강조·카드 밖 링크·하단 공통 영역 축소 */
-html.tabbed #main-products .mc.mc-on{padding:clamp(24px,3vw,36px)!important;gap:0}
-html.tabbed #main-products .mc.mc-on .mc-head{margin-bottom:6px}
-html.tabbed #main-products .mc.mc-on .mc-tt p{font-size:15px;font-weight:800;color:var(--accent-ink,#155059);letter-spacing:-.02em}
+html body #mainCards .mc{padding:clamp(24px,3vw,36px)!important;gap:0}
+html body #mainCards .mc .mc-head{margin-bottom:6px}
+html body #mainCards .mc .mc-tt p{font-size:15px;font-weight:800;color:var(--accent-ink,#155059);letter-spacing:-.02em}
 
-html.tabbed #main-products .mc.mc-on .mc-hook{margin-top:20px;font-size:16px;line-height:1.8}
+html body #mainCards .mc .mc-hook{margin-top:20px;font-size:16px;line-height:1.8}
 
-html.tabbed #main-products .mc.mc-on .mc-start{padding:20px 22px 18px}
-html.tabbed #main-products .mc.mc-on .mc-start b{font-size:clamp(34px,4.6vw,46px);font-weight:900;font-family:var(--sans,inherit)}
-
-
-html.tabbed #main-products .mc.mc-on .mc-pb{min-height:30px;padding:0 13px;font-size:14px}
+html body #mainCards .mc .mc-start{padding:20px 22px 18px}
+html body #mainCards .mc .mc-start b{font-size:clamp(34px,4.6vw,46px);font-weight:900;font-family:var(--sans,inherit)}
 
 
-html.tabbed #main-products .mc.mc-on .mc-act{margin-top:24px;padding-top:20px}
+html body #mainCards .mc .mc-pb{min-height:30px;padding:0 13px;font-size:14px}
+
+
+html body #mainCards .mc .mc-act{margin-top:24px;padding-top:20px}
 html body .mc-act .mc-open{height:52px;min-width:180px;font-size:16px;font-weight:900;border-radius:12px;background:var(--accent);border-color:var(--accent);color:#fff}
 html body .mc-act .mc-open:hover{filter:brightness(.92);background:var(--accent)}
 html body .mc-act .pick{height:52px;border-radius:12px;font-size:14px}
@@ -910,7 +888,7 @@ html body .mc-act .pick{height:52px;border-radius:12px;font-size:14px}
 .mc-ol.ch:hover{background:var(--accent);color:#fff}
 .mc-out .pwt{margin:14px 0 0}
 .mc-out .pwt-calc{border-color:var(--accent);background:var(--accent-soft,#E7F0F1)}
-@media (max-width:767px){html.tabbed #main-products .mc.mc-on{padding:20px 16px!important}.mc-ol{flex:1 1 100%;justify-content:center}html body .mc-act .mc-open{flex:1}}
+@media (max-width:767px){html body #mainCards .mc{padding:20px 16px!important}.mc-ol{flex:1 1 100%;justify-content:center}html body .mc-act .mc-open{flex:1}}
 /* 하단 공통 문구: 맨 밑에 작게 */
 html body .content>.foot{margin-top:clamp(28px,4vw,48px);padding-top:14px}
 html body .foot .foot-grid{display:flex;flex-wrap:wrap;gap:6px 28px;font-size:11.5px;line-height:1.6;color:var(--ink-3)}
@@ -921,30 +899,7 @@ html body .foot .foot-grid p,html body .foot .foot-grid li,html body .foot .foot
 html body .foot .foot-legal{margin-top:10px;font-size:10.5px;line-height:1.6;opacity:.8}
 </style>
 <style id="r9">
-/* 10차: 상단 2줄 통합 바(글로벌 메뉴 + 점프 바) */
-.stickall{display:block;position:sticky;top:0;z-index:90;background:#fff;border-bottom:1px solid #DDE2E9}
-html body .stickall .topbar{position:static!important;background:#fff!important}
-html body .stickall .topbar-in{padding:6px 8px 3px!important}
-html body .chapbar{display:block!important;position:static!important;background:#fff;border:0}
-.chtab-in{display:flex;align-items:center;justify-content:safe center;gap:2px;max-width:1040px;margin:0 auto;padding:2px 8px 5px;overflow-x:auto;scrollbar-width:none}
-.chtab-in::-webkit-scrollbar{display:none}
-html body .chapbar .chtab-in a{flex:none;display:inline-flex;align-items:center;gap:3px;min-height:30px;padding:0 10px;border:0;border-radius:6px;background:transparent;color:#12233D;font-size:13px;font-weight:700;white-space:nowrap}
-html body .chapbar .chtab-in a::after{display:none}
-.chtab-in a b{font-weight:900;color:#0E8F78}
-html body .chapbar .chtab-in a.on{background:#12233D;color:#fff}
-.chtab-in a.on b{color:#39D2B4}
-.ch-sep{flex:none;width:1px;height:16px;margin:0 8px;background:#C9D0DA}
-@media (max-width:767px){html body .chapbar .chtab-in a{padding:0 8px;font-size:12px}.ch-sep{margin:0 4px}}
-html body .sec{scroll-margin-top:96px}
-
-
-
-
-
-
-
 .mc-out .mc-ols{margin-bottom:8px}
-
 html body #pkCards{display:grid!important;grid-template-columns:1fr!important;gap:20px}
 html body #pkCards .pk{display:block;padding:24px}
 .pk-cnt{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:16px 0;font-size:16px}
@@ -958,36 +913,55 @@ html body #pkCards .pk{display:block;padding:24px}
 @media (max-width:767px){.pk-cols{grid-template-columns:1fr}html body #pkCards .pk{padding:18px 16px}.pk-cnt{gap:8px}.pk-cnt span{padding:8px 10px}.pk-cnt b{font-size:18px}}
 </style>
 <style id="r10">
-/* 10차: 주력 상품 4단 틀 */
-html body #mainCards .mc.mc-on{display:block!important}
-.mc-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;padding:11px 14px;border-radius:10px;background:#E9FAF6;color:#08262B}
-.mc-line p{flex:1 1 0;min-width:0;font-size:14px;font-weight:800;line-height:1.55}
-.mc .mc-hook{margin:18px 0 0}
-.mc .mc-start{margin-top:16px;padding:16px 18px;border-radius:12px;background:var(--paper-2)}
-.mc-h4{margin:22px 0 8px;font-size:12px;font-weight:800;color:#12233D}
-.mc-grid{width:100%;border-collapse:collapse;font-size:14px}
-html body .mc .mc-grid :is(th,td){padding:9px 6px!important;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-.mc-grid th{font-weight:700;white-space:nowrap}
-.mc-grid td:nth-child(2){font-weight:900;white-space:nowrap;text-align:right!important;padding-right:14px!important}
-.mc-grid td:nth-child(3){font-size:12px;color:var(--ink-3)}
-.mc-off{margin:10px 0 0;padding:0;list-style:none}
-.mc-off li{display:block;font-size:13.5px;font-weight:700;line-height:1.9}
-.mc-types{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
-.mc-type{display:block;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font:inherit;color:var(--ink);cursor:pointer}
+/* 11차: 주력 5종 4단 틀 */
+html body #mainCards{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:28px}
+html body #mainCards .mc{display:block!important;min-width:0;background:var(--card)}
+html body .mc .mc-hook{margin:18px 0 0;min-height:0;max-width:none;font-size:18px;font-weight:700;line-height:1.75;color:var(--ink);word-break:keep-all}
+.mc-head .mc-badge{margin-left:auto}
+.mc-badge{flex:none;display:inline-flex;align-items:center;justify-content:center;padding:3px 10px;border-radius:999px;background:#39D2B4;color:#08262B;font-style:normal;font-size:13px;font-weight:900;letter-spacing:0}
+.mc-tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin-top:22px}
+.mc-tier{display:flex;flex-direction:column;gap:8px;min-width:0;padding:18px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper-2)}
+.mc-tier h4{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin:0;font-size:14.5px;font-weight:800;color:#12233D}
+.mc-tier .pr{font-size:28px;font-weight:900;letter-spacing:-.04em;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums;word-break:keep-all}
+.mc-tier p{margin:0;font-size:13px;font-weight:600;line-height:1.6;color:var(--ink-2)}
+.mc-off{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.mc-off li{padding:8px 14px;border-radius:999px;background:#E9FAF6;border:1px solid #39D2B4;color:#08262B;font-size:13.5px;font-weight:800}
+.mc-note{margin:12px 0 0;font-size:12.5px;color:var(--ink-3)}
+.mc hr.mc-hr{margin:28px 0 0;border:0;border-top:1px solid var(--line)}
+.mc-h4{margin:26px 0 12px;font-size:14px;font-weight:900;color:#12233D}
+.mc-types{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.mc-type{display:block;text-align:left;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font:inherit;color:var(--ink);cursor:pointer}
 .mc-type:hover{border-color:#39D2B4}
-.mc-type b{display:block;font-size:13.5px}
-.mc-type span{display:block;margin-top:3px;font-size:11.5px;line-height:1.45;color:var(--ink-3)}
+.mc-type b{display:block;font-size:14px}
+.mc-type span{display:block;margin-top:4px;font-size:12.5px;line-height:1.55;color:var(--ink-2)}
 .mc-cases{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .mc-cases[hidden]{display:none}
-.mc-cases .mc-h4{margin-bottom:0}
-.mc-cases a{display:block;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);line-height:1.5}
+.mc-cases .mc-h4{margin-bottom:4px}
+.mc-cases a{display:block;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);line-height:1.5}
 .mc-cases a span{display:block;font-size:13.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mc-cases a i{display:block;margin-top:2px;font-style:normal;font-size:12px;color:var(--ink-3)}
-html body #mainCards .mc .mc-act{margin-top:20px}
+.mc-as{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:26px 0 0;padding:13px 16px;border-radius:10px;background:var(--paper-2);font-size:13.5px;font-weight:700;line-height:1.6}
+.mc-as p{flex:1 1 0;min-width:0;margin:0}
+html body #mainCards .mc .mc-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;padding-top:0}
+html body .mc-act .mc-go{box-sizing:border-box;display:inline-flex;flex:1 1 100%;align-items:center;justify-content:center;min-height:52px;border-radius:12px;background:#12233D;color:#fff;font-size:15px;font-weight:800;text-decoration:none}
+@media (max-width:767px){.mc-tiers{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mc-tier{padding:14px 12px}.mc-tier .pr{font-size:22px}html body .mc .mc-hook{font-size:16px}}
+/* 히어로: 주력 5종 밝은 타일 */
+html body .hero .hero-grid{grid-template-columns:minmax(0,1fr)!important}
+.hero-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:24px}
+html body .hero .hero-strip a{display:flex;flex-direction:column;gap:8px;min-width:0;padding:16px 14px;border:1px solid var(--line,#E0DCD4);border-radius:14px;background:var(--paper,#FBFAF7);color:#12233D;text-decoration:none}
+html body .hero .hero-strip a:hover{border-color:#39D2B4}
+.hero-strip .nm{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:14px;font-weight:800}
+.hero-strip .pr{font-size:26px;font-weight:900;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+.hero-strip .pr em{font-style:normal;font-size:.52em;margin-left:2px}
+.hero-strip .sp{font-size:12.5px;font-weight:600;line-height:1.5;color:#4A5468}
+@media (max-width:900px){.hero-strip{display:flex;overflow-x:auto;gap:8px;margin-top:14px;padding-bottom:4px}html body .hero .hero-strip a{flex:0 0 148px;padding:12px}.hero-strip .pr{font-size:21px}}
+/* 진행 안내 안의 '한 팀 · 월 100곳' */
+.why-in2{margin:0 0 30px}
+.why-in2 h3.why-t{margin:0 0 6px;font-size:clamp(19px,2vw,24px);font-weight:900;line-height:1.4}
 </style>
 <link rel="stylesheet" href="./assets/space.css?v=3">
 </head>
-<body>
+<body class="has-rail">
 <a class="skip" href="#main-products">본문으로 바로가기</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
@@ -995,7 +969,7 @@ html body #mainCards .mc .mc-act{margin-top:20px}
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="./products.html?client=1" aria-label="강한사람들 마케팅 상품 안내">
-      <b>강한사람들<span class="client-badge">고객용</span></b>
+      <b>STRONGPEOPLE<span class="client-badge">고객용</span></b>
       <span>MARKETING CATALOGUE</span>
     </a>
     <nav class="spnav" aria-label="페이지 이동">
@@ -1010,24 +984,20 @@ html body #mainCards .mc .mc-act{margin-top:20px}
   </div>
 </header>
 
+</div>
 
-<div class="stickstack" id="stickStack">
-<nav class="chapbar" id="chapbar" aria-label="상품·챕터 이동">
-  <div class="chtab-in">
-    <a href="#mc-cafe">카페 <b>1+1</b></a>
-    <a href="#mc-hotdeal">핫딜 <b>1+1</b></a>
-    <a href="#mc-blog_general">블로그 <b>1+1</b></a>
-    <a href="#mc-thread">스레드 <b>1+1</b></a>
-    <a href="#mc-press">PR <b>1+1</b></a>
-    <span class="ch-sep" aria-hidden="true"></span>
-    <a href="#mc-insta">인스타</a>
-    <a href="#options">추가 18종</a>
-    <a href="#packages">묶음 패키지</a>
-    <a href="#process">진행 안내</a>
-  </div>
+<nav class="sprail" id="sprail" aria-label="상품 바로가기">
+  <a href="#mc-cafe">카페 바이럴 <b>1+1</b></a>
+  <a href="#mc-hotdeal">핫딜 <b>1+1</b></a>
+  <a href="#mc-blog_general">블로그 <b>1+1</b></a>
+  <a href="#mc-thread">스레드 <b>1+1</b></a>
+  <a href="#mc-press">PR <b>1+1</b></a>
+  <hr>
+  <a href="#mc-insta">인스타 파워페이지</a>
+  <a href="#options">추가 상품 18종</a>
+  <a href="#packages">묶음 패키지</a>
+  <a href="#process">진행 안내</a>
 </nav>
-</div>
-</div>
 
 <main id="main">
   <!-- ── 표지 ───────────────────────────────────── -->
@@ -1041,21 +1011,14 @@ html body #mainCards .mc .mc-act{margin-top:20px}
             <a class="btn btn-primary" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">무료 샘플 받기</a>
             <a class="btn btn-ghost" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
           </div>
-          <div class="hero-tables">
-            <span class="lbl">단가표</span>
-            <a href="./index.html?client=1">핫딜 리스트 <i>↗</i></a>
-            <a href="./instagram.html?client=1">인스타 리스트 <i>↗</i></a>
-            <a href="./press.html?client=1">언론사 리스트 <i>↗</i></a>
-            <a href="./cafe.html?client=1">카페 리스트 <i>↗</i></a>
-            <a href="./guide.html?client=1">작성 가이드 <i>↗</i></a>
-          </div>
         </div>
-        <aside class="hero-facts" aria-label="메인 상품 시작가">
-          <div class="fact"><b>13,000<em>원~</em></b><span>카페 후기 1건</span></div>
-          <div class="fact"><b>39,000<em>원~</em></b><span>핫딜 1건</span></div>
-          <div class="fact"><b>15,000<em>원~</em></b><span>블로그 배포 1건</span></div>
-          <div class="fact"><b>74,000<em>원~</em></b><span>언론 기사 1건</span></div>
-        </aside>
+        <nav class="hero-strip" aria-label="주력 상품 시작가">
+          <a href="#mc-cafe"><span class="nm">카페 <i class="mc-badge">1+1</i></span><span class="pr">13,000<em>원~</em></span><span class="sp">후기 1건 · 최소 10건</span></a>
+          <a href="#mc-hotdeal"><span class="nm">핫딜 <i class="mc-badge">1+1</i></span><span class="pr">39,000<em>원~</em></span><span class="sp">카페 핫딜 1건</span></a>
+          <a href="#mc-blog_general"><span class="nm">블로그 <i class="mc-badge">1:1</i></span><span class="pr">15,000<em>원~</em></span><span class="sp">1건마다 스레드 1건 무료</span></a>
+          <a href="#mc-thread"><span class="nm">스레드 <i class="mc-badge">1:1</i></span><span class="pr">20,000<em>원~</em></span><span class="sp">파워 1건에 일반 1건 무료</span></a>
+          <a href="#mc-press"><span class="nm">언론 PR <i class="mc-badge">1:1</i></span><span class="pr">74,000<em>원~</em></span><span class="sp">기사 1건에 블로그 1건 무료</span></a>
+        </nav>
       </div>
       <div class="hero-foot">
         <span>크몽 평점 <b>4.8</b> (리뷰 1,070건)</span>
@@ -1067,40 +1030,6 @@ html body #mainCards .mc .mc-act{margin-top:20px}
     </div>
   </section>
 
-
-  <section class="why" aria-label="강한사람들이 일하는 방식">
-    <div class="why-in">
-      <div class="why-head">
-        <div>
-          <p class="kicker"><b>WHY US</b> <i></i></p>
-          <h2>한 팀이 맡고, <span class="fx-hl">월 100곳만 받습니다.</span></h2>
-        </div>
-      </div>
-      <div class="why-grid">
-        <article class="why-item">
-          <span class="why-no">01</span>
-          <h3>기획·촬영부터 발행·보고까지<br>한 팀이 맡습니다</h3>
-          <p>기획, 촬영, 발행을 한 곳에서 합니다.<br>업체 사이에 전달할 일이 없습니다.</p>
-          <details class="why-more"><summary>더 읽기</summary><p>기획·촬영이 끝나면 221만 인스타와 3,000개+ 네이버 카페에 올립니다.<br>핫딜·스레드·언론 발행과 결과 보고도 이어서 진행합니다.</p></details>
-          <span class="tagline">카페 · 핫딜 · 스레드 · 언론 PR · 리포트</span>
-        </article>
-        <article class="why-item">
-          <span class="why-no">02</span>
-          <h3>월 100곳까지만<br>맡습니다</h3>
-          <p>기존 업체 진행이 끝나면<br>접수 순서대로 배정합니다.</p>
-          <details class="why-more"><summary>더 읽기</summary><p>담당자 한 명이 맡는 곳을 무리하게 늘리지 않습니다.<br>재계약 업체를 우선 배정합니다.</p></details>
-          <span class="tagline">재계약 우선 · 월 100곳 한정 · 순차 배정</span>
-        </article>
-        <article class="why-item">
-          <span class="why-no">03</span>
-          <h3>서울·수도권은 방문 상담,<br>당산역 사무실 미팅도 됩니다</h3>
-          <p>카톡으로 설명이 길어지면 만나서 얘기합니다.<br>방문 미팅 또는 당산역 사무실 미팅 중 선택합니다.</p>
-          <details class="why-more"><summary>더 읽기</summary><p>카페 바이럴 한 건은 카톡과 레퍼런스로 충분합니다.<br>채널을 여러 개 함께 진행하면 만나서 제품과 일정부터 맞춥니다.</p></details>
-          <span class="tagline">서울·수도권 방문 · 당산역 사무실 미팅</span>
-        </article>
-      </div>
-    </div>
-  </section>
 
   <div class="shell">
     <div class="content">
@@ -1125,7 +1054,7 @@ html body #mainCards .mc .mc-act{margin-top:20px}
           <div id="extraList"></div>
         </div>
         <div class="olist-foot">
-          <p>목록에 없으면 <b>카톡 한 줄</b>로 문의 · 진행 방법과 단가 회신</p>
+          <p>목록에 없으면 <b>카톡 한 줄로 문의</b> · 진행 방법과 단가 회신</p>
           <a href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡으로 문의 →</a>
         </div>
       </section>
@@ -1147,6 +1076,26 @@ html body #mainCards .mc .mc-act{margin-top:20px}
           <p class="kicker"><b>04</b> Process <i></i></p>
           <h2>결제하면 1:1 카톡방이 열립니다.</h2>
           <p class="sec-lede">진행 순서는 모든 상품이 같습니다. 담당자가 마지막 보고서까지 맡습니다.</p>
+        </div>
+        <div class="why-in2">
+          <h3 class="why-t">한 팀이 맡고, <span class="fx-hl">월 100곳만 받습니다.</span></h3>
+          <div class="why-grid">
+            <article class="why-item">
+              <span class="why-no">01</span>
+              <h3>기획·촬영부터 발행·보고까지<br>한 팀이 맡습니다</h3>
+              <p>기획·스튜디오 촬영부터 221만 인스타, 3,000개+ 네이버 카페, 핫딜·스레드·언론 116곳까지 한 팀이 직접 실행합니다.</p>
+            </article>
+            <article class="why-item">
+              <span class="why-no">02</span>
+              <h3>월 100곳까지만<br>맡습니다</h3>
+              <p>재계약 업체가 많아 매달 새로 받을 수 있는 자리가 금방 마감됩니다.</p>
+            </article>
+            <article class="why-item">
+              <span class="why-no">03</span>
+              <h3>서울·수도권은 방문 상담,<br>당산역 사무실 미팅도 됩니다</h3>
+              <p>직접 만나서 제품 실물과 실제 잘된 사례를 같이 보면서, 어떤 채널에 얼마를 넣을지 그 자리에서 바로 그림을 잡아 드립니다.</p>
+            </article>
+          </div>
         </div>
         <ol class="steps">
           <li>
@@ -1498,7 +1447,6 @@ const PRODUCTS = [
     ],
     refs:[
       ['보고서 양식', L.reportForm, '가이드'],
-      ['레퍼런스', L.refCafe, '레퍼런스'],
       ['VIP 카페 리스트', L.vipList, '리스트'],
       ['VVIP 카페 리스트', L.vvipList, '리스트']
     ],
@@ -1664,7 +1612,7 @@ const PRODUCTS = [
     ],
     options:[],
     refs:[],
-    guide:'카페 성격·주제·민감도에 따라 작업 내용을 커스터마이징합니다. 일괄 적용이 어렵습니다.',
+    guide:'카페 성격과 업종에 맞춰 원고 톤과 채널 구성을 따로 짭니다.',
     refund:[],
     warnings:[
       '작업 강도와 예산에 따라 결과 차이가 큽니다. 월 100만원과 1,000만원은 다릅니다.',
@@ -1745,7 +1693,6 @@ const PRODUCTS = [
     ],
     options:[],
     refs:[
-      ['레퍼런스', L.refBlog, '레퍼런스']
     ],
     guide:'',
     refund:[],
@@ -1851,8 +1798,7 @@ const PRODUCTS = [
     ],
     options:[],
     refs:[
-      ['가이드라인 양식', L.guideBlog, '가이드'],
-      ['레퍼런스', L.refBlog, '레퍼런스']
+      ['가이드라인 양식', L.guideBlog, '가이드']
     ],
     guide:'',
     refund:[],
@@ -1890,7 +1836,6 @@ const PRODUCTS = [
       ['댓글 추가','+7,000~10,000원/건','대량 댓글은 계정 위험으로 제한']
     ],
     refs:[
-      ['블로그·지식인 레퍼런스', L.refUp, '레퍼런스'],
     ],
     guide:'',
     refund:[],
@@ -1968,7 +1913,6 @@ const PRODUCTS = [
       ['원고 대행','+10,000원/건','']
     ],
     refs:[
-      ['레퍼런스', L.refUpPremium, '레퍼런스'],
     ],
     guide:'',
     refund:['1페이지 상위노출 확인 후 링크 전달 → 입금 → 마감일 안내 순서입니다.'],
@@ -2050,7 +1994,6 @@ const PRODUCTS = [
       ['원고 대행','+10,000원/건','']
     ],
     refs:[
-      ['레퍼런스', L.refUp, '레퍼런스'],
     ],
     guide:'',
     refund:['1페이지 상위노출 확인 후 링크 전달 → 입금 → 마감일 안내 순서입니다.'],
@@ -2481,96 +2424,74 @@ const faNum = n => Number(n || 0).toLocaleString('ko-KR');
 /* ── 01 메인 상품 6종 ── */
 const MAIN_CARDS = [
   {
-    id:'cafe', gd:'gdCafe', no:'01', name:'네이버 카페 바이럴', ch:'3,000+ 채널',
-    flag:'후기 한 건부터',
-    line:'디럭스 이상 1+1 · 최소 10건 · VIP·VVIP 별도',
-    cond:['24시간 안 댓글·쪽지는 담당자가 직접 응대','1개월 안에 삭제되면 1회 무상 재발행','1+1 추가 발행분은 A/S 제외'],
-    hook:'결제 직전에 네이버에 상품명부터 칩니다.\n댓글 달린 글이 있어야 삽니다.',
-    start:'13,000', startUnit:'원~', startSub:'1건 · 스탠다드 · 원고 미포함', badge:'디럭스+ 1+1',
-    grid:[['스탠다드','13,000원','원고 미포함'],['디럭스','16,000원','원고 포함 · 1+1'],['프리미엄','18,000원','댓2+대댓2 · 1+1'],['로얄','35,000원','댓5+대댓5 · 1+1']],
-    off:['50건 −10%','100건 −15%','200건 이상 −20%'],
-    links:[
-      {t:'3,000+ 카페 채널 리스트', h:'./cafe.html?client=1', k:'ch'},
-      {t:'레퍼런스 보기', h:L.refCafe},{t:'뷰티 사례', h:'./references.html?tab=cafe&cat=뷰티&client=1'},{t:'건기식 사례', h:'./references.html?tab=cafe&cat=건기식&client=1'},{t:'육아 사례', h:'./references.html?tab=cafe&cat=육아&client=1'}
-    ]
+    id:'cafe', no:'01', name:'네이버 카페 바이럴', ch:'3,000개+ 카페', badge:'1+1',
+    /* voice:start 대표 확정 훅(2026-12-21) */ hook:'"이거 진짜 괜찮나요?" 맘카페에 이 질문 하나 올라갈 때랑 아닐 때,\n검색 전환이 아예 다릅니다.', /* voice:end */
+    tiers:[['스탠다드','','13,000원','원고 미포함 · 댓글1+대댓글1'],['디럭스','1+1','16,000원','원고 포함 · 댓글1+대댓글1'],['프리미엄','1+1','18,000원','원고 포함 · 댓글2+대댓글2'],['로얄','1+1','35,000원','원고 포함 · 댓글5+대댓글5']],
+    off:['50건 -10%','100건 -15%','200건+ -20%'],
+    note:'최소 10건 · VAT 별도',
+    as:'1개월 안에 삭제되면 1회 무상 재발행 · 발행 링크 보고서 전달',
+    cond:['24시간 안 댓글·쪽지는 담당자가 직접 응대','1+1 추가 발행분은 A/S 제외','VIP·VVIP 카페는 별도 금액'],
+    go:['카페 리스트 보기','./cafe.html?client=1']
   },
   {
-    id:'hotdeal', gd:'gdHotdeal', no:'02', name:'핫딜 · 커뮤니티', ch:'160+ 채널',
-    flag:'완판 낼 때',
-    line:'전 등급 1+1 · 최저가 노출 필수 · 원고는 내부 작성',
-    cond:['초기 조회수 작업 기본 포함','2시간 안에 삭제되면 재진행'],
-    hook:'핫딜은 제목과 첫 세 줄에서 끝납니다.\n가격표부터 붙이면 광고로 읽고 넘깁니다.',
-    start:'39,000', startUnit:'원~', startSub:'스탠다드 1건 · 카페 핫딜', badge:'전 등급 1+1',
-    grid:[['스탠다드','39,000원','카페 핫딜'],['디럭스','49,000원','카페 핫딜'],['골드','59,000원','카페 핫딜'],['로얄','89,000원','카페 핫딜'],['커뮤니티','50,000원~','채널별 상이']],
+    id:'hotdeal', no:'02', name:'핫딜 · 커뮤니티', ch:'160+ 채널', badge:'1+1',
+    /* voice:start 대표 확정 훅(2026-12-21) */ hook:'가격으로 승부 볼 수 있는 상품이면, 광고비 태우기 전에 핫딜 게시판 반응부터 보세요.\n당일 주문 숫자가 다릅니다.', /* voice:end */
+    tiers:[['스탠다드','1+1','39,000원','카페 핫딜'],['디럭스','1+1','49,000원','카페 핫딜'],['골드','1+1','59,000원','카페 핫딜'],['로얄','1+1','89,000원','카페 핫딜'],['커뮤니티','1+1','50,000원~','채널별 상이']],
+    note:'최저가 노출 필수 · 원고는 내부 작성 · VAT 별도',
+    as:'2시간 안에 삭제되면 재진행 · 발행 링크 보고서 전달',
+    cond:['초기 조회수 작업 기본 포함'],
     types:[
       {t:'카페 핫딜', d:'파우더룸·여우야·레몬테라스·맘이베베', h:'./index.html?client=1'},
       {t:'커뮤니티 핫딜', d:'루리웹·에펨코리아·아카라이브·더쿠·뽐뿌', h:'./index.html?client=1'},
       {t:'일반 배포', d:'핫딜 게시판 밖 일반 게시판', h:'./index.html?client=1'}
     ],
-    links:[
-      {t:'160+ 핫딜 채널 리스트', h:'./index.html?client=1', k:'ch'},
-      {t:'레퍼런스 보기', h:L.refHotdeal}
-    ]
+    go:['핫딜 리스트 보기','./index.html?client=1']
   },
   {
-    id:'blog_general', gd:'gdTrial', no:'03', name:'블로그 배포', ch:'블로거 직접 작성',
-    flag:'제일 싸게 깔기',
-    line:'블로그 1건당 스레드 1건 무료 · 사진 4장·300자 · 일 5건부터',
-    cond:['상위노출 상품이 아닙니다','블로거가 직접 작성합니다'],
-    hook:'체험단 섭외하다 한 달이 갑니다.\n사진 4장만 있으면 오늘 접수됩니다.',
-    start:'15,000', startUnit:'원~', startSub:'1건 · 사진 4장·300자 · 원고 미포함', badge:'스레드 1+1',
-    grid:[['1단계','15,000원','포스팅 30~50건'],['2단계','25,000원','포스팅 50~80건'],['3단계','35,000원','포스팅 80~100건'],['최상위','60,000원','최블']],
-    off:['원고 작성 +10,000원/건'],
+    id:'blog_general', no:'03', name:'블로그 배포', ch:'블로거 직접 작성', badge:'1:1',
+    /* voice:start 대표 확정 훅(2026-12-21) */ hook:'체험단 섭외하고 제품 보내고 기다릴 여유 없으시죠.\n사진 4장만 주시면 블로그 물량부터 바로 깔아 드립니다.', /* voice:end */
+    tiers:[['1단계','1:1','15,000원','포스팅 30~50건'],['2단계','1:1','25,000원','포스팅 50~80건'],['3단계','1:1','35,000원','포스팅 80~100건'],['최상위','1:1','60,000원','최블']],
+    note:'블로그 1건당 스레드 1건 무료 · 원고 작성 +10,000원/건 · 일 5건부터 · VAT 별도',
+    as:'발행 링크를 모아 보고서로 전달',
+    cond:['상위노출 상품이 아닙니다','사진 4장·300자 기준, 블로거가 직접 작성합니다'],
     types:[
       {t:'일반 배포', d:'15,000원~ · 체험 없이 배포', open:'blog_general'},
       {t:'체험단', d:'35,000원 · 제품 받아 쓴 후기', open:'blog_exp'},
       {t:'기자단', d:'원고료 별도 · 제품 발송 없음', open:'blog_exp'}
     ],
-    links:[ {t:'레퍼런스 보기', h:L.refBlog} ]
+    go:['블로그 진행 사례 보기',L.refBlog]
   },
   {
-    id:'thread', gd:'gdSns', no:'04', name:'스레드 마케팅', ch:'파워 스레드 6곳',
-    flag:'가볍게 시작',
-    line:'파워 스레드 1건당 일반 스레드 1건 무료 · 희망일 3일 전 접수',
-    cond:['조회수는 글마다 다릅니다','주말·야간 발행 +10,000원/건','다량 할인은 1단계 기준'],
-    hook:'글 한 건 올리는 데 20,000원입니다.\n원고만 주면 사흘 안에 올라가 있습니다.',
-    start:'20,000', startUnit:'원~', startSub:'1단계 · 원고 직접 제공', badge:'파워 스레드 1+1',
-    grid:[['1단계 일반','20,000원','원고 포함 23,000원'],['2단계','80,000원','팔로워 2,000명 이상'],['3단계 파워','150,000원','팔로워 1만 명 이상']],
-    off:['30건 −10%','50건 −15%','100건 이상 −20%'],
+    id:'thread', no:'04', name:'스레드 마케팅', ch:'파워 스레드 6곳', badge:'1:1',
+    hook:'각 잡고 만든 카드뉴스보다, 대충 쓴 것 같은 스레드 4줄이 훨씬 잘 퍼집니다.\n요즘 입소문은 여기서 터집니다.',
+    tiers:[['1단계 일반','','20,000원','원고를 주시면 20,000원 · 원고 포함 23,000원'],['2단계','','80,000원','팔로워 2,000+'],['3단계 파워 스레드','1:1','150,000원','팔로워 1만+ · 일반 1건 무료']],
+    off:['30건 -10%','50건 -15%','100건+ -20%'],
+    note:'할인은 1단계 기준 · 희망일 3일 전 접수 · VAT 별도',
+    as:'발행 링크를 모아 보고서로 전달 · 주말·야간 발행 +10,000원/건',
+    cond:['조회수는 글마다 다릅니다'],
     types:[
       {t:'확산 글', d:'이슈·정보를 퍼뜨리는 글', open:'thread'},
       {t:'리뷰 글', d:'써 본 사람 말투의 글', open:'thread'}
     ],
-    links:[ {t:'스레드 레퍼런스 보기', h:L.refThread, k:'ch'} ]
+    go:['스레드 진행 사례 보기',L.refThread]
   },
   {
-    id:'press', gd:'gdPress', no:'05', name:'언론 PR', ch:'116개 매체',
-    flag:'기사 한 건부터',
-    line:'기사 1건당 블로그 단순 배포 1건 무료 · 11개 업종',
-    cond:['송출한 기사는 수정·삭제가 안 됩니다','송출 후에는 환불이 안 됩니다'],
-    hook:'회사 이름을 검색했는데 기사가 한 건도 없습니다.\n검색에 남는 기사부터 만듭니다.',
-    start:'74,000', startUnit:'원~', startSub:'매체 등급별', badge:'블로그 1+1',
-    grid:[['매체 단가','74,000~500,000원','등급별'],['원고 작성','+20,000원','요청 시'],['블로그 배포','무료','1:1']],
+    id:'press', no:'05', name:'언론 PR', ch:'116개 매체', badge:'1:1',
+    hook:'상세페이지 맨 위에 \'언론 보도\' 한 줄 붙이는 것만으로,\n같은 제품인데도 신뢰도가 달라집니다.',
+    tiers:[['매체 단가','1:1','74,000원~','매체 등급별 · 최대 500,000원'],['원고 작성','','+20,000원','요청 시'],['블로그 배포','1:1','0원','기사 1건당 1건']],
+    note:'VAT 별도',
+    as:'송출 링크 보고 · 송출한 기사는 수정·삭제·환불 불가',
+    cond:['11개 업종 매체'],
     types:[],
-    links:[
-      {t:'116개 매체 단가표', h:'./press.html?client=1', k:'ch'},
-      {t:'기사 레퍼런스 보기', h:L.refPress}
-    ]
+    go:['언론사 리스트 보기','./press.html?client=1']
   },
   {
-    id:'insta', gd:'gdSns', no:'06', name:'인스타그램 · 파워페이지', ch:'대표 파워페이지 · 합산 221만 팔로워',
-    flag:'채널을 키울 때',
-    hook:'광고 세팅만 하다 신상품 첫 주가 지나갑니다.\n파워페이지는 소재만 주면 올릴 날부터 잡습니다.',
-    pitch:'대표 파워페이지 게시, 릴스·카드뉴스 제작, 계정 운영대행을 따로 또는 묶어 맡깁니다.',
+    id:'insta', gd:'gdSns', no:'06', name:'인스타그램 · 파워페이지', ch:'대표 파워페이지 · 합산 221만 팔로워', badge:'',
+    hook:'릴스 광고는 보자마자 넘겨도,\n평소 팔로우하던 파워페이지 글은 끝까지 보고 삽니다.',
     start:'300,000', startUnit:'원~', startSub:'상품 기준 시작가',
-    dealLabel:'대표 단가', deal:'파워페이지 200,000~700,000원', dealSub:'운영대행 월 650,000원~',
     weap:['월 25일 상위노출','콘텐츠 제작 가능'],
     facts:['체험단 35,000 · 기자단 35,000'],
-    links:[
-      {t:'인스타 106곳 채널 리스트', h:'./instagram.html?client=1', k:'ch'},
-      {t:'SNS 담당자 카톡 안내', h:L.kakaoSns},
-      {t:'인스타 레퍼런스 보기', h:L.refInsta}
-    ]
+    go:['인스타 리스트 보기','./instagram.html?client=1']
   }
 ];
 
@@ -2597,47 +2518,48 @@ const EXTRA = [
 ];
 
 function outHTML(c){
-  const ls = (c.links || []).map(l => '<a class="mc-ol' + (l.k === 'ch' ? ' ch' : '') + '" href="' + esc(l.h) + '"' + (/^https?:/.test(l.h) || /references\.html/.test(l.h) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(l.t) + ' <i>↗</i></a>').join('');
   const th = c.id === 'thread' && window.PowerThreads ? window.PowerThreads.html() + window.PowerThreads.calcHtml() : '';
-  return '<div class="mc-out" data-for="' + c.id + '">' + (ls ? '<div class="mc-ols">' + ls + '</div>' : '') + th + '</div>';
+  return th ? '<div class="mc-out" data-for="' + c.id + '">' + th + '</div>' : '';
 }
 function qhHTML(list, label){
   return '<button type="button" class="qh" aria-expanded="false" aria-label="' + esc(label) + '">!</button>'
     + '<span class="qh-pop" hidden>' + list.map(esc).join('<br>') + '</span>';
 }
-/* 4단 틀: ① 핵심 스펙·1+1 ② 단가 요약표 ③ 진행 유형 ④ 대표 진행 사례 */
+const badgeHTML = b => b ? '<i class="mc-badge">' + esc(b) + '</i>' : '';
+/* 4단 틀: ① 등급 카드·1+1 ② 할인·각주 ③ 진행 유형·대표 진행 사례 ④ A/S·결과 보고 */
 function frameHTML(c){
   const types = c.id === 'cafe'
-    ? CAFE_TYPES.map(t => ({t:t[1], d:t[3], open:t[0]}))
+    ? CAFE_TYPES.map(t => ({t:t[1], d:t[2] + ' ' + t[3], open:t[0]}))
     : c.types;
   const chip = x => x.h
     ? '<a class="mc-type" href="' + esc(x.h) + '"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span></a>'
     : '<button type="button" class="mc-type" data-open="' + x.open + '"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span></button>';
-  return '<div class="mc-line"><p>' + esc(c.line) + '</p>' + qhHTML(c.cond, c.name + ' 진행 조건') + '</div>'
-    + '<div class="mc-start"><span>시작가</span><div class="mc-pr"><b>' + esc(c.start) + '<em>' + esc(c.startUnit) + '</em></b><i class="mc-pb">' + esc(c.badge) + '</i></div><small>' + esc(c.startSub) + '</small></div>'
-    + '<h4 class="mc-h4">단가 요약</h4><table class="mc-grid"><tbody>' + c.grid.map(r => '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>').join('') + '</tbody></table>'
-    + (c.off ? '<ul class="mc-off">' + c.off.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '')
+  return '<div class="mc-tiers">' + c.tiers.map(r => '<div class="mc-tier"><h4>' + esc(r[0]) + badgeHTML(r[1]) + '</h4><b class="pr">' + esc(r[2]) + '</b><p>' + esc(r[3]) + '</p></div>').join('') + '</div>'
+    + (c.off ? '<ul class="mc-off" aria-label="다량 할인">' + c.off.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '')
+    + '<p class="mc-note">' + esc(c.note) + '</p>'
+    + '<hr class="mc-hr">'
     + '<h4 class="mc-h4">' + (c.id === 'press' ? '매체군' : '진행 유형') + '</h4>'
     + '<div class="mc-types"' + (c.id === 'cafe' ? ' id="viral-upgrade"' : '') + (c.id === 'press' ? ' data-presscats' : '') + '>' + types.map(chip).join('') + '</div>'
-    + '<div class="mc-cases" data-best="' + c.id + '" hidden></div>';
+    + '<div class="mc-cases" data-best="' + c.id + '" hidden></div>'
+    + '<div class="mc-as"><p>' + esc(c.as) + '</p>' + qhHTML(c.cond, c.name + ' 진행 조건') + '</div>';
 }
 function mcHTML(c){
-  const body = c.grid ? '<p class="mc-hook">' + esc(c.hook).replace(/\n/g,'<br>') + '</p>' + frameHTML(c)
-    : '<p class="mc-hook">' + esc(c.hook).replace(/\n/g,'<br>') + '</p>'
-      + '<div class="mc-start"><span>시작가</span><div class="mc-pr"><b>' + esc(c.start) + '<em>' + esc(c.startUnit) + '</em></b></div><small>' + esc(c.startSub) + '</small></div>'
-      + '<table class="mc-grid"><tbody><tr><th scope="row">파워페이지</th><td>200,000~700,000원</td></tr><tr><th scope="row">운영대행</th><td>월 650,000원~</td></tr></tbody></table>'
+  const body = '<p class="mc-hook">' + esc(c.hook).replace(/\n/g,'<br>') + '</p>' + (c.tiers ? frameHTML(c)
+    : '<div class="mc-start"><span>시작가</span><div class="mc-pr"><b>' + esc(c.start) + '<em>' + esc(c.startUnit) + '</em></b></div><small>' + esc(c.startSub) + '</small></div>'
+      + '<div class="mc-tiers"><div class="mc-tier"><h4>파워페이지</h4><b class="pr">200,000원~</b><p>최대 700,000원</p></div><div class="mc-tier"><h4>운영대행</h4><b class="pr">650,000원~</b><p>월 단위</p></div></div>'
       + '<ul class="mc-off">' + c.weap.concat(c.facts).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>'
-      + '<div class="mc-cases" data-best="' + c.id + '" hidden></div>';
+      + '<div class="mc-cases" data-best="' + c.id + '" hidden></div>');
   return '<article class="mc" id="mc-' + c.id + '" data-id="' + c.id + '">'
     + '<div class="mc-head"><span class="mc-no">' + esc(c.no) + '</span>'
     +   '<div class="mc-tt"><h3>' + esc(c.name) + '</h3><p>' + esc(c.ch) + '</p></div>'
-    +   '<span class="mc-flag">' + esc(c.flag) + '</span>'
+    +   badgeHTML(c.badge)
     + '</div>'
     + body
+    + outHTML(c)
     + '<div class="mc-act"><button type="button" class="mc-open" data-open="' + c.id + '">자세히</button>'
-    +   '<button type="button" class="pick" data-pick="' + c.id + '" aria-pressed="false">+ 담기</button></div>'
-    + '</article>'
-    + outHTML(c);
+    +   '<button type="button" class="pick" data-pick="' + c.id + '" aria-pressed="false">+ 담기</button>'
+    +   '<a class="mc-go" href="' + esc(c.go[1]) + '">' + esc(c.go[0]) + ' →</a></div>'
+    + '</article>';
 }
 const CAFE_TYPES = [
   ['up_convert','2단계 전환형','일상 글로 먼저 올리고, 반응이 모이면 추천글로 고칩니다.','10건 25만원~'],
@@ -2679,15 +2601,11 @@ $('#mainCards').innerHTML = MAIN_CARDS.map(mcHTML).join('');
   }).catch(() => {});
 })();
 
-function orefHTML(p){
-  const ref = (p.refs || []).find(x => String(x[1]).indexOf('./references.html') === 0);
-  return ref ? ' <a class="oref" href="' + esc(ref[1]) + '" target="_blank" rel="noopener" aria-label="' + esc(p.name) + ' 레퍼런스 보기">레퍼런스 ↗</a>' : '';
-}
 function orowHTML(r){
   const p = P[r[0]];
   return '<div class="orow" data-id="' + p.id + '" role="button" tabindex="0" aria-label="' + esc(p.name) + ' 상세 보기">'
     + '<span class="ogroup">' + esc(r[2]) + '</span>'
-    + '<span class="oname">' + esc(p.name) + orefHTML(p) + '</span>'
+    + '<span class="oname">' + esc(p.name) + '</span>'
     + '<span class="otag">' + esc(r[1]) + '</span>'
     + '<span class="oprice">' + esc(p.price) + '</span>'
     + '<span class="ogo">상세 <i>→</i></span>'
@@ -3211,40 +3129,7 @@ document.addEventListener('keydown', e => {
 });
 
 /* ─────────────────────────────── 스크롤 상태 ─────────────────────────────── */
-const secIds = ['main-products', 'options', 'packages', 'process'];
-const isMc = a => /^#mc-/.test(a.getAttribute('href'));
-const links = $$('.toc-link');
-const chapLinks = $$('.chapbar a');
 const progress = $('#progress');
-
-function setActive(id){
-  if (window.__spLock && Date.now() < window.__spLock) return;
-  if (id === 'main-products'){
-    /* 메인 상품 6칸은 카드별로 켠다 — 이미 켜진 칸이 있으면 그대로 두고, 없으면 첫 칸 */
-    if (links.some(a => isMc(a) && a.classList.contains('on'))) return;
-    id = window.__mcKey || 'mc-cafe';
-  }
-  links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
-  chapLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
-  const on = chapLinks.find(a => a.classList.contains('on'));
-  if (on && window.innerWidth < 1024){
-    const box = on.parentElement;
-    const left = on.offsetLeft - box.clientWidth / 2 + on.offsetWidth / 2;
-    if (Math.abs(box.scrollLeft - left) > 40) box.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
-  }
-}
-const spy = new IntersectionObserver(entries => {
-  entries.forEach(en => { if (en.isIntersecting) setActive(en.target.id); });
-}, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
-secIds.forEach(id => {
-  const el = document.getElementById(id);
-  if (el) spy.observe(el);
-});
-const mcSpy = new IntersectionObserver(entries => {
-  entries.forEach(en => { if (en.isIntersecting && en.target.closest('.sec.tab-on')) setActive(en.target.id); });
-}, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
-document.querySelectorAll('.mc').forEach(el => mcSpy.observe(el));
-
 let ticking = false;
 function onScroll(){
   if (ticking) return;
@@ -3299,7 +3184,7 @@ onScroll();
   });
 })();
 </script>
-<script src="./assets/cta.js?v=19" defer></script>
+<script src="./assets/cta.js?v=22" defer></script>
 <script src="./assets/precision.js?v=17" defer></script>
 <script>
 /* `예시 보기` 버튼은 바로 이동하지 않고 작성 예시를 먼저 펼친다 */
@@ -3340,58 +3225,6 @@ onScroll();
   }).observe(title, {childList:true});
 })();
 </script>
-<script>
-/* 섹션 가로 탭: 한 번에 한 섹션만 보여 세로 스크롤을 줄인다 */
-(function(){
-  var secs=[].slice.call(document.querySelectorAll('.content>.sec'));
-  if(!secs.length)return;
-  document.documentElement.classList.add('tabbed');
-  function mcKey(id){
-    if(id==='subscription'||/^mc-/.test(id))return id;
-    if(id==='viral-upgrade')return 'mc-cafe';
-    return null;
-  }
-  function mcPick(key){
-    window.__mcKey=key;
-    var main=document.getElementById('main-products');
-    [].forEach.call(main.querySelectorAll('.mc'),function(c){c.classList.toggle('mc-on',c.id===key);});
-    var v=document.getElementById('viral-upgrade');if(v)v.classList.toggle('mc-on',key==='mc-cafe');
-    var s=document.getElementById('subscription');if(s)s.classList.toggle('mc-on',key==='subscription');
-    [].forEach.call(main.querySelectorAll('.mc-out'),function(c){c.classList.toggle('mc-on','mc-'+c.getAttribute('data-for')===key);});
-  }
-  function show(id,jump){
-    var t=document.getElementById(id),sec=t&&t.closest('.content>.sec');
-    if(!sec)return false;
-    secs.forEach(function(x){x.classList.toggle('tab-on',x===sec);});
-    var onId=document.querySelector('.chtab-in a[href="#'+id+'"]')?id:sec.id;
-    if(sec.id==='main-products'){
-      var key=mcKey(id)||window.__mcKey||'mc-cafe';
-      mcPick(key);onId=key;
-    }
-    [].forEach.call(document.querySelectorAll('.chtab-in a,.toc-link'),function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+onId);});
-    (function(){var on=document.querySelector('.chtab-in a.on'),box=on&&on.parentNode;if(box&&box.scrollWidth>box.clientWidth&&on.offsetLeft+on.offsetWidth>box.clientWidth)box.scrollLeft=Math.max(0,on.offsetLeft-(box.clientWidth-on.offsetWidth)/2);})();
-    if(jump){
-      var bar=document.getElementById('stickAll');
-      var tg=sec.id==='main-products'?sec:t;
-      var y=tg.getBoundingClientRect().top+window.scrollY-(bar?bar.offsetHeight:0)-8;
-      window.scrollTo({top:Math.max(0,y),behavior:'auto'});
-    }
-    return true;
-  }
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href^="#"]');
-    if(!a)return;
-    var id=a.getAttribute('href').slice(1);
-    window.__spLock=Date.now()+1000;
-    if(id&&show(id,true)){e.preventDefault();history.replaceState(null,'',location.pathname+location.search+'#'+id);}
-  },true);
-  function fromHash(jump){return show(location.hash.slice(1),jump);}
-  if(!fromHash(false))show(secs[0].id,false);
-  if(!window.__mcKey)mcPick('mc-cafe');
-  else window.addEventListener('load',function(){setTimeout(function(){fromHash(true);},60);});
-  window.addEventListener('hashchange',function(){fromHash(true);});
-})();
-</script>
-<script src="./assets/kakao-ctx.js?v=1" defer></script>
+<script src="./assets/rail.js?v=1"></script>
 </body>
 </html>

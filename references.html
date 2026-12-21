@@ -425,7 +425,7 @@
 <link rel="stylesheet" href="./assets/precision.css?v=40">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <link rel="stylesheet" href="./assets/unify.css?v=8">
-<link rel="stylesheet" href="./assets/nav.css?v=2">
+<link rel="stylesheet" href="./assets/nav.css?v=5">
 <script src="./assets/unify.js?v=3" defer></script>
 <style>
 /* 2026-12-17 히어로 단순화 · 좌측 한 카드 · 업종 칩 균등 · 업종별 전체 보기 */
@@ -462,6 +462,17 @@ html body .refperk p{display:flex;align-items:center;gap:18px}
 @media (max-width:767px){.rp-big{font-size:32px;padding:8px 12px}.refperk p span{font-size:13.5px}}
 </style>
 <link rel="stylesheet" href="./assets/space.css?v=3">
+<style id="r11">
+html body .indbar-t{display:flex;align-items:center;gap:2px;flex:0 0 auto}
+html body .indbar-t b{display:inline}
+html body .indbar-top{gap:10px}
+html body .typetabs{gap:10px}
+html body .typetabs button{min-height:48px;padding:0 24px;font-size:16px;border:2px solid var(--line)}
+html body .typetabs button small{font-size:12px;font-weight:800;color:#1E6C78;margin-left:4px}
+html body .typetabs button[aria-selected="true"]{background:#0F3D45;border-color:#39D2B4;color:#fff}
+html body .typetabs button[aria-selected="true"] small{color:#5EF0CF}
+@media (max-width:700px){html body .typetabs{gap:6px}html body .typetabs button{padding:0 13px;font-size:14px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#list">본문으로 바로가기</a>
@@ -469,7 +480,7 @@ html body .refperk p{display:flex;align-items:center;gap:18px}
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="./references.html?client=1">
-      <b>강한사람들<span class="client-badge">고객용</span></b>
+      <b>STRONGPEOPLE<span class="client-badge">고객용</span></b>
       <span>REFERENCE ARCHIVE</span>
     </a>
     <nav class="spnav" aria-label="페이지 이동">
@@ -501,7 +512,7 @@ html body .refperk p{display:flex;align-items:center;gap:18px}
   </div>
 </section>
 <div class="refperk"><div class="refperk-in">
-  <p><b class="rp-big">1+1</b><span>카페 · 핫딜 · 블로그 · 스레드 · 언론<br>모두 한 건 더 붙습니다.<small><a href="./products.html?client=1">상품별 조건 보기</a></small></span></p>
+  <p><b class="rp-big">1+1</b><span>카페 · 핫딜 · 블로그 · 스레드 · 언론<br>진행하는 채널마다 무료 1건이 추가로 붙습니다.<small><a href="./products.html?client=1">상품별 조건 보기</a></small></span></p>
   <a href="https://tally.so/r/GezMLZ?source=references" target="_blank" rel="noopener">무료 샘플 받기</a>
 </div></div>
 
@@ -510,10 +521,10 @@ html body .refperk p{display:flex;align-items:center;gap:18px}
     <div class="indbar-top">
       <div class="indbar-t">
         <b>🔎 업종 통합 뷰</b>
+        <button type="button" class="qh" data-qh="indTip" aria-expanded="false" aria-label="업종 통합 뷰 안내">?</button>
       </div>
       <div class="indbar-act">
         <div class="indchips" id="indchips" role="group" aria-label="업종 고르기"></div>
-        <button type="button" class="qh" data-qh="indTip" aria-expanded="false" aria-label="업종 통합 뷰 안내">?</button>
         <button type="button" class="indcopy" id="indCopy" disabled>📋 고객 전달용 묶음 복사</button>
       </div>
     </div>
@@ -676,13 +687,13 @@ function igPosts() {
   Object.keys(byInd).forEach(k => { if (k !== '기타' && byInd[k].length < 3) { byInd['기타'] = (byInd['기타'] || []).concat(byInd[k]); delete byInd[k]; } });
   DATA.blog = Object.keys(byInd).sort((a, b) => (a === '기타') - (b === '기타') || byInd[b].length - byInd[a].length).map(k => ({label: k, rows: spread(byInd[k])}));
   DATA.blog[DATA.blog.length - 1].note = '사진과 가이드만 받아 블로거가 쓴 글입니다. 상위노출은 따로 진행합니다.';
-  const months = {};
+  const PRESS_CATS = ['기업·IT', '뷰티·코스메틱', '의료·바이오·건강', '푸드·유통', '라이프·교육·기타'];
+  const cats = {};
   NEWS.forEach(a => {
-    const m = /^(\d{4})-(\d{2})/.exec(a.d || '');
-    const key = m ? m[1] + '-' + m[2] : '0000-00';
-    (months[key] = months[key] || []).push({n: a.n, k: a.p, t: '', u: a.u});
+    const c = PRESS_CATS.indexOf(a.c) >= 0 ? a.c : PRESS_CATS[4];  // 분야는 tools/sync_press.py 가 붙인다
+    (cats[c] = cats[c] || []).push({n: a.n, k: a.p, t: '', u: a.u, d: a.d || ''});
   });
-  DATA.press = Object.keys(months).sort().reverse().map(k => ({label: k === '0000-00' ? '📰 게시일 미기재' : '📰 ' + k.slice(0, 4) + '년 ' + Number(k.slice(5)) + '월', rows: months[k]}));
+  DATA.press = PRESS_CATS.filter(c => cats[c]).map(c => ({label: c, rows: cats[c].sort((x, y) => y.d.localeCompare(x.d))}));
   const rest = NEWS.length ? [] : pressRows;  // 매체당 1건 목록이 있으면 예전 고정 링크는 섞지 않는다
   if (rest.length) DATA.press.push({label: '📰 이전 기사', rows: rest});
   if (DATA.press.length) DATA.press[DATA.press.length - 1].note = '매체에 송출되어 포털에 노출된 기사입니다. 단가는 매체와 업종에 따라 정해집니다.';
@@ -695,7 +706,7 @@ const SECTIONS = {
   danggeun:{title:'당근마켓 레퍼런스', unit:'건', indCol:'업종', nameCol:'동네생활 글', note:'당근 동네생활에 올라간 실제 글입니다.', type:false},
   insta:   {title:'인스타그램 콘텐츠 레퍼런스', unit:'건', indCol:'형식', nameCol:'콘텐츠', note:'직영 지면 게시물과 직접 만든 카드뉴스·릴스입니다.', type:false},
   blog:    {title:'블로그 배포 레퍼런스', unit:'건', indCol:'구분', nameCol:'레퍼런스', note:'실제 게시된 블로그 글입니다.', type:false},
-  press:   {title:'언론 기사 레퍼런스', unit:'건', indCol:'게시월', nameCol:'기사', note:'실제 송출된 기사입니다.', type:false}
+  press:   {title:'언론 기사 레퍼런스', unit:'건', indCol:'분야', nameCol:'기사', note:'실제 송출된 기사입니다.', type:false}
 };
 
 const $ = s => document.querySelector(s);
@@ -1028,7 +1039,7 @@ function renderIndPanel() {
     <p class="indnote">조회수는 글에 표시된 수치 기준입니다. 인스타그램은 업종 구분 없이 지면·형식별로 제공되어 이 화면에서 제외했습니다.</p>`;
   panel.hidden = false;
   if (layout) layout.style.display = 'none';
-  $('#indBack').onclick = () => { state.indView = ''; syncURL(); renderIndChips(); renderIndPanel(); window.scrollTo({top: 0, behavior: 'auto'}); };
+  $('#indBack').onclick = () => { state.indView = ''; syncURL(); renderIndChips(); renderIndPanel(); };
 }
 /* 묶음 복사 맨 아래 단가표·제안서 1줄 — 업종(병의원)이 먼저, 그다음 보고 있던 채널 탭. 병의원에는 핫딜·인스타 쪽 링크를 보내지 않는다 */
 const SITE = new URL('./', location.href).href;   /* 배포 주소를 코드에 적지 않고, 지금 열린 페이지 기준으로 만든다 */
@@ -1101,8 +1112,8 @@ function renderTabCta() {
   const box = document.getElementById('tabCta'); if (!box) return;
   const x = TAB_CTA[state.tab];
   if (!x) { box.innerHTML = ''; return; }
-  box.innerHTML = '<a class="tcta-main" href="' + x[1] + '">' + x[0] + ' 단가·가이드 보기 <i>→</i></a>'
-    + (x[2] ? '<a class="tcta-sub" href="./guide.html?product=' + x[2] + '&client=1">작성 가이드만 보기</a>' : '');
+  box.innerHTML = '<a class="tcta-main" href="' + x[1] + '">' + x[0] + ' 상품 보러 가기 <i>→</i></a>'
+    + (x[2] ? '<a class="tcta-sub" href="./guide.html?product=' + x[2] + '&client=1">가이드 작성하러 가기</a>' : '');
 }
 function render() {
   syncKakao();
@@ -1122,8 +1133,8 @@ function render() {
 
   const ng = viewGroups().length;
   $('#listTitle').textContent = S.title;
-  const ngWord = state.tab === 'thread' ? '구분' : state.tab === 'insta' ? '형식' : (state.tab === 'hotdeal' && state.hotView === 'tier') ? '채널' : '업종';
-  $('#listSub').textContent = (ng > 1 && state.tab !== 'press' ? `${ng}개 ${ngWord} · ` : '') + (state.tab === 'insta' ? `${all.length}개 채널(${igCnt(all)}건)` : `${all.length}건`)
+  const ngWord = state.tab === 'press' ? '분야' : state.tab === 'thread' ? '구분' : state.tab === 'insta' ? '형식' : (state.tab === 'hotdeal' && state.hotView === 'tier') ? '채널' : '업종';
+  $('#listSub').textContent = (ng > 1 ? `${ng}개 ${ngWord} · ` : '') + (state.tab === 'insta' ? `${all.length}개 채널(${igCnt(all)}건)` : `${all.length}건`)
     + (state.type ? ` · ${state.type} 발행 ${rows.length}건` : '')
     + (state.ind !== -1 || state.k || q ? ` · 지금 ${rows.length}건 표시` : '');
   $('#shown').textContent = rows.length;
@@ -1173,8 +1184,13 @@ function typeTabs() {
     bar.addEventListener('click', e => { const b = e.target.closest('button[data-ty]'); if (b) { state.type = b.dataset.ty; render(); } });
   }
   bar.hidden = state.tab !== 'cafe';
-  bar.innerHTML = [''].concat(TYPE_ORDER.slice(0, 1), '정보형', '후기형').map(ty =>
-    '<button type="button" role="tab" data-ty="' + ty + '" aria-selected="' + (state.type === ty) + '">' + (ty || '전체') + '</button>').join('');
+  if (bar.hidden) return;
+  const q = state.q.trim().toLowerCase();
+  const base = rowsOf(state.tab).filter(r => (state.ind === -1 || r.gi === state.ind) && (!state.k || r.k === state.k)
+    && (!q || [r.n, r.b, r.k, r.t, r.cname, r.group].filter(Boolean).join(' ').toLowerCase().includes(q)));
+  const nOf = ty => base.filter(r => !ty || String(r.t || '').indexOf(ty) >= 0).length;
+  bar.innerHTML = ['', '질문형', '정보형', '후기형'].filter(ty => !ty || state.type === ty || nOf(ty)).map(ty =>
+    '<button type="button" role="tab" data-ty="' + ty + '" aria-selected="' + (state.type === ty) + '">' + (ty || '전체') + ' <small>' + nOf(ty) + '</small></button>').join('');
 }
 
 /* ?tab=insta&channel=<계정핸들> — 해당 채널 카드로 이동하고 대표 게시물 4건을 펼친다(렌더마다 다시 펼치고, 로드 직후 4초 안에는 렌더마다 다시 이동) */
@@ -1241,7 +1257,6 @@ document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   syncURL();
   renderChips();
   render();
-  window.scrollTo({top: 0, behavior: 'auto'});
 });
 document.querySelectorAll('#hotview .hv').forEach(b => b.onclick = () => {
   const v = b.dataset.hv === 'tier' ? 'tier' : 'cat';
@@ -1253,7 +1268,6 @@ document.querySelectorAll('#hotview .hv').forEach(b => b.onclick = () => {
   syncHotView();
   renderChips();
   render();
-  window.scrollTo({top: 0, behavior: 'auto'});
 });
 
 $('#typeAll').onclick = () => { state.type = ''; syncURL(); render(); };
@@ -1351,7 +1365,7 @@ fetch('./followers.json', {cache:'no-cache'}).then(function (r) { return r.ok ? 
   }, true);
 })();
 </script>
-<script src="./assets/cta.js?v=19" defer></script>
+<script src="./assets/cta.js?v=22" defer></script>
 <script src="./assets/precision.js?v=17" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 

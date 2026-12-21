@@ -531,7 +531,7 @@
 <style>.smp{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;text-decoration:underline;white-space:nowrap;color:inherit;opacity:.75;padding:4px 0}</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="./assets/unify.css?v=8">
-<link rel="stylesheet" href="./assets/nav.css?v=2">
+<link rel="stylesheet" href="./assets/nav.css?v=5">
 <script src="./assets/guidepick.js?v=2"></script>
 <script src="./assets/unify.js?v=3" defer></script>
 <style>
@@ -589,11 +589,19 @@ body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
 }
 </style>
 <link rel="stylesheet" href="./assets/space.css?v=3">
+<style id="r11">
+html body .b11-line{background:#0F3D45;color:#fff;font-size:17px;font-weight:800;padding:14px 16px}
+html body .b11-line b{background:#5EF0CF;color:#062B25;font-size:16px;padding:5px 12px}
+html body .b11-line span{color:#fff}
+@media (max-width:700px){html body .b11-line{font-size:14.5px}}
+@media (max-width:1599px){html body .main-layout.has-cart .table-split.cols-2{grid-template-columns:minmax(0,1fr)!important}}
+</style>
 </head>
 <body>
 
 <header class="spbar">
   <div class="spbar-in">
+    <a class="brand" href="./products.html?client=1" aria-label="강한사람들 STRONGPEOPLE"><b>STRONGPEOPLE</b></a>
     <nav class="spnav" aria-label="페이지 이동">
       <div class="spd" data-g="prod"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">상품 <i>▾</i></button><div class="spd-m"><a href="./products.html?client=1">전체 상품</a><a href="./sns-products.html?client=1">SNS 상품</a></div></div>
       <div class="spd has-on" data-g="list"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">채널 리스트 <i>▾</i></button><div class="spd-m"><a href="./cafe.html?client=1">카페 리스트</a><a href="./index.html?client=1">핫딜 리스트</a><a href="./instagram.html?client=1">인스타 리스트</a><a href="./press.html?client=1" class="on" aria-current="page">언론사 리스트</a></div></div>
@@ -1615,7 +1623,7 @@ document.getElementById('csvBtn').addEventListener('click', function () {
   }).catch(function () { alert('단가표를 불러오지 못했습니다. 새로고침 후 다시 눌러 주십시오.'); });
 });
 </script>
-<script src="./assets/cta.js?v=19" defer></script>
+<script src="./assets/cta.js?v=22" defer></script>
 <script src="./assets/precision.js?v=17" defer></script>
 </body>
 </html>

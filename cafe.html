@@ -467,8 +467,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
   .gcard .gc-from{grid-column:2;grid-row:1;text-align:right;white-space:nowrap}
   .gcard .gc-from b{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums}
   .gcard .gc-from small{font-size:11px;color:var(--ink-3,#777);margin-left:3px}
-  .gcard .gp0,.gcard .gp1{grid-column:1;justify-self:start;margin-top:4px;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px}
-  .gcard .gp0{background:#F2EFE9;color:#7A736A}
+  .gcard .gp1{grid-column:1;justify-self:start;margin-top:4px;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px}
   .gcard .gp1{background:#E3F1F3;color:#1E6C78}
   .gcard .gc-arr{grid-column:2;grid-row:2;justify-self:end;font-style:normal;color:var(--ink-3,#777);transition:transform .2s}
   .gcard[open] .gc-arr{transform:rotate(180deg)}
@@ -510,14 +509,12 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
     font-variant-numeric: tabular-nums;
   }
   .sel-q input:focus { outline: none; border-color: var(--accent); }
-  .sel-hint { margin: 0; font-size: 10.5px; color: var(--ink-3); line-height: 1.4; word-break: keep-all; }
   .sel-opt { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--ink); cursor: pointer; line-height: 1.35; }
   .sel-opt input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); flex: none; }
   .sel-opt small { color: var(--ink-3); font-weight: 600; }
   .sel-sum { font-size: 11.5px; color: var(--ink-2); line-height: 1.5; word-break: keep-all; }
   .sel-sum span { white-space: nowrap; margin-right: 8px; display: inline-block; }
   .sel-sum .plus1 { color: #1E6C78; font-weight: 700; white-space: normal; }
-  .sel-sum .plus1-no { color: var(--ink-2); white-space: normal; }
   .sel-sum .warn { color: var(--warn-ink); font-weight: 700; white-space: normal; }
   .sel-top .sel-amt {
     margin-left: auto; font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 800;
@@ -713,7 +710,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
 }</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="./assets/unify.css?v=8">
-<link rel="stylesheet" href="./assets/nav.css?v=2">
+<link rel="stylesheet" href="./assets/nav.css?v=5">
 <script src="./assets/unify.js?v=3" defer></script>
 <style id="dock-fix">
 /* 하단 도크: 선택 바가 켜지면 플로팅 CTA·맨 위로 버튼을 숨긴다 */
@@ -751,11 +748,71 @@ html body .bar1 #listControls .chips{flex:0 0 auto!important;width:auto!importan
 }
 </style>
 <link rel="stylesheet" href="./assets/space.css?v=3">
+<style id="r11">
+.refbanner{display:flex;align-items:center;gap:14px;margin:4px 0 14px;background:linear-gradient(100deg,#0E2A4A 0%,#15365C 58%,#1B4470 100%);color:#fff;border-radius:16px;padding:16px 20px;text-decoration:none}
+.rb-tag{flex:none;font-size:9.5px;letter-spacing:.18em;color:#9DBCFF;border:1px solid rgba(157,188,255,.34);border-radius:999px;padding:4px 9px}
+.rb-main{min-width:0;flex:1}
+.rb-main b{display:block;font-size:15px;font-weight:750;line-height:1.35;color:#fff}
+.rb-main b i{font-style:normal;color:#9DBCFF;margin-left:2px}
+.rb-main>span{display:block;margin-top:3px;font-size:12px;color:rgba(243,246,251,.7);line-height:1.5;word-break:keep-all}
+.rb-go{flex:none;font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:999px;background:#fff;color:#0B1B2E;white-space:nowrap}
+html body .b11-line{background:#0F3D45;padding:14px 16px;font-size:17px;font-weight:800;margin-bottom:14px}
+html body .b11-line b{background:#5EF0CF;color:#062B25;font-size:16px;padding:5px 12px}
+html body .toptools{row-gap:10px}
+html body .toptools>.notice-box,html body .toptools>.gcards-open{grid-column:1/-1}
+html body .toptools>.gcards-open{padding-top:16px}
+html body .toptools>.price-tabs{padding-top:6px}
+html body .bar1{margin-top:24px;gap:10px}
+html body .bar1 #listControls .search-row{gap:10px}
+.qwrap{display:inline-flex;align-items:center;flex:none;gap:2px}
+.qwrap .qh{margin-left:2px}
+html body .barpop{margin:8px 0 0}
+.opt-tbl .qh{vertical-align:middle}
+.opt-tbl td .qh-pop{margin-top:6px;font-size:12px;line-height:1.6;font-weight:500;white-space:normal;word-break:keep-all;max-width:560px}
+.opt-tbl .qex{display:block;margin-top:8px;padding:10px 12px;background:#F6F4F0;border-radius:8px}
+html body .summary-bar[hidden]{display:none}
+html body .main-layout{margin-top:20px}
+@media (min-width:1024px){html body .main-layout.has-rec .rec-panel{top:calc(var(--nav-h,60px) + 8px)}}
+.sel-top{flex-wrap:wrap}
+.sel-b11{font-size:11.5px;font-weight:800;color:#062B25;background:#8FF2DA;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.sel-acts{display:flex;gap:6px;margin-left:auto;align-items:center}
+html body .sel-acts .btn-guide{flex:none;padding:7px 12px;border-radius:8px}
+html body .sel-acts .btn-kakao,html body .sel-acts .sel-fold{padding:7px 12px;font-size:12.5px;border-radius:8px;white-space:nowrap}
+.sel-zone{display:flex;flex-direction:column;gap:7px;padding-top:8px;border-top:1px solid var(--line)}
+.sel-list .sel-items{flex-direction:row;flex-wrap:wrap;max-height:150px}
+.sel-list .sel-items li{max-width:100%}
+.sel-btns .btn-reset,.sel-btns .btn-copy{flex:1 1 0}
+body.has-sel .spfloat,body.has-sel .sptop{display:none!important}
+@media (max-width:700px){
+  html body .b11-line{font-size:15px}
+  .refbanner{padding:13px 14px;gap:10px}
+  .rb-tag,.rb-go{display:none}
+  html body .bar1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:24px}
+  html body .bar1 .catbar{grid-column:1;grid-row:1;margin:0}
+  html body .bar1 .controls,html body .bar1 #listControls,html body .bar1 #listControls .search-row{display:contents!important}
+  html body .bar1 #listControls .search-row .search-box{grid-column:2;grid-row:1;flex:none!important;min-width:0!important;width:100%!important}
+  html body .bar1 #listControls .search-row>.csvbtn{grid-column:2;grid-row:2;width:100%}
+  html body .bar1 #listControls .qwrap{display:flex;min-width:0;align-items:center}
+  html body .bar1 #listControls .qwrap:has(#moreFilterBtn){grid-column:1;grid-row:2}
+  html body .bar1 #listControls #moreFilterBtn{flex:1 1 0;min-width:0;grid-column:auto;height:38px}
+  html body .bar1 #listControls .search-row>#sortSelect{grid-column:1;grid-row:3;width:100%!important}
+  html body .bar1 #listControls .qwrap:has(#flagChips){grid-column:2;grid-row:3;display:none}
+  html body .bar1 #listControls .search-row:has(#moreFilterBtn.active) .qwrap:has(#flagChips){display:flex}
+  html body .bar1 #listControls .search-row:has(#moreFilterBtn.active) #flagChips{display:flex!important;flex:1 1 0!important;min-width:0}
+  html body .bar1 #flagChips .chip{width:100%;justify-content:center}
+  html body .bar1 .filter-row{grid-column:1/-1;margin:0;flex-wrap:wrap}
+  html body .bar1 .filter-row.open{display:flex}
+  .sel-b11{order:3}
+  .sel-acts{order:4;width:100%}
+  .sel-acts>*{flex:1 1 0;text-align:center;justify-content:center}
+}
+</style>
 </head>
 <body>
 
 <header class="spbar">
   <div class="spbar-in">
+    <a class="brand" href="./products.html?client=1" aria-label="강한사람들 STRONGPEOPLE"><b>STRONGPEOPLE</b></a>
     <nav class="spnav" aria-label="페이지 이동">
       <div class="spd" data-g="prod"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">상품 <i>▾</i></button><div class="spd-m"><a href="./products.html?client=1">전체 상품</a><a href="./sns-products.html?client=1">SNS 상품</a></div></div>
       <div class="spd has-on" data-g="list"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">채널 리스트 <i>▾</i></button><div class="spd-m"><a href="./cafe.html?client=1" class="on" aria-current="page">카페 리스트</a><a href="./index.html?client=1">핫딜 리스트</a><a href="./instagram.html?client=1">인스타 리스트</a><a href="./press.html?client=1">언론사 리스트</a></div></div>
@@ -779,6 +836,12 @@ html body .bar1 #listControls .chips{flex:0 0 auto!important;width:auto!importan
     </div>
   </div>
 
+  <a class="refbanner" href="./references.html?tab=cafe&client=1">
+    <span class="rb-tag">REFERENCE</span>
+    <span class="rb-main"><b>실제로 올라간 글 보기 <i>↗</i></b><span>카페에 실제로 올라간 질문형·정보형·후기형 글</span></span>
+    <span class="rb-go">바로가기</span>
+  </a>
+
   <div class="b11-line"><b>1+1</b><span>디럭스 이상 무료 추가</span></div>
 
   <div class="toptools">
@@ -793,7 +856,7 @@ html body .bar1 #listControls .chips{flex:0 0 auto!important;width:auto!importan
   <section class="gcards-open" aria-label="카페바이럴 등급별 단가표">
     <p class="go-h"><b>카페바이럴 등급별 단가</b> <small>VAT 별도 · 최소 10건</small></p>
       <div class="gcards">
-      <details class="gcard"><summary><h5>스탠다드</h5><span class="gc-core">원고 직접 제공 · 댓글 1 + 대댓글 1</span><span class="gc-from"><b>13,000원</b><small>/ 1건</small></span><span class="gp0">1+1 미적용</span><i class="gc-arr" aria-hidden="true">▾</i></summary><dl><div><dt><b class="gq">1건</b></dt><dd>13,000원</dd></div><div><dt><b class="gq">50건</b><em class="gr">10% 할인</em></dt><dd>585,000원</dd></div><div><dt><b class="gq">100건</b><em class="gr">15% 할인</em></dt><dd>1,105,000원</dd></div><div><dt><b class="gq">200건</b><em class="gr">20% 할인</em></dt><dd>2,080,000원</dd></div></dl><div data-gsample="스탠다드"></div></details>
+      <details class="gcard"><summary><h5>스탠다드</h5><span class="gc-core">원고 직접 제공 · 댓글 1 + 대댓글 1</span><span class="gc-from"><b>13,000원</b><small>/ 1건</small></span><i class="gc-arr" aria-hidden="true">▾</i></summary><dl><div><dt><b class="gq">1건</b></dt><dd>13,000원</dd></div><div><dt><b class="gq">50건</b><em class="gr">10% 할인</em></dt><dd>585,000원</dd></div><div><dt><b class="gq">100건</b><em class="gr">15% 할인</em></dt><dd>1,105,000원</dd></div><div><dt><b class="gq">200건</b><em class="gr">20% 할인</em></dt><dd>2,080,000원</dd></div></dl><div data-gsample="스탠다드"></div></details>
       <details class="gcard"><summary><h5>디럭스</h5><span class="gc-core">원고 작성 · 수정 2회 · 댓글 1 + 대댓글 1</span><span class="gc-from"><b>16,000원</b><small>/ 1건</small></span><span class="gp1">1+1 추가 발행 포함</span><i class="gc-arr" aria-hidden="true">▾</i></summary><dl><div><dt><b class="gq">1건</b></dt><dd>16,000원</dd></div><div><dt><b class="gq">50건</b><em class="gr">10% 할인</em></dt><dd>720,000원</dd></div><div><dt><b class="gq">100건</b><em class="gr">15% 할인</em></dt><dd>1,360,000원</dd></div><div><dt><b class="gq">200건</b><em class="gr">20% 할인</em></dt><dd>2,560,000원</dd></div></dl><div data-gsample="디럭스"></div></details>
       <details class="gcard"><summary><h5>프리미엄</h5><span class="gc-core">원고 작성 · 수정 2회 · 댓글 2 + 대댓글 2</span><span class="gc-from"><b>18,000원</b><small>/ 1건</small></span><span class="gp1">1+1 추가 발행 포함</span><i class="gc-arr" aria-hidden="true">▾</i></summary><dl><div><dt><b class="gq">1건</b></dt><dd>18,000원</dd></div><div><dt><b class="gq">50건</b><em class="gr">10% 할인</em></dt><dd>810,000원</dd></div><div><dt><b class="gq">100건</b><em class="gr">15% 할인</em></dt><dd>1,530,000원</dd></div><div><dt><b class="gq">200건</b><em class="gr">20% 할인</em></dt><dd>2,880,000원</dd></div></dl><div data-gsample="프리미엄"></div></details>
       <details class="gcard"><summary><h5>로얄</h5><span class="gc-core">원고 작성 · 수정 2회 · 댓글 5 + 대댓글 5</span><span class="gc-from"><b>35,000원</b><small>/ 1건</small></span><span class="gp1">1+1 추가 발행 포함</span><i class="gc-arr" aria-hidden="true">▾</i></summary><dl><div><dt><b class="gq">1건</b></dt><dd>35,000원</dd></div><div><dt><b class="gq">50건</b><em class="gr">10% 할인</em></dt><dd>1,575,000원</dd></div><div><dt><b class="gq">100건</b><em class="gr">15% 할인</em></dt><dd>2,975,000원</dd></div><div><dt><b class="gq">200건</b><em class="gr">20% 할인</em></dt><dd>5,600,000원</dd></div></dl><div data-gsample="로얄"></div></details>
@@ -807,7 +870,6 @@ html body .bar1 #listControls .chips{flex:0 0 auto!important;width:auto!importan
     <button type="button" class="ptab" data-panel="pRule" aria-expanded="false" aria-controls="pRule">진행 기준</button>
   </div>
   <div class="price-sheet price-body" id="pGrade" hidden>
-      <p class="price-note">다량 현금 할인: 50건 10% · 100건 15% · 200건 이상 20%(최대 20%) / 1+1 추가 발행은 디럭스(16,000원) 이상 등급만 · 최소 진행 10건 · VAT 별도</p>
 
       <div class="tbl-scroll"><table class="price-tbl">
         <thead><tr><th>등급</th><th class="num">1건</th><th class="num">50건</th><th class="num">100건</th><th class="num">200건</th></tr></thead>
@@ -818,6 +880,18 @@ html body .bar1 #listControls .chips{flex:0 0 auto!important;width:auto!importan
           <tr><td>로얄</td><td class="num">35,000</td><td class="num">1,575,000</td><td class="num">2,975,000</td><td class="num">5,600,000</td></tr>
         </tbody>
       </table></div>
+  </div>
+  <div class="price-sheet price-body" id="pOpt" hidden>
+            <table class="opt-tbl"><thead><tr><th>옵션</th><th>추가 금액</th><th>기준</th></tr></thead><tbody>
+        <tr><td>댓글 추가 <button type="button" class="qh" aria-expanded="false" aria-label="댓글 추가 기준 보기">?</button><span class="qh-pop" hidden>댓글 1개를 더 붙일 때마다 계정 1개당 · 건당 3,000원입니다.<br>예) 디럭스(댓글1+대댓글1)에 댓글 1개를 더하면 건당 16,000원 + 3,000원.</span></td><td>+3,000원</td><td>계정 1개당 · 건당</td></tr>
+        <tr><td>VIP 카페</td><td>+18,000원</td><td>건당</td></tr>
+        <tr><td>VVIP 카페</td><td>+50,000원</td><td>건당</td></tr>
+        <tr><td>야간(18:00 이후) · 주말 발행 <button type="button" class="qh" aria-expanded="false" aria-label="야간(18:00 이후) · 주말 발행 기준 보기">?</button><span class="qh-pop" hidden>평일 18:00 이후와 토·일 발행은 건당 10,000원이 붙습니다.</span></td><td>+10,000원</td><td>건당</td></tr>
+        <tr><td>리스트 외 기준 미달 카페 <button type="button" class="qh" aria-expanded="false" aria-label="리스트 외 기준 미달 카페 기준 보기">?</button><span class="qh-pop" hidden>리스트에 없는 카페도 활성 3만 명 · 비활성 5만 명 이상이면 추가금이 없습니다.<br>그보다 작은 카페는 계정당 10,000원이 붙습니다.</span></td><td>+10,000원</td><td>계정당</td></tr>
+        <tr><td>프리미엄 원고 (400~500자) <button type="button" class="qh" aria-expanded="false" aria-label="프리미엄 원고 (400~500자) 기준 보기">?</button><span class="qh-pop" hidden>400~500자 · 웨딩반지 후기 예시 (실제로 진행한 글이 아닙니다)<span class="ex-b qex">제목 : ○○에서 웨딩밴드 계약한 후기<br><br>촬영 날짜가 잡혀서 웨딩밴드를 먼저 알아봤어요. 매일 끼는 거라 장식이 많지 않은 디자인을 찾았고요.<br><br>몇 군데 돌아본 뒤 지인 소개로 ○○에 갔어요. 손에 끼워 보니 두께와 착용감 차이가 커서, 사진만 보고 정하지 않길 잘했다 싶었어요.<br><br>(이하 생략) 댓1 : 사이즈 수정도 되나요? / 작성자 : 상담 때 조건을 안내받았어요.</span></span></td><td>+5,000원</td><td>건당</td></tr>
+        <tr><td>프로페셔널 원고 (1,000~1,100자) <button type="button" class="qh" aria-expanded="false" aria-label="프로페셔널 원고 (1,000~1,100자) 기준 보기">?</button><span class="qh-pop" hidden>1,000~1,100자 · 셀프 시공 후기 예시 (실제로 진행한 글이 아닙니다)<span class="ex-b qex">제목 : 강아지 매트, 거실에 직접 깔아 본 후기<br><br>강아지가 거실에서 자주 미끄러져서 매트를 알아봤어요. 시공을 맡길지 직접 깔지 고민하다가 퍼즐형으로 골랐어요.<br><br>(중략) 치수 재는 방법, 조각 맞추는 순서, 가장자리 자르는 법, 색상 고른 이유를 사진과 함께 적었어요.<br><br>깔고 나서 강아지가 덜 미끄러지는 것 같아 마음이 놓였어요. 처음 하시는 분은 가구를 먼저 옮기고 시작하시는 게 편해요.<br><br>댓1 : 혼자서도 할 수 있나요? / 작성자 : 저는 혼자 했고, 자를 때만 시간이 걸렸어요.</span></span></td><td>+10,000원</td><td>건당</td></tr>
+        <tr><td>엘리트 원고 (5,000자 이상, 상위노출용) <button type="button" class="qh" aria-expanded="false" aria-label="엘리트 원고 (5,000자 이상, 상위노출용) 기준 보기">?</button><span class="qh-pop" hidden>네이버 검색 상위노출을 노리는 장문 원고입니다. 기본형 200~300자는 단가에 포함되고, 5,000자 이상은 건당 100,000원이 붙습니다.</span></td><td>+100,000원</td><td>건당</td></tr>
+      </tbody></table>
       <h4>2단계 전환형 카페바이럴</h4>
       <div class="tbl-scroll"><table class="price-tbl">
         <thead><tr><th>수량</th><th>댓글 구성</th><th class="num">단가</th></tr></thead>
@@ -839,19 +913,6 @@ html body .bar1 #listControls .chips{flex:0 0 auto!important;width:auto!importan
           <tr><td>20건</td><td>댓글2 + 대댓글2</td><td class="num">650,000</td></tr>
         </tbody>
       </table></div>
-
-  </div>
-  <div class="price-sheet price-body" id="pOpt" hidden>
-            <table class="opt-tbl"><thead><tr><th>옵션</th><th>추가 금액</th><th>기준</th></tr></thead><tbody>
-        <tr><td>댓글 추가</td><td>+3,000원</td><td>계정 1개당 · 건당</td></tr>
-        <tr><td>VIP 카페</td><td>+18,000원</td><td>건당</td></tr>
-        <tr><td>VVIP 카페</td><td>+50,000원</td><td>건당</td></tr>
-        <tr><td>야간(18:00 이후) · 주말 발행</td><td>+10,000원</td><td>건당</td></tr>
-        <tr><td>리스트 외 기준 미달 카페</td><td>+10,000원</td><td>계정당</td></tr>
-        <tr><td>프리미엄 원고 (400~500자)</td><td>+5,000원</td><td>건당</td></tr>
-        <tr><td>프로페셔널 원고 (1,000~1,100자)</td><td>+10,000원</td><td>건당</td></tr>
-        <tr><td>엘리트 원고 (5,000자 이상, 상위노출용)</td><td>+100,000원</td><td>건당</td></tr>
-      </tbody></table>
   </div>
   <div class="price-sheet price-body" id="pCat" hidden>
       <h4>고위험 업종 (병의원 · 코인 · 주식 · 금융 · 보험 · 법률 · 창업 · 부업)</h4>
@@ -868,7 +929,7 @@ html body .bar1 #listControls .chips{flex:0 0 auto!important;width:auto!importan
   <div class="price-sheet price-body" id="pRule" hidden>
       <ul class="price-list">
         <li>최소 10건부터 · 50건 10% / 100건 15% / 200건 이상 20% 다량 현금 할인(최대 20%)</li>
-        <li>1+1 추가 발행: 디럭스(16,000원) 이상은 삭제율 낮은 별도 카페 1건이 1:1로 더 올라갑니다. 추가분은 A/S에서 제외되고, 스탠다드(13,000원)는 1+1이 없습니다.</li>
+        <li>1+1 추가 발행: 디럭스(16,000원) 이상은 삭제율 낮은 별도 카페 1건이 1:1로 더 올라갑니다. 추가분은 A/S에서 제외됩니다.</li>
         <li>리스트 외 카페도 아래 인원 이상이면 추가금 없이 진행</li>
         <li>활성 카페 3만 명 이상 · 비활성 카페 5만 명 이상</li>
         <li>1개월 이내 삭제된 게시글은 기존 원고로 1회 무상 A/S</li>
@@ -895,9 +956,8 @@ html body .bar1 #listControls .chips{flex:0 0 auto!important;width:auto!importan
           <option value="name">카페명순</option>
           <option value="no">시트 순서</option>
         </select>
-        <button class="sel" id="viewToggle" type="button">표/카드</button>
-        <button class="sel" id="moreFilterBtn" type="button">회원수·등급·지역</button>
-        <div class="chips" id="flagChips"></div>
+        <span class="qwrap"><button class="sel" id="moreFilterBtn" type="button">회원수·등급·지역</button><button type="button" class="qh" data-qh="qhMore" aria-expanded="false" aria-label="회원수·등급·지역 설명">?</button></span>
+        <span class="qwrap"><span class="chips" id="flagChips"></span><button type="button" class="qh" data-qh="qhAct" aria-expanded="false" aria-label="활성화 설명">?</button></span>
         <button type="button" class="csvbtn" id="csvBtn" title="지금 화면에 보이는 목록을 엑셀에서 열리는 CSV 파일로 저장합니다">엑셀(CSV) 내려받기</button>
       </div>
       <div class="filter-row" id="filterRow">
@@ -916,6 +976,9 @@ html body .bar1 #listControls .chips{flex:0 0 auto!important;width:auto!importan
     </div>
   </div>
   </div>
+
+  <div class="qh-pop barpop" id="qhMore" hidden>표에 회원 수·카페 등급(숲·열매 등)·지역 칸을 같이 펼쳐서 보여 줍니다. 지역 타겟팅이 필요할 때 켜고 고르시면 됩니다.</div>
+  <div class="qh-pop barpop" id="qhAct" hidden>최근 글 리젠과 댓글 활동이 꾸준히 도는 카페 <span id="actN">1,159</span>곳을 추렸습니다.</div>
 
   <div class="summary-bar">
     <span id="resultCount">불러오는 중...</span>
@@ -985,29 +1048,33 @@ html body .bar1 #listControls .chips{flex:0 0 auto!important;width:auto!importan
 <div class="sel-bar fold" id="selBar" hidden>
   <div class="sel-in">
     <div class="sel-top">
-      <b>문의할 카페 <span class="n" id="selCount">0</span>곳 선택</b>
-      <span class="sel-amt" id="selAmt">₩0 <small>~ VAT 별도</small></span>
-      <button class="sel-fold" id="selFold" type="button" aria-expanded="false">견적 펼치기 ▴</button>
-      <button class="btn-reset" id="selClear" type="button">선택 비우기</button>
+      <b>선택 <span class="n" id="selCount">0</span>곳</b>
+      <span class="sel-amt" id="selAmt">₩0~ <small>VAT 별도</small></span>
+      <span class="sel-b11">디럭스 이상 1+1 자동 추가</span>
+      <span class="sel-acts">
+        <button class="sel-fold" id="selFold" type="button" aria-expanded="false">견적 상세 ▴</button>
+        <button class="btn-guide" id="selGuide" type="button">가이드 쓰기</button>
+        <a class="btn-kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 문의</a>
+      </span>
     </div>
-    <details class="sel-list" id="selListBox">
-      <summary>선택한 카페 목록 · <span id="selListN">0곳</span></summary>
+    <div class="sel-zone">
+      <div class="sel-q" role="group" aria-label="등급별 건수">
+        <label for="qStd">스탠다드 <small>13,000원</small><input id="qStd" data-g="std" type="number" inputmode="numeric" min="0" max="9999" step="1" placeholder="0" aria-label="스탠다드 건수"></label>
+        <label for="qDlx">디럭스 <small>16,000원</small><input id="qDlx" data-g="dlx" type="number" inputmode="numeric" min="0" max="9999" step="1" placeholder="0" aria-label="디럭스 건수"></label>
+        <label for="qPrm">프리미엄 <small>18,000원</small><input id="qPrm" data-g="prm" type="number" inputmode="numeric" min="0" max="9999" step="1" placeholder="0" aria-label="프리미엄 건수"></label>
+        <label for="qRoyal">로얄 <small>35,000원</small><input id="qRoyal" data-g="royal" type="number" inputmode="numeric" min="0" max="9999" step="1" placeholder="0" aria-label="로얄 건수"></label>
+      </div>
+      <label class="sel-opt" for="selNight"><input type="checkbox" id="selNight"><span>주말 · 야간(18:00 이후) 발행 <small>+10,000원/건</small></span></label>
+      <div class="sel-sum" id="selSum" aria-live="polite"></div>
+    </div>
+    <details class="sel-list" id="selListBox" open>
+      <summary>선택한 카페 · <span id="selListN">0곳</span></summary>
       <ul class="sel-items" id="selItems"></ul>
     </details>
-    <div class="sel-q" role="group" aria-label="등급별 건수">
-      <label for="qStd">스탠다드 <small>13,000원</small><input id="qStd" data-g="std" type="number" inputmode="numeric" min="0" max="9999" step="1" placeholder="0" aria-label="스탠다드 건수"></label>
-      <label for="qDlx">디럭스 <small>16,000원</small><input id="qDlx" data-g="dlx" type="number" inputmode="numeric" min="0" max="9999" step="1" placeholder="0" aria-label="디럭스 건수"></label>
-      <label for="qPrm">프리미엄 <small>18,000원</small><input id="qPrm" data-g="prm" type="number" inputmode="numeric" min="0" max="9999" step="1" placeholder="0" aria-label="프리미엄 건수"></label>
-      <label for="qRoyal">로얄 <small>35,000원</small><input id="qRoyal" data-g="royal" type="number" inputmode="numeric" min="0" max="9999" step="1" placeholder="0" aria-label="로얄 건수"></label>
-    </div>
-    <p class="sel-hint">카페별 건수와 등급 칸은 서로 자동으로 맞춰집니다.</p>
-    <label class="sel-opt" for="selNight"><input type="checkbox" id="selNight"><span>주말 · 야간(18:00 이후) 발행 <small>+10,000원/건</small></span></label>
-    <div class="sel-sum" id="selSum" aria-live="polite"></div>
     <div class="sel-btns">
-      <button class="btn-guide" id="selGuide" type="button">담은 카페로 바로 작성 가이드 쓰기</button>
       <button class="btn-reset" id="selCart" type="button">견적함 담기</button>
       <button class="btn-copy" id="selCopy" type="button">전체 복사</button>
-      <a class="btn-kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 문의</a>
+      <button class="btn-reset" id="selClear" type="button">선택 비우기</button>
     </div>
   </div>
 </div>
@@ -1314,7 +1381,7 @@ function buildCatTabs() {
   const hotN = d.cafes.filter(c => c[10]).length;
   const recN = d.cafes.filter(c => REC_SET.has(c)).length;
   const tabs = [];
-  tabs.push('<button class="cattab' + (D.cat === -1 && !D.special ? ' active' : '') + '" data-kind="all" type="button">업종 전체 <small>' + (base.length === d.cafes.length ? '3,000+' : base.length.toLocaleString('ko-KR')) + '</small></button>');
+  tabs.push('<button class="cattab' + (D.cat === -1 && !D.special ? ' active' : '') + '" data-kind="all" type="button">업종 전체</button>');
   d.c1s.forEach((label, i) => {
     tabs.push('<button class="cattab' + (D.cat === i ? ' active' : '') + '" data-kind="cat" data-i="' + i + '" type="button">'
       + esc(label) + ' <small>' + (counts[i] || 0).toLocaleString('ko-KR') + '</small></button>');
@@ -1361,6 +1428,8 @@ function buildChips() {
     act: d.cafes.filter(c => c[8] === 'O').length
   };
   const defs = [['act', '활성화']];
+  const actN = document.getElementById('actN');
+  if (actN) actN.textContent = counts.act.toLocaleString('ko-KR');
   const wrap = document.getElementById('flagChips');
   wrap.innerHTML = defs.map(([k, label]) =>
     '<button class="chip' + (D.flags[k] ? ' active' : '') + '" data-f="' + k + '" type="button">' + label + '<small>' + counts[k].toLocaleString('ko-KR') + '</small></button>'
@@ -1429,8 +1498,6 @@ function applyView() {
   const mode = D.mode || auto;
   document.body.classList.toggle('mode-table', mode === 'table');
   document.body.classList.toggle('mode-card', mode === 'card');
-  const btn = document.getElementById('viewToggle');
-  if (btn) btn.textContent = window.innerWidth < 760 ? (mode === 'table' ? '카드' : '표') : (mode === 'table' ? '📱 카드형' : '🖥️ 표형');
 }
 
 function chkHtml(idx) {
@@ -1544,9 +1611,9 @@ function renderList() {
 
   R = { token: (R ? R.token : 0) + 1, groups, gi: 0, ri: 0, done: 0, total: rows.length, view, body };
   groups.forEach(g => { g.el = null; });
-  document.getElementById('resultCount').innerHTML =
-    (rows.length === d.cafes.length ? '전체 <b>3,000개+</b>' : '<b>' + rows.length.toLocaleString('ko-KR') + '</b>곳')
-    + (rows.length === d.cafes.length ? '' : ' · 전체 3,000개+');
+  const full = rows.length === d.cafes.length;
+  document.getElementById('resultCount').innerHTML = full ? '' : '<b>' + rows.length.toLocaleString('ko-KR') + '</b>곳';
+  document.querySelector('.summary-bar').hidden = full;
 
   renderMore(FIRST_ROWS);
 }
@@ -1791,7 +1858,7 @@ function updateTotals() {
   const q = calcQuote();
   const n = SEL.rows.length;
   document.getElementById('selAmt').innerHTML = (n || q.N)
-    ? `${nf(q.total)}원 <small>~ VAT 별도</small>`
+    ? `₩${nf(q.total)}~ <small>VAT 별도</small>`
     : `— <small>카페를 체크하십시오</small>`;
   document.getElementById('selListN').textContent = n + '곳 · 총 ' + nf(q.N) + '건' + (q.plus ? ' (1+1 무료 ' + nf(q.plus) + '건 포함 · 총 ' + nf(q.N + q.plus) + '건 발행)' : '');
   const parts = [];
@@ -1802,7 +1869,6 @@ function updateTotals() {
   if (q.disc) parts.push(`<span>다량 할인 ${q.rate}% -${nf(q.disc)}원</span>`);
   if (q.plus) parts.unshift(`<span class="plus1">${realText(q)}</span>`);
   if (q.plus) parts.push('<span>추가분 A/S 제외</span>');
-  else if (q.N > 0) parts.push('<span class="plus1-no">스탠다드는 1+1 미적용</span>');
   if (!q.N) parts.push('<span class="warn">등급별 건수를 입력해 주십시오</span>');
   else if (q.N < MIN_QTY) parts.push(`<span class="warn">최소 진행 ${MIN_QTY}건부터입니다</span>`);
   document.getElementById('selSum').innerHTML = parts.join('');
@@ -1892,7 +1958,7 @@ function cafeQuoteText() {
   L.push(q.disc ? `- 총 ${nf(q.N)}건: ${q.rate}% -${nf(q.disc)}원` : '- 해당 없음 (50건 10% · 100건 15% · 200건 이상 20%)');
   L.push('');
   L.push('■ 1+1 추가 발행');
-  L.push(q.plus ? `- 디럭스 이상 ${nf(q.plus)}건에 삭제율 낮은 별도 카페 ${nf(q.plus)}건 1:1 추가 (추가분 A/S 제외) · 총 ${nf(q.N + q.plus)}건 발행` : '- 해당 없음 (스탠다드는 1+1 미적용 · 디럭스 16,000원 이상 등급만 적용)');
+  L.push(q.plus ? `- 디럭스 이상 ${nf(q.plus)}건에 삭제율 낮은 별도 카페 ${nf(q.plus)}건 1:1 추가 (추가분 A/S 제외) · 총 ${nf(q.N + q.plus)}건 발행` : '- 해당 없음 (디럭스 16,000원 이상 등급에 적용)');
   L.push('');
   L.push(`■ 예상 합계 ${nf(q.total)}원 (VAT 별도)`);
   if (q.N > 0 && q.N < MIN_QTY) L.push(`※ 최소 진행 ${MIN_QTY}건부터입니다.`);
@@ -1932,11 +1998,6 @@ function bind() {
   document.getElementById('tabSelect').onchange = (e) => { D.tab = Number(e.target.value); renderList(); };
   document.getElementById('regionSelect').onchange = (e) => { D.region = e.target.value; renderList(); };
   document.getElementById('memberSelect').onchange = (e) => { D.members = Number(e.target.value); renderList(); };
-  document.getElementById('viewToggle').onclick = () => {
-    D.mode = document.body.classList.contains('mode-table') ? 'card' : 'table';
-    applyView();
-    renderList();
-  };
   document.getElementById('moreFilterBtn').onclick = () => {
     const row = document.getElementById('filterRow');
     row.classList.toggle('open');
@@ -2054,9 +2115,12 @@ Promise.all([window.__cafeP, window.__recP])
 /* 엑셀(CSV) 내려받기 — 지금 화면에 보이는 목록(업종·탭·필터·검색·정렬 반영 전체) 그대로. 고객용(client=1)에서는 내부 표기를 뺀다 */
 [].forEach.call(document.querySelectorAll('.ptab'), function (b) {
   b.addEventListener('click', function () {
-    var p = document.getElementById(b.getAttribute('data-panel'));
-    p.hidden = !p.hidden;
-    b.setAttribute('aria-expanded', String(!p.hidden));
+    var open = document.getElementById(b.getAttribute('data-panel')).hidden;
+    [].forEach.call(document.querySelectorAll('.ptab'), function (x) {
+      var on = open && x === b;
+      document.getElementById(x.getAttribute('data-panel')).hidden = !on;
+      x.setAttribute('aria-expanded', String(on));
+    });
   });
 });
 document.getElementById('csvBtn').addEventListener('click', function () {
@@ -2075,14 +2139,14 @@ document.getElementById('csvBtn').addEventListener('click', function () {
   window.spCsv('강한사람들_카페리스트', ['업종', '카페명', '2차', '지역', '회원수', '발행', '랭킹', '등급', '게시 조건', '추천', '링크'], rows);
 });
 </script>
-<script src="./assets/cta.js?v=19" defer></script>
+<script src="./assets/cta.js?v=22" defer></script>
 <script src="./assets/precision.js?v=17" defer></script>
 <script src="./assets/guidepick.js?v=2"></script>
 <script src="./assets/grades.js"></script>
 <script>[].forEach.call(document.querySelectorAll('[data-gsample]'),function(b){b.innerHTML=gradeSampleHTML(b.dataset.gsample);});</script>
 <script>
 (function(){var b=document.getElementById('selBar'),f=document.getElementById('selFold');if(!b||!f)return;
-f.addEventListener('click',function(){var c=b.classList.toggle('fold');f.setAttribute('aria-expanded',String(!c));f.textContent=c?'견적 펼치기 ▴':'접기 ▾';});})();
+f.addEventListener('click',function(){var c=b.classList.toggle('fold');f.setAttribute('aria-expanded',String(!c));f.textContent=c?'견적 상세 ▴':'접기 ▾';requestAnimationFrame(syncBarHeight);});})();
 </script>
 </body>
 </html>
