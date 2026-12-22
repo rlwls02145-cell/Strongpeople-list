@@ -1,0 +1,16 @@
+# GitHub Pages(Jekyll) 배포 산출물에서만 빼는 목록. 저장소 파일과 자동화에는 영향 없음.
+# 브라우저가 직접 읽는 JSON·HTML·assets·robots.txt·sitemap.xml·llms.txt 는 넣지 않는다.
+exclude:
+  - CLAUDE.md
+  - DECISIONS.md
+  - README.md
+  - v2/RESULT.md
+  - apps_script_Code.gs
+  - apps_script_CafeFeed.gs
+  - tools
+  - data/ref_synonyms_candidates.json
+  - docs
+  - tmp
+  - _copy_audit_tmp.txt
+  - _rev_a1de6e6
+  - _rev_d918890_shots

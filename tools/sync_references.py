@@ -70,6 +70,21 @@ PENDING_DAYS = 3  # 글이 올라온 지 이 일수가 지나야 조회수를 �
 DEFAULT_GROUP = {"cafe": "📦 기타", "hotdeal": "📦 기타", "danggeun": "📦 기타",
                  "thread": "📦 기타", "blog": "✍️ 네이버 블로그"}
 HOT_RX = re.compile(r"핫딜|특가|할인|\d[\d,]{2,}\s*원|무료배송|무배|\d\+\d|%|쿠폰|공구|세일|최저가|증정")
+# 피드 분류용. HOT_RX(넓은 기준)는 is_general_post 가 그대로 쓴다.
+DEAL_RX = re.compile(r"핫딜|특가|공구|무료배송|무배|최저가|\d\+\d|쿠폰|할인코드")
+DEAL_TAG_RX = re.compile(r"^\s*[\[【(][^\]】)]*(핫딜|특가|공구)")  # 머리말 태그는 질문·후기 말이 있어도 핫딜
+ASK_RX = re.compile(r"[?？]|후기|추천|어떻|어때|괜찮|궁금|알려|고민|있을까")
+PRICE_RX = re.compile(r"\d[\d,]{2,}\s*원|\d\s*%")
+BUY_RX = re.compile(r"구매|주문|구입|판매|증정|할인|세일|최종가|톡딜|^\s*(네이버|옥션|지마켓|G마켓|11번가|쿠팡|자사)\s*\)")
+
+
+def is_hotdeal_title(title):
+    t = title or ""
+    if DEAL_TAG_RX.search(t):
+        return True
+    if ASK_RX.search(t):
+        return False
+    return bool(DEAL_RX.search(t) or (PRICE_RX.search(t) and BUY_RX.search(t)))
 
 # 2026-12-22 대표 확정: 인바운드 문의 대응을 위해 카페·스레드·핫딜의 병의원 레퍼런스를 복구한다(제외 업종 없음).
 BLOCKED_CATS = {}
@@ -161,7 +176,7 @@ def feed_candidates():
         if not u.startswith("http"):
             continue
         title = it.get("title", "")
-        out.append({"tab": "hotdeal" if HOT_RX.search(title) else "cafe", "u": u, "date": it.get("date", ""), "src": "feed",
+        out.append({"tab": "hotdeal" if is_hotdeal_title(title) else "cafe", "u": u, "date": it.get("date", ""), "src": "feed",
                     "name": (it.get("brand") or "").strip() or title[:30],
                     "cat_raw": (it.get("category_raw") or "") + " " + (it.get("brand") or "") + " " + title,
                     "title": title})
@@ -689,7 +704,8 @@ async def run(a):
             # 카페 병의원: 완화 기준 통과 또는 수치 미저장(0·0)인 최근 글만 다시 연다(3개월 밖은 반영 대상이 아님)
             clinic = (c["tab"] == "cafe" and st_cat == CLINIC_CAT and (not c["date"] or c["date"] >= cutoff)
                       and (passed or not (st[1] or st[2])))
-            if not (clinic or (c["tab"] in ("hotdeal", "thread") and passed)):
+            fresh = not c["date"] or c["date"] >= cutoff
+            if not (clinic or (c["tab"] in ("hotdeal", "thread") and passed and fresh)):
                 continue
         if c["tab"] in ("cafe", "hotdeal", "thread") and c.get("v") is not None:
             probe_v, probe_c = min(B_VIEWS, th[0]), min(MIN_COMMENTS, th[1])
@@ -767,7 +783,7 @@ async def run(a):
                 recent = (not c["date"]) or c["date"] >= cutoff
                 th = thresholds_for(c["tab"], row.get("cat") or c["cat"], row.get("tier"), sparse_thread)
                 good = (v or 0) >= th[0] or (cm or 0) >= th[1]
-                if c["tab"] in ("danggeun", "blog") or (c["tab"] in ("hotdeal", "thread") and good) or (recent and good):
+                if c["tab"] in ("danggeun", "blog") or (recent and good):
                     adds.append(row)
                     add_keys.add(rc.dedupe_key(u))
                     seen[hk] = ["A", v or 0, cm or 0]
