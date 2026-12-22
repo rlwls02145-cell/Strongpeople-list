@@ -333,6 +333,7 @@ def build(src, n, spec):
         head, c = re.subn(pat, lambda m: m.group(1) + val + m.group(2), head)
         if c != 1:
             fail("머리글 %s %d회" % (pat, c))
+    head = re.sub(r'<meta name="robots"[^>]*>\r?\n', '', head)  # 원본 태그는 빼고 아래에서 한 번만 넣는다
     head = swap(head, '<meta name="color-scheme"', '<meta name="robots" content="noindex,nofollow">\n<meta name="color-scheme"')
 
     # 첫 줄이 길어 표지(3D 책) 아랫줄이 잘리지 않게 인바운드에서만 글자를 줄인다

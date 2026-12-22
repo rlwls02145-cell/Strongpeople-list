@@ -1,0 +1,41 @@
+# 공개: 상품 안내 2종 + 작성 가이드. 채널 리스트·단가표·제안서·사내 페이지는 수집 차단
+
+# 카카오톡 등 링크 미리보기 봇 (검색·AI 수집 아님, 보낸 링크의 썸네일 유지)
+User-agent: kakaotalk-scrap
+User-agent: facebookexternalhit
+User-agent: Twitterbot
+User-agent: Slackbot-LinkExpanding
+User-agent: TelegramBot
+Allow: /
+
+User-agent: *
+Allow: /products.html
+Allow: /sns-products.html
+Allow: /guide.html
+Allow: /assets/
+Allow: /favicon.ico
+Allow: /llms.txt
+Disallow: /$
+Disallow: /cafe.html
+Disallow: /index.html
+Disallow: /press.html
+Disallow: /instagram.html
+Disallow: /references.html
+Disallow: /proposal.html
+Disallow: /proposal-in-1.html
+Disallow: /proposal-in-2.html
+Disallow: /proposal-in-3.html
+Disallow: /proposal-in-4.html
+Disallow: /staff-cafe.html
+Disallow: /proposal-1.html
+Disallow: /proposal-2.html
+Disallow: /proposal-3.html
+Disallow: /proposal-4.html
+Disallow: /proposal-5.html
+Disallow: /package-hotdeal.html
+Disallow: /references-extra.html
+Disallow: /v2/
+Disallow: /data/
+Disallow: /tools/
+
+Sitemap: https://proposal.strongpeople-ad.com/sitemap.xml
