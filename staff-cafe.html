@@ -113,6 +113,13 @@ details.fold[open]>summary{margin-bottom:12px}
 #dCart{margin:10px 0}
 #dActs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 #dActs .btn{width:100%;padding-left:8px;padding-right:8px}
+/* 17차 4D: 검색 고도화 */
+#dTb mark{background:#FFF1A8;color:inherit;border-radius:3px;padding:0 1px}
+#dRecent,#dAlt{gap:6px;align-items:center}
+#dRecent .rc{display:inline-flex}
+#dRecent .rc .chip:first-child{border-radius:999px 0 0 999px}
+#dRecent .rc .chip:last-child{border-radius:0 999px 999px 0;border-left:0;padding:6px 9px;color:var(--mut)}
+#dSortRow select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -275,7 +282,9 @@ details.fold[open]>summary{margin-bottom:12px}
       <button class="mini hide" id="dKeyTag" type="button" aria-expanded="false" aria-controls="dKeyRow">접속 키 저장됨 · 변경</button>
       <div class="row" id="dKeyRow"><span class="lbl">사내 접속 키</span><input type="password" id="dKey" class="grow" autocomplete="off" placeholder="포털 검색용 · 이 브라우저에만 저장"><button class="btn sec" id="dKeySave" type="button">저장</button><button class="btn sec" id="dKeyDel" type="button">초기화</button></div>
       <p class="note" id="dKeyMsg" style="margin:4px 0 8px"></p>
-      <div class="row"><input type="text" id="dQ" class="grow" placeholder="예: 골프, 필라테스 (2글자 이상 · 비우면 전체)" autocomplete="off" maxlength="30"><button class="btn" id="dGo" type="button">검색</button></div>
+      <div class="row"><input type="text" id="dQ" class="grow" placeholder="예: 골프 모자 -중고 (띄어쓰면 모두 포함 · 비우면 전체)" autocomplete="off" maxlength="60"><button class="btn" id="dGo" type="button">검색</button></div>
+      <div class="row" id="dRecent"></div>
+      <div class="row" id="dSortRow"><span class="lbl">정렬</span><select id="dSort" aria-label="정렬"><option value="new">최신순</option><option value="v">조회수순</option><option value="c">댓글수순</option></select><select id="dPeriod" aria-label="기간"><option value="">전체 기간</option><option value="92">최근 3개월</option></select></div>
       <div id="dFilters" style="margin-top:10px">
         <div class="row" id="dChs" style="gap:6px"></div>
         <div class="row" id="dMajors" style="gap:6px"></div>
@@ -284,6 +293,7 @@ details.fold[open]>summary{margin-bottom:12px}
         <div id="dAll" class="hide" style="margin-top:8px"></div>
       </div>
       <p class="note" id="dMsg"></p>
+      <div class="row hide" id="dAlt"></div>
       <div class="tw" id="dTbw" style="margin-top:10px;max-height:520px"><table id="dTb"><thead><tr><th>선택</th><th>발행일</th><th>카페</th><th>글 제목</th><th>분류</th><th>반응</th></tr></thead><tbody></tbody></table></div>
     </div>
     </div>
@@ -1247,8 +1257,112 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
   ];
   var D_SYN = { '차량소품': '차량소품', '애완동물': '반려동물', '애완': '반려동물', '자영업,렌탈': '자영업·창업', '자영업,창업': '자영업·창업', '자영업창업': '자영업·창업', '자영업·창업': '자영업·창업', '창업': '자영업·창업', '창업/렌탈': '자영업·창업', '자엽업,렌탈': '자영업·창업', 'f&b': 'F&B', '헹사': '행사', '건시긱': '건기식', '키즈영앙제': '키즈영양제', '가전/리빙': '리빙/가전', '주식/재테크': '주식/재테크', '건강·운동': '건강·운동' };
   var D_WORDS = ['골프', '필라테스', '요가', '헬스', '캠핑', '낚시', '등산', '자전거', '다이어트', '탈모', '유산균', '콜라겐', '비타민', '전립선', '관절', '수면', '매트리스', '소파', '청소기', '에어컨', '제습', '가습', '정수기', '냉장고', '이사', '청소', '인테리어', '이유식', '기저귀', '유모차', '카시트', '간식', '밀키트', '커피', '원피스', '신발', '가방', '선크림', '앰플', '샴푸', '치과', '한의원', '성형', '피부과', '임플란트', '교정', '보험', '대출', '주식', '청약', '영어', '수학', '자격증', '호텔', '펜션', '축제', '박람회', '강아지', '고양이', '블랙박스', '타이어', '렌탈', '웨딩'];
-  var D_POOL = null, D_HITS = [], D_BASE = [], D_SHOWN = 0, D_CART = [], D_SEQ = 0, D_F = { ch: '', major: '', sub: '', word: '' }, D_ALLSUB = false;
+  var D_POOL = null, D_HITS = [], D_BASE = [], D_SHOWN = 0, D_CART = [], D_SEQ = 0, D_F = { ch: '', major: '', sub: '', word: '', sort: 'new', days: 0 }, D_ALLSUB = false;
   var dNorm = function (s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); };
+  /* ── 유의어 사전: data/ref_synonyms.json, 못 읽으면 아래 기본 사전 ── */
+  var D_DICT_FALLBACK = {
+    groups: [
+      { canonical: '자동차', major: '자동차', aliases: ['차량'], terms: ['벤츠', 'BMW', '아우디', '그랜저', '제네시스', '쏘렌토', '카니발', '테슬라', '타이어', '블랙박스', '장기렌트|렌터카|렌트카', '리스', '차량|신차|중고차', '세차', '코팅', '썬팅|선팅'] },
+      { canonical: '뷰티', major: '뷰티', aliases: ['피부', '화장품'], terms: ['화장품', '선크림', '앰플|세럼', '샴푸', '탈모', '여드름', '피부'] },
+      { canonical: '건강', major: '건기식/의약', aliases: ['영양제', '건기식'], terms: ['영양제|건기식', '유산균', '비타민', '콜라겐', '홍삼', '관절'] },
+      { canonical: '다이어트', major: '건기식/의약', terms: ['다이어트', '체지방|뱃살', '단백질|프로틴', '붓기'] },
+      { canonical: '육아', major: '육아', aliases: ['맘'], terms: ['아기|신생아', '이유식', '기저귀', '유모차', '카시트', '임신|임산부'] },
+      { canonical: '반려동물', major: '반려동물', aliases: ['반려', '펫'], terms: ['강아지|반려견|애견', '고양이|반려묘', '사료'] },
+      { canonical: '맛집', major: '식품/F&B', aliases: ['식품'], terms: ['맛집', '식당|외식', '밀키트', '커피', '간식'] },
+      { canonical: '여행', major: '여행/문화', aliases: ['숙박'], terms: ['여행', '호텔', '펜션', '숙소', '캠핑'] },
+      { canonical: '인테리어', major: '리빙/가전', aliases: ['가전'], terms: ['인테리어|리모델링', '소파', '매트리스', '청소기', '에어컨', '냉장고', '정수기'] },
+      { canonical: '패션', major: '패션', aliases: ['잡화', '의류'], terms: ['원피스', '신발|운동화', '가방', '모자|볼캡', '골프웨어'] },
+      { canonical: '부동산', major: '금융/부동산', aliases: ['금융'], terms: ['아파트|분양', '청약', '대출', '보험', '주식'] },
+      { canonical: '교육', major: '교육', aliases: ['학원'], terms: ['학원', '영어', '수학', '자격증'] }
+    ],
+    start: ['리스'], not: { '리스': ['리스트', '리스크'], '모자': ['모자라', '모자란', '모자이크'], '세차': ['세차례'] }
+  };
+  var D_DICT = null, D_DICT_P = null, D_Q = { inc: [], exc: [], marks: [], groups: [] };
+  function dDictLoad() {
+    if (D_DICT_P) return D_DICT_P;
+    return (D_DICT_P = fetch('data/ref_synonyms.json?_=' + Date.now())
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { if (!j || !Array.isArray(j.groups)) throw new Error('형식'); return (D_DICT = j); })
+      .catch(function () { D_DICT_P = null; D_DICT = null; return D_DICT_FALLBACK; }));
+  }
+  /* 검색어 하나 → OR 로 찾을 낱말 목록. 그룹 대표어는 하위어 전체, 하위어는 같은 줄 유의어만 */
+  function dExpand(tok, dict) {
+    var words = [tok], groups = [];
+    var add = function (w) { w = dNorm(w); if (w.length >= 2 && words.indexOf(w) < 0) words.push(w); };
+    dict.groups.forEach(function (g) {
+      var heads = [g.canonical, g.group].concat(g.aliases || []).map(dNorm);
+      var lines = (g.terms || []).map(function (t) { return String(t).split('|'); });
+      if (heads.indexOf(tok) >= 0) { groups.push(g); add(g.canonical); lines.forEach(function (l) { l.forEach(add); }); return; }
+      lines.forEach(function (l) { if (l.map(dNorm).indexOf(tok) >= 0) { if (groups.indexOf(g) < 0) groups.push(g); l.forEach(add); } });
+    });
+    return { tok: tok, words: words, groups: groups };
+  }
+  function dParse(q, dict) {
+    var out = { inc: [], exc: [], marks: [], groups: [], not: dict.not || {}, start: dict.start || [] };
+    String(q || '').split(/[\s,]+/).forEach(function (raw) {
+      if (!raw) return;
+      if (raw.charAt(0) === '-') { var e = dNorm(raw.slice(1)); if (e) out.exc.push(e); return; }
+      var t = dNorm(raw); if (!t) return;
+      var x = dExpand(t, dict);
+      out.inc.push(x);
+      x.words.forEach(function (w) { if (out.marks.indexOf(w) < 0) out.marks.push(w); });
+      x.groups.forEach(function (g) { if (out.groups.indexOf(g) < 0) out.groups.push(g); });
+    });
+    return out;
+  }
+  /* 공백 없는 소문자 문자열과 원문 위치표 */
+  function dNormMap(str) {
+    var hay = '', map = [], i;
+    for (i = 0; i < str.length; i++) { var c = str.charAt(i); if (/\s/.test(c)) continue; var l = c.toLowerCase(); for (var k = 0; k < l.length; k++) map.push(i); hay += l; }
+    return { src: str, hay: hay, map: map };
+  }
+  /* 낱말 위치. loose=입력한 낱말. 입력 2자 이하·확장 3자 이하·제외어는 띄어쓰기를 넘지 않는다(이 사람 ≠ 이사).
+     not: 오탐 문구를 같은 길이로 가림 · start: 낱말 첫머리(또는 장기·차량 뒤)에서만 인정(매트리스 ≠ 리스) */
+  function dFind(nm, word, Q, loose) {
+    var hay = nm.hay, out = [];
+    ((Q.not && Q.not[word]) || []).forEach(function (bad) { bad = dNorm(bad); if (bad) hay = hay.split(bad).join(new Array(bad.length + 1).join('\u0001')); });
+    var head = (Q.start || []).indexOf(word) >= 0;
+    for (var i = hay.indexOf(word); i >= 0; i = hay.indexOf(word, i + 1)) {
+      var from = nm.map[i];
+      if (word.length <= (loose ? 2 : 3) && nm.map[i + word.length - 1] - from !== word.length - 1) continue;
+      if (head && !/(^|[^가-힣]|장기|차량|자동차|오토)$/.test(nm.src.slice(0, from))) continue;
+      out.push(i);
+    }
+    return out;
+  }
+  function dMatch(x, Q) {
+    if (!x._n) x._n = { t: dNormMap(x.title), c: dNormMap(x.cafe), s: dNormMap(x.major + ' | ' + x.sub) };
+    var n = x._n, all = [n.t, n.c, n.s];
+    if (Q.exc.some(function (e) { return all.some(function (m) { return dFind(m, e, {}).length > 0; }); })) return false;
+    return Q.inc.every(function (g) {
+      /* 입력한 낱말은 카페명까지, 확장 낱말은 제목·분류에서만 (카페명 오탐 방지) */
+      return all.some(function (m) { return dFind(m, g.tok, Q, true).length > 0; }) ||
+        g.words.some(function (w) { return w !== g.tok && (dFind(n.t, w, Q).length > 0 || dFind(n.s, w, Q).length > 0); });
+    });
+  }
+  /* 제목 형광펜: 원문 위치를 되짚어 <mark>, 조각마다 esc */
+  function dMark(title, Q) {
+    if (!Q.marks.length) return esc(title);
+    var nm = dNormMap(title), on = [], i;
+    var typed = Q.inc.map(function (g) { return g.tok; });
+    Q.marks.forEach(function (w) { dFind(nm, w, Q, typed.indexOf(w) >= 0).forEach(function (p) { for (var j = nm.map[p]; j <= nm.map[p + w.length - 1]; j++) on[j] = 1; }); });
+    var out = '', from = 0;
+    for (i = 1; i <= title.length; i++) if (i === title.length || !on[i] !== !on[from]) { var part = esc(title.slice(from, i)); out += on[from] ? '<mark>' + part + '</mark>' : part; from = i; }
+    return out;
+  }
+  function dNum(metric, label) {
+    var m = String(metric || '').match(new RegExp(label + '\\s*([0-9][0-9,.]*)\\s*(만|천)?'));
+    return m ? parseFloat(m[1].replace(/,/g, '')) * (m[2] === '만' ? 10000 : m[2] === '천' ? 1000 : 1) : -1;
+  }
+  /* ── 최근 검색어(6개) ── */
+  var D_RKEY = 'sp_staff_ref_recent', D_FAV = ['자동차', '뷰티', '건강', '다이어트', '육아', '맛집'];
+  function dRecentGet() { try { var a = JSON.parse(localStorage.getItem(D_RKEY) || '[]'); return Array.isArray(a) ? a.filter(function (v) { return typeof v === 'string'; }) : []; } catch (e) { return []; } }
+  function dRecentSet(a) { try { localStorage.setItem(D_RKEY, JSON.stringify(a.slice(0, 6))); } catch (e) {} dRecentRender(); }
+  function dRecentRender() {
+    var r = dRecentGet();
+    $('dRecent').innerHTML = (r.length ? '<span class="note">최근</span>' + r.map(function (q, i) { return '<span class="rc"><button class="chip" type="button" data-dq="' + esc(q) + '">' + esc(q) + '</button><button class="chip" type="button" data-ddel="' + i + '" aria-label="' + esc(q) + ' 삭제">×</button></span>'; }).join('') : '') +
+      '<span class="note">자주 찾는</span>' + D_FAV.map(function (q) { return '<button class="chip" type="button" data-dq="' + q + '">' + q + '</button>'; }).join('');
+  }
   /* 분류 표기 정리: 이모지·공백 제거, 구분자(/·,) 앞뒤 공백 제거, 같은 말 합치기 */
   function dCat(raw) {
     var s = String(raw || '').replace(/[^0-9A-Za-z가-힣&\/·,\- ]/g, ' ').replace(/\s*([\/·,])\s*/g, '$1').replace(/\s+/g, ' ').trim();
@@ -1323,21 +1437,63 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
       .finally(function () { clearTimeout(timer); });
   }
   function dSearch() {
-    var q = $('dQ').value.trim(), n = dNorm(q);
-    if (n.length === 1) { $('dMsg').innerHTML = '<span class="warn">2글자 이상 입력해야 합니다.</span>'; return; }
+    var q = $('dQ').value.trim().replace(/\s+/g, ' ');
+    if (q.split(/[\s,]+/).some(function (t) { return t.charAt(0) !== '-' && t.length === 1; })) { $('dMsg').innerHTML = '<span class="warn">검색어는 2글자 이상이어야 합니다.</span>'; return; }
     var seq = ++D_SEQ;
     $('dMsg').textContent = '검색 중…';
-    var local = function (why) {
-      return dLoad().then(function (rows) {
-        return { rows: n ? rows.filter(function (x) { return dNorm(x.title + x.cafe + x.major + x.sub).indexOf(n) >= 0; }) : rows, src: '로컬 풀(최근 3개월 발행분 + 공개 레퍼런스)' + (why ? ' · 포털 미연결: ' + why : '') };
-      });
-    };
-    (n ? dPortal(q).then(function (rows) { return { rows: rows, src: '포털 검색' }; }, function (e) { return local(e.message); }) : local(''))
-      .then(function (res) {
-        if (seq !== D_SEQ) return;
-        D_BASE = res.rows; D_F.major = ''; D_F.sub = ''; D_F.word = '';
-        dApply(res.src);
-      }).catch(function (e) { if (seq === D_SEQ) $('dMsg').innerHTML = '<span class="warn">검색 실패: ' + esc(e.message) + '</span>'; });
+    if (q) dRecentSet([q].concat(dRecentGet().filter(function (v) { return v !== q; })));
+    var first = q.split(/[\s,]+/).filter(function (t) { return t && t.charAt(0) !== '-'; })[0] || '';
+    /* 로컬 풀에서 확장 검색하고, 포털이 열려 있으면 첫 검색어 결과를 더한다 */
+    var portal = first ? dPortal(first).then(function (rows) { return { rows: rows }; }, function (e) { return { rows: [], why: e.message }; }) : Promise.resolve({ rows: [] });
+    Promise.all([dDictLoad(), dLoad(), portal]).then(function (a) {
+      if (seq !== D_SEQ) return;
+      var dict = a[0], po = a[2], Q = dParse(q, dict);
+      /* 포털은 첫 검색어를 서버에서 걸렀으므로 그 낱말은 다시 거르지 않는다 */
+      var rest = { inc: Q.inc.slice(1), exc: Q.exc, marks: Q.marks, not: Q.not, start: Q.start };
+      var rows = dUniq(a[1].filter(function (x) { return dMatch(x, Q); }).concat(po.rows.filter(function (x) { return dMatch(x, rest); })));
+      D_Q = Q; D_BASE = rows; D_F.major = ''; D_F.sub = ''; D_F.word = '';
+      var src = po.rows.length ? '포털 + 로컬 풀' : '로컬 풀(발행 이력 + 공개 레퍼런스)' + (po.why ? ' · 포털 미연결: ' + po.why : '');
+      var syn = Q.inc.reduce(function (n, g) { return n + g.words.length - 1; }, 0);
+      if (syn) src += ' · 유의어 ' + syn + '개 함께 검색';
+      if (Q.exc.length) src += ' · 제외: ' + Q.exc.join(', ');
+      if (!D_DICT) src += ' · 기본 사전 사용';
+      dApply(src);
+    }).catch(function (e) { if (seq === D_SEQ) $('dMsg').innerHTML = '<span class="warn">검색 실패: ' + esc(e.message) + '</span>'; });
+  }
+  /* 결과가 3건 미만이면 대분류 전체 보기·관련 키워드를 제안 */
+  function dAlt() {
+    var box = $('dAlt'), Q = D_Q;
+    if (D_HITS.length >= 3 || !Q.inc.length || !D_POOL) { box.classList.add('hide'); box.innerHTML = ''; return; }
+    var dict = D_DICT || D_DICT_FALLBACK, majors = [], words = [];
+    var addM = function (m) { if (m && m !== '기타/미분류' && majors.indexOf(m) < 0) majors.push(m); };
+    Q.groups.forEach(function (g) { addM(g.major); });
+    D_BASE.forEach(function (x) { addM(x.major); });
+    Q.inc.forEach(function (g) { addM(dCat(g.tok).major); });
+    (Q.groups.length ? Q.groups : dict.groups).forEach(function (g) {
+      (Q.groups.length ? (g.terms || []) : [g.canonical]).forEach(function (t) { words.push(String(t).split('|')[0]); });
+    });
+    Q.inc.forEach(function (g) { if (Q.inc.length > 1) words.unshift(g.tok); });
+    var seen = {};
+    words = words.filter(function (w) {
+      var one = { inc: [{ tok: dNorm(w), words: [dNorm(w)] }], exc: Q.exc, not: Q.not, start: Q.start };
+      if (seen[w] || (Q.inc.length === 1 && Q.inc[0].tok === dNorm(w))) return false;
+      seen[w] = 1;
+      return D_POOL.some(function (x) { return dMatch(x, one); });
+    }).slice(0, 8);
+    box.innerHTML = '<span class="note">결과가 적습니다.</span>' +
+      majors.slice(0, 3).map(function (m) { return '<button class="btn sec" type="button" data-dwide="' + esc(m) + '">' + esc(m) + ' 전체 보기</button>'; }).join('') +
+      words.map(function (w) { return '<button class="chip" type="button" data-dq="' + esc(w) + '">' + esc(w) + '</button>'; }).join('');
+    box.classList.remove('hide');
+  }
+  function dWide(major) {
+    var seq = ++D_SEQ;
+    $('dQ').value = '';
+    dLoad().then(function (rows) {
+      if (seq !== D_SEQ) return;
+      D_Q = { inc: [], exc: [], marks: [], groups: [], not: {}, start: [] }; D_BASE = rows;
+      D_F.ch = ''; D_F.sub = ''; D_F.word = ''; D_F.days = 0; D_F.major = major; $('dPeriod').value = '';
+      dApply('로컬 풀 · ' + major + ' 전체');
+    });
   }
   var D_SRC = '';
   function dChip(attr, val, label, on) { return '<button class="chip" type="button" ' + attr + '="' + esc(val) + '" aria-pressed="' + !!on + '">' + esc(label) + '</button>'; }
@@ -1348,7 +1504,8 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
   }
   function dApply(src) {
     if (src !== undefined) D_SRC = src;
-    var inCh = D_BASE.filter(function (x) { return !D_F.ch || x.ch === D_F.ch; });
+    var since = D_F.days ? new Date(Date.now() + 9 * 3600000 - D_F.days * 86400000).toISOString().slice(0, 10) : '';
+    var inCh = D_BASE.filter(function (x) { return (!D_F.ch || x.ch === D_F.ch) && (!since || x.date >= since); });
     var mj = dCount(inCh, 'major');
     $('dChs').innerHTML = D_CHANNELS.map(function (c) { return dChip('data-dch', c[0], c[1], D_F.ch === c[0]); }).join('');
     var mjX = $('dMajors').scrollLeft;
@@ -1368,7 +1525,13 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     $('dAll').innerHTML = D_ALLSUB ? D_MAJORS.filter(function (m) { return mj[m]; }).map(function (m) { return '<div class="row"><span class="lbl">' + esc(m) + '</span><div class="row" style="gap:6px;flex:1 1 300px">' + dSubChips(inCh, m) + '</div></div>'; }).join('') : '';
     $('dAllBtn').textContent = D_ALLSUB ? '전체 세부 분류 접기' : '전체 세부 분류 펼치기';
     D_HITS = inCh.filter(function (x) { return (!D_F.major || x.major === D_F.major) && (!D_F.sub || x.sub === D_F.sub) && (!D_F.word || x.title.indexOf(D_F.word) >= 0); });
-    $('dMsg').textContent = '검색 결과 ' + D_HITS.length.toLocaleString() + '건 · ' + D_SRC;
+    var key = D_F.sort === 'v' ? '조회' : D_F.sort === 'c' ? '댓글' : '', measured = 0;
+    if (key) {
+      D_HITS.forEach(function (x) { x._k = dNum(x.metric, key); if (x._k >= 0) measured++; });
+      D_HITS.sort(function (a, b) { return b._k - a._k || (a.date < b.date ? 1 : a.date > b.date ? -1 : 0); });
+    } else D_HITS.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+    $('dMsg').textContent = '검색 결과 ' + D_HITS.length.toLocaleString() + '건 · ' + D_SRC + (key ? ' · ' + key + '수 있는 ' + measured.toLocaleString() + '건을 위에 정렬' : '');
+    dAlt();
     D_SHOWN = 0; $('dTb').querySelector('tbody').innerHTML = ''; $('dTbw').scrollTop = 0;
     dMore();
   }
@@ -1378,7 +1541,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     var picked = {}; D_CART.forEach(function (x) { picked[x.url] = 1; });
     var from = D_SHOWN; D_SHOWN = Math.min(D_HITS.length, D_SHOWN + 200);
     $('dTb').querySelector('tbody').insertAdjacentHTML('beforeend', D_HITS.slice(from, D_SHOWN).map(function (x, i) {
-      var link = /^https?:\/\//i.test(x.url) ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.title || x.url) + '</a>' : esc(x.title);
+      var link = /^https?:\/\//i.test(x.url) ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' + (x.title ? dMark(x.title, D_Q) : esc(x.url)) + '</a>' : dMark(x.title, D_Q);
       return '<tr><td><input type="checkbox" data-d="' + (from + i) + '"' + (picked[x.url] ? ' checked' : '') + ' aria-label="선택"></td><td>' + dCell(x.date, '발행일 없음') + '</td><td>' + dCell(x.cafe, '카페명 없음') + '</td><td style="white-space:normal;min-width:240px">' + link + '</td><td>' + dCell(x.sub, '분류 없음') + '</td><td>' + dCell(x.metric, '반응 수치 없음') + '</td></tr>';
     }).join(''));
   }
@@ -1400,10 +1563,13 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
   }
   function dB64(t) { var b = new TextEncoder().encode(t), s = ''; b.forEach(function (c) { s += String.fromCharCode(c); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function dText() {
-    var title = $('dTitle').value.trim(), met = $('dMetric').checked;
-    return '[강한사람들] ' + (title ? title + ' ' : '') + '진행 사례\n\n' + D_CART.map(function (x, i) {
-      return (i + 1) + '. [' + x.sub + '] ' + x.title + (x.cafe ? ' · ' + x.cafe : '') + (met && x.metric ? ' (' + x.metric + ')' : '') + '\n' + x.url;
-    }).join('\n\n');
+    var title = $('dTitle').value.trim(), met = $('dMetric').checked, names = {};
+    D_CHANNELS.forEach(function (c) { if (c[0]) names[c[0]] = c[1]; });
+    var one = function (v) { return String(v || '').replace(/\s+/g, ' ').trim(); };
+    return '[강한사람들] ' + (title ? title + ' ' : '') + '진행 사례\n\n' + D_CART.map(function (x) {
+      var head = [names[x.ch], one(x.cafe)].filter(Boolean).join(' · ') || '사례';
+      return '[' + head + '] ' + one(x.title) + (met && x.metric ? ' — ' + one(x.metric) : '') + ' / ' + x.url;
+    }).join('\n');
   }
   function dShareUrl() {
     var met = $('dMetric').checked, title = $('dTitle').value.trim();
@@ -1414,7 +1580,17 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     return new URL('references.html?client=1', location.href).href + '#pick=' + dB64(JSON.stringify(data));
   }
   function dInit() {
-    dKeyState(); dCartRender();
+    dKeyState(); dCartRender(); dRecentRender(); dDictLoad();
+    var pick = function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-dq')) { $('dQ').value = b.getAttribute('data-dq'); dSearch(); }
+      else if (b.hasAttribute('data-ddel')) { var r = dRecentGet(); r.splice(+b.getAttribute('data-ddel'), 1); dRecentSet(r); }
+      else if (b.hasAttribute('data-dwide')) dWide(b.getAttribute('data-dwide'));
+    };
+    $('dRecent').addEventListener('click', pick);
+    $('dAlt').addEventListener('click', pick);
+    $('dSort').addEventListener('change', function () { D_F.sort = this.value; dApply(); });
+    $('dPeriod').addEventListener('change', function () { D_F.days = +this.value || 0; dApply(); });
     $('tabD').addEventListener('click', function () { if (!D_POOL && !D_BASE.length) dSearch(); });
     $('dKeySave').addEventListener('click', function () {
       var v = $('dKey').value.trim(); if (!v) { dKeyState('키를 입력해야 합니다.'); return; }

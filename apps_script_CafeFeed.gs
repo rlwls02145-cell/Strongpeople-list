@@ -16,7 +16,7 @@
  *   syncCafeFeedToGitHub()
  *     → 최근 30일 유효 URL(삭제 제외·cafe.naver.com 게시글만·URL 중복 제거)을 뽑고
  *     → GitHub 에 있는 기존 feed를 받아 30일 구간만 새 값으로 갈아끼우고
- *     → 3개월(92일)보다 오래된 항목은 덜어낸 뒤
+ *     → 30일 구간 밖 기존 항목은 날짜와 관계없이 전부 남긴 뒤 (주간·야간 전체 이력 유지, 대표 확정)
  *     → Contents API 로 data/cafe_feed.json 커밋 (내용이 같으면 커밋하지 않음)
  *   주 1회 시간 트리거(setupCafeFeedTrigger)가 위 함수를 부른다.
  *   트리거 등록은 최초 1회 수동 실행. 이후에는 계속 돈다.
@@ -27,7 +27,7 @@
 
 var FEED_PATH = 'data/cafe_feed.json';
 var FEED_WINDOW_DAYS = 30;   // 매주 다시 읽어 갈아끼우는 구간
-var FEED_KEEP_DAYS = 92;     // 파일에 남기는 기간(3개월)
+var FEED_KEEP_DAYS = null;   // 파일에 남기는 기간(일). null = 무제한(전체 이력)
 var FEED_DAY_ID = '1_mxwQuogahODPT0J24wFSS0iEytJuEkAQwSF9tml2V8';
 var FEED_DAY_TAB = '발행이력';
 var FEED_NIGHT_ID = '1XKOiH_1OF-AIcE75LbBrLfplbFen7ppcjeBcHv3t5Kc';
@@ -188,16 +188,16 @@ function feedGetRemote_(token) {
   return { sha: sha, payload: payload };
 }
 
-/** 30일 구간만 새 값으로 바꾸고 3개월 밖은 덜어낸 항목 목록 */
+/** 30일 구간만 새 값으로 바꾸고 나머지 기존 항목은 전부 남긴 목록 (FEED_KEEP_DAYS 가 숫자일 때만 잘라낸다) */
 function feedMerge_(oldItems, fresh, windowEnd) {
-  var cutoff = feedShift_(FEED_KEEP_DAYS);
+  var cutoff = FEED_KEEP_DAYS ? feedShift_(FEED_KEEP_DAYS) : '';
   var merged = [];
   var kept = 0;
   for (var i = 0; i < oldItems.length; i++) {
     var it = oldItems[i];
     if (!it || !it.url || !it.date) continue;
     if (it.date >= fresh.from && it.date <= windowEnd) continue; // 창 안은 시트 값으로 대체
-    if (it.date < cutoff) continue;                             // 3개월 밖은 뺀다
+    if (it.date < cutoff) continue;                             // 보관 기간을 정했을 때만 뺀다
     merged.push(it);
     kept++;
   }
@@ -294,7 +294,7 @@ function testCafeFeed_() {
   var fresh = collectCafeFeed(FEED_WINDOW_DAYS);
   var merged = feedMerge_(remote.payload.items || [], fresh, feedShift_(0));
   console.log('합치면 ' + merged.items.length + '건 (신규 ' + merged.added + ' · 유지 ' + merged.kept +
-              ' · 창내 ' + fresh.items.length + ') · 컷오프 ' + merged.cutoff);
+              ' · 창내 ' + fresh.items.length + ') · 컷오프 ' + (merged.cutoff || '없음(전체 유지)'));
   return { push: perms.push, sha: remote.sha, existing: (remote.payload.items || []).length,
            merged: merged.items.length, added: merged.added };
 }

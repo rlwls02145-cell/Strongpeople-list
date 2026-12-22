@@ -1,0 +1,1060 @@
+{
+ "feed_range": {
+  "from": "2026-09-20",
+  "to": "2026-12-20"
+ },
+ "feed_count": 12454,
+ "count": 150,
+ "candidates": [
+  {
+   "word": "창고형약국",
+   "count": 206,
+   "category": "약국",
+   "share": 0.96,
+   "example": "창고형약국 추석 세일하네요"
+  },
+  {
+   "word": "음처기",
+   "count": 215,
+   "category": "가전",
+   "share": 0.9,
+   "example": "음처기 추천 받아요 요리 배우는 중인데요ㅋㅋ"
+  },
+  {
+   "word": "세이브존",
+   "count": 170,
+   "category": "마트행사",
+   "share": 0.86,
+   "example": "목요일 세이브존 단감 골라담기 눈치게임 성공할까요 ㅠㅠ"
+  },
+  {
+   "word": "올록담",
+   "count": 142,
+   "category": "건기식",
+   "share": 0.89,
+   "example": "올록담 올리브3 먹고 혈당 스파이크 방지 중!"
+  },
+  {
+   "word": "이불",
+   "count": 130,
+   "category": "리빙",
+   "share": 0.9,
+   "example": "강아지랑 같이 자니 이불 빨래가 일상이네요ㅠ"
+  },
+  {
+   "word": "금괴뽑기",
+   "count": 130,
+   "category": "문화",
+   "share": 0.77,
+   "example": "안산 쪽 가시는 분들, 금괴뽑기 도전 어떠세요?"
+  },
+  {
+   "word": "트리트먼트",
+   "count": 101,
+   "category": "뷰티",
+   "share": 0.94,
+   "example": "손상헤어 트리트먼트 향이 빨리 날아간다 싶었는데"
+  },
+  {
+   "word": "헬씨드",
+   "count": 90,
+   "category": "건기식",
+   "share": 0.98,
+   "example": "헬씨드 콜레우스 유산균 드뎌 주문했어요"
+  },
+  {
+   "word": "가격",
+   "count": 137,
+   "category": "약국",
+   "share": 0.64,
+   "example": "이 가격 가능한가유ㅠㅠ브랜드 가을 신상 실내복 상하세트 5,900원!!!🔥무배까지!!"
+  },
+  {
+   "word": "크림",
+   "count": 112,
+   "category": "뷰티",
+   "share": 0.78,
+   "example": "육아에 치여 살다 엄마가 챙겨준 크림ㅠㅠ"
+  },
+  {
+   "word": "가열식",
+   "count": 87,
+   "category": "리빙/가전",
+   "share": 0.91,
+   "example": "초음파 가습기 말고 가열식으로 사려는데"
+  },
+  {
+   "word": "카드",
+   "count": 83,
+   "category": "카드",
+   "share": 0.93,
+   "example": "혜택 골라쓰는 카드 신기하네요"
+  },
+  {
+   "word": "올리브",
+   "count": 85,
+   "category": "건기식",
+   "share": 0.81,
+   "example": "올록담 올리브3 먹고 혈당 스파이크 방지 중!"
+  },
+  {
+   "word": "임플란트",
+   "count": 76,
+   "category": "병의원",
+   "share": 0.89,
+   "example": "부산남구 임플란트 엄마 모시고 가려는데요~"
+  },
+  {
+   "word": "약국",
+   "count": 97,
+   "category": "약국",
+   "share": 0.64,
+   "example": "창고형약국 처음 가봤는데 약국 맞나 싶었음"
+  },
+  {
+   "word": "로청",
+   "count": 99,
+   "category": "리빙/가전",
+   "share": 0.62,
+   "example": "로청 놓을자리 없다는건 제 생각이었네요ㅎ"
+  },
+  {
+   "word": "안산",
+   "count": 84,
+   "category": "문화",
+   "share": 0.71,
+   "example": "안산 쪽 가시는 분들, 금괴뽑기 도전 어떠세요?"
+  },
+  {
+   "word": "개최",
+   "count": 56,
+   "category": "축제",
+   "share": 1.0,
+   "example": "🎊 제2회 쌍문시장 육육난장 바베큐 축제 개최"
+  },
+  {
+   "word": "에스테틱",
+   "count": 54,
+   "category": "뷰티",
+   "share": 0.98,
+   "example": "부모님 특별한 추석 선물 추천 귀네테르 에스테틱 관리"
+  },
+  {
+   "word": "오메",
+   "count": 68,
+   "category": "건기식",
+   "share": 0.76,
+   "example": "오메가3 이 가격이면 싼거같아요"
+  },
+  {
+   "word": "마운자",
+   "count": 58,
+   "category": "약국",
+   "share": 0.88,
+   "example": "창고형약국에서 마운자로 샀어요"
+  },
+  {
+   "word": "리얼타민",
+   "count": 49,
+   "category": "건기식",
+   "share": 1.0,
+   "example": "알약 삼키기 힘든 사람이 리얼타민 멀티팩 먹어본 후기"
+  },
+  {
+   "word": "기말고사",
+   "count": 48,
+   "category": "교육",
+   "share": 1.0,
+   "example": "중3 2학기 기말고사 준비 벌써 시작하세요?"
+  },
+  {
+   "word": "캔디",
+   "count": 46,
+   "category": "건기식",
+   "share": 1.0,
+   "example": "붓기 캔디 올록담 올레CD 먹어보신 분 계실까요?"
+  },
+  {
+   "word": "치과",
+   "count": 47,
+   "category": "병의원",
+   "share": 0.96,
+   "example": "추석연휴에 문여는 치과 있을까요??"
+  },
+  {
+   "word": "얼굴",
+   "count": 71,
+   "category": "뷰티",
+   "share": 0.63,
+   "example": "얼굴 좀 작아지려다가 낭패 ㅠ"
+  },
+  {
+   "word": "ppf",
+   "count": 45,
+   "category": "자동차",
+   "share": 0.96,
+   "example": "브이쿨 PPF 출시 얘기 들으신분 있나요~"
+  },
+  {
+   "word": "학기",
+   "count": 41,
+   "category": "교육",
+   "share": 1.0,
+   "example": "고1 2학기 중간고사 앞두고 저만 조급한가요"
+  },
+  {
+   "word": "눈밑",
+   "count": 40,
+   "category": "뷰티",
+   "share": 1.0,
+   "example": "둘째 낳고 눈밑이 시커매요..ㅠ"
+  },
+  {
+   "word": "명동",
+   "count": 42,
+   "category": "뷰티",
+   "share": 0.95,
+   "example": "명동에서 가방 안사고 받아왔어요~"
+  },
+  {
+   "word": "어린",
+   "count": 53,
+   "category": "건기식",
+   "share": 0.72,
+   "example": "구미 어린이 치과 드디어 울음없이 다녀왔어요ㅋㅋㅋ"
+  },
+  {
+   "word": "멀티팩",
+   "count": 38,
+   "category": "건기식",
+   "share": 1.0,
+   "example": "알약 삼키기 힘든 사람이 리얼타민 멀티팩 먹어본 후기"
+  },
+  {
+   "word": "던롭필",
+   "count": 48,
+   "category": "리빙",
+   "share": 0.79,
+   "example": "논현 침대 매장 돌아보다 던롭필로 천연 라텍스 체험했어요"
+  },
+  {
+   "word": "올레",
+   "count": 39,
+   "category": "건기식",
+   "share": 0.97,
+   "example": "붓기 캔디 올록담 올레CD 먹어보신 분 계실까요?"
+  },
+  {
+   "word": "캡슐",
+   "count": 41,
+   "category": "건기식",
+   "share": 0.9,
+   "example": "올리브유 캡슐 먹기 시작하고 변비 직빵 해결ㅋㅋ"
+  },
+  {
+   "word": "티히히",
+   "count": 38,
+   "category": "뷰티",
+   "share": 0.95,
+   "example": "명동 뷰티플레이에 티히히 팝업 생겼어요"
+  },
+  {
+   "word": "isa",
+   "count": 36,
+   "category": "금융",
+   "share": 1.0,
+   "example": "ISA 한도 확인 경품에 조명도 있네요?!"
+  },
+  {
+   "word": "스케이트",
+   "count": 40,
+   "category": "취미",
+   "share": 0.9,
+   "example": "성인 스케이트 레슨, 드디어 정착할 곳 찾은 것 같습니다"
+  },
+  {
+   "word": "검단신도시",
+   "count": 39,
+   "category": "부동산",
+   "share": 0.9,
+   "example": "검단신도시 아파트 추천부탁드려요~~"
+  },
+  {
+   "word": "여수",
+   "count": 41,
+   "category": "여행",
+   "share": 0.83,
+   "example": "여수에서 저녁 먹고 배도 타봤어요"
+  },
+  {
+   "word": "아토피",
+   "count": 54,
+   "category": "의약품",
+   "share": 0.63,
+   "example": "아토피 연고 성분까지 보려니 어렵네요..."
+  },
+  {
+   "word": "귀네테르",
+   "count": 34,
+   "category": "뷰티",
+   "share": 1.0,
+   "example": "부모님 특별한 추석 선물 추천 귀네테르 에스테틱 관리"
+  },
+  {
+   "word": "반짝이",
+   "count": 34,
+   "category": "축제",
+   "share": 1.0,
+   "example": "✨ 별이 반짝이는 골목으로 놀러 오세요! ✨"
+  },
+  {
+   "word": "별이",
+   "count": 34,
+   "category": "축제",
+   "share": 1.0,
+   "example": "✨ 별이 반짝이는 골목으로 놀러 오세요! ✨"
+  },
+  {
+   "word": "올리브오일",
+   "count": 34,
+   "category": "건기식",
+   "share": 1.0,
+   "example": "올리브3으로 아침 공복 올리브오일 효능 보고있네요"
+  },
+  {
+   "word": "골목",
+   "count": 38,
+   "category": "축제",
+   "share": 0.89,
+   "example": "✨ 별이 반짝이는 골목으로 놀러 오세요! ✨"
+  },
+  {
+   "word": "싱크대",
+   "count": 43,
+   "category": "리빙",
+   "share": 0.77,
+   "example": "살면서 싱크대 교체하신분 계세요"
+  },
+  {
+   "word": "어린이오메",
+   "count": 35,
+   "category": "건기식",
+   "share": 0.94,
+   "example": "어린이오메가3 챙겨서 주말 외박 다녀왔어요.."
+  },
+  {
+   "word": "주방",
+   "count": 53,
+   "category": "가전",
+   "share": 0.62,
+   "example": "주방 싱크대만 바꿔도 괜찮을까요ㅠ"
+  },
+  {
+   "word": "계좌",
+   "count": 36,
+   "category": "금융",
+   "share": 0.89,
+   "example": "계좌 수익률보다 매매 습관 보여주는 게 중요한 것 같아요"
+  },
+  {
+   "word": "중간고사",
+   "count": 33,
+   "category": "교육",
+   "share": 0.97,
+   "example": "고1 2학기 중간고사 앞두고 저만 조급한가요"
+  },
+  {
+   "word": "키친타올",
+   "count": 32,
+   "category": "리빙",
+   "share": 1.0,
+   "example": "롯데온 불효자 뽑아쓰는 치킨타올 (키친타올) 800매 5,610원 무배"
+  },
+  {
+   "word": "혀클리너",
+   "count": 32,
+   "category": "리빙",
+   "share": 1.0,
+   "example": "양치는 했는데 입이 텁텁해요ㅠ 혀클리너도 써야 할까요?"
+  },
+  {
+   "word": "물막",
+   "count": 30,
+   "category": "리빙",
+   "share": 1.0,
+   "example": "큰 볼 헹굴 때 물이 쏟아져요ㅋㅋ 싱크대 물막이 도움 될까요?"
+  },
+  {
+   "word": "짜유짜유",
+   "count": 32,
+   "category": "건기식",
+   "share": 0.91,
+   "example": "짜유짜유는 애플망고맛이라 관심 보이네요..."
+  },
+  {
+   "word": "콜레우스",
+   "count": 32,
+   "category": "건기식",
+   "share": 0.91,
+   "example": "아침 산책 끝나고 콜레우스 유산균"
+  },
+  {
+   "word": "판테놀",
+   "count": 32,
+   "category": "뷰티",
+   "share": 0.91,
+   "example": "머리끝 자를까 하다가 판테놀 트리트먼트 써보는중"
+  },
+  {
+   "word": "계란",
+   "count": 30,
+   "category": "마트행사",
+   "share": 0.97,
+   "example": "낼은 계란, 모레는 단감 ㅋㅋㅋ 세이브존 출근도장 찍어요"
+  },
+  {
+   "word": "선행학습",
+   "count": 29,
+   "category": "교육",
+   "share": 1.0,
+   "example": "기말고사 준비하다 구멍난 단원 발견했어요 선행학습은 그 다음인가요"
+  },
+  {
+   "word": "즐기",
+   "count": 32,
+   "category": "축제",
+   "share": 0.88,
+   "example": "🎈아이와 함께 즐기는 가을밤 야시장! 「2026 둘러밤마실」 개최✨"
+  },
+  {
+   "word": "야시장",
+   "count": 29,
+   "category": "축제",
+   "share": 0.97,
+   "example": "🎈아이와 함께 즐기는 가을밤 야시장! 「2026 둘러밤마실」 개최✨"
+  },
+  {
+   "word": "가을밤",
+   "count": 28,
+   "category": "축제",
+   "share": 1.0,
+   "example": "🎈아이와 함께 즐기는 가을밤 야시장! 「2026 둘러밤마실」 개최✨"
+  },
+  {
+   "word": "둘러밤마실",
+   "count": 28,
+   "category": "축제",
+   "share": 1.0,
+   "example": "🎈아이와 함께 즐기는 가을밤 야시장! 「2026 둘러밤마실」 개최✨"
+  },
+  {
+   "word": "바베큐",
+   "count": 28,
+   "category": "축제",
+   "share": 1.0,
+   "example": "🎊 제2회 쌍문시장 육육난장 바베큐 축제 개최"
+  },
+  {
+   "word": "쌍문시장",
+   "count": 28,
+   "category": "축제",
+   "share": 1.0,
+   "example": "🎊 제2회 쌍문시장 육육난장 바베큐 축제 개최"
+  },
+  {
+   "word": "육육난장",
+   "count": 28,
+   "category": "축제",
+   "share": 1.0,
+   "example": "🎊 제2회 쌍문시장 육육난장 바베큐 축제 개최"
+  },
+  {
+   "word": "어깨",
+   "count": 34,
+   "category": "병의원",
+   "share": 0.82,
+   "example": "부모님 뭉친 어깨 림프 순환 귀네테르 에스테틱"
+  },
+  {
+   "word": "올인원",
+   "count": 34,
+   "category": "건기식",
+   "share": 0.82,
+   "example": "리얼타민 올인원 멀티팩 한팩에 어떤게 들어있나요^^"
+  },
+  {
+   "word": "라벨",
+   "count": 32,
+   "category": "식품",
+   "share": 0.84,
+   "example": "광주는 라벨 이벤트 없어서 집에서 만들었어요"
+  },
+  {
+   "word": "빼빼",
+   "count": 31,
+   "category": "식품",
+   "share": 0.84,
+   "example": "대구에서도 빼빼로 라벨 됩니다.."
+  },
+  {
+   "word": "헤어오일",
+   "count": 32,
+   "category": "뷰티",
+   "share": 0.81,
+   "example": "헤어오일 향 좋다고 친구가 물어봤어요~"
+  },
+  {
+   "word": "금괴",
+   "count": 27,
+   "category": "문화",
+   "share": 0.93,
+   "example": "안산에서 영상으로 보던 금괴 뽑기 하네요 ㅎㅎ"
+  },
+  {
+   "word": "irp",
+   "count": 25,
+   "category": "금융",
+   "share": 1.0,
+   "example": "IRP 이벤트도 올해 받은 혜택부터 봐야겠네요"
+  },
+  {
+   "word": "블박",
+   "count": 25,
+   "category": "자동차",
+   "share": 1.0,
+   "example": "문콕 확인하려고 옆 블박도 보시는지요?"
+  },
+  {
+   "word": "화장",
+   "count": 25,
+   "category": "뷰티",
+   "share": 1.0,
+   "example": "날씨 조금 쌀쌀해졌다고 이제 화장이 뜨기시작합니다. ㅠㅠ"
+  },
+  {
+   "word": "모레",
+   "count": 27,
+   "category": "마트행사",
+   "share": 0.89,
+   "example": "모레 목요일 세이브존 햇단감 10개 9980원 메모요 ㅋㅋ"
+  },
+  {
+   "word": "헤어에센스",
+   "count": 27,
+   "category": "뷰티",
+   "share": 0.89,
+   "example": "자를까 말까 하다가 헤어에센스로 버텨봤어요"
+  },
+  {
+   "word": "겨울방학",
+   "count": 30,
+   "category": "교육",
+   "share": 0.8,
+   "example": "겨울방학 우리 아이들 에너지 방전시키기 좋은 실내 액티비티"
+  },
+  {
+   "word": "목요일",
+   "count": 25,
+   "category": "마트행사",
+   "share": 0.96,
+   "example": "목요일 세이브존 단감 골라담기 눈치게임 성공할까요 ㅠㅠ"
+  },
+  {
+   "word": "강습",
+   "count": 26,
+   "category": "취미",
+   "share": 0.92,
+   "example": "공릉동 스케이트장에 찐 국가대표 쌤 강습 열렸대요!"
+  },
+  {
+   "word": "쿼드락",
+   "count": 33,
+   "category": "차량소품",
+   "share": 0.7,
+   "example": "쿼드락 쓰시는 분 계신가요?"
+  },
+  {
+   "word": "손상헤어",
+   "count": 24,
+   "category": "뷰티",
+   "share": 0.96,
+   "example": "손상헤어 트리트먼트 향이 빨리 날아간다 싶었는데"
+  },
+  {
+   "word": "기출문제",
+   "count": 23,
+   "category": "교육",
+   "share": 1.0,
+   "example": "사립중학교 기출문제 다들 구하셨나요ㅠ"
+  },
+  {
+   "word": "코스트코",
+   "count": 27,
+   "category": "F&B",
+   "share": 0.85,
+   "example": "코스트코 하남점 제주청귤 캐모마일 블렌딩 티"
+  },
+  {
+   "word": "실내",
+   "count": 26,
+   "category": "취미",
+   "share": 0.85,
+   "example": "주말에 가족들 다 같이 즐길 수 있는 프리미엄 실내 스포츠 추천"
+  },
+  {
+   "word": "빙상",
+   "count": 24,
+   "category": "취미",
+   "share": 0.92,
+   "example": "빙상 엘리트 선수반 준비하는 분들 참고할 만한 클래스 떴네요"
+  },
+  {
+   "word": "침구",
+   "count": 32,
+   "category": "리빙",
+   "share": 0.69,
+   "example": "혼수 침구는 무난한 색으로 고르셨어요??"
+  },
+  {
+   "word": "가실",
+   "count": 35,
+   "category": "마트행사",
+   "share": 0.63,
+   "example": "명동 가실 분들 요거 들러보세요"
+  },
+  {
+   "word": "뽑기",
+   "count": 35,
+   "category": "문화",
+   "share": 0.63,
+   "example": "지피덤 뽑기 탄력으로 골랐어요..ㅠ"
+  },
+  {
+   "word": "신메뉴",
+   "count": 22,
+   "category": "F&B",
+   "share": 1.0,
+   "example": "우지커피 에스프레소 신메뉴 나온대요ㅎㅎ"
+  },
+  {
+   "word": "다이소",
+   "count": 36,
+   "category": "카드",
+   "share": 0.61,
+   "example": "다이소 할인카드도 있었군요??"
+  },
+  {
+   "word": "스피드스케이팅",
+   "count": 24,
+   "category": "취미",
+   "share": 0.88,
+   "example": "스피드스케이팅 폼 교정, 정체기 오신 분들을 위한 고급 정보"
+  },
+  {
+   "word": "올리브유",
+   "count": 24,
+   "category": "건기식",
+   "share": 0.88,
+   "example": "올리브유 캡슐 먹기 시작하고 변비 직빵 해결ㅋㅋ"
+  },
+  {
+   "word": "환급금",
+   "count": 24,
+   "category": "금융",
+   "share": 0.88,
+   "example": "자동차보험 환급금 그냥 쓰기 아까워서요"
+  },
+  {
+   "word": "알파",
+   "count": 26,
+   "category": "건기식",
+   "share": 0.81,
+   "example": "녹여먹는 알파CD 올록담 올레CD 드셔보신분??"
+  },
+  {
+   "word": "내신",
+   "count": 21,
+   "category": "교육",
+   "share": 1.0,
+   "example": "2학기 기말고사 중학교 내신이랑 선행 중에 뭐부터 하나요"
+  },
+  {
+   "word": "눈썹",
+   "count": 22,
+   "category": "뷰티",
+   "share": 0.91,
+   "example": "안양바니앤피그 눈썹 남친 데려가볼까용"
+  },
+  {
+   "word": "카르",
+   "count": 29,
+   "category": "차량소품",
+   "share": 0.69,
+   "example": "카르도 처음 사려는데 모델 추천 좀 부탁드립니다"
+  },
+  {
+   "word": "런칭",
+   "count": 20,
+   "category": "뷰티",
+   "share": 1.0,
+   "example": "티히히 오트시카 크림 오늘 런칭가 떴네요 🤍"
+  },
+  {
+   "word": "먹기",
+   "count": 27,
+   "category": "건기식",
+   "share": 0.74,
+   "example": "올리브유 캡슐 먹기 시작하고 변비 직빵 해결ㅋㅋ"
+  },
+  {
+   "word": "업체",
+   "count": 27,
+   "category": "인테리어",
+   "share": 0.74,
+   "example": "전주 인테리어 업체 어디가 괜찮나요?"
+  },
+  {
+   "word": "상비약",
+   "count": 28,
+   "category": "약국",
+   "share": 0.71,
+   "example": "여행 n회차 상비약 파우치 공유합니다 ㅎ"
+  },
+  {
+   "word": "스포츠",
+   "count": 23,
+   "category": "취미",
+   "share": 0.83,
+   "example": "주말에 가족들 다 같이 즐길 수 있는 프리미엄 실내 스포츠 추천"
+  },
+  {
+   "word": "위치",
+   "count": 23,
+   "category": "어플",
+   "share": 0.83,
+   "example": "위치가 집에서 안움직이길래 봤더니.."
+  },
+  {
+   "word": "오픽",
+   "count": 19,
+   "category": "교육",
+   "share": 1.0,
+   "example": "영어 손놓은지 5년인데 오픽 IH 가능할까요??"
+  },
+  {
+   "word": "음쓰",
+   "count": 19,
+   "category": "가전",
+   "share": 1.0,
+   "example": "음쓰 냉동실에 넣는 거 그만하려구요.."
+  },
+  {
+   "word": "이불세트",
+   "count": 19,
+   "category": "리빙",
+   "share": 1.0,
+   "example": "이불세트랑 잠옷 바꾸니 잠자리만 새사람ㅋㅋㅋㅋ"
+  },
+  {
+   "word": "상견례",
+   "count": 21,
+   "category": "건기식",
+   "share": 0.9,
+   "example": "상견례 준비하면서 제가 챙긴건 많은데 제가 준비가 안되어 있더라고요..?"
+  },
+  {
+   "word": "바디워시",
+   "count": 27,
+   "category": "뷰티",
+   "share": 0.67,
+   "example": "키즈텐 키즈 바디워시 씻기다 제 손도 봤어요"
+  },
+  {
+   "word": "송파",
+   "count": 19,
+   "category": "병의원",
+   "share": 0.95,
+   "example": "송파 사랑니 남편 끌고 가야겠어요....ㅋㅋ"
+  },
+  {
+   "word": "스케이팅",
+   "count": 19,
+   "category": "취미",
+   "share": 0.95,
+   "example": "주말 부부 동반이나 커플 취미로 롱트랙 스케이팅 추천해 봅니다"
+  },
+  {
+   "word": "먼지떨",
+   "count": 18,
+   "category": "리빙",
+   "share": 1.0,
+   "example": "천장형 에어컨 주변 먼지 청소할 먼지떨이 찾아요"
+  },
+  {
+   "word": "전체임플란트",
+   "count": 18,
+   "category": "병의원",
+   "share": 1.0,
+   "example": "부산 전체임플란트 부모님 해드리신분요ㅠ"
+  },
+  {
+   "word": "지피덤",
+   "count": 18,
+   "category": "뷰티",
+   "share": 1.0,
+   "example": "지피덤 팝업 웰컴 코인 놓칠뻔했네요;;"
+  },
+  {
+   "word": "캐시백",
+   "count": 18,
+   "category": "카드",
+   "share": 1.0,
+   "example": "해외 직구 많은 달 기준으로 캐시백, 수수료 비교"
+  },
+  {
+   "word": "힙시트",
+   "count": 18,
+   "category": "유아",
+   "share": 1.0,
+   "example": "답답하지 않은 힙시트 찾으신다면 추천"
+  },
+  {
+   "word": "핫팩",
+   "count": 24,
+   "category": "리빙/생활",
+   "share": 0.71,
+   "example": "핫팩 붙였다가 배가 벌겋게 됐어요.... ㅜㅜ"
+  },
+  {
+   "word": "네쇼라",
+   "count": 21,
+   "category": "핫딜",
+   "share": 0.81,
+   "example": "네쇼라) 엠엘비키즈 기모세트도 할인들어가요 (27일 11시)"
+  },
+  {
+   "word": "따땃망토",
+   "count": 17,
+   "category": "반려동물",
+   "share": 1.0,
+   "example": "따땃망토 요거 쓰시는분 계신가요"
+  },
+  {
+   "word": "문콕",
+   "count": 17,
+   "category": "자동차",
+   "share": 1.0,
+   "example": "문콕 수리 견적이 생각보다 세네요;;"
+  },
+  {
+   "word": "와이퍼",
+   "count": 17,
+   "category": "자동차",
+   "share": 1.0,
+   "example": "와이퍼 보통 언제 교체하시나요?"
+  },
+  {
+   "word": "잘하",
+   "count": 22,
+   "category": "병의원",
+   "share": 0.77,
+   "example": "용인 교정 잘하는 곳 추천좀 해주세요ㅠ"
+  },
+  {
+   "word": "병원비",
+   "count": 18,
+   "category": "금융",
+   "share": 0.94,
+   "example": "와이프가 병원비 조회해보라길래 해봤더니"
+  },
+  {
+   "word": "침구세트",
+   "count": 18,
+   "category": "리빙",
+   "share": 0.94,
+   "example": "침구세트 사진 찍다가 창문 자국을 봤어여.."
+  },
+  {
+   "word": "고를",
+   "count": 19,
+   "category": "리빙",
+   "share": 0.89,
+   "example": "차량용 방향제 고를 때 제가 본 것들"
+  },
+  {
+   "word": "온스타일",
+   "count": 22,
+   "category": "리빙",
+   "share": 0.73,
+   "example": "CJ온스타일) 올록담 올리브3 브라이언 모바일라이브 최대 600원대~"
+  },
+  {
+   "word": "의정부점",
+   "count": 18,
+   "category": "리빙/가전",
+   "share": 0.89,
+   "example": "매드포갈릭 의정부점 스탬프 모으는거 있던데요"
+  },
+  {
+   "word": "르샤인",
+   "count": 16,
+   "category": "병의원",
+   "share": 1.0,
+   "example": "체험 갔다가 르샤인 발톱 10회 결제하고 왔어요ㅋㅋㅋ"
+  },
+  {
+   "word": "엘리트",
+   "count": 17,
+   "category": "취미",
+   "share": 0.94,
+   "example": "빙상 엘리트 선수반 준비하는 분들 참고할 만한 클래스 떴네요"
+  },
+  {
+   "word": "드리미",
+   "count": 19,
+   "category": "리빙",
+   "share": 0.84,
+   "example": "드리미 행사 링크 저장해뒀어요"
+  },
+  {
+   "word": "베개",
+   "count": 19,
+   "category": "리빙",
+   "share": 0.84,
+   "example": "목에 가로줄 생긴 거 보고 목주름 베개로 바꿨어요"
+  },
+  {
+   "word": "공복",
+   "count": 16,
+   "category": "건기식",
+   "share": 0.94,
+   "example": "올리브3으로 아침 공복 올리브오일 효능 보고있네요"
+  },
+  {
+   "word": "미생물",
+   "count": 16,
+   "category": "가전",
+   "share": 0.94,
+   "example": "음식물처리기 추천 부탁드려요 미생물 관리가 저랑 안맞네요"
+  },
+  {
+   "word": "치료",
+   "count": 16,
+   "category": "병의원",
+   "share": 0.94,
+   "example": "얼굴 사마귀 치료.. 흉터 없이 제거 가능한가요"
+  },
+  {
+   "word": "디오디",
+   "count": 15,
+   "category": "리빙/가전",
+   "share": 1.0,
+   "example": "큰거온다…. 맥스 디오디 콜라보"
+  },
+  {
+   "word": "열보호에센스",
+   "count": 20,
+   "category": "뷰티",
+   "share": 0.75,
+   "example": "매일 고데기 하는 사람 열보호에센스 드디어 찾았어요!!"
+  },
+  {
+   "word": "염증",
+   "count": 15,
+   "category": "건기식",
+   "share": 1.0,
+   "example": "올리브오일 챙겨 먹고 몸속 염증 없애기 체감중"
+  },
+  {
+   "word": "올레시디",
+   "count": 15,
+   "category": "건기식",
+   "share": 1.0,
+   "example": "올록담 올레시디 다이어트용으로 어때요?"
+  },
+  {
+   "word": "학평",
+   "count": 15,
+   "category": "교육",
+   "share": 1.0,
+   "example": "출근길에 받은 10월 학평 자료 집에 와서 뽑아줬어요"
+  },
+  {
+   "word": "수술",
+   "count": 17,
+   "category": "병의원",
+   "share": 0.88,
+   "example": "수술하고 크림 다들 어떤 거 바르셨나요?"
+  },
+  {
+   "word": "종로",
+   "count": 17,
+   "category": "약국",
+   "share": 0.88,
+   "example": "창고형약국 탈모약 가격 비교하고 종로 안가도 되겠더라구요"
+  },
+  {
+   "word": "고덕",
+   "count": 16,
+   "category": "병의원",
+   "share": 0.88,
+   "example": "평택 고덕 사랑니발치 직장 다니면서 하신분요"
+  },
+  {
+   "word": "하체",
+   "count": 16,
+   "category": "취미",
+   "share": 0.88,
+   "example": "하체 부종, 종아리 부종 관리 에스테틱 추천 가양점 귀네테르"
+  },
+  {
+   "word": "국채",
+   "count": 14,
+   "category": "금융",
+   "share": 1.0,
+   "example": "퇴직연금 그냥 방치해 둔 분 저 말고 또 계시죠? (국채 청약 팁)"
+  },
+  {
+   "word": "몸속",
+   "count": 14,
+   "category": "건기식",
+   "share": 1.0,
+   "example": "올리브오일 챙겨 먹고 몸속 염증 없애기 체감중"
+  },
+  {
+   "word": "손태영",
+   "count": 14,
+   "category": "뷰티",
+   "share": 1.0,
+   "example": "손태영 유튜브에서 바르던 크림 뭔지 아시는분!!"
+  },
+  {
+   "word": "시험대비",
+   "count": 14,
+   "category": "교육",
+   "share": 1.0,
+   "example": "고1 아이 중간고사 시험대비.."
+  },
+  {
+   "word": "예상문제",
+   "count": 14,
+   "category": "교육",
+   "share": 1.0,
+   "example": "고1 중간고사 직전에 풀기 좋은 무료 예상문제 구해요~"
+  },
+  {
+   "word": "올리락토",
+   "count": 14,
+   "category": "건기식",
+   "share": 1.0,
+   "example": "올리락토 액상 유산균 목넘김 어떤가요???? 시럽맛 나나요?"
+  },
+  {
+   "word": "트레이더스",
+   "count": 14,
+   "category": "리빙/가전",
+   "share": 1.0,
+   "example": "이마트 트레이더스 의정부점 오픈하면 이거부터 사러 가야겠네요ㅋㅋ"
+  }
+ ]
+}

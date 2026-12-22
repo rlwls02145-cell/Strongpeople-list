@@ -1,0 +1,31 @@
+name: suggest-synonyms
+# 매주 월요일 10:00 KST(01:00 UTC) + 수동: 발행 피드에서 유의어 사전 후보를 뽑아 data/ref_synonyms_candidates.json 만 커밋한다.
+on:
+  schedule:
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: suggest-synonyms
+  cancel-in-progress: false
+jobs:
+  suggest:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/suggest_synonyms.py
+      - name: 바뀐 것만 커밋·푸시
+        run: |
+          git add data/ref_synonyms_candidates.json
+          git diff --cached --quiet && { echo "변경 없음"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: 유의어 후보 갱신 ($(TZ=Asia/Seoul date +%F))"
+          git -c rebase.autoStash=true pull --rebase origin main
+          git push
