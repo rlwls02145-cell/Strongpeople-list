@@ -333,7 +333,7 @@ def check_packages(folder):
         # 병의원 추천·사다리 구성: 정가 합계 = 유료 구성 합, 무료 추가 상당액 = 무료 구성 합
         for plan in re.findall(r'data-plan="(\d+만 원 구성\|[^"]*정가 합계[^"]*)"', t):
             seen += 1
-            m = re.search(r"(\d+)만 원 구성\|유료 (.*?) \(정가 합계 ([\d,]+)원\) · 무료 추가 (.*?) \(([\d,]+)원 상당\)", plan)
+            m = re.search(r"(\d+)만 원 구성\|(?:유료|기본) (.*?) \(정가 합계 ([\d,]+)원\) · 무료 추가 (.*?) \(([\d,]+)원 상당\)", plan)
             try:
                 man, paid_s, paid_won, free_s, free_won = m.groups()
                 a = sum(PRICE[k] * n for k, n in plan_items(paid_s))
