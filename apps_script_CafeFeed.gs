@@ -294,6 +294,11 @@ function syncCafeFeedToGitHub() {
   }
 
   var split = feedSplit_(merged.items);
+  var oldArchive = (remote.archive.payload.items || []).length;
+  if (oldArchive > 500 && split.archive.length < oldArchive * 0.9) {
+    throw new Error('아카이브가 기존(' + oldArchive + '건)의 90% 미만(' + split.archive.length +
+                    '건) — 이상 징후라 커밋하지 않고 중단');
+  }
   var now = Utilities.formatDate(new Date(), 'Asia/Seoul', "yyyy-MM-dd'T'HH:mm:ssZ");
   var info = null;   // 최근 피드에 적어 두는 아카이브 요약 (사내 검색 화면이 파일 유무를 이 값으로 안다)
   if (split.archive.length) {
