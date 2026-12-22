@@ -192,6 +192,7 @@
     + '.spfloat a.p{background:#8FCBD2;border-color:#8FCBD2;color:#08262B}'
     + '.spfloat a:hover{filter:brightness(.94)}'
     + '@media (max-width:768px){.spfloat{right:10px;gap:8px}.spfloat a{width:52px;height:52px;font-size:9px}.spfloat a svg{width:19px;height:19px}}'
+    + '@media (max-width:700px){.spfloat a{width:42px;height:42px;gap:0}.spfloat a span{display:none}}'
     + '@media print{.spfloat{display:none}}';
   document.head.appendChild(css);
   var ICON = {
