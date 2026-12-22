@@ -73,6 +73,8 @@ HOT_RX = re.compile(r"핫딜|특가|할인|\d[\d,]{2,}\s*원|무료배송|무배
 
 # 2026-12-22 대표 확정: 인바운드 문의 대응을 위해 카페·스레드·핫딜의 병의원 레퍼런스를 복구한다(제외 업종 없음).
 BLOCKED_CATS = {}
+# 2026-12-22 대표 확정: 카페 병의원 인바운드 문의 대응 완화 기준 500+/5+ 및 독립 그룹 예외
+CLINIC_CAT, CLINIC_LABEL, CLINIC_TH = "병의원", "🏥 병의원", (500, 5)
 
 
 # ───────────────────────── 소스 읽기 ─────────────────────────
@@ -312,7 +314,8 @@ def merge_groups(data):
         for g in groups:
             if g is other or g is general:
                 continue
-            if rc.strip_emoji(g["label"]) in cats and len(g["rows"]) < CAT_MIN:
+            if (rc.strip_emoji(g["label"]) in cats and len(g["rows"]) < CAT_MIN
+                    and not (tab == "cafe" and g["label"] == CLINIC_LABEL)):  # 카페 병의원은 건수와 무관하게 독립 유지
                 for r in g["rows"]:
                     r.setdefault("k", rc.strip_emoji(g["label"]))
                 other["rows"] += g["rows"]
@@ -449,7 +452,9 @@ def tier_of_row(r):
 
 
 def thresholds_for(tab, cat, tier=None, sparse_thread=()):
-    """(조회 하한, 댓글 하한). 핫딜은 3군별, 스레드는 10건 미만 카테고리만 300+/3+."""
+    """(조회 하한, 댓글 하한). 카페 병의원은 500+/5+, 핫딜은 3군별, 스레드는 10건 미만 카테고리만 300+/3+."""
+    if tab == "cafe" and cat == CLINIC_CAT:
+        return CLINIC_TH
     if tab == "hotdeal":
         return HOT_TIER_TH.get(tier or "open", (MIN_VIEWS, MIN_COMMENTS))
     if tab == "thread" and cat in sparse_thread:
@@ -560,7 +565,9 @@ def regroup(data, tab):
     base = DEFAULT_GROUP[tab]
     for r in sorted(auto, key=score, reverse=True):
         lbl = rc.label_for([g for g in groups if g["rows"] or g["label"] != base], r["cat"])
-        if lbl is None and r["cat"] != rc.OTHER_KEY and (tab == "thread" or count.get(r["cat"], 0) >= CAT_CAP):
+        if lbl is None and tab == "cafe" and r["cat"] == CLINIC_CAT:
+            lbl = CLINIC_LABEL  # 건수 제한(CAT_CAP·CAT_MIN) 예외
+        elif lbl is None and r["cat"] != rc.OTHER_KEY and (tab == "thread" or count.get(r["cat"], 0) >= CAT_CAP):
             lbl = "🗂️ " + r["cat"]
         lbl = lbl or base
         g = next((x for x in groups if x["label"] == lbl), None)
@@ -678,7 +685,11 @@ async def run(a):
             # 새 기준(핫딜 3군·스레드 빈 칸 300+/3+)을 저장된 수치가 통과하면 재확인 대상으로 연다
             st_cat = st[3] if len(st) > 3 and st[3] else c["cat"]
             th_l = THREAD_SPARSE_TH if (c["tab"] == "thread" and st_cat == rc.OTHER_KEY) else thresholds_for(c["tab"], st_cat, tier, sparse_thread)
-            if not (c["tab"] in ("hotdeal", "thread") and ((st[1] or 0) >= th_l[0] or (st[2] or 0) >= th_l[1])):
+            passed = (st[1] or 0) >= th_l[0] or (st[2] or 0) >= th_l[1]
+            # 카페 병의원: 완화 기준 통과 또는 수치 미저장(0·0)인 최근 글만 다시 연다(3개월 밖은 반영 대상이 아님)
+            clinic = (c["tab"] == "cafe" and st_cat == CLINIC_CAT and (not c["date"] or c["date"] >= cutoff)
+                      and (passed or not (st[1] or st[2])))
+            if not (clinic or (c["tab"] in ("hotdeal", "thread") and passed)):
                 continue
         if c["tab"] in ("cafe", "hotdeal", "thread") and c.get("v") is not None:
             probe_v, probe_c = min(B_VIEWS, th[0]), min(MIN_COMMENTS, th[1])
