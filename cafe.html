@@ -211,6 +211,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
   .flag.no { color: var(--ink-3); opacity: .8; }
   .pub-yes { color: var(--good-ink); font-weight: 700; }
   .pub-wait { color: var(--ink-3); font-weight: 600; }
+  .td-pub { white-space: nowrap; }
 
   .table-area { display: none; }
   .multi-grid { display: grid; grid-template-columns: 1fr; gap: 12px; align-items: start; }
@@ -389,7 +390,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
   .client-badge {
     font-size: 10px; font-weight: 800; letter-spacing: .02em;
     background: rgba(255,255,255,.22); color: #fff; padding: 1px 7px; border-radius: 999px;
-    vertical-align: middle;
+    vertical-align: 2px; margin-left: 6px;
   }
   .client-link {
     font: inherit; font-size: 11px; font-weight: 700; color: #fff;
@@ -826,6 +827,7 @@ html body.sp-wide #selBar .sel-top{flex-wrap:nowrap;gap:10px}
 html body.sp-wide #selBar .sel-top>b,html body.sp-wide #selBar .sel-amt{white-space:nowrap}
 html body.sp-wide #selBar .sel-acts{display:flex;gap:6px;flex:none}
 html body.sp-wide #selBar .sel-acts .btn-guide{flex:none;width:auto;white-space:nowrap;padding:0 16px}
+html body.sp-wide #selBar .sel-acts .btn-copy{width:auto;white-space:nowrap;padding:0 16px}
 html body.sp-wide #selBar .sel-acts .sel-fold{white-space:nowrap}
 html body.sp-wide #selBar .sel-q{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}
 @media (min-width:900px){
@@ -844,6 +846,9 @@ html body.sp-wide #selBar .sel-q{grid-template-columns:repeat(4,minmax(0,1fr));m
   html body.sp-wide #selBar .sel-top .sel-amt{margin-left:0}
   html body.sp-wide #selBar .sel-q label{font-size:10.5px}
   html body.sp-wide #selBar .sel-q label small{font-size:9.5px}
+  html body.sp-wide #selBar .sel-top{flex-wrap:wrap}
+  html body.sp-wide #selBar .sel-top .sel-acts{flex:1 1 100%;margin-left:0}
+  html body.sp-wide #selBar .sel-top .sel-acts>.spdock-go,html body.sp-wide #selBar .sel-top .sel-acts>.spdock-copy{flex:1 1 0!important}
 }
 </style>
 </head>
@@ -851,7 +856,7 @@ html body.sp-wide #selBar .sel-q{grid-template-columns:repeat(4,minmax(0,1fr));m
 
 <header class="spbar">
   <div class="spbar-in">
-    <a class="brand" href="./products.html?client=1" aria-label="강한사람들 STRONGPEOPLE"><b>STRONGPEOPLE</b></a>
+    <a class="brand" href="./products.html?client=1" aria-label="강한사람들 STRONGPEOPLE"><b>STRONGPEOPLE<span class="client-badge client-only">고객용</span></b></a>
     <nav class="spnav" aria-label="페이지 이동">
       <div class="spd" data-g="prod"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">상품 <i>▾</i></button><div class="spd-m"><a href="./products.html?client=1">전체 상품</a><a href="./sns-products.html?client=1">SNS 상품</a></div></div>
       <div class="spd has-on" data-g="list"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">채널 리스트 <i>▾</i></button><div class="spd-m"><a href="./cafe.html?client=1" class="on" aria-current="page">카페 리스트</a><a href="./index.html?client=1">핫딜 리스트</a><a href="./instagram.html?client=1">인스타 리스트</a><a href="./press.html?client=1">언론사 리스트</a></div></div>
@@ -1086,6 +1091,7 @@ html body.sp-wide #selBar .sel-q{grid-template-columns:repeat(4,minmax(0,1fr));m
       <span class="sel-acts">
         <button class="sel-fold" id="selFold" type="button" aria-expanded="false">상세 ▴</button>
         <button class="btn-guide spdock-go" id="selGuide" type="button">가이드 쓰기</button>
+        <button class="btn-copy spdock-copy" id="selCopy" type="button">카톡용 요약 복사</button>
       </span>
     </div>
     <div class="sel-zone">
@@ -1104,7 +1110,6 @@ html body.sp-wide #selBar .sel-q{grid-template-columns:repeat(4,minmax(0,1fr));m
     </details>
     <div class="sel-btns">
       <button class="btn-reset" id="selCart" type="button">견적함 담기</button>
-      <button class="btn-copy spdock-copy" id="selCopy" type="button">카톡용 요약 복사</button>
       <button class="btn-reset" id="selClear" type="button">선택 비우기</button>
     </div>
   </div>
@@ -1222,7 +1227,7 @@ function bindClientLink() {
   btn.onclick = () => {
     const u = new URL(location.href);
     u.searchParams.set('client', '1');
-    sqCopy(u.toString(), '고객용 링크를 복사했습니다. 이 링크를 고객에게 보내십시오.');
+    sqCopy(u.toString(), '고객용 링크를 복사했습니다. 이 링크를 고객에게 보내 주세요.');
   };
 }
 applyClientNav();

@@ -291,12 +291,14 @@
     border-bottom: 1px solid var(--line); margin: 8px 0;
   }
   .side-item {
-    display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 0;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0;
     border-bottom: 1px dashed var(--line); font-size: 12px;
   }
   .side-item:last-child { border-bottom: none; }
-  .side-item-name { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .side-item-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .side-item-name { display: flex; align-items: center; flex: 1 1 0; font-weight: 600; min-width: 0; white-space: nowrap; }
+  .side-item-name .src-tag { flex: none; }
+  .side-item-name .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .side-item-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; white-space: nowrap; }
   .qty-ctrl {
     display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 6px;
     overflow: hidden; background: var(--surface-sub);
@@ -441,7 +443,7 @@
   .client-badge {
     font-size: 10px; font-weight: 800; letter-spacing: .02em;
     background: rgba(255,255,255,.22); color: #fff; padding: 1px 7px; border-radius: 999px;
-    vertical-align: middle;
+    vertical-align: 2px; margin-left: 6px;
   }
   .client-link {
     font: inherit; font-size: 11px; font-weight: 700; color: #fff;
@@ -640,7 +642,7 @@ html body.sp-wide .cmp-table .cmp-pill{display:flex;align-items:center;justify-c
 
 <header class="spbar">
   <div class="spbar-in">
-    <a class="brand" href="./products.html?client=1" aria-label="강한사람들 STRONGPEOPLE"><b>STRONGPEOPLE</b></a>
+    <a class="brand" href="./products.html?client=1" aria-label="강한사람들 STRONGPEOPLE"><b>STRONGPEOPLE<span class="client-badge client-only">고객용</span></b></a>
     <nav class="spnav" aria-label="페이지 이동">
       <div class="spd" data-g="prod"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">상품 <i>▾</i></button><div class="spd-m"><a href="./products.html?client=1">전체 상품</a><a href="./sns-products.html?client=1">SNS 상품</a></div></div>
       <div class="spd has-on" data-g="list"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">채널 리스트 <i>▾</i></button><div class="spd-m"><a href="./cafe.html?client=1">카페 리스트</a><a href="./index.html?client=1">핫딜 리스트</a><a href="./instagram.html?client=1">인스타 리스트</a><a href="./press.html?client=1" class="on" aria-current="page">언론사 리스트</a></div></div>
@@ -962,7 +964,7 @@ function bindClientLink() {
   btn.onclick = () => {
     const u = new URL(location.href);
     u.searchParams.set('client', '1');
-    sqCopy(u.toString(), '고객용 링크를 복사했습니다. 이 링크를 고객에게 보내십시오.');
+    sqCopy(u.toString(), '고객용 링크를 복사했습니다. 이 링크를 고객에게 보내 주세요.');
   };
 }
 applyClientNav();
@@ -1056,7 +1058,7 @@ function applyData(d) {
   STATE.script = SQ.bySrc('press').some(it => it.script);
   document.getElementById('noticeBody').textContent =
     '· 원고 작성 요청 시 건당 +20,000원이 추가됩니다 (원고 없이 진행 시 단가 그대로).\n' + d.notice +
-    '\n\n· 모든 단가는 VAT 별도이며 상시 변동됩니다.\n· 리스트에 없는 매체는 이름만 보내십시오. 바로 확인합니다.';
+    '\n\n· 모든 단가는 VAT 별도이며 상시 변동됩니다.\n· 리스트에 없는 매체는 이름만 보내 주세요. 바로 확인합니다.';
   document.title = '강한사람들 언론사 매체 단가표';
   renderTabs();
   renderChips();
