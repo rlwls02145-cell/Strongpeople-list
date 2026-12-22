@@ -7,7 +7,7 @@
   (b) 공개 시트 CSV 5종              핫딜 · 스레드(내부) · 블로그(내부) · 외부실행사 당근 · 외부실행사 스레드
 
 원칙
-  - 기존 references_data.json 의 레퍼런스는 지우지도 고치지도 않는다(스레드 주소 형식 정규화·중복 정리, 카페·스레드 병의원 제외 처리만 예외).
+  - 기존 references_data.json 의 레퍼런스는 지우지도 고치지도 않는다(스레드 주소 형식 정규화·중복 정리만 예외).
     자동으로 넣은 행에는 a:1 이 붙고, 상한 때문에 밀려나는 것도 자동 행뿐이다.
   - 신규 후보는 비로그인 방문자처럼 열어 '살아 있는 글'만, 조회수·댓글을 읽어 기준을 넘길 때만 넣는다.
       카페·핫딜·스레드 : 최근 3개월 글 중 조회 1,000+ 또는 댓글 10+ . 카테고리당 최대 50건(초과 시 조회·댓글 높은 순).
@@ -71,9 +71,8 @@ DEFAULT_GROUP = {"cafe": "📦 기타", "hotdeal": "📦 기타", "danggeun": "�
                  "thread": "📦 기타", "blog": "✍️ 네이버 블로그"}
 HOT_RX = re.compile(r"핫딜|특가|할인|\d[\d,]{2,}\s*원|무료배송|무배|\d\+\d|%|쿠폰|공구|세일|최저가|증정")
 
-# 2026-12-16 대표 지시: 카페·스레드·핫딜의 병의원 레퍼런스는 수록하지 않는다(당근 병의원은 유지).
-#  - 핫딜은 12-16 잔여 1건(창고형약국=병의원) 정리 후 추가.
-BLOCKED_CATS = {"cafe": {"병의원"}, "thread": {"병의원"}, "hotdeal": {"병의원"}}
+# 2026-12-22 대표 확정: 인바운드 문의 대응을 위해 카페·스레드·핫딜의 병의원 레퍼런스를 복구한다(제외 업종 없음).
+BLOCKED_CATS = {}
 
 
 # ───────────────────────── 소스 읽기 ─────────────────────────
@@ -217,7 +216,7 @@ def is_blocked(tab, cat):
 
 
 def drop_blocked(data):
-    """카페·스레드·핫딜의 병의원 행(수동 행 포함)을 제거한다. 지운 건수를 돌려준다."""
+    """영구 제외 제목(EXCLUDE_TITLES)과 BLOCKED_CATS 업종 행을 제거한다. 지운 건수를 돌려준다."""
     removed = 0
     for tab in list(data):
         for g in data[tab]:
@@ -664,11 +663,12 @@ async def run(a):
             dup.add(k)
         hk = rc.h(c["u"])
         st = seen.get(hk)
-        if st and st[0] in ("D", "A", "X"):
+        # ["X", v, c](3칸)는 업종 제외 기록 — 해제된 업종은 다시 연다. ["X", 횟수](2칸)는 열람 실패라 계속 건너뛴다.
+        if st and st[0] in ("D", "A", "X") and not (st[0] == "X" and len(st) == 3):
             continue
         c["cat"] = rc.categorize(c.get("blogcat", ""), c.get("cat_raw", "")) if c["tab"] == "blog" else rc.categorize(c.get("cat_raw", ""))
         if is_blocked(c["tab"], c["cat"]):
-            seen[hk] = ["X", 0, 0]  # 수록 제외 업종(카페·스레드 병의원) — 다시 열지 않음
+            seen[hk] = ["X", 0, 0]  # 수록 제외 업종 — 해제 전까지 열지 않음
             continue
         tier = tier_of_url(c["u"]) if c["tab"] == "hotdeal" else None
         th = thresholds_for(c["tab"], c["cat"], tier, sparse_thread)

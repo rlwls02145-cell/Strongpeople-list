@@ -75,10 +75,19 @@ h1{font-size:22px}
 .split{display:grid;gap:18px;align-items:start}
 .split>*{min-width:0}
 @media(min-width:1001px){
-  .split.a{grid-template-columns:minmax(0,55fr) minmax(0,45fr)}
+  .split.a{grid-template-columns:minmax(0,34fr) minmax(0,66fr)}
   .split.d{grid-template-columns:minmax(0,60fr) minmax(0,40fr)}
   .split>.stick{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}
   .split.a #prevBox{max-height:calc(100vh - 290px)!important;min-height:300px}
+  .split.a>.stick{padding:22px 14px}
+}
+@media(min-width:1280px){
+  #prev{min-width:0;font-size:12.5px}
+  #prev th,#prev td{padding:7px 5px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+  #prev td:nth-child(4),#prev td:nth-child(8){white-space:nowrap}
+  #prev th:nth-child(3){min-width:64px}
+  #prev td:nth-child(6){min-width:160px}
+  #prev td:nth-child(7){min-width:104px}
 }
 .tw{border-color:var(--line);border-radius:10px}
 th,td{padding:10px 12px}
@@ -111,8 +120,7 @@ tbody tr:hover td{background:#F4FAFA}
 
   <!-- ───────── 탭 A ───────── -->
   <section id="paneA">
-    <p class="guide"><b>A</b> · 왼쪽에서 조건을 고르면 오른쪽 미리보기가 바로 바뀝니다. 요청 글을 붙여 [자동 세팅]해도 됩니다.</p>
-    <div class="row" style="justify-content:flex-end;margin-bottom:8px"><button class="btn sec" id="resetAll" type="button">조건 전체 초기화</button></div>
+    <div class="guide row" style="justify-content:space-between"><span><b>A</b> · 왼쪽에서 조건을 고르면 오른쪽 미리보기가 바로 바뀝니다. 요청 글을 붙여 [자동 세팅]해도 됩니다.</span><button class="btn sec" id="resetAll" type="button" style="padding:6px 12px">조건 전체 초기화</button></div>
     <div class="split a"><div>
     <div class="card">
       <h2>내 프리셋 <span class="note">(지금 조건 전체를 이 브라우저에 저장)</span></h2>
@@ -670,7 +678,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     $('excReset').textContent = '제외 초기화 (개별 제외 ' + r.indiv + '곳 해제)';
     $('prev').querySelector('thead').innerHTML = '<tr><th><input type="checkbox" id="selAll" aria-label="표시된 카페 전체 선택/해제"></th>' + HEAD.map(function (h, i) { return '<th class="' + (i === 6 ? 'n' : '') + '">' + h + '</th>'; }).join('') + '</tr>';
     var html = [], shown = 0, LIM = 500, cut = false;
-    var rowHtml = function (c) { var off = EXC.has(keyOf(c)); return '<tr' + (off ? ' style="opacity:.45;text-decoration:line-through"' : '') + '><td><input type="checkbox" data-k="' + esc(keyOf(c)) + '"' + (off ? '' : ' checked') + ' aria-label="이 카페 포함"></td>' + toRow(c).map(function (v, i) { var t = esc(i === 6 && v ? v.toLocaleString() : v); if (i === 5 && /^https?:\/\//i.test(v)) t = '<a href="' + t + '" target="_blank" rel="noopener noreferrer">' + t + '</a>'; return '<td class="' + (i === 6 ? 'n' : '') + '">' + t + '</td>'; }).join('') + '</tr>'; };
+    var rowHtml = function (c) { var off = EXC.has(keyOf(c)); return '<tr' + (off ? ' style="opacity:.45;text-decoration:line-through"' : '') + '><td><input type="checkbox" data-k="' + esc(keyOf(c)) + '"' + (off ? '' : ' checked') + ' aria-label="이 카페 포함"></td>' + toRow(c).map(function (v, i) { var t = esc(i === 6 && v ? v.toLocaleString() : v); if (i === 5 && /^https?:\/\//i.test(v)) t = '<a href="' + t + '" title="' + t + '" target="_blank" rel="noopener noreferrer">' + t.replace(/^https?:\/\/(m\.)?cafe\.naver\.com\//i, '') + '</a>'; return '<td class="' + (i === 6 ? 'n' : '') + '">' + t + '</td>'; }).join('') + '</tr>'; };
     var band = function (t) { return '<tr><td colspan="10" style="background:#D9EAD3;font-weight:700;white-space:normal">' + esc(t) + '</td></tr>'; };
     r.all.forEach(function (g) {
       if (r.all.length > 1 && (g.upper.length + g.lower.length)) html.push('<tr><td colspan="10" style="background:#F2F3F5;font-weight:700">시트: ' + esc(g.name) + '</td></tr>');
@@ -960,7 +968,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     var p = PV[i]; if (!p || !v) return;
     var m = findCafe(/cafe\.naver\.com\//i.test(v) ? { cafe: '', url: v } : { cafe: v, url: '' });
     if (m) { p.match = m; p.url = m[1]; p.fixMsg = ''; p.result = ''; p.noRow = false; }
-    else p.fixMsg = '"' + v + '" 과 맞는 카페가 한 곳이 아닙니다. 목록에서 고르거나 카페 URL을 넣으십시오.';
+    else p.fixMsg = '"' + v + '" 과 맞는 카페가 한 곳이 아닙니다. 목록에서 고르거나 카페 URL을 넣으면 됩니다.';
     renderPv();
   }
   function addPv(it) { it.match = findCafe(it); if (it.match && !it.url) it.url = it.match[1]; PV.push(it); }
@@ -1132,7 +1140,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     var items = (key === 'all' ? CUR_X : [CUR_X[+key]]).filter(function (x) { return x && x.ids.length; });
     var total = items.reduce(function (n, x) { return n + x.ids.length; }, 0);
     if (!total) return;
-    if (!confirm('탈퇴 대기(X) ' + total + '계정(' + items.length + '개 카페)을 탈퇴 완료(T)로 시트에 반영합니다.\n실제로 탈퇴를 끝낸 계정인지 확인하셨습니까?' + (total > 20 ? '\n\n되돌리기 이력은 최근 20건만 남습니다.' : ''))) return;
+    if (!confirm('탈퇴 대기(X) ' + total + '계정(' + items.length + '개 카페)을 탈퇴 완료(T)로 시트에 반영합니다.\n실제로 탈퇴를 끝낸 계정인지 확인했나요?' + (total > 20 ? '\n\n되돌리기 이력은 최근 20건만 남습니다.' : ''))) return;
     btn.disabled = true; $('cMsg').textContent = '시트 최신 상태 확인 중…';
     var req = CUR_C.kind === 'xq' ? { action: 'x_queue', force: true } : { action: 'lookup', cafe: CUR_C.item.cafe, url: CUR_C.item.url, force: true };
     var wrote = 0, failed = [], skipped = 0;
@@ -1412,7 +1420,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     });
     $('dLink').addEventListener('click', function () {
       var u = dShareUrl();
-      copyText(u, function (ok) { $('dOut').innerHTML = (ok ? '링크를 복사했습니다. ' : '') + (u.length > 6000 ? '<span class="warn">링크가 ' + u.length.toLocaleString() + '자입니다. 카톡에서 잘릴 수 있으니 건수를 나눠 보내십시오.</span> ' : '') + '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.length > 90 ? u.slice(0, 90) + '…' : u) + '</a>'; });
+      copyText(u, function (ok) { $('dOut').innerHTML = (ok ? '링크를 복사했습니다. ' : '') + (u.length > 6000 ? '<span class="warn">링크가 ' + u.length.toLocaleString() + '자입니다. 카톡에서 잘릴 수 있으니 건수를 나눠 보내세요.</span> ' : '') + '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.length > 90 ? u.slice(0, 90) + '…' : u) + '</a>'; });
     });
     $('dPrev').addEventListener('click', function () { window.open(dShareUrl(), '_blank', 'noopener'); });
   }
