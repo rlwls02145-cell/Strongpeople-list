@@ -2983,7 +2983,7 @@ const SNS_PAGES = [
 function snsSetHTML(t){
   return '<div class="snsc sets">' + t.rows.map(r => {
       const price = r[2].split(' + ');
-      return '<div class="snsc-card"><h5>' + esc(r[0]) + '</h5><p class="snsc-price">' + esc(price[0]) + '<small>' + esc(t.head[2]) + '</small>'
+      return '<div class="snsc-card"><h5>' + esc(r[0]) + '</h5><p class="snsc-price">' + esc(price[0].replace(/(\d)$/, '$1원')) + '<small style="white-space:nowrap">' + esc(t.head[2]) + '</small>'
         + (price[1] ? '<span>+ ' + esc(price[1]) + '</span>' : '') + '</p><p class="snsc-desc">' + esc(r[1]) + '</p></div>';
     }).join('') + '</div>'
     + '<p class="ds-sub">3번·4번 업로드 가능 페이지</p><div class="snsc pages">' + SNS_PAGES.map(r =>
