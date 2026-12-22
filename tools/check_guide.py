@@ -274,7 +274,7 @@ def check_static_counts():
 PRICE = {"카페 바이럴 디럭스": 16000, "카페 후기 디럭스": 16000, "카페 핫딜 디럭스": 49000, "스탠다드": 39000,
          "디럭스": 49000, "커뮤니티 핫딜": 50000, "블로그": 25000, "스레드": 23000,
          "지역 맘카페 디럭스": 35000, "맘카페 디럭스": 35000, "당근 동네생활": 25000,
-         "병원 언론 PR": 94000}  # 74,000원 + 원고 작성 20,000원
+         "병원 언론 PR": 94000, "언론 PR": 94000}  # 74,000원 + 원고 작성 20,000원
 ITEM = re.compile(r"(.+?) (\d+)건")
 
 
@@ -304,10 +304,10 @@ def check_packages(folder):
             try:
                 budget = int(re.search(r'class="pkx-b"><b>(\d+)</b>', card).group(1)) * 10000
                 shown, price, pct = re.search(r"정가 총 <b>([\d.,]+)만 원</b>.*?<strong>(\d+)만 원</strong><u>(\d+)% 혜택", card, re.S).groups()
-                paid_n, free_n, total_n = map(int, re.search(r"유료 (\d+)건 \+ 무료 (\d+)건 = <b>총 (\d+)건", card).groups())
+                paid_n, free_n, total_n = map(int, re.search(r"(?:유료|기본) (\d+)건 \+ 무료(?: 추가)? (\d+)건 = <b>총 (\d+)건", card).groups())
                 paid = free = paid_won = free_won = 0
                 for li in re.findall(r"<li>(.*?)</li>", card):
-                    m = re.fullmatch(r"(.+?) (\d+)건(?: <i>\+ (.*?)무료 (\d+)건</i>)?", li)
+                    m = re.fullmatch(r"(.+?) (\d+)건(?: <i>\+ (.*?)무료(?: 추가)? (\d+)건</i>)?", li)
                     name, n, fname, fn = m.groups()
                     paid += int(n)
                     paid_won += PRICE[name] * int(n)

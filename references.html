@@ -489,7 +489,7 @@ html body .sec-exp{width:auto;margin:12px 0 0 auto;padding:0 18px}
 html body #topchips,html body #typeTabs{box-sizing:border-box;display:flex;align-items:flex-start;gap:12px;margin:0;padding:12px 14px;border:1px solid rgba(0,0,0,.07);background:var(--card,#FBFAF7)}
 html body #topchips{border-radius:10px 10px 0 0}
 html body #typeTabs{align-items:center;border-top:2px solid var(--line);border-radius:0 0 10px 10px;margin:0 0 18px;overflow-x:auto;gap:8px}
-html body #topchips[hidden],html body #typeTabs[hidden]{display:none}
+html body #topchips[hidden],html body #typeTabs[hidden],html body #typeTabs:empty{display:none}
 html body #topchips[hidden]+#typebar+#typeTabs{border-radius:10px}
 html body #typeTabs[hidden]~#pcgroups{padding-top:14px}
 html body #topchips::before{content:'업종';flex:none;width:52px;padding-top:11px;font-size:12px;font-weight:800;color:var(--ink-2)}
