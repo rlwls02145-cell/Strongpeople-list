@@ -493,7 +493,10 @@
   .b11-chip { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--accent, #1E6C78); color: #fff; font-size: 12px; font-weight: 800; }
 
 .btn-guide{border:0;border-radius:10px;background:#1E6C78;color:#fff;font:inherit;font-weight:800;font-size:13px;padding:0 12px;min-height:40px;cursor:pointer;white-space:normal;line-height:1.3}
-.side-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.side-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.side-btns .spdock-copy{grid-column:1/-1}
+.cart-btns button{white-space:nowrap}
+@media (max-width:760px){html body .cart-btns .spdock-copy{flex:1 1 auto}}
 .side-btns .btn-guide{grid-column:1/-1;order:-1}
 .side-btns button,.side-btns a{display:flex;align-items:center;justify-content:center;min-width:0;padding-left:4px;padding-right:4px;white-space:nowrap}
 .side-btns .btn-guide{white-space:normal;padding:0 10px}

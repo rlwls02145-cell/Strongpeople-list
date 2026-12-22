@@ -2076,7 +2076,7 @@ function bind() {
   };
   document.getElementById('selCopy').onclick = () => {
     if (!SEL.rows.length && !gradeSum()) { sqToast('문의할 카페를 먼저 체크하면 됩니다'); return; }
-    sqCopy(cafeQuoteText(), `선택한 ${SEL.rows.length}곳 견적을 복사했습니다. 카톡에 붙여넣으십시오.`);
+    sqCopy(cafeQuoteText(), `선택한 ${SEL.rows.length}곳 견적을 복사했습니다. 카톡에 붙여넣어 주세요.`);
   };
   document.getElementById('selGuide').onclick = () => {
     if (!SEL.rows.length) { sqToast('가이드에 넣을 카페를 먼저 체크하면 됩니다'); return; }

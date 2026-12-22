@@ -658,6 +658,29 @@ body.pv-on .jump{top:calc(var(--topbar) + 44px)}
 </style>
 <link rel="stylesheet" href="./assets/space.css?v=3">
 <link rel="stylesheet" href="./assets/nav.css?v=7">
+<style>
+/* 17차 4B: 상단 탐색 4종 + type 2·4 히어로 우측 요약 카드 */
+html body header.topbar .spnav.spnav>a:first-child{margin-left:auto!important}
+@media (max-width:480px){
+  html body header.topbar .spnav.spnav>a.kakao.kakao{font-size:0!important}
+  html body header.topbar .spnav.spnav>a.kakao.kakao::after{content:'카톡';font-size:11.5px}
+}
+html body article.type .hero .hero-side{margin-top:18px;padding:16px 18px;border-radius:14px;background:#FBFAF7!important;border:1px solid #E0DCD4}
+html body article.type .hero .hero-side p{margin:0;font-size:12px;font-weight:800;color:#1E6C78!important}
+.hero-side ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html body article.type .hero .hero-side b{display:block;font-size:22px;font-weight:850;line-height:1.15;letter-spacing:-.04em;color:#12233D!important;white-space:nowrap}
+html body article.type .hero .hero-side span{display:block;font-size:12px;font-weight:650;color:#4A4742!important;word-break:keep-all}
+@media (min-width:1100px){
+  html body article.type .hero-in:has(>.hero-side){display:grid!important;grid-template-columns:minmax(0,1fr) 320px;column-gap:40px;align-content:start}
+  .hero-in:has(>.hero-side)>*{grid-column:1/-1}
+  .hero-in:has(>.hero-side)>.tbadge,.hero-in:has(>.hero-side)>.eyebrow,.hero-in:has(>.hero-side)>h1,.hero-in:has(>.hero-side)>.hero-lede{grid-column:1}
+  .hero-in:has(>.hero-side)>.tbadge{justify-self:start}
+  html body article.type .hero .hero-in>.hero-side{grid-column:2;grid-row:1/span 4;align-self:center;margin:0;padding:22px 24px}
+  .hero-in>.hero-side ul{grid-template-columns:1fr;gap:0}
+  .hero-in>.hero-side li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #E0DCD4}
+  html body article.type .hero .hero-in>.hero-side b{font-size:32px}
+}
+</style>
 <style>.bk .bk-t{font-size:.86em;line-height:1.4}.bk .bk-no{margin:.35em 0 .05em}.bk .bk-c li{line-height:1.3}@media (max-width:860px){.hero-in.has-bk>.bk{order:0}}.in-perk{margin:14px 0 4px;padding:12px 14px;border:1px solid #8FCBD2;color:#fff;font-weight:700;line-height:1.55;word-break:keep-all}.in-perk b{display:block;color:#8FCBD2;font-size:.82em}.in-perk span{display:block;margin-top:6px;font-weight:400;font-size:.86em;opacity:.85}.cmp1{margin-top:18px;border:1px solid #E0DCD4;border-radius:14px;overflow:hidden;background:#FBFAF7}.cmp1 .r{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1.15fr);border-top:1px solid #E0DCD4}.cmp1 .r:first-child{border-top:0;background:#F2EFE9;font-weight:800;font-size:13px}.cmp1 .r>*{padding:14px 16px;line-height:1.55;word-break:keep-all;font-size:14.5px}.cmp1 .r b{font-weight:800}.cmp1 .r .us{background:#F2F3F5;color:#0B3A41;font-weight:700}.cmp1 .r:first-child .us{background:#1E6C78;color:#fff}.cmp1 .r .them{color:#4A4742}@media (max-width:640px){.cmp1 .r{grid-template-columns:1fr 1fr}.cmp1 .r>.k{grid-column:1/-1;padding:10px 14px 0}.cmp1 .r:first-child>.k{display:none}.cmp1 .r>*{font-size:13.5px;padding:8px 14px 12px}.cmp1 .r:first-child>*{padding:10px 14px}}</style>
 </head>
 <body data-type="1">
@@ -666,7 +689,11 @@ body.pv-on .jump{top:calc(var(--topbar) + 44px)}
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="#main" aria-label="강한사람들 제안서 처음으로"><b>STRONGPEOPLE</b><span>PROPOSAL</span></a>
-    <nav class="spnav" aria-label="상담">
+    <nav class="spnav" aria-label="페이지 이동">
+      <a href="./products.html?client=1">상품</a>
+      <a href="./cafe.html?client=1">채널 리스트</a>
+      <a href="./references.html?client=1">진행 사례</a>
+      <a href="./guide.html?client=1">작성 가이드</a>
       <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
       <a class="spsample" href="https://tally.so/r/GezMLZ?source=inbound" target="_blank" rel="noopener">무료 샘플 받기</a>
     </nav>
@@ -681,7 +708,7 @@ body.pv-on .jump{top:calc(var(--topbar) + 44px)}
       <p class="hero-lede">원고 1건은 비용 없이 먼저 씁니다.
 업종 설명부터 다시 하실 필요 없이 링크 하나면 됩니다.
 동시에 맡는 곳은 100곳까지입니다.</p>
-      <p class="in-perk"><b>재거래 전용</b> 경쟁사 비교 리포트 + 무료 기획안·맞춤 샘플 1건<span>진행 가능한 핫딜 169곳(네이버 카페 49 + 커뮤니티 120)</span></p>
+      <p class="in-perk"><b>재거래 전용</b> 경쟁사 비교 리포트 + 무료 기획안·맞춤 샘플 1건<span>진행 가능한 핫딜 167곳(네이버 카페 49 + 커뮤니티 118)</span></p>
       <div class="nums">
         <div class="num"><b>1<small>건</small></b><span>무료 원고·기획 샘플</span></div>
         <div class="num"><b><span>100</span><small>곳</small></b><span>동시 관리 상한</span></div>
@@ -849,7 +876,7 @@ body.pv-on .jump{top:calc(var(--topbar) + 44px)}
           </div>
           <div class="ch-btns">
             <a href="./sns-products.html?client=1#prod-content" target="_blank" rel="noopener"><b>콘텐츠 기획·촬영·제작 상세</b><em>등급·진행 단계·수정 횟수</em></a>
-            <a href="./sns-products.html?client=1" target="_blank" rel="noopener"><b>SNS 상품 전체</b><em>지면·채널·상품 13종</em></a>
+            <a href="./sns-products.html?client=1" target="_blank" rel="noopener"><b>SNS 상품 전체</b><em>지면·채널·상품 전체</em></a>
           </div>
         </div>
       </details>
@@ -859,7 +886,7 @@ body.pv-on .jump{top:calc(var(--topbar) + 44px)}
         <div class="tg-b">
           <p class="note">저장과 공유가 붙는 지면을 골라, 처음 보게 만듭니다. 대표 지면은 <a href="#t1-insta">04 인스타</a>에 모았습니다.</p>
           <div class="ch-btns">
-            <a href="./sns-products.html?client=1" target="_blank" rel="noopener"><b>SNS 상품 전체</b><em>지면·채널·상품 13종</em></a>
+            <a href="./sns-products.html?client=1" target="_blank" rel="noopener"><b>SNS 상품 전체</b><em>지면·채널·상품 전체</em></a>
           </div>
         </div>
       </details>

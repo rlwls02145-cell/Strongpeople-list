@@ -676,6 +676,29 @@ body.pv-on .jump{top:calc(var(--topbar) + 44px)}
 </style>
 <link rel="stylesheet" href="./assets/space.css?v=3">
 <link rel="stylesheet" href="./assets/nav.css?v=7">
+<style>
+/* 17차 4B: 상단 탐색 4종 + type 2·4 히어로 우측 요약 카드 */
+html body header.topbar .spnav.spnav>a:first-child{margin-left:auto!important}
+@media (max-width:480px){
+  html body header.topbar .spnav.spnav>a.kakao.kakao{font-size:0!important}
+  html body header.topbar .spnav.spnav>a.kakao.kakao::after{content:'카톡';font-size:11.5px}
+}
+html body article.type .hero .hero-side{margin-top:18px;padding:16px 18px;border-radius:14px;background:#FBFAF7!important;border:1px solid #E0DCD4}
+html body article.type .hero .hero-side p{margin:0;font-size:12px;font-weight:800;color:#1E6C78!important}
+.hero-side ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html body article.type .hero .hero-side b{display:block;font-size:22px;font-weight:850;line-height:1.15;letter-spacing:-.04em;color:#12233D!important;white-space:nowrap}
+html body article.type .hero .hero-side span{display:block;font-size:12px;font-weight:650;color:#4A4742!important;word-break:keep-all}
+@media (min-width:1100px){
+  html body article.type .hero-in:has(>.hero-side){display:grid!important;grid-template-columns:minmax(0,1fr) 320px;column-gap:40px;align-content:start}
+  .hero-in:has(>.hero-side)>*{grid-column:1/-1}
+  .hero-in:has(>.hero-side)>.tbadge,.hero-in:has(>.hero-side)>.eyebrow,.hero-in:has(>.hero-side)>h1,.hero-in:has(>.hero-side)>.hero-lede{grid-column:1}
+  .hero-in:has(>.hero-side)>.tbadge{justify-self:start}
+  html body article.type .hero .hero-in>.hero-side{grid-column:2;grid-row:1/span 4;align-self:center;margin:0;padding:22px 24px}
+  .hero-in>.hero-side ul{grid-template-columns:1fr;gap:0}
+  .hero-in>.hero-side li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #E0DCD4}
+  html body article.type .hero .hero-in>.hero-side b{font-size:32px}
+}
+</style>
 </head>
 <body data-type="1">
 <a class="skip" href="#main">본문으로 바로가기</a>
@@ -683,7 +706,11 @@ body.pv-on .jump{top:calc(var(--topbar) + 44px)}
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="#main" aria-label="강한사람들 제안서 처음으로"><b>STRONGPEOPLE</b><span>PROPOSAL</span></a>
-    <nav class="spnav" aria-label="상담">
+    <nav class="spnav" aria-label="페이지 이동">
+      <a href="./products.html?client=1">상품</a>
+      <a href="./cafe.html?client=1">채널 리스트</a>
+      <a href="./references.html?client=1">진행 사례</a>
+      <a href="./guide.html?client=1">작성 가이드</a>
       <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
       <a class="spsample" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">무료 샘플 받기</a>
     </nav>
@@ -839,7 +866,7 @@ body.pv-on .jump{top:calc(var(--topbar) + 44px)}
           </div>
           <div class="ch-btns">
             <a href="./sns-products.html?client=1#prod-content" target="_blank" rel="noopener"><b>콘텐츠 기획·촬영·제작 상세</b><em>등급·진행 단계·수정 횟수</em></a>
-            <a href="./sns-products.html?client=1" target="_blank" rel="noopener"><b>SNS 상품 전체</b><em>지면·채널·상품 13종</em></a>
+            <a href="./sns-products.html?client=1" target="_blank" rel="noopener"><b>SNS 상품 전체</b><em>지면·채널·상품 전체</em></a>
           </div>
         </div>
       </details>
@@ -850,7 +877,7 @@ body.pv-on .jump{top:calc(var(--topbar) + 44px)}
           <p class="note">아래 지면에서 저장과 공유가 붙는 곳을 골라, 처음 보게 만듭니다.</p>
           <div class="ig8"><p class="live-k">대표 지면 · 대표 게시물 4건</p><div><details class="ig8d"><summary><b>일상의 모든것</b><span>64.6만 <i>▾</i></span></summary><div class="ig8l"><a href="https://www.instagram.com/p/DgCU9OZmC16/" target="_blank" rel="noopener">카드뉴스 · 좋아요 1.4천</a><a href="https://www.instagram.com/p/DgeHSTwgQQa/" target="_blank" rel="noopener">카드뉴스 · 좋아요 796</a><a href="https://www.instagram.com/reel/DgMoIRoinXh/" target="_blank" rel="noopener">릴스 · 조회 1.4천</a><a href="https://www.instagram.com/reel/Dgy7dCrj0Lr/" target="_blank" rel="noopener">릴스 · 조회 1.2천</a></div></details><details class="ig8d"><summary><b>남녀생활백서</b><span>39.4만 <i>▾</i></span></summary><div class="ig8l"><a href="https://www.instagram.com/p/DfT3tEaj16i/" target="_blank" rel="noopener">카드뉴스 · 좋아요 1.7천</a><a href="https://www.instagram.com/p/Des0UU-gQLX/" target="_blank" rel="noopener">카드뉴스 · 좋아요 1.5천 · 댓글 38</a><a href="https://www.instagram.com/p/DgzklAii9ZF/" target="_blank" rel="noopener">카드뉴스 · 좋아요 720</a><a href="https://www.instagram.com/reel/DcSpRFqjlJ8/" target="_blank" rel="noopener">릴스 · 조회 5.4만</a></div></details><details class="ig8d"><summary><b>여행, 여기서 행복할 것</b><span>33.2만 <i>▾</i></span></summary><div class="ig8l"><a href="https://www.instagram.com/p/Df6mfWWiaBM/" target="_blank" rel="noopener">카드뉴스 · 좋아요 726</a><a href="https://www.instagram.com/p/DguUIlbgvlG/" target="_blank" rel="noopener">카드뉴스 · 좋아요 427</a><a href="https://www.instagram.com/reel/DAvHUUgyztI/" target="_blank" rel="noopener">릴스 · 조회 422만 · 댓글 1.2천</a><a href="https://www.instagram.com/reel/DAQXxdEybHB/" target="_blank" rel="noopener">릴스 · 조회 225만 · 댓글 980</a></div></details><details class="ig8d"><summary><b>이슈포인트</b><span>25.3만 <i>▾</i></span></summary><div class="ig8l"><a href="https://www.instagram.com/p/DfbmEuWgMbq/" target="_blank" rel="noopener">카드뉴스 · 좋아요 605</a><a href="https://www.instagram.com/p/DgzW6jmEsx4/" target="_blank" rel="noopener">카드뉴스 · 좋아요 461</a><a href="https://www.instagram.com/reel/DaWuhtCDB3q/" target="_blank" rel="noopener">릴스 · 조회 30.5만</a><a href="https://www.instagram.com/reel/DgwrS1IEdJ0/" target="_blank" rel="noopener">릴스 · 조회 2천</a></div></details><details class="ig8d"><summary><b>오늘밥뭐먹을래</b><span>18.9만 <i>▾</i></span></summary><div class="ig8l"><a href="https://www.instagram.com/p/Dg7MFm0kQll/" target="_blank" rel="noopener">카드뉴스 · 좋아요 259</a><a href="https://www.instagram.com/p/DfbfNmpAZoH/" target="_blank" rel="noopener">카드뉴스 · 좋아요 243</a><a href="https://www.instagram.com/reel/DgwrOedjOt4/" target="_blank" rel="noopener">릴스 · 조회 1.8천</a><a href="https://www.instagram.com/reel/Dgy7fDkj-OJ/" target="_blank" rel="noopener">릴스 · 조회 1.7천</a></div></details><details class="ig8d"><summary><b>일상기록</b><span>16.7만 <i>▾</i></span></summary><div class="ig8l"><a href="https://www.instagram.com/p/DfO1CWtFCqy/" target="_blank" rel="noopener">카드뉴스 · 좋아요 521</a><a href="https://www.instagram.com/p/DfWqOumFFwK/" target="_blank" rel="noopener">카드뉴스 · 좋아요 327</a><a href="https://www.instagram.com/p/Dg64IiaFPpE/" target="_blank" rel="noopener">카드뉴스 · 좋아요 256</a><a href="https://www.instagram.com/p/Dg1Sg6ClN0M/" target="_blank" rel="noopener">카드뉴스 · 좋아요 235</a></div></details><details class="ig8d"><summary><b>꽃분이</b><span>13.7만 <i>▾</i></span></summary><div class="ig8l"><a href="https://www.instagram.com/p/DcNLBZhDdoE/" target="_blank" rel="noopener">카드뉴스 · 좋아요 4.9천</a><a href="https://www.instagram.com/p/DgMFtvcP8o_/" target="_blank" rel="noopener">카드뉴스 · 좋아요 3.6천</a><a href="https://www.instagram.com/p/Dg1SceCtZpA/" target="_blank" rel="noopener">카드뉴스 · 좋아요 1천</a><a href="https://www.instagram.com/reel/Dfq8DtHDwQ1/" target="_blank" rel="noopener">릴스 · 조회 5.8만</a></div></details><details class="ig8d"><summary><b>먹을까</b><span>9.2만 <i>▾</i></span></summary><div class="ig8l"><a href="https://www.instagram.com/p/Df3fZAYGkPq/" target="_blank" rel="noopener">카드뉴스 · 좋아요 2.7천</a><a href="https://www.instagram.com/p/DghZPUeD2JN/" target="_blank" rel="noopener">카드뉴스 · 좋아요 404</a><a href="https://www.instagram.com/p/Dg7MGckmq0q/" target="_blank" rel="noopener">카드뉴스 · 좋아요 256</a><a href="https://www.instagram.com/reel/Dgy7gPGhGmh/" target="_blank" rel="noopener">릴스 · 조회 772</a></div></details></div></div>
           <div class="ch-btns">
-            <a href="./sns-products.html?client=1" target="_blank" rel="noopener"><b>SNS 상품 전체</b><em>지면·채널·상품 13종</em></a>
+            <a href="./sns-products.html?client=1" target="_blank" rel="noopener"><b>SNS 상품 전체</b><em>지면·채널·상품 전체</em></a>
           </div>
         </div>
       </details>
@@ -1067,8 +1094,16 @@ body.pv-on .jump{top:calc(var(--topbar) + 44px)}
       <p class="hero-lede">링크를 누른 사람은 결제 직전에 네이버부터 쳐 봅니다.
 그때 후기가 비어 있으면 그대로 나갑니다.
 핫딜 뒤에 후기가 있어야 결제까지 갑니다.</p>
+      <aside class="hero-side" aria-label="진행 가능 채널">
+        <p>진행 가능 채널</p>
+        <ul>
+          <li><b>167곳</b><span>핫딜·커뮤니티</span></li>
+          <li><b>116개</b><span>언론 매체</span></li>
+          <li><b>3,000개+</b><span>네이버 카페</span></li>
+        </ul>
+      </aside>
       <div class="nums">
-        <div class="num"><b><span>169</span><small>곳</small></b><span>핫딜·커뮤니티 채널 (카페 49 · 커뮤니티 120)</span></div>
+        <div class="num"><b><span>167</span><small>곳</small></b><span>핫딜·커뮤니티 채널 (카페 49 · 커뮤니티 118)</span></div>
         <div class="num"><b><span>3,000</span><small>개+</small></b><span>후기를 올릴 진행 가능 네이버 카페</span></div>
         <div class="num"><b><span>221</span><small>만</small></b><span>대표 인스타 파워페이지 합산 팔로워</span></div>
         <div class="num"><b>1+1</b><span>카페·핫딜 기본 추가 발행</span></div>
@@ -1076,7 +1111,7 @@ body.pv-on .jump{top:calc(var(--topbar) + 44px)}
       <div class="hm" aria-label="핫딜 후 네이버 검색 예시"><div class="hm-search"><i>N</i>브랜드명 후기<span>링크 클릭 → 결제 전 검색</span></div><div><b>핫딜 글</b> 유입 → <b>카페 후기</b> 노출 → 결제</div></div>
       <div class="hero-act">
         <a class="hero-cta" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">무료 샘플 받기 <i aria-hidden="true">→</i></a>
-        <a class="hero-alt" href="./index.html?client=1" target="_blank" rel="noopener">핫딜 169곳 단가표 ↗</a>
+        <a class="hero-alt" href="./index.html?client=1" target="_blank" rel="noopener">핫딜 167곳 단가표 ↗</a>
         <a class="hero-alt" href="./products.html?client=1" target="_blank" rel="noopener">전체 상품 보기 ↗</a>
         <p class="hero-sub">칸 3개와 채널 선택이면 끝납니다. 채널이 아직이면 '아직 잘 모르겠어요'를 고릅니다.</p>
       </div>
@@ -1100,9 +1135,9 @@ body.pv-on .jump{top:calc(var(--topbar) + 44px)}
       <p class="lede">채널마다 1+1이 붙습니다. 리스트·사례·가이드는 카드에서 바로 엽니다.</p>
       <div class="ch5" aria-label="채널별 1+1 혜택"><article class="ch5c"><span class="ch5b">1+1</span><h3>핫딜</h3><p>전 등급, 신청 건수만큼 핫딜 1건 무료</p><div class="ch5l"><a href="./index.html?client=1" target="_blank" rel="noopener">핫딜 채널 리스트</a><a href="./references.html?client=1&amp;tab=hotdeal" target="_blank" rel="noopener">진행 사례</a><a href="./guide.html?client=1&amp;product=hotdeal" target="_blank" rel="noopener">작성 가이드</a></div></article><article class="ch5c"><span class="ch5b">1+1</span><h3>네이버 카페</h3><p>디럭스 이상 신청 건수만큼 카페 1건 무료</p><div class="ch5l"><a href="./cafe.html?client=1" target="_blank" rel="noopener">3,000+ 카페 리스트</a><a href="./references.html?client=1&amp;tab=cafe" target="_blank" rel="noopener">진행 사례</a><a href="./guide.html?client=1&amp;product=cafe" target="_blank" rel="noopener">작성 가이드</a></div></article><article class="ch5c"><span class="ch5b">1+1</span><h3>스레드</h3><p>파워 스레드 1건에 일반 스레드 1건 무료</p><details class="mini-tg ch5-pw"><summary><span class="mn-ar" aria-hidden="true">▶</span>파워 스레드 옵션 · 팔로워 1만+ 150,000원</summary><div class="mini-b"><div data-power-threads></div></div></details><div class="ch5l"><a href="./products.html?client=1#mc-thread" target="_blank" rel="noopener">스레드 단가·옵션</a><a href="./references.html?client=1&amp;tab=thread" target="_blank" rel="noopener">진행 사례</a><a href="./guide.html?client=1&amp;product=thread" target="_blank" rel="noopener">작성 가이드</a></div></article><article class="ch5c"><span class="ch5b">1+1</span><h3>네이버 블로그</h3><p>블로그 1건에 스레드 1건 무료</p><div class="ch5l"><a href="./products.html?client=1#mc-blog_general" target="_blank" rel="noopener">블로그 단가</a><a href="./references.html?client=1&amp;tab=blog" target="_blank" rel="noopener">진행 사례</a><a href="./guide.html?client=1&amp;product=blog" target="_blank" rel="noopener">작성 가이드</a></div></article><article class="ch5c"><span class="ch5b">1+1</span><h3>언론 PR</h3><p>언론 1건에 블로그 단순 배포 1건 무료</p><div class="ch5l"><a href="./press.html?client=1" target="_blank" rel="noopener">116개 매체 리스트</a><a href="./references.html?client=1&amp;tab=press" target="_blank" rel="noopener">진행 사례</a><a href="./guide.html?client=1&amp;product=press" target="_blank" rel="noopener">작성 가이드</a></div></article></div>
       <details class="tg core">
-        <summary><span class="tg-ar" aria-hidden="true">▶</span><span class="tg-t">01 · 핫딜 대량 유입<em>169곳 · 실제 핫딜 글 + 제목 예시 2건</em><b class="core-b">핵심 실행 · 사례·리스트 보기 <i aria-hidden="true">▾</i></b></span></summary>
+        <summary><span class="tg-ar" aria-hidden="true">▶</span><span class="tg-t">01 · 핫딜 대량 유입<em>167곳 · 실제 핫딜 글 + 제목 예시 2건</em><b class="core-b">핵심 실행 · 사례·리스트 보기 <i aria-hidden="true">▾</i></b></span></summary>
         <div class="tg-b">
-          <p class="note">카페 49곳, 커뮤니티 120곳, 합쳐 169곳에 올립니다.</p>
+          <p class="note">카페 49곳, 커뮤니티 118곳, 합쳐 167곳에 올립니다.</p>
           <article class="ex">
             <span class="ex-k">뷰티·리빙</span>
             <span class="ex-h"><em>제목</em> · [자사몰] 1통당 4,900원대(2개 세트 9,900원·무료배송) 고보습 핸드크림 특가</span>
@@ -1122,7 +1157,7 @@ body.pv-on .jump{top:calc(var(--topbar) + 44px)}
             <p class="live-n">조회·댓글 수치는 저희가 확인한 값이며 시점에 따라 달라집니다. 네이버 카페 글은 접속 환경에 따라 가입 후 보일 수 있습니다.</p>
           </div>
           <div class="ch-btns">
-            <a href="./index.html?client=1" target="_blank" rel="noopener"><b>핫딜·커뮤니티 169곳 단가표</b><em>채널별 단가 · 금액대 필터</em></a>
+            <a href="./index.html?client=1" target="_blank" rel="noopener"><b>핫딜·커뮤니티 167곳 단가표</b><em>채널별 단가 · 금액대 필터</em></a>
             <a href="./references.html?client=1&amp;tab=hotdeal" target="_blank" rel="noopener"><b>핫딜 레퍼런스</b><em>실제 게시글 모음</em></a>
             <a href="./instagram.html?client=1" target="_blank" rel="noopener"><b>인스타 리스트</b><em>채널별 팔로워·단가</em></a>
           </div>
@@ -1170,7 +1205,7 @@ body.pv-on .jump{top:calc(var(--topbar) + 44px)}
           <p class="note">대표 인스타 파워페이지 합산 221만 팔로워로 카페 밖 신규 고객까지 닿습니다.</p>
           <div class="ig8"><p class="live-k">대표 지면 · 대표 게시물 4건</p><div><details class="ig8d"><summary><b>일상의 모든것</b><span>64.6만 <i>▾</i></span></summary><div class="ig8l"><a href="https://www.instagram.com/p/DgCU9OZmC16/" target="_blank" rel="noopener">카드뉴스 · 좋아요 1.4천</a><a href="https://www.instagram.com/p/DgeHSTwgQQa/" target="_blank" rel="noopener">카드뉴스 · 좋아요 796</a><a href="https://www.instagram.com/reel/DgMoIRoinXh/" target="_blank" rel="noopener">릴스 · 조회 1.4천</a><a href="https://www.instagram.com/reel/Dgy7dCrj0Lr/" target="_blank" rel="noopener">릴스 · 조회 1.2천</a></div></details><details class="ig8d"><summary><b>남녀생활백서</b><span>39.4만 <i>▾</i></span></summary><div class="ig8l"><a href="https://www.instagram.com/p/DfT3tEaj16i/" target="_blank" rel="noopener">카드뉴스 · 좋아요 1.7천</a><a href="https://www.instagram.com/p/Des0UU-gQLX/" target="_blank" rel="noopener">카드뉴스 · 좋아요 1.5천 · 댓글 38</a><a href="https://www.instagram.com/p/DgzklAii9ZF/" target="_blank" rel="noopener">카드뉴스 · 좋아요 720</a><a href="https://www.instagram.com/reel/DcSpRFqjlJ8/" target="_blank" rel="noopener">릴스 · 조회 5.4만</a></div></details><details class="ig8d"><summary><b>여행, 여기서 행복할 것</b><span>33.2만 <i>▾</i></span></summary><div class="ig8l"><a href="https://www.instagram.com/p/Df6mfWWiaBM/" target="_blank" rel="noopener">카드뉴스 · 좋아요 726</a><a href="https://www.instagram.com/p/DguUIlbgvlG/" target="_blank" rel="noopener">카드뉴스 · 좋아요 427</a><a href="https://www.instagram.com/reel/DAvHUUgyztI/" target="_blank" rel="noopener">릴스 · 조회 422만 · 댓글 1.2천</a><a href="https://www.instagram.com/reel/DAQXxdEybHB/" target="_blank" rel="noopener">릴스 · 조회 225만 · 댓글 980</a></div></details><details class="ig8d"><summary><b>이슈포인트</b><span>25.3만 <i>▾</i></span></summary><div class="ig8l"><a href="https://www.instagram.com/p/DfbmEuWgMbq/" target="_blank" rel="noopener">카드뉴스 · 좋아요 605</a><a href="https://www.instagram.com/p/DgzW6jmEsx4/" target="_blank" rel="noopener">카드뉴스 · 좋아요 461</a><a href="https://www.instagram.com/reel/DaWuhtCDB3q/" target="_blank" rel="noopener">릴스 · 조회 30.5만</a><a href="https://www.instagram.com/reel/DgwrS1IEdJ0/" target="_blank" rel="noopener">릴스 · 조회 2천</a></div></details><details class="ig8d"><summary><b>오늘밥뭐먹을래</b><span>18.9만 <i>▾</i></span></summary><div class="ig8l"><a href="https://www.instagram.com/p/Dg7MFm0kQll/" target="_blank" rel="noopener">카드뉴스 · 좋아요 259</a><a href="https://www.instagram.com/p/DfbfNmpAZoH/" target="_blank" rel="noopener">카드뉴스 · 좋아요 243</a><a href="https://www.instagram.com/reel/DgwrOedjOt4/" target="_blank" rel="noopener">릴스 · 조회 1.8천</a><a href="https://www.instagram.com/reel/Dgy7fDkj-OJ/" target="_blank" rel="noopener">릴스 · 조회 1.7천</a></div></details><details class="ig8d"><summary><b>일상기록</b><span>16.7만 <i>▾</i></span></summary><div class="ig8l"><a href="https://www.instagram.com/p/DfO1CWtFCqy/" target="_blank" rel="noopener">카드뉴스 · 좋아요 521</a><a href="https://www.instagram.com/p/DfWqOumFFwK/" target="_blank" rel="noopener">카드뉴스 · 좋아요 327</a><a href="https://www.instagram.com/p/Dg64IiaFPpE/" target="_blank" rel="noopener">카드뉴스 · 좋아요 256</a><a href="https://www.instagram.com/p/Dg1Sg6ClN0M/" target="_blank" rel="noopener">카드뉴스 · 좋아요 235</a></div></details><details class="ig8d"><summary><b>꽃분이</b><span>13.7만 <i>▾</i></span></summary><div class="ig8l"><a href="https://www.instagram.com/p/DcNLBZhDdoE/" target="_blank" rel="noopener">카드뉴스 · 좋아요 4.9천</a><a href="https://www.instagram.com/p/DgMFtvcP8o_/" target="_blank" rel="noopener">카드뉴스 · 좋아요 3.6천</a><a href="https://www.instagram.com/p/Dg1SceCtZpA/" target="_blank" rel="noopener">카드뉴스 · 좋아요 1천</a><a href="https://www.instagram.com/reel/Dfq8DtHDwQ1/" target="_blank" rel="noopener">릴스 · 조회 5.8만</a></div></details><details class="ig8d"><summary><b>먹을까</b><span>9.2만 <i>▾</i></span></summary><div class="ig8l"><a href="https://www.instagram.com/p/Df3fZAYGkPq/" target="_blank" rel="noopener">카드뉴스 · 좋아요 2.7천</a><a href="https://www.instagram.com/p/DghZPUeD2JN/" target="_blank" rel="noopener">카드뉴스 · 좋아요 404</a><a href="https://www.instagram.com/p/Dg7MGckmq0q/" target="_blank" rel="noopener">카드뉴스 · 좋아요 256</a><a href="https://www.instagram.com/reel/Dgy7gPGhGmh/" target="_blank" rel="noopener">릴스 · 조회 772</a></div></details></div></div>
           <div class="ch-btns">
-            <a href="./sns-products.html?client=1" target="_blank" rel="noopener"><b>SNS 상품 전체</b><em>지면·채널·상품 13종</em></a>
+            <a href="./sns-products.html?client=1" target="_blank" rel="noopener"><b>SNS 상품 전체</b><em>지면·채널·상품 전체</em></a>
           </div>
         </div>
       </details>
@@ -1316,7 +1351,7 @@ body.pv-on .jump{top:calc(var(--topbar) + 44px)}
       <p class="pkx-t">예산 안에서 채널 비중은 조정할 수 있습니다.</p>
       <p class="note">핫딜 디럭스 49,000원·커뮤니티 핫딜 50,000원·카페 후기 디럭스 16,000원·블로그 2단계 25,000원·스레드 작성 포함 23,000원 기준입니다. 무료 추가분은 정가로 환산한 값이고, 카페 1+1 추가분은 A/S에서 제외됩니다. 패키지에는 수량별 할인이 중복 적용되지 않습니다. 표기 금액은 VAT 별도입니다.</p>
       <div class="x12-big">
-        <a href="./index.html?client=1" target="_blank" rel="noopener">핫딜·커뮤니티 169곳 단가표 보기 <i aria-hidden="true">→</i></a>
+        <a href="./index.html?client=1" target="_blank" rel="noopener">핫딜·커뮤니티 167곳 단가표 보기 <i aria-hidden="true">→</i></a>
         <a class="alt" href="./products.html?client=1" target="_blank" rel="noopener">네이버·전체 마케팅 상품 보기 <i aria-hidden="true">→</i></a>
       </div>
     </section>
@@ -1590,7 +1625,15 @@ body.pv-on .jump{top:calc(var(--topbar) + 44px)}
     <div class="hero-in">
       <span class="tbadge">대행사 B2B 직거래</span> <br><p class="eyebrow"><i></i>(주)강한사람들 · 대행사·실행사 전용 · B2B 직거래 실행 단가</p>
       <h1>수정 답이 하루씩 밀리는 건 <br><em>중간 업체 때문입니다.</em></h1>
-      <p class="hero-lede">저희는 재대행 없는 직접 실행사입니다. 외주 실행사와 단가·답장 속도를 비교하는 대행사를 위해 만든 단가표입니다.</p>
+      <p class="hero-lede">저희는 재대행 없는 직접 실행사입니다. 타 실행사와 단가·답장 속도를 비교하는 대행사를 위해 만든 단가표입니다.</p>
+      <aside class="hero-side" aria-label="진행 가능 채널">
+        <p>진행 가능 채널</p>
+        <ul>
+          <li><b>167곳</b><span>핫딜·커뮤니티</span></li>
+          <li><b>116개</b><span>언론 매체</span></li>
+          <li><b>3,000개+</b><span>네이버 카페</span></li>
+        </ul>
+      </aside>
       <div class="nums">
         <div class="num"><b><span>3,000</span><small>개+</small></b><span>통합 채널 직통</span></div>
         <div class="num"><b><span>10,000</span><small>원</small></b><span>카페 1건 · 최소 30건</span></div>
@@ -1737,9 +1780,9 @@ body.pv-on .jump{top:calc(var(--topbar) + 44px)}
           <li><span>최소 수량</span><b>10건</b></li>
           <li><span>원고</span><b>내부 작성 필수</b></li>
         </ul>
-        <p class="tp-f">네이버 카페 핫딜 게시판 49곳과 커뮤니티 120곳, 총 169곳입니다. 카페 핫딜 중심으로 진행하고, 채널별 리스트 단가에서 위 금액이 빠집니다. 원고는 저희가 내부에서 작성합니다.</p>
+        <p class="tp-f">네이버 카페 핫딜 게시판 49곳과 커뮤니티 118곳, 총 167곳입니다. 카페 핫딜 중심으로 진행하고, 채널별 리스트 단가에서 위 금액이 빠집니다. 원고는 저희가 내부에서 작성합니다.</p>
         <div class="ch-btns">
-          <a href="./index.html?client=1" target="_blank" rel="noopener"><b>169곳 전체 단가표</b><em>핫딜·커뮤니티 채널별 단가</em></a>
+          <a href="./index.html?client=1" target="_blank" rel="noopener"><b>167곳 전체 단가표</b><em>핫딜·커뮤니티 채널별 단가</em></a>
           <a href="./index.html?client=1" target="_blank" rel="noopener"><b>핫딜 등급별 단가·1+1</b><em>전 등급 하위·동일 등급 1건 무료</em></a>
           <a href="./instagram.html?client=1" target="_blank" rel="noopener"><b>인스타 리스트</b><em>채널별 팔로워·단가</em></a>
         </div>
@@ -1752,7 +1795,7 @@ body.pv-on .jump{top:calc(var(--topbar) + 44px)}
             <p class="live-n">조회·댓글 수치는 저희가 확인한 값이며 시점에 따라 달라집니다. 네이버 카페 글은 접속 환경에 따라 가입 후 보일 수 있습니다.</p>
           </div>
           <div class="ch-btns">
-            <a href="./index.html?client=1" target="_blank" rel="noopener"><b>169곳 리스트</b><em>채널별 단가</em></a>
+            <a href="./index.html?client=1" target="_blank" rel="noopener"><b>167곳 리스트</b><em>채널별 단가</em></a>
             <a href="./references.html?client=1&amp;tab=hotdeal" target="_blank" rel="noopener"><b>핫딜 레퍼런스</b><em>실제 게시글 모음</em></a>
             <a href="./instagram.html?client=1" target="_blank" rel="noopener"><b>인스타 리스트</b><em>채널별 팔로워·단가</em></a>
           </div>
@@ -2037,7 +2080,7 @@ body.pv-on .jump{top:calc(var(--topbar) + 44px)}
       </div>
       <p class="note">단순 업로드 기준이고 제작비에는 할인이 적용되지 않습니다.</p>
       <div class="bigbtns one">
-        <a class="bigbtn y" href="./sns-products.html?client=1"><b>SNS 상품 전체 보기</b><em>파워페이지 8종 · 106개 채널 · SNS 상품 13종</em></a>
+        <a class="bigbtn y" href="./sns-products.html?client=1"><b>SNS 상품 전체 보기</b><em>파워페이지 8종 · 106개 채널 · SNS 상품 전체</em></a>
       </div>
       <details class="tg" data-pc-open style="margin-top:14px">
         <summary><span class="tg-ar" aria-hidden="true">▶</span><span class="tg-t">실제 조회·공유·저장 캡처 10장<em>2026-11 캡처</em></span></summary>
@@ -2098,7 +2141,7 @@ body.pv-on .jump{top:calc(var(--topbar) + 44px)}
           <div class="ig8"><p class="live-k">대표 지면 · 대표 게시물 4건</p><div><details class="ig8d"><summary><b>일상의 모든것</b><span>64.6만 <i>▾</i></span></summary><div class="ig8l"><a href="https://www.instagram.com/p/DgCU9OZmC16/" target="_blank" rel="noopener">카드뉴스 · 좋아요 1.4천</a><a href="https://www.instagram.com/p/DgeHSTwgQQa/" target="_blank" rel="noopener">카드뉴스 · 좋아요 796</a><a href="https://www.instagram.com/reel/DgMoIRoinXh/" target="_blank" rel="noopener">릴스 · 조회 1.4천</a><a href="https://www.instagram.com/reel/Dgy7dCrj0Lr/" target="_blank" rel="noopener">릴스 · 조회 1.2천</a></div></details><details class="ig8d"><summary><b>남녀생활백서</b><span>39.4만 <i>▾</i></span></summary><div class="ig8l"><a href="https://www.instagram.com/p/DfT3tEaj16i/" target="_blank" rel="noopener">카드뉴스 · 좋아요 1.7천</a><a href="https://www.instagram.com/p/Des0UU-gQLX/" target="_blank" rel="noopener">카드뉴스 · 좋아요 1.5천 · 댓글 38</a><a href="https://www.instagram.com/p/DgzklAii9ZF/" target="_blank" rel="noopener">카드뉴스 · 좋아요 720</a><a href="https://www.instagram.com/reel/DcSpRFqjlJ8/" target="_blank" rel="noopener">릴스 · 조회 5.4만</a></div></details><details class="ig8d"><summary><b>여행, 여기서 행복할 것</b><span>33.2만 <i>▾</i></span></summary><div class="ig8l"><a href="https://www.instagram.com/p/Df6mfWWiaBM/" target="_blank" rel="noopener">카드뉴스 · 좋아요 726</a><a href="https://www.instagram.com/p/DguUIlbgvlG/" target="_blank" rel="noopener">카드뉴스 · 좋아요 427</a><a href="https://www.instagram.com/reel/DAvHUUgyztI/" target="_blank" rel="noopener">릴스 · 조회 422만 · 댓글 1.2천</a><a href="https://www.instagram.com/reel/DAQXxdEybHB/" target="_blank" rel="noopener">릴스 · 조회 225만 · 댓글 980</a></div></details><details class="ig8d"><summary><b>이슈포인트</b><span>25.3만 <i>▾</i></span></summary><div class="ig8l"><a href="https://www.instagram.com/p/DfbmEuWgMbq/" target="_blank" rel="noopener">카드뉴스 · 좋아요 605</a><a href="https://www.instagram.com/p/DgzW6jmEsx4/" target="_blank" rel="noopener">카드뉴스 · 좋아요 461</a><a href="https://www.instagram.com/reel/DaWuhtCDB3q/" target="_blank" rel="noopener">릴스 · 조회 30.5만</a><a href="https://www.instagram.com/reel/DgwrS1IEdJ0/" target="_blank" rel="noopener">릴스 · 조회 2천</a></div></details><details class="ig8d"><summary><b>오늘밥뭐먹을래</b><span>18.9만 <i>▾</i></span></summary><div class="ig8l"><a href="https://www.instagram.com/p/Dg7MFm0kQll/" target="_blank" rel="noopener">카드뉴스 · 좋아요 259</a><a href="https://www.instagram.com/p/DfbfNmpAZoH/" target="_blank" rel="noopener">카드뉴스 · 좋아요 243</a><a href="https://www.instagram.com/reel/DgwrOedjOt4/" target="_blank" rel="noopener">릴스 · 조회 1.8천</a><a href="https://www.instagram.com/reel/Dgy7fDkj-OJ/" target="_blank" rel="noopener">릴스 · 조회 1.7천</a></div></details><details class="ig8d"><summary><b>일상기록</b><span>16.7만 <i>▾</i></span></summary><div class="ig8l"><a href="https://www.instagram.com/p/DfO1CWtFCqy/" target="_blank" rel="noopener">카드뉴스 · 좋아요 521</a><a href="https://www.instagram.com/p/DfWqOumFFwK/" target="_blank" rel="noopener">카드뉴스 · 좋아요 327</a><a href="https://www.instagram.com/p/Dg64IiaFPpE/" target="_blank" rel="noopener">카드뉴스 · 좋아요 256</a><a href="https://www.instagram.com/p/Dg1Sg6ClN0M/" target="_blank" rel="noopener">카드뉴스 · 좋아요 235</a></div></details><details class="ig8d"><summary><b>꽃분이</b><span>13.7만 <i>▾</i></span></summary><div class="ig8l"><a href="https://www.instagram.com/p/DcNLBZhDdoE/" target="_blank" rel="noopener">카드뉴스 · 좋아요 4.9천</a><a href="https://www.instagram.com/p/DgMFtvcP8o_/" target="_blank" rel="noopener">카드뉴스 · 좋아요 3.6천</a><a href="https://www.instagram.com/p/Dg1SceCtZpA/" target="_blank" rel="noopener">카드뉴스 · 좋아요 1천</a><a href="https://www.instagram.com/reel/Dfq8DtHDwQ1/" target="_blank" rel="noopener">릴스 · 조회 5.8만</a></div></details><details class="ig8d"><summary><b>먹을까</b><span>9.2만 <i>▾</i></span></summary><div class="ig8l"><a href="https://www.instagram.com/p/Df3fZAYGkPq/" target="_blank" rel="noopener">카드뉴스 · 좋아요 2.7천</a><a href="https://www.instagram.com/p/DghZPUeD2JN/" target="_blank" rel="noopener">카드뉴스 · 좋아요 404</a><a href="https://www.instagram.com/p/Dg7MGckmq0q/" target="_blank" rel="noopener">카드뉴스 · 좋아요 256</a><a href="https://www.instagram.com/reel/Dgy7gPGhGmh/" target="_blank" rel="noopener">릴스 · 조회 772</a></div></details></div></div>
           <div class="ch-btns">
             <a href="./sns-products.html?client=1#prod-powerpage" target="_blank" rel="noopener"><b>인스타그램 파워페이지 상세</b><em>지면·단가·진행 절차</em></a>
-            <a href="./sns-products.html?client=1" target="_blank" rel="noopener"><b>SNS 상품 전체</b><em>지면·채널·상품 13종</em></a>
+            <a href="./sns-products.html?client=1" target="_blank" rel="noopener"><b>SNS 상품 전체</b><em>지면·채널·상품 전체</em></a>
           </div>
         </div>
       </details>

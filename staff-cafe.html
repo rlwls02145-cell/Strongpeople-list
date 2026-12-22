@@ -747,7 +747,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
           k.font = { name: XL.font, size: 10 }; k.alignment = { vertical: 'middle', horizontal: XL.align[i] };
           if (r % 2 === 0) k.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: XL.stripe } };
           if (i === 6) k.numFmt = '#,##0';
-          if (i === 7 && typeof v === 'string' && /^\s*-?\d+(\.\d+)?\s*$/.test(v)) k.value = Number(v);
+          if ((i === 7 || i === 8) && typeof v === 'string' && /^\s*-?\d+(\.\d+)?\s*$/.test(v)) k.value = Number(v);
           if (i === 5 && /^https?:\/\//i.test(v)) {
             k.value = { text: v, hyperlink: v };
             k.font = { name: XL.font, size: 10, underline: true, color: { argb: XL.link } };
@@ -757,12 +757,13 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
       });
     }
     banner(BANNER_TOP); header(); body(g.upper);
+    var upperEnd = Math.max(2, r - 1);
     if (g.lower.length) {
       r += 3;   // 빈 줄 3행
       BANNER_LOW.forEach(banner); header(); body(g.lower);
     }
     ws.views = [{ state: 'frozen', ySplit: 2, topLeftCell: 'A3', activeCell: 'A3' }];
-    ws.autoFilter = { from: { row: 2, column: 1 }, to: { row: Math.max(2, r - 1), column: 9 } };
+    ws.autoFilter = { from: { row: 2, column: 1 }, to: { row: upperEnd, column: 9 } };
     return ws;
   }
   function makeWb(r) {

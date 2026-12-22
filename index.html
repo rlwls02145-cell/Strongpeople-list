@@ -1472,7 +1472,7 @@ document.getElementById('qcopy').onclick = () => {
   if (!items.length) return;
   if (copyText._busy) return;
   copyText._busy = true; setTimeout(() => { copyText._busy = false; }, 600);
-  copyText(quoteText(items, ''), '견적 문구를 복사했습니다. 카톡 상담에 붙여넣으십시오.');
+  copyText(quoteText(items, ''), '견적 문구를 복사했습니다. 카톡 상담에 붙여넣어 주세요.');
 };
 document.getElementById('qnight').onchange = e => {
   setNight(e.target.checked);

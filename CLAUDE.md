@@ -159,7 +159,7 @@
 - `cafe.html`은 로드 시 `IDX`(카페 객체 → 원본 인덱스) 맵을 만들어 선택 상태를 관리한다.
 
 ### 그 외
-- `data.json`: `cafe_hotdeal` 49 / `comm_hotdeal` 81 / `comm_general` 39 (합 169채널)
+- `data.json`: `cafe_hotdeal` 49 / `comm_hotdeal` 81 / `comm_general` 39 (파일 원본 169건 · `index.html`이 `일베` 채널 2건(핫딜 1·일반 1)을 걸러 화면은 커뮤니티 80 / 일반 38, 합 167채널)
 - `press_data.json`: `cats` 11 / `rows` 264(중단 제외, 116개 매체)
 - `references_data.json`: 탭 `cafe`·`hotdeal`·`thread`·`danggeun`·`blog`·`insta`. 자동 수집은 `tools/sync_references.py`(주 1회 `sync-references.yml`, 소스 `data/cafe_feed.json` + 공개 시트 5종, 한 회차 약 17분·0.6초 간격, 진행 상태 `data/sync_state.json`)가 **덧붙이기만** 한다 — 기존 행은 지우지 않고 자동 행에는 `a:1`이 붙는다. 선정: 3개월 내 살아 있는 글 중 조회 1,000+ 또는 댓글 10+, 카테고리당 최대 50건, 같은 카테고리가 50건이면 독립 그룹으로 자동 분리, 10건 미만이면 3개월 이전 우수 건으로 보충. 카페 병의원 완화 기준 500+/5+ · 독립 그룹(🏥 병의원) 예외 (핫딜 병의원 2건은 기타 유지). 스레드는 `threads.com/share/…`를 최종 주소로 바꿔 `/@아이디/post/코드` 기준으로 중복을 막는다. 인스타는 누적 데이터 `data/insta_posts.json`에 매달 쌓고 `tools/build_insta_top4.py`가 계정당 카드뉴스 Top 2 + 릴스 Top 2만 제안서(`proposal.html`)·`precision.js`에 반영한다. **당근마켓은 조회수 100 미만 글을 수록하지 않는다**(`sync_references.py`의 `DG_MIN_VIEWS=100`, 정본 `references_data.json` 동일 적용 · 2026-12-15 대표 지시).
 - **시트 자동 반영**: `.github/workflows/sync-sheets.yml`(매일 12:00 KST + 수동)이 `tools/sync_sheets.py`를 실행한다. `tools/sheet_snapshot.json`과 비교해 시트에서 바뀐 칸만 반영하므로 웹에서 손으로 고친 값은 남는다.
@@ -262,7 +262,7 @@
 - 2단계 시차 전환형·SNS 확산형 `자세히`는 실제 원고 예시로 쓴다. 수정·정보 글 예시에 광고 표시 꼬리표는 넣지 않고(2026-12-20 대표 지시), "제재 없음·규칙에 안 걸림" 같은 보장은 쓰지 않는다.
 - 담당자 명함은 `assets/img/cards/`(.co.kr 교정본). 장지선·박지현 두 장을 함께 보이고, 유형 3(병의원)만 장지선 1장이다(2026-12-14 대표 확정).
 - **인터랙션(2026-12-14)**: 모션은 `assets/fx.css`·`assets/fx.js` 한 곳에서만 만든다(`cta.js` 가 자동으로 불러오며 `?v=` 로 캐시를 갱신). 속도 0.4~0.6s·`transform`/`opacity` 위주·`prefers-reduced-motion` 지원. 무지개 그라데이션·바운스·무한 깜빡임 금지.
-  - 마크업 규격: 형광펜 `.fx-hl`(페이지·유형당 1~2곳) · 카운트업 `[data-count]`(**화면에 이미 있는 정적 숫자만**, 최종 텍스트는 원문 그대로. **가격·최소수량·기준 숫자(3,000개+)·할인율·상한은 붙이지 않는다** — 장식용 총 개수(221만·169곳 등)만. `fx.js`도 원·이상·%·+ 가 들어간 값은 건너뜀) · 모바일 스와이프 `.fx-swipe` · PC 호버 `.fx-lift`(+`.fx-badge`) · 전후 비교 `.fx-ba[data-variant=base|clinic]`(내용은 JS 가 만들고 '예시 화면·실제 업체 아님'을 항상 표기).
+  - 마크업 규격: 형광펜 `.fx-hl`(페이지·유형당 1~2곳) · 카운트업 `[data-count]`(**화면에 이미 있는 정적 숫자만**, 최종 텍스트는 원문 그대로. **가격·최소수량·기준 숫자(3,000개+)·할인율·상한은 붙이지 않는다** — 장식용 총 개수(221만·167곳 등)만. `fx.js`도 원·이상·%·+ 가 들어간 값은 건너뜀) · 모바일 스와이프 `.fx-swipe` · PC 호버 `.fx-lift`(+`.fx-badge`) · 전후 비교 `.fx-ba[data-variant=base|clinic]`(내용은 JS 가 만들고 '예시 화면·실제 업체 아님'을 항상 표기).
   - 조회·공유 배지 숫자는 `assets/img/insights/` 캡처 하단에 **실제로 보이는 값만** 쓴다(읽을 수 없으면 배지 생략). type=3 은 `clinic` 변형만(후기형 화면 금지). 3,066/3,081 처럼 불일치가 확인된 숫자는 카운트업하지 않는다(카페 수는 **3,000개+**로 통일, 2026-12-20).
   - **가상 검색화면 전후 비교(`.mk`, 2026-12-14)**: `<div class="mk" data-scene="general|hotdeal|clinic|insta" data-brand="가상 브랜드"></div>` 한 줄이면 `assets/mock.css`·`mock.js`가 그린다(`cta.js`가 `.mk`가 있을 때만 주입). 기존 `.fx-ba` 슬라이더를 대체한다. 모든 예시 글은 `references.html?tab=cafe|hotdeal|blog|press|insta&client=1`로 연결되고 하단에 `※ 이해를 돕기 위한 가상 예시 화면입니다`가 자동 표시된다. `assets/mock.js`는 광고 배지(`mk-ad`)·병원 `광고 글입니다` 문구와 전후 비교 표현을 출력하지 않는다(2026-12-20 대표 지시). 가짜 댓글·조회수·구매 인증 금지, 로고·실제 이미지 금지. `clinic` 장면은 후기·전후·효과·할인 표현 금지(안내글·전문의료 기사만).
   - **배포 직후 점검**: 푸시하면 `python tools/live_check.py --wait 15 --render` 를 돌린다(15개 페이지·데이터 파일 200·0바이트 아님·새 버전 표식, `--render`는 가로 넘침·스크립트 에러·`client=1` 누락·`.mk` 렌더). 통과하면 `PASS`, 아니면 `FAIL` 목록과 종료 코드 1. 읽기 전용이며 설치 없이 기본 점검만도 된다(`--render`만 playwright 필요).
