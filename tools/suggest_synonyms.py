@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FEED = ROOT / "data" / "cafe_feed.json"
+FEED_ARCHIVE = ROOT / "data" / "cafe_feed_archive.json"
 DICT = ROOT / "data" / "ref_synonyms.json"
 OUT = ROOT / "data" / "ref_synonyms_candidates.json"
 
@@ -79,10 +80,23 @@ def suggest(items, known):
 def main():
     feed = json.loads(FEED.read_text(encoding="utf-8"))
     items = feed.get("items", [])
+    rng = feed.get("range")
+    if FEED_ARCHIVE.exists():
+        seen = {(it.get("url") or "").strip() for it in items}
+        old = []
+        for it in json.loads(FEED_ARCHIVE.read_text(encoding="utf-8")).get("items", []):
+            u = (it.get("url") or "").strip()
+            if u not in seen:
+                seen.add(u)
+                old.append(it)
+        if old:
+            items = old + items
+            dates = [it["date"] for it in items if it.get("date")]
+            rng = {"from": min(dates), "to": max(dates)} if dates else rng
     if not items:
         sys.exit("피드에 항목이 없습니다. 중단.")
     cands = suggest(items, known_terms(json.loads(DICT.read_text(encoding="utf-8"))))
-    payload = {"feed_range": feed.get("range"), "feed_count": len(items), "count": len(cands), "candidates": cands}
+    payload = {"feed_range": rng, "feed_count": len(items), "count": len(cands), "candidates": cands}
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print("items %d / candidates %d -> %s" % (len(items), len(cands), OUT.relative_to(ROOT).as_posix()))
 

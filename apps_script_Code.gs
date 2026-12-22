@@ -827,9 +827,22 @@ function actPresetDelete_(req) {
   return { ok: true, presets: list };
 }
 
+/** 스크립트 속성 STAFF_ACCESS_KEY 가 설정된 때만 검사한다(미설정이면 허용 — 배포 과도기). 상수 시간 비교. */
+function checkStaffKey_(val) {
+  var key = str_(PropertiesService.getScriptProperties().getProperty('STAFF_ACCESS_KEY'));
+  if (!key) return true;
+  var v = str_(val), diff = key.length ^ v.length;
+  for (var i = 0; i < key.length; i++) diff |= key.charCodeAt(i) ^ (v.charCodeAt(i) || 0);
+  return diff === 0;
+}
+function unauthorized_() {
+  return json_({ ok: false, error: '사내 접속 키가 필요합니다.', code: 'unauthorized' });
+}
+
 function doGet(e) {
   try {
     var a = str_(e && e.parameter && e.parameter.action) || 'ping';
+    if (a !== 'ping' && !checkStaffKey_(e.parameter.key)) return unauthorized_();
     if (a === 'counts') return json_(actCounts_(e.parameter.force === '1'));
     if (a === 'history') return json_({ ok: true, history: readHistory_() });
     if (a === 'presets') return json_({ ok: true, presets: readPresets_() });
@@ -842,6 +855,7 @@ function doGet(e) {
 function doPost(e) {
   try {
     var req = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    if (!checkStaffKey_(req.key)) return unauthorized_();
     var a = str_(req.action) || 'update', res;
     if (a === 'counts') res = actCounts_(req.force === true);
     else if (a === 'history') res = { ok: true, history: readHistory_() };

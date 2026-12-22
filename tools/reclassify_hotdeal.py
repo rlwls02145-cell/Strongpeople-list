@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ref_common as rc  # noqa: E402
 
 FEED = os.path.join(rc.ROOT, "data", "cafe_feed.json")
+FEED_ARCHIVE = os.path.join(rc.ROOT, "data", "cafe_feed_archive.json")
 BASE_LABEL = "📦 기타"
 # 카테고리 키 → 핫딜 그룹 라벨. 기존 그룹은 그 라벨을 그대로 쓰고, 새 업종은 카페 라벨과 맞춘다.
 LABEL = {
@@ -31,9 +32,9 @@ MANUAL = {
 
 
 def feed_index():
-    d = rc.load_json(FEED, {}) or {}
     idx = {}
-    for it in d.get("items", []):
+    # 아카이브를 먼저 넣어 같은 url 은 최근 피드 것이 남는다(아카이브가 없으면 빈 목록)
+    for it in [it for path in (FEED_ARCHIVE, FEED) for it in (rc.load_json(path, {}) or {}).get("items", [])]:
         u = (it.get("url") or "").strip().rstrip("/")
         if u:
             idx[u] = it

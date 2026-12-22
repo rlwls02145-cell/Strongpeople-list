@@ -31,6 +31,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ref_common as rc  # noqa: E402
 
 FEED = os.path.join(rc.ROOT, "data", "cafe_feed.json")
+FEED_ARCHIVE = os.path.join(rc.ROOT, "data", "cafe_feed_archive.json")
 STATE = os.path.join(rc.ROOT, "data", "sync_state.json")
 POOL = os.path.join(rc.ROOT, "data", "sync_pool.json")
 
@@ -166,12 +167,23 @@ def parse_sheet(text, src):
     return out
 
 
+def feed_items():
+    """아카이브 + 최근 피드(오래된 순). 같은 url 은 최근 피드 것만 남긴다. 아카이브가 없으면 빈 목록."""
+    items, seen = [], set()
+    for path in (FEED, FEED_ARCHIVE):
+        part = []
+        for it in (rc.load_json(path, None) or {}).get("items", []):
+            u = (it.get("url") or "").strip()
+            if u not in seen:
+                seen.add(u)
+                part.append(it)
+        items = part + items
+    return items
+
+
 def feed_candidates():
-    d = rc.load_json(FEED, None)
-    if not d:
-        return []
     out = []
-    for it in d.get("items", []):
+    for it in feed_items():
         u = (it.get("url") or "").strip()
         if not u.startswith("http"):
             continue

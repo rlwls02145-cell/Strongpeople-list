@@ -126,6 +126,10 @@ details.fold[open]>summary{margin-bottom:12px}
 <div class="wrap" id="app">
   <h1>사내 카페 도구</h1>
   <p class="sub">직원 전용 · 외부 공유 금지 · 고객용(<code>?client=1</code>) 화면에서는 열리지 않습니다.</p>
+  <div class="card hide" id="gKeyBar">
+    <div class="row"><span class="lbl">사내 접속 키</span><input type="password" id="gKey" class="grow" autocomplete="off" placeholder="시트 조회·반영용 · 이 브라우저에만 저장"><button class="btn" id="gKeySave" type="button">저장</button><button class="btn sec" id="gKeyDel" type="button">초기화</button></div>
+    <p class="note" id="gKeyMsg" role="status"></p>
+  </div>
   <div class="kpis" aria-live="polite">
     <div class="kpi"><span>전체 카페</span><b id="kAll">—</b><small>cafe_data.json</small></div>
     <div class="kpi ok"><span>발행 가능 O</span><b id="kOk">—</b><small>카페 수</small></div>
@@ -330,8 +334,37 @@ details.fold[open]>summary{margin-bottom:12px}
   var COUNTS = null;       // 사내 전용 실시간 가능 계정 수 {슬러그: H열 숫자} — 공개 cafe_data.json 에는 숫자를 두지 않는다
   var COUNTS_ERR = '';
   var CUSTOM = [];         // 직원 공용 프리셋(웹앱 PropertiesService CUSTOM_PRESETS)
-  function gasGet(action) { return fetch(GAS_DEFAULT_URL + '?action=' + encodeURIComponent(action) + '&_=' + Date.now()).then(function (r) { return r.json(); }); }
-  function gasPost(obj) { return fetch(GAS_DEFAULT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(obj) }).then(function (r) { return r.json(); }); }
+  /* 웹앱 접속 키: 탭 D 포털 키와 별개. 코드에 두지 않고 이 브라우저(localStorage)에만 저장한다 */
+  var GKEY = 'spa_gas_key';
+  function gKeyGet() { try { return localStorage.getItem(GKEY) || ''; } catch (e) { return ''; } }
+  function gKeyCheck(j, used) {
+    if (j && j.code === 'unauthorized' && used === gKeyGet()) {   // 키를 바꾸기 전에 보낸 요청의 응답은 무시
+      $('gKeyBar').classList.remove('hide');
+      $('gKeyMsg').innerHTML = '<span class="warn">' + (used ? '저장한 키가 맞지 않습니다. 다시 입력하세요.' : esc(j.error)) + '</span>';
+    }
+    return j;
+  }
+  function gasGet(action) {
+    var k = gKeyGet();
+    return fetch(GAS_DEFAULT_URL + '?action=' + encodeURIComponent(action) + (k ? '&key=' + encodeURIComponent(k) : '') + '&_=' + Date.now()).then(function (r) { return r.json(); }).then(function (j) { return gKeyCheck(j, k); });
+  }
+  function gasPost(obj) {
+    var k = gKeyGet(), body = k ? Object.assign({}, obj, { key: k }) : obj;
+    return fetch(GAS_DEFAULT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }).then(function (j) { return gKeyCheck(j, k); });
+  }
+  function gKeyReload() { loadCounts(); loadPresets(); loadKpiX(true); loadHist(); if (CUR_C) cRefresh(); }
+  $('gKeySave').addEventListener('click', function () {
+    var v = $('gKey').value.trim();
+    if (!v) { $('gKeyMsg').innerHTML = '<span class="warn">키를 입력해야 합니다.</span>'; return; }
+    try { localStorage.setItem(GKEY, v); } catch (e) { $('gKeyMsg').innerHTML = '<span class="warn">이 브라우저에 저장할 수 없습니다.</span>'; return; }
+    $('gKey').value = ''; $('gKeyMsg').textContent = ''; $('gKeyBar').classList.add('hide');
+    gKeyReload();
+  });
+  $('gKey').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('gKeySave').click(); });
+  $('gKeyDel').addEventListener('click', function () {
+    try { localStorage.removeItem(GKEY); } catch (e) {}
+    $('gKey').value = ''; $('gKeyMsg').textContent = '저장한 키를 지웠습니다.';
+  });
   function copyText(t, done) {
     var fin = function (ok) { if (done) done(ok); };
     if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(function () { fin(true); }, fb); } else fb();
