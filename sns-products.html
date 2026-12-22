@@ -867,7 +867,7 @@
   @media print{.mdl-root{display:none !important}}
 </style>
 <link rel="stylesheet" href="./assets/unify.css?v=8">
-<link rel="stylesheet" href="./assets/pp8.css?v=2">
+<link rel="stylesheet" href="./assets/pp8.css?v=3">
 <link rel="stylesheet" href="./assets/nav.css?v=7">
 <script src="./assets/power-threads.js?v=4"></script>
 <script src="./assets/unify.js?v=3" defer></script>
@@ -886,7 +886,7 @@ html body .content .sec{scroll-margin-top:calc(var(--topbar) + 72px)}
 html body .chapbar{display:none!important}
 
 
-.pp8-num{display:inline-block;margin-left:4px;padding:2px 8px;border-radius:999px;background:#1E6C78;color:#fff;font-weight:800}
+html body .pp8-card .pp8-btn{border-radius:3px}
 </style>
 <link rel="stylesheet" href="./assets/space.css?v=3">
 <style>
@@ -985,7 +985,7 @@ html body.sp-wide .xs{padding:28px;gap:10px}
 @media (max-width:760px){.th-cases,.pc-grid.pc-g2,.nv-cmp,html body.sp-wide .xs-grid{grid-template-columns:minmax(0,1fr)}html body.sp-wide .th-tier,html body.sp-wide .th-case,html body.sp-wide .xs{padding:18px}.pc-price,.pc-price .dc strong{font-size:26px}}
 .dc em{padding:1px 8px;border-radius:999px;background:#8FCBD2;color:#08262B;font-style:normal;font-size:11px;font-weight:900;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="./assets/wide.css?v=4">
+<link rel="stylesheet" href="./assets/wide.css?v=5">
 </head>
 <body class="sp-wide has-rail">
 <a class="skip" href="#catalog">본문으로 바로가기</a>
@@ -1050,8 +1050,8 @@ html body.sp-wide .xs{padding:28px;gap:10px}
           <h2 id="pp8Title">직접 운영하는 <em>대표 파워페이지</em> <br>합산 팔로워 221만</h2>
         </div>
         <div id="pp8Box"></div>
-        <script src="./assets/pp8.js?v=3"></script>
-        <script>PP8.mount(document.getElementById('pp8Box'), {calc: true});</script>
+        <script src="./assets/pp8.js?v=4"></script>
+        <script>PP8.mount(document.getElementById('pp8Box'));</script>
         <div class="pp8-foot">
           <a class="pp8-all" href="./instagram.html?client=1">채널 리스트 106곳 · 단가표 보기 <span aria-hidden="true">→</span></a>
         </div>
@@ -1262,10 +1262,6 @@ function applyFollowers(acc){
     const f = byName[String(row[0]).replace(/[\s,]/g, '')];
     if (f && /^[\d.]+만$/.test(row[1])) row[1] = f;
   })));
-  document.querySelectorAll('.pp8-card').forEach(card => {
-    const f = byName[card.querySelector('.pp8-n').textContent.replace(/[\s,]/g, '')];
-    if (f) card.querySelector('.pp8-f').textContent = f;
-  });
 }
 fetch('./followers.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(d => { if (d) applyFollowers(d.accounts); }).catch(() => {});
 
@@ -1329,7 +1325,7 @@ const PRODUCTS = [
     notion:''
   },
   {
-    id:'prepaid', cat:'pkg', name:'선결제 횟수 정액권', price:'180만원~',
+    id:'prepaid', cat:'pkg', name:'선결제 횟수 정액권', price:'',
     tagline:'8회 180만원~ · 10회 230만원~',
     lead:'같은 페이지에 매달 올릴 계획일 때 쓰는 선결제 상품입니다. 8회와 10회가 있습니다.',
     meta:['8회 / 10회','6개월 내 소진','스토리 추가 노출'],
@@ -1498,7 +1494,7 @@ const PRODUCTS = [
     notion:''
   },
   {
-    id:'shorts', cat:'add', name:'유튜브 쇼츠 배포', price:'3만원~/건',
+    id:'shorts', cat:'add', name:'유튜브 쇼츠 배포', price:'',
     tagline:'30채널 동시 배포 · 100건 3만원/건',
     lead:'짧은 영상 1편을 30개 채널에 올립니다. 영상이 없으면 제작부터 합니다.',
     meta:['30채널 동시 배포','자막·음악 포함','제작 포함 가능'],
@@ -1526,7 +1522,7 @@ const PRODUCTS = [
 
   /* ═══ 04 운영 · 확산 ═══ */
   {
-    id:'manage', cat:'add', name:'인스타그램 운영 대행', price:'65만원~/월',
+    id:'manage', cat:'add', name:'인스타그램 운영 대행', price:'',
     tagline:'STANDARD 65만 · DELUXE 95만 · PREMIUM 125만',
     lead:'기획, 업로드, 스토리 관리, 월 리포트를 매달 맡습니다.',
     meta:['월 정액','초기 세팅 포함','월간 성과 리포트'],
@@ -1561,7 +1557,7 @@ const PRODUCTS = [
     notion:''
   },
   {
-    id:'rank', cat:'add', name:'인스타그램 상위노출', price:'문의',
+    id:'rank', cat:'add', name:'인스타그램 상위노출', price:'',
     tagline:'월보장 12위 내 25일 · 건바이 24시간',
     lead:'지정한 키워드·해시태그 검색에서 인스타그램 게시물을 상위에 올립니다.',
     meta:['월보장 / 건바이','키워드별 단가','24시간 노출'],
@@ -1579,7 +1575,7 @@ const PRODUCTS = [
     notion:''
   },
   {
-    id:'review', cat:'add', name:'체험단 · 기자단', price:'3.5만원~/인',
+    id:'review', cat:'add', name:'체험단 · 기자단', price:'',
     tagline:'제품 배송형 3.5만 · 방문형 4만',
     lead:'SNS에서 활동하는 인플루언서가 제품을 직접 써 보고 올립니다.',
     meta:['1인 3.5만원~','제품/방문 체험','기자단 원고'],
@@ -1600,7 +1596,7 @@ const PRODUCTS = [
     notion:''
   },
   {
-    id:'spread', cat:'naver', name:'SNS 확산형 카페바이럴', price:'45만원~',
+    id:'spread', cat:'naver', name:'SNS 확산형 카페바이럴', price:'',
     tagline:'인스타 콘텐츠를 카페 10건에 그대로',
     lead:'인스타 게시물을 카페 말투로 다듬어 네이버 카페 10곳에 올립니다.',
     meta:['카페 10건','이미지 제작 포함','댓글 세트 옵션'],
@@ -1899,7 +1895,7 @@ function prodHTML(p) {
   return `
   <article class="prod" data-id="${p.id}">
     <header>
-      <div class="prod-top"><h3 class="prod-name">${p.name}</h3><span class="prod-price">${p.price}</span></div>
+      <div class="prod-top"><h3 class="prod-name">${p.name}</h3>${p.price ? `<span class="prod-price">${p.price}</span>` : ''}</div>
       <p class="prod-tag">${p.tagline}</p>
       <p class="prod-lead">${p.lead}</p>
       <div class="card-meta">${p.meta.map(m => `<span>${m}</span>`).join('')}</div>
@@ -1970,7 +1966,7 @@ function openHTML(p) {
   return `
   <article class="prod pl" id="prod-${p.id}" data-id="${p.id}">
     <header>
-      <div class="prod-top"><h3 class="prod-name">${p.name}</h3><span class="prod-price">${p.price}</span></div>
+      <div class="prod-top"><h3 class="prod-name">${p.name}</h3>${p.price ? `<span class="prod-price">${p.price}</span>` : ''}</div>
       <p class="prod-tag">${p.tagline}</p>
       <div class="card-meta">${p.meta.map(m => `<span>${m}</span>`).join('')}</div>
       <p class="prod-lead">${p.lead}</p>
@@ -2190,7 +2186,7 @@ onScroll();
 })();
 </script>
 <script src="./assets/views.js?v=1"></script>
-<script src="./assets/cta.js?v=25" defer></script>
+<script src="./assets/cta.js?v=26" defer></script>
 <script src="./assets/precision.js?v=19" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 <style>

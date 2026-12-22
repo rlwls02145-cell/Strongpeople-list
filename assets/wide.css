@@ -87,10 +87,10 @@ html body.sp-wide.p-sns-products .hero-in{padding-bottom:28px!important}
 /* 2-4: 공통 하단 — 끝 CTA 상자 · 명함 · 가로형 푸터. 폭은 본문·브릿지와 같다. */
 html body.sp-wide .spband{width:min(1520px,94vw)!important;margin:32px auto 0!important;border-radius:14px!important;padding-left:clamp(18px,3vw,40px)!important;padding-right:clamp(18px,3vw,40px)!important}
 html body.sp-wide.has-rail .content .spband{width:auto!important;margin-left:0!important;margin-right:0!important}
-html body.sp-wide .spcards{width:min(1520px,94vw);max-width:1240px;padding:0;gap:20px}
+html body.sp-wide .spcards{width:min(1520px,94vw);max-width:none;padding:0;gap:20px}
 html body.sp-wide.has-rail .content .spcards{width:100%}
-html body.sp-wide .spcards a{display:block;overflow:hidden;aspect-ratio:700/840;border:1px solid rgba(0,0,0,.12);border-radius:14px;background:#e4e4e4}
-html body.sp-wide .spcards img{width:142.857%;max-width:none;margin:-32.86% 0 0 -21.43%;border:0;border-radius:0}
+html body.sp-wide .spcards a{display:block;overflow:hidden;aspect-ratio:622/324;border:1px solid rgba(0,0,0,.12);border-radius:14px;background:#f4f4f4}
+html body.sp-wide .spcards img{width:160.772%;max-width:none;margin:-112.54% 0 0 -29.26%;border:0;border-radius:0}
 html body.sp-wide .spcards figcaption{font-size:14.5px;font-weight:700}
 html body.sp-wide footer:is(.foot,.site-foot){box-sizing:border-box;width:min(1520px,94vw);max-width:none;margin:24px auto 0;padding:16px 0 24px}
 html body.sp-wide.has-rail .content footer.foot{width:auto;margin-left:0;margin-right:0;padding-left:0;padding-right:0}
@@ -105,7 +105,7 @@ html body.sp-wide footer :is(.foot-grid,.sf-in) li{margin:0}
 @media (max-width:700px){html body.sp-wide .spcards{width:calc(100vw - 20px)}html body.sp-wide.has-rail .content .spcards{width:100%}html body.sp-wide footer :is(.foot-grid,.sf-in)>div{flex:1 1 100%!important}}
 
 /* 사이드바가 없으면 부모 안쪽 여백과 무관하게 화면 가운데에 맞춘다(브릿지와 같은 식). */
-html body.sp-wide:not(.has-rail) .spband,html body.sp-wide:not(.has-rail) footer:is(.foot,.site-foot){margin-left:calc(50% - min(760px,47vw))!important;margin-right:0!important}
+html body.sp-wide:not(.has-rail) .spband,html body.sp-wide:not(.has-rail) .spcards,html body.sp-wide:not(.has-rail) footer:is(.foot,.site-foot){margin-left:calc(50% - min(760px,47vw))!important;margin-right:0!important}
 @media (max-width:900px){html body.sp-wide:not(.has-rail) :is(.spband,.spcards,footer.foot,footer.site-foot){width:calc(100vw - 28px)!important;max-width:none!important;margin-left:calc(50% - 50vw + 14px)!important;margin-right:0!important}}
 
 html body.sp-wide footer .foot-legal{max-width:none!important}

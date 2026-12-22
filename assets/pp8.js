@@ -1,4 +1,4 @@
-/* 12차: 대표 파워페이지 8 카드(products 06 · sns-products 공용). calc 옵션이면 2곳 이상 체크 시 크로스 할인 바를 띄운다. */
+/* 12차: 대표 파워페이지 8 카드(products 06 · sns-products 공용). */
 (function () {
   var A = [
     ['일상의 모든것', 'daily.all_', '64.6만', 50, '생활 정보·쇼핑 큐레이션 · 최대 도달', '정보·일상', 'info'],
@@ -10,7 +10,6 @@
     ['꽃분이', 'kkotbun_beauty', '13.7만', 40, '뷰티·제품 집중 소개', '뷰티', 'beauty'],
     ['먹을까', 'meogeulkka', '9.2만', 30, '카페·디저트·신상', '푸드', 'food']
   ];
-  var CROSS = { 2: [10, 1], 3: [15, 2], 4: [20, 4] };
   var CLQ = new URLSearchParams(location.search).get('client') === '1' ? 'client=1' : '';
   function man(n) { return n >= 10000 ? (Math.round(n / 1000) / 10) + '만' : n.toLocaleString('ko-KR'); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -18,7 +17,6 @@
     var th = ((window.PowerThreads && window.PowerThreads.list) || []).filter(function (t) { return t[2] === a[1]; })[0];
     return '<article class="pp8-card" data-h="' + a[1] + '">'
       + '<div class="pp8-l1">'
-      + (o.calc ? '<label class="pp8-ck"><input type="checkbox" value="' + i + '" aria-label="' + esc(a[0]) + ' 묶음에 담기"></label>' : '')
       + '<span class="pp8-no">0' + (i + 1) + '</span><div class="pp8-id"><h3 class="pp8-n"><a href="./instagram.html?tier=power' + (CLQ ? '&' + CLQ : '') + '">' + esc(a[0]) + '</a></h3>'
       + (window.PowerThreads ? window.PowerThreads.icons(a[1], esc(a[0]), !!th) : '') + '</div>'
       + '<div class="pp8-num1"><span class="pp8-fr"><small>팔로워</small> <span class="pp8-f">' + a[2] + '</span></span><span class="pp8-p">' + (a[3] * 10000).toLocaleString('ko-KR') + '원</span></div></div>'
@@ -38,38 +36,8 @@
       cards.forEach(function (c) { var x = d.accounts[c.dataset.h]; if (x && x.followers) c.querySelector('.pp8-f').textContent = (Math.round(x.followers / 1000) / 10) + '만'; });
     }).catch(function () {});
   }
-  function calcBar(box) {
-    var bar = document.createElement('div');
-    bar.className = 'ig-sel pp8-bar'; bar.hidden = true;
-    bar.innerHTML = '<p aria-live="polite"></p><button type="button" class="pp8-copy">카톡 복사</button><button type="button" class="pp8-clear">해제</button>';
-    document.body.appendChild(bar);
-    var text = '';
-    function paint() {
-      var sel = [].slice.call(box.querySelectorAll('.pp8-ck input:checked')).map(function (x) { return A[+x.value]; });
-      var n = sel.length, sum = sel.reduce(function (s, a) { return s + a[3]; }, 0), r = CROSS[Math.min(n, 4)];
-      /* 다른 섹션을 보는 동안에는 바를 숨긴다 */
-      bar.hidden = !n || !box.offsetParent;
-      bar.classList.toggle('on', !bar.hidden);
-      if (!n) return;
-      var p = bar.querySelector('p');
-      if (!r) { p.innerHTML = '<b>1곳 선택</b> 1곳 더 고르면 10% 할인 + 스토리 1회'; text = ''; bar.querySelector('.pp8-copy').disabled = true; return; }
-      var pay = sum * (100 - r[0]) / 100;
-      bar.querySelector('.pp8-copy').disabled = false;
-      p.innerHTML = '<b>' + n + '곳</b> <s>' + sum + '만원</s> <strong>' + pay + '만원</strong> <em>' + r[0] + '%↓ · 스토리 ' + r[1] + '회 무료</em>';
-      text = '[파워페이지 묶음 문의] ' + sel.map(function (a) { return a[0]; }).join(', ') + ' · ' + n + '곳 ' + sum + '만원 → ' + pay + '만원 (' + r[0] + '% 할인 · 스토리 ' + r[1] + '회, VAT 별도)';
-    }
-    box.addEventListener('change', paint);
-    addEventListener('resize', paint);
-    bar.querySelector('.pp8-clear').addEventListener('click', function () {
-      [].forEach.call(box.querySelectorAll('.pp8-ck input'), function (x) { x.checked = false; }); paint();
-    });
-    bar.querySelector('.pp8-copy').addEventListener('click', function () {
-      var b = this, done = function () { b.textContent = '복사됨'; setTimeout(function () { b.textContent = '카톡 복사'; }, 1500); };
-      navigator.clipboard.writeText(text).then(done, function () { window.prompt('아래 문구를 복사하면 됩니다', text); });
-    });
-  }
   window.PP8 = {
     html: html, enhance: enhance,
-    mount: function (box, o) { box.innerHTML = html(o); enhance(box); if (o && o.calc) calcBar(box); }
+    mount: function (box, o) { box.innerHTML = html(o); enhance(box); }
   };
 })();

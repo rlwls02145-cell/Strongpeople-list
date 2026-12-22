@@ -161,7 +161,7 @@
   sec.setAttribute('aria-label', '담당자 명함');
   function fig(img, alt, cap) {
     return '<figure><a href="' + img + '" target="_blank" rel="noopener" title="명함 크게 보기"><img src="' + img +
-      '" width="1000" height="1250" loading="lazy" alt="' + alt + '"></a><figcaption>' + cap + '</figcaption></figure>';
+      '" width="1000" height="1250" loading="eager" decoding="sync" alt="' + alt + '"></a><figcaption>' + cap + '</figcaption></figure>';
   }
   sec.innerHTML =
     fig('./assets/img/cards/card-jang.jpg', '강한사람들 장지선 팀장 명함. 대표번호 1800-9014, 휴대전화 010-9284-9609', '네이버·검색·언론 담당 · 장지선 팀장') +
