@@ -995,7 +995,7 @@ html body.sp-wide #selBar .sel-q{grid-template-columns:repeat(4,minmax(0,1fr));m
         </select>
         <span class="qwrap"><button class="sel" id="moreFilterBtn" type="button">회원수·등급·지역</button><button type="button" class="qh" data-qh="qhMore" aria-expanded="false" aria-label="회원수·등급·지역 설명">?</button></span>
         <span class="qwrap"><span class="chips" id="flagChips"></span><button type="button" class="qh" data-qh="qhAct" aria-expanded="false" aria-label="활성화 설명">?</button></span>
-        <button type="button" class="csvbtn" id="csvBtn" title="지금 화면에 보이는 목록을 엑셀에서 열리는 CSV 파일로 저장합니다">엑셀(CSV) 내려받기</button>
+        <button type="button" class="csvbtn" id="csvBtn" title="지금 화면에 보이는 목록을 엑셀(.xlsx) 파일로 저장합니다">엑셀(.xlsx) 내려받기</button>
       </div>
       <div class="filter-row" id="filterRow">
         <select class="sel" id="tabSelect" aria-label="탭"></select>
@@ -2146,7 +2146,7 @@ Promise.all([window.__cafeP, window.__recP])
   }, true);
 })();
 </script>
-<script src="./assets/csvdl.js?v=2" defer></script>
+<script src="./assets/csvdl.js?v=3" defer></script>
 <script>
 /* 엑셀(CSV) 내려받기 — 지금 화면에 보이는 목록(업종·탭·필터·검색·정렬 반영 전체) 그대로. 고객용(client=1)에서는 내부 표기를 뺀다 */
 [].forEach.call(document.querySelectorAll('.ptab'), function (b) {

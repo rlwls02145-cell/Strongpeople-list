@@ -1102,9 +1102,7 @@ html body article.type .hero .hero-side span{display:block;font-size:12px;font-w
           <li><b>3,000개+</b><span>네이버 카페</span></li>
         </ul>
       </aside>
-      <div class="nums">
-        <div class="num"><b><span>167</span><small>곳</small></b><span>핫딜·커뮤니티 채널 (카페 49 · 커뮤니티 118)</span></div>
-        <div class="num"><b><span>3,000</span><small>개+</small></b><span>후기를 올릴 진행 가능 네이버 카페</span></div>
+      <div class="nums" style="grid-template-columns:repeat(2,minmax(0,1fr))">
         <div class="num"><b><span>221</span><small>만</small></b><span>대표 인스타 파워페이지 합산 팔로워</span></div>
         <div class="num"><b>1+1</b><span>카페·핫딜 기본 추가 발행</span></div>
       </div>
@@ -2528,6 +2526,12 @@ html body article.type .hero .hero-side span{display:block;font-size:12px;font-w
       nav.hidden = false;
       document.body.classList.add('pv-on');
     }
+  }
+
+  /* 타입 4(대행사)에는 무료 샘플을 두지 않는다 */
+  if (t === '4') {
+    var sample = document.querySelector('.topbar a.spsample');
+    if (sample) sample.remove();
   }
 
   /* 타입 5 는 상단 헤더와 플로팅의 카톡을 그느드 채널로 */

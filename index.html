@@ -655,7 +655,7 @@ html body.sp-wide .qbar .qacts .qguide{padding:0 16px}
       <option value="price_desc">금액 높은 순</option>
       <option value="name">이름 순</option>
     </select>
-    <button type="button" class="csvbtn" id="csvBtn" title="지금 화면에 보이는 목록을 엑셀에서 열리는 CSV 파일로 저장합니다">엑셀(CSV) 내려받기</button>
+    <button type="button" class="csvbtn" id="csvBtn" title="지금 화면에 보이는 목록을 엑셀(.xlsx) 파일로 저장합니다">엑셀(.xlsx) 내려받기</button>
   </div>
 
 <section class="filters" aria-label="필터">
@@ -1607,9 +1607,9 @@ if (location.protocol.startsWith('http')) {
   }, true);
 })();
 </script>
-<script src="./assets/csvdl.js?v=2" defer></script>
+<script src="./assets/csvdl.js?v=3" defer></script>
 <script>
-/* 엑셀(CSV) 내려받기 — 지금 화면에 보이는 목록(채널·금액대·검색·정렬 반영) 그대로 */
+/* 엑셀(.xlsx) 내려받기 — 지금 화면에 보이는 목록(채널·금액대·검색·정렬 반영) 그대로 */
 document.getElementById('csvBtn').addEventListener('click', function () {
   if (!window.spCsv || !ROWS.length) return;
   var rows = filtered().map(function (r) {
