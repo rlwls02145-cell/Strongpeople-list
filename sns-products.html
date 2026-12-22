@@ -1826,7 +1826,7 @@ function channelHTML() {
     <div class="chx-list">
       ${rows.length ? rows.map(r => `
         <div class="chx-row${isOwn(r) ? ' own' : ''}">
-          <span class="chx-n">${esc(r.n)}${isOwn(r) ? '<em class="own-tag">직접 운영</em>' : ''}${r.pk ? '<small>패키지</small>' : ''}</span>
+          <span class="chx-n">${esc(r.n)}${isOwn(r) ? '<em class="own-tag">대표</em>' : ''}${r.pk ? '<small>패키지</small>' : ''}</span>
           <span class="chx-p">${r.p ? fmtWon(r.p) : '문의'}</span>
           <span class="chx-meta">
             <span>${esc(r.c || r.grp.short)}</span>
@@ -2011,7 +2011,7 @@ catalogBody.innerHTML = CATS.filter(c => !c.hide).map(c => {
     <summary class="exb-k"><b>SNS 확산형 · 큐레이션 카드뉴스</b><span>10건 45만 원~</span></summary>
     <p class="exb-p">저장·공유가 붙는 리스트형 카드뉴스에 우리 제품 1개를 넣습니다.</p>
     ${exSteps([['① 카드뉴스 1세트','리스트형 카드뉴스','“올리브영에서 지금 사야 하는 10종” 또는 “다이소 인기 화장품 5종”. 목록 중 1개가 우리 제품입니다.'],['② 인스타 파워페이지','같은 세트를 지면에','같은 세트를 고른 지면에 올립니다. 페이지 금액은 따로 더해집니다.'],['③ 네이버 카페 정보공유형','검색에 남기기','같은 세트를 정리 글에 붙여 검색에 남깁니다.']], 's3')}
-    <p class="exb-note">아래는 직영 지면에 올라간 리스트형 카드뉴스의 조회·공유 캡처입니다.</p>
+    <p class="exb-note">아래는 리스트형 카드뉴스의 조회·공유 캡처입니다.</p>
     ${exShots(['02','04'])}
     <p class="exb-note">10건 45만 원(댓글 1 + 대댓글 1) · 50만 원(댓글 2 + 대댓글 2) · VAT 별도 · <a href="./guide.html?product=cafe-sns&client=1">가이드 작성 →</a></p>
   </details>`;
