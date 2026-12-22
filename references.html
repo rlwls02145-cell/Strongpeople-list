@@ -517,6 +517,49 @@ html body .indch .tc.on small{color:#8FCBD2}
   html body #topchips>#kchips{padding-left:0;margin:0}
 }
 </style>
+<style id="v15-board">
+/* 15차 4-2: 카페 = 유형별 3열 보드 · 핫딜·스레드·당근·블로그·언론 = TOP 3 + 1줄 리스트 */
+html body #list.v2 #pcgroups{display:block}
+html body #list.v2 #cards{display:none}
+.bd{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px;align-items:start}
+.bd-col{min-width:0}
+.bd-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 10px;padding:10px 12px;border-top:3px solid var(--k,#7B8899);border-radius:4px;background:color-mix(in srgb,var(--k,#7B8899) 12%,transparent);font-size:14.5px;font-weight:800}
+.bd-h .n{font-size:12px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.bd-l,.ln-l{display:flex;flex-direction:column;gap:8px}
+.bd-c,.top-c,.ln-r{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+.bd-c:hover,.top-c:hover,.ln-r:hover{border-color:var(--ink-3)}
+.bd-c,.top-c{display:flex;flex-direction:column;gap:6px;padding:12px 13px}
+.bd-t,.top-t,.ln-t{display:block;min-width:0;overflow-wrap:anywhere;font-weight:700;letter-spacing:-.02em;line-height:1.45}
+.bd-t{font-size:13.5px}
+.bd-f{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font-size:11.5px;color:var(--ink-3)}
+.bd-f b,.ln-v{font-weight:800;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.bd-f i,.ln-go{margin-left:auto;font-style:normal;font-weight:700;white-space:nowrap}
+.bd-e{padding:18px 10px;text-align:center;font-size:12px;color:var(--ink-3)}
+.top3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.top-c{padding:18px}
+.top-no{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:var(--ink-3)}
+.top-t{font-size:15px}
+.top-c .bd-f{margin-top:auto}
+.ln-g{margin:0 0 20px}
+.ln-h{display:flex;align-items:baseline;gap:8px;margin:0 2px 8px;font-size:14px;font-weight:800}
+.ln-h .n{font-size:11.5px;font-weight:600;color:var(--ink-3)}
+.ln-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) auto auto;align-items:center;gap:14px;padding:11px 14px}
+.ln-t{font-size:13.5px}
+.ln-w{max-width:220px;text-align:right;font-size:11.5px;color:var(--ink-3)}
+.ln-v{font-size:11.5px;white-space:nowrap}
+.ln-go{font-size:11.5px;color:var(--ink-2)}
+.bd [hidden],.ln-l [hidden]{display:none!important}
+.v2-more{display:block;width:100%;min-height:42px;margin-top:10px;border:1px solid var(--line);border-radius:8px;background:var(--paper-2);font-size:13px;font-weight:800;color:var(--ink)}
+.v2-more:hover{border-color:var(--ink-3)}
+@media (max-width:760px){
+  .bd,.top3{grid-template-columns:minmax(0,1fr)}
+  .bd{gap:22px}
+  .ln-r{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+  .ln-t{grid-column:1/-1}
+  .ln-w{grid-column:1/-1;max-width:none;text-align:left}
+  .v2-more{min-height:44px}
+}
+</style>
 <link rel="stylesheet" href="./assets/wide.css?v=5">
 </head>
 <body class="sp-wide">
@@ -1205,7 +1248,10 @@ function qbarHTML(n, word) {
 function render() {
   syncKakao();
   renderEndCard();
-  const hasBest = !state.q.trim() && state.ind === -1 && !state.k && !state.type && renderBest();
+  /* 핫딜·스레드·당근·블로그·언론은 TOP 3 카드가 대표 사례를 겸한다(인스타는 기존 화면 그대로) */
+  const listTab = state.tab !== 'cafe' && state.tab !== 'insta';
+  $('#list').classList.toggle('v2', state.tab !== 'insta');
+  const hasBest = !listTab && !state.q.trim() && state.ind === -1 && !state.k && !state.type && renderBest();
   $('#best').hidden = !hasBest;
   const S = SECTIONS[state.tab];
   const q = state.q.trim().toLowerCase();
@@ -1237,10 +1283,10 @@ function render() {
   $('#list').removeAttribute('aria-busy');
 
   typeTabs();
-  const secs = sectionsOf(rows);
-  $('#pcgroups').innerHTML = pcHTML(secs, q);
+  const secs = state.tab === 'insta' ? sectionsOf(rows) : [];
+  $('#pcgroups').innerHTML = state.tab === 'cafe' ? boardHTML(rows, q) : listTab ? listHTML(rows, q) : pcHTML(secs, q);
 
-  /* 모바일 카드 */
+  /* 모바일 카드(인스타 탭) */
   $('#cards').innerHTML = secs.map(sc => {
     const head = `<div class="msec"><span>${esc(noEmo(sc.label))}</span><span class="n">${sc.n}건</span></div>`;
     const body = visItems(sc).map(it => {
@@ -1311,6 +1357,77 @@ function cardHTML(r, q, group) {
       <span class="pc-foot spfoot"><span class="pc-sub">${esc(who)}</span>${r.m ? `<span class="pc-m">${esc(r.m)}</span>` : ''}</span>
     </a>`;
 }
+
+/* 카페·리스트 공통: 검색·업종·세부 분류를 고르면 전부, '전체'에서는 처음 몇 건만 보이고 [더 보기]로 펼친다 */
+const unfolded = () => !!state.q.trim() || state.ind !== -1 || !!state.k;
+const linkAttr = r => `href="${esc(r.u || '#')}" title="${esc(r.n)}" target="_blank" rel="noopener"`;
+function foldHTML(list, limit, item) {
+  const n = unfolded() ? list.length : limit;
+  const rest = list.length - n;
+  return { rows: list.map((r, i) => item(r, i >= n)).join(''),
+    btn: rest > 0 ? `<button type="button" class="v2-more" aria-expanded="false" data-n="${rest}">더 보기 (+${rest}건)</button>` : '' };
+}
+/* 카페: 질문형 | 후기형 | 정보형 세로 3열, 조회수순 */
+const BOARD_LIMIT = 10;
+function boardHTML(rows, q) {
+  if (!rows.length) return '';
+  const cols = [0, 1, 2, 3].filter(bk => {
+    if (state.type) return rows.some(r => r.bk === bk);
+    return bk < 3 || rows.some(r => r.bk === 3);
+  });
+  const card = (r, hide) => `<a class="bd-c" ${linkAttr(r)}${hide ? ' hidden' : ''}>
+    <span class="bd-t">${mark(r.n, q)}</span>
+    <span class="bd-f"><span>${esc([r.cname, state.ind === -1 ? noEmo(r.group) : r.pre].filter(Boolean).join(' · '))}</span></span>
+    <span class="bd-f">${r.m ? `<b>${esc(r.m)}</b>` : ''}<i>원본 ↗</i></span></a>`;
+  return `<div class="bd" style="--n:${cols.length}">` + cols.map(bk => {
+    const list = rows.filter(r => r.bk === bk).sort((a, b) => viewsOf(b) - viewsOf(a));
+    const f = foldHTML(list, BOARD_LIMIT, card);
+    const it = {bk};
+    return `<section class="bd-col ${subCls(it)}"><h3 class="bd-h"><span>${subLabel(it)}</span><span class="n">${list.length}건</span></h3>
+      <div class="bd-l">${f.rows || '<p class="bd-e">해당하는 글이 없습니다.</p>'}</div>${f.btn}</section>`;
+  }).join('') + '</div>';
+}
+/* 핫딜·스레드·당근·블로그·언론: 조회수순(수치가 없으면 최신순) TOP 3 + 업종·채널별 1줄 리스트 */
+function listHTML(rows, q) {
+  if (!rows.length) return '';
+  const rank = (a, b) => viewsOf(b) - viewsOf(a) || String(b.d || '').localeCompare(String(a.d || ''));
+  /* '일반 배포' 글은 대표 사례에서 뺀다(renderBest 와 같은 기준). 그 묶음만 볼 때는 그대로 */
+  const main = rows.filter(r => !String(r.group).includes('일반 배포'));
+  const top = (main.length ? main : rows).slice().sort(rank).slice(0, 3);
+  const used = new Set(top);
+  const rest = rows.filter(r => !used.has(r));
+  const who = (r, group) => [r.cname, r.k, r.pre, TYPE_ORDER.indexOf(r.core) < 0 && r.core !== '핫딜형' ? r.core : '', group].filter(Boolean)
+    .filter((v, i, a) => a.indexOf(v) === i).join(' · ');
+  const val = r => r.m || r.d || '';
+  const cards = top.map((r, i) => `<a class="top-c" ${linkAttr(r)}>
+    <span class="top-no"><span>TOP ${i + 1}</span>${badge(r)}</span>
+    <span class="top-t">${mark(r.n, q)}</span>
+    <span class="bd-f"><span>${esc(who(r, noEmo(r.group)))}</span></span>
+    <span class="bd-f">${val(r) ? `<b>${esc(val(r))}</b>` : ''}<i>원본 ↗</i></span></a>`).join('');
+  const line = (r, hide) => `<a class="ln-r" ${linkAttr(r)}${hide ? ' hidden' : ''}>
+    <span class="ln-t">${mark(r.n, q)}</span><span class="ln-w">${esc(who(r, ''))}</span>
+    <span class="ln-v">${esc(val(r))}</span><span class="ln-go">원본↗</span></a>`;
+  const groups = viewGroups();
+  const limit = groups.length > 1 ? 5 : 10;
+  const body = groups.map((g, gi) => {
+    const list = rest.filter(r => r.gi === gi);
+    const note = g.note && rows.some(r => r.gi === gi) ? `<p class="pcmore">${esc(g.note)}</p>` : '';
+    if (!list.length) return note;
+    const f = foldHTML(list, limit, line);
+    return `<section class="ln-g"><header class="ln-h"><span>${esc(noEmo(g.label))}</span><span class="n">${rows.filter(r => r.gi === gi).length}건</span></header>
+      <div class="ln-l">${f.rows}</div>${f.btn}${note}</section>`;
+  }).join('');
+  return `<div class="top3">${cards}</div>${body}`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.v2-more');
+  if (!b) return;
+  const open = b.getAttribute('aria-expanded') !== 'true';
+  const items = b.previousElementSibling.children;
+  for (let i = items.length - +b.dataset.n; i < items.length; i++) items[i].hidden = !open;
+  b.setAttribute('aria-expanded', String(open));
+  b.textContent = open ? '접기' : `더 보기 (+${b.dataset.n}건)`;
+});
 
 /* PC 와이드 뷰 — 업종별 섹션 헤더 → 유형 소제목 → 2~3열 카드 그리드 */
 function pcHTML(secs, q) {

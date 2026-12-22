@@ -450,7 +450,7 @@ html body .g-cases .g-case{gap:10px;padding:20px;color:var(--ink);text-decoratio
 <div class="wrap gmain" id="content">
 
   <section id="gpick" aria-label="상품 선택">
-    <p class="gp-t">상품을 고르십시오</p>
+    <p class="gp-t">상품을 고르면 됩니다</p>
     <div class="gp-grid">
       <a class="gp-card" href="./guide.html?product=cafe"><b>카페 바이럴</b><span>질문·후기·정보 글과 댓글</span></a>
       <a class="gp-card" href="./guide.html?product=cafe-sns"><b>SNS 확장형</b><span>카페 글을 카드뉴스·인스타로 확장</span></a>
@@ -1428,7 +1428,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   $$('#gCopy,#gCopy2').forEach(function(b){b.addEventListener('click',function(){
     update();
     var miss=F[type].req.filter(function(f){return f.req&&!filled(f);})[0];
-    if(miss){var w=$('.w-f[data-f="'+miss.id+'"]',form);if(w)w.scrollIntoView({block:'center'});toast(miss.l+'을 먼저 고르십시오.');return;}
+    if(miss){var w=$('.w-f[data-f="'+miss.id+'"]',form);if(w)w.scrollIntoView({block:'center'});toast(miss.l+'을 먼저 고르면 됩니다.');return;}
     copy($('#wOut').value);
   });});
   /* 미리보기: PC 는 오른쪽 고정 열, 좁은 화면은 작성 칸 아래 접이식 */
@@ -1502,7 +1502,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   /* 리스트의 선택을 칸에 반영: 이번 목록에서 빠진 옛 자동 줄은 지우고 새 줄만 더한다(손으로 적은 줄은 그대로) */
   function syncFromList(auto){
     var l=readList();
-    if(!l||!l.length){if(!auto)toast('불러올 '+CFG.noun+'이 없습니다. 리스트에서 먼저 고르십시오.');if(auto&&l){syncEmpty();}return;}
+    if(!l||!l.length){if(!auto)toast('불러올 '+CFG.noun+'이 없습니다. 리스트에서 먼저 고르면 됩니다.');if(auto&&l){syncEmpty();}return;}
     var want=l.map(CFG.line),old=loadedLines();
     var cur=splitTxt(val(CFG.fid)).filter(function(x){return old.indexOf(x)<0||want.indexOf(x)>-1;});
     want.forEach(function(x){if(cur.indexOf(x)<0)cur.push(x);});
