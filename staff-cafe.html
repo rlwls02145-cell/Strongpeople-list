@@ -284,7 +284,8 @@ details.fold[open]>summary{margin-bottom:12px}
       <p class="note" id="dKeyMsg" style="margin:4px 0 8px"></p>
       <div class="row"><input type="text" id="dQ" class="grow" placeholder="예: 골프 모자 -중고 (띄어쓰면 모두 포함 · 비우면 전체)" autocomplete="off" maxlength="60"><button class="btn" id="dGo" type="button">검색</button></div>
       <div class="row" id="dRecent"></div>
-      <div class="row" id="dSortRow"><span class="lbl">정렬</span><select id="dSort" aria-label="정렬"><option value="new">최신순</option><option value="v">조회수순</option><option value="c">댓글수순</option></select><select id="dPeriod" aria-label="기간"><option value="">전체 기간</option><option value="92">최근 3개월</option></select></div>
+      <div class="row" id="dSortRow"><span class="lbl">정렬</span><select id="dSort" aria-label="정렬"><option value="new">최신순</option><option value="v">조회수순</option><option value="c">댓글수순</option></select><select id="dPeriod" aria-label="기간"><option value="">전체 기간</option><option value="92">최근 3개월</option></select><button class="chip" type="button" id="dOld" aria-pressed="false">과거까지 검색 (2024~)</button></div>
+      <p class="note hide" id="dOldMsg" role="status" style="margin:4px 0 0"></p>
       <div id="dFilters" style="margin-top:10px">
         <div class="row" id="dChs" style="gap:6px"></div>
         <div class="row" id="dMajors" style="gap:6px"></div>
@@ -1230,7 +1231,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
   }
 
   /* ═════════ 탭 D · 전체 레퍼런스 검색 ═════════
-     포털 검색 API(사내 접속 키 필요)를 먼저 부르고, 키가 없거나 실패하면 저장소 공개 자료(최근 3개월 발행 피드 + 레퍼런스)에서 찾는다. 업체명(brand)은 읽지 않는다.
+     포털 검색 API(사내 접속 키 필요)를 먼저 부르고, 키가 없거나 실패하면 저장소 공개 자료(최근 6개월 발행 피드 + 레퍼런스)에서 찾는다. 과거 아카이브는 [과거까지 검색]을 눌렀을 때만 받는다. 업체명(brand)은 읽지 않는다.
      접속 키는 코드에 두지 않는다. 입력칸에서 저장하면 이 브라우저(localStorage)에만 남고 X-Ref-Key 헤더로 보낸다. */
   var D_API = 'https://portal.strongpeople-ad.com/api/references/search';
   var D_KEY = 'sp_staff_portal_key';
@@ -1258,6 +1259,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
   var D_SYN = { '차량소품': '차량소품', '애완동물': '반려동물', '애완': '반려동물', '자영업,렌탈': '자영업·창업', '자영업,창업': '자영업·창업', '자영업창업': '자영업·창업', '자영업·창업': '자영업·창업', '창업': '자영업·창업', '창업/렌탈': '자영업·창업', '자엽업,렌탈': '자영업·창업', 'f&b': 'F&B', '헹사': '행사', '건시긱': '건기식', '키즈영앙제': '키즈영양제', '가전/리빙': '리빙/가전', '주식/재테크': '주식/재테크', '건강·운동': '건강·운동' };
   var D_WORDS = ['골프', '필라테스', '요가', '헬스', '캠핑', '낚시', '등산', '자전거', '다이어트', '탈모', '유산균', '콜라겐', '비타민', '전립선', '관절', '수면', '매트리스', '소파', '청소기', '에어컨', '제습', '가습', '정수기', '냉장고', '이사', '청소', '인테리어', '이유식', '기저귀', '유모차', '카시트', '간식', '밀키트', '커피', '원피스', '신발', '가방', '선크림', '앰플', '샴푸', '치과', '한의원', '성형', '피부과', '임플란트', '교정', '보험', '대출', '주식', '청약', '영어', '수학', '자격증', '호텔', '펜션', '축제', '박람회', '강아지', '고양이', '블랙박스', '타이어', '렌탈', '웨딩'];
   var D_POOL = null, D_HITS = [], D_BASE = [], D_SHOWN = 0, D_CART = [], D_SEQ = 0, D_F = { ch: '', major: '', sub: '', word: '', sort: 'new', days: 0 }, D_ALLSUB = false;
+  var D_LOAD_P = null, D_ARCH = null, D_OLD = false, D_OLD_BUSY = false;
   var dNorm = function (s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); };
   /* ── 유의어 사전: data/ref_synonyms.json, 못 읽으면 아래 기본 사전 ── */
   var D_DICT_FALLBACK = {
@@ -1395,20 +1397,40 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     });
     return out.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
   }
+  function dGet(u) { return fetch(u + '?_=' + Date.now()).then(function (r) { if (!r.ok) { var e = new Error(u + ' ' + r.status); e.status = r.status; throw e; } return r.json(); }); }
+  function dFeedRows(feed) { return (feed.items || []).map(function (x) { return dItem({ date: x.date, cafe: x.cafe, title: x.title, url: x.url, cat: x.category_raw }); }); }
   function dLoad() {
     if (D_POOL) return Promise.resolve(D_POOL);
-    var get = function (u) { return fetch(u + '?_=' + Date.now()).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); };
-    return Promise.all([get('data/cafe_feed.json'), get('references_data.json')]).then(function (a) {
+    if (D_LOAD_P) return D_LOAD_P;
+    return (D_LOAD_P = Promise.all([dGet('data/cafe_feed.json'), dGet('references_data.json')]).then(function (a) {
       var rows = [];
+      D_ARCH = a[0].archive || null;
       Object.keys(a[1]).forEach(function (k) {
         if (!Array.isArray(a[1][k])) return;
         a[1][k].forEach(function (g) { (g.rows || []).forEach(function (r) {
           rows.push(dItem({ date: r.d, cafe: r.cname, title: r.n, url: r.u, cat: k === 'insta' ? g.label : (r.cat || r.k || g.label), ch: k, metric: r.m }));
         }); });
       });
-      (a[0].items || []).forEach(function (x) { rows.push(dItem({ date: x.date, cafe: x.cafe, title: x.title, url: x.url, cat: x.category_raw })); });
-      return (D_POOL = dUniq(rows));
-    });
+      return (D_POOL = dUniq(rows.concat(dFeedRows(a[0]))));
+    }).catch(function (e) { D_LOAD_P = null; throw e; }));
+  }
+  /* 과거 아카이브: 버튼을 누를 때만 받는다. 아직 파일이 없으면(최근 피드에 archive 표시 없음) 요청하지 않고 안내만 한다 */
+  function dOldSay(t) { $('dOldMsg').textContent = t; $('dOldMsg').classList.toggle('hide', !t); }
+  function dOldLoad() {
+    if (D_OLD || D_OLD_BUSY) return;
+    var none = '과거 아카이브 파일 준비 중입니다 (최근 피드만 검색 중)';
+    D_OLD_BUSY = true; $('dOld').disabled = true; dOldSay('과거 자료를 불러오는 중…');
+    dLoad().then(function () {
+      if (!D_ARCH) { dOldSay(none); return; }
+      return dGet('data/cafe_feed_archive.json').then(function (j) {
+        D_POOL = dUniq(D_POOL.concat(dFeedRows(j)));
+        D_OLD = true; $('dOld').setAttribute('aria-pressed', 'true');
+        dOldSay('과거 자료 ' + (j.items || []).length.toLocaleString() + '건을 함께 검색합니다.');
+        dSearch();
+      });
+    }).catch(function (e) {
+      dOldSay(e.status === 404 ? none : '과거 자료를 불러오지 못했습니다. 다시 눌러 주세요. (' + e.message + ')');
+    }).then(function () { D_OLD_BUSY = false; $('dOld').disabled = D_OLD; });
   }
   function dKeyGet() { try { return localStorage.getItem(D_KEY) || ''; } catch (e) { return ''; } }
   var D_KEYOPEN = false;
@@ -1452,7 +1474,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
       var rest = { inc: Q.inc.slice(1), exc: Q.exc, marks: Q.marks, not: Q.not, start: Q.start };
       var rows = dUniq(a[1].filter(function (x) { return dMatch(x, Q); }).concat(po.rows.filter(function (x) { return dMatch(x, rest); })));
       D_Q = Q; D_BASE = rows; D_F.major = ''; D_F.sub = ''; D_F.word = '';
-      var src = po.rows.length ? '포털 + 로컬 풀' : '로컬 풀(발행 이력 + 공개 레퍼런스)' + (po.why ? ' · 포털 미연결: ' + po.why : '');
+      var src = po.rows.length ? '포털 + 로컬 풀' : '로컬 풀(' + (D_OLD ? '전체 발행 이력' : D_ARCH ? '최근 6개월 발행' : '발행 이력') + ' + 공개 레퍼런스)' + (po.why ? ' · 포털 미연결: ' + po.why : '');
       var syn = Q.inc.reduce(function (n, g) { return n + g.words.length - 1; }, 0);
       if (syn) src += ' · 유의어 ' + syn + '개 함께 검색';
       if (Q.exc.length) src += ' · 제외: ' + Q.exc.join(', ');
@@ -1600,6 +1622,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     $('dKeyTag').addEventListener('click', function () { D_KEYOPEN = !D_KEYOPEN; dKeyState(); if (D_KEYOPEN) $('dKey').focus(); });
     $('dKeyDel').addEventListener('click', function () { try { localStorage.removeItem(D_KEY); } catch (e) {} $('dKey').value = ''; D_KEYOPEN = false; dKeyState(); });
     $('dGo').addEventListener('click', dSearch);
+    $('dOld').addEventListener('click', dOldLoad);
     $('dQ').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) dSearch(); });
     $('dFilters').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
