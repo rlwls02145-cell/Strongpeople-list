@@ -405,3 +405,6 @@
 - 끝 담당자 명함은 목업의 **뒷면만** 가로 2열(`assets/wide.css` `aspect-ratio:622/324`), 폭은 브릿지·끝 CTA 와 같다. `cta.js` 명함 이미지는 `loading="eager"`.
 - 대표 파워페이지 8 카드는 products·sns 가 같은 모양이다. 체크박스·묶음 할인 바(`calc`)는 폐지.
 - sns-products `prepaid`·`shorts`·`manage`·`rank`·`review`·`spread`는 헤더 `price`를 비운다(본문 카드·표에 가격 있음).
+
+## 2026-12-22 루트 15차 2-6 (대표 지시)
+- `sns-products.html` 정액권·카테고리 패키지·팔로워는 `PRICE_VIEW` 비교 배치(`prepaidCards`·`packCompare`·`followerCompare`)로 그린다. 수치는 `PRODUCTS.tables` 에서만 고친다. 기자단 큰 가격은 `1인 35,000원`, 원고료는 비고에 적는다.

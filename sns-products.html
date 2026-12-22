@@ -971,6 +971,26 @@ html body.sp-wide .th-case{padding:24px;color:#12233D;text-decoration:none;line-
 html body.sp-wide .xs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 html body.sp-wide .xs{padding:28px;gap:10px}
 .xs-n{font-size:19px!important}.xs-p{font-size:28px!important;color:#12233D!important}.xs-d{font-size:14.5px!important;color:#2B3650!important}.xs-go{font-size:14px!important}
+/* 15차 2-6 비교 배치 */
+.pp2 h5 small{font-size:12px;font-weight:600;color:#716C65;white-space:nowrap}
+.pp2-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
+.pp2-cols>div+div{border-left:1px solid var(--line,#E0DCD4);padding-left:12px}
+.pp2-cols b{display:block;min-height:36px;font-size:13px;line-height:1.4;color:#155059}
+.pp2 .dc{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.pp2 .dc s{font-size:14px}.pp2 .dc strong{font-size:22px;color:#12233D;white-space:nowrap}
+.cmp3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;align-items:start}
+.cmpt{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
+html body .cmp3 .cmpt th,html body .cmp3 .cmpt td,html body .cmpt.fw th,html body .cmpt.fw td{padding:10px 4px!important;white-space:normal;border-bottom:1px solid var(--line,#E0DCD4);text-align:right;vertical-align:middle}
+.cmpt th{font-size:12px;font-weight:700;color:#716C65}
+html body .cmpt th:first-child,html body .cmpt td:first-child{text-align:left!important;font-weight:700}
+.cmp3>div{min-width:0}
+.cmpt td small{display:block;font-size:12px;font-weight:500;color:#716C65}
+.cmpt td s{color:#888;white-space:nowrap}.cmpt td>strong{font-weight:900;color:#12233D;white-space:nowrap}
+.cmpt td>em{font-style:normal;font-weight:900;color:#155059}
+.cmpt .dc{justify-content:flex-end}
+.cmpt.fw{table-layout:fixed}.cmpt.fw th:first-child{width:24%}html body .cmpt.fw td:first-child{white-space:nowrap!important}
+.cmpt.fw .dc em{padding:1px 5px}
+@media (max-width:760px){.cmpt{font-size:13px}.cmpt.fw .dc em{white-space:normal;text-align:right;border-radius:6px}}
 /* 02 패키지: 카드 줄의 빈칸 제거 */
 @media (min-width:761px){
   #cat-pkg .pc-grid:has(>:nth-child(4):last-child),#cat-pkg .pc-grid:has(>:nth-child(5):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1584,8 +1604,8 @@ const PRODUCTS = [
     tables:[
       {title:'유형별 단가', head:['유형','단가','비고'], mx:true, rows:[
         ['제품 배송형','1인 35,000원','제품 제공 · 체험 후 업로드'],
-        ['기자단','1인 35,000원 + 원고료 20,000원','사진 + 원고 제공받아 작성'],
-        ['방문형 체험단','1인 40,000원','원고료 발생']
+        ['기자단','1인 35,000원','원고료 20,000원 별도 · 사진 + 원고 제공받아 작성'],
+        ['방문형 체험단','1인 40,000원','원고료 20,000원']
       ], note:'인원 수와 업종에 따라 조정되며, 리스트는 상세 상품서로 같이 보냅니다.'}
     ],
     steps:[['유형·인원 확정','배송형·방문형·기자단 중에서 고르고 인원을 정합니다.'],['제품·매장 정보 전달','제품 발송지 또는 방문 매장 정보를 받습니다.'],['인플루언서 매칭','업종에 맞는 계정을 매칭합니다.'],['콘텐츠 업로드·링크 전달','업로드된 콘텐츠 링크를 정리해 전달합니다.']],
@@ -1955,6 +1975,19 @@ const priceCards = t => {
   }).join('');
   return `<div class="sheet-block"><h4>${esc(t.title)}</h4><div class="pc-grid spgrid">${cards}</div>${t.note ? `<p class="tnote">${esc(t.note)}</p>` : ''}</div>`;
 };
+/* 15차 2-6: 정액권 8·10회 나란히, 카테고리 패키지·팔로워는 비교표 */
+const arrowDC = v => dcHTML(...String(v).split('→').map(x => x.trim()));
+const prepaidCards = t => `<div class="sheet-block"><h4>${esc(t.title)}</h4><div class="pc-grid spgrid">${t.rows.map(r => `<div class="pc spcard pp2"><h5>${esc(r[0])} <small>팔로워 ${esc(r[1])}</small></h5><div class="pp2-cols">${[2, 3].map(i => `<div><b>${esc(t.head[i])}</b>${arrowDC(r[i])}</div>`).join('')}</div></div>`).join('')}</div><p class="tnote">${esc(t.note)}</p></div>`;
+const packCompare = tables => `<div class="cmp3">${tables.map(t => {
+  const h = t.head, a = h.indexOf('기존'), b = h.indexOf('패키지'), m = h.indexOf('진행 내용');
+  return `<div class="sheet-block"><h4>${esc(t.title)}</h4><table class="cmpt"><thead><tr><th>구성</th><th>기존</th><th>패키지</th><th>할인</th></tr></thead><tbody>${t.rows.map(r => `<tr><td>${esc(r[0].replace(/ \(.*\)$/, ''))}<small>${esc(m > -1 ? r[m] : (r[0].match(/\((.*)\)$/) || ['', ''])[1])}</small></td><td><s>${esc(r[a])}</s></td><td><strong>${esc(r[b])}</strong></td><td><em>${Math.round((1 - wonOf(r[b]) / wonOf(r[a])) * 100)}%</em></td></tr>`).join('')}</tbody></table><p class="tnote">${esc(t.note)}</p></div>`;
+}).join('')}</div>`;
+const followerCompare = tables => {
+  const [g, k] = tables, qty = g.rows.map(r => r[0]);
+  const cell = (t, q) => { const r = t.rows.find(x => x[0] === q); return r ? dcHTML(r[1], r[2]) : '—'; };
+  return `<div class="sheet-block"><h4>글로벌 · 한국인 팔로워 단가</h4><table class="cmpt fw"><thead><tr><th>수량</th><th>${esc(g.title)}</th><th>${esc(k.title)}</th></tr></thead><tbody>${qty.map(q => `<tr><td>${esc(q)}</td><td>${cell(g, q)}</td><td>${cell(k, q)}</td></tr>`).join('')}</tbody></table>${tables.map(t => `<p class="tnote"><b>${esc(t.title)}</b> · ${esc(t.note)}</p>`).join('')}</div>`;
+};
+const PRICE_VIEW = {prepaid: t => prepaidCards(t[0]), 'pack-cross': packCompare, follower: followerCompare};
 function openHTML(p) {
   const list = (a, f) => (a || []).map(f).join('');
   const refs = list(p.refs, r => {
@@ -1972,7 +2005,7 @@ function openHTML(p) {
       <p class="prod-lead">${p.lead}</p>
       <p class="sheet-lead">${esc(p.summary)}</p>
     </header>
-    ${list(p.tables, priceCards)}
+    ${PRICE_VIEW[p.id] ? PRICE_VIEW[p.id](p.tables) : list(p.tables, priceCards)}
     <div class="pc-grid pc-g2 spgrid">${specs}${steps}</div>
     ${list(p.flow, f => `<div class="sheet-block"><h4>${esc(f.h)}</h4><p class="sheet-lead" style="margin-top:0">${esc(f.p)}</p></div>`)}
     ${EXTRA[p.id] ? EXTRA[p.id]() : ''}
