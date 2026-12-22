@@ -1066,6 +1066,17 @@ html body #mainCards .mc:not([data-id="insta"]) .mc-act>.pick{order:2}
 }
 </style>
 <link rel="stylesheet" href="./assets/wide.css?v=5">
+<style id="sns-cards">
+  .snsc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+  .snsc.sets + .ds-sub{margin-top:20px}
+  .snsc-card{min-width:0;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);word-break:keep-all;overflow-wrap:anywhere}
+  .snsc-card h5{margin:0;font-size:14px;font-weight:800;line-height:1.45;color:var(--ink)}
+  .snsc-id{display:block;font-size:11.5px;color:var(--ink-3)}
+  .snsc-price{margin:8px 0 0;font-size:21px;font-weight:900;letter-spacing:-.02em;line-height:1.3;color:var(--ink);font-variant-numeric:tabular-nums}
+  .snsc-price small{margin-left:6px;font-size:12px;font-weight:600;color:var(--ink-3)}
+  .snsc-price span{display:block;font-size:13px;font-weight:700;letter-spacing:0}
+  .snsc-desc{margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--ink-2)}
+</style>
 </head>
 <body class="sp-wide has-rail">
 <a class="skip" href="#main-products">본문으로 바로가기</a>
@@ -2560,9 +2571,9 @@ function mcHTML(c){
     + '</article>';
 }
 const CAFE_TYPES = [
+  ['up_sns','SNS 확산형','올리브영·다이소 Top N 카드뉴스에 제품 1개를 넣어 인스타와 카페에 올립니다.','10건 45만원~'],
   ['up_convert','2단계 전환형','일상 글로 먼저 올리고, 반응이 모이면 추천글로 고칩니다.','10건 25만원~'],
   ['up_info','정보공유형','후기 대신 정보를 정리해 올리는 글입니다.','10건 30만원~'],
-  ['up_sns','SNS 확산형','올리브영·다이소 Top N 카드뉴스에 제품 1개를 넣어 인스타와 카페에 올립니다.','10건 45만원~'],
   ['up_story','스토리텔링형','겪은 과정을 그림과 함께 이야기로 씁니다.','5건부터 · 견적'],
   ['up_bulk','막배포형','댓글 없이 안내 글만 올립니다. 원고 직접 제공 · A/S 없음','10건 10만원']
 ];
@@ -2958,6 +2969,27 @@ function sheetCtx(p){
   if (!top.some(l => l.h === L[g])) top.push({t:'작성 가이드', h:L[g]});
   return Object.assign({}, base, {top:top});
 }
+/* up_sns 상세: 세트 4장 + 업로드 페이지 카드. 페이지 수치는 sns-products.html 'spread' 표와 같이 고친다 */
+const SNS_PAGES = [
+  ['여행, 여기서 행복할 것','travel_behappyhere','33.2만','45만원'],
+  ['일상기록','rest_behappyhere','16.7만','25만원'],
+  ['일상의 모든것','daily.all_','64.6만','20만원'],
+  ['남녀생활백서','menwgirl','39.4만','20만원'],
+  ['이슈포인트','issue__point','25.3만','20만원'],
+  ['꽃분이','kkotbun_beauty','13.7만','25만원'],
+  ['오늘밥뭐먹을래','5neul.bab','18.9만','15만원'],
+  ['먹을까','meogeulkka','9.2만','10만원']
+];
+function snsSetHTML(t){
+  return '<div class="snsc sets">' + t.rows.map(r => {
+      const price = r[2].split(' + ');
+      return '<div class="snsc-card"><h5>' + esc(r[0]) + '</h5><p class="snsc-price">' + esc(price[0]) + '<small>' + esc(t.head[2]) + '</small>'
+        + (price[1] ? '<span>+ ' + esc(price[1]) + '</span>' : '') + '</p><p class="snsc-desc">' + esc(r[1]) + '</p></div>';
+    }).join('') + '</div>'
+    + '<p class="ds-sub">3번·4번 업로드 가능 페이지</p><div class="snsc pages">' + SNS_PAGES.map(r =>
+      '<div class="snsc-card"><h5>' + esc(r[0]) + '</h5><small class="snsc-id">@' + esc(r[1]) + '</small><p class="snsc-price">' + esc(r[3]) + '</p><p class="snsc-desc">팔로워 ' + esc(r[2]) + '</p></div>'
+    ).join('') + '</div><p class="tnote">페이지 1개 택1 기준입니다.</p>';
+}
 function buildSheet(p){
   const ctx = sheetCtx(p);
   let body = '', chips = [];
@@ -2973,7 +3005,7 @@ function buildSheet(p){
       body += '<section class="ds-sec type" id="' + id + '">'
         + '<header class="ds-head">' + (meta.no && meta.no !== meta.title ? '<span class="ds-no">' + esc(meta.no) + '</span>' : '') + '<h4>' + esc(meta.title) + '</h4></header>'
         + ((ctx.refs && ctx.refs[t.title]) ? secrefHTML(ctx.refs[t.title]) : '')
-        + tableHTML(t)
+        + (p.id === 'up_sns' ? snsSetHTML(t) : tableHTML(t))
         + (t.note ? '<p class="tnote">' + esc(t.note) + '</p>' : '')
         + (t.matrix ? discHTML(t) : '')
         + '</section>';
