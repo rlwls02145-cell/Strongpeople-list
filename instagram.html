@@ -550,10 +550,7 @@
 <script src="./assets/unify.js?v=3" defer></script>
 <style>
 .hero{background:#0B0B0B}.hero::after{display:none}
-.ig-sum{display:flex;gap:clamp(18px,2.4vw,34px);flex-wrap:wrap;margin-top:18px}
-.ig-sum div{display:flex;flex-direction:column;gap:1px}
-.ig-sum b{font-family:var(--mono);font-size:clamp(18px,2vw,26px);font-weight:800;color:#fff;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.ig-sum span{font-size:11px;letter-spacing:.06em;color:rgba(243,246,251,.55);font-weight:600}
+.hero-facts{flex-wrap:wrap}
 .ig-pp{margin-top:22px}
 .ig-h2{font-size:clamp(17px,1.6vw,21px);font-weight:800;letter-spacing:-.04em;color:var(--ink)}
 .ig-h2 em{font-style:normal;color:var(--accent-ink)}
@@ -581,6 +578,8 @@
 .ig-card .ig-tg{margin-top:2px;display:flex;align-items:center;justify-content:space-between;width:100%;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);font:inherit;font-size:12.5px;font-weight:800;color:var(--accent-ink);cursor:pointer}
 .ig-card .ig-tg i{font-style:normal;transition:transform .25s}
 .ig-card.open .ig-tg i{transform:rotate(180deg)}
+.ig-card .ig-add{min-height:40px;width:100%;border:1px solid #1E6C78;border-radius:9px;background:var(--card,#fff);font:inherit;font-size:12.5px;font-weight:800;color:#155059;cursor:pointer}
+.ig-card .ig-add.on{background:#8FCBD2;border-color:#8FCBD2;color:#08262B}
 .ig-card .ig-posts{display:none;flex-direction:column;gap:4px}
 .ig-card.open .ig-posts{display:flex}
 .ig-card .ig-posts a{display:flex;align-items:center;justify-content:space-between;min-height:38px;padding:0 10px;border-radius:8px;background:var(--paper-2);font-size:12.5px;font-weight:600;color:var(--ink);margin:0}
@@ -694,12 +693,18 @@ html body .tools .mdrop{margin:0;max-width:none}
 
 <section class="hero">
   <div class="hero-in">
-    <h1><span class="fx-hl">인스타 채널 리스트</span></h1>
-    <div class="ig-sum">
-      <div><b data-n="hN2">106곳</b><span>전체 채널</span></div>
-    </div>
-    <div class="hero-act">
-      <a class="hbtn g" href="#ppT">대표 파워페이지 보기</a>
+    <div class="hero-flex">
+      <div>
+        <h1><span class="fx-hl">인스타 채널 리스트</span></h1>
+        <div class="hero-act">
+          <a class="hbtn g" href="#ppT">대표 파워페이지 보기</a>
+        </div>
+      </div>
+      <div class="hero-facts">
+        <div><b>221만</b><span>대표 파워페이지 합산 팔로워</span></div>
+        <div><b>8곳</b><span>대표 파워페이지</span></div>
+        <div><b data-n="hN2">106곳</b><span>전체 채널</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -814,7 +819,7 @@ function paintPP() {
   const tot = pk.reduce((s, r) => s + r.f, 0);
   const wasOpen = Array.prototype.map.call(document.querySelectorAll('#pp .ig-card.open'), c => c.dataset.a);
   document.getElementById('pp').innerHTML = pk.map(r =>
-    '<div class="ig-card" data-a="' + esc(r.a) + '"><span class="n">' + esc(r.n) + ' ' + igLink(r) + '</span><span class="f">' + fmtFw(r.f) + '</span><span class="p">' + (r.p > 0 ? won(r.p) + '원' : '단가 문의') + ' · ' + esc(r.c) + '</span><button type="button" class="ig-tg" aria-expanded="false">인기글 4건 <i aria-hidden="true">▾</i></button><div class="ig-posts"></div></div>').join('');
+    '<div class="ig-card" data-a="' + esc(r.a) + '"><span class="n">' + esc(r.n) + ' ' + igLink(r) + '</span><span class="f">' + fmtFw(r.f) + '</span><span class="p">' + (r.p > 0 ? won(r.p) + '원' : '단가 문의') + ' · ' + esc(r.c) + '</span><button type="button" class="ig-add' + (SEL.has(r.a) ? ' on' : '') + '" aria-pressed="' + SEL.has(r.a) + '">' + (SEL.has(r.a) ? '담김' : '+ 담기') + '</button><button type="button" class="ig-tg" aria-expanded="false">인기글 미리보기 4건 <i aria-hidden="true">▾</i></button><div class="ig-posts"></div></div>').join('');
   wasOpen.forEach(h => { const b = document.querySelector('#pp .ig-card[data-a="' + h + '"] .ig-tg'); if (b) b.click(); });
   return tot;
 }
@@ -864,6 +869,7 @@ document.getElementById('sort').addEventListener('change', e => { ST.sort = e.ta
 document.getElementById('chips').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; const k = +b.dataset.k; ST.pw = k === -2; ST.k = k === -2 ? -1 : k; paintChips(); paint(); });
 function selBar() {
   SQI.sync();
+  document.querySelectorAll('#pp .ig-card').forEach(c => { const b = c.querySelector('.ig-add'), on = SEL.has(c.dataset.a); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.textContent = on ? '담김' : '+ 담기'; });
   const L = ROWS.filter(r => SEL.has(r.a));
   const sum = L.reduce((t, r) => t + (r.p > 0 ? r.p : 0), 0);
   const el = document.getElementById('sel');
@@ -894,6 +900,8 @@ document.getElementById('selCp').addEventListener('click', e => {
 });
 document.getElementById('bud').addEventListener('change', e => { ST.bud = +e.target.value; paint(); });
 document.getElementById('pp').addEventListener('click', e => {
+  const add = e.target.closest('.ig-add');
+  if (add) { const a = add.closest('.ig-card').dataset.a; SEL.has(a) ? SEL.delete(a) : SEL.add(a); paint(); return; }
   const b = e.target.closest('.ig-tg'); if (!b) return;
   const card = b.closest('.ig-card'), box = card.querySelector('.ig-posts');
   const open = !card.classList.contains('open');

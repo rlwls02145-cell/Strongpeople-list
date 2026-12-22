@@ -15,8 +15,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://proposal.strongpeople-ad.com/assets/og.png">
 <meta name="twitter:title" content="가이드 | (주)강한사람들">
-<meta name="twitter:description" content="카페 바이럴·SNS 확장형·스레드·블로그·언론·핫딜·당근 작성 양식과 잘된 예시를 상품별로 따로 열어 봅니다.">
-<meta name="description" content="카페 바이럴·SNS 확장형·스레드·블로그·언론·핫딜·당근 작성 양식과 잘된 예시를 상품별로 따로 열어 봅니다.">
+<meta name="twitter:description" content="카페 바이럴·SNS 확산형·스레드·블로그·언론·핫딜·당근 작성 양식과 잘된 예시를 상품별로 따로 열어 봅니다.">
+<meta name="description" content="카페 바이럴·SNS 확산형·스레드·블로그·언론·핫딜·당근 작성 양식과 잘된 예시를 상품별로 따로 열어 봅니다.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="가이드 | (주)강한사람들">
 <meta property="og:description" content="필수 칸만 채우고 [작성 내용 복사]를 눌러 단톡방에 붙입니다.">
@@ -299,7 +299,7 @@ html[data-item="danggeun"] [data-for]:not([data-for~="danggeun"]){display:none!i
 .dg-tg{width:100%;margin-top:10px}.dg-tg[hidden]{display:none}#dgTable tr[hidden]{display:none}
 .gmain{padding:clamp(24px,3vw,40px) 0 90px;min-width:0}
 .gcol{max-width:880px;margin:0 auto}
-.gmain .spcards{display:none!important}
+html:not([data-item="all"]) .gmain .spcards{display:none!important}
 .g-back{margin:0 0 16px;font-size:13px}.g-back a{color:var(--ink-2);border-bottom:1px solid var(--line)}.g-back a:hover{color:var(--ink)}
 .gp-t{margin:0 0 14px;font-size:15px;font-weight:700;color:var(--ink-2)}
 .gp-grid{display:flex;flex-wrap:wrap;gap:12px}
@@ -393,6 +393,9 @@ html body .gp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));al
 html body .gmain .spbridge{width:auto;margin:40px 0 24px}
 .gp-card{min-width:0;padding:22px;border-color:rgba(0,0,0,.07);border-radius:10px;transition:border-color .2s,transform .2s}
 .gp-card:hover{transform:translateY(-2px)}
+.gp-card{position:relative;padding-bottom:36px}
+.gp-card::after{content:"→";position:absolute;right:16px;bottom:12px;font-size:16px;font-weight:800;line-height:1;color:#1E6C78}
+.gp-card.gp-more{border:1px dashed #1E6C78;background:var(--paper-2)}
 .g-pick,.g-chip,.w-nums input{font-variant-numeric:tabular-nums}
 .w-must{font-style:normal;font-size:10.5px;font-weight:800;margin-left:4px;padding:1px 6px;border-radius:4px;background:#8FCBD2;color:#08262B}
 #write .fb-chips.w-col{flex-direction:column;align-items:stretch;gap:8px}
@@ -453,12 +456,13 @@ html body .g-cases .g-case{gap:10px;padding:20px;color:var(--ink);text-decoratio
     <p class="gp-t">상품을 고르면 됩니다</p>
     <div class="gp-grid">
       <a class="gp-card" href="./guide.html?product=cafe"><b>카페 바이럴</b><span>질문·후기·정보 글과 댓글</span></a>
-      <a class="gp-card" href="./guide.html?product=cafe-sns"><b>SNS 확장형</b><span>카페 글을 카드뉴스·인스타로 확장</span></a>
+      <a class="gp-card" href="./guide.html?product=cafe-sns"><b>SNS 확산형</b><span>카페 글을 카드뉴스·인스타로 확장</span></a>
       <a class="gp-card" href="./guide.html?product=thread"><b>스레드</b><span>짧은 글 1건에 댓글 1개</span></a>
       <a class="gp-card" href="./guide.html?product=blog"><b>블로그</b><span>등급별 블로거 배포</span></a>
       <a class="gp-card" href="./guide.html?product=press"><b>언론</b><span>보도자료 작성·송출</span></a>
       <a class="gp-card" href="./guide.html?product=hotdeal"><b>핫딜</b><span>핫딜 게시 접수</span></a>
       <a class="gp-card" href="./guide.html?product=danggeun"><b>당근</b><span>동네생활 글과 댓글·대댓글</span></a>
+      <a class="gp-card gp-more" href="./products.html?client=1"><b>전체 상품·단가표</b><span>전 채널 단가와 패키지 한눈에 보기</span></a>
     </div>
   </section>
 
@@ -1158,7 +1162,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
       {id:'ptarget',l:'주력 1순위 키워드 / 주 타겟층',t:'text',ph:'예) 등드름 세제 / 학생 자녀를 둔 40대 여성'},
       {id:'otherch',l:'현재 운영 중인 타 채널',t:'text',ph:'예) 인스타그램 @…, 유튜브 @…'},
       {id:'sched',l:'발행 희망일·일정',t:'text',ph:'예) 12/25·27 카페별 1건, 평일 2건'}]},
-    'cafe-sns':{label:'카페 SNS확장형',req:[
+    'cafe-sns':{label:'카페 SNS확장형',title:'카페 SNS 확산형',req:[
       {id:'name',l:'제품명',t:'text',ph:'예) ○○ 선크림'},{id:'kw',l:'업종·키워드',t:'text',ph:'예) 화장품 / 기초케어 / 저자극'},
       {id:'target',l:'주 타겟',t:'text',ph:'예) 20~30대 여성, 민감성'},{id:'point',l:'핵심 포인트',t:'area',ph:'예) 무기자차, 산뜻한 마무리 (자사몰 표기 기준)'},{id:'url',l:'제품 링크',t:'text',ph:'예) https://…'}],
      opt:[{id:'minus',l:'구매자들이 은근히 신경 쓰는 점 (선택 · 없으면 비워도 됨)',t:'text',ph:'예) 가격이 조금 있는 편, 개별 포장이라 부피가 큼, 충전 주기 등',hint:'허락받은 사소한 점 1가지만 적습니다. 효능·안전 관련 내용은 적지 않습니다.'},{id:'cafes',l:'희망 카페 (카페명 + URL)',t:'area',ph:'예) 파우더룸 (https://cafe.naver.com/…)  ※ 아래에서 카페 리스트에서 선택한 카페를 불러올 수 있습니다'},{id:'goal',l:'목적 (여러 개 선택)',t:'check',o:['인지도·브랜딩','구매 전환·유입','신뢰·후기 확보','이벤트·프로모션'],hint:'해당하는 것을 모두 누릅니다.'},{id:'concept',l:'소구점·컨셉',t:'text',ph:'예) 효과보다 고르는 기준을 앞세움'},{id:'tone',l:'어투 설정',t:'text',ph:'예) ~요체, 부드러운 공감형'},{id:'caution',l:'참고·주의사항 (쓰면 안 되는 표현)',t:'area',ph:'예) 의학적 효능 표현·"100%" 금지'}]},
@@ -1236,8 +1240,8 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   var FKEY='sp_guide_form_v1',meta={loaded:{}};
   try{var fo=JSON.parse(sessionStorage.getItem(FKEY)||'null');if(fo&&fo.store&&typeof fo.store==='object'){store=fo.store;meta.loaded=fo.loaded||{};}}catch(e){}
   function persist(){try{sessionStorage.setItem(FKEY,JSON.stringify({store:store,loaded:meta.loaded,t:Date.now()}));}catch(e){}}
-  var h1=$('#gH1');if(h1)h1.textContent=F[type].label+' 가이드';
-  document.title=F[type].label+' 가이드 | (주)강한사람들';
+  var h1=$('#gH1');if(h1)h1.textContent=(F[type].title||F[type].label)+' 가이드';
+  document.title=(F[type].title||F[type].label)+' 가이드 | (주)강한사람들';
 
   function val(id){return (store[type]&&store[type][id])||'';}
   function set(id,v){(store[type]=store[type]||{})[id]=v;}
@@ -1619,7 +1623,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
 /* 하단 버튼: 지금 보는 상품에 맞춰 상품 안내 링크·이름을 바꾼다 */
 (function(){
   var q=new URLSearchParams(location.search), t=q.get('product')||q.get('type')||q.get('item');
-  var M={cafe:['카페 바이럴','#mc-cafe'],'cafe-sns':['SNS확장형','#v=up_sns'],thread:['스레드','#mc-thread'],blog:['블로그','#mc-blog_general'],press:['언론 PR','#mc-press'],hotdeal:['핫딜','#mc-hotdeal'],danggeun:['당근','#v=danggeun']};
+  var M={cafe:['카페 바이럴','#mc-cafe'],'cafe-sns':['SNS 확산형','#v=up_sns'],thread:['스레드','#mc-thread'],blog:['블로그','#mc-blog_general'],press:['언론 PR','#mc-press'],hotdeal:['핫딜','#mc-hotdeal'],danggeun:['당근','#v=danggeun']};
   var m=M[t], a=document.getElementById('wProd');
   if(!m||!a)return;
   a.textContent=m[0]+' 상품 보러 가기';
