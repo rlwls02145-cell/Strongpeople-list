@@ -1187,7 +1187,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
 
   /* ═════════ 탭 D · 전체 레퍼런스 검색 ═════════
      포털 검색 API(사내 접속 키 필요)를 먼저 부르고, 키가 없거나 실패하면 저장소 공개 자료(최근 3개월 발행 피드 + 레퍼런스)에서 찾는다. 업체명(brand)은 읽지 않는다.
-     접속 키는 코드에 두지 않는다. 입력칸에서 저장하면 이 브라우저(localStorage)에만 남고 X-Board-Token 헤더로 보낸다. */
+     접속 키는 코드에 두지 않는다. 입력칸에서 저장하면 이 브라우저(localStorage)에만 남고 X-Ref-Key 헤더로 보낸다. */
   var D_API = 'https://portal.strongpeople-ad.com/api/references/search';
   var D_KEY = 'sp_staff_portal_key';
   var D_CHANNELS = [['', '전체'], ['cafe', '카페'], ['hotdeal', '핫딜'], ['thread', '스레드'], ['insta', '인스타'], ['blog', '블로그'], ['danggeun', '당근']];
@@ -1268,7 +1268,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     var key = dKeyGet();
     if (!key) return Promise.reject(new Error('접속 키 없음'));
     var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 8000);
-    return fetch(D_API + '?limit=2000&q=' + encodeURIComponent(q), { signal: ctl.signal, headers: { 'X-Board-Token': key } })
+    return fetch(D_API + '?limit=2000&q=' + encodeURIComponent(q), { signal: ctl.signal, headers: { 'X-Ref-Key': key } })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (j) {
         var list = j && (j.items || j.results || j.rows);
