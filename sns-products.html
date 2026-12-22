@@ -1087,6 +1087,7 @@ details.exf[open]>:not(summary){animation:exfIn .4s ease}
         </div>
         <div id="pp8Box"></div>
         <script src="./assets/pp8.js?v=4"></script>
+        <script src="./assets/sns-pages.js?v=1"></script>
         <script>PP8.mount(document.getElementById('pp8Box'));</script>
         <div class="pp8-foot">
           <a class="pp8-all" href="./instagram.html?client=1">채널 리스트 106곳 · 단가표 보기 <span aria-hidden="true">→</span></a>
@@ -1645,16 +1646,7 @@ const PRODUCTS = [
         ['3세트 (디럭스+인스타)','1세트 + 인스타 1건 업로드','45만원 + 선택 페이지 금액'],
         ['4세트 (프리미엄+인스타)','2세트 + 인스타 1건 업로드','50만원 + 선택 페이지 금액']
        ], note:'최소 진행 10건부터. 이미지는 문구 기획부터 카드뉴스 전체 디자인까지 포함합니다.'},
-      {title:'세트 3·4 선택 시 업로드 가능 페이지', head:['페이지','팔로워','추가 금액'], mx:true, rows:[
-        ['여행, 여기서 행복할 것','33.2만','45만원'],
-        ['일상기록','16.7만','25만원'],
-        ['일상의 모든것','64.6만','20만원'],
-        ['남녀생활백서','39.4만','20만원'],
-        ['이슈포인트','25.3만','20만원'],
-        ['꽃분이','13.7만','25만원'],
-        ['오늘밥뭐먹을래','18.9만','15만원'],
-        ['먹을까','9.2만','10만원']
-       ], note:'페이지 1개 택1 기준입니다.'}
+      {title:'세트 3·4 선택 시 업로드 가능 페이지', head:['페이지','팔로워','추가 금액'], mx:true, rows:window.SNS_PAGES.map(r => [r[0], r[2], r[3]]), note:'페이지 1개 택1 기준입니다.'}
     ],
     steps:[
       ['세트 선택','1~4세트 중에서 고릅니다. 인스타 업로드까지 하려면 3·4세트.'],
@@ -2005,7 +1997,7 @@ const followerCompare = tables => {
   return `<div class="sheet-block"><h4>글로벌 · 한국인 팔로워 단가</h4><table class="cmpt fw"><thead><tr><th>수량</th><th>${esc(g.title)}</th><th>${esc(k.title)}</th></tr></thead><tbody>${qty.map(q => `<tr><td>${esc(q)}</td><td>${cell(g, q)}</td><td>${cell(k, q)}</td></tr>`).join('')}</tbody></table>${tables.map(t => `<p class="tnote"><b>${esc(t.title)}</b> · ${esc(t.note)}</p>`).join('')}</div>`;
 };
 /* 15차 2-7: SNS 확산형 세트 4열, 업로드 페이지 식별 배지 */
-const PG_ID = {'여행, 여기서 행복할 것':'travel_behappyhere','일상기록':'rest_behappyhere','일상의 모든것':'daily.all_','남녀생활백서':'menwgirl','이슈포인트':'issue__point','꽃분이':'kkotbun_beauty','오늘밥뭐먹을래':'5neul.bab','먹을까':'meogeulkka'};
+const PG_ID = Object.fromEntries(window.SNS_PAGES.map(r => [r[0], r[1]]));
 const spreadView = ([sets, pages]) => `<div class="sp-sets">${priceCards(sets).replace(/ \+ 선택 페이지 금액<\/p>/g, '<span class="sp-add">+ 선택 페이지 금액</span></p>')}</div><div class="sheet-block"><h4>${esc(pages.title)}</h4><div class="pc-grid spgrid sp-pages">${pages.rows.map(r => `<div class="pc spcard"><div class="sp-pg"><i class="sp-av" aria-hidden="true">${esc(r[0].charAt(0))}</i><div><h5>${esc(r[0])}</h5><small>@${esc(PG_ID[r[0]] || '')}</small></div></div><p class="pc-price">${esc(r[2])}</p><ul><li><small>${esc(pages.head[1])}</small>${esc(r[1])}</li></ul></div>`).join('')}</div><p class="tnote">${esc(pages.note)}</p></div>`;
 const PRICE_VIEW = {spread: spreadView, prepaid: t => prepaidCards(t[0]), 'pack-cross': packCompare, follower: followerCompare};
 function openHTML(p) {

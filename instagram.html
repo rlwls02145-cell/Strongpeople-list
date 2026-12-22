@@ -15,11 +15,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://proposal.strongpeople-ad.com/assets/og.png">
 <meta name="twitter:title" content="인스타 채널 리스트 | (주)강한사람들">
-<meta name="twitter:description" content="인스타 106곳, 팔로워와 건당 단가를 나란히 놓았습니다. 패키지 가능 파워페이지와 건당 단가를 함께 봅니다.">
-<meta name="description" content="인스타 106곳, 팔로워와 건당 단가를 나란히 놓았습니다. 패키지 가능 파워페이지와 건당 단가를 함께 봅니다.">
+<meta name="twitter:description" content="인스타 106곳, 팔로워와 단가를 나란히 놓았습니다. 패키지 가능 파워페이지와 단가를 함께 봅니다.">
+<meta name="description" content="인스타 106곳, 팔로워와 단가를 나란히 놓았습니다. 패키지 가능 파워페이지와 단가를 함께 봅니다.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="인스타 채널 리스트 | (주)강한사람들">
-<meta property="og:description" content="인스타 106곳, 팔로워와 건당 단가를 나란히 놓았습니다. 패키지 가능 파워페이지와 건당 단가를 함께 봅니다.">
+<meta property="og:description" content="인스타 106곳, 팔로워와 단가를 나란히 놓았습니다. 패키지 가능 파워페이지와 단가를 함께 봅니다.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
@@ -653,6 +653,24 @@ html body.sp-wide .spbenefit .qh-pop{flex:1 1 100%;order:9}
 html body.sp-wide .spbenefit:has(.qh){flex-wrap:wrap;position:relative}
 @media (max-width:640px){html body.sp-wide .spbenefit>p{flex:1 1 180px}}
 </style>
+<style id="ig-tools">
+/* 검색·정렬·예산·업종을 한 묶음으로 상단 고정. PC 한 줄, 모바일은 검색 한 줄 + 선택 3개 한 줄 */
+html body .tools{position:sticky;top:var(--nav-h,60px);z-index:60;flex-wrap:wrap;gap:8px;padding:12px 0 11px;background:var(--paper);border-bottom:1px solid var(--line-2)}
+html body .tools .sbox{flex:1 1 220px}
+html body .tools .filters{position:static;flex:0 0 200px;min-width:0;margin:0;padding:0;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html body .tools .mdrop{margin:0;max-width:none}
+@media (max-width:640px){
+  html body .tools{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px}
+  html body .tools #sort,html body .tools #bud,html body .tools .mdrop{font-size:11.5px!important;letter-spacing:-.04em;padding-left:2px!important}
+  html body .tools #sort,html body .tools #bud{padding-right:0!important}
+  html body .tools .mdrop{padding:0 22px 0 8px;font-size:12px;background-position:right 7px center}
+  /* 우측 플로팅(전화·카톡·샘플)은 아이콘만 작게, 리스트는 그 폭만큼 비워 팔로워·단가를 가리지 않게 */
+  html body .spfloat{right:4px;gap:8px}
+  html body .spfloat a{width:42px;height:42px;font-size:0;gap:0}
+  html body .sptop{right:4px;width:42px;height:42px}
+  html body .ig-row{padding-right:38px}
+}
+</style>
 </head>
 <body class="sp-wide">
 <a class="skip" href="#list">본문으로 바로가기</a>
@@ -706,21 +724,20 @@ html body.sp-wide .spbenefit:has(.qh){flex-wrap:wrap;position:relative}
       <option value="p_asc">단가 낮은 순</option>
       <option value="p_desc">단가 높은 순</option>
     </select>
-    <select class="sortsel" id="bud" aria-label="건당 예산">
-      <option value="0">건당 예산 전체</option>
+    <select class="sortsel" id="bud" aria-label="예산">
+      <option value="0">예산 전체</option>
       <option value="200000">20만 원 이하</option>
       <option value="300000">30만 원 이하</option>
       <option value="500000">50만 원 이하</option>
     </select>
+    <section class="filters" aria-label="카테고리 필터"><div class="frow"><div class="chips" id="chips"></div></div></section>
   </div>
-
-  <section class="filters" aria-label="카테고리 필터"><div class="frow"><div class="chips" id="chips"></div></div></section>
 
   <section class="ig-list" id="list">
     <div class="ig-head"><span class="ig-cnt" id="cnt"></span></div>
     <div class="ig-wrap" id="rows"></div>
     <div class="ig-sel" id="sel" role="region" aria-label="선택한 채널"><span id="selT"></span><div class="acts"><button type="button" class="rs" id="selRs">선택 해제</button><button type="button" class="cp spdock-copy" id="selCp">카톡용 요약 복사</button></div></div>
-    <p class="ig-note">표기 단가는 건당 VAT 별도이며, 계정 사정과 일정에 따라 조정될 수 있습니다. 노출·도달 수치는 보장하지 않습니다.</p>
+    <p class="ig-note">표기 단가는 VAT 별도이며, 계정 사정과 일정에 따라 조정될 수 있습니다. 노출·도달 수치는 보장하지 않습니다.</p>
   </section>
 
   <section class="ig-cta" aria-label="상담">
@@ -857,7 +874,7 @@ function selBar() {
 }
 function kakaoText() {
   const o = selBar();
-  return '[인스타 채널 문의]\n선택 ' + o.L.length + '곳 · 건당 단가 합계 ' + won(o.sum) + '원 (VAT 별도)\n\n'
+  return '[인스타 채널 문의]\n선택 ' + o.L.length + '곳 · 단가 합계 ' + won(o.sum) + '원 (VAT 별도)\n\n'
     + o.L.map((r, i) => (i + 1) + '. ' + r.n + ' (@' + r.a + ') 팔로워 ' + (r.f > 0 ? won(r.f) : '신규·별도 문의') + ' · ' + (r.p > 0 ? won(r.p) + '원' : '단가 문의')).join('\n')
     + '\n\n브랜드·제품명과 희망 일정을 이어서 적겠습니다.';
 }
