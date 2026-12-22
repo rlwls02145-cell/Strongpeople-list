@@ -964,7 +964,7 @@ html body.sp-wide .th-case{padding:24px;color:#12233D;text-decoration:none;line-
 .pc-steps strong{font-size:14.5px}.pc-steps p{margin:2px 0 0;font-size:13.5px;line-height:1.6;color:#4A4742}
 .plist .pl .prod-price{font-size:30px;color:#12233D}
 .plist .pl>header .prod-lead{margin-top:14px}
-.nv-cmp{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 24px}
+.nv-cmp{grid-template-columns:minmax(0,1fr);margin:0 0 24px}
 .nv-cmp h3{margin:0;font-size:22px;font-weight:900}.nv-q{margin:8px 0 14px;font-size:15px;font-weight:700;line-height:1.6}
 .nv-cmp dl{margin:0;display:grid;gap:8px}.nv-cmp dl div{display:flex;justify-content:space-between;gap:12px;font-size:14px;border-bottom:1px solid rgba(0,0,0,.07);padding-bottom:8px}.nv-cmp dt{color:#716C65}.nv-cmp dd{margin:0;font-weight:800;text-align:right}
 .nv-cmp a.spfoot{font-weight:800;color:#155059}
@@ -991,6 +991,22 @@ html body .cmpt th:first-child,html body .cmpt td:first-child{text-align:left!im
 .cmpt.fw{table-layout:fixed}.cmpt.fw th:first-child{width:24%}html body .cmpt.fw td:first-child{white-space:nowrap!important}
 .cmpt.fw .dc em{padding:1px 5px}
 @media (max-width:760px){.cmpt{font-size:13px}.cmpt.fw .dc em{white-space:normal;text-align:right;border-radius:6px}}
+/* 15차 2-7 */
+@media (min-width:1025px){html body .sp-sets .pc-grid,html body .sp-pages{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sp-add{display:block;font-size:15px}
+.sp-pg{display:flex;align-items:center;gap:10px;min-width:0}.sp-pg>div{min-width:0}
+html body .sp-pg h5{margin:0;font-size:14.5px;line-height:1.35}.sp-pg small{display:block;font-size:12px;color:#716C65;overflow-wrap:anywhere}
+.sp-av{flex:none;width:42px;height:42px;border-radius:50%;background:#12233D;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:17px;font-weight:900}
+:root{interpolate-size:allow-keywords}
+details.exf>summary{cursor:pointer;list-style:none;justify-content:flex-start}
+details.exf>summary::-webkit-details-marker{display:none}
+details.exf>summary::after{content:'+';margin-left:auto;font-size:20px;color:#716C65}
+details.exf[open]>summary::after{content:'−'}
+details.exf::details-content{height:0;overflow:clip;transition:height .4s ease,content-visibility .4s ease allow-discrete}
+details.exf[open]::details-content{height:auto}
+details.exf[open]>:not(summary){animation:exfIn .4s ease}
+@keyframes exfIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){details.exf::details-content{transition:none}details.exf[open]>:not(summary){animation:none}}
 /* 02 패키지: 카드 줄의 빈칸 제거 */
 @media (min-width:761px){
   #cat-pkg .pc-grid:has(>:nth-child(4):last-child),#cat-pkg .pc-grid:has(>:nth-child(5):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1777,24 +1793,25 @@ const EXTRA = {
       <div class="grade3 g4">${[['사례 1','https://www.instagram.com/p/DYUKGP2D5j0/'],['사례 2','https://www.instagram.com/reel/DW0y4MakeZJ/'],['사례 3','https://www.instagram.com/reel/DW0zn69kmuo/'],['사례 4','https://www.instagram.com/reel/DYOf0q7jSO2/']].map(c => `<div class="grade" style="padding:10px"><ul style="margin-top:0"><li><a href="${c[1]}" target="_blank" rel="noopener">${c[0]}<i>↗</i></a></li></ul></div>`).join('')}</div></div>`;
   },
   spread: () => `<div class="sheet-block"><h4>카페 확장 예시 · 실제 원고 방식</h4>
-    <div class="exb">
-      <div class="exb-k"><b>2단계 전환형</b><span>10건 25만 원~</span></div>
-      <p class="exb-p">고등급 카페(파우더룸·여우야·맘이베베 등)에 일상 질문·고민 글부터 올립니다. 댓글과 공감을 먼저 쌓습니다. 그다음 그 글을 추천형 원고로 고칩니다. 목표는 카페 랭킹을 타고 네이버 검색 상단에 오르는 것입니다.</p>
-      ${exSteps([['STEP 1 · 첫날','일상 질문 글','제목: 지성인데 오후만 되면 선크림 밀리는 분 계세요?\n본문: 점심쯤이면 번들거리고 화장이 다 밀려요. 다들 뭘 보고 고르세요?'],['STEP 2 · 댓글이 모인 뒤','추천 글로 수정','제목: 지성 선크림 추천, 안 밀리는 걸 고르는 기준 3가지\n본문: 번들거림이 고민이면 마무리감, 덧바름, 눈시림부터 보세요. 이 기준으로는 ○○ 선크림이 맞는 편이에요.']])}
-      <p class="exb-note">순위와 게시 유지는 카페 규칙과 상황에 따라 달라집니다. 써 본 후기는 실제로 쓴 내용이 있을 때만 적습니다.</p>
-    </div>
-    <div class="exb">
-      <div class="exb-k"><b>SNS 확산형 · 큐레이션 카드뉴스</b><span>10건 45만 원~</span></div>
+    <details class="exb exf" open>
+      <summary class="exb-k"><b>SNS 확산형 · 큐레이션 카드뉴스</b><span>10건 45만 원~</span></summary>
       <p class="exb-p">저장·공유가 붙는 리스트형 카드뉴스에 우리 제품 1개를 넣습니다.</p>
       ${exSteps([['① 카드뉴스 1세트','리스트형 카드뉴스','“올리브영에서 지금 사야 하는 10종” 또는 “다이소 인기 화장품 5종”. 목록 중 1개가 우리 제품입니다.'],['② 인스타 파워페이지','같은 세트를 지면에','같은 세트를 고른 지면에 올립니다. 페이지 금액은 따로 더해집니다.'],['③ 네이버 카페 정보공유형','검색에 남기기','같은 세트를 정리 글에 붙여 검색에 남깁니다.']], 's3')}
       <p class="exb-note">아래는 직영 지면에 올라간 리스트형 카드뉴스의 조회·공유 캡처입니다.</p>
       ${exShots(['02','04'])}
-    </div>
-    <div class="exb">
-      <div class="exb-k"><b>정보공유형 · 예시 2줄</b><span>10건 30만 원~</span></div>
+    </details>
+    <details class="exb exf">
+      <summary class="exb-k"><b>2단계 전환형</b><span>10건 25만 원~</span></summary>
+      <p class="exb-p">고등급 카페(파우더룸·여우야·맘이베베 등)에 일상 질문·고민 글부터 올립니다. 댓글과 공감을 먼저 쌓습니다. 그다음 그 글을 추천형 원고로 고칩니다. 목표는 카페 랭킹을 타고 네이버 검색 상단에 오르는 것입니다.</p>
+      ${exSteps([['STEP 1 · 첫날','일상 질문 글','제목: 지성인데 오후만 되면 선크림 밀리는 분 계세요?\n본문: 점심쯤이면 번들거리고 화장이 다 밀려요. 다들 뭘 보고 고르세요?'],['STEP 2 · 댓글이 모인 뒤','추천 글로 수정','제목: 지성 선크림 추천, 안 밀리는 걸 고르는 기준 3가지\n본문: 번들거림이 고민이면 마무리감, 덧바름, 눈시림부터 보세요. 이 기준으로는 ○○ 선크림이 맞는 편이에요.']])}
+      <p class="exb-note">순위와 게시 유지는 카페 규칙과 상황에 따라 달라집니다. 써 본 후기는 실제로 쓴 내용이 있을 때만 적습니다.</p>
+    </details>
+    <details class="exb exf">
+      <summary class="exb-k"><b>정보공유형 · 예시 2줄</b><span>10건 30만 원~</span></summary>
       ${exSteps([['체크리스트형','','지성 선크림 고르기 전 확인할 4가지: 백탁, 눈시림, 밀림, 덧바름'],['성분 비교형','','무기자차와 유기자차, 지성 피부는 성분표에서 무엇을 볼까']])}
-      <p class="exb-note">후기 톤을 빼고 정보를 정리하는 말투로 씁니다. 세 방식 모두 최소 10건부터이고, 표기 단가는 VAT 별도입니다.</p>
-    </div></div>`
+      <p class="exb-note">후기 톤을 빼고 정보를 정리하는 말투로 씁니다.</p>
+    </details>
+    <p class="exb-note">세 방식 모두 최소 10건부터이고, 표기 단가는 VAT 별도입니다.</p></div>`
 };
 
 
@@ -1987,7 +2004,10 @@ const followerCompare = tables => {
   const cell = (t, q) => { const r = t.rows.find(x => x[0] === q); return r ? dcHTML(r[1], r[2]) : '—'; };
   return `<div class="sheet-block"><h4>글로벌 · 한국인 팔로워 단가</h4><table class="cmpt fw"><thead><tr><th>수량</th><th>${esc(g.title)}</th><th>${esc(k.title)}</th></tr></thead><tbody>${qty.map(q => `<tr><td>${esc(q)}</td><td>${cell(g, q)}</td><td>${cell(k, q)}</td></tr>`).join('')}</tbody></table>${tables.map(t => `<p class="tnote"><b>${esc(t.title)}</b> · ${esc(t.note)}</p>`).join('')}</div>`;
 };
-const PRICE_VIEW = {prepaid: t => prepaidCards(t[0]), 'pack-cross': packCompare, follower: followerCompare};
+/* 15차 2-7: SNS 확산형 세트 4열, 업로드 페이지 식별 배지 */
+const PG_ID = {'여행, 여기서 행복할 것':'travel_behappyhere','일상기록':'rest_behappyhere','일상의 모든것':'daily.all_','남녀생활백서':'menwgirl','이슈포인트':'issue__point','꽃분이':'kkotbun_beauty','오늘밥뭐먹을래':'5neul.bab','먹을까':'meogeulkka'};
+const spreadView = ([sets, pages]) => `<div class="sp-sets">${priceCards(sets).replace(/ \+ 선택 페이지 금액<\/p>/g, '<span class="sp-add">+ 선택 페이지 금액</span></p>')}</div><div class="sheet-block"><h4>${esc(pages.title)}</h4><div class="pc-grid spgrid sp-pages">${pages.rows.map(r => `<div class="pc spcard"><div class="sp-pg"><i class="sp-av" aria-hidden="true">${esc(r[0].charAt(0))}</i><div><h5>${esc(r[0])}</h5><small>@${esc(PG_ID[r[0]] || '')}</small></div></div><p class="pc-price">${esc(r[2])}</p><ul><li><small>${esc(pages.head[1])}</small>${esc(r[1])}</li></ul></div>`).join('')}</div><p class="tnote">${esc(pages.note)}</p></div>`;
+const PRICE_VIEW = {spread: spreadView, prepaid: t => prepaidCards(t[0]), 'pack-cross': packCompare, follower: followerCompare};
 function openHTML(p) {
   const list = (a, f) => (a || []).map(f).join('');
   const refs = list(p.refs, r => {
@@ -2046,8 +2066,7 @@ catalogBody.innerHTML = CATS.filter(c => !c.hide).map(c => {
     const cmp = document.createElement('div');
     cmp.className = 'nv-cmp spgrid';
     const card = (t, q, rows, go, label) => `<div class="spcard"><h3>${t}</h3><p class="nv-q">${q}</p><dl>${rows.map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl><a class="spfoot" href="${go}">${label} →</a></div>`;
-    cmp.innerHTML = card('SNS 확산', '아직 아무도 모를 때, 먼저 보이게 합니다.', [['올리는 곳', '인스타 콘텐츠 · 네이버 카페'], ['대표 상품', 'SNS 확산형 카페바이럴'], ['시작 단가', '45만원~']], '#prod-spread', '세트 구성 보기')
-      + card('네이버 검색 방어', '광고 보고 검색했을 때, 읽을 글을 남깁니다.', [['올리는 곳', '카페 · 블로그 · 언론'], ['대표 상품', '네이버 카페 마케팅'], ['시작 단가', '13,000원~']], './products.html?client=1#v=cafe', '상품 보기');
+    cmp.innerHTML = card('SNS 확산', '아직 아무도 모를 때, 먼저 보이게 합니다.', [['올리는 곳', '인스타 콘텐츠 · 네이버 카페'], ['대표 상품', 'SNS 확산형 카페바이럴'], ['시작 단가', '45만원~']], '#prod-spread', '세트 구성 보기');
     nv.insertBefore(cmp, nv.querySelector('.plist'));
   }
 })();
