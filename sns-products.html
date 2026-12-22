@@ -1826,7 +1826,7 @@ function channelHTML() {
     <div class="chx-list">
       ${rows.length ? rows.map(r => `
         <div class="chx-row${isOwn(r) ? ' own' : ''}">
-          <span class="chx-n">${esc(r.n)}${isOwn(r) ? '<em class="own-tag">직접 운영</em>' : ''}${r.pk ? '<small>패키지</small>' : ''}</span>
+          <span class="chx-n">${esc(r.n)}${isOwn(r) ? '<em class="own-tag">대표</em>' : ''}${r.pk ? '<small>패키지</small>' : ''}</span>
           <span class="chx-p">${r.p ? fmtWon(r.p) : '문의'}</span>
           <span class="chx-meta">
             <span>${esc(r.c || r.grp.short)}</span>
