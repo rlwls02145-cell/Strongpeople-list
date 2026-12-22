@@ -1014,6 +1014,10 @@ function viewsOf(r) {
   const m = /조회\s*([\d.,]+)([천만]?)/.exec(r.m || '');
   return m ? parseFloat(m[1].replace(/,/g, '')) * ({'': 1, '천': 1e3, '만': 1e4})[m[2]] : 0;
 }
+/* 화면·복사 표기용: '조회 3.2만'·'조회 1.1천' → '조회 32,000'·'조회 1,100' (원본 데이터는 그대로) */
+function fmtM(s) {
+  return String(s || '').replace(/조회\s*([\d.,]+)([천만]?)/g, (_, n, u) => '조회 ' + Math.round(parseFloat(n.replace(/,/g, '')) * ({'': 1, '천': 1e3, '만': 1e4})[u]).toLocaleString('ko-KR'));
+}
 function renderBest() {
   const t = state.tab;
   const all = [];
@@ -1028,7 +1032,7 @@ function renderBest() {
       <span class="pc-top"><span class="bno">BEST ${i + 1}</span><span class="pc-go">원문 보기 ↗</span></span>
       <span class="pc-name" style="margin-top:6px">${esc(x.r.n)}</span>
       <span class="pc-sub">${esc(sub)}</span>
-      <span class="pc-m">${esc(x.r.m)}</span>
+      <span class="pc-m">${esc(fmtM(x.r.m))}</span>
     </a>`;
   }).join('');
   return true;
@@ -1177,7 +1181,7 @@ function indCopyText() {
     lines.push(`■ ${indChanName(ch.label)} (전체 ${x.byTab[ch.tab]}건)`);
     list.forEach((it, i) => {
       const r = it.r;
-      lines.push(`${i + 1}. ${r.n || ''}${r.cname ? ' · ' + r.cname : ''}${r.m ? ' — ' + r.m : ''}`);
+      lines.push(`${i + 1}. ${r.n || ''}${r.cname ? ' · ' + r.cname : ''}${r.m ? ' — ' + fmtM(r.m) : ''}`);
       lines.push(`   ${r.u || ''}`);
     });
     lines.push('');
@@ -1297,7 +1301,7 @@ function render() {
       <span class="r-main">
         <span class="r-name">${mark(r.n, q)}</span>
         <span class="r-meta">${S.type && state.tab !== 'cafe' ? badge(r) : ''}${meta ? `<span>${esc(meta)}</span>` : ''}</span>
-        ${r.m ? `<span class="r-m">${esc(r.m)}</span>` : ''}
+        ${r.m ? `<span class="r-m">${esc(fmtM(r.m))}</span>` : ''}
       </span>
       <span class="r-go">보기 <i>↗</i></span>
     </a>`;
@@ -1354,7 +1358,7 @@ function cardHTML(r, q, group) {
   return `<a class="pccard spcard fx-lift" href="${esc(r.u || '#')}" data-h="${esc(hOf(r))}" title="${esc(r.n)}" target="_blank" rel="noopener">
       <span class="pc-top">${tag}<span class="pc-go">원문 ↗</span></span>
       <span class="pc-name">${mark(r.n, q)}</span>
-      <span class="pc-foot spfoot"><span class="pc-sub">${esc(who)}</span>${r.m ? `<span class="pc-m">${esc(r.m)}</span>` : ''}</span>
+      <span class="pc-foot spfoot"><span class="pc-sub">${esc(who)}</span>${r.m ? `<span class="pc-m">${esc(fmtM(r.m))}</span>` : ''}</span>
     </a>`;
 }
 
@@ -1378,7 +1382,7 @@ function boardHTML(rows, q) {
   const card = (r, hide) => `<a class="bd-c" ${linkAttr(r)}${hide ? ' hidden' : ''}>
     <span class="bd-t">${mark(r.n, q)}</span>
     <span class="bd-f"><span>${esc([r.cname, state.ind === -1 ? noEmo(r.group) : r.pre].filter(Boolean).join(' · '))}</span></span>
-    <span class="bd-f">${r.m ? `<b>${esc(r.m)}</b>` : ''}<i>원본 ↗</i></span></a>`;
+    <span class="bd-f">${r.m ? `<b>${esc(fmtM(r.m))}</b>` : ''}<i>원본 ↗</i></span></a>`;
   return `<div class="bd" style="--n:${cols.length}">` + cols.map(bk => {
     const list = rows.filter(r => r.bk === bk).sort((a, b) => viewsOf(b) - viewsOf(a));
     const f = foldHTML(list, BOARD_LIMIT, card);
@@ -1398,7 +1402,7 @@ function listHTML(rows, q) {
   const rest = rows.filter(r => !used.has(r));
   const who = (r, group) => [r.cname, r.k, r.pre, TYPE_ORDER.indexOf(r.core) < 0 && r.core !== '핫딜형' ? r.core : '', group].filter(Boolean)
     .filter((v, i, a) => a.indexOf(v) === i).join(' · ');
-  const val = r => r.m || r.d || '';
+  const val = r => fmtM(r.m) || r.d || '';
   const cards = top.map((r, i) => `<a class="top-c" ${linkAttr(r)}>
     <span class="top-no"><span>TOP ${i + 1}</span>${badge(r)}</span>
     <span class="top-t">${mark(r.n, q)}</span>
