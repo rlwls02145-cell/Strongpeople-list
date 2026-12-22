@@ -20,11 +20,10 @@ html body header .spnav>.spd:first-child{margin-left:auto!important}
 html body header .spnav.spnav>a.kakao.kakao,html body header .spnav.spnav>a.spsample.spsample{box-sizing:border-box!important;display:inline-flex!important;align-items:center;justify-content:center;flex:none;height:36px!important;min-height:36px!important;margin:0!important;padding:0 14px!important;border-radius:8px!important;font-size:14px!important;font-weight:800!important;line-height:1!important;white-space:nowrap;box-shadow:none!important;text-decoration:none}
 html body header .spnav.spnav>a.kakao.kakao{margin-left:auto!important;background:transparent!important;border:1px solid #12233D!important;color:#12233D!important}
 html body header .spnav.spnav>a.spsample.spsample{margin-left:6px!important;background:#8FCBD2!important;border:1px solid #8FCBD2!important;color:#08262B!important}
-html body header .spnav .spd-m{display:none;position:absolute;left:0;top:100%;min-width:150px;padding:6px;background:#fff;border:1px solid #E3E7ED;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:120}
+html body header .spnav .spd-m{display:none;position:absolute;left:0;top:100%;min-width:150px;padding:6px;background:#12233D;border:1px solid #12233D;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:120}
 html body header .spnav .spd:hover .spd-m,html body header .spnav .spd.open .spd-m,html body header .spnav .spd:focus-within .spd-m{display:block}
-html body header .spnav .spd-m a{display:block!important;white-space:nowrap;padding:10px 12px!important;border-radius:8px;color:#12233D;background:transparent;font-size:14px;font-weight:700;text-decoration:none}
-html body header .spnav .spd-m a:hover{background:#F2EFE9!important}
-html body header .spnav .spd-m a.on{background:#12233D!important;color:#fff!important}
+html body header .spnav .spd-m a{display:block!important;white-space:nowrap;padding:10px 12px!important;border-radius:8px;color:#fff!important;background:transparent;font-size:14px;font-weight:700;text-decoration:none}
+html body header .spnav .spd-m a:hover,html body header .spnav .spd-m a:focus-visible,html body header .spnav .spd-m a.on{background:#8FCBD2!important;color:#08262B!important}
 @media (max-width:700px){
   html body header :is(.topbar-in,.spbar-in):is(.topbar-in,.spbar-in){gap:6px!important;padding:0 8px!important}
   html body header .brand.brand b{font-size:0}

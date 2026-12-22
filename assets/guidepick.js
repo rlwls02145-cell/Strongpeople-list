@@ -18,7 +18,7 @@
     '#selBar .gp-go{border:0;background:var(--accent,#1E4FD8);color:#fff;border-radius:10px;min-height:44px;padding:0 18px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;flex:0 0 auto}' +
     '@media (max-width:640px){#selBar .gp-go{flex:1 1 100%}}' +
     '#selBar .gp-tot{font-size:13px;color:var(--ink-2,#555);white-space:nowrap}#selBar .gp-tot b{color:var(--ink,#111);font-weight:800}' +
-    'body:has(#selBar:not([hidden])) .spfloat,body:has(#selBar:not([hidden])) .sptop{display:none!important}';
+    '';
 
   var BCSS = '#gpBanner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0;padding:10px 14px;border:1px solid var(--accent,#1E4FD8);background:var(--paper-2,#F2EFE9);border-radius:10px;font-size:13.5px;color:var(--ink,#111)}' +
     '#gpBanner b{font-weight:800}' +

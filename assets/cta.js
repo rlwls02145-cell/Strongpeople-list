@@ -180,10 +180,9 @@
   sec.parentNode.insertBefore(last, sec.nextSibling);
 })();
 
-/* 우측 하단 세로 플로팅: 전화 · 카톡 · 무료 샘플. 전 페이지 공통(작성 가이드는 [작성 내용 복사] 바만 쓴다). */
+/* 우측 하단 세로 플로팅: 전화 · 카톡 · 무료 샘플. 전 페이지 공통. 하단 고정 바가 있으면 그 위로 올라선다. */
 (function () {
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
-  if (file === 'guide' || document.querySelector('.gbar')) return;
   var css = document.createElement('style');
   css.textContent = '.spfloat{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:72;display:flex;flex-direction:column;gap:10px;transition:opacity .2s,transform .2s}'
     + '.spfloat.off{opacity:0;transform:translateY(8px);pointer-events:none}'
@@ -193,10 +192,6 @@
     + '.spfloat a.p{background:#8FCBD2;border-color:#8FCBD2;color:#08262B}'
     + '.spfloat a:hover{filter:brightness(.94)}'
     + '@media (max-width:768px){.spfloat{right:10px;gap:8px}.spfloat a{width:52px;height:52px;font-size:9px}.spfloat a svg{width:19px;height:19px}}'
-    /* 하단 도크: 견적·선택 바가 켜지면 플로팅과 맨 위로 버튼을 숨긴다 */
-    + ['.qbar.on', '.cart-bar.show', '#selBar:not([hidden])', '.ig-sel.on', '.pickbar:not([hidden])'].map(function (s) {
-      return 'body:has(' + s + ') .spfloat,body:has(' + s + ') .sptop';
-    }).join(',') + '{display:none!important}'
     + '@media print{.spfloat{display:none}}';
   document.head.appendChild(css);
   var ICON = {
@@ -223,14 +218,27 @@
   new MutationObserver(render).observe(document.body, { attributes: true, attributeFilter: ['data-type'] });
   document.body.appendChild(nav);
 
-  // 바닥에 붙은 바·모달이 있거나, 모바일에서 끝 CTA 가 보이면 비켜 준다.
+  // 바닥 고정 바(견적·선택·작성 바)는 그 위로 올라서고, 모달이 덮거나 모바일에서 끝 CTA 가 보이면 비켜 준다.
   function busy() {
-    var els = document.elementsFromPoint(innerWidth / 2, innerHeight - 8);
-    for (var i = 0; i < els.length; i++) {
-      for (var e = els[i]; e && e !== document.body && e !== document.documentElement; e = e.parentElement) {
-        if (e !== nav && getComputedStyle(e).position === 'fixed') return true;
-      }
+    var lift = 0, modal = false;
+    function fit(e) {
+      var st = getComputedStyle(e), r = e.getBoundingClientRect();
+      if ((st.position !== 'fixed' && !(st.position === 'sticky' && e.classList.contains('ig-sel'))) || st.display === 'none' || st.visibility === 'hidden' || +st.opacity === 0) return;
+      if (!r.height || r.top >= innerHeight || r.bottom < innerHeight - 24 || r.right < innerWidth - 80) return;
+      if (r.height > innerHeight * 0.7) modal = true;
+      else lift = Math.max(lift, innerHeight - r.top);
     }
+    [].forEach.call(document.querySelectorAll('.qbar, .cart-bar, #selBar, .ig-sel, .pickbar, .gbar, .dock, .cartbar, .quote-bar, #cartBar'), fit);
+    [innerWidth / 2, innerWidth - 40].forEach(function (x) {
+      [].forEach.call(document.elementsFromPoint(x, innerHeight - 8), function (hit) {
+        for (var e = hit; e && e !== document.body && e !== document.documentElement; e = e.parentElement) {
+          if (e !== nav && !nav.contains(e) && !e.classList.contains('sptop')) fit(e);
+        }
+      });
+    });
+    var to = lift ? (lift + 10) + 'px' : '';
+    if (nav.style.bottom !== to) { nav.style.bottom = to; setTimeout(function () { dispatchEvent(new Event('sp:dock')); }, 0); }
+    if (modal) return true;
     var end = document.querySelector('.spband');
     if (end && innerWidth <= 768) { var r = end.getBoundingClientRect(); if (r.top < innerHeight - 120 && r.bottom > innerHeight - 200) return true; }
     return false;
@@ -241,6 +249,8 @@
   addEventListener('scroll', queue, { passive: true, capture: true });
   addEventListener('resize', queue);
   document.addEventListener('click', function () { setTimeout(queue, 60); });
+  document.addEventListener('change', function () { setTimeout(queue, 60); });
+  document.addEventListener('transitionend', queue);
   update();
   addEventListener('load', function () { setTimeout(update, 200); });
 })();
@@ -266,7 +276,7 @@
     [].forEach.call(document.querySelectorAll('.spfloat:not(.off), .pickbar, .dock, .cartbar, .quote-bar, .gbar, #selBar, #cartBar'), function (e) {
       var st = getComputedStyle(e), r = e.getBoundingClientRect();
       if (st.position !== 'fixed' || st.display === 'none' || st.visibility === 'hidden' || +st.opacity === 0) return;
-      if (r.height && r.right > innerWidth - 64 && r.top < innerHeight && r.bottom > innerHeight - 140) base = Math.max(base, innerHeight - r.top + 10);
+      if (r.height && r.right > innerWidth - 64 && r.top < innerHeight && (e.classList.contains('spfloat') || r.bottom > innerHeight - 140)) base = Math.max(base, innerHeight - r.top + 10);
     });
     // 이름을 모르는 바닥 바도 비켜 간다.
     [].forEach.call(document.elementsFromPoint(innerWidth - 36, innerHeight - base - 4), function (e) {
@@ -282,6 +292,7 @@
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', queue);
   addEventListener('transitionend', queue);
+  addEventListener('sp:dock', queue);
   document.addEventListener('click', function () { setTimeout(queue, 300); });
   place();
 })();

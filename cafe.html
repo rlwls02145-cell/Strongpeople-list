@@ -708,11 +708,10 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
 }</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="./assets/unify.css?v=8">
-<link rel="stylesheet" href="./assets/nav.css?v=7">
+<link rel="stylesheet" href="./assets/nav.css?v=8">
 <script src="./assets/unify.js?v=3" defer></script>
 <style id="dock-fix">
 /* 하단 도크: 선택 바가 켜지면 플로팅 CTA·맨 위로 버튼을 숨긴다 */
-body:has(.cart-bar.show) .spfloat,body:has(.cart-bar.show) .sptop,body:has(#selBar:not([hidden])) .spfloat,body:has(#selBar:not([hidden])) .sptop{display:none!important}
 @media (max-width:640px){ .cart-inner .cart-info,.cart-inner .cart-btns{flex:1 1 100%} .cart-btns{flex-wrap:wrap} }
 </style>
 <style>@media (max-width:899px){.toptools>.gcards-open{grid-column:1/-1;min-width:0}}</style>
@@ -771,7 +770,6 @@ html body .sel-acts .btn-kakao,html body .sel-acts .sel-fold{padding:7px 12px;fo
 .sel-list .sel-items{flex-direction:row;flex-wrap:wrap;max-height:150px}
 .sel-list .sel-items li{max-width:100%}
 .sel-btns .btn-reset,.sel-btns .btn-copy{flex:1 1 0}
-body.has-sel .spfloat,body.has-sel .sptop{display:none!important}
 @media (max-width:700px){
   html body .bar1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:24px}
   html body .bar1 .catbar{grid-column:1;grid-row:1;margin:0}
@@ -793,7 +791,7 @@ body.has-sel .spfloat,body.has-sel .sptop{display:none!important}
   .sel-acts>*{flex:1 1 0;text-align:center;justify-content:center}
 }
 </style>
-<link rel="stylesheet" href="./assets/wide.css?v=6">
+<link rel="stylesheet" href="./assets/wide.css?v=7">
 <style id="ch15">
 /* 15차: 채널 리스트 4종(카페·핫딜·인스타·언론) 필터·버튼·표 공통 모양 */
 html body.sp-wide :is(.sortsel,.sort-sel,.mdrop,.sbox input,.search-row input,input[type=search],.tools .csvbtn,#csvBtn,.view-toggle,.script-chip,.bar1 select,.bar1 input[type=text],.bar1 button:not(.qh):not(.clear-btn),.bar1 label.chip){box-sizing:border-box;min-height:44px!important;border:1px solid rgba(0,0,0,.14)!important;border-radius:8px!important;background-color:#fff;font-size:13.5px}
@@ -814,6 +812,16 @@ html body.sp-wide .main-layout.has-rec #listBody>.grp:first-child{margin-top:0!i
 html body.sp-wide .main-layout.has-rec #listBody>.grp:first-child>.grp-h{margin-top:0!important;padding-top:15px!important}
 html body.sp-wide .main-layout .rec-panel{margin-top:0!important}
 html body.sp-wide .rec-panel[hidden]{display:none!important}
+/* 16차 4회: 왼쪽 '전체 카페' 제목 줄·표 머리·행과 오른쪽 '자주 쓰는 카페'를 같은 y 좌표·행 높이(52px)로 맞춘다 */
+@media (min-width:1280px){
+html body.sp-wide .main-layout.has-rec .rec-panel{padding-top:0;border-top:0;border-radius:0 0 12px 12px}
+html body.sp-wide .rec-panel .rp-h{box-sizing:border-box;height:51px;align-items:center;padding:13px 0 0;border-bottom:2px solid var(--ink)}
+html body.sp-wide .rec-panel .rp-s{display:flex;align-items:center;box-sizing:border-box;height:47px;margin:0;border-bottom:1px solid var(--line)}
+html body.sp-wide .rec-panel .rp-l{margin:0;border-top:0}
+html body.sp-wide .rec-panel .rp-l li{box-sizing:border-box;height:52px}
+html body.sp-wide .main-layout.has-rec #listBody .pc-table thead th{box-sizing:border-box;height:47px}
+html body.sp-wide .main-layout.has-rec #listBody .pc-table tbody td{height:52px!important;padding-top:3px!important;padding-bottom:3px!important;line-height:1.35!important}
+}
 html body.sp-wide #selBar .sel-top{flex-wrap:nowrap;gap:10px}
 html body.sp-wide #selBar .sel-top>b,html body.sp-wide #selBar .sel-amt{white-space:nowrap}
 html body.sp-wide #selBar .sel-acts{display:flex;gap:6px;flex:none}
@@ -2162,7 +2170,7 @@ document.getElementById('csvBtn').addEventListener('click', function () {
   window.spCsv('강한사람들_카페리스트', ['업종', '카페명', '2차', '지역', '회원수', '발행', '랭킹', '등급', '게시 조건', '추천', '링크'], rows);
 });
 </script>
-<script src="./assets/cta.js?v=26" defer></script>
+<script src="./assets/cta.js?v=27" defer></script>
 <script src="./assets/precision.js?v=17" defer></script>
 <script src="./assets/guidepick.js?v=3"></script>
 <script src="./assets/grades.js?v=2"></script>
