@@ -79,8 +79,50 @@ PRICE_RX = re.compile(r"\d[\d,]{2,}\s*원|\d\s*%")
 BUY_RX = re.compile(r"구매|주문|구입|판매|증정|할인|세일|최종가|톡딜|^\s*(네이버|옥션|지마켓|G마켓|11번가|쿠팡|자사)\s*\)")
 
 
+# 오프라인 마트 행사 카페 글은 핫딜이 아니라 카페(2026-12-23). 온라인 판매처 말머리가 있으면 기존 판정을 따른다.
+ONLINE_SHOP_RX = re.compile(
+    r"(네이버|네쇼라|스마트스토어|옥션|지마켓|G마켓|11번가|쿠팡|자사|카카오|롯데온|이마트몰|홈플러스몰|롯데마트몰)\s*\)"
+    r"|\[[^\]]*(네이버|옥션|지마켓|G마켓|11번가|쿠팡)[^\]]*\]|톡딜")
+OFFLINE_MART_RX = re.compile(r"세이브존|마트\s*행사|전단\s*(지\s*)?행사|주년\s*행사")
+
+
+def is_offline_mart(title):
+    t = title or ""
+    return bool(OFFLINE_MART_RX.search(t) and not ONLINE_SHOP_RX.search(t))
+
+
+def move_offline_mart(data):
+    """핫딜 탭에 남은 오프라인 마트 행사 카페 글을 카페 탭으로 옮긴다. 옮긴 건수를 돌려준다(멱등)."""
+    moved = []
+    for g in data.get("hotdeal", []):
+        keep = []
+        for r in g["rows"]:
+            if "cafe.naver.com" in r.get("u", "") and is_offline_mart(r.get("n")):
+                moved.append((g["label"], r))
+            else:
+                keep.append(r)
+        g["rows"] = keep
+    if not moved:
+        return 0
+    data["hotdeal"] = [g for g in data["hotdeal"] if g["rows"]]
+    cafe = data.setdefault("cafe", [])
+    for label, r in moved:
+        cat = r.get("cat") or r.get("k") or rc.strip_emoji(label)
+        r.update(cat=cat, t=cafe_type(r.get("n")), k="마트 행사")
+        r.pop("tier", None)
+        lbl = rc.label_for(cafe, cat) or DEFAULT_GROUP["cafe"]
+        g = next((x for x in cafe if x["label"] == lbl), None)
+        if g is None:
+            g = {"label": lbl, "rows": []}
+            cafe.append(g)
+        g["rows"].append(r)
+    return len(moved)
+
+
 def is_hotdeal_title(title):
     t = title or ""
+    if is_offline_mart(t):
+        return False
     if DEAL_TAG_RX.search(t):
         return True
     if ASK_RX.search(t):
@@ -149,6 +191,8 @@ def parse_sheet(text, src):
         if src == "hotdeal":
             c["name"] = re.sub(r"\s*_\s*", " ", get(r, "업체명_품목명")).strip()
             c["cat_raw"] = c["name"]
+            if "cafe.naver.com" in u and is_offline_mart(c["name"]):
+                c["tab"] = "cafe"
         elif src in ("thr_int", "thr_ext"):
             if "threads" not in u:
                 continue
@@ -844,6 +888,7 @@ async def run(a):
     for tab in rc.TABS:
         dropped += trim_caps(data, tab)
         regroup(data, tab)
+    move_offline_mart(data)
     merge_groups(data)
     blocked_dropped += drop_blocked(data)
     left = sum(1 for c in queue if rc.h(c["u"]) not in seen)

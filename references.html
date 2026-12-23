@@ -613,7 +613,7 @@ html body #list.v2 #cards{display:none}
             <input id="q" type="search" placeholder="브랜드·업종·글 유형으로 검색" autocomplete="off" aria-label="레퍼런스 검색">
             <button class="clr" id="clr" type="button" aria-label="검색어 지우기" hidden>✕</button>
           </label>
-          <p class="cnt"><b id="shown">604</b><span id="unit">건</span></p>
+          <p class="cnt"><b id="shown">613</b><span id="unit">건</span></p>
         </div>
         <button type="button" class="indcopy" id="indCopy" disabled>📋 고객 전달용 묶음 복사</button>
       </div>
@@ -626,8 +626,8 @@ html body #list.v2 #cards{display:none}
   <div class="side-in">
   <div class="controls">
     <div class="rtabs" role="tablist" aria-label="레퍼런스 구분">
-      <button class="tab on" role="tab" data-tab="cafe" aria-selected="true">☕ 카페 <b id="cCafe">604</b></button>
-      <button class="tab" role="tab" data-tab="hotdeal" aria-selected="false">🔥 핫딜 <b id="cHot">399</b></button>
+      <button class="tab on" role="tab" data-tab="cafe" aria-selected="true">☕ 카페 <b id="cCafe">613</b></button>
+      <button class="tab" role="tab" data-tab="hotdeal" aria-selected="false">🔥 핫딜 <b id="cHot">390</b></button>
       <button class="tab" role="tab" data-tab="thread" aria-selected="false">🧵 스레드 <b id="cThread">63</b></button>
       <button class="tab" role="tab" data-tab="danggeun" aria-selected="false">🥕 당근마켓 <b id="cDang">0</b></button>
       <button class="tab" role="tab" data-tab="insta" aria-selected="false">📸 인스타그램 <b id="cInsta">8</b></button>
@@ -657,6 +657,7 @@ html body #list.v2 #cards{display:none}
     <div class="bestgrid" id="bestGrid"></div>
   </section>
   <section id="list" aria-busy="true">
+    <div id="spcTop"></div>
     <div id="qbanner" hidden></div>
     <div class="hotview" id="hotview" role="group" aria-label="핫딜 보기 방식" hidden>
       <button type="button" class="hv on" data-hv="cat" aria-pressed="true">업종별 보기</button>
@@ -664,7 +665,7 @@ html body #list.v2 #cards{display:none}
     </div>
     <div class="list-head">
       <h2 id="listTitle">카페 진행 레퍼런스</h2>
-      <span id="listSub">19개 업종 · 604건</span>
+      <span id="listSub">19개 업종 · 613건</span>
       <a class="lnk" data-kk href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">업종별 추가 레퍼런스 요청 →</a>
     </div>
     <div class="topchips" id="topchips" hidden>
@@ -1589,5 +1590,19 @@ fetch('./followers.json', {cache:'no-cache'}).then(function (r) { return r.ok ? 
 <script src="./assets/precision.js?v=18" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 
+<script src="./assets/cases.js?v=1"></script>
+<script>
+/* 카페·핫딜·스레드 탭 맨 위: 대표 사례 2건(기본 접힘) */
+(function(){
+  var box=document.getElementById('spcTop'),tabs=document.querySelector('.rtabs'),cur='';
+  function sync(){
+    var on=tabs.querySelector('.tab.on'),t=on?on.getAttribute('data-tab'):'';
+    if(t===cur)return;cur=t;
+    box.innerHTML=/^(cafe|hotdeal|thread)$/.test(t)?SPCases.html(t,2,'대표 사례 2건 먼저 보기 ▾'):'';
+  }
+  new MutationObserver(sync).observe(tabs,{attributes:true,subtree:true,attributeFilter:['class']});
+  sync();
+})();
+</script>
 </body>
 </html>

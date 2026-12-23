@@ -3266,5 +3266,15 @@ onScroll();
 })();
 </script>
 <script src="./assets/views.js?v=1"></script>
+<script src="./assets/cases.js?v=1"></script>
+<script>
+/* 대표 사례 1건: 카페·핫딜 카드 버튼 줄 앞 */
+window.addEventListener('load',function(){['cafe','hotdeal'].forEach(function(k){
+  var c=document.querySelector('#mainCards .mc[data-id="'+k+'"]');if(!c||c.querySelector('[data-spcase]'))return;
+  var d=document.createElement('div');d.setAttribute('data-spcase',k);d.setAttribute('data-n','1');
+  var a=c.querySelector('.mc-act');if(a)a.parentNode.insertBefore(d,a);else c.appendChild(d);
+  SPCases.fill(d);
+});});
+</script>
 </body>
 </html>
