@@ -883,20 +883,25 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
   /* ───────── 요청 양식 원문 → 자동 세팅 ─────────
      예) 1. 카테고리 : 2030+신혼 / 3. vip 여부 : vip제외 / 4. 기타 요청사항 : 3계정 이상, 강원도 */
   function parseRequest(text) {
-    var t = String(text || '').replace(/\r/g, '\n'), seg = [], re = /(?:^|[\s\/|])\d+\s*[.)．]\s*([^:：\n\/]{1,24}?)\s*[:：]\s*/g, m, marks = [];
+    var t = String(text || '').replace(/\r/g, '\n'), seg = [], re = /(?:^|[\s\/|])\d+\s*[.)．]\s*((?:[^:：\n\/]|\/(?!\s*\d+\s*[.)．])){1,24}?)\s*[:：]\s*/g, m, marks = [];
     while ((m = re.exec(t))) marks.push({ label: m[1].trim(), start: m.index, end: re.lastIndex });
     marks.forEach(function (k, i) {
       var v = t.slice(k.end, i + 1 < marks.length ? marks[i + 1].start : t.length).replace(/[\s\/|]+$/, '').trim();
       seg.push({ label: k.label, value: v });
     });
     var f = { cat: '', vip: '', etc: [], region: '', all: t };
+    /* 상품 브랜드·상품명 줄('공룡파크 파주점', '3세 - 9세')은 조건이 아니라서 원문에서도 뺀다 */
+    var PROD_RE = /상품|브랜드|제품/;
+    for (var p = marks.length - 1; p >= 0; p--) {
+      if (PROD_RE.test(marks[p].label)) f.all = f.all.slice(0, marks[p].start) + ' ' + (p + 1 < marks.length ? f.all.slice(marks[p + 1].start) : '');
+    }
     if (!seg.length) f.etc.push(t.trim());
     seg.forEach(function (s) {
       var l = s.label.toLowerCase();
       if (/카테고리|업종/.test(l)) f.cat += (f.cat ? ' ' : '') + s.value;
       else if (/vip|등급/.test(l)) f.vip += ' ' + s.value;
       else if (/지역/.test(l)) f.region += (f.region ? ',' : '') + s.value;
-      else f.etc.push(s.value);
+      else if (!PROD_RE.test(l)) f.etc.push(s.value);
     });
     return f;
   }
@@ -928,6 +933,10 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
   }
   /* 카테고리 문구 → 프리셋 여러 개 + 남은 토큰 */
   var SUB_FIRST = ['뷰티'];   // 대카테고리 이름과 겹쳐도 세부 키워드(뷰티/미용·성형·피부·헤어)만 선택하는 토큰
+  /* 카페명 키워드로 넣지 않는 접속어·수식어 */
+  var CAT_STOP = /^(전체|전부|모두|모든|혹은|또는|이나|같이|처럼|활동이|활발한|구매가|일어나는|연령대|연령대의|여성이|많은|카페|카페로|카페들|위주|위주로|근처|인근|주변|일대|\d+\.)$/;
+  /* '파주근처'·'파주 인근' → '파주' */
+  var nearTrim = function (t) { return String(t).replace(/([가-힣]{2,})\s*(?:근처|인근|주변|일대)/g, '$1'); };
   function planCat(txt) {
     var picked = [], raw = ' ' + txt + ' ';
     var whole = PRESETS.filter(function (p) { return norm(p.n) === norm(txt); });
@@ -935,10 +944,10 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     else {
       PRESETS.slice().sort(function (a, b) { return b.n.length - a.n.length; }).forEach(function (p) {
         var re = new RegExp(p.n.replace(/\s+/g, '').split('').map(function (ch) { return ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('\\s*'), 'i');
-        if (re.test(raw)) { picked.push(p); raw = raw.replace(re, ' '); }
+        if (re.test(raw)) { picked.push(p); raw = raw.replace(new RegExp(re.source, 'gi'), ' '); }
       });
     }
-    var tokens = raw.split(/[+,，、\/·&|]|\s+|및|그리고/).map(function (x) { return x.trim(); }).filter(function (x) { return x.length >= 2; });
+    var tokens = raw.split(/[+,，、\/·&|]|\s+|및|그리고/).map(function (x) { return x.trim(); }).filter(function (x) { return x.length >= 2 && !CAT_STOP.test(x); });
     return { presets: picked, tokens: tokens };
   }
   function ensureOpt(sel, v) {
@@ -958,6 +967,8 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     if (sm) { $('fSort').value = sm[1] ? 'mem' : (sm[2] ? 'memAsc' : 'name'); msg.push({ mem: '회원수 내림차순', memAsc: '회원수 오름차순', name: '카페명순' }[$('fSort').value]); }
     var noSort = function (t) { return String(t).replace(SORT_RE, ' '); };
     catTxt = noSort(catTxt); f.etc = f.etc.map(noSort); f.region = noSort(f.region);
+    /* 개수 조건은 아래에서 따로 읽는다. 홀로 쓴 '맘' 은 맘카페 */
+    catTxt = nearTrim(catTxt.replace(/상위\s*\d+\s*곳?|\d+\s*곳|top\s*\d+/ig, ' ')).replace(/(^|[\s,，、+\/·&|])맘(?=$|[\s,，、+\/·&|])/g, '$1맘카페');
     /* 카테고리 라벨 없이 '서울 맘카페' 처럼 적은 경우: 프리셋 이름을 카테고리로 */
     if (!catTxt.trim()) {
       var found = [];
@@ -980,7 +991,9 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
         CAFES.forEach(function (c) { if (c[3] && norm(c[3]).indexOf(n) >= 0) subh[c[3]] = 1; });
         var sk = Object.keys(subh);
         if (sk.length) { sk.forEach(function (x) { S.subs.add(x); }); S.cl.push({ c1: [], subs: sk }); names.push('세부 ' + tk); return; }
-        if (regionSet()[norm(regionTerm(tk))]) { catRegs.push(regionTerm(tk)); return; }   // '서울 맘카페' 의 지역은 키워드가 아니라 지역 조건
+        if (regionSet()[norm(regionTerm(tk))]) { if (catRegs.indexOf(regionTerm(tk)) < 0) catRegs.push(regionTerm(tk)); return; }   // '서울 맘카페' 의 지역은 키워드가 아니라 지역 조건
+        /* '3040'·'30대' 같은 연령대는 카페명 조건이 아니라 직접 확인할 말 */
+        if (/^\d0(\d0|대)$/.test(n)) { left.push(tk); return; }
         if (kws.indexOf(tk) < 0) kws.push(tk); names.push('카페명 키워드 ' + tk);
       });
       if (!S.cl || !S.cl.length) S.cl = null;
@@ -995,10 +1008,12 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     if (exWords.length) msg.push('제외 ' + exWords.join(', '));
     /* 문자열 전체에서 옵션 읽기 */
     var low = (f.vip + ' ' + f.etc.join(' ') + ' ' + f.all).toLowerCase();
-    if (/vip\s*[\/,·&및]\s*vvip\s*(제외|빼|불가|없)/.test(low) || /(?:^|[^v])vip\s*(제외|빼|불가|없)/.test(low)) { $('fVip').value = 'vip'; msg.push('VIP·VVIP 제외'); }
+    var vipNo = /^(?:(?:x|×)(?![a-z])|불포함|미포함|(?:제외|빼|불가|없)(?!\s*(?:안|하지)))/.test(f.vip.trim().toLowerCase())
+      || /(?:^|[^v])vip\s*여부\s*[:：]?\s*(?:(?:x|×)(?![a-z])|불포함|미포함)/.test(low);
+    if (vipNo || /vip\s*[\/,·&및]\s*vvip\s*(제외|빼|불가|없)/.test(low) || /(?:^|[^v])vip\s*(제외|빼|불가|없)/.test(low)) { $('fVip').value = 'vip'; msg.push('VIP·VVIP 제외'); }
     else if (/vvip\s*(만\s*)?(제외|빼|불가|없)/.test(low)) { $('fVip').value = 'vvip'; msg.push('VVIP 제외'); }
-    var am = low.match(/([345])\s*계정/);
-    if (am) { $('fMin').value = am[1]; msg.push(am[1] + '계정 이상'); }
+    var am = low.match(/([345])\s*계정|(?:^|[^\d])([345])\s*개\s*이상|발행\s*가능\s*([345])\s*개(?!월)/);
+    if (am) { var acc = am[1] || am[2] || am[3]; $('fMin').value = acc; msg.push(acc + '계정 이상'); }
     var rm = low.match(/위험도?\s*(?:점수\s*)?(20|30)\s*(?:점\s*)?(?:이상|↑|넘)/);
     if (rm) { $('fRisk').value = rm[1]; msg.push('위험도 ' + rm[1] + ' 이상 제외'); }
     else if (/고\s*위험[^,，\n\/]{0,12}(제외|빼|불가|없)/.test(low)) { $('fRisk').value = '30'; msg.push('고위험 제외(위험도 30 이상)'); }
@@ -1008,11 +1023,11 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     if (/추후|계정\s*작업\s*후|하단\s*포함/.test(low)) { $('fLater').checked = true; msg.push('추후 가능 하단 포함'); }
     /* 지역: 라벨 값 + 기타 요청사항 중 지역으로 보이는 토큰 */
     var rs = regionSet(), regs = catRegs;
-    var pool = stripEx((f.region ? f.region + ',' : '') + f.etc.join(','));
-    pool.replace(/[345]\s*계정\s*(이상)?/g, ' ').replace(/고\s*위험(도)?(\s*카페)?(는|은)?|(계정\s*)?위험도\s*(점수\s*)?\d*\s*(점)?(↑)?/g, ' ').replace(/상위\s*\d+\s*곳?|\d+\s*곳|top\s*\d+/ig, ' ').replace(/v?vip\s*[^,，\s]*/ig, ' ')
-        .replace(/카테고리\s*별|시트\s*(별|분리|나눠|따로)|추후\s*가능?|하단\s*포함/g, ' ')
-        .split(/[,，、\/·\n]+|\s+/).map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (tk) {
-          if (/^(시트|포함|가능|추후|하단|이상|제외|요청|부탁|부탁드립니다|해주세요|곳|만|및|그리고|위주|위주로|확인|가능만)$/.test(tk)) return;
+    var pool = nearTrim(stripEx((f.region ? f.region + ',' : '') + f.etc.join(',')));
+    pool.replace(/(발행\s*가능\s*)?[345]\s*(계정|개(?=\s*이상)|개(?!월))(\s*이상)?/g, ' ').replace(/고\s*위험(도)?(\s*카페)?(는|은)?|(계정\s*)?위험도\s*(점수\s*)?\d*\s*(점)?(↑)?/g, ' ').replace(/상위\s*\d+\s*곳?|\d+\s*곳|top\s*\d+/ig, ' ').replace(/v?vip\s*[^,，\s]*/ig, ' ')
+        .replace(/카테고리\s*별(\s*분류)?|시트\s*(별|분리|나눠|따로)|추후\s*가능?|하단\s*포함/g, ' ')
+        .split(/[,，、\/·+\n]+|\s+/).map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (tk) {
+          if (CAT_STOP.test(tk) || /^(시트|포함|가능|추후|하단|이상|제외|요청|부탁|부탁드립니다|해주세요|곳|만|및|그리고|위주|위주로|확인|가능만)$/.test(tk)) return;
           var rt = regionTerm(tk), nr = norm(rt);
           var isReg = nr.length >= 2 && (rs[nr] || Object.keys(rs).some(function (k) { return k.indexOf(nr) === 0 || nr.indexOf(k) === 0 && k.length >= 2; }) || /[시군구도]$/.test(tk));
           if (isReg || f.region) { if (regs.indexOf(rt) < 0 && isReg) regs.push(rt); else if (!isReg) left.push(tk); }

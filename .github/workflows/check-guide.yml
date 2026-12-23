@@ -17,3 +17,4 @@ jobs:
       - run: python tools/build_inbound.py --check
       - run: python tools/test_channel_names.py
       - run: python tools/test_offline_mart.py
+      - run: python tools/test_cafe_extract.py
