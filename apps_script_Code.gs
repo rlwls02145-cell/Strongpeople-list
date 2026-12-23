@@ -846,7 +846,7 @@ function doGet(e) {
     if (a === 'counts') return json_(actCounts_(e.parameter.force === '1'));
     if (a === 'history') return json_({ ok: true, history: readHistory_() });
     if (a === 'presets') return json_({ ok: true, presets: readPresets_() });
-    return json_({ ok: true, ping: 'staff-cafe webapp v5 (cache)' });
+    return json_({ ok: true, ping: 'staff-cafe webapp v7 (key)' });
   } catch (err) {
     return json_({ ok: false, error: String(err && err.message || err) });
   }

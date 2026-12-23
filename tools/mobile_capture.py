@@ -1,4 +1,4 @@
-"""라이브 주요 7페이지를 모바일 390px 로 열어 캡처하고 품질 게이트를 돌린다.
+"""라이브 주요 8페이지를 모바일 390px 로 열어 캡처하고 품질 게이트를 돌린다.
 
 실행: python tools/mobile_capture.py   (playwright 필요, 읽기 전용)
 저장: tmp/mobile_390/*.png (커밋하지 않음)
@@ -18,6 +18,7 @@ PAGES = [
     'products.html',
     'sns-products.html',
     'guide.html',
+    'references.html',
     'proposal.html?type=1',
     'proposal.html?type=4',
     'press.html',
