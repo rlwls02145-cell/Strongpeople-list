@@ -26,15 +26,15 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <style>
   :root{
-    --paper:#F6F4EF;
-    --paper-2:#EFEAE1;
-    --paper-3:#E7E1D6;
-    --card:#FBFAF7;
+    --paper:#FFFFFF;
+    --paper-2:#F6F8F8;
+    --paper-3:#ECEFF0;
+    --card:#FFFFFF;
     --ink:#0C1A2B;
     --ink-2:#41546B;
     --ink-3:#7B8899;
-    --line:#E1DACE;
-    --line-2:#ECE7DD;
+    --line:#DEE2E4;
+    --line-2:#EBEEEF;
     --accent:#1E4FD8;
     --accent-ink:#163EA8;
     --accent-soft:#EBF0FC;
@@ -415,7 +415,7 @@
   .toast{
     position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
     z-index:120;max-width:min(92vw,460px);text-align:center;
-    background:#0C1A2B;color:#F6F4EF;font-size:12.5px;font-weight:650;line-height:1.5;
+    background:#0C1A2B;color:#FFFFFF;font-size:12.5px;font-weight:650;line-height:1.5;
     padding:10px 16px;border-radius:11px;box-shadow:0 10px 28px rgba(12,26,43,.3);
     opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;
   }
@@ -429,7 +429,7 @@
   .mtabs{display:flex;gap:6px;margin-bottom:12px}
   .mtab{flex:1;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);font-size:12px;font-weight:700;padding:8px;border-radius:9px}
   .mtab.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-  .receipt{background:var(--paper,#FBFAF7);color:#0C1A2B;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:12.5px}
+  .receipt{background:var(--paper,#FFFFFF);color:#0C1A2B;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:12.5px}
   .rhead{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0C1A2B;padding-bottom:8px;margin-bottom:10px}
   .rhead h4{margin:0;font-size:14.5px;font-weight:800}
   .rmeta{font-size:10.5px;color:#5A6B7E;text-align:right}
@@ -530,15 +530,15 @@
     .add{font-size:11px;padding:6px 8px}
   }
 </style>
-<link rel="stylesheet" href="./assets/site.css?v=5">
+<link rel="stylesheet" href="./assets/site.css?v=6">
 <link rel="stylesheet" href="./assets/editorial.css">
-<link rel="stylesheet" href="./assets/precision.css?v=40">
+<link rel="stylesheet" href="./assets/precision.css?v=41">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <style>.hero{background:#0B0B0B}.hero::after{display:none}</style>
-<link rel="stylesheet" href="./assets/unify.css?v=8">
+<link rel="stylesheet" href="./assets/unify.css?v=9">
 <link rel="stylesheet" href="./assets/nav.css?v=8">
-<script src="./assets/guidepick.js?v=3"></script>
-<script src="./assets/unify.js?v=3" defer></script>
+<script src="./assets/guidepick.js?v=4"></script>
+<script src="./assets/unify.js?v=4" defer></script>
 <style id="dock-fix">
 /* 하단 도크: 견적 바가 켜지면 플로팅 CTA(전화·카톡·샘플)와 맨 위로 버튼을 숨겨 겹치지 않게 한다 */
 body:has(.qbar.on) .toast,body:has(.cart-bar.show) .toast{bottom:auto;top:72px}
@@ -583,14 +583,14 @@ html body .qbar .qguide{white-space:nowrap}
   html body .qbar .qacts .qkakao{order:4}
 }
 </style>
-<link rel="stylesheet" href="./assets/wide.css?v=7">
+<link rel="stylesheet" href="./assets/wide.css?v=8">
 <style id="ch15">
 /* 15차: 채널 리스트 4종(카페·핫딜·인스타·언론) 필터·버튼·표 공통 모양 */
 html body.sp-wide :is(.sortsel,.sort-sel,.mdrop,.sbox input,.search-row input,input[type=search],.tools .csvbtn,#csvBtn,.view-toggle,.script-chip,.bar1 select,.bar1 input[type=text],.bar1 button:not(.qh):not(.clear-btn),.bar1 label.chip){box-sizing:border-box;min-height:44px!important;border:1px solid rgba(0,0,0,.14)!important;border-radius:8px!important;background-color:#fff;font-size:13.5px}
 html body.sp-wide :is(.csvbtn,#csvBtn,.view-toggle,.script-chip,.bar1 button:not(.qh):not(.clear-btn)){font-weight:800;color:#12233D;cursor:pointer}
 html body.sp-wide :is(.csvbtn,#csvBtn,.view-toggle,.bar1 button:not(.qh):not(.clear-btn)):hover{border-color:#12233D!important}
 html body.sp-wide .script-chip[aria-pressed="true"]{background:#12233D;color:#fff}
-html body.sp-wide :is(.pc-table,.table-split table) thead th{background:#F2EFE9!important;color:#2B3650!important;font-size:12px!important;font-weight:800!important}
+html body.sp-wide :is(.pc-table,.table-split table) thead th{background:#F6F8F8!important;color:#2B3650!important;font-size:12px!important;font-weight:800!important}
 html body.sp-wide :is(.pc-table,.table-split table) tbody tr:hover td{background:#F4F9FA}
 html body.sp-wide :is(.pc-table,.table-split table) td{font-size:13px}
 html body.sp-wide .spbenefit .qh{flex:none}
@@ -1620,6 +1620,6 @@ document.getElementById('csvBtn').addEventListener('click', function () {
 });
 </script>
 <script src="./assets/cta.js?v=27" defer></script>
-<script src="./assets/precision.js?v=17" defer></script>
+<script src="./assets/precision.js?v=18" defer></script>
 </body>
 </html>

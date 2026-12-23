@@ -20,7 +20,7 @@
     '#selBar .gp-tot{font-size:13px;color:var(--ink-2,#555);white-space:nowrap}#selBar .gp-tot b{color:var(--ink,#111);font-weight:800}' +
     '';
 
-  var BCSS = '#gpBanner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0;padding:10px 14px;border:1px solid var(--accent,#1E4FD8);background:var(--paper-2,#F2EFE9);border-radius:10px;font-size:13.5px;color:var(--ink,#111)}' +
+  var BCSS = '#gpBanner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0;padding:10px 14px;border:1px solid var(--accent,#1E4FD8);background:var(--paper-2,#F6F8F8);border-radius:10px;font-size:13.5px;color:var(--ink,#111)}' +
     '#gpBanner b{font-weight:800}' +
     '#gpBanner a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;background:var(--accent,#1E4FD8);color:#fff;font-weight:800;font-size:13.5px;text-decoration:none}';
   function readRaw(key) {

@@ -1,6 +1,6 @@
 /* 대표 파워페이지 8 · 2열×4줄, 카드 안 3줄 계층 */
 html body .pp8-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
-html body .pp8-card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:16px;border:1px solid var(--line,#E0DCD4);border-radius:14px;background:var(--paper,#FBFAF7);text-align:left}
+html body .pp8-card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:16px;border:1px solid var(--line,#DEE2E4);border-radius:14px;background:var(--paper,#FFFFFF);text-align:left}
 .pp8-card p,.pp8-card h3{margin:0}
 .pp8-l1{display:flex;align-items:center;gap:10px}
 .pp8-card .pp8-no{font-size:11px;font-weight:800;color:var(--ink-3,#777)}
@@ -13,10 +13,10 @@ html body .pp8-card{display:flex;flex-direction:column;gap:10px;min-width:0;padd
 .pp8-card .pp8-p{font-size:13px;font-weight:800;color:#155059}
 .pp8-l2{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .pp8-card .pp8-d{flex:1 1 100%;font-size:13px;font-weight:600;line-height:1.5;color:var(--ink-2,#444)}
-.pp8-story{padding:3px 9px;border:1px solid var(--line,#E0DCD4);border-radius:999px;background:#fff;font-size:11.5px;font-weight:700;color:var(--ink-2,#444);text-decoration:none}
-.pp8-l3{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line,#E0DCD4)}
-html body .pp8-card .pp8-btn{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:36px;margin:0;padding:0 12px;border:1px solid var(--line,#E0DCD4);border-radius:9px;background:#fff;color:var(--ink,#111);font:inherit;font-size:12.5px;font-weight:800;text-decoration:none;cursor:pointer}
+.pp8-story{padding:3px 9px;border:1px solid var(--line,#DEE2E4);border-radius:999px;background:#fff;font-size:11.5px;font-weight:700;color:var(--ink-2,#444);text-decoration:none}
+.pp8-l3{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line,#DEE2E4)}
+html body .pp8-card .pp8-btn{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:36px;margin:0;padding:0 12px;border:1px solid var(--line,#DEE2E4);border-radius:9px;background:#fff;color:var(--ink,#111);font:inherit;font-size:12.5px;font-weight:800;text-decoration:none;cursor:pointer}
 html body .pp8-card .pp8-btn{background:#12233D;border-color:#12233D;color:#fff}
 .pp8-pl{display:grid;gap:6px}
-.pp8-pl a{display:block;padding:9px 12px;border:1px solid var(--line,#E0DCD4);border-radius:9px;background:#fff;font-size:12.5px;font-weight:700;color:var(--ink,#111);text-decoration:none}
+.pp8-pl a{display:block;padding:9px 12px;border:1px solid var(--line,#DEE2E4);border-radius:9px;background:#fff;font-size:12.5px;font-weight:700;color:var(--ink,#111);text-decoration:none}
 @media (max-width:760px){html body .pp8-card .pp8-l3>.pp8-btn{flex:1}html body .pp8-grid{grid-template-columns:minmax(0,1fr)}html body .pp8-card{padding:13px 12px}.pp8-card .pp8-f{font-size:21px}}

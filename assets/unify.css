@@ -13,7 +13,7 @@ html body :is(.topbar-in,.spbar-in,.hero-in,.fxba-in,.why-in,.shell,.wrap,.proof
 
 /* 상단 메뉴: 모든 페이지 같은 자리·같은 크기 (제안서는 로고+상담만 유지) */
 html body:not(.p-proposal) .topbar .brand{display:none!important}
-html body:not(.p-proposal) :is(.topbar,.spbar){position:static!important;height:auto!important;margin:0!important;padding:0!important;background:var(--paper,#FBFAF7)!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+html body:not(.p-proposal) :is(.topbar,.spbar){position:static!important;height:auto!important;margin:0!important;padding:0!important;background:var(--paper,#FFFFFF)!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
 html body:not(.p-proposal) :is(.topbar-in,.spbar-in){display:block!important;height:auto!important;padding:8px 10px!important;width:100%}
 html body:not(.p-proposal) .spnav{margin:0 auto!important;justify-content:center!important}
 @media (min-width:1101px){
@@ -37,7 +37,7 @@ html body .hero{background:color-mix(in srgb,#8FCBD2 14%,var(--bg,#fff))!importa
 html body .hero :is(h1,h2,h3,p,li,span,b,strong,em,small,i,summary,div,dt,dd){color:inherit!important;text-shadow:none!important}
 html body .hero h1 :is(em,b,span.hl,.fx-hl),html body .hero .fx-hl{color:#1E6C78!important;background:none!important}
 html body .hero .eyebrow{color:#1E6C78!important}
-html body .hero .nums .num,html body .hero .fact,html body .hero .flow span,html body .hero .why>div,html body .hero .hero-facts{background:var(--paper-2,#F2EFE9)!important;border-color:color-mix(in srgb,#1E6C78 20%,transparent)!important;color:var(--ink,#111)!important}
+html body .hero .nums .num,html body .hero .fact,html body .hero .flow span,html body .hero .why>div,html body .hero .hero-facts{background:var(--paper-2,#F6F8F8)!important;border-color:color-mix(in srgb,#1E6C78 20%,transparent)!important;color:var(--ink,#111)!important}
 html body .hero a:not([class*="btn"]):not(.tally):not(.cta):not(.newslink){color:var(--ink,#111)!important;border-color:color-mix(in srgb,var(--ink,#111) 25%,transparent)!important;background:transparent!important}
 html body .hero .client-badge{color:#1E6C78!important;background:var(--card,#fff)!important}
 html body .hero .hero-pill{color:#1E6C78!important;background:var(--card,#fff)!important}
@@ -57,7 +57,7 @@ html body .hero .x12-cyc :is(li,div,a,span){background:var(--card,#fff)!importan
 /* ===== 2단계(2026-12-17): 국내 에이전시 브로셔 톤 — 각진 카드·가는 선·절제된 강조색 =====
    기능·구조·폭(1320)·모바일 동작은 그대로. 둥근 박스·그림자·알약 배지·파란 배경만 줄인다.
    목업(.mk-* .hm-* .fx-ba-* 등 외부 화면을 흉내 낸 그림)과 CTA·플로팅 버튼은 건드리지 않는다. */
-html body{--accent-soft:#F2EFE9;--shadow:none}
+html body{--accent-soft:#F6F8F8;--shadow:none}
 @media (prefers-color-scheme: dark){html body{--accent-soft:#1D1C1A}}
 
 /* 1) 카드·박스: 14~18px → 6px, 그림자 대신 1px 선 */
@@ -66,7 +66,7 @@ html body :is(.cta,.hero,.fb-toast,.fb-row select,.fb-in input,.fb-in textarea,.
 
 /* 2) 그림자 제거: 호버 띄우기·블러 그림자·오프셋 그림자 → 선 */
 html body :is(.colcard,.controls,.card:hover,.mc:hover,.pccard:hover,.refbanner:hover,.side-cta,.fx-ba-sec .fx-ba,.fx-lift:hover,.btn-primary:hover,.goal[aria-selected="true"],.modal,.sheet,.mdl,.pickbar,.sptop,.tg.core,.x12-big a,.x12-big a.alt,.rg-shot .fx-badge){box-shadow:none!important}
-html body :is(.colcard,.controls,.refbanner,.side-cta,.fx-ba-sec .fx-ba,.pickbar){border:1px solid var(--line,#E0DCD4)}
+html body :is(.colcard,.controls,.refbanner,.side-cta,.fx-ba-sec .fx-ba,.pickbar){border:1px solid var(--line,#DEE2E4)}
 html body :is(.card:hover,.mc:hover,.pccard:hover,.refbanner:hover){border-color:var(--ink-3,#716C65)!important}
 html body :is(.tg.core,.x12-big a,.x12-big a.alt){border:1px solid var(--ink,#101010)!important}
 html body .eyebrow i{box-shadow:none!important}
@@ -74,13 +74,17 @@ html body .eyebrow i{box-shadow:none!important}
 /* 3) 알약 배지·탭·칩: 999px → 4px (CTA·플로팅·토스트·모바일 하단바는 유지) */
 html body :is(.flag,.client-badge,.core-b,.exbox .exbox-tag,.fx-badge,.mc-flag,.mc-sub,.tbadge,.tc,.pb-chip,.fb-chip,.jchip,.rb,.pick,.qty,.secref a,.flow span,.hero-alt,.chtab-in a,.m-tabs button,.typebar button,.hotview,.hotview .hv,.search,.mobtoc a,.indhead .indback,.topnav a,.hero-pill,.hero-chips a,.tag,.chip,.badge){border-radius:4px!important}
 /* 배지의 알록달록한 바탕 → 아이보리 + 가는 선, 글자는 먹색·포인트 1색 */
-html body :is(.flag,.client-badge,.core-b,.exbox .exbox-tag,.mc-flag,.tbadge,.tc,.pb-chip,.jchip,.hero-pill,.badge,.tag):not(.on):not(.active){background:var(--paper-2,#F2EFE9)!important;color:var(--ink-2,#4A4742)!important;border:1px solid var(--line,#E0DCD4)!important}
+html body :is(.flag,.client-badge,.core-b,.exbox .exbox-tag,.mc-flag,.tbadge,.tc,.pb-chip,.jchip,.hero-pill,.badge,.tag):not(.on):not(.active){background:var(--paper-2,#F6F8F8)!important;color:var(--ink-2,#4A4742)!important;border:1px solid var(--line,#DEE2E4)!important}
 
 /* 4) 파란 강조 배경·장식 테두리 → 문서 톤 (밝은 헤더는 아이보리 + 아래 가는 선) */
-html body .hero{background:var(--paper-2,#F2EFE9)!important;border-bottom:1px solid var(--line,#E0DCD4)!important}
-html body .hero :is(.nums .num,.fact,.flow span,.why>div,.hero-facts,.client-badge,.hero-pill){border-color:var(--line,#E0DCD4)!important;border-radius:4px!important}
+html body .hero{background:var(--paper-2,#F6F8F8)!important;border-bottom:1px solid var(--line,#DEE2E4)!important}
+html body .hero :is(.nums .num,.fact,.flow span,.why>div,.hero-facts,.client-badge,.hero-pill){border-color:var(--line,#DEE2E4)!important;border-radius:4px!important}
 html body :is(.note,.dnote,.fb-d[open]>summary,.card.picked,.card.selected,.row.sel){background-image:none}
-html body :is(.note,.dnote){background:var(--paper-2,#F2EFE9)!important;border:1px solid var(--line,#E0DCD4)!important;border-left:3px solid var(--ink,#101010)!important}
+html body :is(.note,.dnote){background:var(--paper-2,#F6F8F8)!important;border:1px solid var(--line,#DEE2E4)!important;border-left:3px solid var(--ink,#101010)!important}
 html body :is(.w-form,.rec-panel,.w-file,.ig8d){border-radius:6px!important}
 html body :is(.w-form input,.w-form textarea,.w-form select){border-radius:4px!important}
 html body :is(#pkQ,#dgQ,.pk input,.fb-in input,.w-f input,.w-f textarea){border-radius:4px!important}
+
+/* 노션식 가독성(2026-12-23 F-1): 화이트 바탕 · 행간·자간 · 표 경계 */
+html body{line-height:1.7;letter-spacing:-.006em}
+html body :is(table td,table th){border-color:var(--line,#DEE2E4)}

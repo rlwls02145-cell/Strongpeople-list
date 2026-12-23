@@ -15,8 +15,8 @@ html body.sp-wide header .spnav.spnav>a:not(.kakao):not(.spsample),html body.sp-
 html body.sp-wide header .spnav.spnav>a.on:not(.kakao):not(.spsample),html body.sp-wide header .spnav.spnav .spd.has-on .spd-b{color:#12233D!important;font-weight:900!important;background:#E9F4F5!important}
 html body.sp-wide header .spnav.spnav>a.on:not(.kakao):not(.spsample)::after,html body.sp-wide header .spnav.spnav .spd.has-on .spd-b::after{height:4px!important;background:#1E6C78!important}
 /* 4) 사이드바: 라벨 + 연한 패널 + 선택 항목 */
-html body.sp-wide .sprail{background:#F2EFE9;border-right:1px solid #DAD5CB}
-html body.sp-wide .sprail::before{content:'상품 목차';display:block;flex:none;padding:0 12px 8px;margin-bottom:4px;border-bottom:1px solid #DAD5CB;font-size:12px;font-weight:900;letter-spacing:.08em;color:#4A4742}
+html body.sp-wide .sprail{background:#F6F8F8;border-right:1px solid #DEE2E4}
+html body.sp-wide .sprail::before{content:'상품 목차';display:block;flex:none;padding:0 12px 8px;margin-bottom:4px;border-bottom:1px solid #DEE2E4;font-size:12px;font-weight:900;letter-spacing:.08em;color:#4A4742}
 html body.sp-wide .sprail a{position:relative}
 html body.sp-wide .sprail a:hover{background:#fff}
 html body.sp-wide .sprail a.on{background:#12233D;color:#fff;box-shadow:inset 4px 0 0 var(--sp-mint)}
@@ -43,7 +43,7 @@ html body.sp-wide .spbenefit .spbenefit-btn:hover{background:#12233D!important;c
 
 /* 6) 카드 마감: <격자 class="spgrid"> > <카드 class="spcard"> 안의 마지막 버튼 줄에 class="spfoot" */
 html body.sp-wide .spgrid{display:grid;align-items:stretch;gap:16px}
-html body.sp-wide .spcard{display:flex;flex-direction:column;box-sizing:border-box;min-width:0;padding:var(--sp-pad);background:var(--paper,#FBFAF7);border:1px solid var(--sp-line)!important;border-radius:10px!important;transition:border-color .2s,transform .2s}
+html body.sp-wide .spcard{display:flex;flex-direction:column;box-sizing:border-box;min-width:0;padding:var(--sp-pad);background:var(--paper,#FFFFFF);border:1px solid var(--sp-line)!important;border-radius:10px!important;transition:border-color .2s,transform .2s}
 html body.sp-wide .spcard:hover{border-color:#12233D!important;transform:translateY(-2px)}
 html body.sp-wide .spcard>.spfoot{margin-top:auto!important;padding-top:14px}
 html body.sp-wide .sprow{font-variant-numeric:tabular-nums}
@@ -57,7 +57,7 @@ html body.sp-wide :is(.pickbar,.qbar,.cart-bar,#selBar) .spdock-go{background:#1
 
 /* 8) 하단 브릿지 카드 */
 html body .spbridge{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start;box-sizing:border-box;width:min(1520px,94vw);margin:40px auto 24px;padding:0;background:none;border:0;position:static;height:auto}
-html body .spbridge details{box-sizing:border-box;min-width:0;margin:0;background:var(--paper,#FBFAF7);border:1px solid rgba(0,0,0,.12);border-radius:10px;overflow:hidden}
+html body .spbridge details{box-sizing:border-box;min-width:0;margin:0;background:var(--paper,#FFFFFF);border:1px solid rgba(0,0,0,.12);border-radius:10px;overflow:hidden}
 html body .spbridge details:hover,html body .spbridge details[open]{border-color:#12233D}
 html body .spbridge details.on{background:#E9F4F5;border-color:#8FCBD2}
 html body .spbridge summary{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;padding:18px 20px;cursor:pointer;list-style:none;color:#12233D}

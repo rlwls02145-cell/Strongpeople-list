@@ -3,7 +3,7 @@ html body.has-rail{--rail-w:212px}
 html body .sprail{position:fixed;left:0;top:var(--nav-h,60px);bottom:0;width:var(--rail-w);z-index:80;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;padding:18px 12px;overflow-y:auto;background:#fff;border-right:1px solid #E3E7ED;scrollbar-width:none}
 html body .sprail::-webkit-scrollbar{display:none}
 html body .sprail a{display:flex;flex:none;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:#12233D;font-size:14px;font-weight:700;line-height:1.4;text-decoration:none;white-space:nowrap}
-html body .sprail a:hover{background:#F2EFE9}
+html body .sprail a:hover{background:#F6F8F8}
 html body .sprail a.on{background:#12233D;color:#fff;font-weight:800}
 html body .sprail hr{flex:none;width:auto;margin:10px 4px;border:0;border-top:1px solid #DDE2E9}
 html body.has-rail main{padding-left:var(--rail-w)}

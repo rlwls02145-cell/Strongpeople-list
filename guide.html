@@ -25,9 +25,9 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <style>
   :root{
-    --paper:#FBFAF7; --paper-2:#F2EFE9; --paper-3:#E8E2D7;
-    --card:#FBFAF7; --ink:#0C1A2B; --ink-2:#41546B; --ink-3:#7B8899;
-    --line:#E0DCD4; --line-2:#ECE8E0;
+    --paper:#FFFFFF; --paper-2:#F6F8F8; --paper-3:#ECEFF0;
+    --card:#FFFFFF; --ink:#0C1A2B; --ink-2:#41546B; --ink-3:#7B8899;
+    --line:#DEE2E4; --line-2:#EBEEEF;
     --accent:#1E4FD8; --accent-ink:#163EA8; --accent-soft:#EBF0FC;
     --navy:#07172A; --navy-2:#0E2A4A; --hero-ink:#F3F6FB;
     --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
@@ -265,10 +265,10 @@
   @media (max-width:1023px){.fb-wrap{grid-template-columns:1fr}.fb-result{position:static}.fb-out{height:420px}}
   @media (max-width:560px){.fb-bar .fb-btn{flex:1 1 100%}.fb-chip{font-size:13px}}
 </style>
-<link rel="stylesheet" href="./assets/site.css?v=5">
+<link rel="stylesheet" href="./assets/site.css?v=6">
 <link rel="stylesheet" href="./assets/editorial.css">
 <link rel="stylesheet" href="./assets/fx.css?v=5">
-<link rel="stylesheet" href="./assets/precision.css?v=40">
+<link rel="stylesheet" href="./assets/precision.css?v=41">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <style>
 /* 5차: 여백 확대·입력 진행 바 */
@@ -324,6 +324,8 @@ html:not([data-item="all"]) .gmain .spcards{display:none!important}
 .w-note{margin:2px 0 22px;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:4px;background:var(--paper-2);font-size:13px;line-height:1.75;color:var(--ink-2)}
 .chk-grp{display:flex;flex-direction:column;gap:8px;margin:4px 0 20px}
 .chk-grp .fb-chip{align-self:flex-start;max-width:100%}
+.w-risk{margin:0 0 4px}.w-risk[hidden],.w-dx[hidden]{display:none}.w-risk a{display:inline-block;margin-top:4px;font-weight:700;color:var(--accent-ink);border-bottom:1px solid currentColor}
+.w-dx{margin-top:10px}.w-dx .l{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px}.w-etc{margin:0 0 18px}
 .chk-grp small{display:block;margin:0 0 6px 4px;font-size:12px;line-height:1.6;color:var(--ink-3)}
 .fee-list{display:flex;flex-direction:column;gap:10px}
 .fee-row{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--paper)}
@@ -424,11 +426,11 @@ html body .g-cases .g-case{gap:10px;padding:20px;color:var(--ink);text-decoratio
   document.documentElement.setAttribute('data-item',it||'all');
 })();
 </script>
-<link rel="stylesheet" href="./assets/unify.css?v=8">
+<link rel="stylesheet" href="./assets/unify.css?v=9">
 <link rel="stylesheet" href="./assets/nav.css?v=8">
-<script src="./assets/unify.js?v=3" defer></script>
+<script src="./assets/unify.js?v=4" defer></script>
 <link rel="stylesheet" href="./assets/space.css?v=3">
-<link rel="stylesheet" href="./assets/wide.css?v=7">
+<link rel="stylesheet" href="./assets/wide.css?v=8">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"(주)강한사람들","url":"https://strongpeople.co.kr","sameAs":["https://strongpeople.co.kr"]}</script>
 </head>
 <body class="sp-wide">
@@ -1159,11 +1161,11 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   var ITEM=document.documentElement.getAttribute('data-item')||'all';
   var CLIENT=new URLSearchParams(location.search).get('client')==='1';
 
-  /* t: text | area | radio | nums | check. 필수 5개씩 */
+  /* t: text | area | radio | nums | check. 필수 항목은 상품마다 3~6개 */
   var F={
     cafe:{label:'카페 바이럴',req:[
       {id:'name',l:'브랜드·제품명',t:'text',ph:'예) 청담 선케어 · 순한 무기자차 선크림',hint:'"브랜드 · 제품" 형식으로 적으면 됩니다. 원고에서는 앞의 짧은 이름을 주로 씁니다.'},
-      {id:'grade',l:'카페 바이럴 등급',t:'radio',o:['디럭스','프리미엄','로얄'],hint:'디럭스 = 댓글 1 + 대댓글 1 · 프리미엄 = 댓글 2 + 대댓글 2 · 로얄 = 댓글 5 + 대댓글 5'},
+      {id:'grade',l:'카페 바이럴 등급',t:'radio',o:['디럭스','프리미엄','로얄'],hint:'디럭스 = 댓글 1 + 대댓글 1 또는 댓글 2개 중 선택 · 프리미엄 = 댓글 2 + 대댓글 2 · 로얄 = 댓글 5 + 대댓글 5'},
       {id:'cnt',l:'유형별 건수',t:'nums',o:[['q','질문형'],['r','후기형'],['i','정보형']],hint:'숫자만 적습니다. 최소 10건부터 진행합니다. 예) 질문형 5 · 후기형 3 · 정보형 2'},
       {id:'kw',l:'강조 키워드·소구점',t:'text',ph:'예) 지성 피부 / 덜 번들거림 / 눈 시림 적음'},
       {id:'desc',l:'브랜드·상품 설명',t:'area',ph:'예) 무기자차인데 백탁이 옅음. 차별점·이벤트'}],
@@ -1195,14 +1197,15 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
      opt:[{id:'url',l:'홈페이지·링크 자료',t:'text',ph:'예) https://…'},{id:'media',l:'희망 매체',t:'text',ph:'예) 추천 받기 / 매체명'}]},
     hotdeal:{label:'핫딜',req:[
       {id:'url',l:'상품 링크',t:'text',ph:'판매 페이지 URL'},{id:'name',l:'메인 상품',t:'text',ph:'예) ○○ 국산 유자청 1kg 2병'},{id:'price',l:'최종가 (실제 결제 금액)',t:'text',ph:'예) 16,000원 (쿠폰 2,000원 적용, 무료배송)'},
-      ],
-     opt:[{id:'media',l:'희망 매체',t:'text',ph:'예) 맘스홀릭 / 뽐뿌 / 추천 받기'},{id:'when',l:'희망 일시',t:'text',ph:'예) 12월 22일 17시 30분'},{id:'ship',l:'배송비·쿠폰 적용 방법',t:'text',ph:'예) 장바구니 쿠폰 2,000원 적용 시 최종가'},{id:'exp',l:'게시 경험 여부',t:'text',ph:'예) 없음 / 맘스홀릭 1회'}]},
+      {id:'media',l:'희망 매체',t:'text',ph:'예) 맘스홀릭 / 뽐뿌 / 추천 받기'},{id:'when',l:'희망 일시',t:'text',ph:'예) 12월 22일 17시 30분'},{id:'exp',l:'게시 경험 여부',t:'text',ph:'예) 없음 / 맘스홀릭 1회'}],
+     opt:[{id:'ship',l:'배송비·쿠폰 적용 방법',t:'text',ph:'예) 장바구니 쿠폰 2,000원 적용 시 최종가'}]},
     danggeun:{label:'당근마켓',req:[
       {id:'name',l:'브랜드·제품(서비스)명',t:'text',ph:'예) ○○ 에어컨 청소'},{id:'town',l:'희망 동네 (시·구·동)',t:'text',ph:'예) 서울 영등포구 당산동, 양평동'},
       {id:'cnt',l:'유형별 건수',t:'nums',o:[['q','질문형'],['r','후기형']],hint:'최소 5건. 예) 질문형 3 · 후기형 2'},
       {id:'kw',l:'강조 키워드·소구점',t:'text',ph:'예) 벽걸이 1대 45,000원 / 주말 방문 가능'},{id:'desc',l:'브랜드·상품 설명',t:'area',ph:'예) 분해 세척 사진 안내, 당일 예약 가능'}],
      opt:[{id:'minus',l:'구매자들이 은근히 신경 쓰는 점 (선택 · 없으면 비워도 됨)',t:'text',ph:'예) 가격이 조금 있는 편, 개별 포장이라 부피가 큼, 충전 주기 등',hint:'허락받은 사소한 점 1가지만 적습니다. 효능·안전 관련 내용은 적지 않습니다.'},{id:'goal',l:'목적 (여러 개 선택)',t:'check',o:['인지도·브랜딩','구매 전환·유입','신뢰·후기 확보','이벤트·프로모션'],hint:'해당하는 것을 모두 누릅니다.'},{id:'url',l:'참고 URL',t:'text',ph:'예) https://… (지도 링크). 본문에는 링크를 넣지 않습니다'},{id:'tone',l:'원고 예시·어투',t:'area',ph:'예) 이웃끼리 묻고 답하는 동네 말투'}]}
   };
+  var ETC=['minus','tone','ptarget','otherch','sched'];
   var REVIEW={id:'review',l:'실제 소비자 후기 붙여넣기 (선택)',t:'area',hint:'판매 페이지 주소가 막혀 있을 때 후기를 그대로 붙입니다. 작성자 이름·연락처는 지웁니다.'};
   /* 추가금: 건수를 적으면 합계를 함께 출력한다 */
   var FEE={
@@ -1212,6 +1215,11 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   };
   var RISK='고위험 업종 (병의원·코인·주식·금융·보험·법률·창업·부업)';
   var CLINIC='병의원입니다';
+  var DXC=['댓글 1 + 대댓글 1','댓글 2개'];
+  /* 고위험·병의원 1건 단가: products.html '고위험 업종 단가' 표와 같은 값. 표에 없는 등급은 적지 않는다 */
+  function riskNote(){
+    return '<div class="w-note w-risk" role="status"'+(val('risk')?'':' hidden')+'><b>고위험 업종 단가가 적용됩니다.</b><br>1건 기준 디럭스 35,000원 · 프리미엄 40,000원 · 로얄 상담 시 확정 (VAT 별도)<br><a href="'+cl('products.html')+'#v=cafe'+'" target="_blank" rel="noopener">단가표 확인 ↗</a></div>';
+  }
   /* 추가금 토글 설명 (links: 실제 진행 카페 리스트) */
   var FEEHELP={
     vip:{t:'가입·등업에 리소스가 많이 들고 활동 정지율이 높아 따로 안내하는 등급입니다. 카페 리스트의 VIP 탭에서 실제 진행 카페를 확인합니다.',a:[['VIP 카페 리스트 보기','cafe.html?tab=vip']]},
@@ -1303,6 +1311,8 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
         :'<input type="text" id="'+fid+'" data-k="'+f.id+'" placeholder="'+esc(f.ph||'')+'" value="'+esc(val(f.id))+'">');
     }
     if(f.hint)h+='<small>'+esc(f.hint)+'</small>';
+    if(type==='cafe'&&f.id==='grade')h+='<div class="w-dx" role="radiogroup" aria-label="디럭스 댓글 구성"'+(val('grade')==='디럭스'?'':' hidden')+'><span class="l">디럭스 댓글 구성</span><div class="fb-chips">'+DXC.map(function(o){
+      return '<label class="fb-chip"><input type="radio" name="w_dxc" data-k="dxc" value="'+esc(o)+'"'+(val('dxc')===o?' checked':'')+'><span>'+esc(o)+'</span></label>';}).join('')+'</div></div>';
     return h+'</div>';
   }
   function feeRow(x){
@@ -1322,10 +1332,15 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     var h='';
     if(type==='cafe'){
       h+='<div class="chk-grp"><label class="fb-chip"><input type="checkbox" data-k="risk"'+(val('risk')?' checked':'')+'><span>'+esc(RISK)+'</span></label>'
-        +'<label class="fb-chip"><input type="checkbox" data-k="clinic"'+(val('clinic')?' checked':'')+'><span>'+esc(CLINIC)+'</span></label><small>병의원은 후기형을 진행하지 않습니다. 체크하면 후기형 칸이 잠깁니다.</small></div>';
+        +'<label class="fb-chip"><input type="checkbox" data-k="clinic"'+(val('clinic')?' checked':'')+'><span>'+esc(CLINIC)+'</span></label><small>병의원은 후기형을 진행하지 않습니다. 체크하면 후기형 칸이 잠깁니다.</small>'+riskNote()+'</div>';
     }
+    /* 카페: 부가 칸은 '기타 요청사항' 한 묶음으로 접는다. 필드 id·복사 순서는 그대로 */
+    var etc=type==='cafe'?d.opt.filter(function(f){return ETC.indexOf(f.id)>-1;}):[];
+    var had2=$('.w-etc',form),open2=(had2&&had2.open)||etc.some(filled);
     h+='<details class="fb-d w-more"'+(open?' open':'')+'><summary>+ 추가 옵션 적기 (선택)</summary><div class="w-more-in">'
-      +d.opt.map(function(f){return field(f)+(type==='cafe'&&f.id==='cafes'?OFF:'');}).join('')+field(REVIEW);
+      +d.opt.filter(function(f){return etc.indexOf(f)<0;}).map(function(f){return field(f)+(type==='cafe'&&f.id==='cafes'?OFF:'');}).join('')
+      +(etc.length?'<details class="fb-d w-etc"'+(open2?' open':'')+'><summary>기타 요청사항 (선택)</summary><div class="w-more-in">'+etc.map(field).join('')+'</div></details>':'')
+      +field(REVIEW);
     if(fee.length){
       h+='<p class="w-h">추가 옵션</p><div class="fee-list">'+fee.map(feeRow).join('')+'</div>';
     }
@@ -1350,6 +1365,7 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
       else if(k==='risk')el.checked=!!val('risk');
       el.disabled=on;
     });
+    var rn=$('.w-risk',form);if(rn)rn.hidden=!val('risk');
   }
   function filled(f){
     if(f.t==='nums')return f.o.some(function(o){return num(f.id+'_'+o[0])>0;});
@@ -1371,7 +1387,8 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
   }
   function compose(){
     var d=F[type],L=['['+d.label+' 작성 내용]','','■ 필수'];
-    d.req.forEach(function(f){L=L.concat(lines(f));});
+    d.req.forEach(function(f){L=L.concat(lines(f));
+      if(type==='cafe'&&f.id==='grade'&&val('grade')==='디럭스'&&val('dxc'))L.push('디럭스 댓글 구성: '+val('dxc'));});
     var opt=d.opt.concat([REVIEW]).filter(function(f){return String(val(f.id)).trim();});
     if(opt.length){L.push('','■ 선택');opt.forEach(function(f){L=L.concat(lines(f));});}
     var add=[];
@@ -1405,7 +1422,8 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
     if(m){set(m,$$('[data-multi="'+m+'"]:checked',form).map(function(x){return x.value;}).join(', '));update();return;}
     var k=e.target.getAttribute('data-k');if(!k)return;
     set(k,e.target.type==='checkbox'?(e.target.checked?'1':''):e.target.value);
-    if(k==='clinic')lockClinic();
+    if(k==='clinic'||k==='risk')lockClinic();
+    if(k==='grade'){var dx=$('.w-dx',form);if(dx)dx.hidden=val('grade')!=='디럭스';}
     if(CFG&&k===CFG.fid)reconcile();
     update();
   });
@@ -1596,14 +1614,14 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
 
 </script>
 <script src="./assets/cta.js?v=27" defer></script>
-<script src="./assets/precision.js?v=17" defer></script>
+<script src="./assets/precision.js?v=18" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 
 <script>
 /* 예시 아코디언 더보기: 상품 화면에서 대표 3개만 먼저 보이고 나머지는 '예시 더보기'로 접는다 */
 (function(){
   var KEEP=3, st=document.createElement('style');
-  st.textContent='.ex-hide{display:none!important}.ex-more{display:block;width:100%;margin:10px 0;padding:12px 14px;border:1px solid var(--line,#E0DCD4);border-radius:10px;background:var(--paper-2,#F2EFE9);color:var(--ink,#111);font:inherit;font-size:14px;font-weight:800;cursor:pointer}';
+  st.textContent='.ex-hide{display:none!important}.ex-more{display:block;width:100%;margin:10px 0;padding:12px 14px;border:1px solid var(--line,#DEE2E4);border-radius:10px;background:var(--paper-2,#F6F8F8);color:var(--ink,#111);font:inherit;font-size:14px;font-weight:800;cursor:pointer}';
   document.head.appendChild(st);
   function fold(box){
     if(box.__exFold) return;

@@ -23,18 +23,18 @@
 <meta name="twitter:description" content="언론사 지면을 업종별로 모은 단가표입니다. 원고 작성 시 건당 +20,000원, VAT 별도입니다.">
 <style>
   :root {
-    --bg: #FBFAF7;
-    --surface: #FBFAF7;
-    --surface-sub: #F2EFE9;
+    --bg: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-sub: #F6F8F8;
     --ink: #0f172a;
     --ink-2: #475569;
     --ink-3: #64748b;
-    --line: #E0DCD4;
+    --line: #DEE2E4;
     --accent: #1d4ed8;
-    --accent-soft: #F2EFE9;
+    --accent-soft: #F6F8F8;
     --accent-ink: #1e40af;
-    --warn-bg: #F2EFE9;
-    --warn-line: #E0DCD4;
+    --warn-bg: #F6F8F8;
+    --warn-line: #DEE2E4;
     --warn-ink: #4A4742;
     --good-bg: #F2F3F5; --good-ink: #1E6C78;
     --shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
@@ -228,7 +228,7 @@
   .pc-table th.th-spacer { width: auto; }
   .pc-table .td-name { font-weight: 700; color: var(--ink); white-space: nowrap; padding-right: 12px; }
   .pop-badge{display:inline-block;flex:none;white-space:nowrap;font-size:10.5px;font-weight:700;line-height:1;color:var(--accent-ink,var(--accent));background:var(--surface);border:1px solid var(--accent);border-radius:999px;padding:2px 6px;margin-left:6px;vertical-align:1px}
-  .stop-badge { display: inline-block; font-size: 10px; font-weight: 700; color: var(--ink-3); background: #F2EFE9; border: 1px solid #E0DCD4; border-radius: 4px; padding: 1px 5px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+  .stop-badge { display: inline-block; font-size: 10px; font-weight: 700; color: var(--ink-3); background: #F6F8F8; border: 1px solid #DEE2E4; border-radius: 4px; padding: 1px 5px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
   @media (prefers-color-scheme: dark) { .stop-badge { color: var(--ink-2); background: #2a2824; border-color: #3a3833; } }
   .pc-table .td-name .also { font-size: 10px; font-weight: 600; color: var(--ink-3); margin-left: 5px; white-space: nowrap; }
   .pc-table thead th {
@@ -330,7 +330,7 @@
   }
   .preset-btn:hover { background: var(--accent); color: #fff; }
 
-  .receipt-box { background: #FBFAF7; color: #101010; border: 1px solid #E0DCD4; border-radius: 12px; padding: 16px; font-size: 12.5px; }
+  .receipt-box { background: #FFFFFF; color: #101010; border: 1px solid #DEE2E4; border-radius: 12px; padding: 16px; font-size: 12.5px; }
   .receipt-head {
     display: flex; justify-content: space-between; align-items: flex-end;
     border-bottom: 2px solid #101010; padding-bottom: 8px; margin-bottom: 10px;
@@ -338,12 +338,12 @@
   .receipt-head h4 { margin: 0; font-size: 15px; font-weight: 800; }
   .receipt-meta { font-size: 11px; color: #4A4742; text-align: right; }
   .receipt-client {
-    width: 100%; border: 1px dashed #E0DCD4; border-radius: 6px; padding: 5px 8px;
-    font: inherit; font-size: 12px; margin-bottom: 10px; color: #101010; background: #F2EFE9;
+    width: 100%; border: 1px dashed #DEE2E4; border-radius: 6px; padding: 5px 8px;
+    font: inherit; font-size: 12px; margin-bottom: 10px; color: #101010; background: #F6F8F8;
   }
   .receipt-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 10px; }
-  .receipt-table th { text-align: left; border-bottom: 1px solid #E0DCD4; padding: 5px 4px; color: #4A4742; font-size: 11px; }
-  .receipt-table td { padding: 6px 4px; border-bottom: 1px solid #E0DCD4; }
+  .receipt-table th { text-align: left; border-bottom: 1px solid #DEE2E4; padding: 5px 4px; color: #4A4742; font-size: 11px; }
+  .receipt-table td { padding: 6px 4px; border-bottom: 1px solid #DEE2E4; }
   .receipt-sum { border-top: 2px solid #101010; padding-top: 8px; display: flex; justify-content: space-between; font-weight: 800; font-size: 14px; }
   .receipt-vat { display: flex; justify-content: space-between; font-size: 11.5px; color: #4A4742; margin-top: 2px; }
   .modal-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
@@ -527,17 +527,17 @@
     .sf-brand { grid-column: 1 / -1; }
   }
 </style>
-<link rel="stylesheet" href="./assets/site.css?v=5">
+<link rel="stylesheet" href="./assets/site.css?v=6">
 <link rel="stylesheet" href="./assets/editorial.css">
-<link rel="stylesheet" href="./assets/precision.css?v=40">
+<link rel="stylesheet" href="./assets/precision.css?v=41">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <style>.hero{background:#0B0B0B}.hero::after{display:none}</style>
 <style>.smp{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;text-decoration:underline;white-space:nowrap;color:inherit;opacity:.75;padding:4px 0}</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
-<link rel="stylesheet" href="./assets/unify.css?v=8">
+<link rel="stylesheet" href="./assets/unify.css?v=9">
 <link rel="stylesheet" href="./assets/nav.css?v=8">
-<script src="./assets/guidepick.js?v=3"></script>
-<script src="./assets/unify.js?v=3" defer></script>
+<script src="./assets/guidepick.js?v=4"></script>
+<script src="./assets/unify.js?v=4" defer></script>
 <style>
 /* 2026-12-17 컨트롤 줄맞춤·펼침 폭 통일 */
 html body .controls .search-row{display:flex!important;flex-wrap:wrap;align-items:stretch;gap:8px;min-width:0}
@@ -601,14 +601,14 @@ html body .main-layout.has-cart .table-split.cols-2 :is(.th-cat,.th-name,.th-pri
 html body .main-layout.has-cart .table-split.cols-2 .td-name{white-space:normal!important;word-break:keep-all;overflow-wrap:anywhere}
 html body .main-layout.has-cart .table-split.cols-2 :is(.th-spacer,.th-spacer~td,td:last-child){width:0!important;padding:0!important}
 </style>
-<link rel="stylesheet" href="./assets/wide.css?v=7">
+<link rel="stylesheet" href="./assets/wide.css?v=8">
 <style id="ch15">
 /* 15차: 채널 리스트 4종(카페·핫딜·인스타·언론) 필터·버튼·표 공통 모양 */
 html body.sp-wide :is(.sortsel,.sort-sel,.mdrop,.sbox input,.search-row input,input[type=search],.tools .csvbtn,#csvBtn,.view-toggle,.script-chip,.bar1 select,.bar1 input[type=text],.bar1 button:not(.qh):not(.clear-btn),.bar1 label.chip){box-sizing:border-box;min-height:44px!important;border:1px solid rgba(0,0,0,.14)!important;border-radius:8px!important;background-color:#fff;font-size:13.5px}
 html body.sp-wide :is(.csvbtn,#csvBtn,.view-toggle,.script-chip,.bar1 button:not(.qh):not(.clear-btn)){font-weight:800;color:#12233D;cursor:pointer}
 html body.sp-wide :is(.csvbtn,#csvBtn,.view-toggle,.bar1 button:not(.qh):not(.clear-btn)):hover{border-color:#12233D!important}
 html body.sp-wide .script-chip[aria-pressed="true"]{background:#12233D;color:#fff}
-html body.sp-wide :is(.pc-table,.table-split table) thead th{background:#F2EFE9!important;color:#2B3650!important;font-size:12px!important;font-weight:800!important}
+html body.sp-wide :is(.pc-table,.table-split table) thead th{background:#F6F8F8!important;color:#2B3650!important;font-size:12px!important;font-weight:800!important}
 html body.sp-wide :is(.pc-table,.table-split table) tbody tr:hover td{background:#F4F9FA}
 html body.sp-wide :is(.pc-table,.table-split table) td{font-size:13px}
 html body.sp-wide .spbenefit .qh{flex:none}
@@ -623,7 +623,7 @@ html body.sp-wide .controls{padding:10px 12px!important;align-items:center}
 html body.sp-wide .extras-row{flex-direction:column;align-items:stretch}
 html body.sp-wide .extras-row>*{flex:none!important;width:100%;align-self:stretch!important}
 html body.sp-wide #presetBar[open] .preset-list{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:12px}
-html body.sp-wide #presetBar .preset-btn{width:100%;height:100%;margin:0;padding:16px 18px;align-items:flex-start;text-align:left;gap:6px;font:inherit;color:#12233D;background:#FBFAF7;cursor:pointer}
+html body.sp-wide #presetBar .preset-btn{width:100%;height:100%;margin:0;padding:16px 18px;align-items:flex-start;text-align:left;gap:6px;font:inherit;color:#12233D;background:#FFFFFF;cursor:pointer}
 html body.sp-wide #presetBar .preset-btn b{font-size:14.5px}
 html body.sp-wide #presetBar .preset-btn span{font-size:12px;line-height:1.55;color:#5B6576}
 html body.sp-wide #presetBar .preset-btn em{font-style:normal;font-size:14px;font-weight:900;color:#155059}
@@ -1679,7 +1679,7 @@ document.getElementById('csvBtn').addEventListener('click', function () {
 });
 </script>
 <script src="./assets/cta.js?v=27" defer></script>
-<script src="./assets/precision.js?v=17" defer></script>
+<script src="./assets/precision.js?v=18" defer></script>
 </body>
 </html>
 

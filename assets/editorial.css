@@ -1,11 +1,11 @@
 /* 소개서·제안서·하위 페이지 공통 톤: 흑백+아이보리 · 명조 제목 · 가는 선 · 넓은 여백
    기존 토큰만 덮어써서 기능 마크업·스크립트는 건드리지 않는다. */
 :root{
-  --paper:#FBFAF7;--paper-2:#F2EFE9;--paper-3:#E7E4DE;--card:#FBFAF7;
+  --paper:#FFFFFF;--paper-2:#F6F8F8;--paper-3:#ECEFF0;--card:#FFFFFF;
   --ink:#101010;--ink-2:#4A4742;--ink-3:#716C65;
-  --line:#E0DCD4;--line-2:#ECE9E3;
+  --line:#DEE2E4;--line-2:#EBEEEF;
   --accent:#1E6C78;--accent-ink:#155059;--accent-soft:#F2F3F5;
-  --navy:#0B0B0B;--navy-2:#1B1B1B;--hero-ink:#F2EFE9;--hero-dim:rgba(242,239,233,.68);
+  --navy:#0B0B0B;--navy-2:#1B1B1B;--hero-ink:#F6F8F8;--hero-dim:rgba(242,239,233,.68);
   --serif:"Wanted Sans Variable",ui-monospace,Consolas,monospace;
   --display:"Wanted Sans Variable","Wanted Sans Variable",serif;
   --r:4px;
@@ -14,7 +14,7 @@
 @media (prefers-color-scheme: dark){
   :root{
     --paper:#0E0E0D;--paper-2:#151513;--paper-3:#1D1C1A;--card:#171715;
-    --ink:#F2EFE9;--ink-2:#C4BFB6;--ink-3:#948F86;
+    --ink:#F6F8F8;--ink-2:#C4BFB6;--ink-3:#948F86;
     --line:#2C2A27;--line-2:#222120;
     --accent:#8FCBD2;--accent-ink:#A9DAE0;--accent-soft:rgba(114,191,201,.13);
     --navy:#050505;--navy-2:#121211;

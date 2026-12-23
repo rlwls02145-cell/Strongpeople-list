@@ -28,24 +28,24 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
 </script>
 <style>
   :root {
-    --bg: #FBFAF7;
-    --surface: #FBFAF7;
-    --surface-sub: #F2EFE9;
+    --bg: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-sub: #F6F8F8;
     --ink: #0f172a;
     --ink-2: #475569;
     --ink-3: #64748b;
-    --line: #E0DCD4;
+    --line: #DEE2E4;
     --accent: #1d4ed8;
-    --accent-soft: #F2EFE9;
+    --accent-soft: #F6F8F8;
     --accent-ink: #1e40af;
-    --warn-bg: #F2EFE9;
-    --warn-line: #E0DCD4;
+    --warn-bg: #F6F8F8;
+    --warn-line: #DEE2E4;
     --warn-ink: #4A4742;
     --good-bg: #F2F3F5; --good-ink: #1E6C78;
     --vip-bg: #ede9fe; --vip-ink: #5b21b6;
     --vvip-bg: #F2F3F5; --vvip-ink: #1E6C78;
     --hot-bg: #fee2e2; --hot-ink: #b91c1c;
-    --std-bg: #F2EFE9; --std-ink: #4A4742;
+    --std-bg: #F6F8F8; --std-ink: #4A4742;
     --shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
   }
   @media (prefers-color-scheme: dark) {
@@ -99,7 +99,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
     background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.24);
     padding: 4px 8px; border-radius: 7px; white-space: nowrap;
   }
-  .hero-links a.on { background: #FBFAF7; color: #1e3a8a; border-color: #E0DCD4; }
+  .hero-links a.on { background: #FFFFFF; color: #1e3a8a; border-color: #DEE2E4; }
   .hero-links a.tally { background: #8FCBD2; border-color: #8FCBD2; color: #0B0B0B; font-weight: 800; }
   @media (max-width: 719px) {
     .hero { padding: 6px 10px; gap: 5px; }
@@ -329,7 +329,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
   .qty-ctrl button { border: none; background: none; color: var(--ink); font-size: 12px; font-weight: 700; width: 20px; height: 20px; cursor: pointer; padding: 0; }
   .qty-ctrl span { font-family: 'Wanted Sans Variable', monospace; font-size: 11px; font-weight: 700; padding: 0 4px; }
 
-  .receipt-box { background: #FBFAF7; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; font-size: 12.5px; }
+  .receipt-box { background: #FFFFFF; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; font-size: 12.5px; }
   .receipt-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 10px; }
   .receipt-head h4 { margin: 0; font-size: 15px; font-weight: 800; }
   .receipt-meta { font-size: 11px; color: #475569; text-align: right; }
@@ -573,7 +573,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
     .rp-l .rg { font-size: 10.5px; font-weight: 800; text-align: center; color: #1E6C78; }
     .rp-l .rg.vvip { color: #B26A00; }
     .rp-l.fold li:nth-child(n+13) { display: none; }
-    .rp-more { display: block; width: 100%; margin: 8px 0 6px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-sub, #F2EFE9); color: var(--ink, #111); font-size: 12.5px; font-weight: 800; cursor: pointer; }
+    .rp-more { display: block; width: 100%; margin: 8px 0 6px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-sub, #F6F8F8); color: var(--ink, #111); font-size: 12.5px; font-weight: 800; cursor: pointer; }
     .rp-l .rl { text-align: center; color: var(--ink-2); text-decoration: none; }
   }
   .pc-table th.th-name, .pc-table .td-name { max-width: none; min-width: 240px; }
@@ -683,9 +683,9 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
   .more-wrap { text-align: center; padding: 18px 0 28px; min-height: 76px; }
   .more-btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: inherit; font-size: 13px; padding: 10px 16px; border-radius: 10px; cursor: pointer; }
 </style>
-<link rel="stylesheet" href="./assets/site.css?v=5">
+<link rel="stylesheet" href="./assets/site.css?v=6">
 <link rel="stylesheet" href="./assets/editorial.css">
-<link rel="stylesheet" href="./assets/precision.css?v=40">
+<link rel="stylesheet" href="./assets/precision.css?v=41">
 <link rel="stylesheet" href="./assets/mobile.css?v=2">
 <style>.hero{background:#0B0B0B}.hero::after{display:none}
 /* 모바일: 첫 카페가 바로 보이도록 상단을 한 줄씩으로 */
@@ -709,9 +709,9 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
   .grp:first-of-type{margin-top:6px}
 }</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
-<link rel="stylesheet" href="./assets/unify.css?v=8">
+<link rel="stylesheet" href="./assets/unify.css?v=9">
 <link rel="stylesheet" href="./assets/nav.css?v=8">
-<script src="./assets/unify.js?v=3" defer></script>
+<script src="./assets/unify.js?v=4" defer></script>
 <style id="dock-fix">
 /* 하단 도크: 선택 바가 켜지면 플로팅 CTA·맨 위로 버튼을 숨긴다 */
 @media (max-width:640px){ .cart-inner .cart-info,.cart-inner .cart-btns{flex:1 1 100%} .cart-btns{flex-wrap:wrap} }
@@ -793,14 +793,14 @@ html body .sel-acts .btn-kakao,html body .sel-acts .sel-fold{padding:7px 12px;fo
   .sel-acts>*{flex:1 1 0;text-align:center;justify-content:center}
 }
 </style>
-<link rel="stylesheet" href="./assets/wide.css?v=7">
+<link rel="stylesheet" href="./assets/wide.css?v=8">
 <style id="ch15">
 /* 15차: 채널 리스트 4종(카페·핫딜·인스타·언론) 필터·버튼·표 공통 모양 */
 html body.sp-wide :is(.sortsel,.sort-sel,.mdrop,.sbox input,.search-row input,input[type=search],.tools .csvbtn,#csvBtn,.view-toggle,.script-chip,.bar1 select,.bar1 input[type=text],.bar1 button:not(.qh):not(.clear-btn),.bar1 label.chip){box-sizing:border-box;min-height:44px!important;border:1px solid rgba(0,0,0,.14)!important;border-radius:8px!important;background-color:#fff;font-size:13.5px}
 html body.sp-wide :is(.csvbtn,#csvBtn,.view-toggle,.script-chip,.bar1 button:not(.qh):not(.clear-btn)){font-weight:800;color:#12233D;cursor:pointer}
 html body.sp-wide :is(.csvbtn,#csvBtn,.view-toggle,.bar1 button:not(.qh):not(.clear-btn)):hover{border-color:#12233D!important}
 html body.sp-wide .script-chip[aria-pressed="true"]{background:#12233D;color:#fff}
-html body.sp-wide :is(.pc-table,.table-split table) thead th{background:#F2EFE9!important;color:#2B3650!important;font-size:12px!important;font-weight:800!important}
+html body.sp-wide :is(.pc-table,.table-split table) thead th{background:#F6F8F8!important;color:#2B3650!important;font-size:12px!important;font-weight:800!important}
 html body.sp-wide :is(.pc-table,.table-split table) tbody tr:hover td{background:#F4F9FA}
 html body.sp-wide :is(.pc-table,.table-split table) td{font-size:13px}
 html body.sp-wide .spbenefit .qh{flex:none}
@@ -2177,8 +2177,8 @@ document.getElementById('csvBtn').addEventListener('click', function () {
 });
 </script>
 <script src="./assets/cta.js?v=27" defer></script>
-<script src="./assets/precision.js?v=17" defer></script>
-<script src="./assets/guidepick.js?v=3"></script>
+<script src="./assets/precision.js?v=18" defer></script>
+<script src="./assets/guidepick.js?v=4"></script>
 <script src="./assets/grades.js?v=2"></script>
 <script>[].forEach.call(document.querySelectorAll('[data-gsample]'),function(b){b.innerHTML=gradeSampleHTML(b.dataset.gsample);});</script>
 <script>
