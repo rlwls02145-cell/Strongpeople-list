@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일반문의 카페바이럴 안내</title>
+<meta name="claude:search" content="네이버 카페 바이럴 상품을 고객에게 안내하는 한 페이지 가이드입니다. 1+1 추가 발행형과 25일 A/S형 두 구성의 단가, 최소 수량, A/S, 원고 조건을 나란히 비교하고, 카페 등급별 단가, 진행 절차, 추가 비용과 문의 양식을 보여줍니다. 흰 바탕에 민트 강조색을 쓴 서비스 소개서, 가격표 형태의 페이지입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#55606b,#a3adb7);--line:light-dark(#e3e7ec,#262d35);--soft:light-dark(#f4f6f8,#171d23);--y:#3fdcb4;--yi:#101418;--m:#c4f5e6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.2;margin:0;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:8px}
+h3{font-size:18px}
+p{margin:0}
+.sub{color:var(--mute);margin-bottom:28px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+a{color:inherit}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body><style>
+.hero{padding:48px 0 56px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(32px,5.5vw,50px);line-height:1.1}
+.hero h1 .big{display:inline-block;margin-top:12px;background:var(--y);color:var(--yi);padding:.08em .22em .12em;border-radius:14px;font-size:1.12em}
+.hero .lead{color:var(--mute);font-size:17px;margin:18px 0 26px;max-width:34em}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--mute);margin-bottom:14px}
+.price{background:var(--y);color:var(--yi);border-radius:20px;padding:32px 30px}
+.price .lbl{font-weight:700;font-size:15px}
+.price .num{font-size:clamp(48px,8vw,72px);font-weight:800;line-height:1;margin:10px 0 6px;letter-spacing:-.03em}
+.price .num small{font-size:.4em;font-weight:700;margin-left:4px}
+.price .one{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 14px;background:var(--yi);color:#fff;border-radius:14px;padding:12px 18px;margin-top:18px;font-weight:700}
+.price .one b{font-size:34px;line-height:1.1;color:var(--y)}
+.price .note{font-size:14px;opacity:.8}
+.price ul{list-style:none;margin:22px 0 0;padding:18px 0 0;border-top:1.5px solid rgba(16,20,24,.18);display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:15px;font-weight:600}
+.price li::before{content:"✓";margin-right:6px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.p{background:var(--ink);color:var(--bg)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;gap:4px;white-space:nowrap}
+.nav a{flex:none;padding:14px 12px;font-size:14px;font-weight:600;color:var(--mute);text-decoration:none}
+.nav a:hover,.nav a:focus-visible{color:var(--ink)}
+@media(max-width:780px){.hero .grid{grid-template-columns:1fr;gap:28px}}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<style>
+.pick{display:grid;gap:12px;margin:22px 0 28px;font-size:17px}.pick b{color:var(--yi);border-radius:7px;padding:2px 10px;margin-left:4px;white-space:nowrap}
+.ov{display:grid;gap:12px}.ov em{grid-column:1/-1;font-style:normal;background:var(--yi);color:var(--y);border-radius:12px;padding:12px 18px;margin-top:10px;font-weight:800;font-size:18px;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline}.ov em i{font-style:normal;font-size:30px;line-height:1.1}
+.ov a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;text-decoration:none;border-radius:20px;padding:26px 28px;color:var(--yi)}
+.ov span{font-size:14.5px;font-weight:700}.ov b{font-size:23px;line-height:1.3;grid-column:1}.ov strong{font-size:clamp(30px,4.4vw,40px);font-weight:800;letter-spacing:-.03em;grid-column:2;grid-row:1/4;white-space:nowrap}.ov strong small{font-size:15px;margin-left:2px;letter-spacing:0}
+@media(max-width:420px){.ov a{padding:22px 20px}.ov b{font-size:20px}}
+</style>
+<header class="hero">
+  <div class="w grid">
+    <div>
+      <span class="tag">카페바이럴 디럭스 안내</span>
+      <h1>네이버 카페 바이럴,<br>두 가지 구성 중<br>골라주세요</h1>
+      <div class="pick"><p>적은 수량으로 더 많이 발행하고 싶다면 <b style="background:var(--y)">구성 1</b></p><p>발행 후 오래 관리받고 싶다면 <b style="background:var(--m)">구성 2</b></p></div>
+      <div class="btns"><a class="btn p" href="#plan">구성 비교하기</a><a class="btn" href="#contact">문의 양식</a></div>
+    </div>
+    <div class="ov">
+      <a href="#plan" style="background:var(--y)"><span>구성 1</span><b>1건 진행하면 1건 더</b><span>10건부터 · 원고 작성 포함</span><strong>16,000<small>원</small></strong><em><i>1+1</i>1건마다 1건 추가 발행</em></a>
+      <a href="#plan" style="background:var(--m)"><span>구성 2</span><b>건당 6,000원 저렴</b><span>30건부터 · 일반 카페 전용</span><strong>10,000<small>원</small></strong><em style="color:var(--m)"><i>25일</i>A/S 포함</em></a>
+    </div>
+  </div>
+</header>
+<nav class="nav"><div class="w scroll">
+  <a href="#plan">구성 비교</a><a href="#lists">카페 등급·단가</a><a href="#as">발행·A/S</a><a href="#process">진행 절차</a><a href="#special">특수 업종</a><a href="#extra">추가 비용</a><a href="#check">확인 사항</a><a href="#contact">문의</a>
+</div></nav>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.c{background:var(--p);color:var(--yi);border-radius:20px;padding:28px;display:flex;flex-direction:column}
+.no{align-self:flex-start;background:var(--yi);color:var(--p);font-weight:800;font-size:15px;border-radius:8px;padding:3px 12px;margin-bottom:12px}
+.c h3{font-size:25px}
+.pv{font-size:clamp(40px,6vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1.2;margin:6px 0 14px}.pv small{font-size:17px;font-weight:700;margin-left:4px;letter-spacing:0}
+mark{background:var(--yi);color:var(--p);font-weight:700;border-radius:6px;padding:2px 9px;display:inline-block;margin:3px 0}.c dd a{font-weight:700}
+.save{align-self:flex-start;font-weight:800;font-size:16px;border:2px solid var(--yi);border-radius:999px;padding:3px 14px;margin:-4px 0 14px}
+.plus{background:var(--yi);color:#fff;border-radius:14px;padding:16px 20px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}.plus b{font-size:46px;line-height:1;color:var(--p);letter-spacing:-.03em}.plus strong{display:block;font-size:19px;color:var(--p)}.plus div{font-size:15px;flex:1 1 190px}
+.c dl{margin:0 0 20px}.c dl div{display:grid;grid-template-columns:6em minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid rgba(16,20,24,.18);font-size:15.5px}
+.c dt{font-weight:600;opacity:.75}.c dd{margin:0}
+.ex1{margin-top:auto;background:rgba(16,20,24,.1);border-radius:12px;padding:14px 18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px}
+.fine{margin-top:18px;color:var(--mute);font-size:14px}.fine p+p{margin-top:4px}.fine a{font-weight:700;color:var(--ink)}
+@media(max-width:780px){.two{grid-template-columns:1fr}.c{padding:22px}}
+</style>
+<section id="plan"><div class="w">
+  <h2>구성별로 이렇게 다릅니다</h2><p class="sub">일반 카페 기준 단가입니다.</p>
+  <div class="two"><article class="c" style="--p:var(--y)"><div class="no">구성 1</div><h3>1건 진행하면 1건 더</h3><div class="pv">16,000<small>원 / 건</small></div><div class="plus"><b>1+1</b><div><strong>1건마다 1건 추가 발행</strong>10건 진행하면 총 20건이 발행됩니다</div></div><dl><div><dt>최소 수량</dt><dd><b>10건</b></dd></div><div><dt>추가 발행</dt><dd><b>1건마다 1건 추가</b></dd></div><div><dt>A/S</dt><dd>업로드 후 <b>24시간 이내</b> 삭제 시 1회<br><mark>추가 발행 건은 A/S 제외</mark></dd></div><div><dt>원고</dt><dd><b>작성 포함</b></dd></div><div><dt>포함</dt><dd>글 1 · 댓글 1 · 대댓글 1</dd></div></dl><p class="ex1"><span>10건 진행 시</span><b>160,000원 · 총 20건 발행</b></p></article><article class="c" style="--p:var(--m)"><div class="no">구성 2</div><h3>더 저렴한 건당 단가</h3><div class="pv">10,000<small>원 / 건</small></div><div class="save">구성 1보다 건당 6,000원 저렴</div><div class="plus"><b>25일</b><div><strong>A/S 포함</strong>횟수 제한 없이 재발행해드립니다</div></div><dl><div><dt>최소 수량</dt><dd><b>30건</b></dd></div><div><dt>발행 카페</dt><dd><mark>일반 카페로만 진행</mark><br>다른 카페를 원하시면 <a href="#lists">아래 추가금</a>을 확인해주세요</dd></div><div><dt>추가 발행</dt><dd>없음</dd></div><div><dt>A/S</dt><dd><b>25일</b> 동안 횟수 제한 없음 (주말 포함)<br>주말 삭제 건은 다음 영업일에 진행</dd></div><div><dt>원고</dt><dd>업체에서 작성해 전달<br>저희 쪽 작성 요청 시 <b>건당 +3,000원</b></dd></div><div><dt>포함</dt><dd>글 1 · 댓글 1 · 대댓글 1</dd></div></dl><p class="ex1"><span>30건 진행 시</span><b>300,000원 · 총 30건 발행</b></p></article></div>
+</div></section>
+
+<style>
+.warn{background:var(--ink);color:var(--bg);border-radius:16px;padding:20px 26px;margin-bottom:18px}.warn b{display:block;font-size:20px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:16px 14px;border-bottom:1px solid var(--line)}th{font-size:15px;border-bottom:2px solid var(--ink)}
+th i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px}
+td:first-child{font-weight:700;font-size:17px}td b{font-size:21px;white-space:nowrap}td small{display:block;font-size:14px;color:var(--mute);font-weight:600}.l{white-space:nowrap}.l a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:15px}
+@media(max-width:600px){th,td{padding:12px 5px}td b{font-size:16px}td:first-child{font-size:15px}td small{font-size:13px}.l a{font-size:13px}}
+</style>
+<section id="lists"><div class="w">
+  <h2>카페 등급별 단가</h2><p class="sub">추가금을 포함한 건당 금액입니다.</p>
+  <div class="warn"><b>일반 카페가 아닌 곳에 발행하시면 추가금이 있습니다</b>VIP 카페 +18,000원, VVIP 카페 +50,000원 (건당). 구성 2는 일반 카페로만 진행되니, 다른 카페를 원하시면 아래 금액을 확인해주세요.</div>
+  <table><thead><tr><th>카페 등급</th><th><i style="background:var(--y)"></i>구성 1</th><th><i style="background:var(--m)"></i>구성 2</th><th></th></tr></thead><tbody><tr><td>일반 카페<small>추가금 없음</small></td><td><b>16,000원</b></td><td><b>10,000원</b></td><td class="l"><a href="https://docs.google.com/spreadsheets/d/1xXx0xDj4ri0iQXWkO5F6FxmNpOzcugdpw23aRFnbLpE/edit?gid=1122795651#gid=1122795651">리스트 →</a></td></tr><tr><td>VIP 카페<small>추가금 18,000원</small></td><td><b>34,000원</b></td><td><b>28,000원</b></td><td class="l"><a href="https://docs.google.com/spreadsheets/d/1xXx0xDj4ri0iQXWkO5F6FxmNpOzcugdpw23aRFnbLpE/edit?gid=184799773#gid=184799773">리스트 →</a></td></tr><tr><td>VVIP 카페<small>추가금 50,000원</small></td><td><b>66,000원</b></td><td><b>60,000원</b></td><td class="l"><a href="https://docs.google.com/spreadsheets/d/1xXx0xDj4ri0iQXWkO5F6FxmNpOzcugdpw23aRFnbLpE/edit?gid=436077852#gid=436077852">리스트 →</a></td></tr></tbody></table>
+  <div class="fine"><p>※ 구성 2는 업체에서 원고를 작성해 전달해주시는 기준이며, 저희 쪽에 작성을 요청하시면 <b>건당 3,000원</b>이 추가됩니다.</p><p>※ VIP·VVIP 카페의 추가 발행과 A/S 조건은 진행 전에 따로 안내드립니다.</p><p>※ 카페 리스트는 운영 상황에 따라 수시로 바뀔 수 있습니다. 리스트에 없는 카페는 따로 문의해주세요. <a href="https://docs.google.com/spreadsheets/d/1xXx0xDj4ri0iQXWkO5F6FxmNpOzcugdpw23aRFnbLpE/edit?gid=530794588#gid=530794588">총정리 리스트 보기 →</a></p></div>
+</div></section>
+
+<style>
+.b{border:1.5px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column}
+.b .no{background:var(--p);color:var(--yi)}.b h3{font-size:21px;margin-bottom:16px;line-height:1.35}
+.r{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin:0 0 6px}
+.dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-bottom:14px}.dots i{height:30px;border-radius:6px;background:var(--ink)}.dots.p i{background:var(--p)}
+.wk{display:grid;gap:7px;margin-bottom:14px}.wk div{display:grid;grid-template-columns:3.2em repeat(7,minmax(0,1fr));gap:5px;align-items:center;font-size:14px;font-weight:700}.wk i{height:23px;border-radius:6px;background:var(--p)}
+.b ul{margin:0;padding-left:18px;font-size:15.5px}.b li+li{margin-top:4px}.b a{font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center;margin-top:auto;padding-top:8px}
+</style>
+<section id="as"><div class="w">
+  <h2>발행과 A/S 기준</h2><p class="sub">A/S는 삭제된 카페가 아닌 다른 카페에서, 기존 원고로 진행합니다.</p>
+  <div class="two">
+    <div class="b" style="--p:var(--y)"><div class="no">구성 1</div><h3>10건 진행하면 총 20건 발행</h3>
+      <div class="r"><span>기본 발행</span><span>10건</span></div><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="r"><span>추가 발행</span><span>+10건</span></div><div class="dots p" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <ul><li>기본 발행 건은 업로드 후 24시간 이내 삭제 시 1회 재진행합니다.</li><li>추가 발행 건은 삭제율이 낮은 별도 카페 리스트에서 발행하며, <b>A/S에서 제외됩니다.</b></li></ul>
+      <a href="https://docs.google.com/spreadsheets/d/1xXx0xDj4ri0iQXWkO5F6FxmNpOzcugdpw23aRFnbLpE/edit?gid=1122795651#gid=1122795651">추가 발행 카페 리스트 보기 →</a></div>
+    <div class="b" style="--p:var(--m)"><div class="no">구성 2</div><h3>25일(주말 포함) 동안 재발행</h3>
+      <div class="wk" aria-hidden="true"><div><span>1주차</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><span>2주차</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><span>3주차</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><span>4주차</span><i></i><i></i><i></i><i></i></div></div>
+      <ul><li>A/S 기간은 업로드 후 25일이며, 주말과 공휴일을 포함합니다.</li><li>업로드 후 24시간 이내에는 저희가 직접 확인합니다.</li><li>이후 삭제된 건은 25일 안에 알려주시면 횟수 제한 없이 재발행합니다.</li><li><b>주말·공휴일에 삭제가 확인된 건은 다음 영업일에 A/S를 진행합니다.</b></li><li>최초 발행은 일반 카페, 재발행은 삭제율이 낮은 지정 카페에서 진행합니다.</li></ul>
+      <a href="https://docs.google.com/spreadsheets/d/1xXx0xDj4ri0iQXWkO5F6FxmNpOzcugdpw23aRFnbLpE/edit?gid=1122795651#gid=1122795651">재발행 카페 리스트 보기 →</a></div>
+  </div>
+  <div class="fine"><p>※ 링크가 포함된 게시물은 A/S 적용 조건이 달라질 수 있습니다.</p></div>
+</div></section>
+
+<style>
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--soft);border-radius:14px;padding:18px 14px;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;margin-bottom:12px}
+.steps li.k::before{background:var(--y);color:var(--yi)}
+.steps b{display:block;font-size:15px;margin-bottom:4px}
+.steps span{font-size:13.5px;color:var(--mute);line-height:1.5;display:block}
+.callout{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;font-size:15px}
+.callout strong{background:var(--y);color:var(--yi);padding:2px 10px;border-radius:6px}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.steps{grid-template-columns:1fr}}
+</style>
+<section id="process"><div class="w">
+  <h2>진행 절차는 7단계입니다</h2><p class="sub">구성 2에서 업체 원고를 전달해주시면 4~5단계는 생략됩니다.</p>
+  <ol class="steps"><li><b>구성·견적 안내</b><span>원하시는 구성과 진행 건수를 확인합니다.</span></li><li><b>담당자 배정</b><span>카카오톡으로 담당자를 배정해드립니다.</span></li><li><b>원고·가이드 전달</b><span>필수 내용과 희망 방향, 또는 완성 원고를 전달해주세요.</span></li><li><b>원고 작성</b><span>전달 내용을 기준으로 2~3일간 작성합니다.</span></li><li class=k><b>원고 컨펌</b><span>원고를 보내드리고 수정사항을 확인합니다.</span></li><li><b>카페 발행</b><span>확정된 원고로 게시를 진행합니다.</span></li><li><b>결과 전달</b><span>발행 완료 후 게시 결과를 전달드립니다.</span></li></ol>
+  <div class="callout"><span>원고 작성 기간 <strong>2~3일</strong></span><span style="color:var(--mute);font-size:14px">※ 원고 수정 범위에 따라 일정이 달라질 수 있습니다.</span></div>
+</div></section>
+
+<style>
+.inds{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 24px}.inds span{font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;border:1.5px solid var(--ink)}
+.sp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.sp div{border:1.5px solid var(--line);border-radius:16px;padding:22px 24px}.sp b{display:block;font-size:30px;letter-spacing:-.02em;line-height:1.4}.sp p{font-size:15px;color:var(--mute)}.sp span{font-weight:700}
+@media(max-width:780px){.sp{grid-template-columns:1fr}}
+</style>
+<section id="special"><div class="w">
+  <h2>특수 업종은 별도 요금으로 진행합니다</h2><p class="sub">아래 업종은 게시 가능 여부를 먼저 확인합니다. 구성 2로 진행하실 때는 별도 견적으로 안내드립니다.</p>
+  <div class="inds"><span>병의원</span><span>금융</span><span>대출</span><span>법률</span><span>보험</span><span>창업</span><span>부업</span></div>
+  <div class="sp"><div><span>스탠다드</span><b>30,000원</b><p>게시, 댓글 1개, 대댓글 1개 (원고 작성 미포함)</p></div><div><span>디럭스</span><b>40,000원</b><p>원고 작성, 게시, 댓글 1개, 대댓글 1개</p></div><div><span>프리미엄</span><b>50,000원</b><p>원고 작성, 게시, 댓글 2개, 대댓글 2개</p></div></div>
+</div></section>
+
+<style>
+.ex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.exc{background:var(--soft);border-radius:16px;padding:24px}
+.exc .v{font-size:26px;font-weight:800;margin:6px 0 8px}
+.exc p{font-size:15px;color:var(--mute)}
+.ex .v{font-size:23px!important}@media(max-width:980px){.ex{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.ex{grid-template-columns:1fr}}
+</style>
+<section id="extra"><div class="w">
+  <h2>추가 비용</h2><p class="sub">해당하는 경우에만 건당 추가됩니다.</p>
+  <div class="ex">
+    <div class="exc"><h3>주말 발행</h3><div class="v">+10,000원</div><p>월~금 운영일 외에 발행을 요청하시는 경우</p></div>
+    <div class="exc"><h3>야간 발행</h3><div class="v">+10,000원</div><p>오후 7시 이후 발행을 요청하시는 경우</p></div>
+    <div class="exc"><h3>원고 작성</h3><div class="v">+3,000원</div><p>구성 2에만 해당됩니다. 구성 1은 원고 작성이 포함되어 있습니다.</p></div>
+    <div class="exc"><h3>특정 카페 지정</h3><div class="v">가능 여부 확인</div><p>운영정책, 등업 조건 등에 따라 다른 카페로 바뀔 수 있습니다.</p></div>
+  </div>
+</div></section>
+
+<style>
+.chk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
+.chk li{padding:14px 0 14px 34px;border-bottom:1px solid var(--line);position:relative;font-size:15.5px}
+.chk li::before{content:"!";position:absolute;left:0;top:14px;width:22px;height:22px;border-radius:50%;background:var(--y);color:var(--yi);display:grid;place-items:center;font-weight:800;font-size:13px}
+@media(max-width:780px){.chk{grid-template-columns:1fr}}
+</style>
+<section id="check"><div class="w">
+  <h2>진행 전 확인해주세요</h2><p class="sub">모든 카페에서 같은 방식으로 진행되지는 않습니다.</p>
+  <ul class="chk"><li>최소 수량은 구성 1이 10건, 구성 2가 30건입니다.</li><li>카페 운영정책에 따라 게시가 제한될 수 있습니다.</li><li>계정 상태와 카페 운영 상황에 따라 일정이 바뀔 수 있습니다.</li><li>허위 또는 과장된 내용은 진행이 어렵습니다.</li><li>링크 삽입을 원하시면 사전에 반드시 말씀해주세요.</li><li>게시글 유지 기간은 카페 운영 상황에 따라 달라질 수 있습니다.</li></ul>
+</div></section>
+
+<style>
+.ct{background:var(--ink);color:var(--bg);border-top:0}
+.ct .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.ct .sub{color:inherit;opacity:.7}
+.form{list-style:none;margin:20px 0 0;padding:0;counter-reset:f}
+.form li{counter-increment:f;display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(127,127,127,.3);font-weight:700}
+.form li::before{content:counter(f);width:26px;height:26px;border-radius:50%;background:var(--y);color:var(--yi);display:grid;place-items:center;font-size:13px;flex:none}
+.ex-box{background:var(--bg);color:var(--ink);border-radius:16px;padding:22px 24px;position:relative}
+.ex-box .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ex-box .h b{font-size:15px}
+.ex-box pre{margin:0;font:15px/1.9 Manrope,"Noto Sans KR",sans-serif;white-space:pre-wrap}
+.copy{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--y);color:var(--yi);font:700 14px Manrope,"Noto Sans KR",sans-serif;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ex-box .end{font-size:14px;color:var(--mute);margin-top:10px}
+@media(max-width:780px){.ct .grid{grid-template-columns:1fr}}
+</style>
+<section id="contact" class="ct"><div class="w grid">
+  <div><h2>이 내용을 알려주시면<br>빠르게 안내드립니다</h2><p class="sub">구성을 아직 정하지 못하셨다면 업종과 수량만 알려주셔도 됩니다.</p>
+    <ol class="form"><li>희망 구성 (구성 1 / 구성 2)</li><li>업종</li><li>홍보할 상품 또는 서비스</li><li>원하는 진행 수량</li><li>원하는 카페 또는 지역</li><li>원고 제공 여부와 희망 일정</li></ol></div>
+  <div class="ex-box"><div class="h"><b>문의 예시</b><button class="copy" id="copy" type="button">양식 복사</button></div>
+<pre id="tpl">구성: 구성 1
+업종: 건기식
+상품: ○○영양제
+수량: 10건
+희망 카페: 지역 맘카페 / VIP 카페 포함
+원고: 저희 쪽 작성 / 업체 작성 전달
+희망 일정: ○월 ○일부터</pre>
+    <p class="end">확인 후 진행 가능 여부와 비용을 안내드립니다.</p></div>
+</div></section>
+<script>
+{
+const btn=document.getElementById('copy');
+btn.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(document.getElementById('tpl').textContent);btn.textContent='복사됨';}
+  catch(e){btn.textContent='직접 복사해주세요';}
+  setTimeout(()=>btn.textContent='양식 복사',1800);
+});
+}
+</script>
+</body>
+</html>

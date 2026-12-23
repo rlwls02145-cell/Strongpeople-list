@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>스레드 안내</title>
+<meta name="claude:search" content="스레드(Threads) 배포 상품을 고객에게 안내하는 한 페이지 가이드입니다. 일반 배포 1+1, 팔로워 계정 배포, 파워 스레드 세 구성의 단가, 최소 수량, 원고 조건을 비교하고 진행 과정, 원고 방향, 성과와 A/S 기준, 문의 양식을 보여줍니다. 흰 바탕에 검정과 회색을 쓴 서비스 소개서, 가격표 형태의 페이지입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#55606b,#a3adb7);--line:light-dark(#e3e7ec,#262d35);--soft:light-dark(#f4f6f8,#171d23);--y:light-dark(#17181b,#3a3e45);--yi:#fff;--m:#dfe2e6;--d:#111214;--g:light-dark(#d9dbdf,#3a3e45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.2;margin:0;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:8px}
+h3{font-size:18px}
+p{margin:0}
+.sub{color:var(--mute);margin-bottom:28px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+a{color:inherit}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body><style>
+.hero{padding:48px 0 56px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(32px,5.5vw,50px);line-height:1.1}
+.hero h1 .big{display:inline-block;margin-top:12px;background:var(--y);color:var(--yi);padding:.08em .22em .12em;border-radius:14px;font-size:1.12em}
+.hero .lead{color:var(--mute);font-size:17px;margin:18px 0 26px;max-width:34em}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--mute);margin-bottom:14px}
+.price{background:var(--y);color:var(--yi);border-radius:20px;padding:32px 30px}
+.price .lbl{font-weight:700;font-size:15px}
+.price .num{font-size:clamp(48px,8vw,72px);font-weight:800;line-height:1;margin:10px 0 6px;letter-spacing:-.03em}
+.price .num small{font-size:.4em;font-weight:700;margin-left:4px}
+.price .one{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 14px;background:var(--yi);color:#fff;border-radius:14px;padding:12px 18px;margin-top:18px;font-weight:700}
+.price .one b{font-size:34px;line-height:1.1;color:var(--y)}
+.price .note{font-size:14px;opacity:.8}
+.price ul{list-style:none;margin:22px 0 0;padding:18px 0 0;border-top:1.5px solid rgba(16,20,24,.18);display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:15px;font-weight:600}
+.price li::before{content:"✓";margin-right:6px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.p{background:var(--ink);color:var(--bg)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;gap:4px;white-space:nowrap}
+.nav a{flex:none;padding:14px 12px;font-size:14px;font-weight:600;color:var(--mute);text-decoration:none}
+.nav a:hover,.nav a:focus-visible{color:var(--ink)}
+@media(max-width:780px){.hero .grid{grid-template-columns:1fr;gap:28px}}
+@media(max-width:900px){.nav{position:static}}
+</style><style>
+.pick{display:grid;gap:12px;margin:22px 0 28px;font-size:17px}.pick b{color:var(--yi);border-radius:7px;padding:2px 10px;margin-left:4px;white-space:nowrap}
+.ov{display:grid;gap:12px}.ov em{color:var(--bt)!important;grid-column:1/-1;font-style:normal;background:var(--b);color:var(--bt);border-radius:12px;padding:12px 18px;margin-top:10px;font-weight:800;font-size:18px;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline}.ov em i{font-style:normal;font-size:30px;line-height:1.1}
+.ov a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;text-decoration:none;border-radius:20px;padding:26px 28px;color:var(--yi)}
+.ov span{font-size:14.5px;font-weight:700}.ov b{font-size:23px;line-height:1.3;grid-column:1}.ov strong{font-size:clamp(30px,4.4vw,40px);font-weight:800;letter-spacing:-.03em;grid-column:2;grid-row:1/4;white-space:nowrap}.ov strong small{font-size:15px;margin-left:2px;letter-spacing:0}
+@media(max-width:420px){.ov a{padding:22px 20px}.ov b{font-size:20px}}
+</style>
+<header class="hero"><div class="w grid">
+  <div><span class="tag">스레드 배포 안내</span><h1>스레드 배포,<br>세 가지 구성 중<br>골라주세요</h1>
+    <div class="pick"><p>여러 소재를 많이 배포하고 싶다면 <b style="background:var(--y);color:#fff">구성 1</b></p><p>팔로워 2,000명 이상 계정이 필요하다면 <b style="background:#b9bfc7;color:#111214">구성 2</b></p><p>팔로워 1만 명 이상 계정이 필요하다면 <b style="background:#e4e7ea;color:#111214">구성 3</b></p></div>
+    <div class="btns"><a class="btn p" href="#plan">구성 비교하기</a><a class="btn" href="#contact">문의 양식</a></div></div>
+  <div class="ov">
+    <a href="#plan" style="--p:var(--y);--t:#fff;--b:#fff;--bt:#111214;background:var(--p);color:var(--t)"><span>구성 1</span><b>일반 배포</b><span>10건 이상 · 원고·댓글 1개 포함</span><strong>20,000<small>원</small></strong><em><i>1+1</i>1건마다 1건 추가 발행</em></a>
+    <a href="#plan" style="--p:#b9bfc7;--t:#111214;--b:#111214;--bt:#fff;background:var(--p);color:var(--t)"><span>구성 2</span><b>팔로워 계정 배포</b><span>1건부터 · 팔로워 2,000명 이상</span><strong>80,000<small>원</small></strong></a>
+    <a href="#plan" style="--p:#e4e7ea;--t:#111214;--b:#111214;--bt:#fff;background:var(--p);color:var(--t)"><span>구성 3</span><b>파워 스레드</b><span>1건부터 · 일반 배포 1건 추가</span><strong>150,000<small>원</small></strong></a>
+  </div>
+</div></header>
+<nav class="nav"><div class="w scroll"><a href="#plan">구성 비교</a><a href="#process">진행 과정</a><a href="#copyway">원고 방향</a><a href="#result">성과·A/S</a><a href="#sched">일정</a><a href="#check">확인 사항</a><a href="#faq">자주 묻는 질문</a><a href="#contact">문의</a></div></nav>
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.c{background:var(--p);color:var(--t);border-radius:20px;padding:28px;display:flex;flex-direction:column}
+.no{align-self:flex-start;background:var(--b);color:var(--bt);font-weight:800;font-size:15px;border-radius:8px;padding:3px 12px;margin-bottom:12px}
+.c h3{font-size:25px}
+.pv{font-size:clamp(40px,6vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1.2;margin:6px 0 14px}.pv small{font-size:17px;font-weight:700;margin-left:4px;letter-spacing:0}
+mark{background:var(--b);color:var(--bt);font-weight:700;border-radius:6px;padding:2px 9px;display:inline-block;margin:3px 0}.c dd a{font-weight:700}
+.save{align-self:flex-start;font-weight:800;font-size:16px;border:2px solid currentColor;border-radius:999px;padding:3px 14px;margin:-4px 0 14px}
+.plus{background:var(--b);color:var(--bt);border-radius:14px;padding:16px 20px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}.plus b{font-size:46px;line-height:1;color:var(--bt);letter-spacing:-.03em}.plus strong{display:block;font-size:19px;color:var(--bt)}.plus div{font-size:15px;flex:1 1 190px}
+.c dl{margin:0 0 20px}.c dl div{display:grid;grid-template-columns:6em minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid color-mix(in srgb,var(--t) 22%,transparent);font-size:15.5px}
+.c dt{font-weight:600;opacity:.75}.c dd{margin:0}
+.ex1{margin-top:auto;background:color-mix(in srgb,var(--t) 13%,transparent);border-radius:12px;padding:14px 18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px}
+.fine{margin-top:18px;color:var(--mute);font-size:14px}.fine p+p{margin-top:4px}.fine a{font-weight:700;color:var(--ink)}
+@media(max-width:780px){.two{grid-template-columns:1fr}.c{padding:22px}}
+</style>
+<style>
+.tri{grid-template-columns:repeat(3,minmax(0,1fr))}.tri .c{padding:24px}.tri .c dl div{grid-template-columns:4.8em minmax(0,1fr)}.tri .pv{font-size:clamp(38px,4vw,46px)}
+.tri .plus{display:block}.tri .plus b{display:block;margin-bottom:8px}
+.ban{margin-top:16px;background:var(--soft);border-radius:16px;padding:20px 26px}.ban b{display:block;font-size:18px}.ban p{color:var(--mute);font-size:15px}
+@media(max-width:900px){.tri{grid-template-columns:1fr}}
+</style>
+<section id="plan"><div class="w"><h2>구성별로 이렇게 다릅니다</h2><p class="sub">세 구성 모두 원고 작성과 댓글 1개가 포함된 단가입니다.</p><div class="two tri"><article class="c" style="--p:var(--y);--t:#fff;--b:#fff;--bt:#111214"><div class="no">구성 1</div><h3>일반 배포 1+1</h3><div class="pv">20,000<small>원 / 건</small></div><div class="plus"><b>1+1</b><div><strong>1건마다 1건 추가</strong>10건 진행하면 총 20건 발행</div></div><dl><div><dt>최소 수량</dt><dd><mark>10건 이상만 진행</mark></dd></div><div><dt>계정</dt><dd>일반 계정</dd></div><div><dt>댓글</dt><dd><b>1개 포함</b></dd></div><div><dt>원고</dt><dd><b>작성 포함</b></dd></div></dl><p class="ex1"><span>10건 진행 시</span><b>200,000원 · 총 20건</b></p></article><article class="c" style="--p:#b9bfc7;--t:#111214;--b:#111214;--bt:#fff"><div class="no">구성 2</div><h3>팔로워 계정 배포</h3><div class="pv">80,000<small>원 / 건</small></div><div class="plus"><b>2천+</b><div><strong>팔로워 2,000명 이상</strong>해당 계정에서 1건 발행</div></div><dl><div><dt>최소 수량</dt><dd><mark>1건부터</mark></dd></div><div><dt>계정</dt><dd>팔로워 2,000명 이상</dd></div><div><dt>추가 제공</dt><dd>없음</dd></div><div><dt>댓글</dt><dd><b>1개 포함</b></dd></div><div><dt>원고</dt><dd><b>작성 포함</b></dd></div></dl><p class="ex1"><span>1건 진행 시</span><b>80,000원 · 총 1건</b></p></article><article class="c" style="--p:#e4e7ea;--t:#111214;--b:#111214;--bt:#fff"><div class="no">구성 3</div><h3>파워 스레드</h3><div class="pv">150,000<small>원 / 건</small></div><div class="plus"><b>1만+</b><div><strong>팔로워 1만 명 이상</strong>해당 계정에서 1건 발행</div></div><dl><div><dt>최소 수량</dt><dd><mark>1건부터</mark></dd></div><div><dt>계정</dt><dd>팔로워 1만 명 이상</dd></div><div><dt>추가 제공</dt><dd><mark>일반 배포 1건 추가</mark></dd></div><div><dt>댓글</dt><dd><b>1개 포함</b></dd></div><div><dt>원고</dt><dd><b>작성 포함</b></dd></div></dl><p class="ex1"><span>1건 진행 시</span><b>150,000원 · 총 2건</b></p></article></div>
+  <div class="ban"><b>도달수와 조회수는 보장되지 않습니다</b><p>팔로워가 많은 계정도 게시물의 소재와 이용자 반응에 따라 결과가 달라집니다.</p></div></div></section>
+<style>
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--soft);border-radius:14px;padding:18px 14px;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;margin-bottom:12px}
+
+.steps b{display:block;font-size:15px;margin-bottom:4px}
+.steps span{font-size:13.5px;color:var(--mute);line-height:1.5;display:block}
+.callout{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;font-size:15px}
+.callout strong{background:var(--y);color:var(--yi);padding:2px 10px;border-radius:6px}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.steps{grid-template-columns:1fr}}
+</style>
+<section id="process">
+  <div class="w">
+    <h2>진행 과정은 4단계입니다</h2>
+    <p class="sub">정보만 보내주시면 원고 작성부터 게시까지 진행합니다.</p>
+    <ol class="steps"><li><b>정보 전달</b><span>브랜드, 제품, 서비스 정보와 희망 방향을 보내주세요.</span></li><li><b>원고 작성</b><span>전달받은 정보를 바탕으로 저희가 원고를 작성합니다.</span></li><li><b>게시 진행</b><span>선택하신 구성에 맞춰 게시를 진행합니다.</span></li><li><b>완료 안내</b><span>게시 완료 후 게시물 링크를 전달드립니다.</span></li></ol>
+  </div>
+</section>
+<style>
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.post{border:1.5px solid var(--line);border-radius:18px;padding:22px;display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px}
+.post.on{border-color:var(--ink)}
+.av{width:42px;height:42px;border-radius:50%;background:var(--g)}.on .av{background:var(--y)}
+.post span{font-size:14px;font-weight:700;color:var(--mute)}.post p{font-size:18px;line-height:1.55;margin-top:4px}
+.imp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.imp div{background:var(--soft);border-radius:16px;padding:22px}.imp p{font-size:15px;color:var(--mute);margin-top:6px}
+@media(max-width:780px){.vs,.imp{grid-template-columns:1fr}}
+</style>
+<section id="copyway">
+  <div class="w">
+    <h2>광고 문구보다 대화에 가까운 글로 씁니다</h2>
+    <p class="sub">정보형, 공감형, 의견형, 궁금증 유발형 중 상품에 맞는 방향으로 작성합니다. 아래는 예시입니다.</p>
+    <div class="vs">
+      <div class="post"><i class="av"></i><div><span>일반 광고형</span><p>뛰어난 기능과 합리적인 가격의 ○○제품을 만나보세요!</p></div></div>
+      <div class="post on"><i class="av"></i><div><span>스레드형</span><p>○○ 고를 때 다들 뭐부터 봐?<br>가격 vs 기능, 의견 궁금해</p></div></div>
+    </div>
+    <div class="imp">
+      <div><h3>첫 문장</h3><p>스크롤하던 이용자가 멈추게 하는 첫 문장과 소재가 중요합니다.</p></div>
+      <div><h3>이용자 반응</h3><p>좋아요, 댓글, 공유 같은 반응이 콘텐츠 확산으로 이어질 수 있습니다.</p></div>
+      <div><h3>콘텐츠 테스트</h3><p>게시물마다 반응이 달라서 여러 소재를 꾸준히 시험하는 방식이 적합합니다.</p></div>
+    </div>
+  </div>
+</section>
+<style>
+.as{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ascard{border-radius:16px;padding:26px;border:1.5px solid var(--line)}.ascard.y{background:var(--y);color:var(--yi);border-color:var(--y)}
+.ascard .t{font-size:14px;font-weight:700;opacity:.75}.ascard h3{font-size:21px;margin:6px 0 10px;line-height:1.35}.ascard ul{margin:0;padding-left:18px;font-size:15px}
+.notes{margin-top:16px;background:var(--soft);border-radius:16px;padding:22px 24px}.notes h3{margin-bottom:6px}.notes p{font-size:15px;color:var(--mute)}
+@media(max-width:780px){.as{grid-template-columns:1fr}}
+</style>
+<section id="result">
+  <div class="w">
+    <h2>게시물 배포를 기준으로 제공합니다</h2>
+    <p class="sub">조회수, 좋아요, 댓글 수, 노출 순위, 추천 영역 노출은 보장되지 않습니다.</p>
+    <div class="as">
+      <div class="ascard y"><div class="t">A/S 가능</div><h3>게시물이 정상 발행되지 않은 경우<br>동일 조건으로 재진행</h3><ul><li>계정 문제로 발행되지 않은 경우</li><li>시스템 오류로 발행되지 않은 경우</li></ul></div>
+      <div class="ascard"><div class="t">A/S 불가</div><h3>노출과 반응의 차이는<br>A/S 대상이 아닙니다</h3><ul><li>조회수, 좋아요, 댓글이 적은 경우</li><li>기대만큼 확산되지 않은 경우</li><li>알고리즘이나 플랫폼 정책으로 노출이 달라진 경우</li><li>발행 이후 노출량이 자연스럽게 줄어든 경우</li></ul></div>
+    </div>
+    <div class="notes"><h3>댓글 노출 안내</h3><p>댓글이 정상 등록되어도 계정, 기기, 앱 환경에 따라 바로 보이지 않거나 다르게 표시될 수 있습니다. 이런 표시 차이는 작업 누락으로 보지 않습니다.</p></div>
+  </div>
+</section>
+<style>
+.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.exc{background:var(--soft);border-radius:16px;padding:24px}
+.exc .v{font-size:26px;font-weight:800;margin:6px 0 8px}
+.exc p{font-size:15px;color:var(--mute)}
+.ex .v{font-size:23px!important}@media(max-width:980px){.ex{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.ex{grid-template-columns:1fr}}
+</style>
+<section id="sched">
+  <div class="w">
+    <h2>희망일 3일 전까지 알려주세요</h2>
+    <p class="sub">날짜를 꼭 맞춰야 하는 건은 사전에 말씀해주세요.</p>
+    <div class="ex">
+      <div class="exc"><h3>정보 전달</h3><div class="v">최소 3일 전</div><p>희망 진행일 기준으로 권장하는 일정입니다.</p></div>
+      <div class="exc"><h3>일정 차이</h3><div class="v">1~2일</div><p>요청 일정에 따라 이 정도 차이가 생길 수 있습니다.</p></div>
+      <div class="exc"><h3>날짜 지정</h3><div class="v">사전 문의</div><p>특정 날짜에 게시가 필요하시면 가능 여부를 먼저 확인합니다.</p></div>
+    </div>
+  </div>
+</section>
+<style>
+.chk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
+.chk li{padding:14px 0 14px 34px;border-bottom:1px solid var(--line);position:relative;font-size:15.5px}
+.chk li::before{content:"!";position:absolute;left:0;top:14px;width:22px;height:22px;border-radius:50%;background:var(--y);color:var(--yi);display:grid;place-items:center;font-weight:800;font-size:13px}
+@media(max-width:780px){.chk{grid-template-columns:1fr}}
+</style>
+<section id="check">
+  <div class="w">
+    <h2>진행 전 확인해주세요</h2>
+    <p class="sub">업종과 플랫폼 정책에 따라 진행이 어려울 수 있습니다.</p>
+    <ul class="chk"><li>구성 1은 10건 이상, 구성 2와 3은 1건부터 진행합니다.</li><li>허위 또는 과장된 내용은 진행이 어렵습니다.</li><li>플랫폼 정책에 위반되는 콘텐츠는 게시가 제한될 수 있습니다.</li><li>의료, 금융, 건강기능식품 등 일부 업종은 사전 검토가 필요합니다.</li><li>발행 이후 원고 수정과 삭제는 어려울 수 있습니다.</li><li>플랫폼 정책과 계정 상태에 따라 게시물이 삭제될 수 있습니다.</li></ul>
+  </div>
+</section>
+<style>
+.faq dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}
+.faq dt{font-weight:700;font-size:17px}.faq dd{margin:4px 0 0;color:var(--mute);font-size:15.5px}.faq .btn{margin-top:28px}
+@media(max-width:780px){.faq dl{grid-template-columns:1fr}}
+</style>
+<section id="faq" class="faq">
+  <div class="w">
+    <h2 style="margin-bottom:24px">자주 묻는 질문</h2>
+    <dl><div><dt>팔로워가 많은 계정이면 조회수가 더 나오나요?</dt><dd>팔로워 수만으로 조회수나 반응을 예상하기는 어렵습니다. 1만 명 이상 계정도 도달수와 조회수는 보장되지 않습니다.</dd></div><div><dt>원고는 누가 작성하나요?</dt><dd>저희가 작성합니다. 필수 문구나 제외할 표현이 있으면 미리 알려주세요.</dd></div><div><dt>댓글도 포함되나요?</dt><dd>세 구성 모두 게시물 1건에 댓글 1개가 포함됩니다. 더 필요하시면 따로 문의해주세요.</dd></div><div><dt>원하는 시간에 게시할 수 있나요?</dt><dd>희망 시간을 알려주시면 일정에 맞춰 조율합니다. 플랫폼과 계정 상황에 따라 정확한 시간 지정은 어려울 수 있습니다.</dd></div><div><dt>조회수를 보장하나요?</dt><dd>보장하지 않습니다. 관심을 끌 수 있는 방향으로 원고를 구성하지만, 노출은 플랫폼 알고리즘과 이용자 반응에 따라 달라집니다.</dd></div><div><dt>발행 후에 원고를 수정할 수 있나요?</dt><dd>발행 이후에는 수정과 삭제가 어려울 수 있습니다. 필수 내용은 발행 전에 확인해주세요.</dd></div></dl>
+    <a class="btn" href="https://pebble-bull-929.notion.site/3928657b265f80abbd72c3b30a3605d6">스레드 레퍼런스 보기 →</a>
+  </div>
+</section>
+<style>
+.ct{--y:#d9dbdf;--yi:#111214;background:var(--ink);color:var(--bg);border-top:0}
+.ct .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.ct .sub{color:inherit;opacity:.7}
+.form{list-style:none;margin:20px 0 0;padding:0;counter-reset:f}
+.form li{counter-increment:f;display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(127,127,127,.3);font-weight:700}
+.form li::before{content:counter(f);width:26px;height:26px;border-radius:50%;background:var(--y);color:var(--yi);display:grid;place-items:center;font-size:13px;flex:none}
+.ex-box{background:var(--bg);color:var(--ink);border-radius:16px;padding:22px 24px;position:relative}
+.ex-box .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ex-box .h b{font-size:15px}
+.ex-box pre{margin:0;font:15px/1.9 Manrope,"Noto Sans KR",sans-serif;white-space:pre-wrap}
+.copy{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--y);color:var(--yi);font:700 14px Manrope,"Noto Sans KR",sans-serif;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ex-box .end{font-size:14px;color:var(--mute);margin-top:10px}
+@media(max-width:780px){.ct .grid{grid-template-columns:1fr}}
+</style>
+<section id="contact" class="ct">
+  <div class="w grid">
+    <div>
+      <h2>이 내용을 알려주시면<br>원고 작성을 시작합니다</h2>
+      <p class="sub">아직 정하지 못한 항목은 비워두셔도 됩니다.</p>
+      <ol class="form"><li>브랜드명과 제품·서비스</li><li>홍보 목적과 주요 소구점</li><li>판매 링크 또는 참고 콘텐츠</li><li>필수 문구와 제외 문구</li><li>희망 구성과 진행 수량</li><li>희망 일정</li></ol>
+    </div>
+    <div class="ex-box">
+      <div class="h"><b>문의 예시</b><button class="copy" id="copy" type="button">양식 복사</button></div>
+<pre id="tpl">브랜드 / 제품: ○○ / ○○세럼
+홍보 목적: 신규 고객 유입
+주요 소구점: 합리적인 가격
+판매 링크: https://
+필수 문구 / 제외 문구:
+구성 / 수량: 구성 1 / 10건
+희망 일정: ○월 ○일부터</pre>
+      <p class="end">확인 후 진행 가능 여부와 일정을 안내드립니다.</p>
+    </div>
+  </div>
+</section>
+<script>
+
+{
+const btn=document.getElementById('copy');
+btn.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(document.getElementById('tpl').textContent);btn.textContent='복사됨';}
+  catch(e){btn.textContent='직접 복사해주세요';}
+  setTimeout(()=>btn.textContent='양식 복사',1800);
+});
+}
+</script>
+</body>
+</html>
