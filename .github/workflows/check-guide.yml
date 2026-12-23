@@ -16,3 +16,4 @@ jobs:
       - run: python tools/check_v2_copy.py
       - run: python tools/build_inbound.py --check
       - run: python tools/test_channel_names.py
+      - run: python tools/test_offline_mart.py
