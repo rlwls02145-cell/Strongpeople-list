@@ -12,7 +12,7 @@
       u: 'https://www.fmkorea.com/9996435995' },
     { ch: 'hotdeal', s: '건강식품 판매처 특가', p: '맛 · 용량 · 수량 · 가격을 제목에 그대로 표기', r: '조회 16,000 · 댓글 19',
       u: 'https://www.fmkorea.com/9920696445' },
-    { ch: 'thread', s: '대학 입학 옷 선물 시즌의 패션 수요', p: '“이거 공감함?” 질문으로 시작해 경험담으로 잇는 첫 줄', r: '조회 530,000',
+    { ch: 'thread', s: '대학 입학 옷 선물 시즌의 패션 수요', p: '“이거 공감함?” 질문으로 시작해 경험담으로 잇는 첫 줄', r: '조회 53만',
       u: 'https://www.threads.com/@hellohohogo/post/DgEI0k8k8Ju' },
     { ch: 'thread', s: '속건조 고민이 큰 뷰티 타깃', p: '“화장 어떻게 해..?” 고민을 그대로 묻는 첫 줄', r: '조회 3.2만',
       u: 'https://www.threads.com/@hn__gim/post/DYUIh_smO88' }
