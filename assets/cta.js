@@ -1,4 +1,9 @@
 /* 담당자별 전화·카톡 분기(?m=)와 직원용 링크 모음(?staff=1) */
+/* 18-1: 워터마크·PC 점프 바 */
+(function () {
+  if (!/\/(products|sns-products|proposal|press)(\.html)?$/.test(location.pathname)) return;
+  var s = document.createElement('script'); s.src = './assets/polish.js?v=1'; document.head.appendChild(s);
+})();
 (function () {
   if (document.querySelector('script[src*="assets/member.js"]')) return;
   var s = document.createElement('script'); s.src = './assets/member.js?v=1'; document.head.appendChild(s);
@@ -19,7 +24,7 @@
 /* 절제된 인터랙션(읽기 진행 바·형광펜·카운트업·스와이프·빛 스침·비포애프터) 공통 파일을 한 번만 불러온다. */
 (function () {
   if (document.getElementById('fx-css') || document.querySelector('link[href*="assets/fx.css"]')) return;
-  var l = document.createElement('link'); l.id = 'fx-css'; l.rel = 'stylesheet'; l.href = './assets/fx.css?v=4'; document.head.appendChild(l);
+  var l = document.createElement('link'); l.id = 'fx-css'; l.rel = 'stylesheet'; l.href = './assets/fx.css?v=5'; document.head.appendChild(l);
   var s = document.createElement('script'); s.src = './assets/fx.js?v=4'; s.defer = true; if (!document.querySelector('script[src*="assets/fx.js"]')) document.head.appendChild(s);
 })();
 

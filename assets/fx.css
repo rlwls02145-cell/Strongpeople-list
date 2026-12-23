@@ -74,3 +74,11 @@
   .fx-lift,.fx-lift .fx-badge{transition:none}
   .fx-progress i{transition:none}
 }
+
+/* 18-1: 버튼·카드형 링크의 절제된 호버·눌림(150ms 이하). scale 은 transform·레이아웃을 건드리지 않는다. */
+@media (prefers-reduced-motion:no-preference){
+  @media (hover:hover){
+    html body :is(button:not(:disabled),.hero-cta,.why-cta,.sub-link,a.pg8c,a.pk-go,.spfloat a):not(.spjump button):hover{filter:brightness(.96);transition:all .15s ease}
+  }
+  html body :is(button:not(:disabled),.hero-cta,.why-cta,.sub-link,a.pg8c,a.pk-go,.spfloat a,.hero-strip a):not(.spjump button):active{scale:.98;transition:all .1s ease}
+}
