@@ -353,8 +353,7 @@ details.fold[open]>summary{margin-bottom:12px}
     return j;
   }
   function gasGet(action) {
-    var k = gKeyGet();
-    return fetch(GAS_DEFAULT_URL + '?action=' + encodeURIComponent(action) + (k ? '&key=' + encodeURIComponent(k) : '') + '&_=' + Date.now()).then(function (r) { return r.json(); }).then(function (j) { return gKeyCheck(j, k); });
+    return gasPost({ action: action });
   }
   function gasPost(obj) {
     var k = gKeyGet(), body = k ? Object.assign({}, obj, { key: k }) : obj;
