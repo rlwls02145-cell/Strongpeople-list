@@ -512,7 +512,7 @@ function status_() {
  *   10행~ 카페 행: 상태창 칸에 O(발행 가능) / X(탈퇴 대기) / T(탈퇴 완료)
  * 상태 규칙(대표 확정): 활정·등급하락 → X(사람이 직접 탈퇴해야 하는 대기, 자동 T 전환 금지) · 탈퇴 → T
  * 배포: 웹 앱 · 실행 사용자 '나' · 액세스 '모든 사용자'. 사내 PIN 은 쓰지 않는다(2026-12-17 대표 지시).
- * 요청: GET ?action=counts|history|presets  /  POST(text/plain JSON) {action, ...}
+ * 요청: POST(text/plain JSON) {action, ...} 만 허용 · GET 은 ping 전용(그 외 post_only)
  *   update(기본): { items:[{cafe,url,ids:[],all:bool,status:'활정'|'하락'|'등급하락'|'X'|'탈퇴'|'T'}], dryRun }
  *   lookup {cafe,url} · x_queue · history · undo {k} · counts · presets · preset_save {preset,orig} · preset_delete {n}
  * 안전장치: 카페 행/ID 가 0건이거나 2건 이상이면 건드리지 않고 사유만 돌려줌 · dryRun 은 쓰기 없음 ·
@@ -842,11 +842,8 @@ function unauthorized_() {
 function doGet(e) {
   try {
     var a = str_(e && e.parameter && e.parameter.action) || 'ping';
-    if (a !== 'ping' && !checkStaffKey_(e.parameter.key)) return unauthorized_();
-    if (a === 'counts') return json_(actCounts_(e.parameter.force === '1'));
-    if (a === 'history') return json_({ ok: true, history: readHistory_() });
-    if (a === 'presets') return json_({ ok: true, presets: readPresets_() });
-    return json_({ ok: true, ping: 'staff-cafe webapp v7 (key)' });
+    if (a !== 'ping') return json_({ ok: false, error: 'POST 요청만 허용됩니다.', code: 'post_only' });
+    return json_({ ok: true, ping: 'staff-cafe webapp v8 (post-only)' });
   } catch (err) {
     return json_({ ok: false, error: String(err && err.message || err) });
   }

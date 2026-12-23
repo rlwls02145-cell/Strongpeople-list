@@ -37,3 +37,18 @@ jobs:
         with:
           name: link-report
           path: data/link_report.json
+      - name: Apps Script 보안·버전 확인
+        if: always()
+        run: |
+          URL='https://script.google.com/macros/s/AKfycbyKj-9qAhnmcHmx_E-j8i9p0QmkuuMlC2WSPBOj3ayR3tQixtiQCfqDyOfw0bql1S7b_g/exec'
+          fail=0
+          ping=$(curl -sSL --max-time 60 "$URL?action=ping") || fail=1
+          if ! { grep -q '"ok":true' <<<"$ping" && grep -qF 'v8 (post-only)' <<<"$ping"; }; then
+            echo "::error::ping 응답 불일치(v8 post-only 아님)"; fail=1
+          fi
+          counts=$(curl -sSL --max-time 60 "$URL?action=counts") || fail=1
+          if ! { grep -q '"ok":false' <<<"$counts" && grep -qE 'post_only|unauthorized' <<<"$counts"; }; then
+            # 응답 본문에 계정 수가 실릴 수 있어 로그에 남기지 않는다
+            echo "::error::키 없는 GET counts 가 차단되지 않음"; fail=1
+          fi
+          exit $fail

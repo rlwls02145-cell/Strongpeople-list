@@ -350,7 +350,7 @@ details.fold[open]>summary{margin-bottom:12px}
   function gKeyCheck(j, used) {
     if (j && j.code === 'unauthorized' && used === gKeyGet()) {   // 키를 바꾸기 전에 보낸 요청의 응답은 무시
       $('gKeyBar').classList.remove('hide');
-      $('gKeyMsg').innerHTML = '<span class="warn">' + (used ? '저장한 키가 맞지 않습니다. 다시 입력하세요.' : esc(j.error)) + '</span>';
+      $('gKeyMsg').innerHTML = '<span class="warn">' + (used ? '저장한 키가 맞지 않습니다. 키가 교체됐을 수 있으니 팀장님께 새 키를 확인한 뒤 다시 입력하세요.' : esc(j.error)) + '</span>';
     }
     return j;
   }
