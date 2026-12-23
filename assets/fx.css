@@ -78,7 +78,19 @@
 /* 18-1: 버튼·카드형 링크의 절제된 호버·눌림(150ms 이하). scale 은 transform·레이아웃을 건드리지 않는다. */
 @media (prefers-reduced-motion:no-preference){
   @media (hover:hover){
-    html body :is(button:not(:disabled),.hero-cta,.why-cta,.sub-link,a.pg8c,a.pk-go,.spfloat a):not(.spjump button):hover{filter:brightness(.96);transition:all .15s ease}
+    html body :is(button:not(:disabled),.hero-cta,.why-cta,.sub-link,a.pg8c,a.pk-go,.spfloat a):not(.spjump button):hover{filter:brightness(.96);transition:filter .15s ease}
   }
-  html body :is(button:not(:disabled),.hero-cta,.why-cta,.sub-link,a.pg8c,a.pk-go,.spfloat a,.hero-strip a):not(.spjump button):active{scale:.98;transition:all .1s ease}
+  html body :is(button:not(:disabled),.hero-cta,.why-cta,.sub-link,a.pg8c,a.pk-go,.spfloat a,.hero-strip a):not(.spjump button):active{scale:.98;transition:scale .1s ease}
+}
+
+/* 18-2-A: A4 PDF 인쇄. 화면 전용 UI를 숨기고 배경색을 그대로 찍어 글자 대비를 지킨다. */
+@page{size:A4;margin:12mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html body,html body.sp-wide{background:#fff}
+  html body :is(header.topbar,header.spbar,.spnav,.sptop,.mobnav,.mobtoc,.chapbar,.toc,.jump,.jumpbar,.catbar,.sprail,.pv,.skip,
+    .spfloat,.spjump,.gbar,.pickbar,.ig-sel,#selBar,.mob-cta,.spcta,.spbridge,.fx-progress,.toast,#toast,#gpToast,.fb-toast,
+    .mclose,.mdl-close,.modal-close,.sheet-close,.apm-x,.expop-x,.lb-x){display:none!important}
+  html body.has-rail main{padding-left:0}
+  html body .hero .hero-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
 }

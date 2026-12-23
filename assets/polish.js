@@ -1,4 +1,5 @@
-/* 18-1: 브랜드 워터마크 + PC(1520px 이상) 섹션 점프 바. cta.js 가 products·sns-products·proposal·press 에서만 불러온다. */
+/* 18-1: 브랜드 워터마크 + PC(1520px 이상) 섹션 점프 바. cta.js 가 products·sns-products·proposal·press 에서만 불러온다.
+   점프 바는 proposal·press 만(products·sns-products 는 왼쪽 목차와 겹친다). */
 (function () {
   if (document.getElementById('sp-polish-css')) return;
   var css = document.createElement('style');
@@ -16,7 +17,7 @@
     + '}'
     /* 바깥 여백이 넉넉하면 이름을 항상 보여 준다 */
     + '@media (min-width:1880px){.spjump button span{display:block;background:none;color:#4A5568;padding:0}.spjump button:hover span,.spjump button.on span{color:#155059}}'
-    + '@media print{.spjump,.spwm{display:none}}';
+    + '@media print{.spjump{display:none}.spwm{display:block;opacity:.35}}';
   document.head.appendChild(css);
 
   function init() {
@@ -25,6 +26,7 @@
     wm.setAttribute('aria-hidden', 'true');
     wm.textContent = '(주)강한사람들 공식 자료';
     document.body.appendChild(wm);
+    if (!/\/(proposal|press)[^\/]*$/.test(location.pathname)) return;
 
     var nav = document.createElement('nav');
     nav.className = 'spjump';
