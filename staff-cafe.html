@@ -110,6 +110,8 @@ details.fold[open]>summary{margin-bottom:12px}
 #dKeyTag{margin-bottom:8px}
 #dMajors{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 #dMajors .chip{flex:0 0 auto;white-space:nowrap}
+#dTb td.dTt{white-space:normal;min-width:240px}
+@media(min-width:769px){#dMajors{flex-wrap:wrap;overflow-x:visible}#dTb{table-layout:fixed;min-width:0}#dTb th,#dTb td{padding-left:8px;padding-right:8px}#dTb th:nth-child(1){width:44px}#dTb th:nth-child(2){width:96px}#dTb th:nth-child(3){width:120px}#dTb th:nth-child(5){width:96px}#dTb th:nth-child(6){width:120px}#dTb td.dTt{min-width:0;max-width:380px;white-space:nowrap}#dTb td:nth-child(3),#dTb td.dTt,#dTb td:nth-child(5){overflow:hidden;text-overflow:ellipsis}#dTb td:nth-child(6){white-space:normal;word-break:keep-all}}
 #dCart{margin:10px 0}
 #dActs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 #dActs .btn{width:100%;padding-left:8px;padding-right:8px}
@@ -1333,7 +1335,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     return { tok: tok, words: words, groups: groups };
   }
   function dParse(q, dict) {
-    var out = { inc: [], exc: [], marks: [], groups: [], not: dict.not || {}, start: dict.start || [] };
+    var out = { inc: [], exc: [], ban: [], marks: [], groups: [], not: dict.not || {}, start: dict.start || [] };
     String(q || '').split(/[\s,]+/).forEach(function (raw) {
       if (!raw) return;
       if (raw.charAt(0) === '-') { var e = dNorm(raw.slice(1)); if (e) out.exc.push(e); return; }
@@ -1342,6 +1344,13 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
       out.inc.push(x);
       x.words.forEach(function (w) { if (out.marks.indexOf(w) < 0) out.marks.push(w); });
       x.groups.forEach(function (g) { if (out.groups.indexOf(g) < 0) out.groups.push(g); });
+    });
+    /* 그룹 exclude: 제목에 있으면 뺀다. 검색어에 직접 넣은 낱말은 빼지 않는다 */
+    out.groups.forEach(function (g) {
+      String(g.exclude || '').split('|').forEach(function (w) {
+        w = dNorm(w);
+        if (w && !out.inc.some(function (i) { return i.tok.indexOf(w) >= 0; })) out.ban.push(w);
+      });
     });
     return out;
   }
@@ -1369,6 +1378,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     if (!x._n) x._n = { t: dNormMap(x.title), c: dNormMap(x.cafe), s: dNormMap(x.major + ' | ' + x.sub) };
     var n = x._n, all = [n.t, n.c, n.s];
     if (Q.exc.some(function (e) { return all.some(function (m) { return dFind(m, e, {}).length > 0; }); })) return false;
+    if ((Q.ban || []).some(function (w) { return n.t.hay.indexOf(w) >= 0; })) return false;
     return Q.inc.every(function (g) {
       /* 입력한 낱말은 카페명까지, 확장 낱말은 제목·분류에서만 (카페명 오탐 방지) */
       return all.some(function (m) { return dFind(m, g.tok, Q, true).length > 0; }) ||
@@ -1430,11 +1440,28 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     });
     return out.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
   }
-  function dGet(u) { return fetch(u + '?_=' + Date.now()).then(function (r) { if (!r.ok) { var e = new Error(u + ' ' + r.status); e.status = r.status; throw e; } return r.json(); }); }
+  /* 타임스탬프를 붙이지 않는다(ETag·Last-Modified 캐시 사용). 받는 동안 파일별 누적 용량을 보여 준다 */
+  var D_GOT = {};
+  function dProg() { var t = Object.keys(D_GOT).map(function (k) { return k.split('/').pop() + ' ' + (D_GOT[k].n / 1048576).toFixed(1) + 'MB' + (D_GOT[k].done ? ' 완료' : ' 받는 중'); }); $('dMsg').textContent = '자료 내려받는 중 · ' + t.join(' · ') + (Object.keys(D_GOT).every(function (k) { return D_GOT[k].done; }) ? ' · 정리 중…' : ''); }
+  function dGet(u) {
+    D_GOT[u] = { n: 0, done: false }; dProg();
+    return fetch(u).then(function (r) {
+      if (!r.ok) { var e = new Error(u + ' ' + r.status); e.status = r.status; throw e; }
+      if (!r.body || !window.TextDecoder) return r.json();
+      var rd = r.body.getReader(), dec = new TextDecoder(), parts = [];
+      return (function next() {
+        return rd.read().then(function (x) {
+          if (x.done) { D_GOT[u].done = true; dProg(); return JSON.parse(parts.join('') + dec.decode()); }
+          D_GOT[u].n += x.value.length; parts.push(dec.decode(x.value, { stream: true })); dProg(); return next();
+        });
+      })();
+    });
+  }
   function dFeedRows(feed) { return (feed.items || []).map(function (x) { return dItem({ date: x.date, cafe: x.cafe, title: x.title, url: x.url, cat: x.category_raw }); }); }
   function dLoad() {
     if (D_POOL) return Promise.resolve(D_POOL);
     if (D_LOAD_P) return D_LOAD_P;
+    D_GOT = {};
     return (D_LOAD_P = Promise.all([dGet('data/cafe_feed.json'), dGet('references_data.json')]).then(function (a) {
       var rows = [];
       D_ARCH = a[0].archive || null;
@@ -1504,7 +1531,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
       if (seq !== D_SEQ) return;
       var dict = a[0], po = a[2], Q = dParse(q, dict);
       /* 포털은 첫 검색어를 서버에서 걸렀으므로 그 낱말은 다시 거르지 않는다 */
-      var rest = { inc: Q.inc.slice(1), exc: Q.exc, marks: Q.marks, not: Q.not, start: Q.start };
+      var rest = { inc: Q.inc.slice(1), exc: Q.exc, ban: Q.ban, marks: Q.marks, not: Q.not, start: Q.start };
       var rows = dUniq(a[1].filter(function (x) { return dMatch(x, Q); }).concat(po.rows.filter(function (x) { return dMatch(x, rest); })));
       D_Q = Q; D_BASE = rows; D_F.major = ''; D_F.sub = ''; D_F.word = '';
       var src = po.rows.length ? '포털 + 로컬 풀' : '로컬 풀(' + (D_OLD ? '전체 발행 이력' : D_ARCH ? '최근 6개월 발행' : '발행 이력') + ' + 공개 레퍼런스)' + (po.why ? ' · 포털 미연결: ' + po.why : '');
@@ -1597,7 +1624,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     var from = D_SHOWN; D_SHOWN = Math.min(D_HITS.length, D_SHOWN + 200);
     $('dTb').querySelector('tbody').insertAdjacentHTML('beforeend', D_HITS.slice(from, D_SHOWN).map(function (x, i) {
       var link = /^https?:\/\//i.test(x.url) ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' + (x.title ? dMark(x.title, D_Q) : esc(x.url)) + '</a>' : dMark(x.title, D_Q);
-      return '<tr><td><input type="checkbox" data-d="' + (from + i) + '"' + (picked[x.url] ? ' checked' : '') + ' aria-label="선택"></td><td>' + dCell(x.date, '발행일 없음') + '</td><td>' + dCell(x.cafe, '카페명 없음') + '</td><td style="white-space:normal;min-width:240px">' + link + '</td><td>' + dCell(x.sub, '분류 없음') + '</td><td>' + dCell(x.metric, '반응 수치 없음') + '</td></tr>';
+      return '<tr><td><input type="checkbox" data-d="' + (from + i) + '"' + (picked[x.url] ? ' checked' : '') + ' aria-label="선택"></td><td>' + dCell(x.date, '발행일 없음') + '</td><td>' + dCell(x.cafe, '카페명 없음') + '</td><td class="dTt" title="' + esc(x.title) + '">' + link + '</td><td>' + dCell(x.sub, '분류 없음') + '</td><td>' + dCell(x.metric, '반응 수치 없음') + '</td></tr>';
     }).join(''));
   }
   /* ── 보낼 사례(장바구니): 재검색·분류 전환에도 유지 ── */
