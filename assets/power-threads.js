@@ -23,7 +23,7 @@
     + '.pwt-o{margin:6px 0 0;display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.5;color:var(--ink-2,#444)}.pwt-o b{font-size:14px;color:var(--accent-ink,#155059)}'
     + '@media (max-width:640px){.pwt{padding:16px}.pwt-l{grid-template-columns:1fr;gap:14px}.pwt-l li{padding:14px}}';
   var IG = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor" stroke="none"/></svg>';
-  var IG_C = IG.replace('stroke="currentColor"', 'stroke="url(#pwt-ig)"').replace('fill="currentColor"', 'fill="#D6297B"').replace('aria-hidden="true">', 'aria-hidden="true"><defs><linearGradient id="pwt-ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D6297B"/><stop offset="1" stop-color="#962FBF"/></linearGradient></defs>');
+  var IG_C = IG.replace('stroke="currentColor"', 'stroke="#D6297B"').replace('fill="currentColor"', 'fill="#D6297B"');
   var TH = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M15.8 8.4v5.4a2.6 2.6 0 0 0 5.2 0V12a9 9 0 1 0-4 7.5"/></svg>';
   /* 파워 스레드 목록: 채널별 아이콘 + 팔로워 수 */
   function chips(a) {
