@@ -22,9 +22,8 @@ try:
 except Exception:
     pass
 
-# 커스텀 도메인(CNAME)이 열리면 그쪽, 아직 인증서 발급 전이면 github.io 로 점검한다(환경변수 LIVE_BASE 로 강제 가능).
+# 커스텀 도메인(CNAME)을 점검한다. 다른 주소는 환경변수 LIVE_BASE 나 --base 로 직접 지정한다(자동 대체 없음).
 BASE = os.environ.get("LIVE_BASE") or "https://proposal.strongpeople-ad.com/"
-FALLBACK_BASE = "https://rlwls02145-cell.github.io/Strongpeople-list/"
 PAGES = ["index", "instagram", "cafe", "press", "products", "sns-products", "references", "references-extra", "guide",
          "package-hotdeal", "proposal", "proposal-1", "proposal-2", "proposal-3", "proposal-4", "proposal-5", "proposal-in-1", "proposal-in-2", "proposal-in-3", "proposal-in-4"]
 DATA_FILES = ["cafe_data.json", "press_data.json", "references_data.json", "data.json", "assets/recommended.json",
@@ -240,20 +239,48 @@ def check_render(base):
     return fails
 
 
+def save_shots(base):
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception:
+        return ["--shots: playwright 가 없어 캡처하지 못함"]
+    out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tmp", "live_shots")
+    os.makedirs(out, exist_ok=True)
+    fails, n = [], 0
+    with sync_playwright() as pw:
+        br = pw.chromium.launch()
+        for vw, vh in ((1280, 900), (390, 844)):
+            ctx = br.new_context(viewport={"width": vw, "height": vh}, reduced_motion="reduce")
+            for name, path in [(x, f"{x}.html?client=1") for x in PAGES if x != "proposal"] + [(f"proposal-type{i}", f"proposal.html?type={i}&client=1") for i in range(1, 6)]:
+                pg = ctx.new_page()
+                try:
+                    pg.goto(base + path, wait_until="networkidle", timeout=45000)
+                    pg.wait_for_timeout(1200)
+                    pg.screenshot(path=os.path.join(out, f"{name}_{vw}.png"), full_page=True)
+                    n += 1
+                except Exception as e:  # noqa: BLE001
+                    fails.append(f"--shots {name} {vw}px 실패 ({str(e)[:60]})")
+                pg.close()
+            ctx.close()
+        br.close()
+    print(f"캡처 {n}장 저장: {out}")
+    return fails
+
+
 def main():
     ap = argparse.ArgumentParser(description="배포 직후 라이브 점검")
     ap.add_argument("--base", default=BASE, help="점검할 주소(끝에 /)")
     ap.add_argument("--samples", type=int, default=3, help="파일마다 반복 요청 횟수(CDN 캐시 편차 확인)")
     ap.add_argument("--wait", type=float, default=0, help="통과할 때까지 기다릴 최대 분(0=한 번만)")
     ap.add_argument("--render", action="store_true", help="브라우저 렌더 점검 추가(playwright 필요)")
+    ap.add_argument("--shots", action="store_true", help="1280·390px 캡처를 tmp/live_shots/ 에 저장(playwright 필요)")
     a = ap.parse_args()
     base = a.base if a.base.endswith("/") else a.base + "/"
-    if a.base == BASE and not os.environ.get("LIVE_BASE"):
-        try:  # 커스텀 도메인이 아직 응답하지 않으면 github.io 주소로 점검
-            urllib.request.urlopen(urllib.request.Request(base + "index.html", method="HEAD"), timeout=10).close()
-        except Exception:
-            print("[알림] 커스텀 도메인 미응답 → github.io 로 점검: " + FALLBACK_BASE)
-            base = FALLBACK_BASE
+    try:  # 미응답이면 대체 주소 없이 바로 실패
+        urllib.request.urlopen(urllib.request.Request(base + "index.html", method="HEAD"), timeout=10).close()
+    except Exception as e:  # noqa: BLE001
+        print(f"FAIL 1건\n - 점검 주소 미응답: {base} ({str(e)[:70]})")
+        sys.exit(1)
     deadline = time.time() + a.wait * 60
     n = 0
     while True:
@@ -269,6 +296,8 @@ def main():
         if time.time() >= deadline:
             break
         time.sleep(30)
+    if a.shots:
+        fails += save_shots(base)
     if fails:
         print(f"FAIL {len(fails)}건")
         for f in fails[:40]:

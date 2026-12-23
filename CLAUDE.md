@@ -10,7 +10,7 @@
 (주)강한사람들의 단가표·채널 리스트·상품 안내·레퍼런스·가이드를 **고정 링크 GitHub Pages 웹**으로 제공한다.
 원본 구글시트·노션은 내부 관리용으로만 쓰고, **고객·아웃바운드에 보내는 링크는 이 저장소의 페이지만** 쓴다.
 
-- 배포: 커스텀 도메인 `https://proposal.strongpeople-ad.com/` (저장소 루트 `CNAME` 한 줄, Cloudflare DNS → `rlwls02145-cell.github.io`). 기존 `https://rlwls02145-cell.github.io/Strongpeople-list/` 는 자동 301. 경로에 `/Strongpeople-list/` 를 하드코딩하지 말고 `./` 상대경로를 쓴다(og:image 만 절대 주소). `tools/live_check.py` 기본 점검 주소도 이 도메인이며, 인증서 발급 전 미응답이면 github.io 로 대체한다. 이 도메인(`-ad.com`)은 대표 지시(2026-12-15)로 웹 호스팅에만 허용 — 메일 본문·서명·발송 계정은 계속 `@strongpeople.co.kr`.
+- 배포: 커스텀 도메인 `https://proposal.strongpeople-ad.com/` (저장소 루트 `CNAME` 한 줄, Cloudflare DNS → `rlwls02145-cell.github.io`). 기존 `https://rlwls02145-cell.github.io/Strongpeople-list/` 는 자동 301. 경로에 `/Strongpeople-list/` 를 하드코딩하지 말고 `./` 상대경로를 쓴다(og:image 만 절대 주소). `tools/live_check.py` 기본 점검 주소도 이 도메인이며, 미응답이면 대체 주소 없이 바로 실패한다. 이 도메인(`-ad.com`)은 대표 지시(2026-12-15)로 웹 호스팅에만 허용 — 메일 본문·서명·발송 계정은 계속 `@strongpeople.co.kr`.
 - 무료 샘플 신청: 모든 `tally.so/r/GezMLZ` 링크는 `assets/apply.js` 가 페이지 안 모달(Tally 임베드)로 연다. 고정 진입은 `?apply=1` 또는 `#sample-form`(1호기 메일 CTA용 · 예: `proposal.html?type=3&apply=1`). 안내 문구는 "신청 후 24시간 내 맞춤 원고·기획 샘플 1건 무료 · 계약 의무 없음"으로 통일(type 4 대행사 제외).
 - 브랜치: `main` push → Pages 자동 빌드
 
@@ -378,9 +378,10 @@
 - 할인 표는 정가 취소선 + 굵은 할인가 + 할인 폭 배지(sns `tableHTML`의 `dcHTML`).
 - `references.html`: 검색창은 본문 상단, 0건이면 카톡 요청 버튼, `#pick=` 선별 공유 링크. `press.html` 견적함이 열려도 표가 잘리지 않는다.
 - `guide.html`: PC 2단(입력 / 복사 미리보기 sticky), 선택 항목 접이식, 유형별 건수 비율 칩·합계. `스레드 등급`은 세로 3줄 필수 선택, 빠른 비율 프리셋은 `질문·후기 반반`·`질문형만`·`후기형만` 3종(15차, 항목 이름·id 불변). PC에서는 하단 `.gbar` 대신 우측 패널 버튼.
-- `staff-cafe.html` 탭 D `전체 레퍼런스 검색`(14차): 포털 `GET https://portal.strongpeople-ad.com/api/references/search?q=&limit=`를 사내 접속 키(입력칸 → localStorage, `X-Board-Token` 헤더 · 코드·저장소에 키 금지)와 함께 먼저 부르고, 키 미입력·미응답·오류면 로컬 풀(`data/cafe_feed.json` 전체 이력 + `references_data.json`)에서 찾고(포털이 열리면 결과를 합침) 어느 풀인지 표시한다. 검색(17차 4D): `data/ref_synonyms.json` 유의어 확장(실패 시 내장 사전)·띄어쓰기 AND·`-제외어`·최신/조회/댓글 정렬·최근 3개월 필터·3건 미만 대안·`<mark>`·최근 검색어 6개. 사전 후보는 `tools/suggest_synonyms.py`(`suggest-synonyms.yml`, 월 10:00 KST)가 `data/ref_synonyms_candidates.json`에 쌓고 사람이 골라 사전에 옮긴다. 2026-12-21 확인: 포털에 이 API와 CORS 허용이 아직 없어 로컬 풀로만 동작한다. 분류는 17개 대분류 고정 칩 + 세부·제목 키워드 칩(`D_RULES`·`D_SYN`·`D_WORDS`), 선택은 1건 이상 무제한·재검색해도 유지, `#pick=`은 `title`·5번째 칸(반응 수치)을 선택적으로 싣는다.
+- `staff-cafe.html` 탭 D `전체 레퍼런스 검색`(14차): 포털 `GET https://portal.strongpeople-ad.com/api/references/search?q=&limit=`를 사내 접속 키(입력칸 → localStorage, `X-Ref-Key` 헤더 · 코드·저장소에 키 금지)와 함께 먼저 부르고, 키 미입력·미응답·오류면 로컬 풀(`data/cafe_feed.json` 최근 6개월 + `references_data.json`, 과거분은 [과거까지 검색]을 누를 때만)에서 찾고(포털이 열리면 결과를 합침) 어느 풀인지 표시한다. 검색(17차 4D): `data/ref_synonyms.json` 유의어 확장(실패 시 내장 사전)·띄어쓰기 AND·`-제외어`·최신/조회/댓글 정렬·최근 3개월 필터·3건 미만 대안·`<mark>`·최근 검색어 6개. 사전 후보는 `tools/suggest_synonyms.py`(`suggest-synonyms.yml`, 월 10:00 KST)가 `data/ref_synonyms_candidates.json`에 쌓고 사람이 골라 사전에 옮긴다. 2026-12-23 확인: 포털 API는 키 없는 요청에 401, `proposal.strongpeople-ad.com` 출처의 `X-Ref-Key` 사전 요청(CORS)을 허용한다. 분류는 17개 대분류 고정 칩 + 세부·제목 키워드 칩(`D_RULES`·`D_SYN`·`D_WORDS`), 선택은 1건 이상 무제한·재검색해도 유지, `#pick=`은 `title`·5번째 칸(반응 수치)을 선택적으로 싣는다.
 - **`-ad.com` 사내 예외(2026-12-21 대표 승인)**: `portal.strongpeople-ad.com`은 사내 전용 `staff-cafe.html`(`?client=1` 물리 차단)의 API 호출에만 쓴다. 고객용 페이지·이메일 표기 금지는 그대로다.
 - `tools/live_check.py --render`는 1280·390px에서 메뉴별 뷰 전환·가로 넘침·표 넘침·사이드바 간격을 검사한다.
+- 눈으로 확인할 때는 `python tools/live_check.py --shots`: 1280·390px 전체 화면 캡처를 `tmp/live_shots/`에 저장한다(playwright 필요, 커밋하지 않음).
 
 ## 2026-12-21 루트 15차 (대표 지시)
 - 9개 고객 페이지(products·sns-products·references·guide·cafe·press·index·instagram·package-hotdeal)는 `body.sp-wide` + `assets/wide.css`로 폭 `min(1520px,94vw)` 중앙 정렬. 폭·혜택 띠(`.spbenefit`)·카드 마감·견적 바 모양은 이 파일 한 곳에서 고친다.

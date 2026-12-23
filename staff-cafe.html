@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -128,6 +130,7 @@ details.fold[open]>summary{margin-bottom:12px}
 <div class="wrap" id="app">
   <h1>사내 카페 도구</h1>
   <p class="sub">직원 전용 · 외부 공유 금지 · 고객용(<code>?client=1</code>) 화면에서는 열리지 않습니다.</p>
+  <p id="ver" style="margin:-8px 0 10px;font-size:11px;color:var(--mut)" data-t="{{ site.time | date_to_xmlschema }}" data-sha="{{ site.github.build_revision | slice: 0, 7 }}">반영 시각: 로컬 미리보기(배포 전)</p>
   <div class="card hide" id="gKeyBar">
     <div class="row"><span class="lbl">사내 접속 키</span><input type="password" id="gKey" class="grow" autocomplete="off" placeholder="시트 조회·반영용 · 이 브라우저에만 저장"><button class="btn" id="gKeySave" type="button">저장</button><button class="btn sec" id="gKeyDel" type="button">초기화</button></div>
     <p class="note" id="gKeyMsg" role="status"></p>
@@ -330,6 +333,9 @@ details.fold[open]>summary{margin-bottom:12px}
   }
 
   var $ = function (id) { return document.getElementById(id); };
+  /* 반영 시각·SHA 는 GitHub Pages 빌드(Jekyll)가 치환한다. 치환 전(로컬)에는 기본 문구 유지 */
+  var vd = $('ver').dataset, vt = new Date(vd.t);
+  if (!isNaN(vt)) $('ver').textContent = '반영 ' + vt.toLocaleString('sv-SE', { timeZone: 'Asia/Seoul' }).slice(0, 16) + ' KST · ' + vd.sha;
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); };
   var D = null, CAFES = [], C1S = [];
   var GAS_DEFAULT_URL = 'https://script.google.com/macros/s/AKfycbyKj-9qAhnmcHmx_E-j8i9p0QmkuuMlC2WSPBOj3ayR3tQixtiQCfqDyOfw0bql1S7b_g/exec';   // 사내 웹앱(/exec) — 주소가 바뀌지 않도록 기존 배포 ID 를 덮어써서 업데이트한다

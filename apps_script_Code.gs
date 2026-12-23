@@ -827,10 +827,10 @@ function actPresetDelete_(req) {
   return { ok: true, presets: list };
 }
 
-/** 스크립트 속성 STAFF_ACCESS_KEY 가 설정된 때만 검사한다(미설정이면 허용 — 배포 과도기). 상수 시간 비교. */
+/** 스크립트 속성 STAFF_ACCESS_KEY 와 대조한다. 미설정이면 거부(fail-closed). 상수 시간 비교. */
 function checkStaffKey_(val) {
   var key = str_(PropertiesService.getScriptProperties().getProperty('STAFF_ACCESS_KEY'));
-  if (!key) return true;
+  if (!key) return false; // 키 미설정 = 전부 거부(fail-closed)
   var v = str_(val), diff = key.length ^ v.length;
   for (var i = 0; i < key.length; i++) diff |= key.charCodeAt(i) ^ (v.charCodeAt(i) || 0);
   return diff === 0;
