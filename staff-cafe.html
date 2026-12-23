@@ -356,9 +356,25 @@ details.fold[open]>summary{margin-bottom:12px}
   function gasGet(action) {
     return gasPost({ action: action });
   }
+  /* 조회(lookup·x_queue)는 2분 동안 화면 메모리에 담아 다시 쓴다. force 는 건너뛰고, 쓰기(update·undo)는 전부 비운다 */
+  var GC = {}, GC_GEN = 0, GC_MS = 120000, GAS_TIMEOUT = 25000;
   function gasPost(obj) {
     var k = gKeyGet(), body = k ? Object.assign({}, obj, { key: k }) : obj;
-    return fetch(GAS_DEFAULT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }).then(function (j) { return gKeyCheck(j, k); });
+    var write = obj.action === 'undo' || (obj.action === 'update' && !obj.dryRun);
+    var ck = obj.action === 'lookup' || obj.action === 'x_queue' ? [k, obj.action, obj.cafe || '', obj.url || ''].join('|') : '';
+    if (ck && !obj.force && GC[ck] && Date.now() - GC[ck].t < GC_MS) return Promise.resolve(GC[ck].j);
+    var wipe = function () { if (write) { GC = {}; GC_GEN++; } };
+    wipe(); var gen = GC_GEN;
+    var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, GAS_TIMEOUT);
+    return fetch(GAS_DEFAULT_URL, { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { wipe(); if (ck && j && j.ok && gen === GC_GEN) GC[ck] = { t: Date.now(), j: j }; return gKeyCheck(j, k); })
+      .catch(function (e) {
+        wipe();
+        if (e.name !== 'AbortError' && !(e instanceof TypeError)) throw e;
+        throw new Error('응답이 지연되고 있습니다. 잠시 후 다시 시도하세요.' + (write ? ' 시트에는 이미 반영됐을 수 있으니 [최근 반영 이력]을 먼저 확인하세요.' : ''));
+      })
+      .finally(function () { clearTimeout(timer); });
   }
   function gKeyReload() { loadCounts(); loadPresets(); loadKpiX(true); loadHist(); if (CUR_C) cRefresh(); }
   $('gKeySave').addEventListener('click', function () {
@@ -380,18 +396,18 @@ details.fold[open]>summary{margin-bottom:12px}
   }
 
   /* ── 프리셋(실제 요청 빈도 기반 · 바꾸려면 여기만 고친다) ──
-     c1: 대카테고리 번호(c1s) · subs: 세부(c[3]) 값 · kw: 카페명 키워드(정규식 조각, 하나라도 맞으면 포함) · ex: 프리셋 선택 시 제외어 칸에 자동으로 넣을 말(선택) */
+     c1: 대카테고리 이름(c1s · 데이터 순서가 바뀌어도 맞도록 번호를 쓰지 않는다) · subs: 세부(c[3]) 값 · kw: 카페명 키워드(정규식 조각, 하나라도 맞으면 포함) · ex: 프리셋 선택 시 제외어 칸에 자동으로 넣을 말(선택) */
   var BASE_PRESETS = [
-    { n: '맘카페', c1: [2], subs: ['맘카페'], kw: [] },
-    { n: '맘+뷰티+여성', c1: [2, 1], subs: ['맘카페', '교육/학습맘', '뷰티/미용', '뷰티/성형', '뷰티/피부', '뷰티/헤어', '패션/쇼핑', '결혼', '요리'], kw: ['여성'] },
-    { n: '2030+신혼', c1: [1], subs: ['결혼', '패션/쇼핑', '뷰티/미용', '뷰티/피부', '요리'], kw: ['신혼', '2030', '20대', '30대', '웨딩', '혼수'] },
+    { n: '맘카페', c1: ['맘/학습맘'], subs: ['맘카페'], kw: [] },
+    { n: '맘+뷰티+여성', c1: ['맘/학습맘', '결혼/뷰티/요리/패션'], subs: ['맘카페', '교육/학습맘', '뷰티/미용', '뷰티/성형', '뷰티/피부', '뷰티/헤어', '패션/쇼핑', '결혼', '요리'], kw: ['여성'] },
+    { n: '2030+신혼', c1: ['결혼/뷰티/요리/패션'], subs: ['결혼', '패션/쇼핑', '뷰티/미용', '뷰티/피부', '요리'], kw: ['신혼', '2030', '20대', '30대', '웨딩', '혼수'] },
     { n: '시니어', c1: [], subs: ['건강', '운동', '부동산', '여행/국내', '캠핑'], ex: ['폭스바겐'],
       kw: ['시니어', '5060', '4050', '6070', '50대', '60대', '중장년', '장년', '실버', '은퇴', '퇴직', '노후', '인생2막', '100세', '백세', '어르신', '효도', '연금', '액티브', '황혼', '귀농', '귀촌', '골프', '등산', '산악', '건강', '갱년기', '당뇨'] },
-    { n: '쥬얼리', c1: [1], subs: ['결혼', '패션/쇼핑', '뷰티/미용'],
+    { n: '쥬얼리', c1: ['결혼/뷰티/요리/패션'], subs: ['결혼', '패션/쇼핑', '뷰티/미용'],
       kw: ['주얼리', '쥬얼리', '쥬엘리', '보석', '귀금속', '예물', '예단', '다이아', '반지', '커플링', '혼수', '웨딩', '신혼', '시계', '명품', '악세사리', '액세서리'] },
-    { n: '여행+결혼', c1: [10, 1], subs: ['여행', '여행/국내', '결혼'], kw: [] },
-    { n: '자동차+바이크', c1: [7], subs: ['자동차', '바이크'], kw: [] },
-    { n: '병의원', c1: [0, 1], subs: ['건강', '건강/아이', '건강/헤어', '뷰티/성형', '뷰티/피부'], kw: ['병원', '의원', '치과', '한의', '요양', '병의원'] }
+    { n: '여행+결혼', c1: ['해외/국내여행', '결혼/뷰티/요리/패션'], subs: ['여행', '여행/국내', '결혼'], kw: [] },
+    { n: '자동차+바이크', c1: ['자동차/자전거'], subs: ['자동차', '바이크'], kw: [] },
+    { n: '병의원', c1: ['건강/운동/스포츠', '결혼/뷰티/요리/패션'], subs: ['건강', '건강/아이', '건강/헤어', '뷰티/성형', '뷰티/피부'], kw: ['병원', '의원', '치과', '한의', '요양', '병의원'] }
   ];
 
   var PRESETS = BASE_PRESETS.slice();
@@ -399,7 +415,7 @@ details.fold[open]>summary{margin-bottom:12px}
     var custom = CUSTOM.filter(function (p) { return !BASE_PRESETS.some(function (b) { return b.n === p.n; }); }).map(function (p) {
       return { n: p.n, c1: (p.c1n || []).map(function (nm) { return C1S.indexOf(nm); }).filter(function (i) { return i >= 0; }), subs: p.subs || [], kw: p.kw || [], ex: p.ex || [], custom: true };
     });
-    PRESETS = BASE_PRESETS.concat(custom);
+    PRESETS = BASE_PRESETS.map(function (b) { return Object.assign({}, b, { c1: b.c1.map(function (nm) { return C1S.indexOf(nm); }).filter(function (i) { return i >= 0; }) }); }).concat(custom);
   }
   var S = { c1: new Set(), subs: new Set(), preset: '', cl: null, autoEx: [] };   // cl: 복합 선택 묶음 [{c1:[],subs:[]}] (묶음 안은 AND · 묶음끼리는 OR), null 이면 c1·subs 전체 AND
 var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없으면 카페명)
@@ -486,7 +502,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     return t;
   }
   function initA() {
-    renderPresets();
+    mergePresets(); renderPresets();
     initPm();
     $('c1box').innerHTML = C1S.map(function (n, i) { return '<button class="chip" type="button" data-c="' + i + '" aria-pressed="false">' + esc(n) + '</button>'; }).join('');
     $('presets').addEventListener('click', function (e) { var b = e.target.closest('.pre'); if (b) applyPreset(+b.getAttribute('data-i')); });
@@ -600,8 +616,8 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
   }
   function renderSel() {
     document.querySelectorAll('#c1box .chip').forEach(function (b) { b.setAttribute('aria-pressed', S.c1.has(+b.getAttribute('data-c')) ? 'true' : 'false'); });
-    var cnt = {};
-    CAFES.forEach(function (c) { if (!S.c1.size || S.c1.has(c[2])) { var s = c[3] || ''; if (s) cnt[s] = (cnt[s] || 0) + 1; } });
+    var cnt = {}, ctx = condCtx(), ex = exTerms(); ctx.re = null;   // 개수 = 카테고리 외 현재 조건(지역·발행·VIP·계정·제외어)을 통과한 수
+    CAFES.forEach(function (c) { if (!S.c1.size || S.c1.has(c[2])) { var s = c[3] || ''; if (s) cnt[s] = (cnt[s] || 0) + (!matchCat(c, ctx) || whyOut(c, ctx, ex) ? 0 : 1); } });
     S.subs.forEach(function (s) { if (!(s in cnt)) cnt[s] = 0; });
     var keys = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; });
     $('subbox').innerHTML = keys.map(function (s) { return '<button class="chip" type="button" data-s="' + esc(s) + '" aria-pressed="' + S.subs.has(s) + '">' + esc(s) + ' ' + cnt[s] + '</button>'; }).join('') || '<span class="note">대카테고리를 고르면 세부 키워드가 나옵니다.</span>';
@@ -611,8 +627,24 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     var t = terms($('kw').value).map(function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
     return t.length ? new RegExp(t.join('|'), 'i') : null;
   }
-  /* 발행 구분 외 조건(카테고리·키워드·지역·VIP·3계정)을 모두 만족하는지 */
-  function matchBase(c, ctx) {
+  /* 검색 칸의 '서울 맘카페' → 지역(서울) AND 카테고리(프리셋·세부 키워드). 띄어쓰기가 없으면 카페명 그대로 찾는다 */
+  function qParse(t) {
+    var cats = [], rest = [];
+    t.split(/\s+/).forEach(function (w) {
+      var p = PRESETS.filter(function (x) { return norm(x.n) === norm(w); })[0];
+      if (p) cats.push(function (c) { return (!p.c1.length || p.c1.indexOf(c[2]) >= 0) && (!p.subs.length || p.subs.indexOf(c[3]) >= 0); });
+      else if (CAFES.some(function (c) { return c[3] === w; })) cats.push(function (c) { return c[3] === w; });
+      else rest.push(w);
+    });
+    if (!cats.length || /^\S+$/.test(t)) return { cats: [], words: [norm(regionTerm(t))] };
+    return { cats: cats, words: rest.map(function (w) { return norm(regionTerm(w)); }) };
+  }
+  function condCtx() {
+    return { re: kwRe(), qs: terms($('q').value).map(qParse), vip: $('fVip').value, noH: 0, minAcc: +$('fMin').value, risk: +$('fRisk').value,
+             okOnly: $('fOk').checked, later: $('fLater').checked, blk: $('fBlock').checked };
+  }
+  /* 카테고리·키워드·지역(검색 대상인지) */
+  function matchCat(c, ctx) {
     if (ctx.catOn || ctx.re) {
       var hitCat = false;
       if (ctx.catOn) {
@@ -624,21 +656,31 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     }
     if (ctx.qs.length) {
       var hay = [norm(c[4]), norm(c[5]), norm(c[0])];
-      if (!ctx.qs.some(function (t) { return hay.some(function (h) { return h.indexOf(t) >= 0; }); })) return false;
+      var has = function (t) { return hay.some(function (h) { return h.indexOf(t) >= 0; }); };
+      if (!ctx.qs.some(function (q) { return q.cats.every(function (f) { return f(c); }) && q.words.every(has); })) return false;
     }
-    if (ctx.vip === 'vip' && (c[12] || c[13])) return false;
-    if (ctx.vip === 'vvip' && c[13]) return false;
+    return true;
+  }
+  /* 검색 대상 중 빠지는 이유(남으면 '') */
+  function whyOut(c, ctx, ex) {
+    var ok = c[9] === 'O';
+    if (!ok && ctx.okOnly && !ctx.later) return '발행불가';
+    if (c[15] && ctx.blk) return '진입불가';
+    if (ctx.vip === 'vip' && (c[12] || c[13])) return 'VIP·VVIP';
+    if (ctx.vip === 'vvip' && c[13]) return 'VVIP';
     if (ctx.minAcc) {
       var hh = COUNTS ? COUNTS[slugOf(c[1])] : undefined;   // 사내 웹앱이 준 실시간 가능 계정 수(H열)
-      if (hh !== undefined) { if (hh < ctx.minAcc) return false; }
+      var low = ctx.minAcc + '계정 미달';
+      if (hh !== undefined) { if (hh < ctx.minAcc) return low; }
       else if (ctx.minAcc === 3) {                            // 웹앱 응답 전·실패·시트에 없는 카페: 3계정 이상만 c[21] 로 대체
         if (c[21] === 1) { /* 3계정 이상 */ }
-        else if (c[21] === 0) return false;
-        else { ctx.noH++; if (c[9] !== 'O') return false; }
-      } else { ctx.noH++; return false; }                     // 4·5계정은 숫자가 없으면 판정 불가 → 제외
+        else if (c[21] === 0) return low;
+        else { ctx.noH++; if (!ok) return low; }
+      } else { ctx.noH++; return '계정 수 판정 불가'; }        // 4·5계정은 숫자가 없으면 판정 불가 → 제외
     }
-    if (ctx.risk && num(c[16]) >= ctx.risk) return false;      // 고위험 제외(위험도 빈 칸은 통과)
-    return true;
+    if (ctx.risk && num(c[16]) >= ctx.risk) return '고위험';   // 고위험 제외(위험도 빈 칸은 통과)
+    if (isExcluded(c, ex)) return '제외어';
+    return '';
   }
   /* 제외어(쉼표 구분): 카페명·카페 URL(슬러그 포함)·지역·상세지역 중 하나라도 포함하면 제외 */
   function exTerms() {
@@ -652,20 +694,16 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
   var keyOf = function (c) { return String(c[1] || c[0] || ''); };
   /* 상단(발행 당장 가능 c[9]==='O') / 하단(발행 추후 가능 c[9]!=='O' && !c[15]) 분리 */
   function filtered() {
-    var ctx = { re: kwRe(), qs: terms($('q').value).map(regionTerm).map(norm), vip: $('fVip').value, noH: 0 }, ex = exTerms(), exN = 0;
+    var ctx = condCtx(), ex = exTerms(), why = {};
     ctx.catOn = S.c1.size > 0 || S.subs.size > 0;
-    ctx.minAcc = +$('fMin').value; ctx.risk = +$('fRisk').value;
-    var okOnly = $('fOk').checked, later = $('fLater').checked, blk = $('fBlock').checked;
     var upper = [], lower = [];
     CAFES.forEach(function (c) {
-      if (!matchBase(c, ctx)) return;
-      if (c[9] === 'O') { if (blk && c[15]) return; if (isExcluded(c, ex)) { exN++; return; } upper.push(c); return; }
-      if (okOnly && !later) return;
-      if (c[15] && blk) return;   // 진입불가는 '진입불가 제외'를 끈 경우에만 하단에 들어간다
-      if (isExcluded(c, ex)) { exN++; return; }
-      lower.push(c);
+      if (!matchCat(c, ctx)) return;
+      var w = whyOut(c, ctx, ex);
+      if (w) { why[w] = (why[w] || 0) + 1; return; }
+      (c[9] === 'O' ? upper : lower).push(c);
     });
-    run.stat = { noH: ctx.noH, exN: exN };
+    run.stat = { noH: ctx.noH, why: why };
     return { upper: upper, lower: lower };
   }
   function sorter() {
@@ -725,13 +763,13 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
   }
   function run() {
     if (!D) return;
-    markPreset();
+    renderSel();
     var r = build(); window.__last = r;
     $('resCnt').textContent = r.total.toLocaleString() + '곳';
     var meta = ['발행 당장 가능 ' + r.nUpper.toLocaleString() + '곳' + (r.nLower ? ' · 발행 추후 가능(하단) ' + r.nLower.toLocaleString() + '곳' : '')];
     if ($('fTop').value !== '0') meta.push('상위 ' + $('fTop').value + '곳은 상·하단 블록마다 ' + ($('fSplit').checked ? '시트별로 ' : '') + '적용 (적용 전 ' + r.before.toLocaleString() + '곳)');
-    var exN = (run.stat || {}).exN || 0;
-    if (exN) meta.push('제외어로 뺀 카페 ' + exN.toLocaleString() + '곳');
+    var why = (run.stat || {}).why || {}, wk = Object.keys(why).sort(function (a, b) { return why[b] - why[a]; });
+    if (wk.length) meta.push('제외 사유: ' + wk.map(function (k) { return k + ' ' + why[k].toLocaleString(); }).join(' · '));
     if (r.indiv) meta.push('개별 제외 ' + r.indiv.toLocaleString() + '곳');
     if ($('fSplit').checked) meta.push('시트 ' + r.groups.length + '개: ' + r.groups.map(function (g) { return g.name + ' ' + (g.upper.length + g.lower.length); }).join(' · '));
     $('resMeta').textContent = meta.join(' · ');
@@ -909,6 +947,21 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     var sortKeep = $('fSort').value; resetCond(); $('fSort').value = sortKeep;
     var exWords = extractEx(f.all);   // '레몬테라스 제외' 류
     var catTxt = stripEx(f.cat);
+    /* '회원수 내림차순' 류 정렬 문구 */
+    var SORT_RE = /(?:회원\s*수?\s*)?(?:(내림\s*차순|많은\s*순(?:으로|서)?|높은\s*순(?:으로|서)?)|(오름\s*차순|적은\s*순(?:으로|서)?|낮은\s*순(?:으로|서)?)|((?:카페명|가나다)\s*순(?:으로|서)?))(?:\s*(?:정렬|으로))*/g;
+    var sm = SORT_RE.exec(f.all);
+    if (sm) { $('fSort').value = sm[1] ? 'mem' : (sm[2] ? 'memAsc' : 'name'); msg.push({ mem: '회원수 내림차순', memAsc: '회원수 오름차순', name: '카페명순' }[$('fSort').value]); }
+    var noSort = function (t) { return String(t).replace(SORT_RE, ' '); };
+    catTxt = noSort(catTxt); f.etc = f.etc.map(noSort); f.region = noSort(f.region);
+    /* 카테고리 라벨 없이 '서울 맘카페' 처럼 적은 경우: 프리셋 이름을 카테고리로 */
+    if (!catTxt.trim()) {
+      var found = [];
+      PRESETS.slice().sort(function (a, b) { return b.n.length - a.n.length; }).forEach(function (p) {
+        f.etc = f.etc.map(function (t) { var u = stripEx(t); if (u === ' ' || u.indexOf(p.n) < 0) return t; found.push(p.n); return t.replace(p.n, ' '); });
+      });
+      catTxt = found.filter(function (v, i, a) { return a.indexOf(v) === i; }).join(' ');
+    }
+    var catRegs = [];
     /* 카테고리: 프리셋·대카테고리·세부 키워드를 +,/·& 로 쪼개 모두 함께 선택 */
     if (catTxt.trim()) {
       var plan = planCat(catTxt), names = [];
@@ -922,12 +975,13 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
         CAFES.forEach(function (c) { if (c[3] && norm(c[3]).indexOf(n) >= 0) subh[c[3]] = 1; });
         var sk = Object.keys(subh);
         if (sk.length) { sk.forEach(function (x) { S.subs.add(x); }); S.cl.push({ c1: [], subs: sk }); names.push('세부 ' + tk); return; }
+        if (regionSet()[norm(regionTerm(tk))]) { catRegs.push(regionTerm(tk)); return; }   // '서울 맘카페' 의 지역은 키워드가 아니라 지역 조건
         if (kws.indexOf(tk) < 0) kws.push(tk); names.push('카페명 키워드 ' + tk);
       });
       if (!S.cl || !S.cl.length) S.cl = null;
       $('kw').value = kws.join(', ');
       if (!plan.presets.length) S.preset = '';
-      if (plan.tokens.length) msg.push((plan.presets.length ? '추가 ' : '카테고리 ') + names.join(' · '));
+      if (names.length) msg.push((plan.presets.length ? '추가 ' : '카테고리 ') + names.join(' · '));
     }
     /* 제외어: 원문의 '○○ 제외' 를 제외 칸에 합친다 */
     var curEx = terms($('ex').value);
@@ -948,7 +1002,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     if (/카테고리\s*별|시트\s*(별|분리|나눠|따로)/.test(low)) { $('fSplit').checked = true; msg.push('카테고리별 시트'); }
     if (/추후|계정\s*작업\s*후|하단\s*포함/.test(low)) { $('fLater').checked = true; msg.push('추후 가능 하단 포함'); }
     /* 지역: 라벨 값 + 기타 요청사항 중 지역으로 보이는 토큰 */
-    var rs = regionSet(), regs = [];
+    var rs = regionSet(), regs = catRegs;
     var pool = stripEx((f.region ? f.region + ',' : '') + f.etc.join(','));
     pool.replace(/[345]\s*계정\s*(이상)?/g, ' ').replace(/고\s*위험(도)?(\s*카페)?(는|은)?|(계정\s*)?위험도\s*(점수\s*)?\d*\s*(점)?(↑)?/g, ' ').replace(/상위\s*\d+\s*곳?|\d+\s*곳|top\s*\d+/ig, ' ').replace(/v?vip\s*[^,，\s]*/ig, ' ')
         .replace(/카테고리\s*별|시트\s*(별|분리|나눠|따로)|추후\s*가능?|하단\s*포함/g, ' ')
@@ -1019,6 +1073,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
       if (/등급\s*하락|하락/.test(rest)) { status = '하락'; }
       if (/활동\s*정지|활\s*정|활정/.test(rest)) { status = '활정'; }
       if (/탈퇴|강퇴/.test(rest)) { status = '탈퇴'; }   // 탈퇴·강퇴 키워드는 자동으로 탈퇴(T)
+      rest = rest.replace(/(?:전\s*|모든\s*)계정|계정\s*(?:전부|전체|모두)/g, function () { all = true; return ' '; }).replace(/→|⇒|➜|->|=>|[:：]/g, ' ');
       if (/전부|전체|모두|올/.test(rest)) all = true;
       rest = rest.replace(/등급\s*하락|활동\s*정지|활\s*정|하락|탈퇴|강퇴|전부|전체|모두/g, ' ').replace(/[(),/·|]+/g, ' ');
       var toks = rest.split(/\s+/).filter(Boolean), nameT = [], ids = [], seenId = false;
@@ -1055,7 +1110,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     $('pv').querySelector('tbody').innerHTML = PV.map(function (p, i) {
       var m = p.match ? '<span class="ok">✓</span> ' + esc(p.match[0]) : '<span class="ng">미매칭</span> ' + esc(p.cafe) + '<br><input type="text" data-fix="' + i + '" list="fixNames" placeholder="카페명·URL 입력 후 선택" autocomplete="off" style="margin-top:4px;min-width:200px">' + (p.fixMsg ? '<br><span class="warn">' + esc(p.fixMsg) + '</span>' : '');
       var st = '<select data-st="' + i + '">' + ['활정', '하락', '탈퇴'].map(function (k) { return '<option value="' + k + '"' + (p.status === k ? ' selected' : '') + '>' + ST_LABEL[k] + '</option>'; }).join('') + '</select>';
-      return '<tr><td>' + (i + 1) + '</td><td>' + m + '</td><td>' + esc(p.url) + '</td><td>' + (p.ids.length ? esc(p.ids.join(', ')) : '<span class="note">전부(O인 계정만)</span>') + '</td><td>' + st + '</td><td>' + (p.result || '') + '</td><td><button class="btn sec" data-del="' + i + '" type="button" style="padding:4px 8px">삭제</button></td></tr>';
+      return '<tr><td>' + (i + 1) + '</td><td>' + m + '</td><td>' + esc(p.url) + '</td><td>' + (p.ids.length ? esc(p.ids.join(', ')) : '<b class="badge wn">전계정</b> <span class="note">O인 계정만</span>') + '</td><td>' + st + '</td><td>' + (p.result || '') + '</td><td><button class="btn sec" data-del="' + i + '" type="button" style="padding:4px 8px">삭제</button></td></tr>';
     }).join('') || '<tr><td colspan="7" class="note">붙여넣은 보고가 여기에 정리됩니다.</td></tr>';
     var has = PV.length > 0;
     ['send', 'dry', 'copyTxt', 'clr', 'copyTsv'].forEach(function (id) { $(id).disabled = !has; });
@@ -1086,6 +1141,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     var nT = PV.filter(function (p) { return p.status === '탈퇴'; }).length;
     if (!dry && !confirm(PV.length + '건을 시트에 실제로 반영합니다(X ' + (PV.length - nT) + ' · T ' + nT + '). 계속할까요?')) return;
     $('sendMsg').textContent = '전송 중…';
+    var snap = PV.map(function (p) { return { cafe: p.match ? p.match[0] : p.cafe, n: p.ids.length, status: p.status }; });
     gasPost({ action: 'update', dryRun: !!dry, items: PV.map(function (p) { return { cafe: p.match ? p.match[0] : p.cafe, url: p.url, ids: p.ids, all: !p.ids.length, status: p.status }; }) }).then(function (j) {
       if (!j.ok) { $('sendMsg').innerHTML = '<span class="warn">실패: ' + esc(j.error || '알 수 없는 오류') + '</span>'; return; }
       (j.results || []).forEach(function (res, i) {
@@ -1095,8 +1151,26 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
       });
       renderPv();
       $('sendMsg').textContent = dry ? '시험 완료: 시트는 바꾸지 않았습니다.' : '반영 ' + j.wrote + '칸 · 약 90초 뒤 cafe_data.json 동기화가 예약되었습니다. 아래 이력에서 되돌릴 수 있습니다.';
-      if (!dry) { loadHist(); loadKpiX(true); }
+      if (!dry) { loadHist(); loadKpiX(true); reportBtn(j, snap); }
     }).catch(function (e) { $('sendMsg').innerHTML = '<span class="warn">전송 실패: ' + esc(e.message) + ' — 웹앱 배포·권한을 확인하거나 [전달 문구 복사]를 쓰세요.</span>'; });
+  }
+
+  /* 실제 반영 뒤: 카톡·워크에 붙일 결과 요약 */
+  function reportText(j, snap) {
+    var ok = [], ng = [], d = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+    (j.results || []).forEach(function (res, i) {
+      var p = snap[i]; if (!p) return;
+      var who = p.n ? '계정 ' + (res.done || []).concat(res.same || []).length + '/' + p.n : '전계정';
+      if (res.ok) ok.push((ok.length + 1) + '. ' + p.cafe + ' · ' + who + ' ' + ST_LABEL[p.status] + ' (변경 ' + res.done.length + '칸' + ((res.same || []).length ? ', 기존 동일 ' + res.same.length : '') + ')');
+      else ng.push('- ' + p.cafe + ' · ' + (res.reason || ('못 찾음: ' + (res.miss || []).join(', '))) + ((res.done || []).length ? ' (일부 ' + res.done.length + '칸은 반영)' : ''));
+    });
+    return ['[활정·탈퇴 시트 반영 결과] ' + d, '성공 ' + ok.length + '건 · 실패 ' + ng.length + '건 · ' + j.wrote + '칸 변경'].concat(ok, ng.length ? ['', '[미반영 · 확인 필요]'].concat(ng) : []).join('\n');
+  }
+  function reportBtn(j, snap) {
+    var text = reportText(j, snap), b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn'; b.textContent = '보고 멘트 복사'; b.style.marginLeft = '8px';
+    b.addEventListener('click', function () { copyText(text, function (ok) { b.textContent = ok ? '복사됨 ✓' : '복사 실패'; }); });
+    $('sendMsg').appendChild(b);
   }
 
   /* ═════════ 최근 반영 이력 (탭 B·C 공용) ═════════ */
@@ -1129,6 +1203,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
   /* ═════════ 탭 C · 발행 가능 계정 찾기 ═════════ */
   var CUR_C = null;        // {kind:'lookup', item} | {kind:'xq'}
   var ACC = [];            // 화면에 그린 계정(복사용)
+  var C_SEQ = 0, C_TIMER = 0;
   var CUR_X = [];          // 화면의 탈퇴 대기(X) 묶음 {cafe,url,ids} — 일괄 반영용
   var RECENT_KEY = 'sp_staff_c_recent';
   function recentGet() { try { return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); } catch (e) { return []; } }
@@ -1168,15 +1243,22 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
   function cLookup(it) { CUR_C = { kind: 'lookup', item: it }; cRefresh(); }
   function cRefresh(force) {
     if (!CUR_C) return;
-    $('cMsg').textContent = '시트 조회 중…'; 
+    var seq = ++C_SEQ, t0 = Date.now();
+    var tick = function () { var n = Math.round((Date.now() - t0) / 1000); $('cMsg').textContent = '시트 조회 중… ' + n + '초' + (n >= 8 ? ' (시트 응답이 느립니다. 25초가 넘으면 중단합니다)' : ''); };
+    tick(); clearInterval(C_TIMER); C_TIMER = setInterval(tick, 1000);
     var req = CUR_C.kind === 'xq' ? { action: 'x_queue' } : { action: 'lookup', cafe: CUR_C.item.cafe, url: CUR_C.item.url };
     if (force === true) req.force = true;   // 캐시 건너뛰고 시트에서 새로 읽기
     gasPost(req).then(function (j) {
+      if (seq !== C_SEQ) return;
+      clearInterval(C_TIMER);
       if (!j.ok) { $('cMsg').innerHTML = '<span class="warn">' + esc(j.error || '조회 실패') + '</span>'; $('cOut').innerHTML = ''; return; }
       $('cMsg').textContent = '';
       ACC = [];
       if (CUR_C.kind === 'xq') cRenderX(j); else { recentAdd(CUR_C.item); cRenderLookup(j); }
-    }).catch(function (e) { $('cMsg').innerHTML = '<span class="warn">전송 실패: ' + esc(e.message) + '</span>'; });
+    }).catch(function (e) { if (seq !== C_SEQ) return; clearInterval(C_TIMER); $('cMsg').innerHTML = '<span class="warn">전송 실패: ' + esc(e.message) + '</span>'; });
+  }
+  function urlTag(url) {
+    return url ? '<span style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap"><a href="' + esc(url) + '" target="_blank" rel="noopener" style="word-break:break-all">' + esc(url) + '</a><button class="mini" type="button" data-cpurl="' + esc(url) + '">URL 복사</button></span>' : '';
   }
   function usageBadge(u) {
     if (u === '활용 중') return '<span class="badge on">활용 중</span>';
@@ -1197,7 +1279,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
   function cRenderLookup(j) {
     CUR_X = j.matches.map(function (m) { return { cafe: m.cafe, url: m.url, ids: m.x.map(function (a) { return a.id; }) }; });
     $('cOut').innerHTML = j.matches.map(function (m, mi) {
-      var head = '<h2>' + esc(m.cafe) + ' <span class="note">시트 ' + m.row + '행 · 가능(H) ' + m.h + ' · <a href="' + esc(m.url) + '" target="_blank" rel="noopener">카페 열기</a> · <button class="mini" type="button" data-force="1" title="캐시를 건너뛰고 시트에서 다시 읽기">시트에서 새로고침</button></span></h2>';
+      var head = '<h2>' + esc(m.cafe) + ' <span class="note">시트 ' + m.row + '행 · 가능(H) ' + m.h + ' · <button class="mini" type="button" data-force="1" title="캐시를 건너뛰고 시트에서 다시 읽기">시트에서 새로고침</button></span></h2><div style="margin:2px 0 6px">' + urlTag(m.url) + '</div>';
       var g1 = '<h2 class="good" style="margin-top:8px">✅ 발행 가능 (O) ' + m.ok.length + '</h2>' + (m.ok.map(function (a) { return accCard(a, m.cafe, m.url, 'ok'); }).join('') || '<p class="note">발행 가능한 계정이 없습니다.</p>');
       var g2 = '<h2 style="margin-top:12px;color:#8a5a00">⏳ 탈퇴 대기 (X) ' + m.x.length + (m.x.length ? ' <button class="mini t" type="button" data-bulk="' + mi + '">탈퇴 완료(T) 일괄 반영</button>' : '') + '</h2>' + (m.x.map(function (a) { return accCard(a, m.cafe, m.url, 'x'); }).join('') || '<p class="note">탈퇴 대기 계정이 없습니다.</p>');
       var g3 = '<details style="margin-top:12px"><summary><b>🚫 탈퇴 완료 (T) ' + m.t.length + '</b></summary>' + (m.t.length ? '<p class="note">' + m.t.map(function (a) { return esc(a.id) + (a.name ? '(' + esc(a.name) + ')' : ''); }).join(' · ') + '</p>' : '<p class="note">없음</p>') + '</details>';
@@ -1208,7 +1290,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     CUR_X = j.cafes.map(function (c) { return { cafe: c.cafe, url: c.url, ids: c.accounts.map(function (a) { return a.id; }) }; });
     $('cOut').innerHTML = '<div class="card"><h2>⏳ 탈퇴 대기 (X) 전체 <span class="cnt">' + j.total + '계정 · ' + j.cafes.length + '개 카페</span> ' + (j.total ? '<button class="mini t" type="button" data-bulk="all">탈퇴 완료(T) 일괄 반영</button> ' : '') + '<button class="mini" type="button" data-force="1" title="캐시를 건너뛰고 시트에서 다시 읽기">시트에서 새로고침</button></h2>' +
       (j.cafes.map(function (c) {
-        return '<div style="margin-top:8px"><b>' + esc(c.cafe) + '</b> <span class="note">시트 ' + c.row + '행 · <a href="' + esc(c.url) + '" target="_blank" rel="noopener">카페 열기</a></span>' +
+        return '<div style="margin-top:8px"><b>' + esc(c.cafe) + '</b> <span class="note">시트 ' + c.row + '행</span> ' + urlTag(c.url) +
           c.accounts.map(function (a) { return accCard({ id: a.id, name: a.name, ip: a.ip, usage: a.usage }, c.cafe, c.url, 'x'); }).join('') + '</div>';
       }).join('') || '<p class="note">탈퇴 대기(X) 계정이 없습니다.</p>') + '</div>';
   }
@@ -1252,6 +1334,8 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
   function cClick(e) {
     var bk = e.target.closest('[data-bulk]'); if (bk) { cBulk(bk); return; }
     if (e.target.closest('[data-force]')) { cRefresh(true); return; }
+    var cu = e.target.closest('[data-cpurl]');
+    if (cu) { copyText(cu.getAttribute('data-cpurl'), function (ok) { cu.textContent = ok ? '복사됨 ✓' : '복사 실패'; setTimeout(function () { cu.textContent = 'URL 복사'; }, 1200); }); return; }
     var cp = e.target.closest('[data-cp]');
     if (cp) {
       var a = ACC[+cp.getAttribute('data-k')], val = a.id, old = cp.textContent;
@@ -1285,6 +1369,7 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     ['반려동물', /반려|애완|펫/],
     ['뷰티', /뷰티|화장품|미용/],
     ['건기식/의약', /건기식|건시긱|의약|약품|약국|영양|^건강$|다이어트/],
+    ['식품/F&B', /^마트행사$/],   // '마트 행사' = 마트 먹거리 카페 바이럴(세이브존 등). 핫딜 게시가 아니다
     ['행사/핫딜', /행사|헹사|핫딜|공구|팝업(?!.*육아)|캠페인|이벤트|공모전|배포/],
     ['자동차', /자동차|차량|바이크/],
     ['금융/부동산', /금융|카드(?!뉴스)|주식|재테크|부동산|코인|보험/],
@@ -1471,10 +1556,16 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
     return (D_LOAD_P = Promise.all([dGet('data/cafe_feed.json'), dGet('references_data.json')]).then(function (a) {
       var rows = [];
       D_ARCH = a[0].archive || null;
+      var raw = {}; (a[0].items || []).forEach(function (x) { raw[x.url] = x.category_raw; });
+      /* 핫딜 탭에 섞인 마트 행사 카페 바이럴: '판매처)' 말머리가 없고, 피드 분류가 '마트 행사'이거나 제목이 오프라인 마트 행사면 카페 채널로 */
+      var martViral = function (r) { return /cafe\.naver\.com/i.test(r.u) && !/^[^)]{1,20}\)/.test(r.n) && (raw[r.u] === '마트 행사' || /세이브존|마트\s*행사/.test(r.n)); };
       Object.keys(a[1]).forEach(function (k) {
         if (!Array.isArray(a[1][k])) return;
         a[1][k].forEach(function (g) { (g.rows || []).forEach(function (r) {
-          rows.push(dItem({ date: r.d, cafe: r.cname, title: r.n, url: r.u, cat: k === 'insta' ? g.label : (r.cat || r.k || g.label), ch: k, metric: r.m }));
+          var x = dItem({ date: r.d, cafe: r.cname, title: r.n, url: r.u, cat: k === 'insta' ? g.label : (r.cat || r.k || g.label), ch: k, metric: r.m });
+          if (k === 'hotdeal' && martViral(r)) { x.ch = 'cafe'; x.major = '식품/F&B'; x.sub = '마트 행사'; }
+          if (k === 'hotdeal' && /일반 배포/.test(g.label)) x.ch = '';   // 커뮤니티 일반 배포 글은 핫딜이 아니다('전체'에서만)
+          rows.push(x);
         }); });
       });
       return (D_POOL = dUniq(rows.concat(dFeedRows(a[0]))));
@@ -1518,7 +1609,10 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
         if (!Array.isArray(list)) throw new Error('응답 형식');
         return dUniq(list.map(function (x) {
           var m = x.m || [x.v ? '조회 ' + Number(x.v).toLocaleString() : '', x.c ? '댓글 ' + x.c : ''].filter(Boolean).join(' · ');
-          return dItem({ date: x.d || x.date, cafe: x.cname || x.cafe, title: x.n || x.title, url: x.u || x.url, cat: x.cat || x.k || x.category || x.category_raw, ch: x.channel, metric: m });
+          var url = x.u || x.url, cat = x.cat || x.k || x.category || x.category_raw, ch = x.channel;
+          /* 카페 글은 분류나 유형에 '핫딜'이 있을 때만 핫딜 채널로 본다 */
+          if (ch === 'hotdeal' && /cafe\.naver\.com/i.test(url) && !/핫딜/.test((cat || '') + ' ' + (x.t || ''))) ch = 'cafe';
+          return dItem({ date: x.d || x.date, cafe: x.cname || x.cafe, title: x.n || x.title, url: url, cat: cat, ch: ch, metric: m });
         }));
       })
       .catch(function (e) { throw e.name === 'AbortError' ? new Error('응답 시간 초과') : (e instanceof TypeError ? new Error('연결 차단 또는 서버 미응답') : e); })
@@ -1618,7 +1712,10 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
       D_HITS.forEach(function (x) { x._k = dNum(x.metric, key); if (x._k >= 0) measured++; });
       D_HITS.sort(function (a, b) { return b._k - a._k || (a.date < b.date ? 1 : a.date > b.date ? -1 : 0); });
     } else D_HITS.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
-    $('dMsg').textContent = '검색 결과 ' + D_HITS.length.toLocaleString() + '건 · ' + D_SRC + (key ? ' · ' + key + '수 있는 ' + measured.toLocaleString() + '건을 위에 정렬' : '');
+    var chN = D_F.ch ? D_BASE.filter(function (x) { return x.ch !== D_F.ch; }).length : 0;
+    var out = [['채널', chN], ['기간', D_BASE.length - chN - inCh.length], ['분류', inCh.length - D_HITS.length]].filter(function (a) { return a[1] > 0; });
+    var outTxt = out.length ? ' · 필터로 제외: ' + out.map(function (a) { return a[0] + ' ' + a[1].toLocaleString() + '건'; }).join(' · ') : '';
+    $('dMsg').textContent = '검색 결과 ' + D_HITS.length.toLocaleString() + '건' + outTxt + ' · ' + D_SRC + (key ? ' · ' + key + '수 있는 ' + measured.toLocaleString() + '건을 위에 정렬' : '');
     dAlt();
     D_SHOWN = 0; $('dTb').querySelector('tbody').innerHTML = ''; $('dTbw').scrollTop = 0;
     dMore();
