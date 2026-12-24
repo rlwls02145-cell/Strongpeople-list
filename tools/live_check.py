@@ -49,9 +49,13 @@ MARKERS = {
 MK_PAGES = ["proposal.html?type=1", "proposal.html?type=2", "proposal.html?type=3", "proposal.html?type=5"]
 
 
+# Cloudflare 가 urllib 기본 User-Agent 를 403 으로 막는다
+UA = "Mozilla/5.0 (compatible; StrongpeopleLiveCheck/1.0)"
+
+
 def fetch(url, binary=False):
     sep = "&" if "?" in url else "?"
-    req = urllib.request.Request(f"{url}{sep}_lc={random.randint(10**6, 10**7)}", headers={"Cache-Control": "no-cache"})
+    req = urllib.request.Request(f"{url}{sep}_lc={random.randint(10**6, 10**7)}", headers={"Cache-Control": "no-cache", "User-Agent": UA})
     with urllib.request.urlopen(req, timeout=30) as r:
         data = r.read()
         return r.status, data if binary else data.decode("utf-8", "replace")
@@ -277,7 +281,7 @@ def main():
     a = ap.parse_args()
     base = a.base if a.base.endswith("/") else a.base + "/"
     try:  # 미응답이면 대체 주소 없이 바로 실패
-        urllib.request.urlopen(urllib.request.Request(base + "index.html", method="HEAD"), timeout=10).close()
+        urllib.request.urlopen(urllib.request.Request(base + "index.html", method="HEAD", headers={"User-Agent": UA}), timeout=10).close()
     except Exception as e:  # noqa: BLE001
         print(f"FAIL 1건\n - 점검 주소 미응답: {base} ({str(e)[:70]})")
         sys.exit(1)

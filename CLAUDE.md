@@ -229,7 +229,7 @@
 
 ### 원본 구글 시트 (공개 읽기 / `tools/refresh.py` 연동)
 - **강한사람들_카페리스트(총정리)** (핫딜·커뮤니티 단가표 + 카페 3,000개+): `https://docs.google.com/spreadsheets/d/1xXx0xDj4ri0iQXWkO5F6FxmNpOzcugdpw23aRFnbLpE/edit`
-- **SPA_언론사 매체 리스트2** (언론사 261지면 / 116개 매체): `https://docs.google.com/spreadsheets/d/1A3J-Kbp4Z2j4ImcpKTsHrp0Gs3JmL8BNmAENPCuzZpA/edit?gid=1027440759`
+- **SPA_언론사 매체 리스트2** (파일 265행 · 중단 제외 263지면 / 116개 매체): `https://docs.google.com/spreadsheets/d/1A3J-Kbp4Z2j4ImcpKTsHrp0Gs3JmL8BNmAENPCuzZpA/edit?gid=1027440759`
 
 ## 제안서(proposal) 고정 규칙 — 2026-12-13
 - 인사이트 캡션은 원본 화면의 숫자만 쓴다(`조회 계정`·`광고 포함` 구분 유지). 캡처에 없는 합계·비율은 쓰지 않는다.
