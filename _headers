@@ -1,0 +1,15 @@
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/assets/*
+  Cache-Control: public, max-age=3600
+
+/*.json
+  Cache-Control: public, max-age=300
+
+# assets 안 JSON은 위 두 규칙에 모두 걸려 값이 쉼표로 합쳐진다. 떼고 300초만 다시 건다.
+/assets/*.json
+  ! Cache-Control
+  Cache-Control: public, max-age=300

@@ -179,7 +179,7 @@
   if (shell && shell.tagName !== 'MAIN' && shell.parentNode && !document.body.classList.contains('has-rail')) shell.parentNode.insertBefore(sec, shell.nextSibling);
   /* 회사 푸터는 항상 맨 아래: 끝 CTA → 담당자 명함 → 푸터 */
   var last = document.querySelector('footer.foot');
-  if (!last || /guide\.html$/.test(location.pathname)) return;
+  if (!last || /\/guide(\.html)?$/.test(location.pathname)) return;
   var band = document.querySelector('.spband');
   if (band && (sec.compareDocumentPosition(band) & Node.DOCUMENT_POSITION_FOLLOWING)) band.parentNode.insertBefore(sec, band.nextSibling);
   sec.parentNode.insertBefore(last, sec.nextSibling);

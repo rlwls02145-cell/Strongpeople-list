@@ -10,7 +10,7 @@
     var send = function (kind) {
       try {
         var path = loc.pathname;
-        if (path.endsWith('/proposal.html')) {
+        if (/\/proposal(\.html)?$/.test(path)) {
           var type = new URLSearchParams(loc.search).get('type');
           if (/^[1-5]$/.test(type || '')) path += '?type=' + type;
         }
@@ -24,7 +24,7 @@
     send('view');
     document.addEventListener('click', function (e) {
       try {
-        if (e.target.closest('a[href*="tally.so"], a[href*="guide.html"]')) send('cta');
+        if (e.target.closest('a[href*="tally.so"], a[href*="guide"]')) send('cta');
       } catch (x) {}
     }, true);
   } catch (e) {}
