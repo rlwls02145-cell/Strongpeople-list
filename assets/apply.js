@@ -7,7 +7,9 @@
   function srcOf(href) {
     var m = /[?&]source=([\w-]+)/.exec(href || '');
     if (m) return m[1];
-    return /proposal-in-/.test(location.pathname) ? 'inbound' : 'outbound';
+    if (/proposal-in-/.test(location.pathname)) return 'inbound';
+    if (/proposal/.test(location.pathname)) return 'outbound';
+    return (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
   }
   function build() {
     if (box) return box;

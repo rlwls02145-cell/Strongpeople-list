@@ -82,6 +82,8 @@ def main():
                 n = masked.count("\n", 0, m.start()) + 1
                 errs.append(f"[~요체] {f.relative_to(ROOT).as_posix()}:{n} …{text[max(0, m.start() - 30): m.end() + 10].strip()}…")
         for n, line in enumerate(text.splitlines(), 1):
+            if f.suffix == '.html' and re.search(r'''tally\.so/r/GezMLZ["']''', line):
+                errs.append(f"[source 없는 탈리 링크] {f.name}:{n}")
             for name, pat in RULES:
                 hay = line.replace(ONEPLUS_OK, '') if name == '1+1 미적용' and f.name in ('products.html', 'sns-products.html') else line
                 m = re.search(pat, hay)

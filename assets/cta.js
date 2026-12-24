@@ -108,8 +108,8 @@
 })();
 
 (function () {
-  var TALLY = 'https://tally.so/r/GezMLZ' + (/proposal-in-/.test(location.pathname) ? '?source=inbound' : /proposal/.test(location.pathname) ? '?source=outbound' : '');
   var file = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
+  var TALLY = 'https://tally.so/r/GezMLZ' + (/proposal-in-/.test(location.pathname) ? '?source=inbound' : /proposal/.test(location.pathname) ? '?source=outbound' : '?source=' + file);
   document.body.classList.add('p-' + file);
   var KAKAO = (file === 'sns-products' || file === 'instagram') ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';
   var COPY = {
@@ -216,7 +216,7 @@
     var agency = prop && type === 4;
     var tel = file === 'instagram' ? 'tel:01028784616' : 'tel:18009014';
     var kakao = (file === 'sns-products' || file === 'instagram' || (prop && type === 5)) ? 'https://pf.kakao.com/_xezeMn' : 'https://pf.kakao.com/_dMQyG';
-    var src = /proposal-in-/.test(location.pathname) ? '?source=inbound' : prop ? '?source=outbound' : '';
+    var src = /proposal-in-/.test(location.pathname) ? '?source=inbound' : prop ? '?source=outbound' : '?source=' + file;
     nav.innerHTML = a('t', tel, '전화', '전화 상담') + a('k', kakao, '카톡', '카카오톡 상담')
       + (agency ? '' : a('p', 'https://tally.so/r/GezMLZ' + src, '무료 샘플', '무료 샘플 받기'));
   }
