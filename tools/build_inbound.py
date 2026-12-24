@@ -367,15 +367,17 @@ def build(src, n, spec):
     if c != 1:
         fail("유형 전환 스크립트 %d회" % c)
     tail = swap(tail, "var KEY = 'sp.proposal.toggles.v10';", "var KEY = 'sp.proposal.in%d.toggles.v1';" % n)
-    # precision.js 를 고쳤으므로 원본 버전보다 하나 올려 캐시를 비운다(원본 버전 번호는 수시로 바뀐다)
-    tail, hit = re.subn(r"(\./assets/precision\.js\?v=)(\d+)", lambda m: m.group(1) + str(int(m.group(2)) + 1), tail)
-    if hit != 1:
-        raise SystemExit("[build_inbound] 실패: precision.js 연결 %d회(기대 1회)" % hit)
     hit = len(re.findall(r'<script src="\./assets/cta\.js(?:\?v=\d+)?"', tail))  # 버전은 원본 그대로
     if hit != 1:
         fail("cta.js 연결 %d회(기대 1회)" % hit)
 
-    html = "\n".join([head, top, art, cta, tail])
+    # 대표 사례 6건: proposal.html 의 마운트 요소를 그대로 가져온다
+    case = re.search(r'<div class="wrap hide-t3"><div data-spcase="all"[^>]*></div></div>', src)
+    if not case:
+        fail("대표 사례 마운트 없음")
+    cases = case.group(0) + '\n<script defer src="./assets/cases.js?v=1"></script>\n'
+
+    html = "\n".join([head, top, art, cases, cta, tail])
     html = html.replace("GezMLZ?source=outbound", "GezMLZ?source=inbound")
     html = html.replace("<!DOCTYPE html>", "<!DOCTYPE html>\n<!-- %s : tools/build_inbound.py 가 만든 파일. 직접 고치지 않는다. -->" % name, 1)
     html = re.sub(r'<script>\n/\* 실제 진행 사례 미니 프리뷰.*?</script>\n', '', html, flags=re.S)  # proposal 전용 사례 스크립트는 인바운드에 불필요

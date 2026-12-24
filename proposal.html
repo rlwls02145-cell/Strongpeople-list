@@ -595,12 +595,12 @@
 <link rel="stylesheet" href="./assets/site.css?v=6">
 <link rel="stylesheet" href="./assets/editorial.css">
 <link rel="stylesheet" href="./assets/fx.css?v=5">
-<link rel="stylesheet" href="./assets/precision.css?v=41">
-<link rel="stylesheet" href="./assets/mobile.css?v=2">
+<link rel="stylesheet" href="./assets/precision.css?v=42">
+<link rel="stylesheet" href="./assets/mobile.css?v=3">
 <link rel="stylesheet" href="./assets/system.css?v=13">
-<link rel="stylesheet" href="./assets/unify.css?v=8">
+<link rel="stylesheet" href="./assets/unify.css?v=9">
 <script src="./assets/unify.js?v=4" defer></script>
-<script src="./assets/power-threads.js?v=1" defer></script>
+<script src="./assets/power-threads.js?v=4" defer></script>
 <style id="hero-weapon-card">
 /* 주 CTA 1개만 청록 채움 */
 html body article.type .hero .hero-act a.hero-cta.hero-cta.hero-cta.hero-cta{background:#8FCBD2!important;border-color:#8FCBD2!important;color:#0B0B0B!important}
@@ -680,7 +680,7 @@ body.pv-on .jump{top:calc(var(--topbar) + 44px)}
 .tg-ig .pg8c{overflow:hidden}
 </style>
 <link rel="stylesheet" href="./assets/space.css?v=3">
-<link rel="stylesheet" href="./assets/nav.css?v=7">
+<link rel="stylesheet" href="./assets/nav.css?v=8">
 <style>
 /* 17차 4B: 상단 탐색 4종 + type 2·4 히어로 우측 요약 카드 */
 html body header.topbar .spnav.spnav>a:first-child{margin-left:auto!important}
@@ -1819,7 +1819,7 @@ html body article.type .hero .hero-side span{display:block;font-size:12px;font-w
           <li><span>인스타 파워페이지 · 지면별 건당</span><b>30만~60만 원</b></li>
           <li><span>2개 · 3개 · 4개 이상 묶음</span><b>10% · 15% · 20% 할인</b></li>
         </ul>
-        <p class="tp-f">단독 부킹은 스토리나 하이라이트 중 하나를 제공합니다. 지면별 단가와 인사이트 캡처는 아래 인스타 섹션에 있습니다.</p>
+        <p class="tp-f">대표 8곳 단독 진행 시 스토리 또는 하이라이트 중 1종 지원. 지면별 단가와 인사이트 캡처는 아래 인스타 섹션에 있습니다.</p>
         <div class="ch-btns">
           <a href="./sns-products.html?client=1" target="_blank" rel="noopener"><b>SNS 상품 전체 단가</b><em>파워페이지·스레드·콘텐츠 제작</em></a>
           <a href="#t4-insta"><b>인스타 지면별 단가표</b><em>지면별 단가 · 인사이트 캡처 10장</em></a>
@@ -1947,7 +1947,7 @@ html body article.type .hero .hero-side span{display:block;font-size:12px;font-w
     <section class="sec" id="t4-insta">
       <p class="kicker"><b>04</b> Instagram <i></i></p>
       <h2>인스타 지면 단가표</h2>
-      <p class="lede">단독 부킹은 스토리나 하이라이트 중 하나를 제공합니다. (VAT 별도)</p>
+      <p class="lede">대표 8곳 단독 진행 시 스토리 또는 하이라이트 중 1종 지원. (VAT 별도)</p>
       <div class="pg8">
             <a class="pg8c" href="https://www.instagram.com/p/DTSSmg4lbe_/" target="_blank" rel="noopener"><b>일상의 모든것</b><span>정보·일상</span><em>팔로워 64.6만</em><i>500,000원</i><u>게시물 보기 ↗</u></a>
             <a class="pg8c" href="https://www.instagram.com/reel/DcSpRFqjlJ8/" target="_blank" rel="noopener"><b>남녀생활백서</b><span>정보·공감</span><em>팔로워 39.4만</em><i>400,000원</i><u>게시물 보기 ↗</u></a>
@@ -2255,7 +2255,7 @@ html body article.type .hero .hero-side span{display:block;font-size:12px;font-w
       <p class="kicker"><b>04</b> Naver close <i></i></p>
       <h2>인스타 다음엔 <br>네이버 상품을 붙입니다.</h2>
       <p class="lede">(주)강한사람들 상품 중 4개입니다. 표기 단가는 VAT 별도입니다.</p>
-<style id="b11-css">
+<style id="b11-css-2">
 .b11box{margin:16px 0 4px;padding:14px 16px;border-radius:14px;background:var(--accent-soft,#F2F3F5);border:1px solid var(--accent,#1E6C78)}
 .b11box .b11-k{margin:0 0 10px;font-size:13.5px;font-weight:800;color:var(--accent-ink,#155059);letter-spacing:-.02em}
 .b11box .b11-k b{display:inline-block;margin-right:7px;padding:2px 8px;border-radius:6px;background:var(--accent,#1E6C78);color:#fff;font-size:12px}
@@ -2515,6 +2515,13 @@ html body article.type .hero .hero-side span{display:block;font-size:12px;font-w
   var all = document.querySelectorAll('article.type');
   Array.prototype.forEach.call(all, function (el) {
     el.hidden = el.getAttribute('data-type') !== t;
+    /* 화면에 보이는 유형만 h1, 숨긴 유형의 제목은 h2 */
+    var h = el.hidden && el.querySelector('.hero h1');
+    if (!h) return;
+    var h2 = document.createElement('h2');
+    h2.className = h.className;
+    while (h.firstChild) h2.appendChild(h.firstChild);
+    h.parentNode.replaceChild(h2, h);
   });
   document.body.setAttribute('data-type', t);
 
@@ -2653,7 +2660,7 @@ html body article.type .hero .hero-side span{display:block;font-size:12px;font-w
 })();
 </script>
 <script src="./assets/cta.js?v=29" defer></script>
-<script src="./assets/precision.js?v=18" defer></script>
+<script src="./assets/precision.js?v=20" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 <script>
 /* t4-5: 유형 4 채널 탭 · 유형 5 업종 칩 */
