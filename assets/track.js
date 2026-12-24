@@ -9,7 +9,12 @@
     var URL_T = 'https://strongpeople-track.yckang91.workers.dev/t';
     var send = function (kind) {
       try {
-        var body = JSON.stringify({ r_id: r, kind: kind, path: loc.pathname });
+        var path = loc.pathname;
+        if (path.endsWith('/proposal.html')) {
+          var type = new URLSearchParams(loc.search).get('type');
+          if (/^[1-5]$/.test(type || '')) path += '?type=' + type;
+        }
+        var body = JSON.stringify({ r_id: r, kind: kind, path: path });
         try {
           if (navigator.sendBeacon && navigator.sendBeacon(URL_T, new Blob([body], { type: 'application/json' }))) return;
         } catch (e) {}

@@ -438,12 +438,16 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
   }).catch(function (e) { $('loadMsg').innerHTML = '<span class="warn">cafe_data.json 을 불러오지 못했습니다 (' + esc(e.message) + ')</span>'; });
 
   var KX_SEQ = 0;   // 늦게 도착한 이전 키의 응답이 '조회 중…'을 덮지 않게 마지막 요청만 반영
+  var KX_TICK = 0;
   function loadKpiX(force) {
-    var seq = ++KX_SEQ;
-    var no = function () { if (seq !== KX_SEQ) return; $('kX').textContent = '—'; $('kXs').textContent = '시트 응답 없음'; };
+    var seq = ++KX_SEQ, t0 = Date.now();
+    var tick = function () { var s = Math.floor((Date.now() - t0) / 1000); $('kXs').textContent = s > 10 ? '응답 지연 중 · 잠시 후 새로고침' : '시트 조회 중 (' + s + 's)'; };
+    clearInterval(KX_TICK); tick(); KX_TICK = setInterval(tick, 1000);
+    var no = function () { if (seq !== KX_SEQ) return; clearInterval(KX_TICK); $('kX').textContent = '—'; $('kXs').textContent = '시트 응답 없음'; };
     gasPost(force ? { action: 'x_queue', force: true } : { action: 'x_queue' }).then(function (j) {
       if (seq !== KX_SEQ) return;
       if (!j || !j.ok || typeof j.total !== 'number') return no();
+      clearInterval(KX_TICK);
       $('kX').textContent = j.total.toLocaleString(); $('kXs').textContent = '계정 · ' + (j.cafes || []).length.toLocaleString() + '개 카페';
     }).catch(no);
   }
