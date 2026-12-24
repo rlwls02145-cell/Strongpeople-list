@@ -310,7 +310,7 @@
 - 탭 A 유의어 정규화(`SUB_SYN`, F-9·F-10): 토큰이 유의어와 정확히 같거나 끝의 `카페`를 뗀 값이 같으면 시트 세부 분류로 바꾼다(`애견카페`→`반려동물`). 같은 세부 분류는 한 번만 넣는다. 유의어는 `SUB_SYN`에만 추가하고 `tools/test_cafe_extract.py`에 케이스를 넣는다.
 
 ## 유입 추적 `assets/track.js` (F-9·F-10)
-- 공개 HTML 15개에 연결한다. `proposal-1~5`(리다이렉트, 목적지 `proposal.html`에서 `view` 1회)와 사내 `staff-cafe.html`에는 넣지 않는다.
+- 공개 HTML 14개에 연결한다. `proposal-1~5`(리다이렉트, 목적지 `proposal.html`에서 `view` 1회)·`references-extra`(리다이렉트, 목적지 `references.html`)와 사내 `staff-cafe.html`에는 넣지 않는다.
 - `?r=r_xxxxxxxx`(영소문자·숫자 8자) 방문만 `strongpeople-track` Worker `/t`로 `{r_id, kind: view|cta, path}`를 보낸다. 쿠키·저장소·개인정보 0. localhost·`preview=1`·`staff=1`은 보내지 않는다.
 
 ## 고객 화면 5대 규칙 (2026-12-19 대표 지시 · 2026-12-21 루트 본배포)
