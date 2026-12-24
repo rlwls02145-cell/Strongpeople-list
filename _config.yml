@@ -1,4 +1,4 @@
-# GitHub Pages(Jekyll) 배포 산출물에서만 빼는 목록. 저장소 파일과 자동화에는 영향 없음.
+# [구버전 참고] Cloudflare Pages 전환 완료(Jekyll 빌드 없음 · 비공개 파일은 Edge WAF 에서 차단). 아래는 옛 GitHub Pages(Jekyll) 산출물에서만 빼던 목록. 저장소 파일과 자동화에는 영향 없음.
 # 브라우저가 직접 읽는 JSON·HTML·assets·robots.txt·sitemap.xml·llms.txt 는 넣지 않는다.
 exclude:
   - CLAUDE.md

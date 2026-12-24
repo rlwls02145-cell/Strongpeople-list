@@ -24,7 +24,10 @@
     send('view');
     document.addEventListener('click', function (e) {
       try {
-        if (e.target.closest('a[href*="tally.so"], a[href*="guide"]')) send('cta');
+        var a = e.target.closest('a[href]');
+        var h = a ? a.getAttribute('href') : '';
+        // guide 는 페이지 이동만 센다(#guide 같은 내부 앵커 제외)
+        if (h.indexOf('tally.so') > -1 || /(^|\/)guide(\.html)?([?#]|$)/.test(h)) send('cta');
       } catch (x) {}
     }, true);
   } catch (e) {}

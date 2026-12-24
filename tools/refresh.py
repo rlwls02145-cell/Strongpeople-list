@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""강한사람들 시트 → GitHub Pages 데이터 갱신 스크립트
+"""강한사람들 시트 → Cloudflare Pages 데이터 갱신 스크립트
 
 구글시트(공개 읽기)에서 gviz CSV를 받아 press_data.json / cafe_data.json 을 다시 만듭니다.
 사용법:
@@ -276,7 +276,7 @@ def main():
         subprocess.check_call(['git', 'add', 'press_data.json', 'cafe_data.json'], cwd=ROOT)
         subprocess.check_call(['git', 'commit', '-m', f'Refresh sheet data ({UPDATED})'], cwd=ROOT)
         subprocess.check_call(['git', 'push', 'origin', 'main'], cwd=ROOT)
-        print('GitHub Pages 반영 완료(1~2분 후 적용)')
+        print('Cloudflare Pages 반영 완료(1~2분 후 적용)')
 
 
 if __name__ == '__main__':

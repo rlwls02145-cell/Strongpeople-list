@@ -1,10 +1,10 @@
-# 강한사람들 마케팅 자료 웹 (GitHub Pages)
+# 강한사람들 마케팅 자료 웹 (Cloudflare Pages)
 
 (주)강한사람들의 단가표·채널 리스트·상품 안내·레퍼런스·가이드를 **고정 링크 웹페이지**로 배포하는 저장소입니다.
 원본 시트·노션은 내부에서 계속 쓰고, 고객·아웃바운드에 보내는 링크는 이 저장소의 페이지만 씁니다.
 
-- 배포 주소: <https://rlwls02145-cell.github.io/Strongpeople-list/>
-- 배포: `main` 브랜치에 push → GitHub Pages 자동 빌드(보통 1분 이내)
+- 배포 주소: <https://proposal.strongpeople-ad.com/>
+- 배포: `main` 브랜치에 push → Cloudflare Pages 자동 배포(보통 1분 이내)
 - 저장소: `rlwls02145-cell/Strongpeople-list` (PUBLIC)
 
 ---

@@ -7,12 +7,12 @@
 
 ## 0. 프로젝트 한 줄 요약
 
-(주)강한사람들의 단가표·채널 리스트·상품 안내·레퍼런스·가이드를 **고정 링크 GitHub Pages 웹**으로 제공한다.
+(주)강한사람들의 단가표·채널 리스트·상품 안내·레퍼런스·가이드를 **고정 링크 Cloudflare Pages 웹**으로 제공한다.
 원본 구글시트·노션은 내부 관리용으로만 쓰고, **고객·아웃바운드에 보내는 링크는 이 저장소의 페이지만** 쓴다.
 
-- 배포: 커스텀 도메인 `https://proposal.strongpeople-ad.com/` (저장소 루트 `CNAME` 한 줄, Cloudflare DNS → `rlwls02145-cell.github.io`). 기존 `https://rlwls02145-cell.github.io/Strongpeople-list/` 는 자동 301. 경로에 `/Strongpeople-list/` 를 하드코딩하지 말고 `./` 상대경로를 쓴다(og:image 만 절대 주소). `tools/live_check.py` 기본 점검 주소도 이 도메인이며, 미응답이면 대체 주소 없이 바로 실패한다. 이 도메인(`-ad.com`)은 대표 지시(2026-12-15)로 웹 호스팅에만 허용 — 메일 본문·서명·발송 계정은 계속 `@strongpeople.co.kr`.
+- 배포: 커스텀 도메인 `https://proposal.strongpeople-ad.com/` (Cloudflare Pages, `Strongpeople-list` 저장소 연동). 기존 `https://rlwls02145-cell.github.io/Strongpeople-list/` 는 자동 301. 경로에 `/Strongpeople-list/` 를 하드코딩하지 말고 `./` 상대경로를 쓴다(og:image 만 절대 주소). `tools/live_check.py` 기본 점검 주소도 이 도메인이며, 미응답이면 대체 주소 없이 바로 실패한다. 이 도메인(`-ad.com`)은 대표 지시(2026-12-15)로 웹 호스팅에만 허용 — 메일 본문·서명·발송 계정은 계속 `@strongpeople.co.kr`.
 - 무료 샘플 신청: 모든 `tally.so/r/GezMLZ` 링크는 `assets/apply.js` 가 페이지 안 모달(Tally 임베드)로 연다. 고정 진입은 `?apply=1` 또는 `#sample-form`(1호기 메일 CTA용 · 예: `proposal.html?type=3&apply=1`). 안내 문구는 "신청 후 24시간 내 맞춤 원고·기획 샘플 1건 무료 · 계약 의무 없음"으로 통일(type 4 대행사 제외).
-- 브랜치: `main` push → Pages 자동 빌드
+- 브랜치: `main` push → Cloudflare Pages 자동 배포
 
 ---
 
