@@ -4,6 +4,7 @@
       "Read(./.env)",
       "Read(./.env.local)",
       "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
       "Bash(git reset --hard *)",
       "Bash(git clean *)",
       "Bash(gh pr merge *)",
