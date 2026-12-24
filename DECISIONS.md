@@ -58,3 +58,4 @@
 - 2026-12-23 (대표, F-1) 바탕은 화이트(#FFFFFF) + 포인트 민트 1톤(#8FCBD2) 절충안으로 확정.
 - 2026-12-23 (대표, F-3) `guide.html?product=cafe` 의 `DXC` 는 `F.cafe.opt`(복사문 `■ 선택`)로 이동.
 - 2026-12-23 (대표, F-3) 오프라인 마트 행사 글은 `핫딜→카페` 재분류, 대표 사례 6건은 `assets/cases.js` 단일 파일에서 관리.
+- 2026-12-24 (대표, F-9 `4568d5f`·F-10) 유입 확인은 `assets/track.js` → `strongpeople-track` Worker `/t`(쿠키 0, `?r=` 방문만). CORS는 `https://proposal.strongpeople-ad.com` 출처 지정 + `Allow-Credentials: true` + `content-type` 허용. `proposal-1~5`는 중복 `view` 방지로 연결하지 않는다. staff 탭 A `SUB_SYN` 유의어 맵은 붙여 쓴 `○○카페`도 같은 세부 분류로 읽는다.

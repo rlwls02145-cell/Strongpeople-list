@@ -937,7 +937,8 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
   var CAT_STOP = /^(전체|전부|모두|모든|혹은|또는|이나|같이|처럼|활동이|활발한|구매가|일어나는|연령대|연령대의|여성이|많은|카페|카페로|카페들|위주|위주로|근처|인근|주변|일대|\d+\.)$/;
   /* 유의어 → 시트의 세부 분류 이름. 토큰이 정확히 같을 때만 바꾼다 */
   var SUB_SYN = { '애견': '반려동물', '강아지': '반려동물', '반려견': '반려동물', '고양이': '반려동물', '냥이': '반려동물', '펫': '반려동물',
-    '웨딩': '결혼', '육아': '맘카페', '출산': '맘카페', '차량': '자동차', '승용차': '자동차', '오토바이': '바이크' };
+    '웨딩': '결혼', '육아': '맘카페', '출산': '맘카페', '차량': '자동차', '승용차': '자동차', '오토바이': '바이크',
+    '댕댕이': '반려동물', '반려묘': '반려동물', '신혼': '결혼', '예신': '결혼', '육아맘': '맘카페' };
   /* '파주근처'·'파주 인근' → '파주' */
   var nearTrim = function (t) { return String(t).replace(/([가-힣]{2,})\s*(?:근처|인근|주변|일대)/g, '$1'); };
   function planCat(txt) {
@@ -988,7 +989,8 @@ var EXC = new Set();   // 미리보기에서 체크 해제한 카페 키(URL 없
       else { S.cl = []; }
       var kws = terms($('kw').value);
       plan.tokens.forEach(function (tk) {
-        var syn = SUB_SYN.hasOwnProperty(tk); if (syn) tk = SUB_SYN[tk];
+        var st = SUB_SYN.hasOwnProperty(tk) ? tk : tk.replace(/카페$/, '');   // '애견카페' → '애견'
+        var syn = SUB_SYN.hasOwnProperty(st); if (syn) tk = SUB_SYN[st];
         if (syn && names.indexOf('세부 ' + tk) >= 0) return;   // '강아지/고양이' 는 반려동물 한 번만
         var n = norm(tk), c1h = [], subh = {};
         if (!syn && SUB_FIRST.indexOf(n) < 0) C1S.forEach(function (c, i) { if (norm(c).indexOf(n) >= 0) c1h.push(i); });   // '뷰티' 는 대카테고리 전체 대신 세부 키워드만
