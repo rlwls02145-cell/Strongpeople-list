@@ -16,7 +16,6 @@
     "ask": [],
     "allow": [
       "Bash(git push origin main)",
-      "Bash(git push origin main:*)",
       "Bash(git push)",
       "Bash(python tools/live_check.py:*)"
     ]

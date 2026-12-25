@@ -25,6 +25,18 @@ html body :is(main,.wrap,article.type) > section + section { margin-top:40px; }
 html body :is(section,.sec,.tg-b,.mini-b) > h3 { margin-top:32px; margin-bottom:24px; }
 html body :is(section,.sec) > h3:first-child { margin-top:0; }
 html body :is(.hero-act,.hero-actions,.hero-cta,.cta-act,.cta-actions,.g-acts,.mc-links) { margin-top:24px !important; }
+/* F-21: 히어로 버튼 묶음 안의 첫 버튼은 옆 버튼과 같은 줄에 맞춘다(PC 는 높이도 56px 로 동일) */
+html body .hero-act .hero-cta { margin-top:0 !important; }
+@media (min-width:761px) { html body .hero-act .hero-alt { min-height:56px; } }
+
+/* F-21: type=4 모바일 첫 화면(390×844)에 문의 버튼이 들어오게 히어로 여백만 줄인다 */
+@media (max-width:760px){
+  html body article.type[data-type="4"]:not([data-cover]) .hero{padding-top:16px}
+  html body article.type[data-type="4"]:not([data-cover]) .hero .nums{margin-top:14px;gap:8px !important}
+  html body article.type[data-type="4"]:not([data-cover]) .hero .num{padding-top:9px;padding-bottom:9px}
+  html body article.type[data-type="4"]:not([data-cover]) .hero .hm{margin-top:12px}
+  html body article.type[data-type="4"]:not([data-cover]) .hero .hm > div{padding-top:6px;padding-bottom:6px}
+}
 
 /* 본문 칸 밖 맨 아래로 옮긴 회사 푸터 */
 html body .spcards + footer.foot { max-width:var(--wrap,1320px); margin:0 auto; padding-left:clamp(20px,4vw,40px); padding-right:clamp(20px,4vw,40px); }
