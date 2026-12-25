@@ -135,24 +135,6 @@ h1{font-size:clamp(34px,3.95vw,60px)}
 .f3 i,.f3 .row i{display:block;margin:8px 0 0;font-size:15.5px;font-weight:650;color:inherit}.f3 .big i{margin-bottom:16px}
 .f3 strong{font-size:19px}
 
-/* 우리 브랜드 검색 진단서 */
-.dx{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border:2px solid var(--ink);border-radius:24px;overflow:hidden}
-.dx-l{padding:clamp(22px,3vw,44px)}.dx-t{font-size:15px;font-weight:750;color:var(--blue)}
-.dx h2{margin-top:8px;font-size:clamp(27px,3vw,42px)}.dx .q{margin-top:24px}
-.dx .lead{margin-top:12px;font-size:15.5px}
-.dx ol{margin-top:20px;border-top:2px solid var(--ink)}
-.dx li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 18px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.dx li:last-child{border-bottom:0;padding-bottom:0}
-.dx li strong{font-size:17.5px;font-weight:750;letter-spacing:-.03em;line-height:1.4}
-.dx li a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;color:var(--blue);text-decoration:none;white-space:nowrap}.dx li a:hover{text-decoration:underline;text-underline-offset:4px}
-.yn{display:flex;gap:5px}.yn button{min-width:58px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font-size:15px;font-weight:700}
-.yn button:hover{border-color:var(--ink)}.yn [data-v="1"][aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}.yn [data-v="0"][aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.dx-r{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(22px,3vw,44px);background:var(--deep);color:#fff}
-.dx-r h3{overflow-wrap:anywhere}.dx-c{margin-top:14px;font-size:17px;font-weight:700;line-height:1.5}.dx-p{margin-top:8px;font-size:15.5px;line-height:1.55;color:#DCE1FA}.dx-p:empty{display:none}
-.dx-g{margin-top:auto;padding-top:28px;width:100%}.dx-g small{display:block;font-size:15px;font-weight:700;color:#C6CEF5}
-.dx-g b{display:block;margin-top:2px;font-size:clamp(25px,2.3vw,32px);font-weight:850;letter-spacing:-.045em;line-height:1.25}.dx-g em{font-style:normal;color:var(--free);white-space:nowrap}
-.dx-g p{margin:8px 0 20px;font-size:15px;line-height:1.55;color:#DCE1FA}.dx-g .b{background:#fff;color:var(--deep);width:100%}.dx-g .b:hover{background:#E9EDFF}
-.dx-r :focus-visible{outline-color:#fff}
-
 /* 고른 예산 바: 예산을 고르면 뜨고, 닫으면 다시 고를 때까지 숨는다. 모바일은 빠른 문의 바 자리를 대신 쓴다 */
 .qb{position:fixed;z-index:31;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--ink);box-shadow:0 -14px 34px -22px rgba(13,27,107,.5);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
 .qb[hidden]{display:none}.qb .w{display:flex;align-items:center;gap:10px}
@@ -343,7 +325,7 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
  .facts{grid-template-columns:minmax(0,1fr)}
  .cmp tbody th{width:132px}.cmp td:nth-child(2){width:150px}.cmp th,.cmp td{padding-right:14px}.capt{grid-template-columns:minmax(0,1fr)}
  .g3,.flow{grid-template-columns:repeat(2,minmax(0,1fr))}
- .pp,.fq,.end .w,.dx{grid-template-columns:minmax(0,1fr)}.pp{min-height:0}
+ .pp,.fq,.end .w{grid-template-columns:minmax(0,1fr)}.pp{min-height:0}
 }
 @media (max-width:700px){
  body{font-size:16.5px;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -394,7 +376,6 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
  .more .mo{width:100%;justify-content:center}
  .ft{gap:5px}.ft button{flex:1 1 auto;min-height:44px;padding:0 7px;font-size:14.5px;letter-spacing:-.03em}
  .f3{grid-template-columns:minmax(0,1fr)}.f3 .row+.row{margin-top:0}.f3 .n{margin:16px 0 12px}
- .dx li{grid-template-columns:minmax(0,1fr) auto}.dx li strong{grid-column:1/-1}.dx li a{justify-self:start}
  .qb .w{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;padding:0 14px}.qb p{grid-column:1/-1;grid-row:1;margin-right:52px;min-height:40px;align-items:center}.qb span{display:none}
  .qb .b{padding:0 6px}.qb button{position:absolute;right:14px;top:8px}
  .qb-on .bar{display:none}.qb-on body{padding-bottom:calc(122px + env(safe-area-inset-bottom))}.qb-on{scroll-padding-bottom:130px}.qb-on .toast{bottom:134px}
@@ -414,6 +395,7 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
  .toc a::after{left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;background:var(--blue);transform:scale(0)}
  .toc [aria-current]::after{transform:none}
 }
+@media (max-width:389px){.hero .btns .b{padding:0 6px;font-size:15.5px}}
 @media (max-width:700px){html{scroll-padding-top:116px}.toc{top:60px;padding:0 calc(var(--pad) - 8px)}.toc a{padding:0 8px}}
 @media (min-width:1420px){
  .toc{position:fixed;z-index:15;top:50%;left:max(8px,calc((100vw - 1320px)/2 + var(--pad) - 150px));transform:translateY(-50%)}
@@ -436,13 +418,14 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
 </head>
 <body>
 <header class="top"><div class="w"><strong>강한사람들</strong><a class="b b2 sm" data-k href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a><a class="b b1 sm" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">우리 브랜드 원고 1건 먼저 받기</a></div></header>
-<nav class="toc" aria-label="목차"><a href="#first"><span>첫 화면</span></a><a href="#budget"><span>예산</span></a><a href="#cases"><span>사례</span></a><a href="#price"><span>단가</span></a><a href="#cafe-plus"><span>카페 확장</span></a><a href="#insta"><span>인스타</span></a><a href="#terms"><span>진행·FAQ</span></a></nav>
+<nav class="toc" aria-label="목차"><a href="#first"><span>검색 확인</span></a><a href="#price"><span>상품·단가</span></a><a href="#budget"><span>추천 구성</span></a><a href="#cases"><span>실제 사례</span></a><a href="#terms"><span>진행·FAQ</span></a></nav>
 <main>
+<!-- 1. 검색 확인 -->
 <section class="hero" id="first"><div class="w hg">
  <div>
   <h1>“광고 보고 검색해 봤는데 <br>후기가 하나도 없네요.”</h1>
   <p class="lead">광고 보고 이름까지 검색한 분이 후기가 없어서 그냥 나갑니다. 카페 글, 블로그, 기사는 저희가 써서 올립니다.</p>
-  <div class="btns"><a class="b b1" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">우리 브랜드 원고 1건 먼저 받기</a></div><p class="ln kt"><a data-k href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담 ↗</a></p>
+  <div class="btns"><a class="b b1" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">우리 브랜드 원고 1건 먼저 받기</a><a class="b b2" data-k href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a></div>
   <p class="small">신청 후 24시간 내 맞춤 원고·기획 샘플 1건 무료 · 계약 의무 없음</p>
  </div>
  <div class="sim" id="sim">
@@ -455,15 +438,35 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
 </div>
 </section>
 
-<section class="s" id="check" data-toc="first" aria-label="우리 브랜드 검색 진단서"><div class="w"><div class="dx">
- <div class="dx-l"><p class="dx-t">우리 브랜드 검색 진단서</p><h2>우리 브랜드 이름, 네이버에 <br>직접 쳐보신 적 있으세요?</h2>
-  <div class="q"><input id="dxName" type="text" maxlength="16" autocomplete="off" enterkeyhint="done" placeholder="브랜드명을 넣어보세요" aria-label="진단할 브랜드명"><a data-q="all" href="https://search.naver.com/" target="_blank" rel="noopener">통합검색 ↗</a></div>
-  <p class="lead">버튼을 누르면 실제 네이버 검색 결과가 새 탭으로 열립니다. 보시고 있음, 없음만 눌러주세요.</p>
-  <ol><li><strong id="dq-cafe">카페에 후기 글이 있나요?</strong><a data-q="cafe" href="https://search.naver.com/" target="_blank" rel="noopener">카페 검색 ↗</a><div class="yn" role="group" aria-labelledby="dq-cafe"><button type="button" data-v="1" aria-pressed="false">있음</button><button type="button" data-v="0" aria-pressed="false">없음</button></div></li><li><strong id="dq-new">석 달 안에 올라온 글이 있나요?</strong><a data-q="new" href="https://search.naver.com/" target="_blank" rel="noopener">블로그 최신 글 ↗</a><div class="yn" role="group" aria-labelledby="dq-new"><button type="button" data-v="1" aria-pressed="false">있음</button><button type="button" data-v="0" aria-pressed="false">없음</button></div></li><li><strong id="dq-news">기사가 나오나요?</strong><a data-q="news" href="https://search.naver.com/" target="_blank" rel="noopener">뉴스 검색 ↗</a><div class="yn" role="group" aria-labelledby="dq-news"><button type="button" data-v="1" aria-pressed="false">있음</button><button type="button" data-v="0" aria-pressed="false">없음</button></div></li><li><strong id="dq-deal">핫딜에 올라온 적이 있나요?</strong><a data-q="deal" href="https://search.naver.com/" target="_blank" rel="noopener">핫딜 글 검색 ↗</a><div class="yn" role="group" aria-labelledby="dq-deal"><button type="button" data-v="1" aria-pressed="false">있음</button><button type="button" data-v="0" aria-pressed="false">없음</button></div></li></ol></div>
- <div class="dx-r"><h3><span data-b></span> 검색 결과</h3><div role="status"><p class="dx-c" id="dxC"></p><p class="dx-p" id="dxP"></p></div>
-  <div class="dx-g"><small>추천 시작</small><b>150만 원 구성 <em>(160건)</em></b><p>카페 105건, 핫딜 20건, 블로그 10건, 스레드 25건입니다.<br>VAT 별도입니다.</p><a class="b" id="dxGo" href="#budget">150만 원 구성 보기</a></div></div>
-</div></div></section>
+<!-- 2. 상품·단가 -->
+<section class="s" id="price"><div class="w">
+ <h2>한 건 올리는 데 <br>13,000원부터입니다.</h2>
+ <p class="lead">1건 기준, VAT 별도입니다. 노란색은 무료로 더 올리는 건수입니다.</p>
+ <table class="cmp"><caption>채널별 단가 비교</caption><thead><tr><th scope="col">채널</th><th scope="col">언제 쓰나</th><th scope="col">대표 단가</th><th scope="col">1+1 무료 추가</th><th scope="col">핵심 조건</th></tr></thead><tbody><tr><th scope="row"><a href="#c-cafe">네이버 카페<small>등급 4종 보기 ↓</small></a></th><td data-l="언제 쓰나">검색해도 후기가 한 건도 안 나올 때</td><td class="p" data-l="대표 단가"><b>13,000원~</b><small>스탠다드 · 원고 직접 제공<br>원고 포함은 16,000원부터</small></td><td data-l="1+1 무료"><mark>다른 카페에 1건 더</mark><small>디럭스부터 · 더 올린 글은 A/S 제외</small></td><td data-l="핵심 조건">최소 10건, 50건부터 10~20% 할인<br>금융·법률·병의원 등은 30,000원부터</td></tr><tr><th scope="row"><a href="#c-hotdeal">핫딜<small>등급 5종 보기 ↓</small></a></th><td data-l="언제 쓰나">특가 걸어놓고 주문을 빨리 받아야 할 때</td><td class="p" data-l="대표 단가"><b>39,000원~</b><small>스탠다드 · 원고 포함</small></td><td data-l="1+1 무료"><mark>카페 핫딜 1건 더</mark><small>모든 등급</small></td><td data-l="핵심 조건">1건부터 진행<br>온라인 판매 페이지가 있어야 합니다</td></tr><tr><th scope="row"><a href="#c-thread">스레드<small>단계별 보기 ↓</small></a></th><td data-l="언제 쓰나">아직 브랜드 이름을 아는 분이 적을 때</td><td class="p" data-l="대표 단가"><b>20,000원~</b><small>1단계 · 원고 직접 제공<br>원고 작성 포함은 23,000원</small></td><td data-l="1+1 무료"><mark>일반 스레드 1건 더</mark><small>파워 스레드(150,000원) 신청 시</small></td><td data-l="핵심 조건">1단계는 최소 10건<br>30건부터 10~20% 할인</td></tr><tr><th scope="row"><a href="#c-blog">네이버 블로그<small>계정 등급 보기 ↓</small></a></th><td data-l="언제 쓰나">브랜드명을 검색해도 블로그 글이 안 나올 때</td><td class="p" data-l="대표 단가"><b>15,000원~</b><small>1단계 · 원고 미포함<br>원고까지 맡기시면 25,000원</small></td><td data-l="1+1 무료"><mark>스레드 1건 더</mark><small>모든 단계 · 스레드 원고 포함</small></td><td data-l="핵심 조건">글 제목으로 검색하면 나옵니다<br>키워드 상위노출은 별도입니다</td></tr><tr><th scope="row"><a href="#c-press">언론 PR<small>매체·조건 보기 ↓</small></a></th><td data-l="언제 쓰나">회사 이름을 찾아봐도 기사 한 건이 없을 때</td><td class="p" data-l="대표 단가"><b>74,000원~</b><small>매체별 단가<br>원고 작성 요청은 +20,000원</small></td><td data-l="1+1 무료"><mark>블로그 1건 더</mark><small>기사 1건마다</small></td><td data-l="핵심 조건">기사로 쓸 소식이 있어야 합니다<br>송출을 확인하신 뒤에 정산합니다</td></tr></tbody></table>
+ <h3 class="fd-h">누르시면 등급별 단가가 나옵니다.</h3>
+ <div class="fds"><details class="fd" id="c-cafe"><summary><strong>네이버 카페</strong><span>등급 4종, VIP·VVIP 카페, 금융·병의원 등 업종 단가</span><b>13,000원~</b></summary><div class="fd-b"><div class="fd-2"><div><table><tr><th scope="row">스탠다드<small>원고 직접 제공 · 댓글 1 + 대댓글 1 · 1+1 없음</small></th><td>13,000원</td></tr><tr><th scope="row">디럭스<small>원고 포함 · 댓글 1 + 대댓글 1</small></th><td>16,000원</td></tr><tr><th scope="row">프리미엄<small>원고 포함 · 댓글 2 + 대댓글 2</small></th><td>18,000원</td></tr><tr><th scope="row">로얄<small>원고 포함 · 댓글 5 + 대댓글 5</small></th><td>35,000원</td></tr></table><div class="plus"><b>1+1</b><span>디럭스부터 1건마다 삭제율 낮은 다른 카페에 1건 더 올립니다. 더 올린 글은 A/S에서 빠집니다</span></div></div><div><ul><li>최소 10건부터 받고, 50건부터 10~20% 할인합니다</li><li>질문형·후기형·정보형 중에 고르시면 됩니다. 원고 수정은 2회까지 무료입니다</li><li>발행하고 24시간 동안 달린 댓글과 쪽지는 담당자가 답합니다</li><li>VIP 카페는 +18,000원, VVIP 카페는 +50,000원입니다 (카페당)</li><li><b>금융·보험·법률·창업·주식·코인·병의원은 단가가 다릅니다.</b> 스탠다드 30,000원, 디럭스 35,000원, 프리미엄 40,000원입니다</li></ul><p class="ln"><a href="./cafe?client=1" target="_blank" rel="noopener">카페 3,000개+ 리스트 ↗</a><a href="./cafe?client=1&tab=vip" target="_blank" rel="noopener">VIP 카페 ↗</a><a href="./cafe?client=1&tab=vvip" target="_blank" rel="noopener">VVIP 카페 ↗</a><a href="./references?client=1&tab=cafe" target="_blank" rel="noopener">진행 사례 ↗</a></p></div></div></div></details>
+<details class="fd" id="cafe-plus"><summary><strong>카페 확장 3종</strong><span>2단계 전환형, SNS 확산형, 정보공유형</span><b>10건 250,000원~</b></summary><div class="fd-b"><h3>카페 글을 검색이나 인스타까지 쓰고 싶으시면</h3><div class="g3">
+  <div><h4>2단계 전환형</h4><p class="pr">10건 250,000원~</p><p>파우더룸, 다이렉트결혼준비 같은 카페에 제품명 빼고 고민 글부터 올립니다. 7일 뒤에 추천 글로 고쳐서 네이버 검색 노출을 노립니다.</p><dl class="ba"><dt>STEP 1 · 일상·정보 글</dt><dd>지성인데 오후만 되면 선크림 밀리는 분 계세요?</dd><dt>STEP 2 · 7일 뒤 전환 수정</dt><dd>지성 선크림 추천, 안 밀리는 걸 고르는 기준 3가지</dd></dl><table><tr><th>댓글 1 + 대댓글 1</th><td>10건 25만 / 20건 45만 원</td></tr><tr><th>댓글 2 + 대댓글 2</th><td>10건 27만 / 20건 49만 원</td></tr></table><p class="ln"><a href="./references?client=1&tab=cafe&type=질문형" target="_blank" rel="noopener">질문형 진행 사례 ↗</a><a href="./products?client=1#v=up_convert" target="_blank" rel="noopener">상품 상세 ↗</a></p></div>
+  <div><h4>SNS 확산형</h4><p class="pr">10건 450,000원~</p><p>여러 제품을 묶은 카드뉴스 1세트를 만들고 그중 하나로 우리 제품을 넣습니다. 인스타 페이지와 카페 정보 글에 같이 올립니다.</p><dl class="ba"><dt>카드뉴스 제목 예시</dt><dd>올리브영에서 지금 사야 하는 10종</dd><dd>다이소 인기 화장품 5종</dd></dl><table><tr><th>댓글 1 + 대댓글 1</th><td>10건 45만 원</td></tr><tr><th>댓글 2 + 대댓글 2</th><td>10건 50만 원</td></tr><tr><th>인스타 업로드</th><td>+ 페이지 금액</td></tr></table><p class="ln"><a href="./assets/img/insights/insight-02.png" target="_blank" rel="noopener">세일 정리 카드뉴스 · 조회 13.2만 ↗</a><a href="./assets/img/insights/insight-04.png" target="_blank" rel="noopener">뷰티 총정리 카드뉴스 · 조회 4.5만 ↗</a><a href="./products?client=1#v=up_sns" target="_blank" rel="noopener">상품 상세 ↗</a></p></div>
+  <div><h4>정보공유형</h4><p class="pr">10건 300,000원~</p><p>후기 말투는 빼고 정보만 정리해서 올립니다. 플레이스 캡처와 링크가 기본으로 들어가고, 링크가 있어도 A/S가 됩니다.</p><dl class="ba"><dt>체크리스트형</dt><dd>지성 선크림 고르기 전 확인할 4가지: 백탁, 눈시림, 밀림, 덧바름</dd><dt>성분 비교형</dt><dd>무기자차랑 유기자차, 지성이면 성분표에서 뭘 봐야 하나</dd></dl><table><tr><th>댓글 1 + 대댓글 1</th><td>10건 30만 / 20건 55만 원</td></tr><tr><th>댓글 2 + 대댓글 2</th><td>10건 35만 / 20건 65만 원</td></tr></table><p class="ln"><a href="./references?client=1&tab=cafe&type=정보형" target="_blank" rel="noopener">정보형 진행 사례 ↗</a><a href="./products?client=1#v=up_info" target="_blank" rel="noopener">상품 상세 ↗</a></p></div>
+ </div><p class="note">3종 모두 최소 10건부터이고, 1개월 안에 삭제되면 1번 무료로 다시 올립니다. 1+1은 네이버 카페 디럭스·프리미엄·로얄에만 붙습니다. 2단계 전환형은 글을 고친 뒤에 카페에서 지우는 경우가 있습니다. VAT 별도입니다.</p></div></details>
+<details class="fd" id="c-hotdeal"><summary><strong>핫딜</strong><span>스탠다드·디럭스·골드·로얄·커뮤니티 단가와 진행 조건</span><b>39,000원~</b></summary><div class="fd-b"><div class="fd-2"><div><table><tr><th scope="row">스탠다드<small>+ 스탠다드 카페 핫딜 1건</small></th><td>39,000원</td></tr><tr><th scope="row">디럭스<small>+ 스탠다드 카페 핫딜 1건</small></th><td>49,000원</td></tr><tr><th scope="row">골드<small>+ 디럭스 카페 핫딜 1건</small></th><td>59,000원</td></tr><tr><th scope="row">로얄<small>+ 디럭스 카페 핫딜 1건</small></th><td>89,000원</td></tr><tr><th scope="row">커뮤니티<small>+ 디럭스 카페 핫딜 1건 · 채널별 단가</small></th><td>50,000원~</td></tr></table><div class="plus"><b>1+1</b><span>어느 등급이든 1건마다 카페 핫딜 1건을 더 올립니다</span></div></div><div><ul><li>원고는 저희가 쓰고, 1건만 하셔도 됩니다</li><li>온라인 판매 페이지만 있으면 됩니다. 네이버 쇼핑 최저가가 아니어도 진행합니다.</li><li>카페랑 커뮤니티 합쳐 160곳 넘는 목록에서 고르시면 됩니다</li><li>맘이베베에는 스마트스토어 링크가 들어간 글을 올릴 수 없습니다</li></ul><p class="ln"><a href="./?client=1" target="_blank" rel="noopener">핫딜 160곳+ 단가표 ↗</a><a href="./references?client=1&tab=hotdeal" target="_blank" rel="noopener">진행 사례 ↗</a></p></div></div></div></details>
+<details class="fd" id="c-thread"><summary><strong>스레드</strong><span>1~3단계 단가, 글 4개로 이어 쓰는 순서</span><b>20,000원~</b></summary><div class="fd-b"><div class="fd-2"><div><table><tr><th scope="row">1단계 일반 단순 배포<small>게시 1건 + 댓글 1개 · 원고 직접 제공</small></th><td>20,000원</td></tr><tr><th scope="row">1단계 일반 단순 배포<small>게시 1건 + 댓글 1개 · 원고 작성 포함</small></th><td>23,000원</td></tr><tr><th scope="row">2단계<small>팔로워 2,000명 이상 계정</small></th><td>80,000원</td></tr><tr><th scope="row">3단계 파워 스레드<small>팔로워 1만 명 이상 계정 · 일반 스레드 1건 무료</small></th><td>150,000원</td></tr></table><div class="plus"><b>1+1</b><span>파워 스레드 1건 신청하시면 일반 스레드 1건을 더 올립니다</span></div></div><div><ul><li>1단계는 최소 10건부터 받고, 30건부터 10~20% 할인합니다</li><li>주말·야간에 발행하시면 건당 +10,000원입니다</li><li>원고는 올리고 싶으신 날 3일 전까지 보내주셔야 합니다</li><li>조회수는 글마다 달라서 약속드리지 않습니다</li></ul><p class="ln"><a href="./products?client=1#mc-thread" target="_blank" rel="noopener">단가·옵션 ↗</a><a href="./references?client=1&tab=thread" target="_blank" rel="noopener">진행 사례 ↗</a></p></div></div><div class="cx"><h3>글 4개를 이어 쓰고, 브랜드명은 맨 끝에 꺼냅니다.</h3><ol class="flow"><li><b>1/4 첫 줄</b><p>“환절기만 되면 또 당겨요”처럼 고객이 겪는 얘기부터 씁니다.</p></li><li><b>2/4 원인</b><p>왜 자꾸 그러는지 어려운 말은 빼고 씁니다.</p></li><li><b>3/4 고르는 기준</b><p>살 때 뭘 봐야 하는지 한두 가지만 적습니다.</p></li><li><b>4/4 브랜드</b><p>여기서 브랜드명이 처음 나옵니다. 가격대랑 어디에 쓰는지도 적습니다.</p></li></ol></div></div></details>
+<details class="fd" id="c-blog"><summary><strong>네이버 블로그</strong><span>계정 등급별 단가, 원고 추가 비용</span><b>15,000원~</b></summary><div class="fd-b"><div class="fd-2"><div><table><tr><th scope="row">1단계<small>누적 포스팅 30~50개 계정 · 원고 미포함</small></th><td>15,000원</td></tr><tr><th scope="row">2단계<small>누적 포스팅 50~80개 계정 · 원고 미포함</small></th><td>25,000원</td></tr><tr><th scope="row">3단계<small>누적 포스팅 80~100개 계정 · 원고 미포함</small></th><td>35,000원</td></tr><tr><th scope="row">최블<small>최상위 계정 · 원고 미포함</small></th><td>60,000원</td></tr><tr><th scope="row">원고 추가<small>저희가 원고까지 쓸 때</small></th><td>+10,000원</td></tr></table><div class="plus"><b>1+1</b><span>블로그 1건마다 스레드 1건을 무료로 더 올립니다. 스레드 원고도 저희가 씁니다</span></div></div><div><ul><li>15,000원에는 원고가 들어 있지 않습니다. 원고까지 맡기시면 25,000원입니다</li><li>사진 4장에 300자 이상이고, 하루 5건부터 나눠서 올립니다</li><li>글 제목으로 검색하면 나오는 상품입니다. 키워드 상위노출은 따로 받습니다</li></ul><p class="ln"><a href="./products?client=1#mc-blog_general" target="_blank" rel="noopener">단가 상세 ↗</a><a href="./references?client=1&tab=blog" target="_blank" rel="noopener">진행 사례 ↗</a></p></div></div></div></details>
+<details class="fd" id="c-press"><summary><strong>언론 PR</strong><span>116개 매체, 원고 작성 요청, 송출 조건</span><b>74,000원~</b></summary><div class="fd-b"><div class="fd-2"><div><table><tr><th scope="row">116개 매체<small>11개 업종 · 매체별 단가</small></th><td>74,000원~</td></tr><tr><th scope="row">원고 작성 요청</th><td>+20,000원</td></tr></table><div class="plus"><b>1+1</b><span>기사 1건마다 블로그 1건을 무료로 더 올립니다</span></div></div><div><ul><li>수상, 신제품 출시, 이벤트처럼 기사로 쓸 소식이 있어야 진행됩니다</li><li>원고는 먼저 보여드리고, 비용은 기사가 송출된 걸 확인하신 뒤에 정산합니다</li><li>매체에서 제목이나 내용을 고칠 때가 있습니다</li><li>송출한 뒤에는 수정·삭제·환불이 안 됩니다</li></ul><p class="ln"><a href="./press?client=1" target="_blank" rel="noopener">116개 매체 단가표 ↗</a><a href="./references?client=1&tab=press" target="_blank" rel="noopener">진행 사례 ↗</a></p></div></div></div></details>
+<details class="fd" id="c-off"><summary><strong>수량 할인</strong><span>카페 50건, 스레드 30건부터</span><b>10~20%</b></summary><div class="fd-b"><h3>카페와 스레드는 건수가 늘면 단가가 내려갑니다.</h3><div class="g3 g2"><div><h4>네이버 카페</h4><table><thead><tr><th scope="col">수량</th><th scope="col">할인</th><th scope="col">스탠다드</th><th scope="col">디럭스</th><th scope="col">프리미엄</th><th scope="col">로얄</th></tr></thead><tbody><tr><th scope="row">50건</th><td>10%</td><td>11,700원</td><td>14,400원</td><td>16,200원</td><td>31,500원</td></tr><tr><th scope="row">100건</th><td>15%</td><td>11,050원</td><td>13,600원</td><td>15,300원</td><td>29,750원</td></tr><tr><th scope="row">200건 이상</th><td>20%</td><td>10,400원</td><td>12,800원</td><td>14,400원</td><td>28,000원</td></tr></tbody></table></div><div><h4>스레드 1단계</h4><table><thead><tr><th scope="col">수량</th><th scope="col">할인</th><th scope="col">원고 제공</th><th scope="col">작성 포함</th></tr></thead><tbody><tr><th scope="row">30건</th><td>10%</td><td>18,000원</td><td>20,700원</td></tr><tr><th scope="row">50건</th><td>15%</td><td>17,000원</td><td>19,500원</td></tr><tr><th scope="row">100건 이상</th><td>20%</td><td>16,000원</td><td>18,400원</td></tr></tbody></table></div></div><p class="note">건당 금액이고 VAT 별도입니다. 카페 디럭스·프리미엄·로얄은 할인을 받으셔도 1+1이 그대로 붙습니다. 스레드 50건 원고 작성 포함은 15%로 계산하면 19,550원인데 19,500원으로 받습니다. 금융·보험·법률 같은 별도 단가 업종은 상담 때 따로 계산합니다. 위 예산별 구성에는 수량 할인이 겹쳐 붙지 않습니다.</p></div></details>
+<details class="fd" id="c-guide"><summary><strong>작성 가이드</strong><span>원고를 직접 쓰실 때 보시는 채널별 양식</span><b>5종</b></summary><div class="fd-b"><p class="ln"><a href="./guide?client=1&product=cafe" target="_blank" rel="noopener">카페 작성 가이드 ↗</a><a href="./guide?client=1&product=hotdeal" target="_blank" rel="noopener">핫딜 작성 가이드 ↗</a><a href="./guide?client=1&product=thread" target="_blank" rel="noopener">스레드 작성 가이드 ↗</a><a href="./guide?client=1&product=blog" target="_blank" rel="noopener">블로그 작성 가이드 ↗</a><a href="./guide?client=1&product=press" target="_blank" rel="noopener">언론 PR 작성 가이드 ↗</a></p></div></details>
+</div>
+</div></section>
 
+<section class="s" data-toc="price"><div class="w">
+ <h2>쓸 만한 사진이 없으시면 <br>촬영부터 저희가 하겠습니다.</h2>
+ <div class="fds"><details class="fd"><summary><strong>촬영·제작</strong><span>카드뉴스와 릴스를 자사 스튜디오에서 기획부터 편집까지 합니다</span><b>견적 문의</b></summary><div class="fd-b"><div class="g3 g2 nb"><div><p>카드뉴스와 릴스 모두 저희 자사 스튜디오에서 기획부터 촬영, 편집까지 합니다. 수정은 기획안 1회, 제작본 2회까지 됩니다.</p><table><tr><th>스탠다드</th><td>제품 단독, 심플 배경</td></tr><tr><th>디럭스</th><td>기본 연출 소품</td></tr><tr><th>프리미엄</th><td>여러 각도, 배경 여러 개</td></tr></table><p>카드뉴스는 기획 2일에 제작 2일, 릴스는 기획 2일에 제작 2~3일 걸립니다. 방문 촬영은 약 1주 걸리는데, 일정은 따로 협의해서 잡습니다.</p><p class="ln"><a data-m="촬영·제작 견적" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">촬영·제작 카톡 문의 ↗</a></p></div><div><h4>제작 예시</h4><p>등급 차이는 실제로 올라간 게시물을 보시는 게 제일 빠릅니다.</p><p class="ln"><a href="https://www.instagram.com/p/DTSSmg4lbe_/" target="_blank" rel="noopener">스탠다드 카드뉴스 ↗</a><a href="https://www.instagram.com/menwgirl/p/DfT3tEaj16i/" target="_blank" rel="noopener">디럭스 카드뉴스 ↗</a><a href="https://www.instagram.com/reel/DcSpRFqjlJ8/" target="_blank" rel="noopener">스탠다드 릴스 ↗</a><a href="https://www.instagram.com/travel_behappyhere/reel/DAQXxdEybHB/" target="_blank" rel="noopener">프리미엄 릴스 ↗</a><a href="./sns-products?client=1#prod-content" target="_blank" rel="noopener">제작 등급·진행 단계 ↗</a></p></div></div></div></details>
+<details class="fd"><summary><strong>개인 인플루언서</strong><span>업종에 맞는 분을 찾아 직접 써 보고 올리게 합니다</span><b>견적 문의</b></summary><div class="fd-b"><div class="g3 g2 nb"><div><p>인플루언서가 직접 써 보고 올립니다. 업종에 맞는 분은 저희가 찾고, 글이 다 올라가면 링크를 모아서 보내드립니다.</p><p class="ln"><a href="./sns-products?client=1#prod-review" target="_blank" rel="noopener">체험단·기자단 상세 ↗</a><a data-m="인플루언서·체험단 견적" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">체험단 카톡 문의 ↗</a></p></div><div><table><tr><th>제품 배송형 체험단</th><td>제품을 보내서 써 보게 하는 방식</td></tr><tr><th>방문형 체험단</th><td>매장 방문, 원고료 별도</td></tr><tr><th>기자단</th><td>보내주신 사진·원고로 작성</td></tr></table></div></div></div></details>
+<details class="fd"><summary><strong>기타 상품 14종</strong><span>상위노출, 플레이스, 당근, 지식인, 블로그 체험단 등</span><b>25,000원~</b></summary><div class="fd-b"><h3>상위노출이나 플레이스, 당근만 따로 필요하시면</h3><ul class="xt"><li><a href="./products?client=1#v=rank_cafe" target="_blank" rel="noopener"><span>카페 상위노출</span><b>200,000원~</b></a></li><li><a href="./products?client=1#v=rank_blog" target="_blank" rel="noopener"><span>블로그 상위노출 (검색 5위 이내)</span><b>200,000원~</b></a></li><li><a href="./products?client=1#v=rank_blog_premium" target="_blank" rel="noopener"><span>프리미엄 블로그 상위노출 (1페이지 · 맞춤 원고 +30,000원)</span><b>120,000원~</b></a></li><li><a href="./products?client=1#v=rank_place" target="_blank" rel="noopener"><span>플레이스 상위노출</span><b>200,000원~</b></a></li><li><a href="./products?client=1#v=danggeun" target="_blank" rel="noopener"><span>당근 마케팅</span><b>25,000원~</b></a></li><li><a href="./products?client=1#v=jisin" target="_blank" rel="noopener"><span>지식인 배포</span><b>25,000원~</b></a></li><li><a href="./products?client=1#v=blog_exp" target="_blank" rel="noopener"><span>블로그 체험단</span><b>35,000원~</b></a></li><li><a href="./products?client=1#v=rank_jisin" target="_blank" rel="noopener"><span>지식인 상위노출</span><b>200,000원~</b></a></li><li><a href="./products?client=1#v=rank_web" target="_blank" rel="noopener"><span>웹 영역 상위노출</span><b>200,000원~</b></a></li><li><a href="./products?client=1#v=blog_influ" target="_blank" rel="noopener"><span>블로그 인플루언서 10건</span><b>680,000원~</b></a></li><li><a href="./products?client=1#v=blog_brand" target="_blank" rel="noopener"><span>브랜드 블로그 대행 (월)</span><b>400,000원~</b></a></li><li><a href="./products?client=1#v=daum" target="_blank" rel="noopener"><span>다음 카페</span><b>26,000원~</b></a></li><li><a href="./products?client=1#v=cafe_active" target="_blank" rel="noopener"><span>카페 활성화 관리</span><b>200,000원~</b></a></li><li><a href="./products?client=1#v=delete" target="_blank" rel="noopener"><span>비방글 삭제</span><b>150,000원~</b></a></li></ul><p class="note">카페·블로그 상위노출은 노출된 걸 확인하신 뒤에 정산합니다.</p><p class="ln" style="margin-top:14px"><a href="./products?client=1" target="_blank" rel="noopener">전체 상품 단가표 ↗</a></p></div></details></div>
+</div></section>
+
+<!-- 3. 추천 구성 -->
 <section class="bud" id="budget"><div class="w">
  <h2>예산만 정해 오시면 <br>건수는 짜뒀습니다.</h2>
  <div class="seg" role="tablist" aria-label="예산 고르기"><button type="button" role="tab" id="pt50" aria-controls="pp50" aria-selected="false" tabindex=-1>50만 원</button><button type="button" role="tab" id="pt150" aria-controls="pp150" aria-selected="true">150만 원<i>추천</i></button><button type="button" role="tab" id="pt200" aria-controls="pp200" aria-selected="false" tabindex=-1>200만 원</button><button type="button" role="tab" id="pt500" aria-controls="pp500" aria-selected="false" tabindex=-1>500만 원</button></div>
@@ -471,19 +474,7 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
  <p class="note">블로그는 2단계, 스레드는 1단계 원고 작성 포함 단가로 계산했습니다. 무료로 더 올린 건은 A/S에서 빠지고, 수량 할인은 겹쳐 붙지 않습니다. VAT 별도입니다. <a href="#price">등급별 단가 보기</a></p>
 </div></section>
 
-<section class="w" data-toc="budget" aria-label="거래 실적과 채널 규모"><div class="facts">
- <div class="fa r"><h2>크몽 거래 실적</h2><dl>
-  <div><dt>크몽 평점, 리뷰 1,070건</dt><dd>4.8</dd></div>
-  <div><dt>크몽 누적 거래</dt><dd>4,418건</dd></div>
- </dl></div>
- <div class="fa"><h2>채널 규모</h2><dl>
-  <div><dt>진행 가능 네이버 카페</dt><dd>3,000개+</dd></div>
-  <div><dt>핫딜 게시판</dt><dd>160곳+</dd></div>
-  <div><dt>언론 매체</dt><dd>116개</dd></div>
-  <div><dt>대표 인스타 8곳 <br>합산 팔로워</dt><dd>221만</dd></div>
- </dl></div>
-</div></section>
-
+<!-- 4. 실제 사례 -->
 <section class="s" id="cases"><div class="w">
  <h2>저희가 직접 올린 글 중에 <br>몇 개 골라왔습니다.</h2>
  <div class="ft" role="group" aria-label="업종별로 사례 보기"><button type="button" data-f="" aria-pressed="true">전체</button><button type="button" data-f="be" aria-pressed="false">뷰티</button><button type="button" data-f="fo" aria-pressed="false">식품·건기식</button><button type="button" data-f="li" aria-pressed="false">리빙·가전</button><button type="button" data-f="fa" aria-pressed="false">패션</button></div>
@@ -506,27 +497,20 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
  <p class="note">일부 카페 글은 가입 후에 보입니다.</p>
 </div></section>
 
-<section class="s" id="price"><div class="w">
- <h2>한 건 올리는 데 <br>13,000원부터입니다.</h2>
- <p class="lead">1건 기준, VAT 별도입니다. 노란색은 무료로 더 올리는 건수입니다.</p>
- <table class="cmp"><caption>채널별 단가 비교</caption><thead><tr><th scope="col">채널</th><th scope="col">언제 쓰나</th><th scope="col">대표 단가</th><th scope="col">1+1 무료 추가</th><th scope="col">핵심 조건</th></tr></thead><tbody><tr><th scope="row"><a href="#c-cafe">네이버 카페<small>등급 4종 보기 ↓</small></a></th><td data-l="언제 쓰나">검색해도 후기가 한 건도 안 나올 때</td><td class="p" data-l="대표 단가"><b>13,000원~</b><small>스탠다드 · 원고 직접 제공<br>원고 포함은 16,000원부터</small></td><td data-l="1+1 무료"><mark>다른 카페에 1건 더</mark><small>디럭스부터 · 더 올린 글은 A/S 제외</small></td><td data-l="핵심 조건">최소 10건, 50건부터 10~20% 할인<br>금융·법률·병의원 등은 30,000원부터</td></tr><tr><th scope="row"><a href="#c-hotdeal">핫딜<small>등급 5종 보기 ↓</small></a></th><td data-l="언제 쓰나">특가 걸어놓고 주문을 빨리 받아야 할 때</td><td class="p" data-l="대표 단가"><b>39,000원~</b><small>스탠다드 · 원고 포함</small></td><td data-l="1+1 무료"><mark>카페 핫딜 1건 더</mark><small>모든 등급</small></td><td data-l="핵심 조건">1건부터 진행<br>온라인 판매 페이지가 있어야 합니다</td></tr><tr><th scope="row"><a href="#c-thread">스레드<small>단계별 보기 ↓</small></a></th><td data-l="언제 쓰나">아직 브랜드 이름을 아는 분이 적을 때</td><td class="p" data-l="대표 단가"><b>20,000원~</b><small>1단계 · 원고 직접 제공<br>원고 작성 포함은 23,000원</small></td><td data-l="1+1 무료"><mark>일반 스레드 1건 더</mark><small>파워 스레드(150,000원) 신청 시</small></td><td data-l="핵심 조건">1단계는 최소 10건<br>30건부터 10~20% 할인</td></tr><tr><th scope="row"><a href="#c-blog">네이버 블로그<small>계정 등급 보기 ↓</small></a></th><td data-l="언제 쓰나">브랜드명을 검색해도 블로그 글이 안 나올 때</td><td class="p" data-l="대표 단가"><b>15,000원~</b><small>1단계 · 원고 미포함<br>원고까지 맡기시면 25,000원</small></td><td data-l="1+1 무료"><mark>스레드 1건 더</mark><small>모든 단계 · 스레드 원고 포함</small></td><td data-l="핵심 조건">글 제목으로 검색하면 나옵니다<br>키워드 상위노출은 별도입니다</td></tr><tr><th scope="row"><a href="#c-press">언론 PR<small>매체·조건 보기 ↓</small></a></th><td data-l="언제 쓰나">회사 이름을 찾아봐도 기사 한 건이 없을 때</td><td class="p" data-l="대표 단가"><b>74,000원~</b><small>매체별 단가<br>원고 작성 요청은 +20,000원</small></td><td data-l="1+1 무료"><mark>블로그 1건 더</mark><small>기사 1건마다</small></td><td data-l="핵심 조건">기사로 쓸 소식이 있어야 합니다<br>송출을 확인하신 뒤에 정산합니다</td></tr></tbody></table>
- <h3 class="fd-h">누르시면 등급별 단가가 나옵니다.</h3>
- <div class="fds"><details class="fd" id="c-cafe"><summary><strong>네이버 카페</strong><span>등급 4종, VIP·VVIP 카페, 금융·병의원 등 업종 단가</span><b>13,000원~</b></summary><div class="fd-b"><div class="fd-2"><div><table><tr><th scope="row">스탠다드<small>원고 직접 제공 · 댓글 1 + 대댓글 1 · 1+1 없음</small></th><td>13,000원</td></tr><tr><th scope="row">디럭스<small>원고 포함 · 댓글 1 + 대댓글 1</small></th><td>16,000원</td></tr><tr><th scope="row">프리미엄<small>원고 포함 · 댓글 2 + 대댓글 2</small></th><td>18,000원</td></tr><tr><th scope="row">로얄<small>원고 포함 · 댓글 5 + 대댓글 5</small></th><td>35,000원</td></tr></table><div class="plus"><b>1+1</b><span>디럭스부터 1건마다 삭제율 낮은 다른 카페에 1건 더 올립니다. 더 올린 글은 A/S에서 빠집니다</span></div></div><div><ul><li>최소 10건부터 받고, 50건부터 10~20% 할인합니다</li><li>질문형·후기형·정보형 중에 고르시면 됩니다. 원고 수정은 2회까지 무료입니다</li><li>발행하고 24시간 동안 달린 댓글과 쪽지는 담당자가 답합니다</li><li>VIP 카페는 +18,000원, VVIP 카페는 +50,000원입니다 (카페당)</li><li><b>금융·보험·법률·창업·주식·코인·병의원은 단가가 다릅니다.</b> 스탠다드 30,000원, 디럭스 35,000원, 프리미엄 40,000원입니다</li></ul><p class="ln"><a href="./cafe?client=1" target="_blank" rel="noopener">카페 3,000개+ 리스트 ↗</a><a href="./cafe?client=1&tab=vip" target="_blank" rel="noopener">VIP 카페 ↗</a><a href="./cafe?client=1&tab=vvip" target="_blank" rel="noopener">VVIP 카페 ↗</a><a href="./references?client=1&tab=cafe" target="_blank" rel="noopener">진행 사례 ↗</a></p></div></div></div></details>
-<details class="fd" id="cafe-plus"><summary><strong>카페 확장 3종</strong><span>2단계 전환형, SNS 확산형, 정보공유형</span><b>10건 250,000원~</b></summary><div class="fd-b"><h3>카페 글을 검색이나 인스타까지 쓰고 싶으시면</h3><div class="g3">
-  <div><h4>2단계 전환형</h4><p class="pr">10건 250,000원~</p><p>파우더룸, 다이렉트결혼준비 같은 카페에 제품명 빼고 고민 글부터 올립니다. 7일 뒤에 추천 글로 고쳐서 네이버 검색 노출을 노립니다.</p><dl class="ba"><dt>STEP 1 · 일상·정보 글</dt><dd>지성인데 오후만 되면 선크림 밀리는 분 계세요?</dd><dt>STEP 2 · 7일 뒤 전환 수정</dt><dd>지성 선크림 추천, 안 밀리는 걸 고르는 기준 3가지</dd></dl><table><tr><th>댓글 1 + 대댓글 1</th><td>10건 25만 / 20건 45만 원</td></tr><tr><th>댓글 2 + 대댓글 2</th><td>10건 27만 / 20건 49만 원</td></tr></table><p class="ln"><a href="./references?client=1&tab=cafe&type=질문형" target="_blank" rel="noopener">질문형 진행 사례 ↗</a><a href="./products?client=1#v=up_convert" target="_blank" rel="noopener">상품 상세 ↗</a></p></div>
-  <div><h4>SNS 확산형</h4><p class="pr">10건 450,000원~</p><p>여러 제품을 묶은 카드뉴스 1세트를 만들고 그중 하나로 우리 제품을 넣습니다. 인스타 페이지와 카페 정보 글에 같이 올립니다.</p><dl class="ba"><dt>카드뉴스 제목 예시</dt><dd>올리브영에서 지금 사야 하는 10종</dd><dd>다이소 인기 화장품 5종</dd></dl><table><tr><th>댓글 1 + 대댓글 1</th><td>10건 45만 원</td></tr><tr><th>댓글 2 + 대댓글 2</th><td>10건 50만 원</td></tr><tr><th>인스타 업로드</th><td>+ 페이지 금액</td></tr></table><p class="ln"><a href="./assets/img/insights/insight-02.png" target="_blank" rel="noopener">세일 정리 카드뉴스 · 조회 13.2만 ↗</a><a href="./assets/img/insights/insight-04.png" target="_blank" rel="noopener">뷰티 총정리 카드뉴스 · 조회 4.5만 ↗</a><a href="./products?client=1#v=up_sns" target="_blank" rel="noopener">상품 상세 ↗</a></p></div>
-  <div><h4>정보공유형</h4><p class="pr">10건 300,000원~</p><p>후기 말투는 빼고 정보만 정리해서 올립니다. 플레이스 캡처와 링크가 기본으로 들어가고, 링크가 있어도 A/S가 됩니다.</p><dl class="ba"><dt>체크리스트형</dt><dd>지성 선크림 고르기 전 확인할 4가지: 백탁, 눈시림, 밀림, 덧바름</dd><dt>성분 비교형</dt><dd>무기자차랑 유기자차, 지성이면 성분표에서 뭘 봐야 하나</dd></dl><table><tr><th>댓글 1 + 대댓글 1</th><td>10건 30만 / 20건 55만 원</td></tr><tr><th>댓글 2 + 대댓글 2</th><td>10건 35만 / 20건 65만 원</td></tr></table><p class="ln"><a href="./references?client=1&tab=cafe&type=정보형" target="_blank" rel="noopener">정보형 진행 사례 ↗</a><a href="./products?client=1#v=up_info" target="_blank" rel="noopener">상품 상세 ↗</a></p></div>
- </div><p class="note">3종 모두 최소 10건부터이고, 1개월 안에 삭제되면 1번 무료로 다시 올립니다. 1+1은 네이버 카페 디럭스·프리미엄·로얄에만 붙습니다. 2단계 전환형은 글을 고친 뒤에 카페에서 지우는 경우가 있습니다. VAT 별도입니다.</p></div></details>
-<details class="fd" id="c-hotdeal"><summary><strong>핫딜</strong><span>스탠다드·디럭스·골드·로얄·커뮤니티 단가와 진행 조건</span><b>39,000원~</b></summary><div class="fd-b"><div class="fd-2"><div><table><tr><th scope="row">스탠다드<small>+ 스탠다드 카페 핫딜 1건</small></th><td>39,000원</td></tr><tr><th scope="row">디럭스<small>+ 스탠다드 카페 핫딜 1건</small></th><td>49,000원</td></tr><tr><th scope="row">골드<small>+ 디럭스 카페 핫딜 1건</small></th><td>59,000원</td></tr><tr><th scope="row">로얄<small>+ 디럭스 카페 핫딜 1건</small></th><td>89,000원</td></tr><tr><th scope="row">커뮤니티<small>+ 디럭스 카페 핫딜 1건 · 채널별 단가</small></th><td>50,000원~</td></tr></table><div class="plus"><b>1+1</b><span>어느 등급이든 1건마다 카페 핫딜 1건을 더 올립니다</span></div></div><div><ul><li>원고는 저희가 쓰고, 1건만 하셔도 됩니다</li><li>온라인 판매 페이지만 있으면 됩니다. 네이버 쇼핑 최저가가 아니어도 진행합니다.</li><li>카페랑 커뮤니티 합쳐 160곳 넘는 목록에서 고르시면 됩니다</li><li>맘이베베에는 스마트스토어 링크가 들어간 글을 올릴 수 없습니다</li></ul><p class="ln"><a href="./?client=1" target="_blank" rel="noopener">핫딜 160곳+ 단가표 ↗</a><a href="./references?client=1&tab=hotdeal" target="_blank" rel="noopener">진행 사례 ↗</a></p></div></div></div></details>
-<details class="fd" id="c-thread"><summary><strong>스레드</strong><span>1~3단계 단가, 글 4개로 이어 쓰는 순서</span><b>20,000원~</b></summary><div class="fd-b"><div class="fd-2"><div><table><tr><th scope="row">1단계 일반 단순 배포<small>게시 1건 + 댓글 1개 · 원고 직접 제공</small></th><td>20,000원</td></tr><tr><th scope="row">1단계 일반 단순 배포<small>게시 1건 + 댓글 1개 · 원고 작성 포함</small></th><td>23,000원</td></tr><tr><th scope="row">2단계<small>팔로워 2,000명 이상 계정</small></th><td>80,000원</td></tr><tr><th scope="row">3단계 파워 스레드<small>팔로워 1만 명 이상 계정 · 일반 스레드 1건 무료</small></th><td>150,000원</td></tr></table><div class="plus"><b>1+1</b><span>파워 스레드 1건 신청하시면 일반 스레드 1건을 더 올립니다</span></div></div><div><ul><li>1단계는 최소 10건부터 받고, 30건부터 10~20% 할인합니다</li><li>주말·야간에 발행하시면 건당 +10,000원입니다</li><li>원고는 올리고 싶으신 날 3일 전까지 보내주셔야 합니다</li><li>조회수는 글마다 달라서 약속드리지 않습니다</li></ul><p class="ln"><a href="./products?client=1#mc-thread" target="_blank" rel="noopener">단가·옵션 ↗</a><a href="./references?client=1&tab=thread" target="_blank" rel="noopener">진행 사례 ↗</a></p></div></div><div class="cx"><h3>글 4개를 이어 쓰고, 브랜드명은 맨 끝에 꺼냅니다.</h3><ol class="flow"><li><b>1/4 첫 줄</b><p>“환절기만 되면 또 당겨요”처럼 고객이 겪는 얘기부터 씁니다.</p></li><li><b>2/4 원인</b><p>왜 자꾸 그러는지 어려운 말은 빼고 씁니다.</p></li><li><b>3/4 고르는 기준</b><p>살 때 뭘 봐야 하는지 한두 가지만 적습니다.</p></li><li><b>4/4 브랜드</b><p>여기서 브랜드명이 처음 나옵니다. 가격대랑 어디에 쓰는지도 적습니다.</p></li></ol></div></div></details>
-<details class="fd" id="c-blog"><summary><strong>네이버 블로그</strong><span>계정 등급별 단가, 원고 추가 비용</span><b>15,000원~</b></summary><div class="fd-b"><div class="fd-2"><div><table><tr><th scope="row">1단계<small>누적 포스팅 30~50개 계정 · 원고 미포함</small></th><td>15,000원</td></tr><tr><th scope="row">2단계<small>누적 포스팅 50~80개 계정 · 원고 미포함</small></th><td>25,000원</td></tr><tr><th scope="row">3단계<small>누적 포스팅 80~100개 계정 · 원고 미포함</small></th><td>35,000원</td></tr><tr><th scope="row">최블<small>최상위 계정 · 원고 미포함</small></th><td>60,000원</td></tr><tr><th scope="row">원고 추가<small>저희가 원고까지 쓸 때</small></th><td>+10,000원</td></tr></table><div class="plus"><b>1+1</b><span>블로그 1건마다 스레드 1건을 무료로 더 올립니다. 스레드 원고도 저희가 씁니다</span></div></div><div><ul><li>15,000원에는 원고가 들어 있지 않습니다. 원고까지 맡기시면 25,000원입니다</li><li>사진 4장에 300자 이상이고, 하루 5건부터 나눠서 올립니다</li><li>글 제목으로 검색하면 나오는 상품입니다. 키워드 상위노출은 따로 받습니다</li></ul><p class="ln"><a href="./products?client=1#mc-blog_general" target="_blank" rel="noopener">단가 상세 ↗</a><a href="./references?client=1&tab=blog" target="_blank" rel="noopener">진행 사례 ↗</a></p></div></div></div></details>
-<details class="fd" id="c-press"><summary><strong>언론 PR</strong><span>116개 매체, 원고 작성 요청, 송출 조건</span><b>74,000원~</b></summary><div class="fd-b"><div class="fd-2"><div><table><tr><th scope="row">116개 매체<small>11개 업종 · 매체별 단가</small></th><td>74,000원~</td></tr><tr><th scope="row">원고 작성 요청</th><td>+20,000원</td></tr></table><div class="plus"><b>1+1</b><span>기사 1건마다 블로그 1건을 무료로 더 올립니다</span></div></div><div><ul><li>수상, 신제품 출시, 이벤트처럼 기사로 쓸 소식이 있어야 진행됩니다</li><li>원고는 먼저 보여드리고, 비용은 기사가 송출된 걸 확인하신 뒤에 정산합니다</li><li>매체에서 제목이나 내용을 고칠 때가 있습니다</li><li>송출한 뒤에는 수정·삭제·환불이 안 됩니다</li></ul><p class="ln"><a href="./press?client=1" target="_blank" rel="noopener">116개 매체 단가표 ↗</a><a href="./references?client=1&tab=press" target="_blank" rel="noopener">진행 사례 ↗</a></p></div></div></div></details>
-<details class="fd" id="c-off"><summary><strong>수량 할인</strong><span>카페 50건, 스레드 30건부터</span><b>10~20%</b></summary><div class="fd-b"><h3>카페와 스레드는 건수가 늘면 단가가 내려갑니다.</h3><div class="g3 g2"><div><h4>네이버 카페</h4><table><thead><tr><th scope="col">수량</th><th scope="col">할인</th><th scope="col">스탠다드</th><th scope="col">디럭스</th><th scope="col">프리미엄</th><th scope="col">로얄</th></tr></thead><tbody><tr><th scope="row">50건</th><td>10%</td><td>11,700원</td><td>14,400원</td><td>16,200원</td><td>31,500원</td></tr><tr><th scope="row">100건</th><td>15%</td><td>11,050원</td><td>13,600원</td><td>15,300원</td><td>29,750원</td></tr><tr><th scope="row">200건 이상</th><td>20%</td><td>10,400원</td><td>12,800원</td><td>14,400원</td><td>28,000원</td></tr></tbody></table></div><div><h4>스레드 1단계</h4><table><thead><tr><th scope="col">수량</th><th scope="col">할인</th><th scope="col">원고 제공</th><th scope="col">작성 포함</th></tr></thead><tbody><tr><th scope="row">30건</th><td>10%</td><td>18,000원</td><td>20,700원</td></tr><tr><th scope="row">50건</th><td>15%</td><td>17,000원</td><td>19,500원</td></tr><tr><th scope="row">100건 이상</th><td>20%</td><td>16,000원</td><td>18,400원</td></tr></tbody></table></div></div><p class="note">건당 금액이고 VAT 별도입니다. 카페 디럭스·프리미엄·로얄은 할인을 받으셔도 1+1이 그대로 붙습니다. 스레드 50건 원고 작성 포함은 15%로 계산하면 19,550원인데 19,500원으로 받습니다. 금융·보험·법률 같은 별도 단가 업종은 상담 때 따로 계산합니다. 위 예산별 구성에는 수량 할인이 겹쳐 붙지 않습니다.</p></div></details>
-<details class="fd" id="c-guide"><summary><strong>작성 가이드</strong><span>원고를 직접 쓰실 때 보시는 채널별 양식</span><b>5종</b></summary><div class="fd-b"><p class="ln"><a href="./guide?client=1&product=cafe" target="_blank" rel="noopener">카페 작성 가이드 ↗</a><a href="./guide?client=1&product=hotdeal" target="_blank" rel="noopener">핫딜 작성 가이드 ↗</a><a href="./guide?client=1&product=thread" target="_blank" rel="noopener">스레드 작성 가이드 ↗</a><a href="./guide?client=1&product=blog" target="_blank" rel="noopener">블로그 작성 가이드 ↗</a><a href="./guide?client=1&product=press" target="_blank" rel="noopener">언론 PR 작성 가이드 ↗</a></p></div></details>
-</div>
+<section class="w" data-toc="cases" aria-label="거래 실적과 채널 규모"><div class="facts">
+ <div class="fa r"><h2>크몽 거래 실적</h2><dl>
+  <div><dt>크몽 평점, 리뷰 1,070건</dt><dd>4.8</dd></div>
+  <div><dt>크몽 누적 거래</dt><dd>4,418건</dd></div>
+ </dl></div>
+ <div class="fa"><h2>채널 규모</h2><dl>
+  <div><dt>진행 가능 네이버 카페</dt><dd>3,000개+</dd></div>
+  <div><dt>핫딜 게시판</dt><dd>160곳+</dd></div>
+  <div><dt>언론 매체</dt><dd>116개</dd></div>
+  <div><dt>대표 인스타 8곳 <br>합산 팔로워</dt><dd>221만</dd></div>
+ </dl></div>
 </div></section>
 
-<section class="s" id="insta"><div class="w">
+<section class="s" id="insta" data-toc="cases"><div class="w">
  <p class="br">브랜드 이름도 모르는 분들한테는 인스타로 먼저 보여주시면 됩니다.</p>
  <h2>팔로워 합쳐 221만인 <br>저희 인스타 8곳에 올리시죠.</h2>
  <p class="lead">그느드컴퍼니 대표 인스타 8곳입니다. 이름을 누르시면 올린 게시물이 나옵니다. 이 8곳까지 합쳐 전부 106곳이고, 나머지 채널도 업종에 맞는 곳으로 골라드립니다.</p>
@@ -542,13 +526,7 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
 <div class="w"><p class="note">2026.11 캡처 · 브랜드·계정·얼굴 가림</p></div>
 </section>
 
-<section class="s" data-toc="insta"><div class="w">
- <h2>쓸 만한 사진이 없으시면 <br>촬영부터 저희가 하겠습니다.</h2>
- <div class="fds"><details class="fd"><summary><strong>촬영·제작</strong><span>카드뉴스와 릴스를 자사 스튜디오에서 기획부터 편집까지 합니다</span><b>견적 문의</b></summary><div class="fd-b"><div class="g3 g2 nb"><div><p>카드뉴스와 릴스 모두 저희 자사 스튜디오에서 기획부터 촬영, 편집까지 합니다. 수정은 기획안 1회, 제작본 2회까지 됩니다.</p><table><tr><th>스탠다드</th><td>제품 단독, 심플 배경</td></tr><tr><th>디럭스</th><td>기본 연출 소품</td></tr><tr><th>프리미엄</th><td>여러 각도, 배경 여러 개</td></tr></table><p>카드뉴스는 기획 2일에 제작 2일, 릴스는 기획 2일에 제작 2~3일 걸립니다. 방문 촬영은 약 1주 걸리는데, 일정은 따로 협의해서 잡습니다.</p><p class="ln"><a data-m="촬영·제작 견적" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">촬영·제작 카톡 문의 ↗</a></p></div><div><h4>제작 예시</h4><p>등급 차이는 실제로 올라간 게시물을 보시는 게 제일 빠릅니다.</p><p class="ln"><a href="https://www.instagram.com/p/DTSSmg4lbe_/" target="_blank" rel="noopener">스탠다드 카드뉴스 ↗</a><a href="https://www.instagram.com/menwgirl/p/DfT3tEaj16i/" target="_blank" rel="noopener">디럭스 카드뉴스 ↗</a><a href="https://www.instagram.com/reel/DcSpRFqjlJ8/" target="_blank" rel="noopener">스탠다드 릴스 ↗</a><a href="https://www.instagram.com/travel_behappyhere/reel/DAQXxdEybHB/" target="_blank" rel="noopener">프리미엄 릴스 ↗</a><a href="./sns-products?client=1#prod-content" target="_blank" rel="noopener">제작 등급·진행 단계 ↗</a></p></div></div></div></details>
-<details class="fd"><summary><strong>개인 인플루언서</strong><span>업종에 맞는 분을 찾아 직접 써 보고 올리게 합니다</span><b>견적 문의</b></summary><div class="fd-b"><div class="g3 g2 nb"><div><p>인플루언서가 직접 써 보고 올립니다. 업종에 맞는 분은 저희가 찾고, 글이 다 올라가면 링크를 모아서 보내드립니다.</p><p class="ln"><a href="./sns-products?client=1#prod-review" target="_blank" rel="noopener">체험단·기자단 상세 ↗</a><a data-m="인플루언서·체험단 견적" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">체험단 카톡 문의 ↗</a></p></div><div><table><tr><th>제품 배송형 체험단</th><td>제품을 보내서 써 보게 하는 방식</td></tr><tr><th>방문형 체험단</th><td>매장 방문, 원고료 별도</td></tr><tr><th>기자단</th><td>보내주신 사진·원고로 작성</td></tr></table></div></div></div></details>
-<details class="fd"><summary><strong>기타 상품 14종</strong><span>상위노출, 플레이스, 당근, 지식인, 블로그 체험단 등</span><b>25,000원~</b></summary><div class="fd-b"><h3>상위노출이나 플레이스, 당근만 따로 필요하시면</h3><ul class="xt"><li><a href="./products?client=1#v=rank_cafe" target="_blank" rel="noopener"><span>카페 상위노출</span><b>200,000원~</b></a></li><li><a href="./products?client=1#v=rank_blog" target="_blank" rel="noopener"><span>블로그 상위노출 (검색 5위 이내)</span><b>200,000원~</b></a></li><li><a href="./products?client=1#v=rank_blog_premium" target="_blank" rel="noopener"><span>프리미엄 블로그 상위노출 (1페이지 · 맞춤 원고 +30,000원)</span><b>120,000원~</b></a></li><li><a href="./products?client=1#v=rank_place" target="_blank" rel="noopener"><span>플레이스 상위노출</span><b>200,000원~</b></a></li><li><a href="./products?client=1#v=danggeun" target="_blank" rel="noopener"><span>당근 마케팅</span><b>25,000원~</b></a></li><li><a href="./products?client=1#v=jisin" target="_blank" rel="noopener"><span>지식인 배포</span><b>25,000원~</b></a></li><li><a href="./products?client=1#v=blog_exp" target="_blank" rel="noopener"><span>블로그 체험단</span><b>35,000원~</b></a></li><li><a href="./products?client=1#v=rank_jisin" target="_blank" rel="noopener"><span>지식인 상위노출</span><b>200,000원~</b></a></li><li><a href="./products?client=1#v=rank_web" target="_blank" rel="noopener"><span>웹 영역 상위노출</span><b>200,000원~</b></a></li><li><a href="./products?client=1#v=blog_influ" target="_blank" rel="noopener"><span>블로그 인플루언서 10건</span><b>680,000원~</b></a></li><li><a href="./products?client=1#v=blog_brand" target="_blank" rel="noopener"><span>브랜드 블로그 대행 (월)</span><b>400,000원~</b></a></li><li><a href="./products?client=1#v=daum" target="_blank" rel="noopener"><span>다음 카페</span><b>26,000원~</b></a></li><li><a href="./products?client=1#v=cafe_active" target="_blank" rel="noopener"><span>카페 활성화 관리</span><b>200,000원~</b></a></li><li><a href="./products?client=1#v=delete" target="_blank" rel="noopener"><span>비방글 삭제</span><b>150,000원~</b></a></li></ul><p class="note">카페·블로그 상위노출은 노출된 걸 확인하신 뒤에 정산합니다.</p><p class="ln" style="margin-top:14px"><a href="./products?client=1" target="_blank" rel="noopener">전체 상품 단가표 ↗</a></p></div></details></div>
-</div></section>
-
+<!-- 5. 진행·FAQ -->
 <section class="s" id="terms"><div class="w">
  <h2>상담하고 이틀째면 원고를 받아보십니다.</h2>
  <ol class="flow"><li><b>1일차 상담</b><p>업종이랑 목표, 예산을 듣고 채널과 등급을 같이 정합니다. 진행하기로 하시면 1:1 카톡방을 만듭니다.</p></li><li><b>2일차 원고 컨펌</b><p>원고와 사진을 보내드립니다. 수정은 2회까지 무료이고, 컨펌해 주신 원고만 올립니다.</p></li><li><b>순차 발행</b><p>정한 일정대로 올리면서 어디까지 됐는지 카톡방에 알려드립니다. 댓글과 쪽지에는 24시간 동안 저희가 직접 답합니다.</p></li><li><b>보고서와 A/S</b><p>발행한 링크는 엑셀 보고서로 정리해서 보내드립니다. 삭제된 카페 글은 1개월까지 A/S가 됩니다.</p></li></ol>
@@ -571,6 +549,7 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
  <div><h2>원고 1건 먼저 받아보시고 결정하셔도 됩니다.</h2><p class="lead">신청서에 브랜드명, 담당자 성함, 연락처, 원하시는 채널만 적으시면 됩니다. 언론 PR은 신청서 항목에 없으니 상담으로 말씀해 주세요. 한 달에 100곳까지만 받습니다.</p></div>
  <div><div class="btns"><a class="b b1" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">우리 브랜드 원고 1건 먼저 받기</a></div><p class="ln kt"><a data-k href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담 ↗</a></p><p class="small">신청하시면 24시간 안에 1건 보내드립니다. 무료이고, 받아보고 안 하셔도 됩니다.</p><a class="tel" href="tel:18009014">전화 1800-9014</a></div>
 </div></section>
+
 <section class="bc" id="cards" data-toc="terms" aria-label="담당자 명함">
  <figure class="bc-j"><a href="./assets/img/cards/card-jang.jpg" target="_blank" rel="noopener" title="명함 크게 보기"><img src="./assets/img/cards/card-jang.jpg" width="1000" height="1250" loading="lazy" alt="강한사람들 장지선 팀장 명함. 대표번호 1800-9014, 휴대전화 010-9284-9609"></a><figcaption>네이버·검색·언론 담당 <a href="mailto:wkdwltjs26@strongpeople.co.kr">wkdwltjs26@strongpeople.co.kr</a><a data-m="네이버·검색·언론 상담" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">강한사람들 카톡 상담 ↗</a></figcaption></figure>
  <figure class="bc-p"><a href="./assets/img/cards/card-park.jpg" target="_blank" rel="noopener" title="명함 크게 보기"><img src="./assets/img/cards/card-park.jpg" width="1000" height="1250" loading="lazy" alt="그느드컴퍼니 박지현 팀장 명함. 대표번호 1800-9014, 휴대전화 010-2878-4616"></a><figcaption>인스타·SNS 담당 <a href="mailto:qkrwl6309@strongpeople.co.kr">qkrwl6309@strongpeople.co.kr</a><a data-m="인스타·SNS 상담" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">그느드컴퍼니 카톡 상담 ↗</a></figcaption></figure>
@@ -586,7 +565,6 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
   'use strict';
   var $ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var id = function (i) { return document.getElementById(i); };
-  var dxName = id('dxName'), dxOf = '';
   var brand = document.getElementById('brand'), real = document.getElementById('real');
   var re = document.getElementById('re'), egs = $('.eg button');
   var touched = false, halted = false, timers = [];
@@ -597,25 +575,7 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
     var n = name();
     $('[data-b]').forEach(function (e) { e.textContent = n || '우리 브랜드'; });
     egs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.textContent === n)); });
-    real.href = naver('all', n);
-    if (dxName.value !== brand.value) dxName.value = brand.value;
-    $('[data-q]').forEach(function (a) { a.href = naver(a.dataset.q, n); });
-    /* 다른 브랜드로 바꾸면 앞 브랜드에 누른 답을 비운다 */
-    if (n !== dxOf) { dxOf = n; $('.yn button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); }
-    verdict();
-  }
-  /* 검색 결과를 이 화면이 읽어 오지는 못한다. 네이버 결과를 새 탭으로 열고 답은 고객이 누른다. so:dd,p:3m = 최신순, 3개월 */
-  function naver(k, n) {
-    if (!n) return 'https://search.naver.com/';
-    var q = encodeURIComponent(n);
-    return 'https://search.naver.com/search.naver?' + { all: 'query=' + q, cafe: 'ssc=tab.cafe.all&query=' + q, 'new': 'ssc=tab.blog.all&query=' + q + '&nso=so%3Add%2Cp%3A3m', news: 'ssc=tab.news.all&query=' + q, deal: 'ssc=tab.cafe.all&query=' + encodeURIComponent(n + ' 핫딜') }[k];
-  }
-  var LACK = ['카페 후기', '최근 석 달 글', '기사', '핫딜 글'];
-  function lacking() { return LACK.filter(function (x, i) { return $('.yn')[i].querySelector('[data-v="0"]').getAttribute('aria-pressed') === 'true'; }); }
-  function verdict() {
-    var done = $('.yn [aria-pressed=true]').length, no = lacking();
-    id('dxC').textContent = !done ? '아직 확인 전입니다.' : no.length ? '없는 것: ' + no.join(', ') : done < 4 ? '지금까지는 다 있습니다. ' + (4 - done) + '개 남았습니다.' : '네 가지가 다 있습니다.';
-    id('dxP').textContent = no.indexOf('기사') > -1 ? '기사는 150만 원 구성에 안 들어갑니다. 언론 PR은 74,000원부터이고 따로 더하시면 됩니다.' : done === 4 && !no.length ? '새 글이 끊기지 않게만 이어가시면 됩니다.' : '';
+    real.href = 'https://search.naver.com/' + (n ? 'search.naver?query=' + encodeURIComponent(n) : '');
   }
   function set(key, on) {
     document.querySelector('.slot[data-s="' + key + '"]').classList.toggle('on', on);
@@ -657,18 +617,6 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
   paint();
 
   real.addEventListener('click', function (e) { if (!name()) { e.preventDefault(); brand.focus(); say('브랜드명을 먼저 적어주시면 네이버 검색 결과로 넘어갑니다.'); } });
-
-  dxName.addEventListener('input', function () { brand.value = dxName.value; paint(); });
-  dxName.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) dxName.blur(); });
-  $('[data-q]').forEach(function (a) { a.addEventListener('click', function (e) { if (!name()) { e.preventDefault(); dxName.focus(); say('브랜드명을 먼저 적어주시면 네이버 검색 결과로 넘어갑니다.'); } }); });
-  $('.yn button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var on = b.getAttribute('aria-pressed') !== 'true';
-      $('button', b.parentNode).forEach(function (x) { x.setAttribute('aria-pressed', String(on && x === b)); });
-      verdict();
-    });
-  });
-  id('dxGo').addEventListener('click', function () { pick(id('pt150')); });
 
   /* 사례 업종 버튼 */
   var fts = $('.ft button');
@@ -745,7 +693,6 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
       var m = ['통합 제안서 보고 문의드립니다.'];
       if (name()) m.push((egs.some(function (b) { return b.textContent === name(); }) ? '업종: ' : '브랜드: ') + name());
       if (on.length) m.push('관심 채널: ' + on.join(', '));
-      if (lacking().length) m.push('검색해 보니 없는 것: ' + lacking().join(', '));
       if (a.dataset.m) m.push('문의: ' + a.dataset.m);
       else if (a.dataset.k) m.push('예산: ' + a.dataset.k);
       if (me) m.push('담당: ' + me);
@@ -755,7 +702,7 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
     });
   });
 
-  /* 접힌 단가로 가는 링크(목차 '카페 확장', 비교표 채널명)는 그 칸을 펼친 뒤 이동한다 */
+  /* 접힌 단가로 가는 링크(비교표 채널명, #cafe-plus 주소)는 그 칸을 펼친 뒤 이동한다 */
   function unfold(h) { var d = h && document.getElementById(h.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; return d; }
   $('a[href^="#"]').forEach(function (a) { a.addEventListener('click', function () { unfold(a.hash); }); });
   addEventListener('hashchange', function () { unfold(location.hash); });
@@ -763,7 +710,7 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
   var to = unfold(location.hash);
   addEventListener('load', function () { document.fonts.ready.then(function () { if (to) to.scrollIntoView(); document.documentElement.classList.add('rdy'); }); });
 
-  /* 목차: 화면 위에서 35% 지점에 걸린 구역을 표시한다. 카페 확장은 단가 안에 있어 겹치면 뒤쪽(안쪽)을 고른다 */
+  /* 목차: 화면 위에서 35% 지점에 걸린 구역을 표시한다. */
   var toc = document.querySelector('.toc'), links = $('a', toc), now = '';
   function mark(id) {
     if (id === now) return;
@@ -776,7 +723,7 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
   }
   mark('first');
   if (window.IntersectionObserver) {
-    var parts = $('main>section,#cafe-plus'), seen = parts.map(function () { return false; });
+    var parts = $('main>section'), seen = parts.map(function () { return false; });
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { seen[parts.indexOf(e.target)] = e.isIntersecting; });
       var i = seen.lastIndexOf(true);
