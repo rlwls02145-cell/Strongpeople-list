@@ -82,10 +82,10 @@
 
   /* ── 타입별 표지 차별화: 포인트 컬러·배지·목업 ── */
   article.type[data-type="1"] .hero{--hc:#8FCBD2}
-  article.type[data-type="2"] .hero{--hc:#FFB26B}
+  article.type[data-type="2"] .hero{--hc:#8FCBD2}
   article.type[data-type="3"] .hero{--hc:#8ED3AE}
-  article.type[data-type="4"] .hero{--hc:#A9BCFF}
-  article.type[data-type="5"] .hero{--hc:#F59BC3}
+  article.type[data-type="4"] .hero{--hc:#8FCBD2}
+  article.type[data-type="5"] .hero{--hc:#8FCBD2}
   .hero-act .hero-cta:hover{background:color-mix(in srgb,var(--hc,#A9DAE0) 70%,#fff);border-color:color-mix(in srgb,var(--hc,#A9DAE0) 70%,#fff)}
   .tbadge{display:block;margin:0 0 10px;padding:4px 11px;border-radius:999px;background:var(--hc);color:#111;font-size:11.5px;font-weight:850;letter-spacing:-.01em}
   .hero .num{border-color:color-mix(in srgb,var(--hc,#8FCBD2) 30%,transparent)}
@@ -95,8 +95,9 @@
   .tbadge{width:fit-content;justify-self:start;align-self:start}
   .hero-in>.tbadge+br{display:none}
   html body .hero h1 em{color:#1E6C78!important;background:none!important}
-  html body .hm-cap{background:#111!important;color:#fff!important}
-  html body .hm-cap em{background:transparent;color:rgba(255,255,255,.92)}
+  html body .hm-cap{background:#fff!important;color:#12233D!important}
+  html body .hm-cap em{background:transparent;color:#12233D}
+  html body .hm-cap em b,html body article.type:not([data-type="3"]) .hm b{color:#1E6C78}
   .hm-ig{align-content:start}
   .hm-ig span{align-self:start}
   .hm{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
@@ -695,10 +696,10 @@ html body article.type .hero .hero-side span{display:block;font-size:12px;font-w
   <div class="topbar-in">
     <a class="brand" href="#main" aria-label="강한사람들 제안서 처음으로"><b>STRONGPEOPLE</b><span>PROPOSAL</span></a>
     <nav class="spnav" aria-label="페이지 이동">
-      <a href="./products.html?client=1">상품</a>
-      <a href="./cafe.html?client=1">채널 리스트</a>
-      <a href="./references.html?client=1">진행 사례</a>
-      <a href="./guide.html?client=1">작성 가이드</a>
+      <a href="./products?client=1">상품</a>
+      <a href="./cafe?client=1">채널 리스트</a>
+      <a href="./references?client=1">진행 사례</a>
+      <a href="./guide?client=1">작성 가이드</a>
       <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
     </nav>
   </div>
@@ -830,8 +831,8 @@ html body article.type .hero .hero-side span{display:block;font-size:12px;font-w
         </ul>
         <p class="tp-f">원고는 제공하셔도 되고 저희가 내부에서 써도 됩니다. 1+1으로 삭제율 낮은 별도 카페에 1건을 더 올립니다(1:1 매칭, 추가분은 AS 제외). 삭제된 글은 AS 기간 안에 삭제율 낮은 지정 카페에 다시 발행합니다.</p>
         <div class="ch-btns">
-          <a href="./cafe.html?client=1" target="_blank" rel="noopener"><b>카페 전체 리스트·단가</b><em>업종·회원수별 검색</em></a>
-          <a href="./products.html?client=1#v=cafe" target="_blank" rel="noopener"><b>카페 바이럴 상품 상세</b><em>구성·조건</em></a>
+          <a href="./cafe?client=1" target="_blank" rel="noopener"><b>카페 전체 리스트·단가</b><em>업종·회원수별 검색</em></a>
+          <a href="./products?client=1#v=cafe" target="_blank" rel="noopener"><b>카페 바이럴 상품 상세</b><em>구성·조건</em></a>
         </div>
       <details class="tg">
         <summary><span class="tg-ar" aria-hidden="true">▶</span><span class="tg-t">건당 단가 · AS 조건<em>기본 · VIP · VVIP · 최소 30건 · VAT 별도</em></span></summary>
@@ -864,9 +865,9 @@ html body article.type .hero .hero-side span{display:block;font-size:12px;font-w
             <p class="live-n">조회·댓글 수치는 저희가 확인한 값이며 시점에 따라 달라집니다. 네이버 카페 글은 접속 환경에 따라 가입 후 보일 수 있습니다.</p>
           </div>
           <div class="ch-btns">
-            <a href="./cafe.html?client=1" target="_blank" rel="noopener"><b>3,000+ 카페 리스트</b><em>업종·회원수별 검색</em></a>
-            <a href="./references.html?tab=cafe&amp;client=1" target="_blank" rel="noopener"><b>업종별 카페 레퍼런스</b><em>업종·글 유형별로 봅니다</em></a>
-            <a href="./references.html?client=1&amp;tab=cafe" target="_blank" rel="noopener"><b>카페 레퍼런스</b><em>실제 게시글 모음</em></a>
+            <a href="./cafe?client=1" target="_blank" rel="noopener"><b>3,000+ 카페 리스트</b><em>업종·회원수별 검색</em></a>
+            <a href="./references?tab=cafe&amp;client=1" target="_blank" rel="noopener"><b>업종별 카페 레퍼런스</b><em>업종·글 유형별로 봅니다</em></a>
+            <a href="./references?client=1&amp;tab=cafe" target="_blank" rel="noopener"><b>카페 레퍼런스</b><em>실제 게시글 모음</em></a>
           </div>
         </div>
       </details>
@@ -880,9 +881,9 @@ html body article.type .hero .hero-side span{display:block;font-size:12px;font-w
         </ul>
         <p class="tp-f">네이버 카페 핫딜 게시판 49곳과 커뮤니티 118곳, 총 167곳입니다. 카페 핫딜 중심으로 진행하고, 채널별 리스트 단가에서 위 금액이 빠집니다. 원고는 저희가 내부에서 작성합니다.</p>
         <div class="ch-btns">
-          <a href="./index.html?client=1" target="_blank" rel="noopener"><b>167곳 전체 단가표</b><em>핫딜·커뮤니티 채널별 단가</em></a>
-          <a href="./index.html?client=1" target="_blank" rel="noopener"><b>핫딜 등급별 단가·1+1</b><em>전 등급 하위·동일 등급 1건 무료</em></a>
-          <a href="./instagram.html?client=1" target="_blank" rel="noopener"><b>인스타 리스트</b><em>채널별 팔로워·단가</em></a>
+          <a href="./?client=1" target="_blank" rel="noopener"><b>167곳 전체 단가표</b><em>핫딜·커뮤니티 채널별 단가</em></a>
+          <a href="./?client=1" target="_blank" rel="noopener"><b>핫딜 등급별 단가·1+1</b><em>전 등급 하위·동일 등급 1건 무료</em></a>
+          <a href="./instagram?client=1" target="_blank" rel="noopener"><b>인스타 리스트</b><em>채널별 팔로워·단가</em></a>
         </div>
       <details class="tg">
         <summary><span class="tg-ar" aria-hidden="true">▶</span><span class="tg-t">실제 올라간 글 · 레퍼런스<em>핫딜 게시판 글 · 레퍼런스 모음</em></span></summary>
@@ -893,9 +894,9 @@ html body article.type .hero .hero-side span{display:block;font-size:12px;font-w
             <p class="live-n">조회·댓글 수치는 저희가 확인한 값이며 시점에 따라 달라집니다. 네이버 카페 글은 접속 환경에 따라 가입 후 보일 수 있습니다.</p>
           </div>
           <div class="ch-btns">
-            <a href="./index.html?client=1" target="_blank" rel="noopener"><b>167곳 리스트</b><em>채널별 단가</em></a>
-            <a href="./references.html?client=1&amp;tab=hotdeal" target="_blank" rel="noopener"><b>핫딜 레퍼런스</b><em>실제 게시글 모음</em></a>
-            <a href="./instagram.html?client=1" target="_blank" rel="noopener"><b>인스타 리스트</b><em>채널별 팔로워·단가</em></a>
+            <a href="./?client=1" target="_blank" rel="noopener"><b>167곳 리스트</b><em>채널별 단가</em></a>
+            <a href="./references?client=1&amp;tab=hotdeal" target="_blank" rel="noopener"><b>핫딜 레퍼런스</b><em>실제 게시글 모음</em></a>
+            <a href="./instagram?client=1" target="_blank" rel="noopener"><b>인스타 리스트</b><em>채널별 팔로워·단가</em></a>
           </div>
         </div>
       </details>
@@ -908,7 +909,7 @@ html body article.type .hero .hero-side span{display:block;font-size:12px;font-w
         </ul>
         <p class="tp-f">대표 8곳 단독 진행 시 스토리 또는 하이라이트 중 1종 지원. 지면별 단가와 인사이트 캡처는 아래 인스타 섹션에 있습니다.</p>
         <div class="ch-btns">
-          <a href="./sns-products.html?client=1" target="_blank" rel="noopener"><b>SNS 상품 전체 단가</b><em>파워페이지·스레드·콘텐츠 제작</em></a>
+          <a href="./sns-products?client=1" target="_blank" rel="noopener"><b>SNS 상품 전체 단가</b><em>파워페이지·스레드·콘텐츠 제작</em></a>
           <a href="#t4-insta"><b>인스타 지면별 단가표</b><em>지면별 단가 · 인사이트 캡처 10장</em></a>
         </div>
       </div>
@@ -921,7 +922,7 @@ html body article.type .hero .hero-side span{display:block;font-size:12px;font-w
         </ul>
         <p class="tp-f">1건 값으로 발행 1건과 추가 발행 1건이 나갑니다. 댓글은 없거나 1개이고, 원고는 내부에서 작성합니다(프리랜서 작성 제외).</p>
         <div class="ch-btns">
-          <a href="./sns-products.html?client=1" target="_blank" rel="noopener"><b>SNS 상품 전체 단가</b><em>파워페이지·스레드·콘텐츠 제작</em></a>
+          <a href="./sns-products?client=1" target="_blank" rel="noopener"><b>SNS 상품 전체 단가</b><em>파워페이지·스레드·콘텐츠 제작</em></a>
         </div>
       <details class="tg">
         <summary><span class="tg-ar" aria-hidden="true">▶</span><span class="tg-t">스레드 · 실제 올라간 글<em>건당 18,000원 1+1 · 최소 10건 · 내부 작성</em></span></summary>
@@ -933,7 +934,7 @@ html body article.type .hero .hero-side span{display:block;font-size:12px;font-w
             <a href="https://www.threads.com/@5959999__/post/Db2qPmjAraa" target="_blank" rel="noopener"><span><b>스레드 게시글 ②</b><em>@5959999__</em></span><i aria-hidden="true">↗</i></a>
           </div>
           <div class="ch-btns">
-            <a href="./references.html?client=1&amp;tab=thread" target="_blank" rel="noopener"><b>스레드 레퍼런스 15건</b><em>실제 게시글 모음</em></a>
+            <a href="./references?client=1&amp;tab=thread" target="_blank" rel="noopener"><b>스레드 레퍼런스 15건</b><em>실제 게시글 모음</em></a>
           </div>
         </div>
       </details>
@@ -948,8 +949,8 @@ html body article.type .hero .hero-side span{display:block;font-size:12px;font-w
         </ul>
         <p class="tp-f">블로그 배포 1건마다 스레드 단순 배포 1건을 내부 작성으로 무료 추가합니다(1:1 매칭). 체험단은 상위노출 상품이 아닙니다. 인플루언서는 심의 업종이면 750,000원입니다. 나머지 블로그 상품은 전체 단가표에 있습니다.</p>
         <div class="ch-btns">
-          <a href="./products.html?client=1#v=blog_general" target="_blank" rel="noopener"><b>블로그 배포 상품 상세</b><em>구성·조건</em></a>
-          <a href="./products.html?client=1" target="_blank" rel="noopener"><b>블로그 전체 단가표</b><em>상위노출·체험단·인플루언서</em></a>
+          <a href="./products?client=1#v=blog_general" target="_blank" rel="noopener"><b>블로그 배포 상품 상세</b><em>구성·조건</em></a>
+          <a href="./products?client=1" target="_blank" rel="noopener"><b>블로그 전체 단가표</b><em>상위노출·체험단·인플루언서</em></a>
         </div>
       <details class="tg">
         <summary><span class="tg-ar" aria-hidden="true">▶</span><span class="tg-t">실제 올라간 블로그 글 · 레퍼런스<em>일반배포 발행 글 3건</em></span></summary>
@@ -962,7 +963,7 @@ html body article.type .hero .hero-side span{display:block;font-size:12px;font-w
             <a href="https://m.blog.naver.com/z11v2fe6/223889418536" target="_blank" rel="noopener"><span><b>생활가전 블로그 글</b><em>네이버 블로그</em></span><i aria-hidden="true">↗</i></a>
           </div>
           <div class="ch-btns">
-            <a href="./references.html?client=1&amp;tab=blog" target="_blank" rel="noopener"><b>블로그 레퍼런스</b><em>게시글 모음</em></a>
+            <a href="./references?client=1&amp;tab=blog" target="_blank" rel="noopener"><b>블로그 레퍼런스</b><em>게시글 모음</em></a>
           </div>
         </div>
       </details>
@@ -976,8 +977,8 @@ html body article.type .hero .hero-side span{display:block;font-size:12px;font-w
         </ul>
         <p class="tp-f">언론 PR 1건마다 블로그 단순 배포 1건을 무료로 추가합니다(1:1 매칭). 송출 후에는 취소할 수 없습니다. 매체별 단가는 언론 리스트 페이지에서 업종 탭으로 골라 볼 수 있습니다.</p>
         <div class="ch-btns">
-          <a href="./press.html?client=1" target="_blank" rel="noopener"><b>언론 매체 전체 단가표</b><em>11개 업종 탭 · 매체별 단가</em></a>
-          <a href="./products.html?client=1#v=press" target="_blank" rel="noopener"><b>언론 PR 상품 상세</b><em>구성·조건</em></a>
+          <a href="./press?client=1" target="_blank" rel="noopener"><b>언론 매체 전체 단가표</b><em>11개 업종 탭 · 매체별 단가</em></a>
+          <a href="./products?client=1#v=press" target="_blank" rel="noopener"><b>언론 PR 상품 상세</b><em>구성·조건</em></a>
         </div>
       <details class="tg">
         <summary><span class="tg-ar" aria-hidden="true">▶</span><span class="tg-t">실제 송출된 기사 · 레퍼런스<em>시선뉴스 기사 · 블로그·언론 레퍼런스</em></span></summary>
@@ -988,8 +989,8 @@ html body article.type .hero .hero-side span{display:block;font-size:12px;font-w
             <a href="https://www.sisunnews.co.kr/news/articleView.html?idxno=224797" target="_blank" rel="noopener"><span><b>시선뉴스 기사</b><em>언론 송출 사례</em></span><i aria-hidden="true">↗</i></a>
           </div>
           <div class="ch-btns">
-            <a href="./press.html?client=1" target="_blank" rel="noopener"><b>언론 매체 리스트</b><em>매체별 단가</em></a>
-            <a href="./references.html?client=1&amp;tab=blog" target="_blank" rel="noopener"><b>블로그·언론 레퍼런스</b><em>게시글 모음</em></a>
+            <a href="./press?client=1" target="_blank" rel="noopener"><b>언론 매체 리스트</b><em>매체별 단가</em></a>
+            <a href="./references?client=1&amp;tab=blog" target="_blank" rel="noopener"><b>블로그·언론 레퍼런스</b><em>게시글 모음</em></a>
           </div>
         </div>
       </details>
@@ -1096,8 +1097,8 @@ html body article.type .hero .hero-side span{display:block;font-size:12px;font-w
       <h2>단가를 비교하신 뒤 <br>물량만 보내면 됩니다.</h2>
       <p class="lede">전 상품 단가는 아래 두 페이지에 있고, 클라이언트 가이드는 카톡으로 받아 바로 맞춥니다.</p>
       <div class="bigbtns">
-        <a class="bigbtn" href="./products.html?client=1"><b>네이버·전체 마케팅 상품 단가</b><em>카페·블로그·언론·핫딜 등 전 상품</em></a>
-        <a class="bigbtn" href="./sns-products.html?client=1"><b>SNS 상품 전체 보기</b><em>인스타 파워페이지·스레드·콘텐츠 제작</em></a>
+        <a class="bigbtn" href="./products?client=1"><b>네이버·전체 마케팅 상품 단가</b><em>카페·블로그·언론·핫딜 등 전 상품</em></a>
+        <a class="bigbtn" href="./sns-products?client=1"><b>SNS 상품 전체 보기</b><em>인스타 파워페이지·스레드·콘텐츠 제작</em></a>
       </div>
       <div class="bigbtns one">
         <a class="bigbtn y" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener"><b>카카오 채널로 문의</b><em>물량과 클라이언트 업종만 보내면 됩니다</em></a>
@@ -1107,7 +1108,7 @@ html body article.type .hero .hero-side span{display:block;font-size:12px;font-w
 </article>
 
 <div class="wrap hide-t3"><div data-spcase="all" data-fold="대표 사례 6건 · 카페 · 핫딜 · 스레드 ▾"></div></div>
-<script defer src="./assets/cases.js?v=1"></script>
+<script defer src="./assets/cases.js?v=2"></script>
 
 <section class="cta" id="cta" aria-label="상담">
   <div class="cta-in">
@@ -1148,7 +1149,7 @@ html body article.type .hero .hero-side span{display:block;font-size:12px;font-w
 
 <script>
 (function () {
-  const PAGE = /^(?:\.{1,2}\/)?(?:index|instagram|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4])\.html$/;
+  const PAGE = /^(?:(?:\.{1,2}\/)?(?:index|instagram|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4])(?:\.html)?|\.\/)$/;
   if (new URLSearchParams(location.search).get('client') !== '1') return;
   document.documentElement.classList.add('client');
   function patch(a) {
@@ -1262,7 +1263,7 @@ html body article.type .hero .hero-side span{display:block;font-size:12px;font-w
   addEventListener('load', fromHash);
 })();
 </script>
-<script src="./assets/cta.js?v=29" defer></script>
+<script src="./assets/cta.js?v=30" defer></script>
 <script src="./assets/precision.js?v=20" defer></script>
 <script src="./assets/fx.js?v=4" defer></script>
 <script>

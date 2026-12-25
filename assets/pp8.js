@@ -17,14 +17,14 @@
     var th = ((window.PowerThreads && window.PowerThreads.list) || []).filter(function (t) { return t[2] === a[1]; })[0];
     return '<article class="pp8-card" data-h="' + a[1] + '">'
       + '<div class="pp8-l1">'
-      + '<span class="pp8-no">0' + (i + 1) + '</span><div class="pp8-id"><h3 class="pp8-n"><a href="./instagram.html?tier=power' + (CLQ ? '&' + CLQ : '') + '">' + esc(a[0]) + '</a></h3>'
+      + '<span class="pp8-no">0' + (i + 1) + '</span><div class="pp8-id"><h3 class="pp8-n"><a href="./instagram?tier=power' + (CLQ ? '&' + CLQ : '') + '">' + esc(a[0]) + '</a></h3>'
       + (window.PowerThreads ? window.PowerThreads.icons(a[1], esc(a[0]), !!th) : '') + '</div>'
       + '<div class="pp8-num1"><span class="pp8-fr"><small>팔로워</small> <span class="pp8-f">' + a[2] + '</span></span><span class="pp8-p">' + (a[3] * 10000).toLocaleString('ko-KR') + '원</span></div></div>'
       + '<div class="pp8-l2"><p class="pp8-d">' + esc(a[4]) + '</p><span class="pp8-story">스토리/하이라이트 1종 무료</span>'
       + '</div>'
       + '<div class="pp8-l3">'
       + (o.link
-        ? '<a class="pp8-btn" href="./sns-products.html?' + (CLQ ? CLQ : '') + '#powerpage">상세·단가</a>'
+        ? '<a class="pp8-btn" href="./sns-products?' + (CLQ ? CLQ : '') + '#powerpage">상세·단가</a>'
         : '<button class="pp8-btn" type="button" data-explore="' + a[6] + '" data-q="' + esc(a[0]) + '">상세·단가</button>')
       + '</div></article>';
   }

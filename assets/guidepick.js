@@ -86,7 +86,7 @@
     var prod = o.product + (o.backSuffix ? o.backSuffix() : '');
     ban = document.createElement('div'); ban.id = 'gpBanner'; ban.setAttribute('role', 'status');
     ban.innerHTML = '<span>작성 중인 가이드와 연결됨 · 현재 <b id="gpBanN">0</b>곳 선택</span>' +
-      '<a href="./guide.html?product=' + encodeURIComponent(prod) + cl + '&from=' + encodeURIComponent(o.from) + '" id="gpBack">← 가이드로 돌아가기</a>';
+      '<a href="./guide?product=' + encodeURIComponent(prod) + cl + '&from=' + encodeURIComponent(o.from) + '" id="gpBack">← 가이드로 돌아가기</a>';
     var a = document.querySelector(o.anchor);
     if (a && o.where === 'after') a.insertAdjacentElement('afterend', ban);
     else if (a) a.parentNode.insertBefore(ban, a);
@@ -128,7 +128,7 @@
         if (!sel.size) { toast('가이드에 넣을 ' + cfg.noun + '을 먼저 체크하면 됩니다'); return; }
         save();
         var cl = new URLSearchParams(location.search).get('client') === '1' ? '&client=1' : '';
-        location.href = './guide.html?product=' + cfg.product + cl + '&from=' + cfg.from;
+        location.href = './guide?product=' + cfg.product + cl + '&from=' + cfg.from;
       };
       banner({ product: cfg.product, from: cfg.from, anchor: cfg.bannerAnchor, where: cfg.bannerWhere, getN: function () { return sel.size; }, save: save });
       /* guide.html 에서 돌아온 경우: 저장된 선택을 그대로 복원 (guide 에서 × 로 지운 것은 이미 저장소에서 빠져 있다) */

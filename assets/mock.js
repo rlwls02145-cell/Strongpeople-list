@@ -5,7 +5,7 @@
   var REF = { cafe: 'cafe', hot: 'hotdeal', blog: 'blog', press: 'press', insta: 'insta', thread: 'thread' };
   var REFNAME = { cafe: '카페', hot: '핫딜', blog: '블로그', press: '기사', insta: '인스타', thread: '스레드' };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function href(k) { return './references.html?tab=' + REF[k] + '&client=1'; }
+  function href(k) { return './references?tab=' + REF[k] + '&client=1'; }
 
   /* 진행 후 화면의 가상 글. k = 연결할 레퍼런스 종류, ad = 미사용 */
   function item(k, title, snip, src, ad) {

@@ -175,7 +175,7 @@ def check_render(base):
                     if pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"):
                         fails.append(f"[{tag}] {p}: 가로 스크롤 발생")
                     hs = pg.eval_on_selector_all("a[href]", "e => e.map(a => a.getAttribute('href'))")
-                    miss = [h for h in hs if h and re.match(r"^\.?/?[A-Za-z0-9_-]+\.html", h) and "client=1" not in h]
+                    miss = [h for h in hs if h and re.match(r"^(\./([A-Za-z0-9_-]+(\.html)?)?|[A-Za-z0-9_-]+\.html)([?#]|$)", h) and "client=1" not in h]
                     if miss:
                         fails.append(f"[{tag}] {p}: client=1 없는 내부 링크 {len(miss)}개 (예: {miss[0]})")
                     if errs:

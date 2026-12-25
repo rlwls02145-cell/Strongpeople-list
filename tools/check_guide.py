@@ -126,7 +126,7 @@ def main():
         req, opt = defs.get(p, ([], []))
         if len(req) < 3:
             errs.append(f"[뼈대] 작성 폼에 '{p}' 필수 항목이 부족함: {req}")
-        if not re.search(r'href="\./guide\.html\?product=%s"' % re.escape(p), text):
+        if not re.search(r'href="\./guide\?product=%s"' % re.escape(p), text):
             errs.append(f"[뼈대] 선택 화면에 '{p}' 카드가 없음")
     if set(defs) != set(PRODUCTS):
         errs.append(f"[뼈대] 폼 상품 {sorted(defs)} ≠ 7종 {sorted(PRODUCTS)}")
@@ -140,7 +140,7 @@ def main():
     if len(re.findall(r'id="wRef"', text)) != 1:
         errs.append("[뼈대] ④ 레퍼런스 버튼(#wRef)이 정확히 1개가 아님")
     body_prod = text[text.index('id="gprod"'):text.index('<footer class="foot">')]
-    if len(re.findall(r'href="\./references\.html', body_prod)) != 1:
+    if len(re.findall(r'href="\./references[?#"]', body_prod)) != 1:
         errs.append("[뼈대] references.html 링크가 1개가 아님(중복 배치 금지)")
     for need in ('id="gpick"', 'id="gprod"', 'id="write"', 'id="gH1"', "data-item"):
         if need not in text:
@@ -160,7 +160,7 @@ def main():
         errs.append("[히어로] 제목(h1)만 남겨야 함 (p.gh-help 1줄까지)")
     # cafe.html 연동·히어로
     cafe = (SITE / "cafe.html").read_text(encoding="utf-8")
-    for w in ("selGuide", "sp_guide_cafes_v1", "guide.html?product=cafe"):
+    for w in ("selGuide", "sp_guide_cafes_v1", "guide?product=cafe"):
         if w not in cafe:
             errs.append(f"[cafe 연동] cafe.html 에 '{w}' 없음")
     if "sp_guide_cafes_v1" not in text:

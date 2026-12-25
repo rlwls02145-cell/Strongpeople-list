@@ -5,8 +5,8 @@
   var s = document.createElement('script'); s.src = './assets/polish.js?v=2'; document.head.appendChild(s);
 })();
 (function () {
-  if (document.querySelector('script[src*="assets/member.js"]')) return;
-  var s = document.createElement('script'); s.src = './assets/member.js?v=1'; document.head.appendChild(s);
+  if (document.querySelector('script[src*="assets/member.js?v=2"]')) return;
+  var s = document.createElement('script'); s.src = './assets/member.js?v=2'; document.head.appendChild(s);
 })();
 
 /* 카톡 상담 클릭 시 보던 상품·담은 채널 문구 복사(전 페이지) */
@@ -33,7 +33,7 @@
   function load() {
     if (!document.querySelector('.mk')) return;
     if (!document.querySelector('link[href*="assets/mock.css"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = './assets/mock.css?v=3'; document.head.appendChild(l); }
-    if (!document.querySelector('script[src*="assets/mock.js"]')) { var s = document.createElement('script'); s.src = './assets/mock.js?v=3'; s.defer = true; document.head.appendChild(s); }
+    if (!document.querySelector('script[src*="assets/mock.js?v=4"]')) { var s = document.createElement('script'); s.src = './assets/mock.js?v=4'; s.defer = true; document.head.appendChild(s); }
     else if (window.mkArm) window.mkArm();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
@@ -311,7 +311,7 @@
   function patch(a) {
     var raw = a.getAttribute('href') || '';
     var tally = /^https:\/\/tally\.so\/r\/GezMLZ/.test(raw);
-    if (!tally && !/^(\.\/)?[\w-]+\.html([?#]|$)/.test(raw)) return;
+    if (!tally && !/^(\.\/[\w-]*|[\w-]+\.html)([?#]|$)/.test(raw)) return;
     var u = new URL(raw, location.href);
     if (u.searchParams.get('source') === src) return;
     u.searchParams.set('source', src);
@@ -359,7 +359,7 @@ document.addEventListener('click', function (e) {
   ];
   function url(p) {
     var parts = p.split('?'), q = [parts[1], client ? 'client=1' : ''].filter(Boolean).join('&');
-    return './' + parts[0] + '.html' + (q ? '?' + q : '');
+    return './' + (parts[0] === 'index' ? '' : parts[0]) + (q ? '?' + q : '');
   }
   var nav = document.createElement('nav');
   nav.className = 'spbridge';

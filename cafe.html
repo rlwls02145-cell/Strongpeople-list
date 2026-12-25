@@ -610,7 +610,7 @@ window.__recP = fetch('./assets/recommended.json', { cache: 'no-cache' }).then(f
     .mobnav a { flex: none; font-size: 11px; font-weight: 600; color: var(--ink-2); border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 10px; white-space: nowrap; letter-spacing: -.02em; text-decoration: none; }
     .mobnav a.on { background: var(--accent); border-color: var(--accent); color: #fff; }
     .mobnav a.k { background: var(--accent-soft); border-color: transparent; color: var(--accent-ink); font-weight: 700; }
-    .hero-links > a[href*=".html"] { display: none; }
+    .hero-links > a[href^="./"] { display: none; }
     .sf-in { grid-template-columns: 1fr 1fr; gap: 14px; }
     .sf-brand { grid-column: 1 / -1; }
   }
@@ -860,16 +860,16 @@ html body.sp-wide #selBar .sel-q{grid-template-columns:repeat(4,minmax(0,1fr));m
 
 <header class="spbar">
   <div class="spbar-in">
-    <a class="brand" href="./products.html?client=1" aria-label="강한사람들 STRONGPEOPLE"><b>STRONGPEOPLE<span class="client-badge client-only">고객용</span></b></a>
+    <a class="brand" href="./products?client=1" aria-label="강한사람들 STRONGPEOPLE"><b>STRONGPEOPLE<span class="client-badge client-only">고객용</span></b></a>
     <nav class="spnav" aria-label="페이지 이동">
-      <div class="spd" data-g="prod"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">상품 <i>▾</i></button><div class="spd-m"><a href="./products.html?client=1">전체 상품</a><a href="./sns-products.html?client=1">SNS 상품</a></div></div>
-      <div class="spd has-on" data-g="list"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">채널 리스트 <i>▾</i></button><div class="spd-m"><a href="./cafe.html?client=1" class="on" aria-current="page">카페 리스트</a><a href="./index.html?client=1">핫딜 리스트</a><a href="./instagram.html?client=1">인스타 리스트</a><a href="./press.html?client=1">언론사 리스트</a></div></div>
-      <a href="./references.html?client=1">진행 사례</a>
-      <a href="./guide.html?client=1">작성 가이드</a>
+      <div class="spd" data-g="prod"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">상품 <i>▾</i></button><div class="spd-m"><a href="./products?client=1">전체 상품</a><a href="./sns-products?client=1">SNS 상품</a></div></div>
+      <div class="spd has-on" data-g="list"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">채널 리스트 <i>▾</i></button><div class="spd-m"><a href="./cafe?client=1" class="on" aria-current="page">카페 리스트</a><a href="./?client=1">핫딜 리스트</a><a href="./instagram?client=1">인스타 리스트</a><a href="./press?client=1">언론사 리스트</a></div></div>
+      <a href="./references?client=1">진행 사례</a>
+      <a href="./guide?client=1">작성 가이드</a>
       <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
       <a class="spsample" href="https://tally.so/r/GezMLZ?source=cafe" target="_blank" rel="noopener">무료 샘플 받기</a>
     </nav>
-    <script src="./assets/nav.js" defer></script>
+    <script src="./assets/nav.js?v=2" defer></script>
   </div>
 </header>
 
@@ -883,7 +883,7 @@ html body.sp-wide #selBar .sel-q{grid-template-columns:repeat(4,minmax(0,1fr));m
     </div>
   </div>
 
-  <div class="spbenefit" id="spBenefit"><i class="sp11">1+1</i><p>디럭스 이상 무료 추가</p><a class="spbenefit-btn" href="./references.html?tab=cafe&client=1">진행 사례 전체 보기 ↗</a></div>
+  <div class="spbenefit" id="spBenefit"><i class="sp11">1+1</i><p>디럭스 이상 무료 추가</p><a class="spbenefit-btn" href="./references?tab=cafe&client=1">진행 사례 전체 보기 ↗</a></div>
 
   <div class="toptools">
   <div class="notice-box" id="noticeBox">
@@ -1065,10 +1065,10 @@ html body.sp-wide #selBar .sel-q{grid-template-columns:repeat(4,minmax(0,1fr));m
       <div class="sf-col">
         <h4>단가표</h4>
         <ul>
-          <li><a href="./index.html?client=1">핫딜 · 커뮤니티</a></li>
-          <li><a href="./press.html?client=1">언론사 매체</a></li>
-          <li><a href="./cafe.html?client=1">카페 총정리</a></li>
-          <li><a href="./products.html?client=1">전체상품 안내</a></li>
+          <li><a href="./?client=1">핫딜 · 커뮤니티</a></li>
+          <li><a href="./press?client=1">언론사 매체</a></li>
+          <li><a href="./cafe?client=1">카페 총정리</a></li>
+          <li><a href="./products?client=1">전체상품 안내</a></li>
         </ul>
       </div>
     </div>
@@ -1079,7 +1079,7 @@ html body.sp-wide #selBar .sel-q{grid-template-columns:repeat(4,minmax(0,1fr));m
   <p class="footer-legal">
     ※ 본 자료는 강한사람들의 업무 협의 과정에서 제공되는 공식 자산입니다. 협력 업체는 없으며 무단 배포 및 2차 공유 시 법적 책임이 발생할 수 있습니다. <br>
     <span class="footer-links">
-      <a href="./products.html?client=1">전체상품 안내</a>
+      <a href="./products?client=1">전체상품 안내</a>
     </span>
   </p>
 </div>
@@ -2090,7 +2090,7 @@ function bind() {
     try { localStorage.setItem('sp_guide_cafes_v1', payload); } catch (e) {}
     const cl = new URLSearchParams(location.search).get('client') === '1' ? '&client=1' : '';
     const back = new URLSearchParams(location.search).get('gp') === 'cafe-sns' ? '-sns' : '';   /* SNS확장형에서 왔으면 그 가이드로 되돌린다 */
-    location.href = './guide.html?product=cafe' + back + cl + '&from=cafe';
+    location.href = './guide?product=cafe' + back + cl + '&from=cafe';
   };
   document.getElementById('selCart').onclick = () => {
     const q = calcQuote();
@@ -2127,7 +2127,7 @@ Promise.all([window.__cafeP, window.__recP])
 <script>
 /* 고객용 링크(?client=1) 전파 — 상단 내비·바로가기·하단 메뉴 전체 */
 (function () {
-  var PAGE = /^(?:\.{1,2}\/)?(?:index|instagram|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4])\.html$/;
+  var PAGE = /^(?:(?:\.{1,2}\/)?(?:index|instagram|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4])(?:\.html)?|\.\/)$/;
   if (new URLSearchParams(location.search).get('client') !== '1') return;
   document.documentElement.classList.add('client');
   function patch(a) {
@@ -2179,9 +2179,9 @@ document.getElementById('csvBtn').addEventListener('click', function () {
   window.spCsv('강한사람들_카페리스트', ['업종', '카페명', '2차', '지역', '회원수', '발행', '랭킹', '등급', '게시 조건', '추천', '링크'], rows);
 });
 </script>
-<script src="./assets/cta.js?v=29" defer></script>
+<script src="./assets/cta.js?v=30" defer></script>
 <script src="./assets/precision.js?v=18" defer></script>
-<script src="./assets/guidepick.js?v=4"></script>
+<script src="./assets/guidepick.js?v=5"></script>
 <script src="./assets/grades.js?v=2"></script>
 <script>[].forEach.call(document.querySelectorAll('[data-gsample]'),function(b){b.innerHTML=gradeSampleHTML(b.dataset.gsample);});</script>
 <script>

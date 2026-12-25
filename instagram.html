@@ -548,7 +548,7 @@
 <style>.hero{background:#0B0B0B}.hero::after{display:none}</style>
 <link rel="stylesheet" href="./assets/unify.css?v=9">
 <link rel="stylesheet" href="./assets/nav.css?v=8">
-<script src="./assets/guidepick.js?v=4"></script>
+<script src="./assets/guidepick.js?v=5"></script>
 <script src="./assets/unify.js?v=4" defer></script>
 <style>
 .hero{background:#0B0B0B}.hero::after{display:none}
@@ -678,19 +678,19 @@ html body .tools .mdrop{margin:0;max-width:none}
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="./instagram.html?client=1" aria-label="강한사람들 인스타 채널 리스트">
+    <a class="brand" href="./instagram?client=1" aria-label="강한사람들 인스타 채널 리스트">
       <b>STRONGPEOPLE<span class="client-badge client-only">고객용</span></b>
       <span class="t">INSTAGRAM CHANNEL LIST</span>
     </a>
     <nav class="spnav" aria-label="페이지 이동">
-      <div class="spd" data-g="prod"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">상품 <i>▾</i></button><div class="spd-m"><a href="./products.html?client=1">전체 상품</a><a href="./sns-products.html?client=1">SNS 상품</a></div></div>
-      <div class="spd has-on" data-g="list"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">채널 리스트 <i>▾</i></button><div class="spd-m"><a href="./cafe.html?client=1">카페 리스트</a><a href="./index.html?client=1">핫딜 리스트</a><a href="./instagram.html?client=1" class="on" aria-current="page">인스타 리스트</a><a href="./press.html?client=1">언론사 리스트</a></div></div>
-      <a href="./references.html?client=1">진행 사례</a>
-      <a href="./guide.html?client=1">작성 가이드</a>
+      <div class="spd" data-g="prod"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">상품 <i>▾</i></button><div class="spd-m"><a href="./products?client=1">전체 상품</a><a href="./sns-products?client=1">SNS 상품</a></div></div>
+      <div class="spd has-on" data-g="list"><button type="button" class="spd-b" aria-haspopup="true" aria-expanded="false">채널 리스트 <i>▾</i></button><div class="spd-m"><a href="./cafe?client=1">카페 리스트</a><a href="./?client=1">핫딜 리스트</a><a href="./instagram?client=1" class="on" aria-current="page">인스타 리스트</a><a href="./press?client=1">언론사 리스트</a></div></div>
+      <a href="./references?client=1">진행 사례</a>
+      <a href="./guide?client=1">작성 가이드</a>
       <a class="kakao" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a>
       <a class="spsample" href="https://tally.so/r/GezMLZ?source=instagram" target="_blank" rel="noopener">무료 샘플 받기</a>
     </nav>
-    <script src="./assets/nav.js" defer></script>
+    <script src="./assets/nav.js?v=2" defer></script>
   </div>
 </header>
 
@@ -713,7 +713,7 @@ html body .tools .mdrop{margin:0;max-width:none}
 </section>
 
 <main class="shell">
-  <div class="spbenefit" id="spBenefit"><i class="sp11">혜택</i><p>스토리 또는 하이라이트 중 1종 무료 · 2곳 이상 크로스 최대 20% 할인</p><a class="spbenefit-btn" href="./references.html?tab=insta&client=1">진행 사례 전체 보기 ↗</a></div>
+  <div class="spbenefit" id="spBenefit"><i class="sp11">혜택</i><p>스토리 또는 하이라이트 중 1종 무료 · 2곳 이상 크로스 최대 20% 할인</p><a class="spbenefit-btn" href="./references?tab=insta&client=1">진행 사례 전체 보기 ↗</a></div>
   <section class="ig-pp" aria-labelledby="ppT">
     <h2 class="ig-h2" id="ppT">패키지 가능 <em>파워페이지</em></h2>
     <div class="ig-pp-g" id="pp"></div>
@@ -927,7 +927,7 @@ fetch('./followers.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : nul
 <script>
 /* 고객용 링크(?client=1) 전파 — 상단 메뉴·레퍼런스 배너 전체 */
 (function () {
-  var PAGE = /^(?:\.{1,2}\/)?(?:index|instagram|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4])\.html$/;
+  var PAGE = /^(?:(?:\.{1,2}\/)?(?:index|instagram|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4])(?:\.html)?|\.\/)$/;
   if (new URLSearchParams(location.search).get('client') !== '1') return;
   document.documentElement.classList.add('client');
   function patch(a) {
@@ -950,7 +950,7 @@ fetch('./followers.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : nul
   }, true);
 })();
 </script>
-<script src="./assets/cta.js?v=29" defer></script>
+<script src="./assets/cta.js?v=30" defer></script>
 <script src="./assets/precision.js?v=18" defer></script>
 </body>
 </html>

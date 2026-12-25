@@ -375,7 +375,7 @@ def build(src, n, spec):
     case = re.search(r'<div class="wrap hide-t3"><div data-spcase="all"[^>]*></div></div>', src)
     if not case:
         fail("대표 사례 마운트 없음")
-    cases = case.group(0) + '\n<script defer src="./assets/cases.js?v=1"></script>\n'
+    cases = case.group(0) + '\n<script defer src="./assets/cases.js?v=2"></script>\n'
 
     html = "\n".join([head, top, art, cases, cta, tail])
     html = html.replace("GezMLZ?source=outbound", "GezMLZ?source=inbound")

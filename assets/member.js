@@ -50,9 +50,9 @@
       }
       a.title = name + ' ' + phone;
     });
-    each('a[href*=".html"]', function (a) {
+    each('a[href^="./"], a[href*=".html"]', function (a) {
       var raw = a.getAttribute('href') || '';
-      if (/^[a-z]+:/i.test(raw) || raw.indexOf('m=' + code) > -1) return;
+      if (!/^(\.\/[\w-]*|[\w-]+(\.html)?)([?#]|$)/.test(raw) || raw.indexOf('m=' + code) > -1) return;
       var hash = raw.indexOf('#') > -1 ? raw.slice(raw.indexOf('#')) : '';
       var base = raw.split('#')[0].replace(/([?&])m=[^&]*&?/, '$1').replace(/[?&]$/, '');
       a.setAttribute('href', base + (base.indexOf('?') > -1 ? '&' : '?') + 'm=' + code + hash);
@@ -84,8 +84,8 @@
     box.innerHTML = '<b class="h">직원용 · 내 이름의 버튼을 눌러 복사한 뒤 고객에게 보내십시오 (이 칸은 고객 링크에 보이지 않습니다)</b><div class="g">'
       + Object.keys(TEAM).map(function (k) {
         return '<div class="c"><span>' + TEAM[k][0] + ' · ' + TEAM[k][1] + '</span>'
-          + '<button type="button" data-u="products.html?client=1&m=' + k + '">단가표 링크 복사</button>'
-          + '<button type="button" data-u="guide.html?client=1&m=' + k + '">가이드 링크 복사</button></div>';
+          + '<button type="button" data-u="products?client=1&m=' + k + '">단가표 링크 복사</button>'
+          + '<button type="button" data-u="guide?client=1&m=' + k + '">가이드 링크 복사</button></div>';
       }).join('') + '</div>';
     document.body.insertBefore(box, document.body.firstChild);
     box.addEventListener('click', function (e) {
