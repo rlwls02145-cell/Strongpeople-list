@@ -406,17 +406,26 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
 .st{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:14px;padding:5px;border-radius:15px;background:var(--wash)}
 .st button{min-height:46px;border:0;border-radius:11px;background:none;color:var(--mid);font-size:16.5px;font-weight:750}
 .st button:hover{color:var(--ink)}.st [aria-selected=true],.st [aria-selected=true]:hover{background:var(--ink);color:#fff}
-.if-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 10px}.if-h strong{font-size:17px;font-weight:800;letter-spacing:-.035em}.if-h span{font-size:13.5px;color:var(--mid)}
-.if-p{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 4px;margin:10px 0 18px}
-.if-p a{display:flex;flex-direction:column;align-items:center;padding:4px 0;border-radius:12px;text-align:center;text-decoration:none}.if-p a:hover{background:var(--wash)}
-.if-p i{display:grid;place-items:center;width:58px;height:58px;border:3px solid #fff;border-radius:50%;background:#FFEFF6;box-shadow:0 0 0 2.5px #C81E6E;color:#A3155A;font-style:normal;font-size:14px;font-weight:800;letter-spacing:-.05em}
-.if-p strong{max-width:100%;margin-top:7px;overflow:hidden;font-size:12.5px;font-weight:650;letter-spacing:-.045em;line-height:1.4;text-overflow:ellipsis;white-space:nowrap}.if-p span{font-size:14.5px;font-weight:800;letter-spacing:-.03em;line-height:1.35}
-.if-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.if-g a{display:block;text-decoration:none}
-.if-g img{display:block;width:100%;height:auto;border-radius:12px;background:var(--wash)}.if-g strong,.if-g span{display:block;line-height:1.4;letter-spacing:-.035em}.if-g strong{margin-top:8px;font-size:16px;font-weight:800}.if-g span{font-size:14px;color:var(--mid)}.if-g a:hover strong{color:var(--blue)}
+.is-eg{display:flex;align-items:center;gap:6px;margin-top:8px}.is-eg span{margin-right:4px;font-size:14px;color:var(--dim)}
+.is-eg button{min-height:44px;padding:0 15px;border:0;border-radius:22px;background:var(--wash);font-size:14.5px;font-weight:700;white-space:nowrap}.is-eg button:hover{background:#E6EAF4}
+.is-eg [aria-pressed=true],.is-eg [aria-pressed=true]:hover{background:var(--ink);color:#fff}
+.is-sws{display:flex;gap:6px;margin:12px 0}
+.is-sw{flex:1 1 auto;min-height:44px;padding:0 6px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font-size:14.5px;font-weight:700;white-space:nowrap}
+.is-sw:hover{border-color:#A3155A}.is-sw[aria-pressed=true]{background:#A3155A;border-color:#A3155A;color:#fff}
+.is-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.is-c{position:relative;height:190px;min-width:0}
+.is-c .none{justify-content:center;padding:0 8px;text-align:center}
+.is-c .hit{justify-content:flex-start;padding:0;overflow:hidden;border:1px solid var(--line);background:#fff}
+.is-c .hit small{display:block;padding:5px 10px;color:#A3155A}
+.is-c .hit i{flex:none;display:flex;align-items:center;justify-content:center;height:84px;padding:0 8px;overflow:hidden;background:linear-gradient(135deg,#FFE3EF,#EDE3FF);color:#7A1148;font-style:normal;font-size:18px;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+.is-c .hit i b{overflow:hidden;text-overflow:ellipsis}
+.is-c .hit strong{display:block;padding:5px 10px 0;font-size:14.5px;line-height:1.35;white-space:nowrap}
+.is-c .hit strong b{display:inline-block;max-width:calc(100% - 1.3em);overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+.is-c .hit>span{display:block;padding:1px 10px 0;font-size:12.5px}
+.is-c.on .none{opacity:0}.is-c.on .hit{opacity:1;transform:none;visibility:visible}
 .pf .in{--c:#A3155A;--g:#FDEEF5}
 .bud h2+.note{margin:-14px 0 26px;font-size:16px}
 .bc{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}.bc-p img{border:3px solid var(--blue)}.bc-p figcaption>strong{display:block;margin:12px 0 2px;font-size:20px;font-weight:800;letter-spacing:-.035em;line-height:1.4;color:var(--ink)}
-@media (max-width:700px){.if-p i{width:52px;height:52px;font-size:13px}.if-p strong{font-size:12px}.if-g{gap:6px}.if-g strong{font-size:15px}.if-g span{font-size:13px}.bc{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.is-eg span{display:none}.is-sws{gap:5px}.is-sw{font-size:13px;padding:0 3px}.bc{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -434,10 +443,11 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
  <div class="sim" id="sim">
   <div class="st" role="tablist" aria-label="미리보기 고르기"><button type="button" role="tab" id="stI" aria-controls="simI" aria-selected="true">인스타그램</button><button type="button" role="tab" id="stN" aria-controls="simN" aria-selected="false" tabindex="-1">네이버</button></div>
   <div id="simI" role="tabpanel" aria-labelledby="stI">
-   <p class="if-h"><strong>대표 인스타 8곳</strong><span>팔로워 합쳐 221만</span></p>
-   <ul class="if-p"><li><a href="https://www.instagram.com/p/DgCU9OZmC16/" target="_blank" rel="noopener"><i aria-hidden="true">일상</i><strong>일상의 모든것</strong><span>64.6만</span></a></li><li><a href="https://www.instagram.com/p/DfT3tEaj16i/" target="_blank" rel="noopener"><i aria-hidden="true">남녀</i><strong>남녀생활백서</strong><span>39.4만</span></a></li><li><a href="https://www.instagram.com/reel/DAvHUUgyztI/" target="_blank" rel="noopener"><i aria-hidden="true">여행</i><strong>여행, 여기서 행복할 것</strong><span>33.2만</span></a></li><li><a href="https://www.instagram.com/reel/DaWuhtCDB3q/" target="_blank" rel="noopener"><i aria-hidden="true">이슈</i><strong>이슈포인트</strong><span>25.3만</span></a></li><li><a href="https://www.instagram.com/p/Dg7MFm0kQll/" target="_blank" rel="noopener"><i aria-hidden="true">오늘밥</i><strong>오늘밥뭐먹을래</strong><span>18.9만</span></a></li><li><a href="https://www.instagram.com/p/DfO1CWtFCqy/" target="_blank" rel="noopener"><i aria-hidden="true">기록</i><strong>일상기록</strong><span>16.7만</span></a></li><li><a href="https://www.instagram.com/p/DcNLBZhDdoE/" target="_blank" rel="noopener"><i aria-hidden="true">꽃분이</i><strong>꽃분이</strong><span>13.7만</span></a></li><li><a href="https://www.instagram.com/p/Df3fZAYGkPq/" target="_blank" rel="noopener"><i aria-hidden="true">먹을까</i><strong>먹을까</strong><span>9.2만</span></a></li></ul>
-   <p class="if-h"><strong>실제로 올린 카드뉴스</strong><span>누르면 조회수 캡처가 열립니다</span></p>
-   <ul class="if-g"><li><a href="./assets/img/insights/insight-02.png" target="_blank" rel="noopener"><img src="./assets/img/insights/feed-02.jpg" width="274" height="343" alt="세일 정리 카드뉴스"><strong>조회 13.2만</strong><span>공유 4천</span></a></li><li><a href="./assets/img/insights/insight-04.png" target="_blank" rel="noopener"><img src="./assets/img/insights/feed-04.jpg" width="274" height="343" alt="뷰티 총정리 카드뉴스"><strong>조회 4.5만</strong><span>저장 691</span></a></li><li><a href="./assets/img/insights/insight-07.png" target="_blank" rel="noopener"><img src="./assets/img/insights/feed-07.jpg" width="274" height="343" alt="향수 정리 카드뉴스"><strong>조회 3.4만</strong><span>저장 1천</span></a></li></ul>
+   <div class="q"><input id="ib" type="text" maxlength="16" autocomplete="off" enterkeyhint="done" placeholder="브랜드명을 넣어보세요" aria-label="인스타에서 찾을 브랜드명"><a id="ireal" href="https://www.instagram.com/" target="_blank" rel="noopener">인스타 검색 ↗</a></div>
+   <div class="is-eg" role="group" aria-label="예시로 넣어보기"><span>예시</span><button type="button" aria-pressed="false">화장품</button><button type="button" aria-pressed="false">밀키트</button><button type="button" aria-pressed="false">침구</button></div>
+   <div class="is-sws" role="group" aria-label="채울 칸 고르기"><button type="button" class="is-sw" data-c="mag" aria-pressed="false">매거진 피드</button><button type="button" class="is-sw" data-c="news" aria-pressed="false">카드뉴스</button><button type="button" class="is-sw" data-c="reel" aria-pressed="false">릴스</button><button type="button" class="is-sw" data-c="tag" aria-pressed="false">해시태그 후기</button></div>
+   <ul class="is-g"><li class="is-c" data-s="mag"><span class="none">매거진 피드 없음</span><a class="hit" href="./references?client=1&tab=insta" target="_blank" rel="noopener"><small>매거진 피드</small><i aria-hidden="true"><b data-ib></b></i><strong>요즘 눈에 띄는<br><b data-ib></b></strong><span><b data-ib></b> 고를 때 보는 것</span></a></li><li class="is-c" data-s="news"><span class="none">카드뉴스 없음</span><a class="hit" href="./references?client=1&tab=insta" target="_blank" rel="noopener"><small>카드뉴스 1/6</small><i aria-hidden="true"><b data-ib></b></i><strong><b data-ib></b><br>한 장 정리</strong><span>넘기면서 보는 구성·가격</span></a></li><li class="is-c" data-s="reel"><span class="none">릴스 없음</span><a class="hit" href="./references?client=1&tab=insta" target="_blank" rel="noopener"><small>릴스</small><i aria-hidden="true"><b data-ib></b></i><strong>▶ <b data-ib></b><br>써보는 장면</strong><span>포장 뜯고 바로 써보기</span></a></li><li class="is-c" data-s="tag"><span class="none">해시태그 후기 없음</span><a class="hit" href="./references?client=1&tab=insta" target="_blank" rel="noopener"><small>해시태그 후기</small><i aria-hidden="true"><b data-ib></b></i><strong>#<b data-it></b></strong><span>#<b data-it></b>추천 #<b data-it></b>후기</span></a></li></ul>
+   <div class="sim-e"><p class="sim-f">예시 화면 · 채운 칸을 누르면 실제 진행 사례가 열립니다</p><button type="button" class="re" id="ire">비우기</button></div>
   </div>
   <div id="simN" role="tabpanel" aria-labelledby="stN" hidden>
   <div class="q"><input id="brand" type="text" maxlength="16" autocomplete="off" enterkeyhint="done" placeholder="브랜드명을 넣어보세요" aria-label="브랜드명"><a id="real" href="https://search.naver.com/" target="_blank" rel="noopener">실제 검색 ↗</a></div>
@@ -665,6 +675,30 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
     t.addEventListener('click', function () { open(t); });
     t.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); open(sts[1 - i]); sts[1 - i].focus(); } });
   });
+
+  /* 인스타 검색 시뮬레이션. 네이버 칸(.sw·.slot)과 섞이지 않게 is- 클래스만 쓴다. 누르기 전에는 빈 칸 */
+  var ib = id('ib'), ireal = id('ireal'), iegs = $('.is-eg button'), isws = $('.is-sw');
+  function iname() { return ib.value.trim(); }
+  function itag() { return iname().replace(/[^0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ_]/g, ''); }
+  function ipaint() {
+    var n = iname();
+    $('[data-ib]').forEach(function (e) { e.textContent = n || '우리 브랜드'; });
+    $('[data-it]').forEach(function (e) { e.textContent = itag() || '우리브랜드'; });
+    iegs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.textContent === n)); });
+    ireal.href = 'https://www.instagram.com/' + (itag() ? 'explore/tags/' + encodeURIComponent(itag()) + '/' : '');
+  }
+  function iset(key, on) {
+    document.querySelector('.is-c[data-s="' + key + '"]').classList.toggle('on', on);
+    document.querySelector('.is-sw[data-c="' + key + '"]').setAttribute('aria-pressed', String(on));
+  }
+  function iall(on) { isws.forEach(function (b) { iset(b.dataset.c, on); }); }
+  ib.addEventListener('input', ipaint);
+  ib.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); setTimeout(function () { ipaint(); iall(true); ib.blur(); }, 0); } });
+  iegs.forEach(function (b) { b.addEventListener('click', function () { ib.value = b.textContent; ipaint(); iall(true); }); });
+  isws.forEach(function (b) { b.addEventListener('click', function () { iset(b.dataset.c, b.getAttribute('aria-pressed') !== 'true'); }); });
+  id('ire').addEventListener('click', function () { ib.value = ''; ipaint(); iall(false); });
+  ireal.addEventListener('click', function (e) { if (!itag()) { e.preventDefault(); ib.focus(); say('브랜드명을 먼저 적어주세요.'); } });
+  ipaint();
 
   /* 사례 업종 버튼 */
   var fts = $('.ft button');

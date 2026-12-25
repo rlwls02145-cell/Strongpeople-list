@@ -2,14 +2,23 @@
 .st{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:14px;padding:5px;border-radius:15px;background:var(--wash)}
 .st button{min-height:46px;border:0;border-radius:11px;background:none;color:var(--mid);font-size:16.5px;font-weight:750}
 .st button:hover{color:var(--ink)}.st [aria-selected=true],.st [aria-selected=true]:hover{background:var(--ink);color:#fff}
-.if-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 10px}.if-h strong{font-size:17px;font-weight:800;letter-spacing:-.035em}.if-h span{font-size:13.5px;color:var(--mid)}
-.if-p{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 4px;margin:10px 0 18px}
-.if-p a{display:flex;flex-direction:column;align-items:center;padding:4px 0;border-radius:12px;text-align:center;text-decoration:none}.if-p a:hover{background:var(--wash)}
-.if-p i{display:grid;place-items:center;width:58px;height:58px;border:3px solid #fff;border-radius:50%;background:#FFEFF6;box-shadow:0 0 0 2.5px #C81E6E;color:#A3155A;font-style:normal;font-size:14px;font-weight:800;letter-spacing:-.05em}
-.if-p strong{max-width:100%;margin-top:7px;overflow:hidden;font-size:12.5px;font-weight:650;letter-spacing:-.045em;line-height:1.4;text-overflow:ellipsis;white-space:nowrap}.if-p span{font-size:14.5px;font-weight:800;letter-spacing:-.03em;line-height:1.35}
-.if-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.if-g a{display:block;text-decoration:none}
-.if-g img{display:block;width:100%;height:auto;border-radius:12px;background:var(--wash)}.if-g strong,.if-g span{display:block;line-height:1.4;letter-spacing:-.035em}.if-g strong{margin-top:8px;font-size:16px;font-weight:800}.if-g span{font-size:14px;color:var(--mid)}.if-g a:hover strong{color:var(--blue)}
+.is-eg{display:flex;align-items:center;gap:6px;margin-top:8px}.is-eg span{margin-right:4px;font-size:14px;color:var(--dim)}
+.is-eg button{min-height:44px;padding:0 15px;border:0;border-radius:22px;background:var(--wash);font-size:14.5px;font-weight:700;white-space:nowrap}.is-eg button:hover{background:#E6EAF4}
+.is-eg [aria-pressed=true],.is-eg [aria-pressed=true]:hover{background:var(--ink);color:#fff}
+.is-sws{display:flex;gap:6px;margin:12px 0}
+.is-sw{flex:1 1 auto;min-height:44px;padding:0 6px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font-size:14.5px;font-weight:700;white-space:nowrap}
+.is-sw:hover{border-color:#A3155A}.is-sw[aria-pressed=true]{background:#A3155A;border-color:#A3155A;color:#fff}
+.is-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.is-c{position:relative;height:190px;min-width:0}
+.is-c .none{justify-content:center;padding:0 8px;text-align:center}
+.is-c .hit{justify-content:flex-start;padding:0;overflow:hidden;border:1px solid var(--line);background:#fff}
+.is-c .hit small{display:block;padding:5px 10px;color:#A3155A}
+.is-c .hit i{flex:none;display:flex;align-items:center;justify-content:center;height:84px;padding:0 8px;overflow:hidden;background:linear-gradient(135deg,#FFE3EF,#EDE3FF);color:#7A1148;font-style:normal;font-size:18px;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+.is-c .hit i b{overflow:hidden;text-overflow:ellipsis}
+.is-c .hit strong{display:block;padding:5px 10px 0;font-size:14.5px;line-height:1.35;white-space:nowrap}
+.is-c .hit strong b{display:inline-block;max-width:calc(100% - 1.3em);overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+.is-c .hit>span{display:block;padding:1px 10px 0;font-size:12.5px}
+.is-c.on .none{opacity:0}.is-c.on .hit{opacity:1;transform:none;visibility:visible}
 .pf .in{--c:#A3155A;--g:#FDEEF5}
 .bud h2+.note{margin:-14px 0 26px;font-size:16px}
 .bc{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}.bc-p img{border:3px solid var(--blue)}.bc-p figcaption>strong{display:block;margin:12px 0 2px;font-size:20px;font-weight:800;letter-spacing:-.035em;line-height:1.4;color:var(--ink)}
-@media (max-width:700px){.if-p i{width:52px;height:52px;font-size:13px}.if-p strong{font-size:12px}.if-g{gap:6px}.if-g strong{font-size:15px}.if-g span{font-size:13px}.bc{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.is-eg span{display:none}.is-sws{gap:5px}.is-sw{font-size:13px;padding:0 3px}.bc{grid-template-columns:minmax(0,1fr)}}

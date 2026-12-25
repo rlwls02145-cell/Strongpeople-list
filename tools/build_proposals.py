@@ -140,7 +140,7 @@ def check_budget(part, common, first, unit):
 
 
 def check_insta(html, sim):
-    """인스타 8곳 팔로워 합계·묶음 할인 예시를 다시 계산하고, 첫 화면 미리보기 숫자가 표와 같은지 본다."""
+    """인스타 8곳 팔로워 합계·묶음 할인 예시를 다시 계산한다."""
     rows = {n: (f, int(p.replace(",", ""))) for n, f, p in re.findall(
         r'<strong>([^<]+) <em>\(팔로워 ([\d.]+)만\)</em>.*?class="ig-p">([\d,]+)원', html)}
     total = sum(round(float(f) * 10) for f, _ in rows.values()) / 10
@@ -150,8 +150,6 @@ def check_insta(html, sim):
         fail("묶음 할인율 불일치")
     text = "  인스타 8곳 합계 %s만 | 할인 10/15/20%%" % total
     if sim:
-        if dict(re.findall(r"<strong>([^<]+)</strong><span>([\d.]+)만</span></a></li>", one(r'<ul class="if-p">.*?</ul>', html, "미리보기 8곳"))) != {n: f for n, (f, _) in rows.items()}:
-            fail("첫 화면 미리보기 팔로워가 표와 다름")
         a, x, c, y, s, r = one(r'id="mix">예\) (\S+) ([\d,]+)원 \+ (\S+) ([\d,]+)원 = ([\d,]+)원\. 2곳을 같이 올리시면 10% 빠져서 ([\d,]+)원', html, "묶음 예시")
         x, y, s, r = (int(t.replace(",", "")) for t in (x, y, s, r))
         if (rows[a][1], rows[c][1], x + y, s * 9 // 10) != (x, y, s, r):
@@ -198,7 +196,7 @@ def build(src, common, v):
     for w in common["require"]:
         if w not in html:
             fail("있어야 할 연결 없음: " + w)
-    check_insta(html, 'class="if-p"' in html)
+    check_insta(html, 'id="simI"' in html)
     ids = re.findall(r'\sid="([^"]+)"', html)
     dup = {i for i in ids if ids.count(i) > 1}
     if dup or "{{" in html:
