@@ -1,5 +1,5 @@
 {
- "_설명": "swaps 는 [원문, 바꿀 글, 횟수(생략하면 1)]. 원문이 공통 원본에 정확히 그 횟수만큼 없으면 빌드가 멈춘다.",
+ "_설명": "swaps 는 [원문, 바꿀 글, 횟수(생략하면 1)]. 원문이 공통 원본에 정확히 그 횟수만큼 없으면 빌드가 멈춘다. 바꿀 글의 {{file:이름}} 은 이 폴더 파일 내용으로 채운다. case_add 는 사례 추가 파일, cards_first 는 앞에 둘 명함.",
  "common": {
   "banned": [
    "최저가 노출",
@@ -298,6 +298,146 @@
     [
      "'통합 제안서 보고 문의드립니다.'",
      "'대행사 제안서 보고 문의드립니다.'"
+    ]
+   ]
+  },
+  "insta": {
+   "out": "proposal-opus-insta.html",
+   "order": [
+    "first",
+    "insta",
+    "shoot",
+    "price",
+    "budget",
+    "cases",
+    "facts",
+    "faq",
+    "terms",
+    "contact",
+    "cards"
+   ],
+   "sections": {
+    "faq": "insta_faq.html"
+   },
+   "hero": "insta_hero.html",
+   "bar_first": "카페 바이럴 디럭스",
+   "bar_won": 0,
+   "channel_first": "",
+   "case_add": "insta_cases.html",
+   "case_first": "in",
+   "case_top": [
+    "insight-05.png",
+    "p/DcNLBZhDdoE/",
+    "post/DgEI0k8k8Ju",
+    "p/DgMFtvcP8o_/",
+    "p/Df3fZAYGkPq/",
+    "post/DYUIh_smO88"
+   ],
+   "cards_first": "bc-p",
+   "swaps": [
+    [
+     "<title>광고 보고 검색했는데 후기가 없다면 | 강한사람들</title>",
+     "<title>“매일 올리는데 좋아요는 직원들뿐이네요” 인스타 채널·단가 | 강한사람들</title>"
+    ],
+    [
+     "content=\"광고 보고 검색했는데 후기가 없다면 | (주)강한사람들\"",
+     "content=\"“매일 올리는데 좋아요는 직원들뿐이네요” 인스타 채널·단가 | (주)강한사람들\""
+    ],
+    [
+     "광고 보고 검색했는데 후기가 없으면 그냥 나가기 쉽습니다. 카페 글·블로그·기사, 저희가 쓰고 올립니다. 원고 샘플 1건은 무료입니다.",
+     "팔로워 합쳐 221만, 인스타 8곳에 올립니다. 1곳 300,000원부터이고 카드뉴스·릴스 촬영도 저희가 합니다. 기획·원고 샘플 1건은 무료입니다.",
+     2
+    ],
+    [
+     "우리 브랜드 원고 1건 먼저 받기",
+     "무료 기획·원고 1건 먼저 받기",
+     7
+    ],
+    [
+     "data-k href=\"https://pf.kakao.com/_dMQyG\"",
+     "data-k href=\"https://pf.kakao.com/_xezeMn\"",
+     4
+    ],
+    [
+     "</style>\n</head>",
+     "{{file:insta_style.css}}</style>\n</head>"
+    ],
+    [
+     "<div class=\"sim\" id=\"sim\">\n",
+     "<div class=\"sim\" id=\"sim\">\n{{file:insta_sim.html}}"
+    ],
+    [
+     "id=\"re\">비우기</button></div>\n",
+     "id=\"re\">비우기</button></div>\n  </div>\n"
+    ],
+    [
+     "  /* 사례 업종 버튼 */\n",
+     "{{file:insta_tabs.js}}  /* 사례 업종 버튼 */\n"
+    ],
+    [
+     "<a href=\"#price\"><span>상품·단가</span></a><a href=\"#budget\"><span>예산별 패키지</span></a><a href=\"#cases\"><span>진행 사례</span></a><a href=\"#terms\"><span>진행·FAQ</span></a>",
+     "<a href=\"#insta\"><span>인스타 8곳</span></a><a href=\"#shoot\"><span>촬영·제작</span></a><a href=\"#price\"><span>카페·핫딜</span></a><a href=\"#budget\"><span>예산별 패키지</span></a><a href=\"#cases\"><span>진행 사례</span></a><a href=\"#faq\"><span>FAQ·진행</span></a>"
+    ],
+    [
+     "id=\"insta\" data-toc=\"price\"",
+     "id=\"insta\""
+    ],
+    [
+     "<section class=\"s\" data-toc=\"price\"><div class=\"w\">\n <h2>쓸 만한",
+     "<section class=\"s\" id=\"shoot\"><div class=\"w\">\n <h2>쓸 만한"
+    ],
+    [
+     "<details class=\"fd\"><summary><strong>촬영·제작</strong>",
+     "<details class=\"fd\" open><summary><strong>촬영·제작</strong>"
+    ],
+    [
+     " <p class=\"note\">VAT 별도입니다. 할인은 업로드비만 됩니다.",
+     " <p class=\"note\" id=\"mix\">예) 꽃분이 400,000원 + 먹을까 300,000원 = 700,000원. 2곳을 같이 올리시면 10% 빠져서 630,000원입니다.</p>\n <p class=\"note\">VAT 별도입니다. 할인은 업로드비만 됩니다."
+    ],
+    [
+     "<h2>카페 글 한 건에 <br>13,000원부터입니다.</h2>",
+     "<h2>인스타 보고 검색했을 때 <br>나올 글도 올립니다.</h2>"
+    ],
+    [
+     "<h2>예산별로 <br>이렇게 넣습니다.</h2>",
+     "<h2>카페·핫딜·스레드는 <br>예산별로 이렇게 넣습니다.</h2>\n <p class=\"note\">인스타 업로드비와 제작비는 이 금액에 들어 있지 않습니다. 따로 더해집니다.</p>"
+    ],
+    [
+     "href=\"./references?client=1\" target=\"_blank\" rel=\"noopener\">진행 사례 전체 보기 ↗",
+     "href=\"./references?client=1&tab=insta\" target=\"_blank\" rel=\"noopener\">인스타 사례 전체 보기 ↗"
+    ],
+    [
+     "<section class=\"s\" id=\"terms\"><div class=\"w\">\n <h2>상담 다음 날 원고를 보내드립니다.</h2>",
+     "<section class=\"s\" id=\"terms\" data-toc=\"faq\"><div class=\"w\">\n <h2>확인해 주신 게시물만 <br>올립니다.</h2>"
+    ],
+    [
+     "<ol class=\"flow\"><li><b>1일차 상담</b><p>업종이랑 예산 듣고 채널을 같이 고릅니다. 하기로 하시면 1:1 카톡방을 엽니다.</p></li><li><b>2일차 원고 컨펌</b><p>원고와 사진을 보내드립니다. 수정은 2회까지 무료이고, 확인해 주신 원고만 올립니다.</p></li><li><b>순차 발행</b><p>일정대로 올리고 카톡방에 남깁니다. 댓글과 쪽지는 24시간 동안 저희가 답합니다.</p></li><li><b>보고서와 A/S</b><p>올린 링크를 엑셀로 정리해서 보내드립니다. 카페 글은 1개월 안에 지워지면 1번 다시 올립니다.</p></li></ol>",
+     "<ol class=\"flow\"><li><b>1. 페이지 고르기</b><p>업종이랑 예산을 듣고 페이지를 같이 고릅니다. 하기로 하시면 1:1 카톡방을 엽니다.</p></li><li><b>2. 이미지·문구 확인</b><p>올릴 이미지와 문구를 먼저 보여드립니다. 확인해 주신 것만 올립니다.</p></li><li><b>3. 업로드</b><p>상담 때 정한 날짜에 올리고 링크를 카톡방에 남깁니다. 스토리도 같이 올립니다.</p></li><li><b>4. 숫자 정리</b><p>원하시면 도달, 저장, 공유 수를 정리해 보냅니다. 다음에 어디에 올릴지 이걸 보고 정합니다.</p></li></ol>"
+    ],
+    [
+     "<h3 class=\"fd-h\">4주 일정과 보고서 예시</h3>",
+     "<h3 class=\"fd-h\">카페·핫딜까지 할 때 4주 일정과 보고서 예시</h3>"
+    ],
+    [
+     "<h2>상품 관련 <br>많이 물어보시는 것</h2>",
+     "<h2>카페·핫딜 관련 <br>많이 물어보시는 것</h2>"
+    ],
+    [
+     "data-toc=\"terms\"",
+     "data-toc=\"faq\"",
+     2
+    ],
+    [
+     "<h2>원고 1건 먼저 받아보고 정하세요.</h2>",
+     "<h2>기획안 1건 먼저 받아보고 정하세요.</h2>"
+    ],
+    [
+     "<figcaption>인스타·SNS 담당 ",
+     "<figcaption><strong>인스타·촬영 상담은 박지현 팀장이 받습니다.</strong>인스타·SNS 담당 "
+    ],
+    [
+     "'통합 제안서 보고 문의드립니다.'",
+     "'인스타 제안서 보고 문의드립니다.'"
     ]
    ]
   }

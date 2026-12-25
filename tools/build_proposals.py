@@ -139,6 +139,30 @@ def check_budget(part, common, first, unit):
     return "\n".join(out)
 
 
+def check_insta(html, sim):
+    """인스타 8곳 팔로워 합계·묶음 할인 예시를 다시 계산하고, 첫 화면 미리보기 숫자가 표와 같은지 본다."""
+    rows = {n: (f, int(p.replace(",", ""))) for n, f, p in re.findall(
+        r'<strong>([^<]+) <em>\(팔로워 ([\d.]+)만\)</em>.*?class="ig-p">([\d,]+)원', html)}
+    total = sum(round(float(f) * 10) for f, _ in rows.values()) / 10
+    if len(rows) != 8 or total != 221.0 or "팔로워 합쳐 221만" not in html:
+        fail("인스타 8곳 합계 불일치: %d곳 %s만" % (len(rows), total))
+    if re.findall(r"<b>(\d+)%</b>", one(r'<ul class="cross".*?</ul>', html, "묶음 할인")) != ["10", "15", "20"]:
+        fail("묶음 할인율 불일치")
+    text = "  인스타 8곳 합계 %s만 | 할인 10/15/20%%" % total
+    if sim:
+        if dict(re.findall(r"<strong>([^<]+)</strong><span>([\d.]+)만</span></a></li>", one(r'<ul class="if-p">.*?</ul>', html, "미리보기 8곳"))) != {n: f for n, (f, _) in rows.items()}:
+            fail("첫 화면 미리보기 팔로워가 표와 다름")
+        a, x, c, y, s, r = one(r'id="mix">예\) (\S+) ([\d,]+)원 \+ (\S+) ([\d,]+)원 = ([\d,]+)원\. 2곳을 같이 올리시면 10% 빠져서 ([\d,]+)원', html, "묶음 예시")
+        x, y, s, r = (int(t.replace(",", "")) for t in (x, y, s, r))
+        if (rows[a][1], rows[c][1], x + y, s * 9 // 10) != (x, y, s, r):
+            fail("묶음 할인 예시 계산 불일치")
+        low = format(min(p for _, p in rows.values()), ",")
+        if html.count("1곳 %s원부터" % low) != 3:
+            fail("최저 단가 문구 불일치: " + low)
+        text += " | %s+%s %d → %d원 | 최저 %s원" % (a, c, s, r, low)
+    print(text)
+
+
 def cells(m):
     return '<p class="cells" aria-hidden="true">' + "<i></i>" * int(m[1]) + "<i class=f></i>" * int(m[2]) + "<i class=g></i>" * int(m[3]) + "</p>"
 
@@ -155,10 +179,17 @@ def build(src, common, v):
     print("[검산] %s (1칸 = %s)\n%s" % (v["out"], "정가 %d원" % v["bar_won"] if v["bar_won"] else "1건", check_budget(sec["budget"], common, v["bar_first"], v["bar_won"])))
     old_hero = one(r"  <h1>.*?</h1>\n  <p class=\"lead\">.*?</p>\n", sec["first"], "첫 화면 제목")
     sec["first"] = swap(sec["first"], old_hero, read(PARTS / v["hero"]))
-    sec["price"] = channel_first(sec["price"], v["channel_first"])
+    if v["channel_first"]:
+        sec["price"] = channel_first(sec["price"], v["channel_first"])
+    if "case_add" in v:
+        sec["cases"] = swap(sec["cases"], '<ul class="pf">\n', '<ul class="pf">\n' + read(PARTS / v["case_add"]))
+    if "cards_first" in v:
+        fig = one(r' <figure class="%s">.*?</figure>\n' % v["cards_first"], sec["cards"], "명함")
+        sec["cards"] = swap(sec["cards"], fig, "").replace(" <figure", fig + " <figure", 1)
     sec["cases"] = cases(sec["cases"], v["case_first"], v["case_top"])
     html = swap(src, main, "\n".join(sec[k] for k in v["order"]))
     for s in common["script_swaps"] + v["swaps"]:
+        s = [s[0], re.sub(r"\{\{file:([\w.]+)\}\}", lambda m: read(PARTS / m[1]), s[1])] + s[2:]
         html = swap(html, *s)
     html = swap(html, "<!DOCTYPE html>\n", "<!DOCTYPE html>\n" + HEAD)
     for w in common["banned"] + common["banned_all"]:
@@ -167,6 +198,7 @@ def build(src, common, v):
     for w in common["require"]:
         if w not in html:
             fail("있어야 할 연결 없음: " + w)
+    check_insta(html, 'class="if-p"' in html)
     ids = re.findall(r'\sid="([^"]+)"', html)
     dup = {i for i in ids if ids.count(i) > 1}
     if dup or "{{" in html:
