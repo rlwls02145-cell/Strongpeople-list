@@ -26,7 +26,8 @@
 /* 색 규칙: 파랑 = 채워진 칸(신청분), 노랑 = 무료로 더 나가는 칸, 점선 = 비어 있는 칸. 사례 카드만 채널색(스레드 남색·핫딜 주황·카페 초록) */
 :root{--ink:#0D1226;--mid:#4B5268;--dim:#666D82;--line:#DADEE8;--wash:#F3F5FA;--blue:#1D3FEA;--deep:#0D1B6B;--free:#FFE100;--pad:clamp(20px,4.4vw,64px);--gap:clamp(76px,10vw,148px)}
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+.rdy{scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
 body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.65 "Wanted Sans Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.012em;word-break:keep-all;overflow-wrap:break-word}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
 h1,h2{font-weight:800;letter-spacing:-.045em;line-height:1.16;text-wrap:balance}
@@ -361,7 +362,7 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
  /* 옆으로 넘긴 캡처가 목차 밑으로 들어가지 않게 본문 왼쪽 선에서 자른다 */
  .caps{margin-left:max(var(--pad),calc((100vw - 1320px)/2 + var(--pad)));padding-left:0}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.rdy{scroll-behavior:auto}}
 @media print{.top{position:static}.toc{display:none}.bar{display:none!important}.pp[hidden]{display:grid}details:not([open])::details-content{content-visibility:visible}}
 </style>
 </head>
@@ -616,7 +617,9 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
   function unfold(h) { var d = h && document.getElementById(h.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; return d; }
   $('a[href^="#"]').forEach(function (a) { a.addEventListener('click', function () { unfold(a.hash); }); });
   addEventListener('hashchange', function () { unfold(location.hash); });
-  if (unfold(location.hash)) document.getElementById(location.hash.slice(1)).scrollIntoView();
+  /* 불러오는 중에 부드러운 스크롤이 걸리면 도착 위치를 지나친다. 다 불러온 뒤 위치를 맞추고 켠다 */
+  var to = unfold(location.hash);
+  addEventListener('load', function () { document.fonts.ready.then(function () { if (to) to.scrollIntoView(); document.documentElement.classList.add('rdy'); }); });
 
   /* 목차: 화면 위에서 35% 지점에 걸린 구역을 표시한다. 카페 확장은 단가 안에 있어 겹치면 뒤쪽(안쪽)을 고른다 */
   var toc = document.querySelector('.toc'), links = $('a', toc), now = '';
