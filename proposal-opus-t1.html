@@ -285,14 +285,51 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
  .bar .b{min-height:52px;padding:0;font-size:16.5px}.bar .t{background:var(--wash)}
  .more .mo{width:100%;justify-content:center}
 }
+
+/* 목차: 1200px 미만은 헤더 밑 한 줄, 이상은 왼쪽 여백의 세로 점. 1420px 미만은 여백이 좁아 점만 보인다 */
+.toc a{position:relative;display:flex;align-items:center;text-decoration:none;white-space:nowrap;color:var(--dim);font-size:14px;font-weight:650;letter-spacing:-.02em}
+.toc a::after{content:"";position:absolute;border-radius:50%;transition:background-color .2s,transform .2s}
+.toc [aria-current]{color:var(--blue);font-weight:800}
+.s[id]{scroll-margin-top:calc(28px - var(--gap))}
+@media (max-width:1199.98px){
+ html{scroll-padding-top:124px}
+ .toc{position:sticky;top:68px;z-index:19;display:flex;height:44px;padding:0 calc(var(--pad) - 10px);overflow-x:auto;scrollbar-width:none;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+ .toc::-webkit-scrollbar{display:none}
+ .toc a{flex:none;padding:0 10px}
+ .toc a:focus-visible{outline-offset:-4px}
+ .toc a::after{left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;background:var(--blue);transform:scale(0)}
+ .toc [aria-current]::after{transform:none}
+}
+@media (max-width:700px){html{scroll-padding-top:116px}.toc{top:60px;padding:0 calc(var(--pad) - 8px)}.toc a{padding:0 8px}}
+@media (min-width:1200px){
+ .toc{position:fixed;z-index:15;top:50%;left:max(8px,calc((100vw - 1320px)/2 + var(--pad) - 150px));transform:translateY(-50%)}
+ .toc a{height:40px;min-width:36px;padding-left:32px}
+ .toc a::before{content:"";position:absolute;left:17.5px;top:27px;height:26px;width:1px;background:#C3C9D8}
+ .toc a:last-child::before{display:none}
+ .toc a::after{left:14px;top:16px;width:8px;height:8px;background:#A3ABBF}
+ .toc a:hover{color:var(--ink)}.toc a:hover::after{background:var(--ink)}
+ .toc [aria-current],.toc [aria-current]:hover{color:var(--blue)}
+ .toc [aria-current]::after,.toc [aria-current]:hover::after{background:var(--blue);transform:scale(1.5)}
+ .toc .inv,.toc .inv:hover{color:#DCE1FA}.toc .inv::before{background:rgba(255,255,255,.35)}.toc .inv::after,.toc .inv:hover::after{background:rgba(255,255,255,.6)}
+ .toc .inv[aria-current]{color:#fff}.toc .inv[aria-current]::after{background:#fff}
+ .toc .inv:focus-visible{outline-color:#fff}
+ /* 옆으로 넘긴 캡처가 목차 밑으로 들어가지 않게 본문 왼쪽 선에서 자른다 */
+ .caps{margin-left:max(var(--pad),calc((100vw - 1320px)/2 + var(--pad)));padding-left:0}
+}
+@media (min-width:1200px) and (max-width:1419.98px){
+ .toc a{padding-left:0}
+ .toc span{position:absolute;left:36px;padding:5px 11px;border-radius:8px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;line-height:1.5;opacity:0;visibility:hidden;transition:opacity .15s}
+ .toc a:hover span,.toc a:focus-visible span{opacity:1;visibility:visible}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
-@media print{.top{position:static}.bar{display:none!important}.pp[hidden]{display:grid}}
+@media print{.top{position:static}.toc{display:none}.bar{display:none!important}.pp[hidden]{display:grid}}
 </style>
 </head>
 <body>
 <header class="top"><div class="w"><strong>강한사람들</strong><a class="b b2 sm" data-k href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a><a class="b b1 sm" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">무료 샘플</a></div></header>
+<nav class="toc" aria-label="목차"><a href="#first"><span>첫 화면</span></a><a href="#cases"><span>사례</span></a><a href="#price"><span>단가</span></a><a href="#cafe-plus"><span>카페 확장</span></a><a href="#budget"><span>예산</span></a><a href="#insta"><span>인스타</span></a><a href="#terms"><span>진행·FAQ</span></a></nav>
 <main>
-<section class="hero"><div class="w hg">
+<section class="hero" id="first"><div class="w hg">
  <div>
   <h1>“광고 보고 검색해 봤는데 <br>후기가 하나도 없네요.”</h1>
   <p class="lead">광고비를 들여 관심을 끌어놔도, 검색했을 때 후기가 안 보이면 문의까지 이어지기 어렵습니다. 카페 후기부터 블로그, 기사까지 비어 있는 자리를 저희 한 팀이 맡아서 채웁니다.</p>
@@ -320,7 +357,7 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
  </dl></div>
 </div></div></section>
 
-<section class="s"><div class="w">
+<section class="s" id="cases"><div class="w">
  <h2>저희가 직접 올린 글 중에 <br>몇 개 골라왔습니다.</h2>
  <ul class="pf">
   <li class="big"><a class="th1" href="https://www.threads.com/@hellohohogo/post/DgEI0k8k8Ju" target="_blank" rel="noopener"><span class="tag">스레드</span><b>53만</b><i>조회</i><span class="tx"><strong>대학 입학 선물로 옷 많이 살 때 올린 패션 글</strong><em>“이거 공감함?”으로 시작한 글</em></span><u>스레드 원문 ↗</u></a></li>
@@ -332,14 +369,14 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
   <li class="row"><a class="cf" href="https://cafe.naver.com/campingfirst/3262164" target="_blank" rel="noopener"><span class="tag">카페</span><span class="tx"><strong>캠핑 카페에 올린 밀키트</strong><em>“아침으로 뭐 드시나요?” 하고 물어본 글</em></span><span class="n"><b>1,456</b><i>조회 · 댓글 37</i></span><u>카페 원문 ↗</u></a></li>
  </ul>
  <a class="b b1 all" href="./references?client=1" target="_blank" rel="noopener">진행 사례 전체 보기 ↗</a>
- <p class="ln"><a href="https://cafe.naver.com/cosmania/38266134" target="_blank" rel="noopener">파우더룸 후기글 ↗</a><a href="https://cafe.naver.com/directwedding/7808352" target="_blank" rel="noopener">다이렉트결혼준비 후기글 ↗</a><a href="https://cafe.naver.com/imsanbu/75079725" target="_blank" rel="noopener">맘스홀릭베이비 후기글 ↗</a><a href="https://www.threads.com/@ekgm16630/post/DaKfqFkCCc-" target="_blank" rel="noopener">스레드 글 1 ↗</a><a href="https://www.threads.com/@5959999__/post/Db2qPmjAraa" target="_blank" rel="noopener">스레드 글 2 ↗</a><a href="https://m.blog.naver.com/cr987d6z/223896784396" target="_blank" rel="noopener">리빙 블로그 ↗</a><a href="https://m.blog.naver.com/rwverlyc/223889557720" target="_blank" rel="noopener">홈트·다이어트 블로그 ↗</a><a href="https://m.blog.naver.com/z11v2fe6/223889418536" target="_blank" rel="noopener">생활가전 블로그 ↗</a><a href="https://www.sisunnews.co.kr/news/articleView.html?idxno=224797" target="_blank" rel="noopener">시선뉴스 기사 ↗</a></p>
+ <p class="ln"><a href="https://cafe.naver.com/cosmania/38266134" target="_blank" rel="noopener">파우더룸 후기글 ↗</a><a href="https://cafe.naver.com/directwedding/7808352" target="_blank" rel="noopener">다이렉트결혼준비 후기글 ↗</a><a href="https://cafe.naver.com/imsanbu/75079725" target="_blank" rel="noopener">맘스홀릭베이비 핫딜 글 ↗</a><a href="https://www.threads.com/@ekgm16630/post/DaKfqFkCCc-" target="_blank" rel="noopener">스레드 글 1 ↗</a><a href="https://www.threads.com/@5959999__/post/Db2qPmjAraa" target="_blank" rel="noopener">스레드 글 2 ↗</a><a href="https://m.blog.naver.com/cr987d6z/223896784396" target="_blank" rel="noopener">리빙 블로그 ↗</a><a href="https://m.blog.naver.com/rwverlyc/223889557720" target="_blank" rel="noopener">홈트·다이어트 블로그 ↗</a><a href="https://m.blog.naver.com/z11v2fe6/223889418536" target="_blank" rel="noopener">생활가전 블로그 ↗</a><a href="https://www.sisunnews.co.kr/news/articleView.html?idxno=224797" target="_blank" rel="noopener">시선뉴스 기사 ↗</a></p>
  <p class="note">일부 카페 글은 가입 후에 보입니다.</p>
 </div></section>
 
 <section class="s" id="price"><div class="w">
  <h2>한 건 올리는 데 얼마인지 <br>단가부터 말씀드리겠습니다.</h2>
  <p class="lead">1건 기준, VAT 별도입니다. 노란색은 무료로 더 올리는 분량입니다.</p>
- <div class="chs"><article class="ch" id="c-cafe"><div class="ch-a"><h3>네이버 카페</h3><p>검색해도 후기가 한 건도 안 나올 때</p><div class="plus"><b>1+1</b><span>디럭스부터는 1건 신청하실 때마다 카페 1건을 더 올립니다</span></div></div><div class="ch-b"><table><tr><th scope="row">스탠다드<small>원고 직접 제공 · 댓글 1 + 대댓글 1 · 1+1 없음</small></th><td>13,000원</td></tr><tr><th scope="row">디럭스<small>원고 포함 · 댓글 1 + 대댓글 1</small></th><td>16,000원</td></tr><tr><th scope="row">프리미엄<small>원고 포함 · 댓글 2 + 대댓글 2</small></th><td>18,000원</td></tr><tr><th scope="row">로얄<small>원고 포함 · 댓글 5 + 대댓글 5</small></th><td>35,000원</td></tr></table></div><div class="ch-c"><ul><li>최소 10건부터 받고, 50건은 10%, 100건은 15%, 200건 이상은 20% 할인합니다</li><li>질문형·후기형·정보형 중에 고르시고, 컨펌해 주신 원고만 발행합니다</li><li>발행하고 24시간 안에 달린 댓글과 쪽지에는 담당자가 직접 답합니다</li><li>VIP 카페는 +18,000원, VVIP 카페는 +50,000원입니다 (카페당)</li></ul><p class="ln"><a href="./cafe?client=1" target="_blank" rel="noopener">카페 3,000개+ 리스트 ↗</a><a href="./cafe?client=1&tab=vip" target="_blank" rel="noopener">VIP 카페 ↗</a><a href="./cafe?client=1&tab=vvip" target="_blank" rel="noopener">VVIP 카페 ↗</a><a href="./references?client=1&tab=cafe" target="_blank" rel="noopener">진행 사례 ↗</a><a href="./guide?client=1&product=cafe" target="_blank" rel="noopener">작성 가이드 ↗</a></p></div><div class="cx"><h3>카페 글, 한 번 올리고 끝내기 아까우시면</h3><div class="g3">
+ <div class="chs"><article class="ch" id="c-cafe"><div class="ch-a"><h3>네이버 카페</h3><p>검색해도 후기가 한 건도 안 나올 때</p><div class="plus"><b>1+1</b><span>디럭스부터는 1건 신청하실 때마다 카페 1건을 더 올립니다</span></div></div><div class="ch-b"><table><tr><th scope="row">스탠다드<small>원고 직접 제공 · 댓글 1 + 대댓글 1 · 1+1 없음</small></th><td>13,000원</td></tr><tr><th scope="row">디럭스<small>원고 포함 · 댓글 1 + 대댓글 1</small></th><td>16,000원</td></tr><tr><th scope="row">프리미엄<small>원고 포함 · 댓글 2 + 대댓글 2</small></th><td>18,000원</td></tr><tr><th scope="row">로얄<small>원고 포함 · 댓글 5 + 대댓글 5</small></th><td>35,000원</td></tr></table></div><div class="ch-c"><ul><li>최소 10건부터 받고, 50건은 10%, 100건은 15%, 200건 이상은 20% 할인합니다</li><li>질문형·후기형·정보형 중에 고르시고, 컨펌해 주신 원고만 발행합니다</li><li>발행하고 24시간 안에 달린 댓글과 쪽지에는 담당자가 직접 답합니다</li><li>VIP 카페는 +18,000원, VVIP 카페는 +50,000원입니다 (카페당)</li></ul><p class="ln"><a href="./cafe?client=1" target="_blank" rel="noopener">카페 3,000개+ 리스트 ↗</a><a href="./cafe?client=1&tab=vip" target="_blank" rel="noopener">VIP 카페 ↗</a><a href="./cafe?client=1&tab=vvip" target="_blank" rel="noopener">VVIP 카페 ↗</a><a href="./references?client=1&tab=cafe" target="_blank" rel="noopener">진행 사례 ↗</a><a href="./guide?client=1&product=cafe" target="_blank" rel="noopener">작성 가이드 ↗</a></p></div><div class="cx" id="cafe-plus"><h3>카페 글, 한 번 올리고 끝내기 아까우시면</h3><div class="g3">
   <div><h4>2단계 전환형</h4><p class="pr">10건 250,000원~</p><p>파우더룸, 다이렉트결혼준비 같은 고등급 카페에 고민 글부터 올립니다. 댓글이 모이면 추천 글로 고쳐서 네이버 검색 노출을 노립니다.</p><dl class="ba"><dt>처음 올릴 때</dt><dd>지성인데 오후만 되면 선크림 밀리는 분 계세요?</dd><dt>댓글이 모인 뒤</dt><dd>지성 선크림 추천, 안 밀리는 걸 고르는 기준 3가지</dd></dl><table><tr><th>댓글 1 + 대댓글 1</th><td>10건 25만 / 20건 45만 원</td></tr><tr><th>댓글 2 + 대댓글 2</th><td>10건 27만 / 20건 49만 원</td></tr></table><p class="ln"><a href="./references?client=1&tab=cafe&type=질문형" target="_blank" rel="noopener">질문형 진행 사례 ↗</a><a href="./products?client=1#v=up_convert" target="_blank" rel="noopener">상품 상세 ↗</a></p></div>
   <div><h4>SNS 확산형</h4><p class="pr">10건 450,000원~</p><p>“올리브영에서 지금 사야 하는 10종” 같은 카드뉴스를 1세트 만들고, 그중 한 자리에 귀사 제품을 넣습니다. 같은 카드뉴스를 인스타 페이지와 카페 정보 글에 함께 올립니다.</p><table><tr><th>댓글 1 + 대댓글 1</th><td>10건 45만 원</td></tr><tr><th>댓글 2 + 대댓글 2</th><td>10건 50만 원</td></tr><tr><th>인스타 업로드</th><td>+ 페이지 금액</td></tr></table><p class="ln"><a href="./assets/img/insights/insight-02.png" target="_blank" rel="noopener">세일 정리 카드뉴스 · 조회 13.2만 ↗</a><a href="./assets/img/insights/insight-04.png" target="_blank" rel="noopener">뷰티 총정리 카드뉴스 · 조회 4.5만 ↗</a><a href="./products?client=1#v=up_sns" target="_blank" rel="noopener">상품 상세 ↗</a></p></div>
   <div><h4>정보공유형</h4><p class="pr">10건 300,000원~</p><p>후기 느낌은 빼고 정보만 정리해서 올립니다. 플레이스 캡처와 링크도 같이 넣습니다.</p><dl class="ba"><dt>제목 예시</dt><dd>지성 선크림 고르기 전 확인할 4가지: 백탁, 눈시림, 밀림, 덧바름</dd></dl><table><tr><th>댓글 1 + 대댓글 1</th><td>10건 30만 / 20건 55만 원</td></tr><tr><th>댓글 2 + 대댓글 2</th><td>10건 35만 / 20건 65만 원</td></tr></table><p class="ln"><a href="./references?client=1&tab=cafe&type=정보형" target="_blank" rel="noopener">정보형 진행 사례 ↗</a><a href="./products?client=1#v=up_info" target="_blank" rel="noopener">상품 상세 ↗</a></p></div>
@@ -368,10 +405,10 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
 </div>
 <div class="caps" tabindex="0" role="group" aria-label="인스타 인사이트 캡처 4장"><a href="./assets/img/insights/insight-02.png" target="_blank" rel="noopener"><img src="./assets/img/insights/insight-02.png" width="876" height="1364" loading="lazy" decoding="async" alt="인스타 게시물 인사이트 캡처. 조회 13.2만 · 공유 4천 · 저장 679"><span>조회 13.2만 · 공유 4천 · 저장 679</span></a><a href="./assets/img/insights/insight-04.png" target="_blank" rel="noopener"><img src="./assets/img/insights/insight-04.png" width="876" height="1545" loading="lazy" decoding="async" alt="인스타 게시물 인사이트 캡처. 조회 4.5만 · 저장 691 · 공유 244"><span>조회 4.5만 · 저장 691 · 공유 244</span></a><a href="./assets/img/insights/insight-05.png" target="_blank" rel="noopener"><img src="./assets/img/insights/insight-05.png" width="931" height="868" loading="lazy" decoding="async" alt="인스타 게시물 인사이트 캡처. 조회 3.9만 · 저장 1.8천 · 공유 1.3천"><span>조회 3.9만 · 저장 1.8천 · 공유 1.3천</span></a><a href="./assets/img/insights/insight-07.png" target="_blank" rel="noopener"><img src="./assets/img/insights/insight-07.png" width="876" height="1576" loading="lazy" decoding="async" alt="인스타 게시물 인사이트 캡처. 조회 3.4만 · 저장 1천 · 공유 721"><span>조회 3.4만 · 저장 1천 · 공유 721</span></a></div>
 <details class="more"><summary class="w"><span class="mo"><i>나머지 6장 더 보기</i><i>6장 접기</i></span></summary><div class="caps" tabindex="0" role="group" aria-label="인스타 인사이트 캡처 나머지 6장"><a href="./assets/img/insights/insight-08.png" target="_blank" rel="noopener"><img src="./assets/img/insights/insight-08.png" width="875" height="1519" loading="lazy" decoding="async" alt="인스타 게시물 인사이트 캡처. 조회 2.1만 · 저장 438 · 공유 217"><span>조회 2.1만 · 저장 438 · 공유 217</span></a><a href="./assets/img/insights/insight-01.png" target="_blank" rel="noopener"><img src="./assets/img/insights/insight-01.png" width="922" height="814" loading="lazy" decoding="async" alt="인스타 게시물 인사이트 캡처. 조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)"><span>조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)</span></a><a href="./assets/img/insights/insight-06.png" target="_blank" rel="noopener"><img src="./assets/img/insights/insight-06.png" width="923" height="715" loading="lazy" decoding="async" alt="인스타 게시물 인사이트 캡처. 조회 계정 3.6만 · 저장 231 · 공유 220 (광고 포함)"><span>조회 계정 3.6만 · 저장 231 · 공유 220 (광고 포함)</span></a><a href="./assets/img/insights/insight-09.png" target="_blank" rel="noopener"><img src="./assets/img/insights/insight-09.png" width="921" height="810" loading="lazy" decoding="async" alt="인스타 게시물 인사이트 캡처. 조회 계정 1.7만 · 좋아요 329 (광고 포함)"><span>조회 계정 1.7만 · 좋아요 329 (광고 포함)</span></a><a href="./assets/img/insights/insight-03.png" target="_blank" rel="noopener"><img src="./assets/img/insights/insight-03.png" width="924" height="755" loading="lazy" decoding="async" alt="인스타 게시물 인사이트 캡처. 조회 5.2천 · 좋아요 933"><span>조회 5.2천 · 좋아요 933</span></a><a href="./assets/img/insights/insight-10.png" target="_blank" rel="noopener"><img src="./assets/img/insights/insight-10.png" width="930" height="811" loading="lazy" decoding="async" alt="인스타 게시물 인사이트 캡처. 조회 4.9천 · 좋아요 270"><span>조회 4.9천 · 좋아요 270</span></a></div></details>
-<div class="w"><p class="note">2026.11 캡처 · 브랜드/계정만 가림</p></div>
+<div class="w"><p class="note">2026.11 캡처 · 브랜드·계정·얼굴 가림</p></div>
 </section>
 
-<section class="s"><div class="w">
+<section class="s" data-toc="insta"><div class="w">
  <div><h2>쓸 만한 사진이 없으시면 <br>촬영부터 저희가 하겠습니다.</h2>
  <div class="g3">
   <div><h3>촬영·제작</h3><p class="pr">견적 문의</p><p>카드뉴스와 릴스 모두 저희 자사 스튜디오에서 기획부터 촬영, 편집까지 합니다. 수정은 기획안 1회, 제작본 2회까지 됩니다.</p><table><tr><th>스탠다드</th><td>제품 단독, 심플 배경</td></tr><tr><th>디럭스</th><td>기본 연출 소품</td></tr><tr><th>프리미엄</th><td>다각도, 다양한 배경</td></tr></table><p>카드뉴스는 기획 2일에 제작 2일, 릴스는 기획 2일에 제작 2~3일 걸립니다. 방문 촬영은 약 1주 걸리는데, 일정은 따로 협의해서 잡습니다.</p></div>
@@ -395,13 +432,13 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
  </dl></div>
 </div></section>
 
-<section class="s"><div class="w fq"><h2>계약 전에 <br>많이 물어보시는 것</h2><div><details open><summary>1+1으로 주시면 남는 게 있으세요?</summary><p>카페, 인스타, 스튜디오를 저희 한 팀이 직접 운영해서 중간에 업체 마진이 붙지 않습니다. 그만큼 건수로 더 드립니다.</p></details><details><summary>촬영, 카페, 인스타를 따로 맡기면 안 되나요?</summary><p>따로 맡기셔도 됩니다. 같이 맡기시면 자사 스튜디오에서 찍은 걸 인스타와 카페에 바로 올려서, 업체끼리 일정 맞추실 일이 없습니다.</p></details><details><summary>검색하면 무조건 위에 나오나요?</summary><p>카페 바이럴과 블로그 배포는 순위를 보장하지 않습니다. 꼭 올리고 싶은 키워드가 있으시면 상위노출 상품(120,000원~)으로 진행합니다.</p></details><details><summary>왜 월 100곳까지만 받으세요?</summary><p>담당자 한 명이 업체를 너무 많이 맡으면 원고가 복붙이 됩니다. 그래서 한 달에 100곳까지만 받고, 자리가 나면 새로 받습니다.</p></details><details><summary>저희한테 어떤 채널이 맞는지 모르겠어요.</summary><p>신청서에서 ‘아직 잘 모르겠어요’를 골라주시면, 업종과 예산을 보고 어떤 채널을 몇 건 하면 좋을지 짜서 보내드리겠습니다.</p></details><details><summary>샘플만 받아보고 안 해도 되나요?</summary><p>네, 괜찮습니다. 샘플 1건은 무료이고 계약 의무도 없습니다.</p></details><details><summary>안 받는 업종도 있나요?</summary><p>도박, 성인, 불법 대출은 받지 않습니다. 병의원은 지켜야 할 기준이 달라서 <a href="./proposal-3?client=1" target="_blank" rel="noopener">전용 제안서</a>를 따로 만들어뒀습니다.</p></details></div></div></section>
+<section class="s" data-toc="terms"><div class="w fq"><h2>계약 전에 <br>많이 물어보시는 것</h2><div><details open><summary>1+1으로 주시면 남는 게 있으세요?</summary><p>카페, 인스타, 스튜디오를 저희 한 팀이 직접 운영해서 중간에 업체 마진이 붙지 않습니다. 그만큼 건수로 더 드립니다.</p></details><details><summary>촬영, 카페, 인스타를 따로 맡기면 안 되나요?</summary><p>따로 맡기셔도 됩니다. 같이 맡기시면 자사 스튜디오에서 찍은 걸 인스타와 카페에 바로 올려서, 업체끼리 일정 맞추실 일이 없습니다.</p></details><details><summary>검색하면 무조건 위에 나오나요?</summary><p>카페 바이럴과 블로그 배포는 순위를 보장하지 않습니다. 꼭 올리고 싶은 키워드가 있으시면 상위노출 상품(120,000원~)으로 진행합니다.</p></details><details><summary>왜 월 100곳까지만 받으세요?</summary><p>담당자 한 명이 업체를 너무 많이 맡으면 원고가 복붙이 됩니다. 그래서 한 달에 100곳까지만 받고, 자리가 나면 새로 받습니다.</p></details><details><summary>저희한테 어떤 채널이 맞는지 모르겠어요.</summary><p>신청서에서 ‘아직 잘 모르겠어요’를 골라주시면, 업종과 예산을 보고 어떤 채널을 몇 건 하면 좋을지 짜서 보내드리겠습니다.</p></details><details><summary>샘플만 받아보고 안 해도 되나요?</summary><p>네, 괜찮습니다. 샘플 1건은 무료이고 계약 의무도 없습니다.</p></details><details><summary>안 받는 업종도 있나요?</summary><p>도박, 성인, 불법 대출은 받지 않습니다. 병의원은 지켜야 할 기준이 달라서 <a href="./proposal-3?client=1" target="_blank" rel="noopener">전용 제안서</a>를 따로 만들어뒀습니다.</p></details></div></div></section>
 
-<section class="end" id="contact"><div class="w">
+<section class="end" id="contact" data-toc="terms"><div class="w">
  <div><h2>원고 1건 먼저 받아보시고 결정하셔도 됩니다.</h2><p class="lead">업종과 예산만 알려주시면 채널과 수량을 맞춰서 원고·기획 샘플을 보내드리겠습니다. 월 100곳까지만 진행하고 있어서, 새로 시작하시는 업체는 자리가 있을 때만 받습니다.</p></div>
  <div><div class="btns"><a class="b b1" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">무료 샘플 받기</a><a class="b b2" data-k href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a></div><p class="small">신청 후 24시간 안에 1건을 무료로 보내드리고, 계약 의무는 없습니다.</p><a class="tel" href="tel:18009014">전화 1800-9014</a></div>
 </div></section>
-<section class="bc" aria-label="담당자 명함">
+<section class="bc" data-toc="terms" aria-label="담당자 명함">
  <figure><a href="./assets/img/cards/card-jang.jpg" target="_blank" rel="noopener" title="명함 크게 보기"><img src="./assets/img/cards/card-jang.jpg" width="1000" height="1250" loading="lazy" alt="강한사람들 장지선 팀장 명함. 대표번호 1800-9014, 휴대전화 010-9284-9609"></a><figcaption>네이버·검색·언론 담당 <a href="mailto:wkdwltjs26@strongpeople.co.kr">wkdwltjs26@strongpeople.co.kr</a></figcaption></figure>
  <figure><a href="./assets/img/cards/card-park.jpg" target="_blank" rel="noopener" title="명함 크게 보기"><img src="./assets/img/cards/card-park.jpg" width="1000" height="1250" loading="lazy" alt="그느드컴퍼니 박지현 팀장 명함. 대표번호 1800-9014, 휴대전화 010-2878-4616"></a><figcaption>인스타·SNS 담당 <a href="mailto:qkrwl6309@strongpeople.co.kr">qkrwl6309@strongpeople.co.kr</a></figcaption></figure>
 </section>
@@ -490,6 +527,39 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
       if (navigator.clipboard) navigator.clipboard.writeText(m.join('\n')).then(function () { say('고르신 내용을 복사해 뒀으니 카톡 대화창에 붙여넣어 주세요.'); }, function () {});
     });
   });
+
+  /* 목차: 화면 위에서 35% 지점에 걸린 구역을 표시한다. 카페 확장은 단가 안에 있어 겹치면 뒤쪽(안쪽)을 고른다 */
+  var toc = document.querySelector('.toc'), links = $('a', toc), now = '';
+  function mark(id) {
+    if (id === now) return;
+    now = id;
+    links.forEach(function (a) {
+      if (a.hash !== '#' + id) { a.removeAttribute('aria-current'); return; }
+      a.setAttribute('aria-current', 'true');
+      if (toc.scrollWidth > toc.clientWidth) toc.scrollTo({ left: a.offsetLeft - (toc.clientWidth - a.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' });
+    });
+  }
+  mark('first');
+  if (window.IntersectionObserver) {
+    var parts = $('main>section,#cafe-plus'), seen = parts.map(function () { return false; });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { seen[parts.indexOf(e.target)] = e.isIntersecting; });
+      var i = seen.lastIndexOf(true);
+      if (i > -1) mark(parts[i].dataset.toc || parts[i].id);
+    }, { rootMargin: '-35% 0px -65% 0px' });
+    parts.forEach(function (p) { io.observe(p); });
+  }
+  /* 파란 구역 위에 놓인 점만 흰색으로 바꾼다 */
+  var wide = matchMedia('(min-width:1200px)'), darks = $('.bud,.end'), wait = 0;
+  function tint() {
+    wait = 0;
+    if (!wide.matches) return;
+    var ds = darks.map(function (d) { return d.getBoundingClientRect(); });
+    var ys = links.map(function (a) { var r = a.getBoundingClientRect(); return r.top + r.height / 2; });
+    links.forEach(function (a, i) { a.classList.toggle('inv', ds.some(function (d) { return d.top <= ys[i] && ys[i] < d.bottom; })); });
+  }
+  function ask() { if (!wait) wait = requestAnimationFrame(tint); }
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); ask();
 })();
 </script>
 <script src="./assets/apply.js?v=5" defer></script>
