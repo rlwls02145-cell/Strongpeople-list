@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>핫딜 구성·단가 | 강한사람들</title>
+<meta name="description" content="핫딜 129곳, 커뮤니티 일반배포 38곳 단가와 A/S 기준. 채널을 고르면 견적이 바로 나옵니다.">
+<meta property="og:title" content="핫딜 구성·단가 | 강한사람들">
+<meta property="og:description" content="핫딜 129곳, 커뮤니티 일반배포 38곳 단가와 A/S 기준. 채널을 고르면 견적이 바로 나옵니다.">
+<meta property="og:image" content="./assets/og-mint.png">
+<link rel="icon" href="./favicon.ico"><link rel="icon" type="image/svg+xml" href="./assets/favicon.svg"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:'GmarketSans';font-weight:500;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff')}
+@font-face{font-family:'GmarketSans';font-weight:700;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff')}
+:root{--floor:#E6E9ED;--sheet:#fff;--ink:#15171C;--soft:#545A66;--rule:#D3D8DF;--tag:#FFD814;--tag-lt:#FFF6C7;--info:#1B4DB8;--info-bg:#E8EEFB;--stop:#B3261E;--stop-bg:#FCE9E7;
+--disp:'GmarketSans','Malgun Gothic',sans-serif;--body:'IBM Plex Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--floor);color:var(--ink);font:400 15px/1.55 var(--body);word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,dl,dd,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--info);outline-offset:2px}
+.num{font-family:var(--disp);font-weight:700;letter-spacing:-.02em}
+
+.top{background:var(--ink);color:#fff}
+.top div{max-width:1264px;margin:0 auto;padding:0 24px;height:52px;display:flex;align-items:center;gap:22px}
+.top b{font:700 17px/1 var(--disp);margin-right:auto;padding-top:3px}
+.top a{font-size:14px;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.top a:hover{text-decoration:underline;text-underline-offset:4px}
+
+.page{max-width:1264px;margin:0 auto;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 356px;gap:24px;align-items:start}
+.main{min-width:0;display:grid;gap:20px}
+
+/* 진열대: 선반 위 가격표 3장 */
+.shelf{background:var(--sheet);padding:34px 32px 26px}
+h1{font:700 35px/1.34 var(--disp);letter-spacing:-.035em}
+.shelf>p{margin-top:10px;color:var(--soft);font-size:16px}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,auto);margin-top:26px;border-top:8px solid var(--ink)}
+.pack{padding:0 18px 18px;border-right:1px solid var(--rule);display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
+.pack:last-child{border-right:0}
+.tagp{margin:0 -18px;padding:16px 18px 13px;background:#F1F3F5;border-bottom:1px solid var(--rule);transition:background .18s}
+.pack.on .tagp{background:var(--tag);border-color:var(--ink)}
+.tagp h3{font:700 16px/1.2 var(--disp)}
+.tagp h3 small{font:500 13px/1.2 var(--body);margin-left:5px}
+.tagp .num{font-size:30px;line-height:1.25;display:block;margin-top:9px}
+.tagp .num i{font:500 14px/1 var(--body);font-style:normal;margin-left:3px;letter-spacing:0}.tagp i small{font-size:12.5px;color:var(--soft)}.pack.on .tagp i small{color:var(--ink)}
+.pack dl{padding:11px 0;border-bottom:1px solid var(--rule)}
+.pack dt{font-size:13px;color:var(--soft)}
+.pack dd{font-size:15px;font-weight:500;line-height:1.5}
+.pack dd b{font:700 18px/1.4 var(--disp)}
+.pack .add{margin-top:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:46px;padding:6px 14px;border:1.5px solid var(--ink);background:#fff;border-radius:3px;font-weight:700;font-size:15px;text-decoration:none;text-align:center;line-height:1.35}
+.btn:hover{background:var(--tag-lt)}
+.btn.key{background:var(--tag);min-height:54px;font-size:16.5px}
+.btn.key:hover{background:#FFE34F}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:#31353E}
+.pack.on .add{background:var(--ink);color:#fff}
+
+details>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:'';width:8px;height:8px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 4px 0 auto;flex:none;transition:transform .18s}
+details[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.own{margin-top:18px;border:1px solid var(--rule)}
+.own>summary{padding:0 16px;min-height:48px;font-weight:600}
+.own-in{padding:6px 16px 18px;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:14px 28px;align-items:end}
+.own label{font-size:14px}
+.own input[type=range]{width:100%;height:32px;accent-color:var(--ink);display:block}
+.own .bud{display:flex;justify-content:space-between;align-items:baseline}
+.own .bud .num{font-size:21px}
+.own .opts{display:flex;flex-wrap:wrap;gap:4px 18px}
+.own .opts label{display:inline-flex;align-items:center;gap:7px;min-height:34px;cursor:pointer}
+.own input[type=checkbox],.own input[type=radio]{width:17px;height:17px;accent-color:var(--ink);margin:0}
+.own output{display:block;font-size:14px;margin-bottom:8px;line-height:1.5}
+
+/* 채널 표 */
+.list{background:var(--sheet);padding-bottom:14px}
+.sw{display:grid;grid-template-columns:1fr 1fr;background:var(--floor);gap:4px}
+.sw button{border:0;background:#D3D8DF;padding:15px 24px 13px;text-align:left;border-radius:3px 3px 0 0;line-height:1.4}
+.sw button b{font:700 18px/1.3 var(--disp);display:block}
+b .cH,b .cG{font:inherit;color:inherit}
+.sw button>span{font-size:13.5px;color:#3E444F}
+.sw button[aria-selected=true]{background:#fff;box-shadow:inset 0 5px 0 var(--tag)}
+.rulebar{padding:16px 24px 0;font-size:14.5px;color:var(--soft)}
+.rulebar b{color:var(--ink);font-weight:600}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 24px 14px}
+.tools input[type=search]{flex:1 1 200px;min-width:0;height:42px;border:1.5px solid var(--ink);border-radius:3px;padding:0 12px;background:#fff}
+.tools label{display:inline-flex;align-items:center;gap:7px;font-size:14px;min-height:40px;cursor:pointer}
+.tools label input{width:17px;height:17px;margin:0;accent-color:var(--ink)}
+.lk{border:0;background:none;padding:0;min-height:40px;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.grp{border-top:1px solid var(--rule);margin:0 24px}
+.grp>summary{min-height:46px;font-weight:600;font-size:15px}
+.grp>summary span{color:var(--soft);font-weight:400;font-size:14px}
+.grp>summary em{font-style:normal;font-size:13px;font-weight:700;background:var(--tag);padding:1px 8px;border-radius:2px}
+.r{display:grid;grid-template-columns:18px minmax(0,1.35fr) minmax(0,1fr) 92px 82px;gap:12px;align-items:center;height:40px;padding:0 10px;margin:0 -10px;border-top:1px solid #ECEEF1;cursor:pointer;font-size:14.5px}
+.r:hover{background:#F5F6F8}
+.r.on{background:var(--tag-lt)}
+.r input{width:17px;height:17px;margin:0;accent-color:var(--ink)}
+.r .nm{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap}
+.r .nm>b{font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.r .nm a{color:var(--soft);text-decoration:none;font-size:13px;padding:8px 4px;flex:none}
+.r .bd{color:var(--soft);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r .mb{color:var(--soft);font-size:13.5px;text-align:right;white-space:nowrap}
+.r .pr{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.r.nob .nm{grid-column:2/4}
+.bg{flex:none;font-size:12px;font-weight:600;line-height:1;padding:4px 6px;border-radius:2px}
+.bg.w{background:var(--stop-bg);color:var(--stop)}
+.bg.t{background:var(--info-bg);color:var(--info)}
+.bg.f{border:1px solid var(--rule);color:var(--soft);font-weight:500;padding:3px 6px}
+.none{padding:26px 24px;color:var(--soft)}
+
+/* 조건 */
+.terms{background:var(--sheet);padding:4px 24px 8px}
+.terms details{border-top:1px solid var(--rule)}
+.terms details:first-of-type{border-top:0}
+.terms summary{min-height:52px;font-weight:600}
+.terms ul,.terms ol{padding:0 0 18px;display:grid;gap:7px;font-size:14.5px;max-width:68ch}
+.terms li{padding-left:14px;position:relative}
+.terms ul li::before{content:'';position:absolute;left:0;top:.68em;width:5px;height:5px;background:var(--ink)}
+.terms ol{counter-reset:s}.terms ol li{padding-left:24px;counter-increment:s}
+.terms ol li::before{content:counter(s);position:absolute;left:0;top:1px;font:700 14px/1.5 var(--disp)}
+
+/* 영수증 */
+.rcp{position:sticky;top:16px;background:#fff;filter:drop-shadow(0 1px 0 #BFC6CF) drop-shadow(0 8px 14px rgba(21,23,28,.10))}
+.rcp::after{content:'';position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(135deg,#fff 50%,transparent 50%) 0 0/12px 8px,linear-gradient(-135deg,#fff 50%,transparent 50%) 0 0/12px 8px}
+.rbody{display:flex;flex-direction:column;max-height:calc(100vh - 92px);overflow-y:auto;padding:18px 20px 12px}
+.rh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.rh h2{font:700 18px/1.3 var(--disp)}
+.rh .lk{min-height:28px;font-size:13.5px;font-weight:500}
+.rcnt{font-size:14px;color:var(--soft);padding-bottom:9px;border-bottom:1.5px dashed #9AA2AE}
+.rcnt b{color:var(--ink)}
+.items{flex:0 1 auto;min-height:95px;overflow-y:auto;padding:7px 0;font-size:14px}
+.items li{display:flex;align-items:center;gap:6px;min-height:27px}
+.items li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:auto}
+.items li small{color:var(--soft);font-size:12.5px}
+.items li b{font-weight:600;font-variant-numeric:tabular-nums}
+.items li button{border:0;background:none;width:26px;height:26px;font-size:16px;line-height:1;color:var(--soft);flex:none;margin-right:-5px}
+.items li button:hover{color:var(--stop)}
+.fr{border-top:1px solid var(--rule);padding:7px 0;font-size:14px}
+.fr li,.sum li{display:flex;justify-content:space-between;gap:8px;line-height:1.7}
+.ngt{display:flex;align-items:center;gap:6px;border-top:1px solid var(--rule);padding:6px 0;font-size:14px}
+.ngt span{margin-right:auto}
+.ngt button{width:32px;height:32px;border:1px solid #9AA2AE;background:#fff;border-radius:3px;font-size:17px;line-height:1}
+.ngt button:disabled{opacity:.35;cursor:default}
+.ngt output{min-width:34px;text-align:center;font-weight:600}
+.sum{border-top:1.5px dashed #9AA2AE;padding:8px 0 10px;font-size:14px}
+.sum .tt{align-items:baseline;font-weight:600}
+.sum .tt .num{font-size:25px}
+.rbody>:not(.items){flex:none}
+.care{background:#F1F3F5;padding:10px 12px;font-size:13px;line-height:1.5;display:grid;gap:3px;margin-bottom:12px;flex:none}
+.care li b{font-weight:600}
+.care .w{color:var(--stop)}
+.act{display:grid;gap:7px;flex:none}
+.act .duo{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.act .duo .btn{min-height:40px;font-size:14px;border-color:#9AA2AE;font-weight:600}
+.act p{font-size:12.5px;color:var(--soft);text-align:center;line-height:1.45}
+.telalt{display:none}
+html.sp-member .telalt{display:flex}
+.mbar{display:none}
+
+/* 연락처 */
+.who{background:var(--ink);color:#D9DDE4;margin-top:28px}
+.who>div{max-width:1264px;margin:0 auto;padding:30px 24px 34px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px;font-size:14px}
+.who b{color:#fff;font-weight:600;display:block}
+.who .big{font:700 24px/1.4 var(--disp);color:#fff;text-decoration:none}
+.who a{text-underline-offset:3px}
+
+/* 견적서 */
+dialog{border:0;padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 32px);background:#fff;color:var(--ink);border-radius:3px}
+dialog::backdrop{background:rgba(21,23,28,.62)}
+.qh1{display:flex;align-items:center;gap:12px;padding:18px 24px;border-bottom:6px solid var(--ink);position:sticky;top:0;background:#fff;z-index:1}
+.qh1 h2{font:700 21px/1.3 var(--disp);margin-right:auto}
+.x{border:0;background:none;width:44px;height:44px;font-size:24px;line-height:1;margin:-8px -10px -8px 0}
+.qb{padding:18px 24px 8px}
+.qopt{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:14px}
+.qopt input{flex:1 1 200px;min-width:0;height:42px;border:1px solid #9AA2AE;border-radius:3px;padding:0 12px}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:3px;overflow:hidden}
+.seg button{border:0;background:#fff;min-height:40px;padding:0 18px;font-weight:600}
+.seg button[aria-selected=true]{background:var(--ink);color:#fff}
+.qt{width:100%;border-collapse:collapse;font-size:14px}
+.qt caption{text-align:left;padding-bottom:10px;font-weight:600}
+.qt th{background:#F1F3F5;font-weight:600;text-align:left}
+.qt th,.qt td{padding:7px 10px;border-bottom:1px solid var(--rule)}
+.qt .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.qt .free td{background:var(--tag-lt)}
+.qt tfoot td{font-weight:600}
+.qt tfoot tr:last-child td{background:var(--tag);font-size:16px}
+.qcare{margin-top:14px;font-size:13.5px;display:grid;gap:3px}
+.qcare .w{color:var(--stop)}
+#qText{width:100%;height:380px;border:1px solid #9AA2AE;padding:14px;font:400 14px/1.6 var(--body);resize:vertical;border-radius:3px;display:block}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;position:sticky;bottom:0;background:#fff;padding:12px 0}
+#msg{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:3px;font-size:14.5px;font-weight:500;z-index:500;max-width:92vw;display:flex;gap:14px;align-items:center}
+#msg button{border:0;background:none;color:var(--tag);font-weight:700;padding:4px;white-space:nowrap}
+#gback{background:var(--info-bg);padding:12px 24px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:14.5px}
+#gback a{font-weight:700;color:var(--info)}
+
+/* 공통 스크립트가 붙이는 떠 있는 버튼: 영수증이 같은 일을 하므로 겹치지 않게 끈다 */
+.spfloat{display:none!important}
+.fx-progress,.fx-progress *{background:var(--tag)!important}
+.sptop{position:fixed;left:16px;width:44px;height:44px;border:1.5px solid var(--ink);background:#fff;border-radius:3px;font-size:18px;opacity:0;pointer-events:none;z-index:40}
+.sptop.on{opacity:1;pointer-events:auto}
+
+@media (max-width:1040px){
+ body{padding-bottom:76px}
+ .page{grid-template-columns:minmax(0,1fr);padding:0 0 20px;gap:12px}.main{gap:12px}
+ .rcp{position:fixed;inset:auto 0 0;top:auto;z-index:60;padding:0 16px;max-height:92dvh;overflow-y:auto;filter:none;box-shadow:0 -1px 0 var(--ink);display:block}
+ .rcp::after{display:none}
+ .rbody{display:none;max-height:none;overflow:visible;padding:0 0 16px}.rcp.open .rbody{display:block}
+ .items{overflow:visible}
+ .mbar{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;border:0;background:#fff;padding:0;text-align:left;position:sticky;top:0;z-index:1}
+ .mbar .num{font-size:19px;display:block;line-height:1.3}
+ .mbar small{font-size:13px;color:var(--soft)}
+ .mbar i{font-style:normal;margin-left:auto;background:var(--tag);border:1.5px solid var(--ink);border-radius:3px;padding:9px 16px;font-weight:700;white-space:nowrap}
+ .sptop{display:none}
+ .own-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+ .top div{padding:0 16px;gap:16px}
+ .shelf{padding:26px 16px 18px}h1{font-size:25px}.shelf>p{font-size:15px}
+ .tri{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+ .pack{border-right:0;display:block;padding-bottom:18px}
+ .pack dl{display:grid;grid-template-columns:78px 1fr;gap:8px;padding:9px 0}
+ .sw button{padding:13px 14px 11px}.sw button b{font-size:15.5px}.sw button>span{font-size:12.5px}
+ .rulebar,.tools{padding-left:16px;padding-right:16px}.grp{margin:0 16px}
+ .r{grid-template-columns:18px minmax(0,1fr) auto 62px;gap:8px;height:44px}
+ .r:not(.nob){height:54px;grid-template-rows:26px 18px;row-gap:0;align-content:center}.r:not(.nob)>input,.r:not(.nob)>.mb,.r:not(.nob)>.pr{grid-row:1/3}.r:not(.nob)>.mb{grid-column:3}.r:not(.nob)>.pr{grid-column:4}.r .bd{grid-column:2;grid-row:2;font-size:12px;line-height:18px}
+ .r.nob .nm{grid-column:2/3}.r:has(.bg.w) .nm a{display:none}.nm>b{line-height:26px}.r .mb{font-size:12.5px}.bg.f{display:none}
+ .terms{padding:4px 16px 8px}
+ .who>div{grid-template-columns:minmax(0,1fr);padding:26px 16px}
+ .qh1,.qb{padding-left:16px;padding-right:16px}.qa{grid-template-columns:1fr}
+ .qt th,.qt td{padding:7px 5px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{body>*:not(dialog){display:none!important}dialog{position:static;width:100%;max-height:none;overflow:visible}.qopt,.qa,.x{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="top"><div><b>강한사람들</b><a href="tel:18009014" id="telTop">1800-9014</a><a href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener" data-plan>카톡 상담</a></div></header>
+
+<div class="page">
+<main class="main">
+  <section class="shelf">
+    <h1>핫딜 한 건 맡기면<br>카페 핫딜 한 건이 더 올라갑니다.</h1>
+    <p>온라인 판매 페이지만 있으면 됩니다. 네이버 쇼핑 최저가가 아니어도 진행합니다.</p>
+    <div class="tri" id="tri"></div>
+    <details class="own" id="own"><summary>직접 예산 조정</summary>
+      <div class="own-in">
+        <div>
+          <div class="bud"><label for="bud">예산 (VAT 별도)</label><span class="num" id="budV"></span></div>
+          <input type="range" id="bud" min="50000" max="3000000" step="50000" value="500000">
+          <div class="opts" role="radiogroup" aria-label="채널 섞기">
+            <label><input type="radio" name="mix" value="mix" checked>카페와 커뮤니티 섞기</label>
+            <label><input type="radio" name="mix" value="cafe">카페만</label>
+            <label><input type="radio" name="mix" value="comm">커뮤니티만</label>
+          </div>
+          <div class="opts">
+            <label><input type="checkbox" id="smart">스마트스토어 상품</label>
+            <label><input type="checkbox" id="asOnly" checked>A/S 안 되는 곳 빼기</label>
+          </div>
+        </div>
+        <div><output id="budO" for="bud"></output><button type="button" class="btn" id="budGo">이 예산으로 담기</button></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="list" aria-label="채널별 단가">
+    <div id="gback" hidden><span>작성 중인 가이드와 연결되어 있습니다.</span><a class="toGuide" href="./guide?product=hotdeal&from=hotdeal">가이드로 돌아가기</a></div>
+    <div class="sw" role="tablist" aria-label="상품 구분">
+      <button type="button" role="tab" id="swH" aria-controls="pane" aria-selected="true"><b>핫딜 <span class="cH"></span>곳 (1+1)</b><span>특가 글 · 카페와 커뮤니티 핫딜 게시판</span></button>
+      <button type="button" role="tab" id="swG" aria-controls="pane" aria-selected="false"><b>커뮤니티 일반배포 <span class="cG"></span>곳</b><span>1+1 제외 · 24시간 A/S</span></button>
+    </div>
+    <div id="pane" role="tabpanel" aria-labelledby="swH">
+      <p class="rulebar" id="rulebar"></p>
+      <div class="tools">
+        <input type="search" id="q" placeholder="채널·게시판 이름" aria-label="채널 검색">
+        <label><input type="checkbox" id="fRec">자주 진행하는 곳만</label>
+        <button type="button" class="lk" id="openAll">모두 펼치기</button>
+        <button type="button" class="lk" id="xls">엑셀(.xlsx) 내려받기</button>
+      </div>
+      <div id="rows"></div>
+    </div>
+  </section>
+
+  <section class="terms" aria-label="진행 조건">
+    <details><summary>1+1 기준</summary><ul>
+      <li>커뮤니티 핫딜·카페 로얄·카페 골드를 진행하면 디럭스 카페 핫딜 1건이 무료로 더 나갑니다.</li>
+      <li>카페 디럭스·스탠다드를 진행하면 스탠다드 카페 핫딜 1건이 무료로 더 나갑니다.</li>
+      <li>커뮤니티 일반배포는 1+1에서 빠집니다.</li></ul></details>
+    <details><summary>삭제됐을 때 A/S</summary><ul>
+      <li>카페 핫딜: 2시간 안에 삭제되면 하위 등급 카페로 재진행합니다. 스탠다드는 하위 등급이 없습니다.</li>
+      <li>커뮤니티 핫딜: 3시간 안에 삭제되면 A/S합니다. 조회수 1천 이상이면서 1시간 넘게 게시된 글은 제외합니다.</li>
+      <li>루리웹·에펨코리아·아카라이브 핫딜: 1시간이 지나면 A/S가 안 됩니다.</li>
+      <li>더쿠·뽐뿌·인스티즈 핫딜: A/S가 안 됩니다.</li>
+      <li>커뮤니티 일반배포: 24시간 안에 삭제되면 A/S합니다. 야간에 발행한 글은 다음 날 처리합니다.</li></ul></details>
+    <details><summary>링크 제한과 추가 비용</summary><ul>
+      <li>강사모: 본문에 링크를 넣을 수 없습니다.</li>
+      <li>맘이베베: 스마트스토어 링크는 올릴 수 없습니다.</li>
+      <li>장수왕: 실제 판매 상품 구매비가 별도로 듭니다.</li>
+      <li>야간(18시 이후)·주말 발행은 건마다 10,000원이 추가됩니다.</li>
+      <li>금액은 모두 VAT 별도입니다. 견적서에는 VAT 10%를 더한 금액까지 나옵니다.</li></ul></details>
+    <details><summary>진행 순서</summary><ol>
+      <li>상품 링크와 최종가, 희망 일시를 보냅니다.</li>
+      <li>진행할 수 있는 채널을 확인하고 결제 후 카톡방을 엽니다.</li>
+      <li>원고는 저희가 씁니다. 받아 보고 고칠 곳을 알려주면 됩니다.</li>
+      <li>컨펌한 원고로 발행하고 링크를 바로 보냅니다.</li></ol></details>
+    <details><summary>원고와 환불</summary><ul>
+      <li>커뮤니티 일반배포 원고는 300자 이내입니다.</li>
+      <li>삭제 시 A/S로 처리하는 상품이라 결제 후 환불은 어렵습니다.</li></ul></details>
+  </section>
+</main>
+
+<aside class="rcp" id="rcp" aria-label="담은 구성 견적">
+  <button type="button" class="mbar" id="mbar" aria-expanded="false" aria-controls="rbody"><span><span class="num" id="mTot"></span><small id="mCnt"></small></span><i>견적 보기</i></button>
+  <div class="rbody" id="rbody">
+    <div class="rh"><h2 id="rName">담은 구성</h2><button type="button" class="lk" id="clr">비우기</button></div>
+    <p class="rcnt" id="rCnt"></p>
+    <ul class="items" id="items"></ul>
+    <ul class="fr" id="free"></ul>
+    <div class="ngt" id="ngt"><span>야간·주말(+10,000원)</span><button type="button" id="nM" aria-label="야간·주말 1건 빼기">−</button><output id="nV"></output><button type="button" id="nP" aria-label="야간·주말 1건 더하기">+</button></div>
+    <ul class="sum" id="sum"></ul>
+    <ul class="care" id="care"></ul>
+    <div class="act">
+      <a class="btn key" id="goS" href="https://tally.so/r/GezMLZ?source=hotdeal-opus-v3-fresh" target="_blank" rel="noopener">이 구성으로 원고 1건 먼저 받기</a>
+      <a class="btn dark send" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener" data-plan>카톡으로 견적 보내기</a>
+      <a class="btn dark telalt send" href="tel:18009014">견적 복사하고 담당자에게 전화</a>
+      <div class="duo"><button type="button" class="btn" id="goQ">견적서 보기</button><a class="btn toGuide" id="goG" href="./guide?product=hotdeal&from=hotdeal" target="_blank">가이드 쓰기</a></div>
+      <p>신청 후 24시간 내 맞춤 원고 1건 무료 · 계약 의무 없음</p>
+    </div>
+  </div>
+</aside>
+</div>
+
+<footer class="who bc"><div>
+  <div><a class="big" href="tel:18009014" id="telA">1800-9014</a><p>(주)강한사람들<br>서울 영등포구 당산로 49길 22 현대리버사이드 2층 (당산역 도보 3분)</p></div>
+  <p><b>네이버·검색·언론</b><a href="mailto:wkdwltjs26@strongpeople.co.kr">wkdwltjs26@strongpeople.co.kr</a></p>
+  <p><b>인스타·SNS</b><a href="mailto:qkrwl6309@strongpeople.co.kr">qkrwl6309@strongpeople.co.kr</a><br><a href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener" data-plan>카카오톡 채널</a></p>
+</div></footer>
+
+<dialog id="qd" aria-labelledby="qdT">
+  <div class="qh1"><h2 id="qdT">견적서</h2><button type="button" class="x" id="qx" aria-label="닫기">×</button></div>
+  <div class="qb">
+    <div class="qopt"><input id="cust" placeholder="고객명 (선택)" aria-label="고객명 (선택)" maxlength="40"><div class="seg" role="tablist" aria-label="견적서 보기 방식"><button type="button" role="tab" id="qA" aria-selected="true">견적표</button><button type="button" role="tab" id="qB" aria-selected="false">텍스트</button></div></div>
+    <div id="qTable"></div>
+    <textarea id="qText" readonly hidden aria-label="견적 텍스트"></textarea>
+    <div class="qa"><button type="button" class="btn dark" id="qCopy">견적 복사</button><button type="button" class="btn" id="qXls">엑셀(.xlsx) 내려받기</button><button type="button" class="btn" id="qPrt">인쇄·PDF 저장</button></div>
+  </div>
+</dialog>
+<div id="msg" role="status" hidden></div>
+
+<script src="./assets/csvdl.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s);},$$=function(s){return [].slice.call(document.querySelectorAll(s));};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+var won=function(n){return n.toLocaleString('ko-KR');},flat=function(s){return String(s).replace(/\s+/g,'');};
+var P=new URLSearchParams(location.search),CLIENT=P.get('client')==='1',GKEY='sp_guide_hotdeal_v1',SKEY='sp_hdfresh_v1';
+var KIND={cafe:'카페 핫딜',comm:'커뮤니티 핫딜',gen:'일반배포'},GRADE={89000:'로얄',59000:'골드',49000:'디럭스',39000:'스탠다드'},FREEP={디럭스:49000,스탠다드:39000},NIGHT=10000;
+var ALL=[],BY={},pick=[],night=0,tab='hot',name='',opened={},linked=false,lastT=0;
+
+/* ---- 데이터 ---- */
+function build(d,rec){
+  [['cafe_hotdeal','cafe','cafe'],['comm_hotdeal','comm','commHotdeal'],['comm_general','gen','commGeneral']].forEach(function(m){
+    var rs=(rec[m[2]]||[]).map(flat);
+    (d[m[0]]||[]).forEach(function(r){
+      if(/^일베/.test(flat(r[3])))return;
+      var c={kind:m[1],n:r[3],p:+r[2],b:r[4]&&r[4]!=='-'?r[4]:'',u:/^https?:\/\//.test(r[5])?r[5]:'',m:r[6]&&r[6]!=='-'?String(r[6]).replace('명',''):'',rec:rs.indexOf(flat(r[3]))>-1};
+      c.k=m[1]+':'+r[0]+':'+flat(r[3]);c.t=KIND[c.kind];
+      c.g=c.kind==='cafe'?(GRADE[c.p]||''):'';
+      c.free=c.kind==='gen'?'':(c.kind==='comm'||c.p>=59000?'디럭스':'스탠다드');
+      var mm=/([\d.]+)만/.exec(c.m);c.mv=mm?+mm[1]:0;
+      c.warn=c.n==='강사모'?['본문 링크 불가','본문에 링크를 넣을 수 없습니다']:c.n==='맘이베베'?['스마트스토어 링크 불가','스마트스토어 링크는 올릴 수 없습니다']:c.n==='장수왕'?['상품 구매비 별도','실제 판매 상품 구매비가 별도로 듭니다']:null;
+      c.as=c.kind!=='comm'?'':/^(루리웹|에펨코리아|아카라이브)$/.test(c.n)?'1h':/^(더쿠|뽐뿌|뽐뿌 인기글|뽐쿠폰|인스티즈)$/.test(c.n)?'no':'';
+      ALL.push(c);BY[c.k]=c;
+    });
+  });
+}
+function asText(c){return c.kind==='gen'?'24시간 (야간 발행은 다음 날 처리)':c.as==='1h'?'1시간 이후 불가':c.as==='no'?'A/S 불가':c.kind==='comm'?'3시간 (조회수 1천 이상이면서 1시간 넘게 게시된 글 제외)':c.g==='스탠다드'?'2시간 (스탠다드는 하위 등급 없음)':'2시간 (하위 등급으로 재진행)';}
+function find(kind,n){return ALL.filter(function(c){return c.kind===kind&&c.n===n;})[0];}
+
+/* ---- 3가지 구성 ---- */
+var PACKS=[
+ {id:'시험',band:'10만 원대',c:['맘스홀릭베이비'],m:['마이민트']},
+ {id:'기본',band:'30만 원대',c:['맘스홀릭베이비','레몬테라스'],m:['핫딜언니','딜바다','인벤']},
+ {id:'집중',band:'100만 원대',c:['맘스홀릭베이비','꿀통','레몬테라스','파우더룸','여우야'],m:['딜바다','퀘이사존','핫딜언니','인벤','몰테일','정가거부','마이민트','디시인사이드']}];
+function packList(p){return p.c.map(function(n){return find('cafe',n);}).concat(p.m.map(function(n){return find('comm',n);})).filter(Boolean);}
+function sumP(l){return l.reduce(function(a,c){return a+c.p;},0);}
+function asSum(l){
+  var no=l.filter(function(c){return c.as==='no';}),h=l.filter(function(c){return c.as==='1h';});
+  var s='카페 2시간, 커뮤니티 3시간';
+  if(l.some(function(c){return c.g==='스탠다드';}))s+='<br>카페 스탠다드는 하위 등급 없음';
+  if(h.length)s+='<br>'+h.map(function(c){return esc(c.n);}).join('·')+'는 1시간까지';
+  if(no.length)s+='<br>'+no.map(function(c){return esc(c.n);}).join('·')+'는 A/S 불가';
+  return s+(h.length||no.length?'':'<br>전 채널 A/S 가능');
+}
+function drawPacks(){
+  $('#tri').innerHTML=PACKS.map(function(p,i){
+    var l=packList(p),fr=l.filter(function(c){return c.free;}).length,on=name===p.id;
+    return '<article class="pack'+(on?' on':'')+'"><div class="tagp"><h3>'+p.id+'<small>'+p.band+'</small></h3><span class="num">'+won(sumP(l))+'<i>원 <small>VAT 별도</small></i></span></div>'
+    +'<dl><dt>총 건수</dt><dd><b>'+(l.length+fr)+'건</b><br>진행 '+l.length+'건 + 무료 '+fr+'건</dd></dl>'
+    +'<dl><dt>대표 채널</dt><dd>'+l.filter(function(c,j){return l.length<6||j%2===0;}).slice(0,5).map(function(c){return esc(c.n);}).join(', ')+(l.length>5?' 외 '+(l.length-5)+'곳':'')+'</dd></dl>'
+    +'<dl><dt>A/S 범위</dt><dd>'+asSum(l)+'</dd></dl>'
+    +'<button type="button" class="btn add" data-pack="'+i+'">'+(on?'담겨 있습니다':'이 구성 담기')+'</button></article>';
+  }).join('');
+}
+/* ---- 예산 ---- */
+function compose(){
+  var left=+$('#bud').value,mix=$('input[name=mix]:checked').value,sm=$('#smart').checked,as=$('#asOnly').checked,out=[];
+  var ok=function(c){return c.kind!=='gen'&&!(sm&&c.n==='맘이베베')&&!(as&&c.as==='no')&&c.n!=='장수왕'&&c.n!=='강사모';};
+  var sort=function(a,b){return (b.rec-a.rec)||(b.mv-a.mv);};
+  var A=mix==='comm'?[]:ALL.filter(function(c){return c.kind==='cafe'&&ok(c);}).sort(sort),B=mix==='cafe'?[]:ALL.filter(function(c){return c.kind==='comm'&&ok(c);}).sort(sort);
+  function take(L){for(var i=0;i<L.length;i++)if(L[i].p<=left){left-=L[i].p;out.push(L.splice(i,1)[0]);return true;}return false;}
+  for(;;){var x=take(A),y=take(B);if(!x&&!y)break;}
+  return out;
+}
+function drawBudget(){
+  var l=compose();$('#budV').textContent=won(+$('#bud').value)+'원';
+  $('#budO').innerHTML='진행 '+l.length+'건 + 무료 '+l.length+'건<br><b>'+won(sumP(l))+'원</b>';$('#budGo').disabled=!l.length;return l;
+}
+
+/* ---- 채널 표 ---- */
+var GROUPS={hot:[
+ ['카페 로얄·골드',function(c){return c.kind==='cafe'&&c.p>=59000;},1],['카페 디럭스',function(c){return c.kind==='cafe'&&c.p>=40000&&c.p<59000;},1],['카페 스탠다드',function(c){return c.kind==='cafe'&&c.p<40000;}],
+ ['커뮤니티 5만~7만 원대',function(c){return c.kind==='comm'&&c.p<80000;}],['커뮤니티 8만~10만 원대',function(c){return c.kind==='comm'&&c.p>=80000&&c.p<110000;}],['커뮤니티 11만~13만 원대',function(c){return c.kind==='comm'&&c.p>=110000&&c.p<140000;}],['커뮤니티 14만 원 이상',function(c){return c.kind==='comm'&&c.p>=140000;}]],
+ gen:[['5만~9만 원대',function(c){return c.p<100000;},1],['10만 원대',function(c){return c.p>=100000&&c.p<120000;}],['12만~13만 원대',function(c){return c.p>=120000&&c.p<150000;}],['15만 원 이상',function(c){return c.p>=150000;}]]};
+function inTab(c){return tab==='gen'?c.kind==='gen':c.kind!=='gen';}
+function shown(){
+  var q=flat($('#q').value).toLowerCase(),rc=$('#fRec').checked;
+  return ALL.filter(function(c){return inTab(c)&&(!rc||c.rec)&&(!q||flat(c.n+c.b+c.g).toLowerCase().indexOf(q)>-1);});
+}
+function row(c){
+  var on=pick.indexOf(c.k)>-1;
+  return '<label class="r'+(on?' on':'')+(c.kind==='comm'?' nob':'')+'"><input type="checkbox" data-k="'+esc(c.k)+'"'+(on?' checked':'')+'><span class="nm"><b title="'+esc(c.n)+'">'+esc(c.n)+'</b>'
+   +(c.warn?'<span class="bg w">'+c.warn[0]+'</span>':'')+(c.as==='1h'?'<span class="bg t">A/S 1시간까지</span>':c.as==='no'?'<span class="bg w">A/S 불가</span>':'')+(c.rec?'<span class="bg f">자주 진행</span>':'')
+   +(c.u?'<a href="'+esc(c.u)+'" target="_blank" rel="noopener" aria-label="'+esc(c.n)+' 새 창으로 열기">↗</a>':'')+'</span>'
+   +(c.kind==='comm'?'':'<span class="bd" title="'+esc(c.b)+'">'+esc(c.b)+'</span>')+'<span class="mb">'+esc(c.m)+'</span><span class="pr">'+won(c.p)+'</span></label>';
+}
+function range(l){var a=l.map(function(c){return c.p;}),x=Math.min.apply(0,a),y=Math.max.apply(0,a);return won(x)+(x===y?'':'~'+won(y))+'원';}
+function drawRows(){
+  var l=shown(),f=!!($('#q').value.trim()||$('#fRec').checked);
+  $('#rulebar').innerHTML=tab==='hot'?'삭제 A/S는 <b>카페 2시간, 커뮤니티 3시간</b>입니다. 다르게 적용되는 곳만 옆에 표시했습니다.':'특가가 아닌 글도 올릴 수 있습니다. 원고는 <b>300자 이내</b>, <b>24시간</b> 안에 삭제되면 A/S합니다.';
+  $('#rows').innerHTML=GROUPS[tab].map(function(g,i){
+    var x=l.filter(g[1]);if(!x.length)return'';
+    var id=tab+i,op=f||(id in opened?opened[id]:!!g[2]),n=x.filter(function(c){return pick.indexOf(c.k)>-1;}).length;
+    return '<details class="grp" data-g="'+id+'"'+(op?' open':'')+'><summary>'+g[0]+' <span>'+x.length+'곳 · '+range(x)+'</span><em'+(n?'':' hidden')+'>'+n+'곳 담음</em></summary>'+x.map(row).join('')+'</details>';
+  }).join('')||'<p class="none">찾는 채널이 없습니다. 이름을 짧게 넣거나 다른 탭을 확인하십시오.</p>';
+  syncOpen();
+}
+function syncOpen(){$('#openAll').textContent=$$('.grp').every(function(d){return d.open;})?'모두 접기':'모두 펼치기';}
+function markRows(){
+  $$('.r input').forEach(function(i){var on=pick.indexOf(i.dataset.k)>-1;i.checked=on;i.closest('.r').classList.toggle('on',on);});
+  $$('.grp').forEach(function(d){var n=d.querySelectorAll('.r.on').length,e=d.querySelector('em');e.hidden=!n;e.textContent=n+'곳 담음';});
+}
+
+/* ---- 견적 계산 (화면·견적서·텍스트·엑셀이 같은 값을 쓴다) ---- */
+function calc(){
+  var l=pick.map(function(k){return BY[k];}),fr={디럭스:0,스탠다드:0};
+  l.forEach(function(c){if(c.free)fr[c.free]++;});
+  var paid=l.length,free=fr.디럭스+fr.스탠다드,sub=sumP(l)+night*NIGHT,vat=Math.round(sub*.1);
+  return{l:l,fr:fr,paid:paid,free:free,sub:sub,vat:vat,tot:sub+vat};
+}
+function cares(q){
+  var o=[],l=q.l,names=function(f){return l.filter(f).map(function(c){return c.n;}).join('·');},x;
+  l.forEach(function(c){if(c.warn)o.push([c.n,c.warn[1],1]);});
+  if((x=names(function(c){return c.as==='no';})))o.push([x+' 핫딜','A/S 불가',1]);
+  if((x=names(function(c){return c.as==='1h';})))o.push([x+' 핫딜','1시간 이후 A/S 불가',1]);
+  if(l.some(function(c){return c.kind==='cafe';}))o.push(['카페 핫딜 A/S','2시간 안에 삭제되면 하위 등급으로 재진행'+(l.some(function(c){return c.g==='스탠다드';})?' (스탠다드는 하위 등급 없음)':''),0]);
+  if(l.some(function(c){return c.kind==='comm'&&!c.as;}))o.push(['커뮤니티 핫딜 A/S','3시간 (조회수 1천 이상이면서 1시간 넘게 게시된 글 제외)',0]);
+  if(l.some(function(c){return c.kind==='gen';}))o.push(['일반배포 A/S','24시간, 야간 발행은 다음 날 처리. 원고 300자 이내, 1+1 제외',0]);
+  if(l.length)o.push(['환불','결제 후에는 어렵습니다',0]);
+  return o;
+}
+function careHtml(q){return cares(q).map(function(c){return '<li'+(c[2]?' class="w"':'')+'><b>'+esc(c[0])+'</b> '+esc(c[1])+'</li>';}).join('');}
+function drawR(){
+  if(night>pick.length)night=pick.length;
+  var q=calc(),has=q.paid>0;
+  $('#rName').textContent=name?name+' 구성':'담은 구성';
+  $('#clr').hidden=!has;
+  $('#rCnt').innerHTML=has?'<b>총 '+(q.paid+q.free)+'건</b> = 진행 '+q.paid+'건 + 무료 '+q.free+'건':'왼쪽에서 구성을 고르거나 채널을 체크하십시오.';
+  $('#items').innerHTML=q.l.map(function(c){return '<li><span title="'+esc(c.n)+'">'+esc(c.n)+' <small>'+(c.g||(c.kind==='gen'?'일반배포':'커뮤니티'))+'</small></span><b>'+won(c.p)+'</b><button type="button" data-x="'+esc(c.k)+'" aria-label="'+esc(c.n)+' 빼기">×</button></li>';}).join('');
+  $('#free').innerHTML=['디럭스','스탠다드'].filter(function(g){return q.fr[g];}).map(function(g){return '<li><span>1+1 '+g+' 카페 핫딜 '+q.fr[g]+'건</span><b>0원</b></li>';}).join('');
+  $('#free').hidden=!q.free;$('#items').hidden=$('#ngt').hidden=$('#sum').hidden=$('#care').hidden=!has;
+  $('#nV').textContent=night+'건';$('#nM').disabled=!night;$('#nP').disabled=night>=q.paid;
+  $('#sum').innerHTML='<li><span>공급가</span><b>'+won(q.sub)+'원</b></li><li><span>VAT 10%</span><span>'+won(q.vat)+'원</span></li><li class="tt"><span>합계</span><span class="num">'+won(q.tot)+'원</span></li>';
+  $('#care').innerHTML=careHtml(q);
+  $('#mTot').textContent=has?won(q.tot)+'원':'담은 채널 없음';
+  var w=cares(q).filter(function(c){return c[2];}).length;
+  $('#mCnt').textContent=has?'총 '+(q.paid+q.free)+'건, VAT 포함'+(w?' · 유의 '+w+'건':''):'구성을 고르십시오';
+  try{sessionStorage.setItem(SKEY,JSON.stringify({pick:pick,night:night,name:name}));}catch(e){}
+}
+function refresh(full){drawPacks();if(full)drawRows();else markRows();drawR();if(linked)saveGuide();}
+function put(l,nm){
+  var old={p:pick,n:night,nm:name};pick=l.map(function(c){return c.k;});name=nm||'';night=0;refresh();
+  toast((nm?nm+' 구성을':'채널 '+l.length+'곳을')+' 담았습니다.',old.p.length&&old.p.join()!==pick.join()?function(){pick=old.p;night=old.n;name=old.nm;refresh();}:null);
+}
+
+/* ---- 견적서 ---- */
+function contact(){var a=$('#telA'),t=(a.title||'').trim();return t&&/\d/.test(t)?'담당 '+t:'문의 '+a.textContent.trim()+' · 카카오톡 채널 https://pf.kakao.com/_dMQyG';}
+function today(){var d=new Date();return d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.';}
+function lines(q){
+  var o=q.l.map(function(c){return[c.t+(c.g?' '+c.g:''),c.n+(c.b?' / '+c.b:''),1,c.p,c.p];});
+  ['디럭스','스탠다드'].forEach(function(g){if(q.fr[g])o.push(['1+1 무료',g+' 카페 핫딜 (정가 '+won(FREEP[g])+'원)',q.fr[g],0,0]);});
+  if(night)o.push(['옵션','야간·주말 발행',night,NIGHT,night*NIGHT]);
+  return o;
+}
+function quoteText(){
+  var q=calc(),c=$('#cust').value.trim(),o=['[강한사람들 핫딜 견적]'];
+  if(c)o.push('고객명: '+c);
+  o.push('견적일: '+today(),'총 '+(q.paid+q.free)+'건 (진행 '+q.paid+'건 + 무료 '+q.free+'건)','');
+  lines(q).forEach(function(r){o.push('- '+r[0]+' | '+r[1]+' | '+r[2]+'건 | '+won(r[4])+'원');});
+  o.push('','공급가 '+won(q.sub)+'원','VAT 10% '+won(q.vat)+'원','합계 '+won(q.tot)+'원','','[확인할 내용]');
+  cares(q).forEach(function(x){o.push('- '+x[0]+': '+x[1]);});
+  o.push('',contact());return o.join('\n');
+}
+function drawQ(){
+  var q=calc(),c=$('#cust').value.trim();
+  $('#qTable').innerHTML='<table class="qt"><caption>'+(c?esc(c)+' 귀하 · ':'')+today()+' · 총 '+(q.paid+q.free)+'건</caption><thead><tr><th>구분</th><th>채널</th><th class="n">수량</th><th class="n">단가</th><th class="n">금액</th></tr></thead><tbody>'
+  +lines(q).map(function(r){return '<tr'+(r[0]==='1+1 무료'?' class="free"':'')+'><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td class="n">'+r[2]+'</td><td class="n">'+won(r[3])+'원</td><td class="n">'+won(r[4])+'원</td></tr>';}).join('')
+  +'</tbody><tfoot><tr><td colspan="4">공급가</td><td class="n">'+won(q.sub)+'원</td></tr><tr><td colspan="4">VAT 10%</td><td class="n">'+won(q.vat)+'원</td></tr><tr><td colspan="4">합계</td><td class="n">'+won(q.tot)+'원</td></tr></tfoot></table><ul class="qcare">'+careHtml(q)+'<li>'+esc(contact())+'</li></ul>';
+  $('#qText').value=quoteText();
+}
+function qTab(t){$('#qA').setAttribute('aria-selected',!t);$('#qB').setAttribute('aria-selected',t);$('#qTable').hidden=t;$('#qText').hidden=!t;}
+function toast(m,undo){
+  var t=$('#msg'),d=$('#qd');(d.open?d:document.body).appendChild(t);t.textContent=m;
+  if(undo){var b=document.createElement('button');b.type='button';b.textContent='되돌리기';b.onclick=function(){undo();t.hidden=true;};t.appendChild(b);}
+  t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){t.hidden=true;},undo?5500:3200);
+}
+function copy(txt,ok){
+  function old(){var a=document.createElement('textarea'),h=$('#qd').open?$('#qd'):document.body;a.value=txt;a.style.cssText='position:fixed;left:-9999px';h.appendChild(a);a.select();var r=false;try{r=document.execCommand('copy');}catch(e){}a.remove();toast(r?ok:'복사하지 못했습니다. 견적서의 텍스트 탭에서 직접 복사하십시오.');}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(function(){toast(ok);},old);else old();
+}
+
+/* ---- 가이드 왕복 ---- */
+function saveGuide(){
+  lastT=Date.now();var s=JSON.stringify({t:lastT,list:pick.map(function(k){var c=BY[k];return{k:c.k,n:c.n,b:c.b,p:c.p,t:c.t};})});
+  try{sessionStorage.setItem(GKEY,s);}catch(e){}try{localStorage.setItem(GKEY,s);}catch(e){}
+}
+function readGuide(){
+  var a=[];[localStorage,sessionStorage].forEach(function(s){try{var o=JSON.parse(s.getItem(GKEY));if(o&&Array.isArray(o.list)&&Date.now()-o.t<6048e5)a.push(o);}catch(e){}});
+  return a.sort(function(x,y){return y.t-x.t;})[0];
+}
+function pullGuide(force){
+  var o=readGuide();if(!o||(!force&&o.t<=lastT))return false;lastT=o.t;
+  var ks=o.list.map(function(x){if(BY[x.k])return x.k;var f=ALL.filter(function(c){return c.n===x.n&&(!x.t||c.t===x.t)&&(!x.b||c.b===x.b)&&(!x.p||c.p===x.p);})[0]||ALL.filter(function(c){return c.n===x.n;})[0];return f&&f.k;}).filter(function(k,i,a){return k&&a.indexOf(k)===i;});
+  if(ks.join()===pick.join())return true;
+  pick=ks;name='';drawPacks();markRows();drawR();return true;
+}
+
+/* ---- 엑셀 ---- */
+function xlsList(){
+  var l=shown();if(!l.length){toast('내려받을 채널이 없습니다.');return;}
+  window.spXlsx({name:tab==='hot'?'핫딜_단가표':'커뮤니티_일반배포_단가표',title:(tab==='hot'?'핫딜 단가표':'커뮤니티 일반배포 단가표')+' (VAT 별도)',
+  head:['구분','등급','채널','게시판','회원수','단가','1+1 무료','A/S','유의사항','주소'],
+  rows:l.map(function(c){return[c.t,c.g,c.n,c.b,c.m,c.p,c.free?c.free+' 카페 핫딜 1건':'제외',asText(c),c.warn?c.warn[1]:'',c.u];})});
+}
+function xlsQuote(){
+  var q=calc(),c=$('#cust').value.trim(),r=lines(q);
+  r.push(['공급가','','','',q.sub],['VAT 10%','','','',q.vat],['합계','','','',q.tot]);
+  cares(q).forEach(function(x){r.push(['확인',x[0]+': '+x[1],'','','']);});r.push(['연락처',contact(),'','','']);
+  window.spXlsx({name:'강한사람들_핫딜_견적서',title:(c?c+' 귀하 · ':'')+'강한사람들 핫딜 견적서 '+today(),head:['구분','채널','수량','단가','금액'],rows:r});
+}
+
+/* ---- 동작 ---- */
+function wire(){
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-pack],[data-x]');if(!b)return;
+    if(b.dataset.pack){var p=PACKS[+b.dataset.pack];put(packList(p),p.id);}
+    else{pick=pick.filter(function(k){return k!==b.dataset.x;});name='';refresh();}
+  });
+  /* 신청 모달(apply.js)이 문서 단계에서 클릭을 멈추므로 window 단계에서 먼저 복사한다 */
+  window.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('#goS,.send,.toGuide');if(!a)return;
+    if(a.classList.contains('toGuide')){linked=true;saveGuide();return;}
+    if(!pick.length)return;
+    copy(quoteText(),a.id==='goS'?'담은 구성을 복사했습니다. 신청서에 붙여넣으면 됩니다.':a.classList.contains('telalt')?'견적을 복사했습니다. 담당자에게 문자로 붙여넣어도 됩니다.':'견적을 복사했습니다. 카톡 대화창에 붙여넣으면 됩니다.');
+  },true);
+  $('#rows').addEventListener('change',function(e){var k=e.target.dataset.k;if(!k)return;if(e.target.checked){if(pick.indexOf(k)<0)pick.push(k);}else pick=pick.filter(function(x){return x!==k;});name='';refresh();});
+  $('#rows').addEventListener('toggle',function(e){var g=e.target.dataset.g;if(g&&!$('#q').value.trim()&&!$('#fRec').checked)opened[g]=e.target.open;syncOpen();},true);
+  $('#openAll').onclick=function(){var v=!$$('.grp').every(function(d){return d.open;});$$('.grp').forEach(function(d){d.open=v;});};
+  $('#q').oninput=$('#fRec').onchange=drawRows;
+  [['#swH','hot'],['#swG','gen']].forEach(function(x){$(x[0]).onclick=function(){tab=x[1];$('#swH').setAttribute('aria-selected',tab==='hot');$('#swG').setAttribute('aria-selected',tab==='gen');$('#pane').setAttribute('aria-labelledby',x[0].slice(1));$('#q').value='';$('#fRec').checked=false;drawRows();};});
+  $('#own').addEventListener('input',drawBudget);$('#budGo').onclick=function(){put(drawBudget(),'');};
+  $('#clr').onclick=function(){var o=[pick,night,name];pick=[];night=0;name='';refresh();toast('비웠습니다.',function(){pick=o[0];night=o[1];name=o[2];refresh();});};
+  $('#nM').onclick=function(){night=Math.max(0,night-1);drawR();};$('#nP').onclick=function(){night=Math.min(pick.length,night+1);drawR();};
+  $('#mbar').onclick=function(){var o=$('#rcp').classList.toggle('open');this.setAttribute('aria-expanded',o);this.querySelector('i').textContent=o?'접기':'견적 보기';};
+  $('#goQ').onclick=function(){if(!pick.length){toast('채널을 먼저 담으십시오.');return;}drawQ();qTab(false);$('#qd').showModal();};
+  $('#qx').onclick=function(){$('#qd').close();};$('#qd').onclick=function(e){if(e.target===this)this.close();};
+  $('#cust').oninput=drawQ;$('#qA').onclick=function(){qTab(false);};$('#qB').onclick=function(){qTab(true);};
+  $('#qCopy').onclick=function(){copy(quoteText(),'견적을 복사했습니다.');};$('#qXls').onclick=xlsQuote;$('#qPrt').onclick=function(){qTab(false);print();};
+  $('#xls').onclick=xlsList;
+  addEventListener('storage',function(e){if(e.key===GKEY&&linked)pullGuide();});
+  addEventListener('pageshow',function(e){if(e.persisted&&linked)pullGuide();});
+}
+if(CLIENT){document.documentElement.classList.add('client');$$('.toGuide').forEach(function(a){a.href=a.getAttribute('href')+'&client=1';});}
+Promise.all(['./data.json','./assets/recommended.json'].map(function(u,i){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error(u);return r.json();}).catch(function(e){if(i)return{};throw e;});})).then(function(d){
+  build(d[0],d[1]);
+  $('.cH').textContent=ALL.filter(function(c){return c.kind!=='gen';}).length;$('.cG').textContent=ALL.filter(function(c){return c.kind==='gen';}).length;
+  var s=null;try{s=JSON.parse(sessionStorage.getItem(SKEY));}catch(e){}
+  if(s&&s.pick){pick=s.pick.filter(function(k){return BY[k];});night=s.night||0;name=s.name||'';}else{pick=packList(PACKS[1]).map(function(c){return c.k;});name=PACKS[1].id;}
+  wire();drawPacks();drawRows();drawR();drawBudget();
+  if(P.get('from')==='guide'){linked=true;$('#gback').hidden=false;pullGuide(true);}
+}).catch(function(){$('#rows').innerHTML='<p class="none">단가를 불러오지 못했습니다. 새로고침하거나 1800-9014로 전화하십시오.</p>';});
+})();
+</script>
+<script src="./assets/track.js?v=3"></script>
+<script src="./assets/member.js?v=2"></script>
+<script src="./assets/cta.js?v=30"></script>
+</body>
+</html>
