@@ -49,19 +49,15 @@
     t.textContent = m; t.style.display = 'block';
     clearTimeout(toast.t); toast.t = setTimeout(function () { t.style.display = 'none'; }, 2600);
   }
+  /* 페이지 자체 견적 바(other)가 화면에 떠 있으면 #selBar 는 숨겨 2줄 겹침을 막는다 */
   function place() {
     if (!bar) return;
-    var off = 0;
-    if (other && !bar.hidden) {
-      var st = getComputedStyle(other);
-      if (st.display !== 'none' && st.position === 'fixed') off = other.offsetHeight;
-    }
-    bar.style.bottom = off + 'px';
-    document.body.style.paddingBottom = bar.hidden ? '' : (bar.offsetHeight + off + 16) + 'px';
+    var st = other && getComputedStyle(other);
+    bar.hidden = sel.size === 0 || !!(st && st.display !== 'none' && st.position === 'fixed');
+    document.body.style.paddingBottom = bar.hidden ? '' : (bar.offsetHeight + 16) + 'px';
   }
   function paint() {
     var n = sel.size;
-    bar.hidden = n === 0;
     document.getElementById('gpN').textContent = n;
     var names = Array.from(sel.values()).map(function (x) { return x.n; });
     document.getElementById('gpNames').textContent = names.length > 3 ? names.slice(0, 3).join(' · ') + ' 외 ' + (names.length - 3) + '곳' : names.join(' · ');
@@ -111,7 +107,11 @@
         '<button type="button" class="gp-go spdock-go" id="selGuide">선택한 ' + esc(cfg.noun) + '로 가이드 작성</button></div>';
       document.body.appendChild(bar);
       other = cfg.other ? document.querySelector(cfg.other) : null;
-      if (other && window.MutationObserver) new MutationObserver(place).observe(other, { attributes: true, attributeFilter: ['class', 'style'] });
+      if (other && window.MutationObserver) {
+        var mo = new MutationObserver(place);
+        mo.observe(other, { attributes: true, attributeFilter: ['class', 'style'] });
+        mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      }
       window.addEventListener('resize', place);
 
       document.addEventListener('change', function (e) {
