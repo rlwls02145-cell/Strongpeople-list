@@ -39,6 +39,7 @@
   function open(src) {
     var b = build(), f = b.querySelector('iframe');
     var url = 'https://tally.so/embed/' + FORM + '?hideTitle=1&alignLeft=1&transparentBackground=1&source=' + encodeURIComponent(src || 'outbound');
+    b.querySelector('.apm-h a').href = 'https://tally.so/r/' + FORM + '?source=' + encodeURIComponent(src || 'outbound');
     if (f.getAttribute('data-u') !== url) { f.src = url; f.setAttribute('data-u', url); }
     last = document.activeElement;
     b.classList.add('on'); document.documentElement.classList.add('apm-lock');

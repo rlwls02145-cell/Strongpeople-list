@@ -32,9 +32,11 @@ Disallow: /proposal-2.html
 Disallow: /proposal-3.html
 Disallow: /proposal-4.html
 Disallow: /proposal-5.html
+Disallow: /proposal-v2.html
 Disallow: /package-hotdeal.html
 Disallow: /references-extra.html
 Disallow: /v2/
+Disallow: /kmong/
 Disallow: /data/
 Disallow: /tools/
 

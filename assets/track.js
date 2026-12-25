@@ -7,13 +7,14 @@
     var r = new URLSearchParams(loc.search).get('r');
     if (!/^r_[a-z0-9]{8}$/.test(r || '')) return;
     var URL_T = 'https://strongpeople-track.yckang91.workers.dev/t';
-    var send = function (kind) {
+    var send = function (kind, mark) {
       try {
         var path = loc.pathname;
-        if (/\/proposal(\.html)?$/.test(path)) {
+        if (/\/proposal(-v2)?(\.html)?$/.test(path)) {
           var type = new URLSearchParams(loc.search).get('type');
           if (/^[1-5]$/.test(type || '')) path += '?type=' + type;
         }
+        if (mark) path += '#' + mark;
         var body = JSON.stringify({ r_id: r, kind: kind, path: path });
         try {
           if (navigator.sendBeacon && navigator.sendBeacon(URL_T, new Blob([body], { type: 'application/json' }))) return;
@@ -28,6 +29,9 @@
         var h = a ? a.getAttribute('href') : '';
         // guide 는 페이지 이동만 센다(#guide 같은 내부 앵커 제외)
         if (h.indexOf('tally.so') > -1 || /(^|\/)guide(\.html)?([?#]|$)/.test(h)) send('cta');
+        // 카톡·전화: 수신 쪽이 view|cta 만 받으므로 cta 로 보내고 path 끝 #kakao·#tel 로 구분한다
+        else if (h.indexOf('pf.kakao.com') > -1) send('cta', 'kakao');
+        else if (/^tel:/.test(h)) send('cta', 'tel');
       } catch (x) {}
     }, true);
   } catch (e) {}

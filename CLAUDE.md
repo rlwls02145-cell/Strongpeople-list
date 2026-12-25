@@ -312,6 +312,12 @@
 ## 유입 추적 `assets/track.js` (F-9·F-10)
 - 공개 HTML 14개에 연결한다. `proposal-1~5`(리다이렉트, 목적지 `proposal.html`에서 `view` 1회)·`references-extra`(리다이렉트, 목적지 `references.html`)와 사내 `staff-cafe.html`에는 넣지 않는다.
 - `?r=r_xxxxxxxx`(영소문자·숫자 8자) 방문만 `strongpeople-track` Worker `/t`로 `{r_id, kind: view|cta, path}`를 보낸다. 쿠키·저장소·개인정보 0. localhost·`preview=1`·`staff=1`은 보내지 않는다.
+- 카카오채널(`pf.kakao.com`)·전화(`tel:`) 클릭도 센다(2026-12-25). 시트 쪽이 `view|cta`만 받으므로 `kind`는 `cta`로 두고 `path` 끝에 `#kakao`·`#tel`을 붙여 구분한다. `kind` 값을 새로 만들지 않는다.
+
+## 비교용 제안서 `proposal-v2.html` (2026-12-25 대표 지시)
+- 정본은 `proposal.html`이고 v2는 비교용이다. `?type=1|2|4|5`, `?source=inbound`는 첫 화면만 재거래 문구로 바꾼다. type 3은 현행 제안서로 안내한다. 탭·토글을 넣지 않는다.
+- 단가·패키지·A/S는 파일 안 `P`·`PACKS`·`after()`에 있다. `proposal.html` 단가를 고치면 같이 고친다. 상단 메뉴·다른 고객 페이지에서 링크하지 않는다.
+- `kmong/` 8종은 직링크 업무용이라 지우거나 막지 않는다. 검색 차단(`noindex, nofollow` + robots.txt)만 유지한다.
 
 ## 고객 화면 5대 규칙 (2026-12-19 대표 지시 · 2026-12-21 루트 본배포)
 1. **정본은 루트**: 2026-12-21 `v2/`를 루트로 승격했다. 고객 화면은 루트 `*.html`·`assets/`에서 고친다. `v2/*.html`은 루트로 보내는 리다이렉트만 남았다(2026-12-21 10차). 사본을 만들거나 동기화하지 않는다.
