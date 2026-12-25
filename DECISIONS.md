@@ -61,3 +61,4 @@
 - 2026-12-24 (대표, F-9 `4568d5f`·F-10) 유입 확인은 `assets/track.js` → `strongpeople-track` Worker `/t`(쿠키 0, `?r=` 방문만). CORS는 `https://proposal.strongpeople-ad.com` 출처 지정 + `Allow-Credentials: true` + `content-type` 허용. `proposal-1~5`는 중복 `view` 방지로 연결하지 않는다. staff 탭 A `SUB_SYN` 유의어 맵은 붙여 쓴 `○○카페`도 같은 세부 분류로 읽는다.
 - 2026-12-24 (대표 확정) 1+1 통일: 대행사(type 4·proposal-in-2·4) 카페 10,000원도 1+1 적용(삭제율 낮은 별도 카페 1건 · 1:1 · 추가분 AS 제외). `1+1은 없습니다` 폐지. 일반 카페 스탠다드(13,000원·원고 X) 1+1 없음은 이번에 바꾸지 않음.
 - 2026-12-25 (대표) `kmong/` 8종은 직링크 유지 + 검색만 차단. `proposal-v2.html`은 비교용 신버전(원본 `proposal.html` 유지, 타입 1·2·4·5, `source=inbound`는 첫 화면만 교체). 카톡·전화 클릭은 `kind=cta` + `path#kakao|#tel`.
+- 2026-12-25 (대표) 핫딜은 온라인 판매 페이지만 있으면 받는다(네이버 쇼핑 최저가 노출 조건 폐지). A/S는 카페 2시간 · 커뮤니티 핫딜 3시간 · 일반배포 24시간으로 나눠 적는다. `hotdeal-opus-v2.html` ↔ `guide.html` 왕복은 `back=v2`(sessionStorage `sp_hd_back`).

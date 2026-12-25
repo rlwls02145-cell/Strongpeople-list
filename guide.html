@@ -966,7 +966,7 @@ html body .g-cases .g-case{gap:10px;padding:20px;color:var(--ink);text-decoratio
 제목에 최종가와 구성을 먼저 씁니다. 본문은 상품 정보 → 구성 → 배송 순으로 짧게 정리합니다.
 
 [진행 조건 확인]
-· 온라인 판매 페이지가 있고 네이버 쇼핑 최저가로 노출되어야 합니다.
+· 온라인 판매 페이지가 있으면 됩니다. 네이버 쇼핑 최저가가 아니어도 받습니다.
 · 커뮤니티는 동시 다업체 진행이 안 됩니다.
 · 희망 일시는 매체 사정에 따라 조정될 수 있어 여유 있게 잡아 주세요.
 
@@ -981,7 +981,7 @@ html body .g-cases .g-case{gap:10px;padding:20px;color:var(--ink);text-decoratio
 희망 일시 : 5/26 월요일
 게시 경험 여부 : 있음</div>
         </div></details>
-        <div class="note warn"><b>진행 조건</b> — 온라인 판매 페이지가 있고 네이버 쇼핑 최저가로 노출되어야 합니다. 커뮤니티는 동시 다업체 진행이 안 됩니다.</div>
+        <div class="note warn"><b>진행 조건</b> — 온라인 판매 페이지가 있으면 됩니다. 네이버 쇼핑 최저가가 아니어도 받습니다. 커뮤니티는 동시 다업체 진행이 안 됩니다.</div>
       </div>
 
       <div data-for="danggeun" id="danggeun-guide">
@@ -1501,6 +1501,13 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
       line:function(x){return x.n;},id:function(x){return x.k||x.n;},label:function(x){return x.n;}}
   };
   CH['cafe-sns']=CH.cafe;
+  /* hotdeal-opus-v2.html 에서 넘어왔으면(back=v2) 그 화면으로 돌려보낸다. 기존 리스트에서 새로 들어오면 기록을 지운다 */
+  try{
+    var bq=new URLSearchParams(location.search);
+    if(bq.get('back')==='v2')sessionStorage.setItem('sp_hd_back','v2');
+    else if(bq.get('from')==='hotdeal')sessionStorage.removeItem('sp_hd_back');
+    if(sessionStorage.getItem('sp_hd_back')==='v2')CH.hotdeal.page='hotdeal-opus-v2.html';
+  }catch(e){}
   var CFG=CH[type];
   function readList(){
     var raw=null;
