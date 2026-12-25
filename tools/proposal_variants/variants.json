@@ -1,0 +1,197 @@
+{
+ "_설명": "swaps 는 [원문, 바꿀 글, 횟수(생략하면 1)]. 원문이 공통 원본에 정확히 그 횟수만큼 없으면 빌드가 멈춘다.",
+ "common": {
+  "banned": [
+   "최저가 노출",
+   "16~31%",
+   "선입금",
+   "선결제",
+   "통합 제안서 보고"
+  ],
+  "require": [
+   "./assets/track.js?v=6",
+   "./assets/apply.js?v=6",
+   "GezMLZ?source=outbound"
+  ],
+  "list_price": {
+   "카페 핫딜 디럭스": 49000,
+   "스탠다드 핫딜": 39000,
+   "디럭스 핫딜": 49000,
+   "커뮤니티 핫딜": 50000,
+   "카페 바이럴 디럭스": 16000,
+   "카페": 16000,
+   "블로그 2단계": 25000,
+   "스레드 1단계": 23000,
+   "스레드": 23000
+  },
+  "script_swaps": [
+   [
+    "  function name() { return brand.value.trim(); }",
+    "  /* 화면에 없는 요소는 건너뛴다. 한 곳이 비어도 카톡 복사 등 뒤 기능은 그대로 돈다 */\n  function hear(e, t, f) { if (e) e.addEventListener(t, f); }\n  function name() { return brand ? brand.value.trim() : ''; }"
+   ],
+   [
+    "    real.href = 'https://search",
+    "    if (real) real.href = 'https://search"
+   ],
+   [
+    "    document.querySelector('.slot[data-s=\"' + key + '\"]').classList.toggle('on', on);",
+    "    var s = document.querySelector('.slot[data-s=\"' + key + '\"]');\n    if (s) s.classList.toggle('on', on);"
+   ],
+   [
+    "  function label() { re.textContent",
+    "  function label() { if (re) re.textContent"
+   ],
+   [
+    "  brand.addEventListener('input', paint);",
+    "  hear(brand, 'input', paint);"
+   ],
+   [
+    "  brand.addEventListener('keydown',",
+    "  hear(brand, 'keydown',"
+   ],
+   [
+    "{ brand.value = b.textContent; paint(); show(); }",
+    "{ if (brand) brand.value = b.textContent; paint(); show(); }"
+   ],
+   [
+    "  re.addEventListener('click',",
+    "  hear(re, 'click',"
+   ],
+   [
+    "  if (still) fill();\n  else if (!window.IntersectionObserver) play();",
+    "  var slots = document.querySelector('.slots');\n  if (!slots) halted = true;\n  else if (still) fill();\n  else if (!window.IntersectionObserver) play();"
+   ],
+   [
+    ".observe(document.querySelector('.slots'));",
+    ".observe(slots);"
+   ],
+   [
+    "  real.addEventListener('click', function (e) { if (!name()) { e.preventDefault(); brand.focus();",
+    "  hear(real, 'click', function (e) { if (brand && !name()) { e.preventDefault(); brand.focus();"
+   ],
+   [
+    "      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;",
+    "      var q = id(x.getAttribute('aria-controls'));\n      if (q) q.hidden = !on;"
+   ],
+   [
+    "    var p = id(t.getAttribute('aria-controls')), dd = $('dd', p), a = qb.querySelector('[data-k]');",
+    "    var p = id(t.getAttribute('aria-controls')), dd = p ? $('dd', p) : [], a = qb && qb.querySelector('[data-k]'), k = p && p.querySelector('[data-k]');\n    if (!a || !k || dd.length < 2 || !id('qbA') || !id('qbN') || !id('qbD')) return;"
+   ],
+   [
+    "    a.dataset.k = p.querySelector('[data-k]').dataset.k;",
+    "    a.dataset.k = k.dataset.k;"
+   ],
+   [
+    "  id('qbX').addEventListener('click',",
+    "  hear(id('qbX'), 'click',"
+   ],
+   [
+    "    document.querySelector('.seg [aria-selected=true]').focus({ preventScroll: true });",
+    "    var t = document.querySelector('.seg [aria-selected=true]');\n    if (t) t.focus({ preventScroll: true });"
+   ],
+   [
+    "function () { toast.classList.remove('on'); }",
+    "function () { if (toast) toast.classList.remove('on'); }"
+   ],
+   [
+    "  function say(m) { toast.textContent",
+    "  function say(m) { if (!toast) return; toast.textContent"
+   ],
+   [
+    "else if (toast.classList.contains('on'))",
+    "else if (toast && toast.classList.contains('on'))"
+   ],
+   [
+    "classList.contains('sp-member') ? telA.title : '';",
+    "classList.contains('sp-member') && telA ? telA.title : '';"
+   ],
+   [
+    "links = $('a', toc), now = '';",
+    "links = toc ? $('a', toc) : [], now = '';"
+   ]
+  ]
+ },
+ "variants": {
+  "hotdeal": {
+   "out": "proposal-opus-hotdeal.html",
+   "order": [
+    "first",
+    "price",
+    "budget",
+    "cases",
+    "insta",
+    "shoot",
+    "facts",
+    "terms",
+    "faq",
+    "contact",
+    "cards"
+   ],
+   "sections": {
+    "budget": "hotdeal_budget.html"
+   },
+   "hero": "hotdeal_hero.html",
+   "channel_first": "c-hotdeal",
+   "case_first": "hd",
+   "case_top": [
+    "fmkorea.com/9996435995",
+    "fmkorea.com/9920696445",
+    "no=684177",
+    "DgEI0k8k8Ju",
+    "overseer/1398371",
+    "busanmam/680381"
+   ],
+   "swaps": [
+    [
+     "<title>광고 보고 검색했는데 후기가 없다면 | 강한사람들</title>",
+     "<title>특가 글 올려도 결제가 안 붙는 이유 | 강한사람들</title>"
+    ],
+    [
+     "content=\"광고 보고 검색했는데 후기가 없다면 | (주)강한사람들\"",
+     "content=\"특가 글 올려도 결제가 안 붙는 이유 | (주)강한사람들\""
+    ],
+    [
+     "광고 보고 검색했는데 후기가 없으면 망설이게 됩니다. 카페 글, 블로그, 기사는 저희가 쓰고 올립니다. 채널별 단가를 적어뒀고 원고 샘플 1건은 무료입니다.",
+     "특가 글만 올리고 끝내면 결제로 안 이어집니다. 핫딜 뒤에 카페 후기·스레드·블로그·기사를 붙입니다.",
+     2
+    ],
+    [
+     "<h2>카페 글 한 건에 <br>13,000원부터입니다.</h2>",
+     "<h2>핫딜 글 한 건에 <br>39,000원부터입니다.</h2>"
+    ],
+    [
+     "<a href=\"#cases\"><span>진행 사례</span></a>",
+     "<a href=\"#cases\"><span>진행 사례</span></a><a href=\"#insta\"><span>인스타·촬영</span></a>"
+    ],
+    [
+     "id=\"insta\" data-toc=\"price\"",
+     "id=\"insta\""
+    ],
+    [
+     "<section class=\"s\" data-toc=\"price\"><div class=\"w\">\n <h2>쓸 만한",
+     "<section class=\"s\" data-toc=\"insta\"><div class=\"w\">\n <h2>쓸 만한"
+    ],
+    [
+     "<section class=\"w\" data-toc=\"cases\"",
+     "<section class=\"w\" data-toc=\"terms\""
+    ],
+    [
+     "href=\"./references?client=1\" target=\"_blank\" rel=\"noopener\">진행 사례 전체 보기 ↗",
+     "href=\"./references?client=1&tab=hotdeal\" target=\"_blank\" rel=\"noopener\">핫딜 사례 전체 보기 ↗"
+    ],
+    [
+     "<h3 class=\"fd-h\">150만 원 구성, 4주 일정과 보고서 예시</h3>",
+     "<h3 class=\"fd-h\">4주 일정과 보고서 예시</h3>\n <p class=\"note\">카페 비중이 높은 160건 구성으로 잡은 예시입니다. 핫딜 구성은 건수가 달라 상담하면서 일정을 다시 잡습니다.</p>"
+    ],
+    [
+     "<caption>150만 원 구성 160건 4주 발행 일정 예시</caption>",
+     "<caption>160건 4주 발행 일정 예시</caption>"
+    ],
+    [
+     "'통합 제안서 보고 문의드립니다.'",
+     "'핫딜 제안서 보고 문의드립니다.'"
+    ]
+   ]
+  }
+ }
+}

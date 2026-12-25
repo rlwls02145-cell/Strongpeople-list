@@ -73,3 +73,4 @@
 - 2026-12-25 (대표) `hotdeal-opus-final.html` 2회차: 단가표는 한 줄 40px 표(모바일은 두 줄), 진행 글은 `references_data.json` 핫딜 글 중 채널 이름이 단가표와 똑같은 것만 연결(`일반 배포` 묶음은 일반배포 채널로), 상품별 글 3건은 구성에 든 채널 먼저. 영수증에는 담은 채널에 걸리는 조건만 표시(채널 줄마다 반복하던 문구 삭제).
 - 2026-12-26 (대표) `proposal-opus-final.html` 전면 개편 3/3회차: 전체 문구를 사람 말투로 재작성(가격·조건 유지). 카톡 복사 안내는 예산 구성 버튼 아래 1줄만 두고 나머지는 누른 뒤 토스트로 알린다. 패션 사례는 비로그인 확인된 시크먼트 카페 글로 3건.
 - 2026-12-26 (대표) `일베` 단가 2건·`smartbargain/1881439` 글 삭제, 재유입은 `sync_sheets.py`·`sync_references.py`(`EXCLUDE_URLS`)에서 차단. 핫딜 화면 ↔ `guide.html` 왕복은 화면마다 `back=v1|v2|v3|v3-fresh|final`. 1+1 문구는 "동일·하위 등급 카페 핫딜 1건 무료 추가, 일반배포 제외"로 통일. 레퍼런스 `b` 필드는 그대로 둔다.
+- 2026-12-26 (대표) 핫딜 제안서 시범: `proposal-opus-hotdeal.html`을 공통 원본 `proposal-opus-final.html`에서 `tools/build_proposals.py`로 만든다(직접 수정 금지). 패키지는 `proposal.html` type 2의 핫딜 중심 4구성, 핫딜 조건은 확정본 기준(1건부터·온라인 판매 페이지).

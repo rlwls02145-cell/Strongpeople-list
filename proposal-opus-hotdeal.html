@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<!-- 자동 생성 파일. 직접 고치지 않는다. 원본 proposal-opus-final.html + tools/proposal_variants/ 를 고친 뒤 python tools/build_proposals.py -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>특가 글 올려도 결제가 안 붙는 이유 | 강한사람들</title>
+<meta name="description" content="특가 글만 올리고 끝내면 결제로 안 이어집니다. 핫딜 뒤에 카페 후기·스레드·블로그·기사를 붙입니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="(주)강한사람들">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="특가 글 올려도 결제가 안 붙는 이유 | (주)강한사람들">
+<meta property="og:description" content="특가 글만 올리고 끝내면 결제로 안 이어집니다. 핫딜 뒤에 카페 후기·스레드·블로그·기사를 붙입니다.">
+<meta property="og:image" content="https://proposal.strongpeople-ad.com/assets/og-mint.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<style>
+/* 색 규칙: 파랑 = 채워진 칸(신청분), 노랑 = 무료로 더 나가는 칸, 점선 = 비어 있는 칸. 사례 카드만 채널색(스레드 남색·핫딜 주황·카페 초록) */
+:root{--ink:#0D1226;--mid:#4B5268;--dim:#666D82;--line:#DADEE8;--wash:#F3F5FA;--blue:#1D3FEA;--deep:#0D1B6B;--free:#FFE100;--pad:clamp(20px,4.4vw,64px);--gap:clamp(76px,10vw,148px)}
+*,*::before,*::after{box-sizing:border-box}
+.rdy{scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.65 "Wanted Sans Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.012em;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-weight:800;letter-spacing:-.045em;line-height:1.16;text-wrap:balance}
+h2{font-size:clamp(31px,4.5vw,60px)}
+h3{font-size:clamp(23px,2.1vw,29px);font-weight:800;letter-spacing:-.035em;line-height:1.25}
+a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.w{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.s{padding-top:var(--gap)}
+.lead{margin-top:18px;max-width:36em;color:var(--mid);font-size:clamp(16px,1.3vw,18.5px)}
+.note{margin-top:20px;max-width:62em;color:var(--dim);font-size:14.5px;line-height:1.6}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 28px;border-radius:14px;font-weight:750;font-size:18px;text-decoration:none;white-space:nowrap;transition:background-color .15s,transform .15s}
+.b:active{transform:scale(.98)}
+.b1{background:var(--blue);color:#fff}.b1:hover{background:#1631C4}
+.b2{background:#FEE500;color:#191600}.b2:hover{background:#F2D900}
+.sm{min-height:44px;padding:0 17px;font-size:15.5px;border-radius:11px}
+.ln{display:flex;flex-wrap:wrap;gap:2px 18px}
+.ln a{display:inline-flex;align-items:center;min-height:40px;font-size:15.5px;font-weight:650;color:var(--blue);text-decoration:none}
+.ln a:hover{text-decoration:underline;text-underline-offset:4px}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px)}
+.top .w{display:flex;align-items:center;gap:8px;height:68px}
+.top strong{margin-right:auto;font-size:20px;font-weight:850;letter-spacing:-.05em}
+
+/* 첫 화면 */
+.hero .hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(32px,4.4vw,72px);align-items:center;padding-top:clamp(20px,2.6vw,40px)}
+h1{font-size:clamp(34px,3.95vw,60px)}
+.hero .lead{font-size:clamp(17px,1.45vw,20.5px)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.small{margin-top:16px;font-size:15px;color:var(--mid)}.meet span{display:inline-block}.meet+.small{margin-top:4px}
+.sim{border:1px solid var(--line);border-radius:24px;padding:20px;background:#fff;box-shadow:0 30px 70px -34px rgba(13,27,107,.38)}
+.q{display:flex;align-items:center;height:60px;border:3px solid var(--blue);border-radius:16px;padding:0 6px 0 18px}
+.q input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font-family:inherit;font-size:20px;font-weight:750;letter-spacing:-.03em;color:var(--ink)}
+.q:focus-within{box-shadow:0 0 0 4px rgba(29,63,234,.16)}
+.q input::placeholder{color:#6F768B;font-weight:600}
+.q a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 13px;border-radius:10px;background:var(--wash);font-size:14px;font-weight:700;text-decoration:none}
+.q a:hover{background:#E6EAF4}
+.eg{display:flex;align-items:center;gap:6px;margin-top:8px}
+.eg button,.re{min-height:44px;padding:0 15px;border:0;border-radius:22px;background:var(--wash);font-size:14.5px;font-weight:700;white-space:nowrap}
+.eg button:hover,.re:hover{background:#E6EAF4}
+.eg [aria-pressed=true],.eg [aria-pressed=true]:hover{background:var(--ink);color:#fff}
+.eg span{margin-right:4px;font-size:14px;color:var(--dim)}
+.sws{display:flex;gap:6px;margin:12px 0}
+.sw{flex:1 1 auto;min-height:44px;padding:0 6px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font-size:14.5px;font-weight:700;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.sw:hover{border-color:var(--blue)}
+.sw[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.slots{display:grid;gap:8px}
+.slot{position:relative;height:66px}
+.none,.hit{position:absolute;inset:0;border-radius:13px;transition:opacity .4s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.none{display:flex;align-items:center;padding:0 18px;border:1.5px dashed #B4BBCD;color:var(--dim);font-size:15px;font-weight:600}
+.hit{display:flex;flex-direction:column;justify-content:center;padding:0 16px;background:#EDF1FF;text-decoration:none;opacity:0;transform:translateY(8px);visibility:hidden}
+.hit small{font-size:12.5px;font-weight:700;color:var(--blue);line-height:1.4}
+.hit strong{font-size:16.5px;font-weight:750;letter-spacing:-.03em;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hit>span{font-size:13.5px;color:var(--mid);line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot.on .none{opacity:0}.slot.on .hit{opacity:1;transform:none;visibility:visible}
+.sim-e{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px}
+.sim-f{font-size:13.5px;line-height:1.5;color:var(--dim)}
+.re{flex:none;width:92px;padding:0}
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:16px;margin-top:clamp(44px,5vw,72px)}
+.fa{padding:24px 28px 26px;border-radius:20px;background:var(--wash)}
+.fa.r{background:var(--deep);color:#fff}
+.fa h2{font-size:17px;font-weight:750;letter-spacing:-.03em;line-height:1.4}
+.fa dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:20px 18px;margin-top:14px}
+.fa.r dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fa dl div{display:flex;flex-direction:column}
+.fa dt{order:1;margin-top:4px;font-size:14.5px;color:var(--mid);line-height:1.45}.fa.r dt{color:#C6CEF5}
+.fa dd{font-size:clamp(27px,2.5vw,36px);font-weight:800;letter-spacing:-.045em;line-height:1.2;white-space:nowrap}
+
+/* 원문 */
+.all{margin-top:28px;min-height:64px;padding:0 36px;font-size:19px}
+.all+.ln{margin-top:18px}
+
+.ft{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(24px,3vw,38px)}
+.ft button{min-height:46px;padding:0 19px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;font-weight:700;white-space:nowrap}
+.ft button:hover{border-color:var(--ink)}.ft [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pf [hidden],.ln [hidden]{display:none}
+
+/* 고른 예산 바: 예산을 고르면 뜨고, 닫으면 다시 고를 때까지 숨는다. 모바일은 빠른 문의 바 자리를 대신 쓴다 */
+.qb{position:fixed;z-index:31;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--ink);box-shadow:0 -14px 34px -22px rgba(13,27,107,.5);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.qb[hidden]{display:none}.qb .w{display:flex;align-items:center;gap:10px}
+.qb p{display:flex;align-items:baseline;gap:10px;margin-right:auto;white-space:nowrap}.qb strong{font-size:21px;font-weight:850;letter-spacing:-.045em}.qb mark{padding:3px 10px;border-radius:8px;background:var(--free);color:var(--ink);font-size:16px;font-weight:750}.qb span{font-size:14.5px;color:var(--mid)}
+.qb .b{min-height:48px;padding:0 20px;font-size:16px;border-radius:12px}.qb button{flex:none;width:44px;height:44px;border:0;border-radius:11px;background:var(--wash);font-size:22px;line-height:1}.qb button:hover{background:#E6EAF4}
+.qb-on{scroll-padding-bottom:90px}.qb-on body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+
+/* 채널 단가: 행을 누르면 그 자리에서 열리는 목록(.fd, 채널 행은 .ch) */
+table{width:100%;border-collapse:collapse}
+.fd-h{margin-top:clamp(40px,4.4vw,64px)}
+.fd-b{padding:14px 0 44px}
+.fd-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,80px)}
+.plus{display:flex;align-items:center;gap:13px;margin-top:20px;padding:12px 16px 12px 13px;background:var(--free);border-radius:13px;font-size:15.5px;font-weight:700;line-height:1.42}
+.plus b{flex:none;font-size:24px;font-weight:850;letter-spacing:-.05em}
+.fd-2 th,.fd-2 td{padding:12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:baseline;font-weight:700}
+.fd-2 caption{caption-side:bottom;padding-top:9px;text-align:left;font-size:13.5px;line-height:1.5;color:var(--dim)}
+.fd-2 tr:first-child>*{padding-top:4px}
+.fd-2 td{text-align:right;white-space:nowrap;font-size:20px;font-weight:800;letter-spacing:-.04em;padding-left:14px}
+.fd-2 th small{display:block;font-size:14.5px;font-weight:500;color:var(--mid);line-height:1.45}
+.fd-2 li{position:relative;padding-left:15px;font-size:16px;line-height:1.55;color:var(--mid)}
+.fd-2 li+li{margin-top:8px}.fd-2 li b{color:var(--ink)}
+.fd-2 li::before{content:"";position:absolute;left:0;top:.68em;width:6px;height:6px;border-radius:2px;background:var(--blue)}
+.fd-2 .ln{margin-top:12px}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+
+/* 카톡 버튼 밑 복사 안내: 누르기 전엔 예고, 누른 뒤엔 결과가 남아 있다 */
+.cp{margin-top:10px;font-size:14.5px;line-height:1.5;color:var(--mid)}.cp.on{font-weight:700;color:var(--blue)}
+.bud .cp,.end .cp{color:#DCE1FA}.bud .cp.on,.end .cp.on{color:#fff}
+/* 담당자 링크(?m=): 카톡 버튼이 전화로 바뀌므로 하단 바는 2칸, 명함 칸은 접는다 */
+.sp-member #cards{display:none}
+
+/* 카페로만 하는 3가지 */
+.cx{margin-top:36px}
+.g3 h4{margin:0;font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.3}
+#cafe-plus .g3{margin-top:26px;gap:36px clamp(24px,2.8vw,44px)}
+.g3 .ba{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--wash);font-size:15.5px;line-height:1.5}
+.ba dt{font-size:13.5px;font-weight:700;color:var(--blue)}.ba dd+dt{margin-top:10px}.ba dd{font-weight:650}
+
+/* 예산 */
+.bud{margin-top:var(--gap);background:var(--deep);color:#fff;padding:clamp(56px,7vw,104px) 0}
+.seg{display:inline-flex;gap:4px;padding:5px;border-radius:16px;background:rgba(255,255,255,.11)}
+.seg button{position:relative;min-height:50px;padding:0 24px;border:0;border-radius:12px;background:none;color:#fff;font-size:17.5px;font-weight:750;white-space:nowrap}
+.seg button:hover{background:rgba(255,255,255,.1)}
+.seg [aria-selected=true],.seg [aria-selected=true]:hover{background:#fff;color:var(--deep)}
+.seg i{margin-left:6px;font-style:normal;font-size:13px;opacity:.8}
+.pp{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:36px clamp(36px,6vw,96px);margin-top:clamp(30px,4vw,54px);align-items:start}
+.pp[hidden]{display:none}
+.bud h2{margin-bottom:clamp(24px,2.6vw,38px)}.pp h3{font-size:clamp(23px,2.45vw,34px);letter-spacing:-.045em;line-height:1.25}.pp h3 em{white-space:nowrap}.pp em{font-style:normal;color:var(--free)}
+.pp dl{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:16px 44px;margin:28px 0 32px}
+.pp dt{font-size:15px;color:#C6CEF5}.pp dd{font-size:24px;font-weight:800;letter-spacing:-.04em;line-height:1.3}
+.pp s{text-decoration-thickness:2px;text-decoration-color:var(--free)}
+.k{display:inline-block;width:15px;height:15px;margin-right:8px;border-radius:4px;background:#6E8BFF}.k.f{background:var(--free)}
+.pp-r li{padding:17px 0;border-top:1px solid rgba(255,255,255,.2)}
+.pp-r li div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}
+.pp-r strong{font-size:17.5px;font-weight:750}.pp-r span{font-size:16px;color:#DCE1FA}.pp-r b{color:var(--free);font-weight:750}
+.cells{display:flex;flex-wrap:wrap;gap:3px;margin-top:10px}
+.cells i{width:12px;height:12px;border-radius:3px;background:#6E8BFF}.cells .f{background:var(--free)}
+.bud .note{color:#C6CEF5}
+.pp .btns{margin-top:0}.bud .b1{background:#fff;color:var(--deep)}.bud .b1:hover{background:#E9EDFF}.bud .b2{background:none;border:2px solid rgba(255,255,255,.75);color:#fff}.bud .b2:hover{background:rgba(255,255,255,.12)}
+.bud :focus-visible{outline-color:#fff}
+
+/* 인스타 */
+.br{margin-bottom:16px;font-size:clamp(17px,1.45vw,20.5px);font-weight:700;letter-spacing:-.03em;line-height:1.5;color:var(--blue)}
+.cross{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.cross li{display:flex;align-items:center;gap:18px;padding:18px 22px;border-radius:16px;background:var(--wash);font-size:16px;line-height:1.45}
+.cross b{font-size:36px;font-weight:850;letter-spacing:-.05em;color:var(--blue)}
+.capt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px clamp(36px,6vw,96px);margin-top:clamp(48px,6vw,84px)}
+.cap2{display:flex;gap:14px}
+.caps{display:flex;gap:14px;margin-top:24px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 max(var(--pad),calc((100vw - 1320px)/2 + var(--pad))) 16px;scrollbar-width:thin}
+.caps a,.cap2 a{flex:none;scroll-snap-align:center;text-decoration:none;width:min-content}
+.caps img,.cap2 img{display:block;height:400px;width:auto;border-radius:16px;background:#0B0F14}
+.caps span,.cap2 span{display:block;margin-top:10px;font-size:14.5px;font-weight:650;line-height:1.45}
+
+/* 묶어 쓰는 것 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(26px,3.4vw,54px);margin-top:clamp(30px,4vw,52px)}
+.g3>div{border-top:2px solid var(--ink);padding-top:20px}
+.g3 .pr{margin-top:4px;font-size:20px;font-weight:800;letter-spacing:-.04em;color:var(--blue)}
+.g3 p:not(.pr):not(.ln){margin-top:12px;font-size:16px;line-height:1.62;color:var(--mid)}
+.g3 table{margin-top:14px;font-size:15px}.g3 th,.g3 td{padding:8px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:600}.g3 td{text-align:right;font-weight:750;white-space:nowrap}
+.g3 .ln{margin-top:10px}
+.g3.g2.nb{margin-top:0}.nb>div{border-top:0;padding-top:0}.nb>div>:first-child{margin-top:0!important}
+.g3.g2{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
+.g2 thead th{font-size:14px;color:var(--mid)}.g2 thead th:not(:first-child){text-align:right}.g2 table{font-variant-numeric:tabular-nums}
+.cx .flow{margin-top:24px}
+.xt{columns:2;column-gap:clamp(28px,5vw,80px);margin-top:28px}
+.xt li{break-inside:avoid}
+.xt a{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.xt a:hover span{color:var(--blue)}.xt b{font-weight:750;white-space:nowrap}
+
+.more{margin-top:20px}.more>summary{display:block}
+.mo i{font-style:normal}.more:not([open]) .mo i+i,.more[open] .mo i:first-child{display:none}
+
+/* 진행·조건 */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px clamp(20px,2.6vw,40px);margin-top:clamp(30px,4vw,52px)}
+.flow b{display:block;padding-bottom:12px;margin-bottom:14px;border-bottom:6px solid var(--blue);font-size:21px;font-weight:800;letter-spacing:-.035em}
+.flow p{font-size:16px;line-height:1.6;color:var(--mid)}
+.as{margin-top:clamp(56px,7vw,92px)}
+@media(max-width:480px){.fd-b .dc{font-size:14.5px;letter-spacing:-.04em}}
+.fq{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:28px clamp(36px,6vw,96px)}
+.fq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:66px;padding:12px 0;font-size:18.5px;font-weight:750;letter-spacing:-.03em;line-height:1.4}
+.fq details p{padding:0 32px 22px 0;color:var(--mid)}
+
+/* 150만 원 구성 예시: 4주 달력 + 종료보고서 견본 */
+.cal caption{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.cal{table-layout:fixed}.cal thead td,.cal tbody th{width:92px}
+.cal thead th{padding:0 0 9px 12px;text-align:left;font-size:15px;color:var(--mid)}
+.cal tbody th{text-align:left;vertical-align:top;padding-top:12px;font-size:17px;font-weight:800;letter-spacing:-.035em}.cal small{display:block;font-size:14.5px;font-weight:600;color:var(--mid)}
+.cal tbody td{height:124px;padding:11px 12px;border:1px solid var(--line);vertical-align:top;font-size:14.5px;line-height:1.5;color:var(--mid)}
+.cal td b{display:block;margin-bottom:3px;font-size:18px;font-weight:800;letter-spacing:-.035em;line-height:1.35;color:var(--ink)}.cal td span{display:block;white-space:nowrap}
+.cal .o{background:var(--wash)}.cal .o b{font-size:16px;color:var(--blue)}
+.rp{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px 32px}.rp>div{min-width:0}
+.rp-t{display:grid;grid-template-columns:4fr 3fr;gap:20px;margin-bottom:28px}.rp-m{display:none}
+.sh caption{padding-bottom:8px;text-align:left;font-size:16px;font-weight:800;letter-spacing:-.03em}
+.sh th,.sh td{padding:6px 9px;border:1px solid var(--line);text-align:center;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+.sh th{background:var(--wash);font-weight:750;white-space:nowrap}
+.pb td:nth-child(n+3):nth-child(-n+6){text-align:left}.pb td:nth-child(2),.pb td:nth-child(3){white-space:nowrap}.pb td:nth-child(4),.pb td:nth-child(6){color:var(--mid);overflow-wrap:anywhere}
+@media (max-width:1060px){.rp{grid-template-columns:minmax(0,1fr)}.pb{overflow-x:auto}.pb table{min-width:860px}.rp-m{display:block;margin-bottom:12px;font-size:14.5px;color:var(--mid)}}
+@media (max-width:700px){
+ .cal,.cal tbody{display:block}.cal thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .cal tbody tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.cal tbody th{grid-column:1/-1;width:auto;padding:14px 0 7px}.cal tbody tr:first-child th{padding-top:0}.cal small{display:inline;margin-left:8px}
+ .cal tbody td{height:auto;min-height:112px;margin-left:-1px;padding:7px 5px;font-size:13px;letter-spacing:-.04em}.cal td:nth-child(2){margin-left:0}
+ .cal td::before{display:block;font-size:12.5px;font-weight:700;color:var(--dim)}.cal td:nth-child(2)::before{content:"월"}.cal td:nth-child(3)::before{content:"화"}.cal td:nth-child(4)::before{content:"수"}.cal td:nth-child(5)::before{content:"목"}.cal td:nth-child(6)::before{content:"금"}
+ .cal td b{font-size:16px}.cal .o b{font-size:14.5px}.rp-t{grid-template-columns:minmax(0,1fr)}
+}
+
+/* 끝 */
+.end{margin-top:var(--gap);background:var(--blue);color:#fff;padding:clamp(60px,7.6vw,112px) 0}
+.end .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px clamp(36px,5vw,84px);align-items:end}
+.end h2{font-size:clamp(34px,4.8vw,64px)}
+.end .lead,.end .small{color:#E3E8FF}
+.end .b1{background:#fff;color:var(--deep)}.end .b1:hover{background:#E9EDFF}
+.end .tel{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-size:19px;font-weight:750;text-underline-offset:5px}
+.end :focus-visible{outline-color:#fff}
+/* 명함: proposal.html 과 같은 배치·비율(site.css .bc) */
+.bc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:calc(1080px + 2*var(--pad));margin:clamp(40px,5vw,72px) 0 12px max(0px,calc((100vw - 1320px)/2));padding:0 var(--pad)}
+.bc img{display:block;width:100%;height:auto;border:1px solid rgba(0,0,0,.12);border-radius:6px;background:#f4f4f4}
+.bc figcaption{margin-top:8px;font-size:14.5px;color:var(--mid)}.bc figcaption a{display:block;padding:4px 0;overflow-wrap:anywhere}
+footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
+.bar{display:none}
+.toast{position:fixed;left:50%;bottom:104px;z-index:60;transform:translate(-50%,16px);width:max-content;max-width:calc(100vw - 32px);padding:14px 20px;border-radius:13px;background:var(--ink);color:#fff;font-size:15px;font-weight:650;line-height:1.45;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:1061px){
+ #cafe-plus .g3{grid-template-rows:repeat(6,auto);row-gap:0}#cafe-plus .g3>div{display:grid;grid-row:span 6;grid-template-rows:subgrid;align-items:start}
+ #cafe-plus .g3>div>h4{grid-row:1}#cafe-plus .g3>div>.pr{grid-row:2}#cafe-plus .g3>div>p:not(.pr):not(.ln){grid-row:3}#cafe-plus .g3>div>.ba{grid-row:4}#cafe-plus .g3>div>table{grid-row:5}#cafe-plus .g3>div>.ln{grid-row:6}
+}
+@media (max-width:1060px){
+ .hero .hg{grid-template-columns:minmax(0,1fr)}.sim{max-width:640px;width:100%}
+ .facts{grid-template-columns:minmax(0,1fr)}
+ .capt{grid-template-columns:minmax(0,1fr)}
+ .g3,.flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pp,.fq,.end .w{grid-template-columns:minmax(0,1fr)}.pp{min-height:0}
+}
+@media (max-width:700px){
+ body{font-size:16.5px;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ h1{font-size:clamp(29px,8.9vw,44px)}
+ .top .w{height:60px}.top .b1{display:none}
+ .hero .hg{padding-top:20px;gap:28px}.hero .lead{margin-top:14px}
+ .hero .btns{margin-top:22px}.btns .b{flex:1 1 0;padding:0 12px;font-size:17px;min-height:56px}
+ .sim{padding:13px;border-radius:20px}.q{height:54px;padding-left:14px}.q input{font-size:18px}
+ .sws{gap:5px}.sw{font-size:13.5px;padding:0 3px}
+ .slot{height:66px}.hit{padding:0 13px}.hit strong{font-size:15.5px}
+ .facts{gap:10px}.fa{padding:20px}.fa dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+ 
+ .all{width:100%;padding:0 12px;font-size:18px}
+ .eg span{display:none}
+ .g3,.flow,.fd-2{grid-template-columns:minmax(0,1fr)}
+ .xt{columns:1}.g3.g2{grid-template-columns:minmax(0,1fr)}
+ .seg{display:flex}.seg button{flex:1 1 0;padding:0 2px;font-size:15.5px;line-height:1.2}.seg i{display:block;margin:0;font-size:12px}
+ .cells i{width:9.5px;height:9.5px;border-radius:2px}
+ .pp .btns{gap:8px}.pp .btns .b{flex:1 1 auto;padding:0 10px;font-size:16px}
+ .sp-member .bar{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-member .bar .b2{display:none}
+ .fd-b{padding:8px 0 32px}
+ .cap2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cap2 a{width:auto}.cap2 img{width:100%;height:auto}
+ .cross{grid-template-columns:minmax(0,1fr);gap:8px}.cross li{padding:13px 18px}.cross b{min-width:78px}
+ .caps img{height:330px}
+ .bc{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:28px}
+ .bar{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+ .bar .b{min-height:52px;padding:0;font-size:16.5px}.bar .t{background:var(--wash)}
+ .more .mo{width:100%;justify-content:center}
+ .ft{gap:5px}.ft button{flex:1 1 auto;min-height:44px;padding:0 7px;font-size:14.5px;letter-spacing:-.03em}
+ .qb .w{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;padding:0 14px}.qb p{grid-column:1/-1;grid-row:1;margin-right:52px;min-height:40px;align-items:center}.qb span{display:none}
+ .qb .b{padding:0 6px}.qb button{position:absolute;right:14px;top:8px}
+ .qb-on .bar{display:none}.qb-on body{padding-bottom:calc(122px + env(safe-area-inset-bottom))}.qb-on{scroll-padding-bottom:130px}.qb-on .toast{bottom:134px}
+}
+
+/* 목차: 1420px 미만은 헤더 밑 한 줄(글자 표시), 이상은 왼쪽 여백의 세로 점 + 글자 */
+.toc a{position:relative;display:flex;align-items:center;text-decoration:none;white-space:nowrap;color:var(--dim);font-size:14px;font-weight:650;letter-spacing:-.02em}
+.toc a::after{content:"";position:absolute;border-radius:50%;transition:background-color .2s,transform .2s}
+.toc [aria-current]{color:var(--blue);font-weight:800}
+.s[id]{scroll-margin-top:calc(28px - var(--gap))}
+@media (max-width:1419.98px){
+ html{scroll-padding-top:124px}
+ .toc{position:sticky;top:68px;z-index:19;display:flex;height:44px;padding:0 calc(var(--pad) - 10px);overflow-x:auto;scrollbar-width:none;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+ .toc::-webkit-scrollbar{display:none}
+ .toc a{flex:none;padding:0 10px}
+ .toc a:focus-visible{outline-offset:-4px}
+ .toc a::after{left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;background:var(--blue);transform:scale(0)}
+ .toc [aria-current]::after{transform:none}
+}
+@media (max-width:389px){.hero .btns .b{padding:0 6px;font-size:15.5px}}
+@media (max-width:700px){html{scroll-padding-top:116px}.toc{top:60px;padding:0 calc(var(--pad) - 8px)}.toc a{padding:0 8px}}
+@media (min-width:1420px){
+ .toc{position:fixed;z-index:15;top:50%;left:max(8px,calc((100vw - 1320px)/2 + var(--pad) - 150px));transform:translateY(-50%)}
+ .toc a{height:40px;min-width:36px;padding-left:32px}
+ .toc a::before{content:"";position:absolute;left:17.5px;top:27px;height:26px;width:1px;background:#C3C9D8}
+ .toc a:last-child::before{display:none}
+ .toc a::after{left:14px;top:16px;width:8px;height:8px;background:#A3ABBF}
+ .toc a:hover{color:var(--ink)}.toc a:hover::after{background:var(--ink)}
+ .toc [aria-current],.toc [aria-current]:hover{color:var(--blue)}
+ .toc [aria-current]::after,.toc [aria-current]:hover::after{background:var(--blue);transform:scale(1.5)}
+ .toc .inv,.toc .inv:hover{color:#DCE1FA}.toc .inv::before{background:rgba(255,255,255,.35)}.toc .inv::after,.toc .inv:hover::after{background:rgba(255,255,255,.6)}
+ .toc .inv[aria-current]{color:#fff}.toc .inv[aria-current]::after{background:#fff}
+ .toc .inv:focus-visible{outline-color:#fff}
+ /* 옆으로 넘긴 캡처가 목차 밑으로 들어가지 않게 본문 왼쪽 선에서 자른다 */
+ .caps{margin-left:max(var(--pad),calc((100vw - 1320px)/2 + var(--pad)));padding-left:0}
+/* 1420~1519px 는 왼쪽 여백이 좁아 목차를 화면 끝에 붙인다(가장 긴 이름이 본문과 겹치지 않게) */
+@media (min-width:1420px) and (max-width:1519px){.toc{left:0}.toc a{padding-left:28px}}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.rdy{scroll-behavior:auto}}
+@media print{.top{position:static}.toc{display:none}.bar,.qb{display:none!important}.pp[hidden]{display:grid}details:not([open])::details-content{content-visibility:visible}}
+/* 누르면 그 자리에서 열리는 칸(.fd·.ig·FAQ): 테두리 카드 + 파란 버튼으로 통일 */
+:root{--dn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 5.5 5 5 5-5'/%3E%3C/svg%3E");--up:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231D3FEA' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 10.5 5-5 5 5'/%3E%3C/svg%3E")}
+.fds{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:20px}h2+.fds{margin-top:clamp(28px,3.4vw,46px)}
+.fd,.ig,.fq details{min-width:0;border:1.5px solid #BAC5EC;border-radius:16px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.fd>summary,.ig>summary,.fq summary{border-radius:14px;background:#F5F7FF;transition:background-color .15s}
+.fd:hover,.ig:hover,.fq details:hover,.fd[open],.ig[open],.fq [open]{border-color:var(--blue)}
+.fd:hover,.ig:hover,.fq details:hover{box-shadow:0 10px 26px -18px rgba(29,63,234,.7)}
+.fd>summary:hover,.ig>summary:hover,.fq summary:hover{background:#E9EEFF}
+.fd[open]>summary,.ig[open]>summary,.fq [open] summary{border-radius:14px 14px 0 0;background:#E9EEFF}
+.fd>summary::after,.ig>summary::after,.fq summary::after{content:"";flex:none;justify-self:end;width:40px;height:40px;border:1.5px solid var(--blue);border-radius:11px;background:var(--blue) var(--dn) center/16px no-repeat;color:#fff;font-size:15px;font-weight:750;line-height:37px;white-space:nowrap}
+.fd>summary::after{content:"펼치기";width:98px;padding-left:16px;background-position:right 14px center}
+.ch>summary::after{content:"단가 보기";width:112px}
+.fd[open]>summary::after,.ig[open]>summary::after,.fq [open] summary::after{background-color:#fff;background-image:var(--up);color:var(--blue)}
+.fd[open]>summary::after{content:"접기"}
+.fd>summary{display:grid;grid-template-columns:150px minmax(0,1fr) auto 112px;gap:22px;align-items:center;min-height:76px;padding:14px 20px}
+.fd>summary>strong{font-size:19px;font-weight:800;letter-spacing:-.035em;line-height:1.35}
+.fd>summary>span{font-size:16px;line-height:1.5;color:var(--mid)}.fd>summary>b{font-size:18px;font-weight:800;letter-spacing:-.035em;white-space:nowrap}
+.fd>.fd-b{padding:26px 22px 34px}
+.fq details+details{margin-top:10px}.fq summary{padding:12px 16px 12px 20px}.fq details p{padding:18px 20px 22px}.fq details p:not(:last-child){padding-bottom:0}.fq details p+p{padding-top:10px}.fq p b{margin-right:6px;color:var(--ink)}
+/* 채널 행 */
+.ch-h,.ch>summary{display:grid;grid-template-columns:142px minmax(0,.82fr) 176px 212px minmax(0,1.1fr) 112px;gap:18px}
+.ch-h{margin-top:26px;padding:0 21px;font-size:15px;font-weight:700;color:var(--mid)}.ch-h+.fds{margin-top:10px}
+.ch>summary{padding:20px}.ch>summary>strong{font-size:21px}.ch small{display:block;margin-top:5px;font-size:14.5px;font-weight:500;letter-spacing:-.012em;line-height:1.5;color:var(--mid)}
+.ch i{font-style:normal}.c-p b{display:block;font-size:26px;font-weight:850;letter-spacing:-.045em;line-height:1.2;color:var(--ink);white-space:nowrap}
+.c-f mark{display:block;padding:9px 13px 10px;border-radius:12px;background:var(--free);color:var(--ink);font-size:16px;font-weight:750;line-height:1.35;white-space:nowrap}.c-f mark b{display:block;font-size:25px;font-weight:850;letter-spacing:-.05em;line-height:1.15}
+/* 무료로 더 드리는 것 */
+.oo{display:flex;align-items:center;gap:clamp(18px,2.4vw,34px);margin-top:clamp(26px,3vw,40px);padding:22px clamp(20px,2.6vw,36px);border-radius:20px;background:var(--free);color:var(--ink)}
+.oo>b{flex:none;font-size:clamp(46px,5vw,68px);font-weight:850;letter-spacing:-.06em;line-height:1;text-align:center}.oo small{display:block;margin-top:7px;font-size:15px;font-weight:750;letter-spacing:-.02em}
+.oo strong{display:block;text-wrap:balance;font-size:clamp(20px,2vw,27px);font-weight:800;letter-spacing:-.04em;line-height:1.3}.oo span{display:block;margin-top:6px;font-size:16px;line-height:1.55}
+/* 사례: 채널·업종 상관없이 같은 크기 카드 */
+.pf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.pf a{--c:#29408F;--g:#ECEFF7;display:flex;flex-direction:column;align-items:flex-start;height:100%;padding:clamp(20px,2vw,28px);border-radius:22px;background:var(--g);text-decoration:none}
+.pf .hd{--c:#C2410C;--g:#FFF1E8}.pf .cf{--c:#0B7A4B;--g:#E8F6EE}
+.pf .tag{padding:4px 11px;border-radius:8px;background:var(--c);color:#fff;font-size:14px;font-weight:750;line-height:1.5}
+.pf b{margin-top:20px;font-size:clamp(36px,3.4vw,46px);font-weight:850;letter-spacing:-.06em;line-height:1;color:var(--c)}
+.pf i{margin:8px 0 16px;font-style:normal;font-size:15.5px;font-weight:650}.pf strong{font-size:19px;font-weight:750;letter-spacing:-.03em;line-height:1.4}
+.pf em{font-style:normal;font-size:15px;color:var(--mid)}.pf u{margin-top:auto;padding-top:18px;text-decoration:none;font-size:15px;font-weight:700;color:var(--c)}.pf a:hover u{text-decoration:underline;text-underline-offset:4px}
+/* 인스타 */
+.ig-l .ln{margin-top:14px}.ig-l .ig106{margin-top:12px}.ig-l{margin-top:clamp(48px,6vw,84px)}
+.igs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;align-items:start;margin-top:22px}
+.ig>summary{display:grid;grid-template-columns:minmax(0,1fr) auto 40px;gap:16px;align-items:center;min-height:72px;padding:12px 16px 12px 20px}
+.ig-n strong{display:block;font-size:18px;font-weight:750;line-height:1.35}.ig-n small{font-size:14px;color:var(--mid)}.ig-p{font-size:18px;font-weight:800;letter-spacing:-.035em;white-space:nowrap}
+.ig-n em{display:inline-block;font-style:normal;font-size:15px;font-weight:650;letter-spacing:-.03em;color:var(--blue)}
+.ig-g{display:grid;gap:8px;padding:14px 16px 16px}
+.ig-g a{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:50px;padding:6px 16px 6px 10px;border:1.5px solid #BAC5EC;border-radius:12px;font-size:15.5px;font-weight:700;line-height:1.4;text-decoration:none;transition:border-color .15s,background-color .15s}
+.ig-g a:hover{border-color:var(--blue);background:#F5F7FF}
+.ig-g b{padding:5px 0;border-radius:8px;background:#E9EEFF;color:var(--blue);font-size:13.5px;font-weight:750;text-align:center}.ig-g i{font-style:normal;color:var(--blue)}
+.ig106{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px clamp(20px,3vw,44px);align-items:center;margin-top:26px;padding:26px clamp(20px,2.6vw,36px);border-radius:20px;background:var(--deep);color:#fff;text-decoration:none}
+.ig106>b{font-size:clamp(46px,5vw,68px);font-weight:850;letter-spacing:-.06em;line-height:1}.ig106 span{font-size:16px;color:#DCE1FA}.ig106 strong{display:block;font-size:clamp(20px,2vw,27px);font-weight:800;letter-spacing:-.04em;line-height:1.3;color:#fff}
+.ig106 em{display:flex;align-items:center;justify-content:center;min-height:58px;padding:0 24px;border-radius:14px;background:#fff;color:var(--deep);font-style:normal;font-size:17px;font-weight:750;white-space:nowrap}.ig106:hover em{background:var(--free);color:var(--ink)}
+.mo{display:inline-flex;align-items:center;min-height:54px;padding:0 48px 0 24px;border:1.5px solid var(--blue);border-radius:13px;background:var(--blue) var(--dn) right 20px center/16px no-repeat;color:#fff;font-size:17px;font-weight:750}
+.more[open] .mo{background-color:#fff;background-image:var(--up);color:var(--blue)}
+@media (max-width:1180px){
+ .ch-h{display:none}.chs{margin-top:20px!important}
+ .ch>summary{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 212px 112px;gap:14px 18px}
+ .ch>summary>strong{order:1}.c-p{order:2}.c-f{order:3}.ch>summary::after{order:4}.c-w{order:5;grid-column:1/3}.c-c{order:6;grid-column:3/5}
+ .ig106{grid-template-columns:auto minmax(0,1fr)}.ig106 em{grid-column:1/-1}
+}
+@media (max-width:700px){
+ .pf,.igs{grid-template-columns:minmax(0,1fr);gap:10px}.pf b{margin-top:16px}.pf i{margin-bottom:12px}
+ .fd>summary{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:15px 16px}.fd>summary>strong{order:1;font-size:18px}.fd>summary>b{order:2;font-size:16.5px;text-align:right}.fd>summary>span{order:3;font-size:14.5px}.fd>summary::after{order:4}
+ .fd>.fd-b{padding:20px 16px 26px}
+ .ch>summary{gap:12px}.ch>summary>strong{font-size:21px}.ch>summary>.c-p{order:2;text-align:right}.ig-n strong{font-size:17px;letter-spacing:-.04em}.c-p b{font-size:23px}.c-p small{font-size:13.5px}
+ .c-f,.ch .c-w,.ch .c-c{grid-column:1/-1}.ch .c-w,.ch .c-c{display:grid;grid-template-columns:72px minmax(0,1fr);font-size:15.5px}.c-w::before,.c-c::before{content:attr(data-l);font-size:14px;line-height:1.65;font-weight:700;color:var(--dim)}
+ .c-f mark{display:flex;align-items:center;gap:12px;font-size:17px}.c-f mark b{font-size:28px}
+ .ch>summary::after{order:9;grid-column:1/-1;width:100%;height:48px;line-height:45px;padding:0 24px 0 0;text-align:center;background-position:calc(50% + 42px) center;font-size:16px}.ch[open]>summary::after{background-position:calc(50% + 26px) center}
+ .oo{gap:16px;padding:20px 18px}.oo>b{font-size:42px}.oo span{font-size:15px}
+ .ig106{padding:22px 18px}.ig106 em{padding:0 8px;font-size:16px}
+ .end .btns{flex-direction:column}.end .btns .b{flex:none;width:100%}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><strong>강한사람들</strong><a class="b b2 sm" data-k href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a><a class="b b1 sm" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">우리 브랜드 원고 1건 먼저 받기</a></div></header>
+<nav class="toc" aria-label="목차"><a href="#first"><span>인트로</span></a><a href="#price"><span>상품·단가</span></a><a href="#budget"><span>예산별 패키지</span></a><a href="#cases"><span>진행 사례</span></a><a href="#insta"><span>인스타·촬영</span></a><a href="#terms"><span>진행·FAQ</span></a></nav>
+<main>
+<section class="hero" id="first"><div class="w hg">
+ <div>
+  <h1>특가 글만 뿌리고 끝내면 <br>최저가를 걸어도 <br>결제로 안 이어집니다.</h1>
+  <p class="lead">링크를 누른 사람은 결제 직전에 네이버부터 쳐 봅니다. 그때 후기가 비어 있으면 그대로 나갑니다. 핫딜 뒤에 후기가 있어야 결제까지 갑니다.</p>
+  <div class="btns"><a class="b b1" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">우리 브랜드 원고 1건 먼저 받기</a><a class="b b2" data-k href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a></div>
+  <p class="small meet">필요하면 직접 만나서 채널·예산을 같이 잡습니다. <span>(수도권 대면 · 지방 화상 가능)</span></p>
+  <p class="small">신청 후 24시간 내 맞춤 원고·기획 샘플 1건 무료 · 계약 의무 없음</p>
+ </div>
+ <div class="sim" id="sim">
+  <div class="q"><input id="brand" type="text" maxlength="16" autocomplete="off" enterkeyhint="done" placeholder="브랜드명을 넣어보세요" aria-label="브랜드명"><a id="real" href="https://search.naver.com/" target="_blank" rel="noopener">실제 검색 ↗</a></div>
+  <div class="eg" role="group" aria-label="예시로 넣어보기"><span>예시</span><button type="button" aria-pressed="false">화장품</button><button type="button" aria-pressed="false">밀키트</button><button type="button" aria-pressed="false">침구</button></div>
+  <div class="sws" role="group" aria-label="채울 채널 고르기"><button type="button" class="sw" data-c="cafe" aria-pressed="false">카페 후기</button><button type="button" class="sw" data-c="blog" aria-pressed="false">블로그</button><button type="button" class="sw" data-c="press" aria-pressed="false">언론 기사</button><button type="button" class="sw" data-c="hotdeal" aria-pressed="false">핫딜</button><button type="button" class="sw" data-c="thread" aria-pressed="false">스레드</button></div>
+  <ul class="slots"><li class="slot" data-s="cafe"><span class="none">카페 후기 없음</span><a class="hit" href="./references?client=1&tab=cafe" target="_blank" rel="noopener"><small>네이버 카페</small><strong><b data-b></b> 써 보신 분 계세요?</strong><span>살까 말까 며칠째 고민 중이에요.</span></a></li><li class="slot" data-s="blog"><span class="none">블로그 없음</span><a class="hit" href="./references?client=1&tab=blog" target="_blank" rel="noopener"><small>네이버 블로그</small><strong><b data-b></b> 구성이랑 사용법 정리</strong><span>구성품 하나씩 찍어봤어요. 파는 곳은 맨 아래에 있어요.</span></a></li><li class="slot" data-s="press"><span class="none">언론 기사 없음</span><a class="hit" href="./references?client=1&tab=press" target="_blank" rel="noopener"><small>뉴스</small><strong><b data-b></b>, 브랜드 소개 기사</strong><span>어떤 회사인지, 뭘 파는지 기사로 알립니다.</span></a></li><li class="slot" data-s="hotdeal"><span class="none">핫딜 없음</span><a class="hit" href="./references?client=1&tab=hotdeal" target="_blank" rel="noopener"><small>핫딜 게시판</small><strong>[핫딜] <b data-b></b> ○○,○○○원 / 무료배송</strong><span>쿠폰은 상품 페이지에 있어요.</span></a></li><li class="slot" data-s="thread"><span class="none">스레드 없음</span><a class="hit" href="./references?client=1&tab=thread" target="_blank" rel="noopener"><small>스레드</small><strong><b data-b></b> 사기 전에 이거 하나만 보세요</strong><span>가격보다 먼저 볼 게 하나 있어요.</span></a></li></ul>
+  <div class="sim-e"><p class="sim-f">예시 화면입니다. 칸을 누르면 실제 사례가 열립니다.</p><button type="button" class="re" id="re">비우기</button></div>
+ </div>
+</div>
+</section>
+
+<section class="s" id="price"><div class="w">
+ <h2>핫딜 글 한 건에 <br>39,000원부터입니다.</h2>
+ <p class="lead">1건 기준이고 VAT는 별도입니다. 채널을 누르면 등급별 단가가 나옵니다.</p>
+ <div class="oo"><b>1+1<small>무료 추가</small></b><p><strong>1건 맡기시면 1건은 무료로 더 올립니다.</strong></p></div>
+ <div class="ch-h" aria-hidden="true"><span>채널</span><span>이럴 때</span><span>대표 단가</span><span>1+1 무료 추가</span><span>조건</span></div>
+ <div class="fds chs"><details open class="fd ch" id="c-hotdeal"><summary><strong>핫딜<small>핫딜 채널 160개+</small></strong><span class="c-w" data-l="이럴 때">특가 걸고 빨리 팔아야 할 때</span><span class="c-p"><b>39,000원~</b><small>스탠다드 · 원고 포함</small></span><span class="c-f"><mark><b>1+1</b>카페 핫딜 1건 더</mark><small>모든 등급</small></span><span class="c-c" data-l="조건"><i>1건부터 가능<br>온라인 판매 페이지 필요</i></span></summary><div class="fd-b"><div class="fd-2"><div><table><tr><th scope="row">스탠다드<small>+ 스탠다드 카페 핫딜 1건</small></th><td>39,000원</td></tr><tr><th scope="row">디럭스<small>+ 스탠다드 카페 핫딜 1건</small></th><td>49,000원</td></tr><tr><th scope="row">골드<small>+ 디럭스 카페 핫딜 1건</small></th><td>59,000원</td></tr><tr><th scope="row">로얄<small>+ 디럭스 카페 핫딜 1건</small></th><td>89,000원</td></tr><tr><th scope="row">커뮤니티<small>+ 디럭스 카페 핫딜 1건 · 채널별 단가</small></th><td>50,000원~</td></tr></table><div class="plus"><b>1+1</b><span>등급 상관없이 1건마다 카페 핫딜 1건을 더 올립니다</span></div></div><div><ul><li>원고는 저희가 씁니다. 1건만 하셔도 됩니다</li><li>온라인 판매 페이지만 있으면 됩니다. 네이버 쇼핑 최저가가 아니어도 됩니다</li><li>올릴 곳은 카페와 커뮤니티 160곳 넘게 있으니 골라주시면 됩니다</li><li>맘이베베에는 스마트스토어 링크를 넣을 수 없습니다</li></ul><p class="ln"><a href="./?client=1" target="_blank" rel="noopener">핫딜 160곳+ 단가표 ↗</a><a href="./references?client=1&tab=hotdeal" target="_blank" rel="noopener">진행 사례 ↗</a></p></div></div></div></details>
+<details class="fd ch" id="c-cafe"><summary><strong>네이버 카페<small>네이버 카페 3,000개+</small></strong><span class="c-w" data-l="이럴 때">검색해도 후기가 안 나올 때</span><span class="c-p"><b>13,000원~</b><small>스탠다드 · 원고 직접 제공<br>원고 포함은 16,000원부터</small></span><span class="c-f"><mark><b>1+1</b>다른 카페에 1건 더</mark><small>디럭스부터 · 무료 글은 A/S 제외</small></span><span class="c-c" data-l="조건"><i>최소 10건, 50건부터 10~20% 할인<br>금융·법률·병의원 등은 30,000원부터</i></span></summary><div class="fd-b"><div class="fd-2"><div><table><caption>1+1은 디럭스부터 됩니다. 스탠다드는 제외입니다.</caption><tr><th scope="row">스탠다드<small>원고 직접 제공 · 댓글 1 + 대댓글 1 · 1+1 없음</small></th><td>13,000원</td></tr><tr><th scope="row">디럭스<small>원고 포함 · 댓글 1 + 대댓글 1</small></th><td>16,000원</td></tr><tr><th scope="row">프리미엄<small>원고 포함 · 댓글 2 + 대댓글 2</small></th><td>18,000원</td></tr><tr><th scope="row">로얄<small>원고 포함 · 댓글 5 + 대댓글 5</small></th><td>35,000원</td></tr></table><div class="plus"><b>1+1</b><span>디럭스부터 1건마다 삭제율 낮은 다른 카페에 1건 더 올립니다. 무료로 올린 글은 A/S가 안 됩니다</span></div></div><div><ul><li>최소 10건부터입니다</li><li class="dc"><b>수량 할인</b> 50건 10% · 100건 15% · 200건+ 20%</li><li>질문형, 후기형, 정보형 중에 고르시면 됩니다. 원고 수정은 2회까지 무료입니다</li><li>발행 후 24시간은 댓글과 쪽지에 저희가 답합니다</li><li>VIP 카페는 카페당 +18,000원, VVIP 카페는 카페당 +50,000원입니다</li><li><b>금융·보험·법률·창업·주식·코인·병의원은 단가가 따로 있습니다.</b> 스탠다드 30,000원, 디럭스 35,000원, 프리미엄 40,000원입니다. <a href="./proposal-3?client=1" target="_blank" rel="noopener">병의원 제안서 ↗</a></li></ul><p class="ln"><a href="./cafe?client=1" target="_blank" rel="noopener">카페 3,000개+ 리스트 ↗</a><a href="./cafe?client=1&tab=vip" target="_blank" rel="noopener">VIP 카페 ↗</a><a href="./cafe?client=1&tab=vvip" target="_blank" rel="noopener">VVIP 카페 ↗</a><a href="./references?client=1&tab=cafe" target="_blank" rel="noopener">진행 사례 ↗</a></p></div></div></div></details>
+<details class="fd ch" id="c-thread"><summary><strong>스레드<small>1~3단계</small></strong><span class="c-w" data-l="이럴 때">브랜드가 아직 덜 알려졌을 때</span><span class="c-p"><b>20,000원~</b><small>1단계 · 원고 직접 제공<br>원고 포함은 23,000원</small></span><span class="c-f"><mark><b>1+1</b>일반 스레드 1건 더</mark><small>파워 스레드(150,000원) 신청 시</small></span><span class="c-c" data-l="조건"><i>1단계는 최소 10건<br>30건부터 10~20% 할인</i></span></summary><div class="fd-b"><div class="fd-2"><div><table><caption>1+1은 3단계 파워 스레드만 됩니다. 1·2단계는 제외입니다.</caption><tr><th scope="row">1단계 일반 단순 배포<small>게시 1건 + 댓글 1개 · 원고 직접 제공</small></th><td>20,000원</td></tr><tr><th scope="row">1단계 일반 단순 배포<small>게시 1건 + 댓글 1개 · 원고 작성 포함</small></th><td>23,000원</td></tr><tr><th scope="row">2단계<small>팔로워 2,000명 이상 계정</small></th><td>80,000원</td></tr><tr><th scope="row">3단계 파워 스레드<small>팔로워 1만 명 이상 계정 · 일반 스레드 1건 무료</small></th><td>150,000원</td></tr></table><div class="plus"><b>1+1</b><span>파워 스레드 1건마다 일반 스레드 1건을 더 올립니다</span></div></div><div><ul><li>1단계는 최소 10건부터입니다</li><li class="dc"><b>1단계 할인</b> 30건 10% · 50건 15% · 100건+ 20%</li><li>주말·야간 발행은 건당 +10,000원입니다</li><li>원고는 발행 3일 전까지 보내주세요</li><li>조회수는 글마다 달라서 미리 약속은 못 드립니다</li></ul><p class="ln"><a href="./products?client=1#mc-thread" target="_blank" rel="noopener">단가·옵션 ↗</a><a href="./references?client=1&tab=thread" target="_blank" rel="noopener">진행 사례 ↗</a></p></div></div><div class="cx"><h3>글 4개를 이어 쓰고, 브랜드명은 마지막에 넣습니다.</h3><ol class="flow"><li><b>1/4 첫 줄</b><p>“환절기만 되면 또 당겨요”처럼 다들 겪는 얘기로 시작합니다.</p></li><li><b>2/4 원인</b><p>왜 그런지 쉬운 말로 풀어 씁니다.</p></li><li><b>3/4 고르는 기준</b><p>뭘 보고 골라야 하는지 한두 가지만 짚습니다.</p></li><li><b>4/4 브랜드</b><p>가격대와 쓰임새까지 같이 소개합니다.</p></li></ol></div></div></details>
+<details class="fd ch" id="c-blog"><summary><strong>네이버 블로그<small>계정 등급 4종</small></strong><span class="c-w" data-l="이럴 때">검색해도 블로그 글이 없을 때</span><span class="c-p"><b>15,000원~</b><small>1단계 · 원고 미포함<br>원고 포함은 25,000원</small></span><span class="c-f"><mark><b>1+1</b>스레드 1건 더</mark><small>모든 단계 · 스레드 원고 포함</small></span><span class="c-c" data-l="조건"><i>글 제목으로 검색되는 상품<br>키워드 상위노출은 별도</i></span></summary><div class="fd-b"><div class="fd-2"><div><table><tr><th scope="row">1단계<small>누적 포스팅 30~50개 계정 · 원고 미포함</small></th><td>15,000원</td></tr><tr><th scope="row">2단계<small>누적 포스팅 50~80개 계정 · 원고 미포함</small></th><td>25,000원</td></tr><tr><th scope="row">3단계<small>누적 포스팅 80~100개 계정 · 원고 미포함</small></th><td>35,000원</td></tr><tr><th scope="row">최블<small>최상위 계정 · 원고 미포함</small></th><td>60,000원</td></tr><tr><th scope="row">원고 추가<small>저희가 원고까지 쓸 때</small></th><td>+10,000원</td></tr></table><div class="plus"><b>1+1</b><span>블로그 1건마다 스레드 1건을 무료로 더 올립니다. 원고도 저희가 씁니다</span></div></div><div><ul><li>15,000원은 원고를 직접 주실 때 단가입니다. 원고까지 맡기시면 25,000원입니다</li><li>사진 4장, 300자 이상으로 쓰고 하루 5건부터 나눠 올립니다</li><li>글 제목으로 검색하면 나옵니다. 키워드 상위노출은 상품이 따로 있습니다</li></ul><p class="ln"><a href="./products?client=1#mc-blog_general" target="_blank" rel="noopener">단가 상세 ↗</a><a href="./references?client=1&tab=blog" target="_blank" rel="noopener">진행 사례 ↗</a></p></div></div></div></details>
+<details class="fd ch" id="c-press"><summary><strong>언론 PR<small>116개 매체</small></strong><span class="c-w" data-l="이럴 때">회사 기사가 하나도 없을 때</span><span class="c-p"><b>74,000원~</b><small>매체별 단가<br>원고 작성은 +20,000원</small></span><span class="c-f"><mark><b>1+1</b>블로그 1건 더</mark><small>기사 1건마다</small></span><span class="c-c" data-l="조건"><i>기사로 낼 소식 필요<br>송출 확인 후 정산</i></span></summary><div class="fd-b"><div class="fd-2"><div><table><tr><th scope="row">116개 매체<small>11개 업종 · 매체별 단가</small></th><td>74,000원~</td></tr><tr><th scope="row">원고 작성 요청</th><td>+20,000원</td></tr></table><div class="plus"><b>1+1</b><span>기사 1건마다 블로그 1건을 무료로 더 올립니다</span></div></div><div><ul><li>수상, 신제품 출시, 이벤트처럼 기사로 낼 소식이 있어야 합니다</li><li>원고를 먼저 보여드리고, 비용은 기사 나간 걸 확인하신 뒤에 정산합니다</li><li>매체 쪽에서 제목이나 내용을 고치기도 합니다</li><li>기사가 나간 뒤에는 수정·삭제·환불이 안 됩니다</li></ul><p class="ln"><a href="./press?client=1" target="_blank" rel="noopener">116개 매체 단가표 ↗</a><a href="./references?client=1&tab=press" target="_blank" rel="noopener">진행 사례 ↗</a></p></div></div></div></details></div>
+ <h3 class="fd-h">카페와 같이 하기 좋은 확장 상품</h3>
+ <div class="fds"><details class="fd" id="cafe-plus"><summary><strong>카페 확장 3종</strong><span>2단계 전환형, SNS 확산형, 정보공유형</span><b>10건 250,000원~</b></summary><div class="fd-b"><h3>카페 글로 검색이나 인스타까지 챙기고 싶으시면</h3><div class="g3">
+  <div><h4>2단계 전환형</h4><p class="pr">10건 250,000원~</p><p>파우더룸, 다이렉트결혼준비 같은 카페에 제품명 없이 고민 글을 먼저 올립니다. 7일 뒤에 추천 글로 고쳐서 네이버 검색 노출을 노립니다.</p><dl class="ba"><dt>STEP 1 · 고민 글</dt><dd>지성인데 오후만 되면 선크림 밀리는 분 계세요?</dd><dt>STEP 2 · 7일 뒤 추천 글로 수정</dt><dd>지성 선크림 추천, 안 밀리는 거 고를 때 본 3가지</dd></dl><table><tr><th>댓글 1 + 대댓글 1</th><td>10건 25만 / 20건 45만 원</td></tr><tr><th>댓글 2 + 대댓글 2</th><td>10건 27만 / 20건 49만 원</td></tr></table><p class="ln"><a href="./references?client=1&tab=cafe&type=질문형" target="_blank" rel="noopener">질문형 진행 사례 ↗</a><a href="./products?client=1#v=up_convert" target="_blank" rel="noopener">상품 상세 ↗</a></p></div>
+  <div><h4>SNS 확산형</h4><p class="pr">10건 450,000원~</p><p>추천 제품을 모은 카드뉴스 1세트를 만들면서 의뢰하신 제품을 하나 넣습니다. 인스타 페이지와 카페 정보 글에 같이 올립니다.</p><dl class="ba"><dt>카드뉴스 제목 예시</dt><dd>올리브영에서 지금 사야 하는 10종</dd><dd>다이소 인기 화장품 5종</dd></dl><table><tr><th>댓글 1 + 대댓글 1</th><td>10건 45만 원</td></tr><tr><th>댓글 2 + 대댓글 2</th><td>10건 50만 원</td></tr><tr><th>인스타 업로드</th><td>+ 페이지 금액</td></tr></table><p class="ln"><a href="./assets/img/insights/insight-02.png" target="_blank" rel="noopener">세일 정리 카드뉴스 · 조회 13.2만 ↗</a><a href="./assets/img/insights/insight-04.png" target="_blank" rel="noopener">뷰티 총정리 카드뉴스 · 조회 4.5만 ↗</a><a href="./products?client=1#v=up_sns" target="_blank" rel="noopener">상품 상세 ↗</a></p></div>
+  <div><h4>정보공유형</h4><p class="pr">10건 300,000원~</p><p>후기 말투 없이 정보만 정리해서 올립니다. 플레이스 캡처와 링크가 기본으로 들어가고, 링크가 있어도 A/S 됩니다.</p><dl class="ba"><dt>체크리스트형</dt><dd>지성 선크림 고르기 전 확인할 4가지: 백탁, 눈시림, 밀림, 덧바름</dd><dt>성분 비교형</dt><dd>무기자차랑 유기자차, 지성이면 성분표에서 뭘 봐야 하나</dd></dl><table><tr><th>댓글 1 + 대댓글 1</th><td>10건 30만 / 20건 55만 원</td></tr><tr><th>댓글 2 + 대댓글 2</th><td>10건 35만 / 20건 65만 원</td></tr></table><p class="ln"><a href="./references?client=1&tab=cafe&type=정보형" target="_blank" rel="noopener">정보형 진행 사례 ↗</a><a href="./products?client=1#v=up_info" target="_blank" rel="noopener">상품 상세 ↗</a></p></div>
+ </div><p class="note">3종 모두 최소 10건부터이고 VAT 별도입니다. 1개월 안에 삭제되면 1번은 무료로 다시 올립니다. 1+1은 네이버 카페 디럭스·프리미엄·로얄만 됩니다. 2단계 전환형은 글을 고친 뒤 카페에서 지워지기도 합니다.</p></div></details>
+</div>
+</div></section>
+
+<section class="bud" id="budget"><div class="w">
+ <h2>핫딜 중심으로 <br>예산별 구성을 짜뒀습니다.</h2>
+ <div class="seg" role="tablist" aria-label="예산 고르기"><button type="button" role="tab" id="pt50" aria-controls="pp50" aria-selected="false" tabindex=-1>50만 원</button><button type="button" role="tab" id="pt150" aria-controls="pp150" aria-selected="true">150만 원<i>추천</i></button><button type="button" role="tab" id="pt200" aria-controls="pp200" aria-selected="false" tabindex=-1>200만 원</button><button type="button" role="tab" id="pt500" aria-controls="pp500" aria-selected="false" tabindex=-1>500만 원</button></div>
+ <div class="pp" role="tabpanel" id="pp50" data-n="30건" aria-labelledby="pt50" hidden><div class="pp-h"><h3>50만 원 · 17건 + <em>무료 13건</em></h3><dl><div><dt>신청 건수</dt><dd><i class="k"></i>17건</dd></div><div><dt>무료 추가</dt><dd><i class="k f"></i>13건</dd></div><div><dt>정가</dt><dd><s>86.6만 원</s></dd></div><div><dt>혜택</dt><dd>42%</dd></div></dl><div class="btns"><a class="b b1" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">우리 브랜드 원고 1건 먼저 받기</a><a class="b b2" data-k="50만 원 구성 · 카페 핫딜 디럭스 4건(+스탠다드 핫딜 무료 4건) · 커뮤니티 핫딜 2건(+디럭스 핫딜 무료 2건) · 카페 바이럴 디럭스 7건(+카페 무료 7건) · 스레드 1단계 4건 · 총 30건" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">이 구성 상담하기</a></div></div><ul class="pp-r">
+  <li><div><strong>카페 핫딜 디럭스</strong><span>4건 <b>+ 스탠다드 핫딜 무료 4건</b></span></div><p class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i></p></li>
+  <li><div><strong>커뮤니티 핫딜</strong><span>2건 <b>+ 디럭스 핫딜 무료 2건</b></span></div><p class="cells" aria-hidden="true"><i></i><i></i><i class=f></i><i class=f></i></p></li>
+  <li><div><strong>카페 바이럴 디럭스</strong><span>7건 <b>+ 카페 무료 7건</b></span></div><p class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i></p></li>
+  <li><div><strong>스레드 1단계</strong><span>4건</span></div><p class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i></p></li>
+ </ul></div>
+ <div class="pp" role="tabpanel" id="pp150" data-n="110건" aria-labelledby="pt150"><div class="pp-h"><h3>150만 원 · 60건 + <em>무료 50건</em></h3><dl><div><dt>신청 건수</dt><dd><i class="k"></i>60건</dd></div><div><dt>무료 추가</dt><dd><i class="k f"></i>50건</dd></div><div><dt>정가</dt><dd><s>268.5만 원</s></dd></div><div><dt>혜택</dt><dd>44%</dd></div></dl><div class="btns"><a class="b b1" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">우리 브랜드 원고 1건 먼저 받기</a><a class="b b2" data-k="150만 원 구성 · 카페 핫딜 디럭스 5건(+스탠다드 핫딜 무료 5건) · 커뮤니티 핫딜 5건(+디럭스 핫딜 무료 5건) · 카페 바이럴 디럭스 25건(+카페 무료 25건) · 블로그 2단계 15건(+스레드 무료 15건) · 스레드 1단계 10건 · 총 110건" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">이 구성 상담하기</a></div></div><ul class="pp-r">
+  <li><div><strong>카페 핫딜 디럭스</strong><span>5건 <b>+ 스탠다드 핫딜 무료 5건</b></span></div><p class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i></p></li>
+  <li><div><strong>커뮤니티 핫딜</strong><span>5건 <b>+ 디럭스 핫딜 무료 5건</b></span></div><p class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i></p></li>
+  <li><div><strong>카페 바이럴 디럭스</strong><span>25건 <b>+ 카페 무료 25건</b></span></div><p class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i></p></li>
+  <li><div><strong>블로그 2단계</strong><span>15건 <b>+ 스레드 무료 15건</b></span></div><p class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i></p></li>
+  <li><div><strong>스레드 1단계</strong><span>10건</span></div><p class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p></li>
+ </ul></div>
+ <div class="pp" role="tabpanel" id="pp200" data-n="140건" aria-labelledby="pt200" hidden><div class="pp-h"><h3>200만 원 · 75건 + <em>무료 65건</em></h3><dl><div><dt>신청 건수</dt><dd><i class="k"></i>75건</dd></div><div><dt>무료 추가</dt><dd><i class="k f"></i>65건</dd></div><div><dt>정가</dt><dd><s>366만 원</s></dd></div><div><dt>혜택</dt><dd>45%</dd></div></dl><div class="btns"><a class="b b1" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">우리 브랜드 원고 1건 먼저 받기</a><a class="b b2" data-k="200만 원 구성 · 카페 핫딜 디럭스 5건(+스탠다드 핫딜 무료 5건) · 커뮤니티 핫딜 10건(+디럭스 핫딜 무료 10건) · 카페 바이럴 디럭스 25건(+카페 무료 25건) · 블로그 2단계 25건(+스레드 무료 25건) · 스레드 1단계 10건 · 총 140건" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">이 구성 상담하기</a></div></div><ul class="pp-r">
+  <li><div><strong>카페 핫딜 디럭스</strong><span>5건 <b>+ 스탠다드 핫딜 무료 5건</b></span></div><p class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i></p></li>
+  <li><div><strong>커뮤니티 핫딜</strong><span>10건 <b>+ 디럭스 핫딜 무료 10건</b></span></div><p class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i></p></li>
+  <li><div><strong>카페 바이럴 디럭스</strong><span>25건 <b>+ 카페 무료 25건</b></span></div><p class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i></p></li>
+  <li><div><strong>블로그 2단계</strong><span>25건 <b>+ 스레드 무료 25건</b></span></div><p class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i></p></li>
+  <li><div><strong>스레드 1단계</strong><span>10건</span></div><p class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p></li>
+ </ul></div>
+ <div class="pp" role="tabpanel" id="pp500" data-n="360건" aria-labelledby="pt500" hidden><div class="pp-h"><h3>500만 원 · 185건 + <em>무료 175건</em></h3><dl><div><dt>신청 건수</dt><dd><i class="k"></i>185건</dd></div><div><dt>무료 추가</dt><dd><i class="k f"></i>175건</dd></div><div><dt>정가</dt><dd><s>941만 원</s></dd></div><div><dt>혜택</dt><dd>47%</dd></div></dl><div class="btns"><a class="b b1" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">우리 브랜드 원고 1건 먼저 받기</a><a class="b b2" data-k="500만 원 구성 · 카페 핫딜 디럭스 20건(+스탠다드 핫딜 무료 20건) · 커뮤니티 핫딜 20건(+디럭스 핫딜 무료 20건) · 카페 바이럴 디럭스 65건(+카페 무료 65건) · 블로그 2단계 70건(+스레드 무료 70건) · 스레드 1단계 10건 · 총 360건" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">이 구성 상담하기</a></div></div><ul class="pp-r">
+  <li><div><strong>카페 핫딜 디럭스</strong><span>20건 <b>+ 스탠다드 핫딜 무료 20건</b></span></div><p class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i></p></li>
+  <li><div><strong>커뮤니티 핫딜</strong><span>20건 <b>+ 디럭스 핫딜 무료 20건</b></span></div><p class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i></p></li>
+  <li><div><strong>카페 바이럴 디럭스</strong><span>65건 <b>+ 카페 무료 65건</b></span></div><p class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i></p></li>
+  <li><div><strong>블로그 2단계</strong><span>70건 <b>+ 스레드 무료 70건</b></span></div><p class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i></p></li>
+  <li><div><strong>스레드 1단계</strong><span>10건</span></div><p class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p></li>
+ </ul></div>
+ <p class="note">카페 핫딜 디럭스 49,000원, 커뮤니티 핫딜 50,000원, 카페 바이럴 디럭스 16,000원, 블로그 2단계 25,000원, 스레드 1단계 원고 작성 포함 23,000원 기준이고 VAT 별도입니다. 예산 안에서 채널 비중은 조정할 수 있습니다. 무료로 올린 글은 A/S가 안 되고, 수량 할인은 중복되지 않습니다. <a href="#price">등급별 단가 보기</a></p>
+</div></section>
+
+<section class="s" id="cases"><div class="w">
+ <h2>업종별로 <br>실제 게시된 링크</h2>
+ <div class="ft" role="group" aria-label="업종별로 사례 보기"><button type="button" data-f="" aria-pressed="true">전체</button><button type="button" data-f="be" aria-pressed="false">뷰티</button><button type="button" data-f="fo" aria-pressed="false">식품·건기식</button><button type="button" data-f="li" aria-pressed="false">리빙·가전</button><button type="button" data-f="fa" aria-pressed="false">패션</button></div>
+ <ul class="pf">
+  <li data-i="fa" data-top><a class="hd" href="https://www.fmkorea.com/9996435995" target="_blank" rel="noopener"><span class="tag">핫딜</span><b>19,869</b><i>조회 · 댓글 13</i><strong>에코백 기획세트 특가</strong><em>파는 곳과 가격을 제목에 바로 적었습니다</em><u>핫딜 원문 ↗</u></a></li>
+  <li data-i="fo" data-top><a class="hd" href="https://www.fmkorea.com/9920696445" target="_blank" rel="noopener"><span class="tag">핫딜</span><b>16,000</b><i>조회 · 댓글 19</i><strong>건강식품 판매처 특가</strong><em>제목에 맛, 용량, 수량, 가격까지 넣었습니다</em><u>핫딜 원문 ↗</u></a></li>
+  <li data-i="li" data-top><a class="hd" href="https://m.ppomppu.co.kr/new/bbs_view.php?id=ppomppu&amp;no=684177" target="_blank" rel="noopener"><span class="tag">핫딜</span><b>6,954</b><i>조회 · 댓글 8</i><strong>가정용 홈캠 특가</strong><em>판매처, 화소, 가격, 배송비가 제목에 다 있습니다</em><u>핫딜 원문 ↗</u></a></li>
+  <li data-i="fa" data-top><a class="td" href="https://www.threads.com/@hellohohogo/post/DgEI0k8k8Ju" target="_blank" rel="noopener"><span class="tag">스레드</span><b>53만</b><i>조회</i><strong>대학 입학 앞두고 옷 사는 얘기</strong><em>첫 줄에 “이거 공감함?”</em><u>스레드 원문 ↗</u></a></li>
+  <li data-i="li" data-top><a class="cf" href="https://cafe.naver.com/overseer/1398371" target="_blank" rel="noopener"><span class="tag">카페</span><b>4,186</b><i>조회 · 댓글 44</i><strong>택배박스 홀더 소개 글</strong><em>제목이 “신박하네요”로 시작합니다</em><u>카페 원문 ↗</u></a></li>
+  <li data-i="fo" data-top><a class="cf" href="https://cafe.naver.com/busanmam/680381" target="_blank" rel="noopener"><span class="tag">카페</span><b>5,289</b><i>조회 · 댓글 4</i><strong>소용량 식빵 먹어본 후기</strong><em>어디서 얼마에 샀는지부터 적었습니다</em><u>카페 원문 ↗</u></a></li>
+  <li data-i="li" hidden><a class="hd" href="https://cafe.naver.com/skybluezw4rh/13558047" target="_blank" rel="noopener"><span class="tag">핫딜</span><b>1,635</b><i>조회 · 댓글 12 · 좋아요 9</i><strong>맘이베베 핫딜 게시판 글</strong><em>스마트스토어 링크를 못 넣는 곳입니다</em><u>핫딜 원문 ↗</u></a></li>
+  <li data-i="be" hidden><a class="hd" href="https://m.ppomppu.co.kr/new/bbs_view.php?id=ppomppu&amp;no=722143" target="_blank" rel="noopener"><span class="tag">핫딜</span><b>4,273</b><i>조회 · 댓글 3</i><strong>헤어팩 무료 체험딜</strong><em>제품 0원, 배송비 3,000원을 제목에 적었습니다</em><u>핫딜 원문 ↗</u></a></li>
+  <li data-i="be" hidden><a class="td" href="https://www.threads.com/@hn__gim/post/DYUIh_smO88" target="_blank" rel="noopener"><span class="tag">스레드</span><b>3.2만</b><i>조회</i><strong>속건조 고민을 물어본 글</strong><em>첫 줄에 “화장 어떻게 해..?”</em><u>스레드 원문 ↗</u></a></li>
+  <li data-i="fo" hidden><a class="cf" href="https://cafe.naver.com/campingfirst/3262164" target="_blank" rel="noopener"><span class="tag">카페</span><b>1,456</b><i>조회 · 댓글 37</i><strong>캠핑 카페에 올린 밀키트</strong><em>“아침으로 뭐 드시나요?”라고 물었습니다</em><u>카페 원문 ↗</u></a></li>
+  <li data-i="be" hidden><a class="cf" href="https://cafe.naver.com/06rkddkwl/2361449" target="_blank" rel="noopener"><span class="tag">카페</span><b>3,883</b><i>조회 · 댓글 6</i><strong>새치샴푸 써 본 분을 찾는 글</strong><em>지역 맘카페에 살까 말까 물었습니다</em><u>카페 원문 ↗</u></a></li>
+  <li data-i="fa" hidden><a class="cf" href="https://cafe.naver.com/parisienlook/5545519" target="_blank" rel="noopener"><span class="tag">카페</span><b>2,930</b><i>조회 · 댓글 4</i><strong>롱패딩 미리 살지 물어본 글</strong><em>백화점 타임딜 가격을 보고 물었습니다</em><u>카페 원문 ↗</u></a></li>
+ </ul>
+ <a class="b b1 all" href="./references?client=1&tab=hotdeal" target="_blank" rel="noopener">핫딜 사례 전체 보기 ↗</a>
+ <p class="ln" id="more"><a hidden data-i="be" href="./references?client=1&amp;ind=뷰티" target="_blank" rel="noopener">뷰티 사례 더 보기 ↗</a><a hidden data-i="fo" href="./references?client=1&amp;ind=식품" target="_blank" rel="noopener">식품 사례 더 보기 ↗</a><a hidden data-i="fo" href="./references?client=1&amp;ind=건기식" target="_blank" rel="noopener">건기식 사례 더 보기 ↗</a><a hidden data-i="li" href="./references?client=1&amp;ind=리빙" target="_blank" rel="noopener">리빙 사례 더 보기 ↗</a><a hidden data-i="li" href="./references?client=1&amp;ind=가전" target="_blank" rel="noopener">가전 사례 더 보기 ↗</a><a hidden data-i="fa" href="./references?client=1&amp;ind=패션" target="_blank" rel="noopener">패션 사례 더 보기 ↗</a><a hidden data-i="be" href="https://cafe.naver.com/cosmania/38266134" target="_blank" rel="noopener">파우더룸 후기글 ↗</a><a hidden data-i="li" href="https://cafe.naver.com/directwedding/7808352" target="_blank" rel="noopener">다이렉트결혼준비 후기글 ↗</a><a hidden data-i="li" href="https://cafe.naver.com/imsanbu/75079725" target="_blank" rel="noopener">맘스홀릭베이비 핫딜 글 ↗</a><a hidden data-i="li" href="https://m.blog.naver.com/cr987d6z/223896784396" target="_blank" rel="noopener">리빙 블로그 ↗</a><a hidden data-i="li" href="https://m.blog.naver.com/z11v2fe6/223889418536" target="_blank" rel="noopener">생활가전 블로그 ↗</a></p>
+ <p class="note">일부 카페 글은 가입해야 보입니다.</p>
+</div></section>
+
+<section class="s" id="insta"><div class="w">
+ <p class="br">아직 브랜드를 모르는 분들한테는 인스타로 먼저 보여주세요.</p>
+ <h2>팔로워 합쳐 221만, <br>인스타 8곳에 올립니다.</h2>
+ <div class="capt"><div><h3>이 카드뉴스는 공유만 4천 번 됐습니다.</h3><p class="lead">조회는 13.2만, 좋아요는 1천입니다.</p></div><div class="cap2"><a href="./assets/img/insights/insight-02.png" target="_blank" rel="noopener"><img src="./assets/img/insights/insight-02.png" width="876" height="1364" loading="lazy" decoding="async" alt="인스타 게시물 인사이트 캡처. 조회 13.2만 · 공유 4천 · 저장 679"><span>조회 13.2만 · 공유 4천</span></a><a href="./assets/img/insights/insight-04.png" target="_blank" rel="noopener"><img src="./assets/img/insights/insight-04.png" width="876" height="1545" loading="lazy" decoding="async" alt="인스타 게시물 인사이트 캡처. 조회 4.5만 · 저장 691 · 공유 244"><span>조회 4.5만 · 저장 691</span></a></div></div>
+</div>
+<details class="more"><summary class="w"><span class="mo"><i>레퍼런스 더 보러 가기</i><i>레퍼런스 접기</i></span></summary><div class="caps" tabindex="0" role="group" aria-label="인스타 인사이트 캡처 나머지 8장"><a href="./assets/img/insights/insight-07.png" target="_blank" rel="noopener"><img src="./assets/img/insights/insight-07.png" width="876" height="1576" loading="lazy" decoding="async" alt="인스타 게시물 인사이트 캡처. 조회 3.4만 · 저장 1천 · 공유 721"><span>조회 3.4만 · 저장 1천 · 공유 721</span></a><a href="./assets/img/insights/insight-08.png" target="_blank" rel="noopener"><img src="./assets/img/insights/insight-08.png" width="875" height="1519" loading="lazy" decoding="async" alt="인스타 게시물 인사이트 캡처. 조회 2.1만 · 저장 438 · 공유 217"><span>조회 2.1만 · 저장 438 · 공유 217</span></a><a href="./assets/img/insights/insight-10.png" target="_blank" rel="noopener"><img src="./assets/img/insights/insight-10.png" width="930" height="811" loading="lazy" decoding="async" alt="인스타 게시물 인사이트 캡처. 조회 4.9천 · 좋아요 270"><span>조회 4.9천 · 좋아요 270</span></a><a href="./assets/img/insights/insight-05.png" target="_blank" rel="noopener"><img src="./assets/img/insights/insight-05.png" width="931" height="868" loading="lazy" decoding="async" alt="인스타 게시물 인사이트 캡처. 조회 3.9만 · 저장 1.8천 · 공유 1.3천"><span>조회 3.9만 · 저장 1.8천 · 공유 1.3천</span></a><a href="./assets/img/insights/insight-03.png" target="_blank" rel="noopener"><img src="./assets/img/insights/insight-03.png" width="924" height="755" loading="lazy" decoding="async" alt="인스타 게시물 인사이트 캡처. 조회 5.2천 · 좋아요 933"><span>조회 5.2천 · 좋아요 933</span></a><a href="./assets/img/insights/insight-01.png" target="_blank" rel="noopener"><img src="./assets/img/insights/insight-01.png" width="922" height="814" loading="lazy" decoding="async" alt="인스타 게시물 인사이트 캡처. 조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)"><span>조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)</span></a><a href="./assets/img/insights/insight-06.png" target="_blank" rel="noopener"><img src="./assets/img/insights/insight-06.png" width="923" height="715" loading="lazy" decoding="async" alt="인스타 게시물 인사이트 캡처. 조회 계정 3.6만 · 저장 231 · 공유 220 (광고 포함)"><span>조회 계정 3.6만 · 저장 231 · 공유 220 (광고 포함)</span></a><a href="./assets/img/insights/insight-09.png" target="_blank" rel="noopener"><img src="./assets/img/insights/insight-09.png" width="921" height="810" loading="lazy" decoding="async" alt="인스타 게시물 인사이트 캡처. 조회 계정 1.7만 · 좋아요 329 (광고 포함)"><span>조회 계정 1.7만 · 좋아요 329 (광고 포함)</span></a></div></details>
+<div class="w ig-l">
+ <h3>대표 인스타 8곳</h3>
+ <!-- 팔로워: 64.6+39.4+33.2+25.3+18.9+16.7+13.7+9.2 = 221.0만. 위 제목의 "합쳐 221만"과 일치 -->
+ <div class="igs"><details class="ig"><summary><span class="ig-n"><strong>일상의 모든것 <em>(팔로워 64.6만)</em></strong><small>정보·일상</small></span><span class="ig-p">500,000원</span></summary><ul class="ig-g"><li><a href="https://www.instagram.com/p/DTSSmg4lbe_/" target="_blank" rel="noopener"><b>대표 게시물</b><span>게시물 보기</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.instagram.com/p/DgCU9OZmC16/" target="_blank" rel="noopener"><b>카드뉴스</b><span>좋아요 1.4천</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.instagram.com/p/DgeHSTwgQQa/" target="_blank" rel="noopener"><b>카드뉴스</b><span>좋아요 796</span><i aria-hidden="true">↗</i></a></li></ul></details><details class="ig"><summary><span class="ig-n"><strong>남녀생활백서 <em>(팔로워 39.4만)</em></strong><small>정보·공감</small></span><span class="ig-p">400,000원</span></summary><ul class="ig-g"><li><a href="https://www.instagram.com/p/DfT3tEaj16i/" target="_blank" rel="noopener"><b>카드뉴스</b><span>좋아요 1.7천</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.instagram.com/p/Des0UU-gQLX/" target="_blank" rel="noopener"><b>카드뉴스</b><span>좋아요 1.5천 · 댓글 38</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.instagram.com/p/DgzklAii9ZF/" target="_blank" rel="noopener"><b>카드뉴스</b><span>좋아요 720</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.instagram.com/reel/DcSpRFqjlJ8/" target="_blank" rel="noopener"><b>릴스</b><span>조회 5.4만</span><i aria-hidden="true">↗</i></a></li></ul></details><details class="ig"><summary><span class="ig-n"><strong>여행, 여기서 행복할 것 <em>(팔로워 33.2만)</em></strong><small>여행·핫플</small></span><span class="ig-p">600,000원</span></summary><ul class="ig-g"><li><a href="https://www.instagram.com/travel_behappyhere/p/Df6YxOclGcF/" target="_blank" rel="noopener"><b>대표 게시물</b><span>게시물 보기</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.instagram.com/reel/DAvHUUgyztI/" target="_blank" rel="noopener"><b>릴스</b><span>조회 422만 · 댓글 1.2천</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.instagram.com/reel/DAQXxdEybHB/" target="_blank" rel="noopener"><b>릴스</b><span>조회 225만 · 댓글 980</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.instagram.com/p/Df6mfWWiaBM/" target="_blank" rel="noopener"><b>카드뉴스</b><span>좋아요 726</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.instagram.com/p/DguUIlbgvlG/" target="_blank" rel="noopener"><b>카드뉴스</b><span>좋아요 427</span><i aria-hidden="true">↗</i></a></li></ul></details><details class="ig"><summary><span class="ig-n"><strong>이슈포인트 <em>(팔로워 25.3만)</em></strong><small>이슈·연예</small></span><span class="ig-p">300,000원</span></summary><ul class="ig-g"><li><a href="https://www.instagram.com/p/Dcx6xgyifZS/" target="_blank" rel="noopener"><b>대표 게시물</b><span>게시물 보기</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.instagram.com/reel/DaWuhtCDB3q/" target="_blank" rel="noopener"><b>릴스</b><span>조회 30.5만</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.instagram.com/p/DfbmEuWgMbq/" target="_blank" rel="noopener"><b>카드뉴스</b><span>좋아요 605</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.instagram.com/p/DgzW6jmEsx4/" target="_blank" rel="noopener"><b>카드뉴스</b><span>좋아요 461</span><i aria-hidden="true">↗</i></a></li></ul></details><details class="ig"><summary><span class="ig-n"><strong>오늘밥뭐먹을래 <em>(팔로워 18.9만)</em></strong><small>푸드</small></span><span class="ig-p">400,000원</span></summary><ul class="ig-g"><li><a href="https://www.instagram.com/5neul.bab/p/Df6mfPwgf5D/" target="_blank" rel="noopener"><b>대표 게시물</b><span>게시물 보기</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.instagram.com/p/Dg7MFm0kQll/" target="_blank" rel="noopener"><b>카드뉴스</b><span>좋아요 259</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.instagram.com/p/DfbfNmpAZoH/" target="_blank" rel="noopener"><b>카드뉴스</b><span>좋아요 243</span><i aria-hidden="true">↗</i></a></li></ul></details><details class="ig"><summary><span class="ig-n"><strong>일상기록 <em>(팔로워 16.7만)</em></strong><small>감성·일상</small></span><span class="ig-p">400,000원</span></summary><ul class="ig-g"><li><a href="https://www.instagram.com/p/DfO1CWtFCqy/" target="_blank" rel="noopener"><b>카드뉴스</b><span>좋아요 521</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.instagram.com/p/DfWqOumFFwK/" target="_blank" rel="noopener"><b>카드뉴스</b><span>좋아요 327</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.instagram.com/p/Dg64IiaFPpE/" target="_blank" rel="noopener"><b>카드뉴스</b><span>좋아요 256</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.instagram.com/p/Dg1Sg6ClN0M/" target="_blank" rel="noopener"><b>카드뉴스</b><span>좋아요 235</span><i aria-hidden="true">↗</i></a></li></ul></details><details class="ig"><summary><span class="ig-n"><strong>꽃분이 <em>(팔로워 13.7만)</em></strong><small>뷰티</small></span><span class="ig-p">400,000원</span></summary><ul class="ig-g"><li><a href="https://www.instagram.com/p/DcNLBZhDdoE/" target="_blank" rel="noopener"><b>카드뉴스</b><span>좋아요 4.9천</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.instagram.com/p/DgMFtvcP8o_/" target="_blank" rel="noopener"><b>카드뉴스</b><span>좋아요 3.6천</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.instagram.com/p/Dg1SceCtZpA/" target="_blank" rel="noopener"><b>카드뉴스</b><span>좋아요 1천</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.instagram.com/reel/Dfq8DtHDwQ1/" target="_blank" rel="noopener"><b>릴스</b><span>조회 5.8만</span><i aria-hidden="true">↗</i></a></li></ul></details><details class="ig"><summary><span class="ig-n"><strong>먹을까 <em>(팔로워 9.2만)</em></strong><small>푸드</small></span><span class="ig-p">300,000원</span></summary><ul class="ig-g"><li><a href="https://www.instagram.com/p/Df3fZAYGkPq/" target="_blank" rel="noopener"><b>카드뉴스</b><span>좋아요 2.7천</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.instagram.com/p/DghZPUeD2JN/" target="_blank" rel="noopener"><b>카드뉴스</b><span>좋아요 404</span><i aria-hidden="true">↗</i></a></li><li><a href="https://www.instagram.com/p/Dg7MGckmq0q/" target="_blank" rel="noopener"><b>카드뉴스</b><span>좋아요 256</span><i aria-hidden="true">↗</i></a></li></ul></details></div>
+ <div class="oo"><b>무료<small>1회</small></b><p><strong>스토리·하이라이트 1회 무료</strong><span>1개 페이지만 하셔도 둘 중 1종을 같이 올립니다.</span></p></div>
+ <a class="ig106" href="./instagram?client=1" target="_blank" rel="noopener"><b>106곳</b><span><strong>위 8곳 말고도 98곳이 더 있습니다.</strong>업종을 알려주시면 맞는 곳을 추려서 보내드립니다.</span><em>인스타그램 106곳 채널 리스트 보기 ↗</em></a>
+ <ul class="cross" aria-label="묶음 할인"><li><b>10%</b><span>2개 페이지 묶음 할인<br>+ 스토리 2회</span></li><li><b>15%</b><span>3개 페이지 묶음 할인<br>+ 스토리 3회</span></li><li><b>20%</b><span>4개 이상 묶음 할인<br>+ 채널당 스토리 1회</span></li></ul>
+ <p class="note">VAT 별도입니다. 할인은 업로드비에만 들어가고 제작비는 따로입니다.</p>
+ <p class="ln"><a href="./sns-products?client=1" target="_blank" rel="noopener">SNS 상품 전체 ↗</a></p>
+</div>
+</section>
+
+<section class="s" data-toc="insta"><div class="w">
+ <h2>쓸 만한 사진이 없으면 <br>촬영부터 해드리겠습니다.</h2>
+ <div class="fds"><details class="fd"><summary><strong>촬영·제작</strong><span>카드뉴스, 릴스</span><b>견적 문의</b></summary><div class="fd-b"><div class="g3 g2 nb"><div><p>저희 스튜디오에서 기획, 촬영, 편집까지 합니다. 수정은 기획안 1회, 제작본 2회까지 됩니다.</p><table><tr><th>스탠다드</th><td>깔끔한 배경에 제품만</td></tr><tr><th>디럭스</th><td>기본 소품으로 연출</td></tr><tr><th>프리미엄</th><td>배경과 각도를 여러 개로</td></tr></table><p>카드뉴스는 기획 2일, 제작 2일 걸립니다. 릴스는 기획 2일, 제작 2~3일입니다. 방문 촬영은 약 1주 잡으시면 되고, 날짜는 같이 맞춥니다.</p><p class="ln"><a data-m="촬영·제작 견적" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">촬영·제작 카톡 문의 ↗</a></p></div><div><h4>제작 예시</h4><p>실제로 올린 게시물로 등급 차이를 보세요.</p><p class="ln"><a href="https://www.instagram.com/p/DTSSmg4lbe_/" target="_blank" rel="noopener">스탠다드 카드뉴스 ↗</a><a href="https://www.instagram.com/menwgirl/p/DfT3tEaj16i/" target="_blank" rel="noopener">디럭스 카드뉴스 ↗</a><a href="https://www.instagram.com/reel/DcSpRFqjlJ8/" target="_blank" rel="noopener">스탠다드 릴스 ↗</a><a href="https://www.instagram.com/travel_behappyhere/reel/DAQXxdEybHB/" target="_blank" rel="noopener">프리미엄 릴스 ↗</a><a href="./sns-products?client=1#prod-content" target="_blank" rel="noopener">제작 등급·진행 단계 ↗</a></p></div></div></div></details>
+<details class="fd"><summary><strong>개인 인플루언서</strong><span>체험단, 기자단</span><b>견적 문의</b></summary><div class="fd-b"><div class="g3 g2 nb"><div><p>업종에 맞는 분을 저희가 찾습니다. 직접 써 보고 글을 올리면 링크를 모아서 보내드립니다.</p><p class="ln"><a href="./sns-products?client=1#prod-review" target="_blank" rel="noopener">체험단·기자단 상세 ↗</a><a data-m="인플루언서·체험단 견적" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">체험단 카톡 문의 ↗</a></p></div><div><table><tr><th>제품 배송형 체험단</th><td>제품을 받아 써 보고 작성</td></tr><tr><th>방문형 체험단</th><td>매장 방문, 원고료 별도</td></tr><tr><th>기자단</th><td>보내주신 사진·원고로 작성</td></tr></table></div></div></div></details>
+<details class="fd"><summary><strong>기타 상품 14종</strong><span>상위노출, 플레이스, 당근, 지식인, 블로그 체험단 등</span><b>25,000원~</b></summary><div class="fd-b"><h3>하나만 따로 하셔도 됩니다</h3><ul class="xt"><li><a href="./products?client=1#v=rank_cafe" target="_blank" rel="noopener"><span>카페 상위노출</span><b>200,000원~</b></a></li><li><a href="./products?client=1#v=rank_blog" target="_blank" rel="noopener"><span>블로그 상위노출 (검색 5위 이내)</span><b>200,000원~</b></a></li><li><a href="./products?client=1#v=rank_blog_premium" target="_blank" rel="noopener"><span>프리미엄 블로그 상위노출 (1페이지 · 맞춤 원고 +30,000원)</span><b>120,000원~</b></a></li><li><a href="./products?client=1#v=rank_place" target="_blank" rel="noopener"><span>플레이스 상위노출</span><b>200,000원~</b></a></li><li><a href="./products?client=1#v=danggeun" target="_blank" rel="noopener"><span>당근 마케팅</span><b>25,000원~</b></a></li><li><a href="./products?client=1#v=jisin" target="_blank" rel="noopener"><span>지식인 배포</span><b>25,000원~</b></a></li><li><a href="./products?client=1#v=blog_exp" target="_blank" rel="noopener"><span>블로그 체험단</span><b>35,000원~</b></a></li><li><a href="./products?client=1#v=rank_jisin" target="_blank" rel="noopener"><span>지식인 상위노출</span><b>200,000원~</b></a></li><li><a href="./products?client=1#v=rank_web" target="_blank" rel="noopener"><span>웹 영역 상위노출</span><b>200,000원~</b></a></li><li><a href="./products?client=1#v=blog_influ" target="_blank" rel="noopener"><span>블로그 인플루언서 10건</span><b>680,000원~</b></a></li><li><a href="./products?client=1#v=blog_brand" target="_blank" rel="noopener"><span>브랜드 블로그 대행 (월)</span><b>400,000원~</b></a></li><li><a href="./products?client=1#v=daum" target="_blank" rel="noopener"><span>다음 카페</span><b>26,000원~</b></a></li><li><a href="./products?client=1#v=cafe_active" target="_blank" rel="noopener"><span>카페 활성화 관리</span><b>200,000원~</b></a></li><li><a href="./products?client=1#v=delete" target="_blank" rel="noopener"><span>비방글 삭제</span><b>150,000원~</b></a></li></ul><p class="note">카페·블로그 상위노출은 노출을 확인하신 뒤에 정산합니다.</p><p class="ln" style="margin-top:14px"><a href="./products?client=1" target="_blank" rel="noopener">전체 상품 단가표 ↗</a></p></div></details></div>
+</div></section>
+
+<section class="w" data-toc="terms" aria-label="거래 실적과 채널 규모"><div class="facts">
+ <div class="fa r"><h2>크몽 거래 실적</h2><dl>
+  <div><dt>크몽 평점, 리뷰 1,070건</dt><dd>4.8</dd></div>
+  <div><dt>크몽 누적 거래</dt><dd>4,418건</dd></div>
+ </dl></div>
+ <div class="fa"><h2>채널 규모</h2><dl>
+  <div><dt>진행 가능 네이버 카페</dt><dd>3,000개+</dd></div>
+  <div><dt>핫딜 게시판</dt><dd>160곳+</dd></div>
+  <div><dt>언론 매체</dt><dd>116개</dd></div>
+  <div><dt>대표 인스타 8곳 <br>합산 팔로워</dt><dd>221만</dd></div>
+ </dl></div>
+</div></section>
+
+<section class="s" id="terms"><div class="w">
+ <h2>상담 다음 날 원고를 보내드립니다.</h2>
+ <ol class="flow"><li><b>1일차 상담</b><p>업종과 목표, 예산을 듣고 채널과 등급을 같이 정합니다. 진행하시면 1:1 카톡방을 만듭니다.</p></li><li><b>2일차 원고 컨펌</b><p>원고와 사진을 보내드립니다. 수정은 2회까지 무료이고, 확인해 주신 원고만 올립니다.</p></li><li><b>순차 발행</b><p>일정대로 올리고 진행 상황은 카톡방에 남깁니다. 댓글과 쪽지는 24시간 동안 저희가 답합니다.</p></li><li><b>보고서와 A/S</b><p>올린 링크를 엑셀로 정리해서 보내드립니다. 삭제된 카페 글은 1개월까지 A/S 됩니다.</p></li></ol>
+ <div id="plan150"><h3 class="fd-h">4주 일정과 보고서 예시</h3>
+ <p class="note">카페 비중이 높은 160건 구성으로 잡은 예시입니다. 핫딜 구성은 건수가 달라 상담하면서 일정을 다시 잡습니다.</p>
+ <div class="fds"><details class="fd"><summary><strong>4주 발행 일정표</strong><span>예시 · 카페 105건, 핫딜 20건, 블로그 10건, 스레드 25건</span><b>160건</b></summary><div class="fd-b"><table class="cal"><caption>160건 4주 발행 일정 예시</caption><thead><tr><td></td><th scope="col">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col">목</th><th scope="col">금</th></tr></thead><tbody><tr><th scope="row">1주차<small>28건</small></th><td class="o"><b>상담</b></td><td class="o"><b>원고 컨펌</b></td><td><b>9건</b><span>카페 6</span><span>핫딜 2</span><span>스레드 1</span></td><td><b>10건</b><span>카페 6</span><span>블로그 2</span><span>스레드 2</span></td><td><b>9건</b><span>카페 6</span><span>핫딜 2</span><span>스레드 1</span></td></tr><tr><th scope="row">2주차<small>47건</small></th><td><b>8건</b><span>카페 6</span><span>스레드 2</span></td><td><b>10건</b><span>카페 7</span><span>핫딜 2</span><span>스레드 1</span></td><td><b>10건</b><span>카페 6</span><span>블로그 2</span><span>스레드 2</span></td><td><b>9건</b><span>카페 6</span><span>핫딜 2</span><span>스레드 1</span></td><td><b>10건</b><span>카페 6</span><span>블로그 2</span><span>스레드 2</span></td></tr><tr><th scope="row">3주차<small>46건</small></th><td><b>9건</b><span>카페 6</span><span>핫딜 2</span><span>스레드 1</span></td><td><b>9건</b><span>카페 7</span><span>스레드 2</span></td><td><b>9건</b><span>카페 6</span><span>핫딜 2</span><span>스레드 1</span></td><td><b>10건</b><span>카페 6</span><span>블로그 2</span><span>스레드 2</span></td><td><b>9건</b><span>카페 6</span><span>핫딜 2</span><span>스레드 1</span></td></tr><tr><th scope="row">4주차<small>39건</small></th><td><b>10건</b><span>카페 6</span><span>블로그 2</span><span>스레드 2</span></td><td><b>10건</b><span>카페 7</span><span>핫딜 2</span><span>스레드 1</span></td><td><b>10건</b><span>카페 6</span><span>핫딜 2</span><span>스레드 2</span></td><td><b>9건</b><span>카페 6</span><span>핫딜 2</span><span>스레드 1</span></td><td class="o"><b>종료<br>보고서</b></td></tr></tbody></table><p class="note">실제 날짜와 건수는 상담하면서 정합니다. 주말·야간은 건당 +10,000원이라 평일로만 잡았습니다.</p></div></details>
+<details class="fd"><summary><strong>종료보고서 견본</strong><span>날짜별 건수, 잔여, A/S, 발행 링크</span><b>예시</b></summary><div class="fd-b"><div class="rp"><div><div class="sh"><table><caption>■ 일자별 현황</caption><thead><tr><th scope="col">일자</th><th scope="col">실행</th><th scope="col">AS발생</th></tr></thead><tbody><tr><td>1주차 수</td><td>9</td><td>0</td></tr><tr><td>1주차 목</td><td>10</td><td>0</td></tr><tr><td>1주차 금</td><td>9</td><td>0</td></tr><tr><td>2주차 월</td><td>8</td><td>1</td></tr><tr><td>2주차 화</td><td>10</td><td>0</td></tr><tr><td>2주차 수</td><td>10</td><td>0</td></tr><tr><td>2주차 목</td><td>9</td><td>0</td></tr><tr><td>2주차 금</td><td>10</td><td>0</td></tr><tr><td>3주차 월</td><td>9</td><td>0</td></tr><tr><td>3주차 화</td><td>9</td><td>1</td></tr><tr><td>3주차 수</td><td>9</td><td>0</td></tr><tr><td>3주차 목</td><td>10</td><td>0</td></tr><tr><td>3주차 금</td><td>9</td><td>0</td></tr><tr><td>4주차 월</td><td>10</td><td>0</td></tr><tr><td>4주차 화</td><td>10</td><td>0</td></tr><tr><td>4주차 수</td><td>10</td><td>0</td></tr><tr><td>4주차 목</td><td>9</td><td>0</td></tr></tbody></table></div></div><div><div class="rp-t"><div class="sh"><table><caption>■ 전체 잔여 현황</caption><thead><tr><th scope="col">계약건수</th><th scope="col">실행합계</th><th scope="col">AS합계</th><th scope="col">잔여건수</th></tr></thead><tbody><tr><td>160</td><td>160</td><td>2</td><td>0</td></tr></tbody></table></div><div class="sh"><table><caption>■ AS 진행 현황</caption><thead><tr><th scope="col">AS 총합</th><th scope="col">AS 발행</th><th scope="col">잔여</th></tr></thead><tbody><tr><td>2</td><td>2</td><td>0</td></tr></tbody></table></div></div><p class="rp-m">표를 옆으로 밀면 조회수까지 보입니다.</p><div class="sh pb" tabindex="0" role="group" aria-label="발행 현황 예시 표"><table><caption>■ 발행 현황</caption><thead><tr><th scope="col">순번</th><th scope="col">업로드일</th><th scope="col">카페</th><th scope="col">카페 URL</th><th scope="col">제목</th><th scope="col">URL</th><th scope="col">조회수</th></tr></thead><tbody><tr><td>1</td><td>1주차 수</td><td>예시 카페 A</td><td>cafe.naver.com/예시A</td><td>(예시) ○○ 써보신 분 계신가요</td><td>cafe.naver.com/예시A/0001</td><td>000</td></tr><tr><td>2</td><td>1주차 수</td><td>예시 카페 B</td><td>cafe.naver.com/예시B</td><td>(예시) ○○ 고를 때 뭐부터 보세요?</td><td>cafe.naver.com/예시B/0002</td><td>000</td></tr><tr><td>3</td><td>1주차 수</td><td>예시 카페 C</td><td>cafe.naver.com/예시C</td><td>(예시) ○○ 처음 사는데 용량 고민이에요</td><td>cafe.naver.com/예시C/0003</td><td>000</td></tr><tr><td>4</td><td>1주차 수</td><td>예시 카페 D</td><td>cafe.naver.com/예시D</td><td>(예시) ○○ 비교하다가 정리해 봤어요</td><td>cafe.naver.com/예시D/0004</td><td>000</td></tr><tr><td>5</td><td>1주차 수</td><td>예시 카페 E</td><td>cafe.naver.com/예시E</td><td>(예시) ○○랑 △△ 중에 뭐가 나을까요</td><td>cafe.naver.com/예시E/0005</td><td>000</td></tr><tr><td>6</td><td>1주차 수</td><td>예시 카페 F</td><td>cafe.naver.com/예시F</td><td>(예시) ○○ 보관은 어떻게 하세요?</td><td>cafe.naver.com/예시F/0006</td><td>000</td></tr><tr><td>7</td><td>1주차 수</td><td>예시 카페 G</td><td>cafe.naver.com/예시G</td><td>(예시) ○○ 이번 주 할인 정보</td><td>cafe.naver.com/예시G/0007</td><td>000</td></tr><tr><td>8</td><td>1주차 수</td><td>예시 카페 H</td><td>cafe.naver.com/예시H</td><td>(예시) ○○ 묶음 구성 가격 정리</td><td>cafe.naver.com/예시H/0008</td><td>000</td></tr></tbody></table></div><p class="note">업체명, 카페, 제목, URL, 건수는 모두 예시입니다. 000에는 실제 조회수가 들어갑니다. 여기는 8번까지만 실었고, 실제 보고서에는 160번까지 다 들어갑니다.</p></div></div></div></details></div></div>
+ <div class="fq as" id="as-table"><h2>상품 관련 <br>많이 물어보시는 것</h2><div><details open><summary>카페 글이 삭제되면 다시 올려주시나요?</summary><p>1개월 안에 삭제되면 기존 원고로 1번 무료로 다시 올립니다.</p><p>1+1로 더 올린 글과 링크를 따로 넣은 카페 바이럴 글은 A/S가 안 됩니다(정보공유형은 링크가 있어도 됩니다). 지워진 카페에 다시 올리는 것도 안 됩니다.</p></details><details><summary>핫딜 글이 삭제되면요?</summary><p><b>카페 핫딜</b> 2시간 안에 삭제되면 하위 등급으로 다시 진행합니다. 스탠다드는 하위 등급이 없어서 올릴 카페를 같이 다시 정합니다. 2시간이 지난 글과 댓글 작업은 안 됩니다.</p><p><b>커뮤니티 핫딜</b> 3시간 안에 삭제되면 하위 커뮤니티로 다시 진행합니다. 조회수 1천 이상이면서 1시간 이상 올라가 있던 글은 안 됩니다. 루리웹·에펨코리아·아카라이브는 1시간 이후, 더쿠·뽐뿌·인스티즈는 전부 안 됩니다.</p></details><details><summary>커뮤니티 일반 배포, 스레드, 블로그도 A/S가 되나요?</summary><p><b>커뮤니티 일반 배포</b> 24시간 안에 삭제되면 다시 진행합니다. 야간에 올린 글은 다음 날 처리합니다. 24시간이 지난 글은 안 됩니다.</p><p><b>스레드</b> 발행이 안 된 건은 다시 진행합니다. 조회수·도달수가 적게 나온 경우는 안 됩니다.</p><p><b>블로그</b> 올린 링크를 모아 보고서로 드립니다. 원고 컨펌 후 수정과 상위노출은 안 됩니다.</p></details><details><summary>기사가 나간 뒤에도 고칠 수 있나요?</summary><p>안 됩니다. 언론 기사는 송출 후 수정·삭제·환불이 안 되니 송출 전에 원고를 확인해 주시면 됩니다.</p></details><details><summary>중간에 그만두면 환불되나요?</summary><p>카페 바이럴은 남은 건수 금액의 50%까지 돌려드립니다. 발행 전이라도 원고를 썼으면 원고비는 빠집니다.</p><p>핫딜은 결제 후 환불이 어렵고, 언론은 기사가 나가면 환불이 안 됩니다.</p></details><details><summary>결제는 언제 하나요?</summary><p>일반 배포와 핫딜은 진행 전에 정산합니다. 언론 PR은 기사가 나간 뒤, 카페·블로그 상위노출은 노출을 확인하신 뒤에 정산합니다. 세금계산서는 모두 발행합니다.</p></details><details><summary>주말이나 야간에도 올릴 수 있나요?</summary><p>네. 카페, 핫딜, 스레드는 건당 +10,000원입니다. 야간은 18시 이후입니다.</p></details><details><summary>대면 미팅도 가능한가요?</summary><p>네. 온라인으로 끝낼 수도 있지만, 예산이나 채널을 같이 잡고 싶으시면 담당자가 직접 찾아뵙고 현재 검색 상황과 진행 안을 맞춰 드립니다. (지방은 화상 미팅)</p></details></div></div>
+</div></section>
+
+<section class="s" data-toc="terms"><div class="w fq"><h2>계약 전에 <br>많이 물어보시는 것</h2><div><details open><summary>1+1으로 주시면 남는 게 있으세요?</summary><p>카페 원고와 발행, 인스타 업로드, 촬영까지 외주 없이 저희가 합니다. 중간에 빠지는 마진이 없으니 그만큼 건수로 더 드립니다.</p></details><details><summary>촬영, 카페, 인스타를 따로 맡기면 안 되나요?</summary><p>따로 맡기셔도 됩니다. 같이 맡기시면 찍은 사진을 인스타와 카페에 바로 쓰고, 일정도 저희한테만 물어보시면 됩니다.</p></details><details><summary>검색하면 무조건 위에 나오나요?</summary><p>아닙니다. 카페 바이럴과 블로그 배포는 순위를 약속드리지 않습니다. 상위노출 상품이 따로 있습니다.</p></details><details><summary>왜 월 100곳까지만 받으세요?</summary><p>담당자 한 명이 맡는 업체 수가 많아지면 컨트롤하거나 신경 써 드리기가 어렵기 때문입니다.</p></details><details><summary>저희한테 어떤 채널이 맞는지 모르겠어요.</summary><p>신청서에서 ‘아직 잘 모르겠어요’를 고르시면 됩니다. 업종과 예산을 여쭤보고 채널과 건수를 짜서 보내드립니다.</p></details><details><summary>샘플만 받아보고 안 해도 되나요?</summary><p>네, 괜찮습니다. 샘플 비용도 안 받습니다.</p></details><details><summary>안 받는 업종도 있나요?</summary><p>고위험 업종은 단가가 다르게 책정되니 상담 주시면 됩니다.</p></details></div></div></section>
+
+<section class="end" id="contact" data-toc="terms"><div class="w">
+ <div><h2>원고 1건 먼저 받아보고 정하세요.</h2><p class="lead">브랜드명, 성함, 연락처, 원하시는 채널만 적어주세요. 언론 PR은 카톡이나 전화로 말씀해 주시면 됩니다.</p></div>
+ <div><div class="btns"><a class="b b1" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">우리 브랜드 원고 1건 먼저 받기</a><a class="b b2" data-k href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a></div><p class="small">24시간 안에 1건 무료로 보내드립니다. 계약 의무는 없습니다.</p><a class="tel" href="tel:18009014">전화 1800-9014</a></div>
+</div></section>
+
+<section class="bc" id="cards" data-toc="terms" aria-label="담당자 명함">
+ <figure class="bc-j"><a href="./assets/img/cards/card-jang.jpg" target="_blank" rel="noopener" title="명함 크게 보기"><img src="./assets/img/cards/card-jang.jpg" width="1000" height="1250" loading="lazy" alt="강한사람들 장지선 팀장 명함. 대표번호 1800-9014, 휴대전화 010-9284-9609"></a><figcaption>네이버·검색·언론 담당 <a href="mailto:wkdwltjs26@strongpeople.co.kr">wkdwltjs26@strongpeople.co.kr</a><a data-m="네이버·검색·언론 상담" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">강한사람들 카톡 상담 ↗</a></figcaption></figure>
+ <figure class="bc-p"><a href="./assets/img/cards/card-park.jpg" target="_blank" rel="noopener" title="명함 크게 보기"><img src="./assets/img/cards/card-park.jpg" width="1000" height="1250" loading="lazy" alt="그느드컴퍼니 박지현 팀장 명함. 대표번호 1800-9014, 휴대전화 010-2878-4616"></a><figcaption>인스타·SNS 담당 <a href="mailto:qkrwl6309@strongpeople.co.kr">qkrwl6309@strongpeople.co.kr</a><a data-m="인스타·SNS 상담" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">그느드컴퍼니 카톡 상담 ↗</a></figcaption></figure>
+</section>
+</main>
+<footer><div class="w">(주)강한사람들 · 그느드컴퍼니<br>서울 영등포구 당산로 49길 22 현대리버사이드 2층 (당산역 도보 3분)<br>대표번호 <a href="tel:18009014">1800-9014</a><br>표기 단가 VAT 별도</div></footer>
+<aside class="qb" id="qb" aria-label="고른 예산" hidden><div class="w"><p role="status"><strong id="qbA"></strong><mark id="qbN"></mark><span id="qbD"></span></p><a class="b b1" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">원고 1건 먼저 받기</a><a class="b b2" data-k="" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">이 구성 상담하기</a><button type="button" id="qbX" aria-label="고른 예산 바 닫기">×</button></div></aside>
+<nav class="bar" aria-label="빠른 문의"><a class="b t" href="tel:18009014">전화</a><a class="b b2" data-k href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a><a class="b b1" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">무료 샘플 받기</a></nav>
+<div class="toast" id="toast" role="status"></div>
+<script src="./assets/member.js?v=2"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var id = function (i) { return document.getElementById(i); };
+  var brand = document.getElementById('brand'), real = document.getElementById('real');
+  var re = document.getElementById('re'), egs = $('.eg button');
+  var touched = false, halted = false, timers = [];
+  var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* 화면에 없는 요소는 건너뛴다. 한 곳이 비어도 카톡 복사 등 뒤 기능은 그대로 돈다 */
+  function hear(e, t, f) { if (e) e.addEventListener(t, f); }
+  function name() { return brand ? brand.value.trim() : ''; }
+  function paint() {
+    var n = name();
+    $('[data-b]').forEach(function (e) { e.textContent = n || '우리 브랜드'; });
+    egs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.textContent === n)); });
+    if (real) real.href = 'https://search.naver.com/' + (n ? 'search.naver?query=' + encodeURIComponent(n) : '');
+  }
+  function set(key, on) {
+    var s = document.querySelector('.slot[data-s="' + key + '"]');
+    if (s) s.classList.toggle('on', on);
+    document.querySelector('.sw[data-c="' + key + '"]').setAttribute('aria-pressed', String(on));
+  }
+  function label() { if (re) re.textContent = timers.length || document.querySelector('.slot.on') ? '비우기' : '다시 보기'; }
+  function stop() { halted = true; timers.forEach(clearTimeout); timers = []; label(); }
+  /* 1.2초마다 한 칸씩 채운다. 채널 버튼을 누르면 멈추고, 브랜드명을 적는 동안에는 계속 채운다. */
+  function play() {
+    timers = $('.sw').map(function (b, i) {
+      return setTimeout(function () { set(b.dataset.c, true); if (i === 4) timers = []; label(); }, (i + 1) * 1200);
+    });
+    label();
+  }
+  function fill() { $('.sw').forEach(function (b) { set(b.dataset.c, true); }); label(); }
+  hear(brand, 'input', paint);
+  /* 한글 조합 중 Enter 도 받도록 글자가 확정된 뒤(다음 틱)에 채운다 */
+  function show() { stop(); if (!touched) fill(); }
+  hear(brand, 'keydown', function (e) { if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); setTimeout(function () { paint(); show(); brand.blur(); }, 0); } });
+  egs.forEach(function (b) { b.addEventListener('click', function () { if (brand) brand.value = b.textContent; paint(); show(); }); });
+  $('.sw').forEach(function (b) {
+    b.addEventListener('click', function () {
+      /* 자동으로 채운 칸은 고객이 고른 게 아니다. 첫 클릭 때 비우고 누른 것만 켠다 */
+      if (!touched) $('.sw').forEach(function (x) { set(x.dataset.c, x === b); });
+      else set(b.dataset.c, b.getAttribute('aria-pressed') !== 'true');
+      touched = true; stop();
+    });
+  });
+  hear(re, 'click', function () {
+    var clear = re.textContent === '비우기';
+    stop(); touched = false;
+    if (clear) { $('.sw').forEach(function (b) { set(b.dataset.c, false); }); label(); }
+    else if (still) fill();
+    else play();
+  });
+  var slots = document.querySelector('.slots');
+  if (!slots) halted = true;
+  else if (still) fill();
+  else if (!window.IntersectionObserver) play();
+  else new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); if (!halted) play(); } }, { threshold: .2 }).observe(slots);
+  paint();
+
+  hear(real, 'click', function (e) { if (brand && !name()) { e.preventDefault(); brand.focus(); say('브랜드명을 먼저 적어주세요.'); } });
+
+  /* 사례 업종 버튼 */
+  var fts = $('.ft button');
+  fts.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.dataset.f;
+      fts.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      $('.pf li,#more a').forEach(function (e) { e.hidden = f ? e.dataset.i !== f : !('top' in e.dataset); });
+    });
+  });
+
+  /* 예산 탭 */
+  var tabs = $('.seg [role=tab]');
+  function pick(t, focus) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+      var q = id(x.getAttribute('aria-controls'));
+      if (q) q.hidden = !on;
+    });
+    if (focus) t.focus();
+    var p = id(t.getAttribute('aria-controls')), dd = p ? $('dd', p) : [], a = qb && qb.querySelector('[data-k]'), k = p && p.querySelector('[data-k]');
+    if (!a || !k || dd.length < 2 || !id('qbA') || !id('qbN') || !id('qbD')) return;
+    id('qbA').textContent = t.firstChild.textContent; id('qbN').textContent = '총 ' + p.dataset.n;
+    id('qbD').textContent = '신청 ' + dd[0].textContent + ' + 무료 ' + dd[1].textContent;
+    a.dataset.k = k.dataset.k;
+    qb.hidden = false; document.documentElement.classList.add('qb-on');
+  }
+  /* 고른 예산 바. 닫으면 예산을 다시 고를 때까지 나오지 않는다 */
+  var qb = id('qb');
+  hear(id('qbX'), 'click', function () {
+    qb.hidden = true; document.documentElement.classList.remove('qb-on');
+    var t = document.querySelector('.seg [aria-selected=true]');
+    if (t) t.focus({ preventScroll: true });
+  });
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { pick(t); });
+    t.addEventListener('keydown', function (e) {
+      var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+
+  /* 카톡은 문구를 미리 채울 수 없어, 이 화면에서 고른 내용을 복사해 둔다 */
+  var toast = document.getElementById('toast'), tt;
+  function hush(ms) { clearTimeout(tt); tt = setTimeout(function () { if (toast) toast.classList.remove('on'); }, ms); }
+  function say(m) { if (!toast) return; toast.textContent = m; toast.classList.add('on'); hush(5000); }
+  /* 카톡 새 탭에 가 있는 동안은 안내를 지우지 않고, 돌아온 뒤 6초 더 보여준다 */
+  document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(tt); else if (toast && toast.classList.contains('on')) hush(6000); });
+
+  /* 담당자 링크(?m=): member.js 가 전화 링크 title 에 남긴 '이름 번호'를 읽어 카톡 버튼도 그 담당자 전화로 돌린다 */
+  var telA = document.querySelector('a[href^="tel:"]');
+  var me = document.documentElement.classList.contains('sp-member') && telA ? telA.title : '';
+  function copy(t, ok, no) {
+    function old() {
+      var x = document.createElement('textarea'), done = false;
+      x.value = t; x.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(x); x.select();
+      try { done = document.execCommand('copy'); } catch (e) {}
+      x.remove(); (done ? ok : no)();
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, old); else old();
+  }
+  $('a[data-k],a[data-m]').forEach(function (a) {
+    var box = a.closest('.pp .btns'), tip = null; /* 복사 안내는 예산 구성 버튼 아래에만 둔다. 나머지는 누른 뒤 토스트로 알린다 */
+    if (me) {
+      a.href = telA.href; a.removeAttribute('target');
+      a.textContent = a.textContent.replace('이 구성 상담하기', '이 구성 전화 상담').replace('카톡', '전화').replace(' ↗', '');
+    }
+    if (box) {
+      tip = document.createElement('p'); tip.className = 'cp'; tip.setAttribute('role', 'status');
+      tip.textContent = me ? '누르시면 ' + me.replace(' ', ' 담당 ') + '로 연결됩니다.' : '구성이 복사됩니다. 카톡창에 붙여넣어 주세요.';
+      box.after(tip);
+    } else a.title = me || '문의 내용이 복사됩니다. 카톡창에 붙여넣어 주세요.';
+    a.addEventListener('click', function () {
+      var on = touched ? $('.sw[aria-pressed=true]').map(function (b) { return b.textContent; }) : [];
+      var m = ['핫딜 제안서 보고 문의드립니다.'];
+      if (name()) m.push((egs.some(function (b) { return b.textContent === name(); }) ? '업종: ' : '브랜드: ') + name());
+      if (on.length) m.push('관심 채널: ' + on.join(', '));
+      if (a.dataset.m) m.push('문의: ' + a.dataset.m);
+      else if (a.dataset.k) m.push('예산: ' + a.dataset.k);
+      if (me) m.push('담당: ' + me);
+      function tell(t) { say(t); if (tip) { tip.textContent = t; tip.classList.add('on'); } }
+      copy(m.join('\n'), function () { tell(me ? '복사했습니다. ' + me.replace(' ', ' 담당 ') + '에게 문자로 보내셔도 됩니다.' : '복사했습니다. 카톡창에 붙여넣어 주세요.'); },
+        function () { tell('복사가 안 됐습니다. 이렇게 보내주세요. ' + m.join(' / ')); });
+    });
+  });
+
+  /* 접힌 단가로 가는 링크(비교표 채널명, #cafe-plus 주소)는 그 칸을 펼친 뒤 이동한다 */
+  function unfold(h) { var d = h && document.getElementById(h.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; return d; }
+  $('a[href^="#"]').forEach(function (a) { a.addEventListener('click', function () { unfold(a.hash); }); });
+  addEventListener('hashchange', function () { unfold(location.hash); });
+  /* 불러오는 중에 부드러운 스크롤이 걸리면 도착 위치를 지나친다. 다 불러온 뒤 위치를 맞추고 켠다 */
+  var to = unfold(location.hash);
+  addEventListener('load', function () { document.fonts.ready.then(function () { if (to) to.scrollIntoView(); document.documentElement.classList.add('rdy'); }); });
+
+  /* 목차: 화면 위에서 35% 지점에 걸린 구역을 표시한다. */
+  var toc = document.querySelector('.toc'), links = toc ? $('a', toc) : [], now = '';
+  function mark(id) {
+    if (id === now) return;
+    now = id;
+    links.forEach(function (a) {
+      if (a.hash !== '#' + id) { a.removeAttribute('aria-current'); return; }
+      a.setAttribute('aria-current', 'true');
+      if (toc.scrollWidth > toc.clientWidth) toc.scrollTo({ left: a.offsetLeft - (toc.clientWidth - a.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' });
+    });
+  }
+  mark('first');
+  if (window.IntersectionObserver) {
+    var parts = $('main>section'), seen = parts.map(function () { return false; });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { seen[parts.indexOf(e.target)] = e.isIntersecting; });
+      var i = seen.lastIndexOf(true);
+      if (i > -1) mark(parts[i].dataset.toc || parts[i].id);
+    }, { rootMargin: '-35% 0px -65% 0px' });
+    parts.forEach(function (p) { io.observe(p); });
+  }
+  /* 파란 구역 위에 놓인 점만 흰색으로 바꾼다 */
+  var wide = matchMedia('(min-width:1420px)'), darks = $('.bud,.end'), wait = 0;
+  function tint() {
+    wait = 0;
+    if (!wide.matches) return;
+    var ds = darks.map(function (d) { return d.getBoundingClientRect(); });
+    var ys = links.map(function (a) { var r = a.getBoundingClientRect(); return r.top + r.height / 2; });
+    links.forEach(function (a, i) { a.classList.toggle('inv', ds.some(function (d) { return d.top <= ys[i] && ys[i] < d.bottom; })); });
+  }
+  function ask() { if (!wait) wait = requestAnimationFrame(tint); }
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); ask();
+})();
+</script>
+<script src="./assets/apply.js?v=6" defer></script>
+<script src="./assets/track.js?v=6" defer></script>
+</body>
+</html>
