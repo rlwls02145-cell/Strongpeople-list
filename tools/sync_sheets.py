@@ -92,10 +92,11 @@ def price_rows(c):
             continue
         seen.add(name)
         hot.append([r[0], '', r[2], name, r[4], r[5], mem(r[6])])
+    ok = lambda r: '일베' not in str(r[1])  # 일베는 취급하지 않는다(2026-12-26 대표 지시). 시트에 남아 있어도 넣지 않는다
     return {
         'cafe_hotdeal': hot,
-        'comm_hotdeal': [[r[0], '', r[2], r[1], '', '', mem(r[3])] for r in c['commHotdeal']],
-        'comm_general': [[r[0], '', r[4], r[1], r[3] or '-', r[2], mem(r[5])] for r in c['commGeneral']],
+        'comm_hotdeal': [[r[0], '', r[2], r[1], '', '', mem(r[3])] for r in c['commHotdeal'] if ok(r)],
+        'comm_general': [[r[0], '', r[4], r[1], r[3] or '-', r[2], mem(r[5])] for r in c['commGeneral'] if ok(r)],
     }
 
 

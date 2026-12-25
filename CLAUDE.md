@@ -88,7 +88,7 @@
 | `cafe.html` | 카페 총정리 리스트 | **PC 는 표, 모바일은 한 줄 1건 리스트(2026-12-17 대표 지시, 버튼 전환) · 발행 표기 `발행 가능`/`발행 별도 문의`(2026-12-17 대표 지시) · 견적 복사에 카페 링크 포함**, **추천 카페 12곳 상단 고정(`assets/recommended.json`) + 지연 렌더(처음 추천 12+일반 100행, 스크롤 시 150행씩 자동 이어붙임·전체(3,000개+) 도달 가능)**, **업종 11탭 + VIP/VVIP/핫딜 탭(업종과 중복 노출)**, `?tab=vip` · `?tab=vvip` · `?tab=cat-N` 지원, `cafe_data.json` 사용 |
 | `sns-products.html` | SNS 상품 안내 | 왼쪽 7메뉴 뷰 전환(1개 섹션만 표시). 대표 파워페이지 8(2열×4줄, `assets/pp8.js`·`pp8.css`, products 06 카드와 같은 디자인, 인스타 제작 예시·인사이트 캡처 포함) · 스레드 1·2·3단계(스레드 레퍼런스 포함) · 패키지·추가·제작·네이버는 상품별 탭 + 단가표 즉시 노출 + 조건·주의사항 접이식 · 파워페이지 채널 탐색만 모달 |
 | `instagram.html` | 인스타 리스트(106곳 · 팔로워·단가) | `followers.json` 값이 화면 값보다 우선 |
-| `references.html` | 대표 레퍼런스 | `references_data.json` 건수 그대로 표기(현재 카페 611 / 핫딜 390 / 스레드 63, 초기 HTML 숫자도 같은 값으로 맞춰 로딩 깜빡임 방지), `?tab=cafe|hotdeal|thread`, `?type=정보형|질문형|후기형`, `?group=병의원` |
+| `references.html` | 대표 레퍼런스 | `references_data.json` 건수 그대로 표기(현재 카페 610 / 핫딜 390 / 스레드 63, 초기 HTML 숫자도 같은 값으로 맞춰 로딩 깜빡임 방지), `?tab=cafe|hotdeal|thread`, `?type=정보형|질문형|후기형`, `?group=병의원` |
 | `guide.html` | 상품별 작성 가이드 | 공통 가이드 폐지(2026-12-17 대표 지시). `guide.html?client=1` = 7개 상품(카페 바이럴·SNS확장형·스레드·블로그·언론·핫딜·당근) 선택 화면만. `?product=`(또는 `?type=`·`?item=`)`cafe\|cafe-sns\|thread\|blog\|press\|hotdeal\|danggeun` = 그 상품 단독 페이지(다른 상품 DOM 제거). 4단: ① 제목+작성 폼 한 장(예시·추가금 설명 토글, VIP/VVIP는 `cafe.html?tab=vip\|vvip` 연결) ② 채널 연동(`cafe.html`의 `[선택한 카페로 가이드 작성]` → `희망 카페` 자동 채움, 리스트 없는 상품은 생략) ③ 잘된 예시 ④ 레퍼런스 버튼 1개. 상담 중인 업체용이라 카카오 채널 버튼을 두지 않는다. **[작성 내용 복사]의 항목 이름·필드 id는 원고 자동화(1호기)가 읽으므로 바꾸지 않는다.** 검사: `tools/check_guide.py` |
 | `references-extra.html` | (폐지) `references.html?tab=press|blog` 로 넘기는 리디렉션 문서. 지식인·블로그 상위노출 캡처형은 통합하지 않음 | `?tab=` 은 무시하고 `press` 기본 |
 | `package-hotdeal.html` | 핫딜 패키지 안내 | 리뷰 작업 + 사전 배포, 서비스 조건, 진행 조건 |
@@ -160,7 +160,7 @@
 - `cafe.html`은 로드 시 `IDX`(카페 객체 → 원본 인덱스) 맵을 만들어 선택 상태를 관리한다.
 
 ### 그 외
-- `data.json`: `cafe_hotdeal` 49 / `comm_hotdeal` 81 / `comm_general` 39 (파일 원본 169건 · `index.html`이 `일베` 채널 2건(핫딜 1·일반 1)을 걸러 화면은 커뮤니티 80 / 일반 38, 합 167채널)
+- `data.json`: `cafe_hotdeal` 49 / `comm_hotdeal` 80 / `comm_general` 38 (합 167채널. `일베` 2건은 2026-12-26 파일에서 삭제했고 `sync_sheets.py`가 시트에 남아 있어도 넣지 않는다)
 - `press_data.json`: `cats` 11 / `rows` 265(파일 전체 · 중단 제외 263지면, 116개 매체)
 - `references_data.json`: 탭 `cafe`·`hotdeal`·`thread`·`danggeun`·`blog`·`insta`. 자동 수집은 `tools/sync_references.py`(주 1회 `sync-references.yml`, 소스 `data/cafe_feed.json` + 공개 시트 5종, 한 회차 약 17분·0.6초 간격, 진행 상태 `data/sync_state.json`)가 **덧붙이기만** 한다 — 기존 행은 지우지 않고 자동 행에는 `a:1`이 붙는다. 선정: 3개월 내 살아 있는 글 중 조회 1,000+ 또는 댓글 10+, 카테고리당 최대 50건, 같은 카테고리가 50건이면 독립 그룹으로 자동 분리, 10건 미만이면 3개월 이전 우수 건으로 보충. 카페 병의원 완화 기준 500+/5+ · 독립 그룹(🏥 병의원) 예외 (핫딜 병의원 2건은 기타 유지). 스레드는 `threads.com/share/…`를 최종 주소로 바꿔 `/@아이디/post/코드` 기준으로 중복을 막는다. 인스타는 누적 데이터 `data/insta_posts.json`에 매달 쌓고 `tools/build_insta_top4.py`가 계정당 카드뉴스 Top 2 + 릴스 Top 2만 제안서(`proposal.html`)·`precision.js`에 반영한다. **당근마켓은 조회수 100 미만 글을 수록하지 않는다**(`sync_references.py`의 `DG_MIN_VIEWS=100`, 정본 `references_data.json` 동일 적용 · 2026-12-15 대표 지시).
 - **시트 자동 반영**: `.github/workflows/sync-sheets.yml`(매일 12:00 KST + 수동)이 `tools/sync_sheets.py`를 실행한다. `tools/sheet_snapshot.json`과 비교해 시트에서 바뀐 칸만 반영하므로 웹에서 손으로 고친 값은 남는다.

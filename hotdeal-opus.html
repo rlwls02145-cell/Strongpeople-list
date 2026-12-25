@@ -238,6 +238,7 @@ dialog::backdrop{background:#0F1115A6}
     <details><summary>AS 규정</summary><div><ul class="rules" id="rules"></ul></div></details>
     <details><summary>유의사항</summary><div><ul class="dots">
       <li>온라인 판매 페이지가 있고 네이버 쇼핑 최저가로 노출되는 상품만 진행합니다.</li>
+      <li>강사모는 본문 링크 불가, 맘이베베는 스마트스토어 링크 불가입니다.</li>
       <li>커뮤니티 핫딜 채널 중 장수왕은 상품 구매비가 별도입니다.</li>
       <li>일반배포 원고는 300자입니다.</li>
       <li>커뮤니티는 동시 다업체 진행이 안 됩니다.</li>
@@ -267,7 +268,7 @@ dialog::backdrop{background:#0F1115A6}
   <button type="button" class="clr" id="clear">비우기</button>
   <div class="do">
     <button type="button" class="btn" id="copy">카톡용 복사</button>
-    <a class="btn" id="guide" href="./guide.html?product=hotdeal&from=hotdeal">가이드 쓰기</a>
+    <a class="btn" id="guide" href="./guide.html?product=hotdeal&from=hotdeal&back=v1">가이드 쓰기</a>
     <button type="button" class="btn red" id="quote">견적서</button>
   </div>
 </div></div>
@@ -303,7 +304,7 @@ var AS={
  comm:['ok','AS 가능 · 3시간 이내','커뮤니티 핫딜','3시간 이내 삭제 건은 AS합니다. 조회수 1천 이상·1시간 이상 게시된 글은 불가합니다.'],
  lim:['lim','AS 제한 · 1시간까지','루리웹 · 에펨코리아 · 아카라이브','게시 1시간 이후에는 AS가 없습니다.'],
  no:['no','AS 불가','더쿠 · 뽐뿌 · 인스티즈','삭제돼도 AS가 없습니다.'],
- gen:['ok','AS 가능 · 24시간 기준','커뮤니티 일반배포','24시간 게시를 기준으로 AS합니다.']};
+ gen:['ok','AS 가능 · 24시간 기준','커뮤니티 일반배포','24시간 게시를 기준으로 AS합니다. 야간 발행 건은 다음날 처리합니다.']};
 /* 자주 쓰는 줄임말 검색 */
 var ALIAS={'에펨코리아':'펨코','디시인사이드':'디씨 dc','여성시대':'여시','오늘의유머':'오유','웃긴대학':'웃대','인스티즈':'인티','아카라이브':'아카','디젤매니아':'디매','엠팍(MLB파크)':'mlb파크','mlb파크':'엠팍','네이트판':'판','클리앙':'클량'};
 var ALL=[],BY={},cart={},night=false,st={cat:'all',band:-1,q:'',sort:'low',rec:false,cart:false};
@@ -334,6 +335,9 @@ function load(){
 function restore(){
   try{var o=JSON.parse(sessionStorage.getItem(KEY)||'{}');night=!!o.night;
     Object.keys(o.cart||{}).forEach(function(k){var v=o.cart[k];if(BY[k]&&v.q>0)cart[k]={q:Math.min(99,v.q|0),g:!!v.g}})}catch(e){}
+  /* 가이드에서 × 로 지운 채널은 장바구니에서도 뺀다 */
+  if(new URLSearchParams(location.search).get('from')==='guide')try{var gl=JSON.parse(sessionStorage.getItem('sp_guide_hotdeal_v1')).list.map(function(x){return x.k});
+    Object.keys(cart).forEach(function(k){if(cart[k].g&&gl.indexOf(k)<0)delete cart[k]});save();history.replaceState(null,'',location.pathname+(CLIENT?'?client=1':''))}catch(e){}
   $('#night').checked=night;
 }
 function save(){try{sessionStorage.setItem(KEY,JSON.stringify({cart:cart,night:night}))}catch(e){}}
@@ -421,7 +425,7 @@ function label(x){return x.cn+(x.b?' · '+x.b:'')}
 function lines(r){
   var o=r.list.map(function(i,n){return (n+1)+'. '+i.x.n+' ('+label(i.x)+') '+won(i.x.p)+' × '+i.q+'건 = '+won(i.x.p*i.q)});
   if(r.night)o.push('야간·주말 추가 '+won(NIGHT)+' × '+r.n+'건 = '+won(r.night));
-  if(r.free)o.push('[혜택] +'+r.free+'건 1+1 무료 (하위 등급 · 상담 시 확정) 0원');
+  if(r.free)o.push('[혜택] +'+r.free+'건 1+1 무료 (동일·하위 등급 카페 핫딜 · 카페는 상담 시 확정) 0원');
   o.push('','합계 '+won(r.sum)+' (VAT 별도)','VAT 포함 총액 '+won(r.sum+r.vat));
   if(king(r))o.push('장수왕 상품 구매비 별도');
   return o;
@@ -438,7 +442,7 @@ function qdraw(){
   '<table class="num"><thead><tr><th scope="col">채널</th><th scope="col">단가</th><th scope="col">건수</th><th scope="col">금액</th></tr></thead><tbody>'+
   r.list.map(function(i){return tr(i.x.n,label(i.x),won(i.x.p),i.q,won(i.x.p*i.q))}).join('')+
   (r.night?tr('야간·주말 추가','',won(NIGHT),r.n,won(r.night)):'')+
-  (r.free?tr('[혜택] +'+r.free+'건 1+1 무료','하위 등급 · 상담 시 확정','0원',r.free,'0원','bn'):'')+'</tbody></table>'+
+  (r.free?tr('[혜택] +'+r.free+'건 1+1 무료','동일·하위 등급 카페 핫딜 · 카페는 상담 시 확정','0원',r.free,'0원','bn'):'')+'</tbody></table>'+
   '<div class="tot num"><div><span>합계 (VAT 별도)</span><b>'+won(r.sum)+'</b></div><div><span>VAT 10%</span><span>'+won(r.vat)+'</span></div><div class="big"><span>VAT 포함 총액</span><span>'+won(r.sum+r.vat)+'</span></div></div>'+
   (king(r)?'<p class="note">장수왕은 상품 구매비가 별도입니다.</p>':'');
 }
@@ -465,7 +469,7 @@ document.addEventListener('change',function(e){
   paint(id,'[data-g]');
 });
 [].forEach.call(document.querySelectorAll('dialog'),function(d){d.addEventListener('click',function(e){if(e.target===d){var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})});
-$('#oneBtn').onclick=function(){tip('1+1 무료 조건','일반배포 제외 하위 등급 무료 건은 상담 시 확정')};
+$('#oneBtn').onclick=function(){tip('1+1 무료 조건','커뮤니티 핫딜·카페 골드·로얄 1건마다 디럭스 카페 핫딜 1건, 카페 디럭스·스탠다드 1건마다 스탠다드 카페 핫딜 1건을 무료로 더 올립니다. 일반배포는 1+1에서 빠집니다. 무료 건이 올라갈 카페는 상담에서 정합니다.')};
 $('#q').oninput=function(){st.q=norm(this.value);refresh()};
 $('#sort').onchange=function(){st.sort=this.value;draw()};
 $('#recBtn').onclick=function(){st.rec=!st.rec;refresh()};

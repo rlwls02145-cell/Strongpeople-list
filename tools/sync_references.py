@@ -282,6 +282,7 @@ def normalize_existing(data, cache):
 
 # 대표 지시(2026-12-21)로 영구 제외한 글. 다시 수집돼도 싣지 않는다.
 EXCLUDE_TITLES = ("예나 봤는데", "공짜로 가져가라는 지하철 광고")
+EXCLUDE_URLS = ("cafe.naver.com/smartbargain/1881439",)  # 댓글에 광고 신고가 달린 글(2026-12-26 대표 지시)
 
 
 def is_blocked(tab, cat):
@@ -294,7 +295,8 @@ def drop_blocked(data):
     for tab in list(data):
         for g in data[tab]:
             n0 = len(g["rows"])
-            g["rows"] = [r for r in g["rows"] if not any(x in str(r.get("n", "")) for x in EXCLUDE_TITLES)]
+            g["rows"] = [r for r in g["rows"] if not any(x in str(r.get("n", "")) for x in EXCLUDE_TITLES)
+                         and not str(r.get("u", "")).endswith(EXCLUDE_URLS)]
             removed += n0 - len(g["rows"])
         data[tab] = [g for g in data[tab] if g["rows"]]
     for tab, cats in BLOCKED_CATS.items():
