@@ -23,6 +23,24 @@
       } catch (e) {}
     };
     send('view');
+    // 10초 이상 열람: 화면에 보이는 시간만 합산해 1회. kind 는 view 그대로, path 끝 #10s
+    var left = 10000, since = 0, timer = null;
+    var watch = function () {
+      if (document.visibilityState === 'visible') {
+        if (timer || left <= 0) return;
+        since = Date.now();
+        timer = setTimeout(function () {
+          left = 0; timer = null;
+          document.removeEventListener('visibilitychange', watch);
+          send('view', '10s');
+        }, left);
+      } else if (timer) {
+        clearTimeout(timer); timer = null;
+        left -= Date.now() - since;
+      }
+    };
+    document.addEventListener('visibilitychange', watch);
+    watch();
     document.addEventListener('click', function (e) {
       try {
         var a = e.target.closest('a[href]');

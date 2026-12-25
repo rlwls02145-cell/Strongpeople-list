@@ -13,6 +13,10 @@
     if (/proposal/.test(location.pathname)) return 'outbound';
     return (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
   }
+  function rOf() {
+    var r = new URLSearchParams(location.search).get('r');
+    return /^r_[a-z0-9]{8}$/.test(r || '') ? '&r=' + r : '';
+  }
   function build() {
     if (box) return box;
     var st = document.createElement('style');
@@ -38,8 +42,8 @@
   }
   function open(src) {
     var b = build(), f = b.querySelector('iframe');
-    var url = 'https://tally.so/embed/' + FORM + '?hideTitle=1&alignLeft=1&transparentBackground=1&source=' + encodeURIComponent(src || 'outbound');
-    b.querySelector('.apm-h a').href = 'https://tally.so/r/' + FORM + '?source=' + encodeURIComponent(src || 'outbound');
+    var url = 'https://tally.so/embed/' + FORM + '?hideTitle=1&alignLeft=1&transparentBackground=1&source=' + encodeURIComponent(src || 'outbound') + rOf();
+    b.querySelector('.apm-h a').href = 'https://tally.so/r/' + FORM + '?source=' + encodeURIComponent(src || 'outbound') + rOf();
     if (f.getAttribute('data-u') !== url) { f.src = url; f.setAttribute('data-u', url); }
     last = document.activeElement;
     b.classList.add('on'); document.documentElement.classList.add('apm-lock');
