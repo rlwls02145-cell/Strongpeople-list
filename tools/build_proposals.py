@@ -77,32 +77,70 @@ def cases(part, first, top):
     return swap(part, ul, "".join(out))
 
 
-def check_budget(part, price):
-    """예산별 신청·무료·총 건수, 정가, 혜택률을 단가로 다시 계산해 대조한다."""
+def check_budget(part, common, first, unit):
+    """예산별 건수·정가·혜택률·막대 칸 수를 단가로 다시 계산해 화면 글자와 대조한다.
+
+    unit 0 이면 1칸 = 1건, 아니면 1칸 = 정가 unit 원. first 상품이 든 막대가 가장 길어야 한다.
+    """
+    price, pair = common["list_price"], common["free_pair"]
     packs = re.findall(r'<div class="pp".*?</ul></div>', part, re.S)
     if len(packs) != 4:
         fail("예산 구성 %d개(기대 4개)" % len(packs))
+    out = []
     for p in packs:
         won = int(one(r"<h3>(\d+)만 원", p, "예산"))
-        rows = re.findall(r"<strong>(.*?)</strong><span>(\d+)건(?: <b>\+ (.*?) 무료 (\d+)건</b>)?</span></div>\{\{cells (\d+) (\d+)\}\}", p)
-        if len(rows) != p.count("<li>"):
-            fail("%d만 원 줄 형식 오류" % won)
-        paid = sum(int(r[1]) for r in rows)
-        free = sum(int(r[3] or 0) for r in rows)
-        total = sum(int(n) * price[a] + (int(f) * price[b] if b else 0) for a, n, b, f, _, _ in rows)
-        text = " · ".join("%s %s건" % (a, n) + ("(+%s 무료 %s건)" % (b, f) if b else "") for a, n, b, f, _, _ in rows)
-        for want in ["%d건 + <em>무료 %d건</em>" % (paid, free), 'data-n="%d건"' % (paid + free),
-                     "</i>%d건</dd></div><div><dt>무료 추가</dt>" % paid, "</i>%d건</dd></div><div><dt>정가</dt>" % free,
-                     "<s>%s만 원</s>" % format(total / 10000, ",g"), "<dd>%d%%</dd>" % round(100 - won * 1000000 / total),
-                     'data-k="%d만 원 구성 · %s · 총 %d건"' % (won, text, paid + free)]:
+        items, bonus, bars = [], [], []
+        for cls, li in re.findall(r'<li( class="bn")?>(.*?)</li>', p, re.S):
+            if cls:
+                names, worth = one(r"<strong>대량 보너스</strong><span><b>(.*?)</b> · 정가&nbsp;(.*?)만&nbsp;원</span>", li, "대량 보너스")
+                bonus = [(a, int(n)) for a, n in (re.fullmatch(r"(.+) (\d+)건", x).groups() for x in names.split(" + "))]
+                money = [0, 0, sum(n * price[a] for a, n in bonus)]
+                count = [0, 0, sum(n for _, n in bonus)]
+                if worth != format(money[2] / 10000, ",g"):
+                    fail("%d만 원 보너스 정가 불일치" % won)
+            else:
+                got = re.findall(r"<div><strong>(.*?)</strong><span>(\d+)건(?: <b>1\+1 무료 · (.*?) (\d+)건</b>)?</span></div>", li)
+                if not got or len(got) != li.count("<strong>"):
+                    fail("%d만 원 줄 형식 오류" % won)
+                for a, n, f, m in got:
+                    if (f, m) != ((pair[a], n) if a in pair else ("", "")):
+                        fail("%d만 원 1+1 규칙과 다름: %s" % (won, a))
+                line = [(a, int(n)) for a, n, _, _ in got]
+                items += line
+                money = [sum(n * price[a] for a, n in line), sum(n * price[pair[a]] for a, n in line if a in pair), 0]
+                count = [sum(n for _, n in line), sum(n for a, n in line if a in pair), 0]
+            cell = [li.count("<i></i>"), li.count("<i class=f></i>"), li.count("<i class=g></i>")]
+            if cell != ([int(m / unit + 0.5) for m in money] if unit else count):
+                fail("%d만 원 칸 수 불일치: %s" % (won, cell))
+            bars.append((sum(cell), first in li and not cls))
+        top = max(bars)
+        if not top[1] or [b[0] for b in bars].count(top[0]) > 1:
+            fail("%d만 원에서 %s 막대가 가장 길지 않음" % (won, first))
+        if any(n % 5 for _, n in items + bonus):
+            fail("%d만 원에 5단위가 아닌 건수" % won)
+        paid, free, plus = sum(n for _, n in items), sum(n for a, n in items if a in pair), sum(n for _, n in bonus)
+        w_paid = sum(n * price[a] for a, n in items)
+        w_free = sum(n * price[pair[a]] for a, n in items if a in pair)
+        w_plus = sum(n * price[a] for a, n in bonus)
+        total = w_paid + w_free + w_plus
+        rate = "%.1f" % (100 - won * 1000000 / total)
+        text = " · ".join("%s %d건" % (a, n) + ("(1+1 무료 %s %d건)" % (pair[a], n) if a in pair else "") for a, n in items)
+        text += " · 대량 보너스 " + " + ".join("%s %d건" % x for x in bonus) if bonus else ""
+        for want in ["%d건 + <em>무료 %d건</em>" % (paid, free + plus), 'data-n="%d건"' % (paid + free + plus),
+                     '<dt>신청 건수</dt><dd><i class="k"></i>%d건</dd>' % paid, '<dt>1+1 무료</dt><dd><i class="k f"></i>%d건</dd>' % free,
+                     "<s>%s만 원</s>" % format(total / 10000, ",g"), "<dt>혜택률</dt><dd>%s%%</dd>" % rate,
+                     'data-k="%d만 원 구성 · %s · 총 %d건"' % (won, text, paid + free + plus)]:
             if want not in p:
                 fail("%d만 원 구성 계산값 불일치: %s" % (won, want))
-        if any(n != c or (f or "0") != d for _, n, _, f, c, d in rows):
-            fail("%d만 원 칸 수 불일치" % won)
+        if ('<dt>대량 보너스</dt><dd><i class="k g"></i>%d건</dd>' % plus in p) != bool(plus) or p.count("대량 보너스</dt>") != bool(plus):
+            fail("%d만 원 대량 보너스 표시 오류" % won)
+        out.append("  %d만 | 신청 %g + 1+1 %g + 보너스 %g = 정가 %g만 | %s%% | %d+%d+%d건 | 막대 %s" % (
+            won, w_paid / 1e4, w_free / 1e4, w_plus / 1e4, total / 1e4, rate, paid, free, plus, [b[0] for b in bars]))
+    return "\n".join(out)
 
 
 def cells(m):
-    return '<p class="cells" aria-hidden="true">' + "<i></i>" * int(m[1]) + "<i class=f></i>" * int(m[2]) + "</p>"
+    return '<p class="cells" aria-hidden="true">' + "<i></i>" * int(m[1]) + "<i class=f></i>" * int(m[2]) + "<i class=g></i>" * int(m[3]) + "</p>"
 
 
 def build(src, common, v):
@@ -111,8 +149,8 @@ def build(src, common, v):
         fail("order 에 빠지거나 겹친 구역이 있음")
     for key, name in v["sections"].items():
         sec[key] = read(PARTS / name)
-    check_budget(sec["budget"], common["list_price"])
-    sec["budget"] = re.sub(r"\{\{cells (\d+) (\d+)\}\}", cells, sec["budget"])
+    sec["budget"] = re.sub(r"\{\{cells (\d+) (\d+) (\d+)\}\}", cells, sec["budget"])
+    print("[검산] %s (1칸 = 정가 %d원)\n%s" % (v["out"], v["bar_won"], check_budget(sec["budget"], common, v["bar_first"], v["bar_won"])))
     old_hero = one(r"  <h1>.*?</h1>\n  <p class=\"lead\">.*?</p>\n", sec["first"], "첫 화면 제목")
     sec["first"] = swap(sec["first"], old_hero, read(PARTS / v["hero"]))
     sec["price"] = channel_first(sec["price"], v["channel_first"])
@@ -121,7 +159,7 @@ def build(src, common, v):
     for s in common["script_swaps"] + v["swaps"]:
         html = swap(html, *s)
     html = swap(html, "<!DOCTYPE html>\n", "<!DOCTYPE html>\n" + HEAD)
-    for w in common["banned"]:
+    for w in common["banned"] + common["banned_all"]:
         if w in html:
             fail("폐지 문구: " + w)
     for w in common["require"]:
@@ -139,6 +177,10 @@ def main():
     sys.stderr.reconfigure(encoding="utf-8")
     conf = json.loads(read(PARTS / "variants.json"))
     src = read(SRC)
+    print("[검산] %s (1칸 = 1건)\n%s" % (SRC.name, check_budget(split_main(src)[1]["budget"], conf["common"], "카페 바이럴 디럭스", 0)))
+    for w in conf["common"]["banned_all"]:
+        if w in src:
+            fail("공통 원본에 폐지 문구: " + w)
     done = {v["out"]: build(src, conf["common"], v) for v in conf["variants"].values()}
     if SRC.name in done:
         fail("공통 원본은 덮어쓸 수 없음")
