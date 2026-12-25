@@ -342,7 +342,7 @@ pre{margin:0;white-space:pre-wrap;font:inherit;border:1px solid var(--ink);paddi
 </head>
 <body>
 <div class="flood" id="flood"></div>
-<div class="gb" id="gb" hidden><div><span id="gbT"></span><a id="gbA" href="guide.html?product=hotdeal&amp;from=hotdeal&amp;back=v2">가이드로 돌아가기</a></div></div>
+<div class="gb" id="gb" hidden><div><span id="gbT"></span><a id="gbA" href="guide.html?product=hotdeal&amp;from=hotdeal&amp;back=final">가이드로 돌아가기</a></div></div>
 <div class="page">
   <header class="top">
     <b>강한사람들 핫딜</b>
@@ -380,7 +380,7 @@ pre{margin:0;white-space:pre-wrap;font:inherit;border:1px solid var(--ink);paddi
         <a class="btn pri" id="kk" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">복사하고 카톡으로 보내기</a>
         <button type="button" class="btn yl" id="qo">견적서</button>
         <button type="button" class="btn" id="xl">견적서 엑셀</button>
-        <a class="btn" id="gd" href="guide.html?product=hotdeal&amp;from=hotdeal&amp;back=v2">가이드 쓰기</a>
+        <a class="btn" id="gd" href="guide.html?product=hotdeal&amp;from=hotdeal&amp;back=final">가이드 쓰기</a>
       </div>
     </div>
   </aside>
@@ -535,7 +535,7 @@ function same(p,q){return !!(p.b&&key(q.n).indexOf(p.b)>-1||q.b&&key(p.n).indexO
 function post(p,ch){return '<li><a href="'+esc(p.u)+'" target="_blank" rel="noopener" title="'+esc(p.n)+'">'+esc(p.n)+'</a><span'+(ch?' data-id="'+esc(p.c.id)+'"':'')+'>'+(ch?'<button type="button" data-a="posts">'+esc(p.c.n)+(p.c.ps.length>1?' 글 '+p.c.ps.length+'건':'')+'</button>':'')+esc(p.m)+'</span></li>'}
 /* 담은 채널에 걸리는 조건만 : 주의(빨강) → 기본 A/S */
 function conds(){var w={},k={};cart.forEach(function(x){var c=BY[x.id];wrA(c).forEach(function(t){(w[t]=w[t]||[]).push(c.n+(c.kind==='gen'?' 일반배포':''))});if(asOK(c))k[c.kind]=1});
- var a=[['cafe','카페 2시간'],['comm','커뮤니티 3시간'],['gen','일반배포 24시간']].filter(function(z){return k[z[0]]}).map(function(z){return z[1]});
+ var a=[['cafe','카페 2시간'],['comm','커뮤니티 핫딜 3시간'],['gen','일반배포 24시간']].filter(function(z){return k[z[0]]}).map(function(z){return z[1]});
  return Object.keys(w).map(function(t){return '<div class="r"><b>'+esc(t)+'</b> '+esc(w[t].join(', '))+'</div>'}).join('')+(a.length?'<div><b>삭제 시 A/S</b> '+a.join(' · ')+'</div>':'')}
 function wn(a){return a.length?'<div class="wn">'+a.map(esc).join(' · ')+'</div>':''}
 var GENW='원고 300자 이내, 한 번에 한 업체만 진행, 받는 글은 커뮤니티마다 다름';
@@ -638,7 +638,7 @@ function view(){var bm=function(a,b){return (b.m||0)-(a.m||0)},f={p:function(a,b
 function drawList(){
  var l=view(),gen=F.g==='gen',nk=function(k){return D.filter(function(c){return c.kind===k}).length},ng=nk('gen'),nh=D.length-ng;
  $('#tabs').innerHTML=[['hot','핫딜 '+nh+'곳','1+1 무료 포함'],['gen','일반배포 '+ng+'곳','1+1 제외']].map(function(x){return '<button type="button" data-v="'+x[0]+'" aria-pressed="'+(F.g===x[0])+'">'+x[1]+'<small>'+x[2]+'</small></button>'}).join('');
- $('#base').textContent=gen?'일반배포는 1+1 제외입니다. 유머·이슈·자유게시판에 300자 이내 원고로 올리고, A/S는 24시간 게시 기준입니다.':'핫딜은 1건 진행할 때마다 카페 핫딜 1건을 무료로 더 올립니다. A/S는 카페 2시간, 커뮤니티 3시간이고 예외 채널은 줄마다 적었습니다.';
+ $('#base').textContent=gen?'일반배포는 1+1 제외입니다. 유머·이슈·자유게시판에 300자 이내 원고로 올리고, A/S는 24시간 게시 기준입니다.':'핫딜은 1건 진행할 때마다 카페 핫딜 1건을 무료로 더 올립니다. A/S는 카페 2시간, 커뮤니티 핫딜 3시간이고 예외 채널은 줄마다 적었습니다.';
  $('#gr').hidden=$('#kinds').hidden=gen;$$('.ho').forEach(function(x){x.hidden=gen});$('#lx').textContent=(gen?'일반배포':'핫딜')+' 목록 엑셀';
  $('#kinds').innerHTML=[['','핫딜 전체',nh],['cafe',KIND.cafe,nk('cafe')],['comm',KIND.comm,nk('comm')]].map(function(x){return '<button type="button" data-v="'+x[0]+'" aria-pressed="'+(F.k===x[0])+'">'+x[1]+' '+x[2]+'</button>'}).join('');
  var ot=F.s?D.filter(function(c){return match(c,1)}).length:0;
@@ -768,7 +768,7 @@ function bind(){
  ['#fr','#fa','#fg'].forEach(function(q){$(q).onchange=drawList});
  $('#list').addEventListener('click',function(e){if(e.target.id==='rs'){F={g:F.g,k:'',s:'',a:'',o:F.o};$('#s').value='';$('#au').value='';['#fr','#fa','#fg'].forEach(function(q){$(q).checked=false});drawList()}});
  $('#lx').onclick=xlL;$('#xl').onclick=$('#qx').onclick=xlQ;$('#kk').onclick=$('#qk').onclick=function(){copy(txt())};$('#gd').onclick=$('#gbA').onclick=toGuide;
- $('#gd').href=$('#gbA').href='guide.html?product=hotdeal&from=hotdeal&back=v2'+(CLIENT?'&client=1':'')+(ME?'&m='+sessionStorage.getItem('sp.member'):'');
+ $('#gd').href=$('#gbA').href='guide.html?product=hotdeal&from=hotdeal&back=final'+(CLIENT?'&client=1':'')+(ME?'&m='+sessionStorage.getItem('sp.member'):'');
  $('#qo').onclick=function(){drawQ();$('#dq').showModal()};$('#cu').oninput=drawQ;$('#seg').onclick=function(e){var b=e.target.closest('button');if(b){qv=b.dataset.v;drawQ()}};
  $('#qc').onclick=function(){copy(txt(),qv==='t'?'<p><b>견적서 · '+esc(name()||'고객사')+' 귀중</b><br>'+today()+' · (주)강한사람들 '+TEL+'</p>'+table(1)+'<p>'+warn().map(esc).join('<br>')+'</p>':'')};$('#qp').onclick=function(){qv='t';drawQ();window.print()};
  $$('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-x]'))d.close()})});
