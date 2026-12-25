@@ -204,6 +204,29 @@ def build(src, common, v):
     return html
 
 
+def inbound(html, v):
+    """인바운드용 복제. 신청 링크·제목 3종·첫 인사 1줄·추적 구분만 바꾸고, 나머지 줄이 같은지 센다."""
+    if re.search(r"\d", v["greet"][1] + v["title"] + v["desc"]) or "등급" in v["greet"][1]:
+        fail("인바운드 인사·제목에 숫자나 등급명: " + v["out"])
+    new = html if HEAD in html else swap(html, "<!DOCTYPE html>\n", "<!DOCTYPE html>\n" + HEAD)
+    base = new.split("\n")
+    new = swap(new, "GezMLZ?source=outbound", "GezMLZ?source=inbound", 9)
+    for pat, text in ((r"<title>(.*?)</title>", v["title"] + " | 강한사람들"), (r'<meta property="og:title" content="(.*?)">', v["title"] + " | (주)강한사람들"),
+                      (r'<meta property="og:description" content="(.*?)">', v["desc"]), (r'<meta name="description" content="(.*?)">', v["desc"])):
+        old = one(pat, new, pat[:30])
+        tag = pat.replace("(.*?)", "%s")
+        new = swap(new, tag % old, tag % text)
+    new = swap(new, '<p class="lead">' + v["greet"][0], '<p class="lead">' + v["greet"][1])
+    new = swap(new, "'%s 제안서 보고 문의드립니다.'" % v["ask"], "'%s 제안서 보고 다시 문의드립니다.'" % v["ask"])
+    new = swap(new, "./assets/apply.js?v=6", "./assets/apply.js?v=7")  # v7 부터 이 파일 이름을 inbound 로 센다
+    done = new.split("\n")
+    diff = [i for i, (a, b) in enumerate(zip(base, done)) if a != b and a != b.replace("source=inbound", "source=outbound")]
+    if len(base) != len(done) or len(diff) != 7 or "source=outbound" in new:
+        fail("인바운드에서 바뀌면 안 되는 줄이 바뀜: %s %s" % (v["out"], diff))
+    print("[복제] %s ← %s | 신청 링크 9 · 제목·설명 4줄 · 첫 인사 1줄 · 추적 2줄, 나머지 %d줄 동일" % (v["out"], v["from"], len(base) - len([1 for a, b in zip(base, done) if a != b])))
+    return new
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
@@ -214,6 +237,8 @@ def main():
         if w in src:
             fail("공통 원본에 폐지 문구: " + w)
     done = {v["out"]: build(src, conf["common"], v) for v in conf["variants"].values()}
+    pool = dict(done, **{SRC.name: src})
+    done.update((v["out"], inbound(pool[v["from"]], v)) for v in conf["inbound"].values())
     if SRC.name in done:
         fail("공통 원본은 덮어쓸 수 없음")
     for name, html in done.items():

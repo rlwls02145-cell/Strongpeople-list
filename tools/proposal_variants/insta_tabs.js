@@ -18,6 +18,7 @@
     $('[data-it]').forEach(function (e) { e.textContent = itag() || '우리브랜드'; });
     iegs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.textContent === n)); });
     ireal.href = 'https://www.instagram.com/' + (itag() ? 'explore/tags/' + encodeURIComponent(itag()) + '/' : '');
+    if (brand && brand.value !== ib.value) { brand.value = ib.value; paint(); } /* 네이버 탭에도 같은 이름 */
   }
   function iset(key, on) {
     document.querySelector('.is-c[data-s="' + key + '"]').classList.toggle('on', on);
@@ -25,8 +26,13 @@
   }
   function iall(on) { isws.forEach(function (b) { iset(b.dataset.c, on); }); }
   ib.addEventListener('input', ipaint);
-  ib.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); setTimeout(function () { ipaint(); iall(true); ib.blur(); }, 0); } });
-  iegs.forEach(function (b) { b.addEventListener('click', function () { ib.value = b.textContent; ipaint(); iall(true); }); });
+  ib.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); setTimeout(function () { ipaint(); iall(true); show(); ib.blur(); }, 0); } });
+  iegs.forEach(function (b) { b.addEventListener('click', function () { ib.value = b.textContent; ipaint(); iall(true); show(); }); });
+  /* 네이버 탭에서 적거나 예시를 누르면 인스타 탭에도 넣는다. Enter·예시는 양쪽 칸을 모두 채운다 */
+  function from() { ib.value = brand.value; ipaint(); }
+  hear(brand, 'input', from);
+  hear(brand, 'keydown', function (e) { if (e.key === 'Enter' || e.keyCode === 13) setTimeout(function () { from(); iall(true); }, 0); });
+  egs.forEach(function (b) { b.addEventListener('click', function () { from(); iall(true); }); });
   isws.forEach(function (b) { b.addEventListener('click', function () { iset(b.dataset.c, b.getAttribute('aria-pressed') !== 'true'); }); });
   id('ire').addEventListener('click', function () { ib.value = ''; ipaint(); iall(false); });
   ireal.addEventListener('click', function (e) { if (!itag()) { e.preventDefault(); ib.focus(); say('브랜드명을 먼저 적어주세요.'); } });

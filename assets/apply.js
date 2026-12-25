@@ -9,7 +9,7 @@
     if (m) return m[1];
     var q = new URLSearchParams(location.search).get('source');
     if (/^[\w-]+$/.test(q || '')) return q;
-    if (/proposal-in-/.test(location.pathname)) return 'inbound';
+    if (/proposal-(in|opus-inbound)-/.test(location.pathname)) return 'inbound';
     if (/proposal/.test(location.pathname)) return 'outbound';
     return (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
   }

@@ -412,15 +412,15 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
 .is-sws{display:flex;gap:6px;margin:12px 0}
 .is-sw{flex:1 1 auto;min-height:44px;padding:0 6px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font-size:14.5px;font-weight:700;white-space:nowrap}
 .is-sw:hover{border-color:#A3155A}.is-sw[aria-pressed=true]{background:#A3155A;border-color:#A3155A;color:#fff}
-.is-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.is-c{position:relative;height:190px;min-width:0}
+.is-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.is-c{position:relative;height:218px;min-width:0}
 .is-c .none{justify-content:center;padding:0 8px;text-align:center}
 .is-c .hit{justify-content:flex-start;padding:0;overflow:hidden;border:1px solid var(--line);background:#fff}
 .is-c .hit small{display:block;padding:5px 10px;color:#A3155A}
 .is-c .hit i{flex:none;display:flex;align-items:center;justify-content:center;height:84px;padding:0 8px;overflow:hidden;background:linear-gradient(135deg,#FFE3EF,#EDE3FF);color:#7A1148;font-style:normal;font-size:18px;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
 .is-c .hit i b{overflow:hidden;text-overflow:ellipsis}
-.is-c .hit strong{display:block;padding:5px 10px 0;font-size:14.5px;line-height:1.35;white-space:nowrap}
-.is-c .hit strong b{display:inline-block;max-width:calc(100% - 1.3em);overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
-.is-c .hit>span{display:block;padding:1px 10px 0;font-size:12.5px}
+.is-c .hit strong{display:block;padding:5px 10px 0;font-size:14.5px;line-height:1.35;white-space:normal;word-break:keep-all}
+.is-c .hit strong b{display:inline-block;max-width:calc(100% - 1.3em);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+.is-c .hit>span{display:block;padding:2px 10px 0;font-size:12.5px;line-height:1.4;white-space:normal;word-break:keep-all}
 .is-c.on .none{opacity:0}.is-c.on .hit{opacity:1;transform:none;visibility:visible}
 .pf .in{--c:#A3155A;--g:#FDEEF5}
 .bud h2+.note{margin:-14px 0 26px;font-size:16px}
@@ -446,7 +446,7 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
    <div class="q"><input id="ib" type="text" maxlength="16" autocomplete="off" enterkeyhint="done" placeholder="브랜드명을 넣어보세요" aria-label="인스타에서 찾을 브랜드명"><a id="ireal" href="https://www.instagram.com/" target="_blank" rel="noopener">인스타 검색 ↗</a></div>
    <div class="is-eg" role="group" aria-label="예시로 넣어보기"><span>예시</span><button type="button" aria-pressed="false">화장품</button><button type="button" aria-pressed="false">밀키트</button><button type="button" aria-pressed="false">침구</button></div>
    <div class="is-sws" role="group" aria-label="채울 칸 고르기"><button type="button" class="is-sw" data-c="mag" aria-pressed="false">매거진 피드</button><button type="button" class="is-sw" data-c="news" aria-pressed="false">카드뉴스</button><button type="button" class="is-sw" data-c="reel" aria-pressed="false">릴스</button><button type="button" class="is-sw" data-c="tag" aria-pressed="false">해시태그 후기</button></div>
-   <ul class="is-g"><li class="is-c" data-s="mag"><span class="none">매거진 피드 없음</span><a class="hit" href="./references?client=1&tab=insta" target="_blank" rel="noopener"><small>매거진 피드</small><i aria-hidden="true"><b data-ib></b></i><strong>요즘 눈에 띄는<br><b data-ib></b></strong><span><b data-ib></b> 고를 때 보는 것</span></a></li><li class="is-c" data-s="news"><span class="none">카드뉴스 없음</span><a class="hit" href="./references?client=1&tab=insta" target="_blank" rel="noopener"><small>카드뉴스 1/6</small><i aria-hidden="true"><b data-ib></b></i><strong><b data-ib></b><br>한 장 정리</strong><span>넘기면서 보는 구성·가격</span></a></li><li class="is-c" data-s="reel"><span class="none">릴스 없음</span><a class="hit" href="./references?client=1&tab=insta" target="_blank" rel="noopener"><small>릴스</small><i aria-hidden="true"><b data-ib></b></i><strong>▶ <b data-ib></b><br>써보는 장면</strong><span>포장 뜯고 바로 써보기</span></a></li><li class="is-c" data-s="tag"><span class="none">해시태그 후기 없음</span><a class="hit" href="./references?client=1&tab=insta" target="_blank" rel="noopener"><small>해시태그 후기</small><i aria-hidden="true"><b data-ib></b></i><strong>#<b data-it></b></strong><span>#<b data-it></b>추천 #<b data-it></b>후기</span></a></li></ul>
+   <ul class="is-g"><li class="is-c" data-s="mag"><span class="none">매거진 피드 없음</span><a class="hit" href="./references?client=1&tab=insta" target="_blank" rel="noopener"><small>매거진 피드</small><i aria-hidden="true"><b data-ib></b></i><strong>요즘 인스타에서 많이 보이는 <b data-ib></b></strong><span>써 본 사람들 후기 모아봤어요</span></a></li><li class="is-c" data-s="news"><span class="none">카드뉴스 없음</span><a class="hit" href="./references?client=1&tab=insta" target="_blank" rel="noopener"><small>카드뉴스 1/6</small><i aria-hidden="true"><b data-ib></b></i><strong><b data-ib></b> 고르기 전 1분 정리</strong><span>구성·가격 한 번에 비교</span></a></li><li class="is-c" data-s="reel"><span class="none">릴스 없음</span><a class="hit" href="./references?client=1&tab=insta" target="_blank" rel="noopener"><small>릴스</small><i aria-hidden="true"><b data-ib></b></i><strong>▶ <b data-ib></b> 직접 써봤더니</strong><span>언박싱부터 실사용까지 30초</span></a></li><li class="is-c" data-s="tag"><span class="none">해시태그 후기 없음</span><a class="hit" href="./references?client=1&tab=insta" target="_blank" rel="noopener"><small>해시태그 후기</small><i aria-hidden="true"><b data-ib></b></i><strong>#<b data-it></b> #&#8288;내돈내산 #&#8288;리뷰</strong><span>실제 구매자 피드 모아보기</span></a></li></ul>
    <div class="sim-e"><p class="sim-f">예시 화면 · 채운 칸을 누르면 실제 진행 사례가 열립니다</p><button type="button" class="re" id="ire">비우기</button></div>
   </div>
   <div id="simN" role="tabpanel" aria-labelledby="stN" hidden>
@@ -686,6 +686,7 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
     $('[data-it]').forEach(function (e) { e.textContent = itag() || '우리브랜드'; });
     iegs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.textContent === n)); });
     ireal.href = 'https://www.instagram.com/' + (itag() ? 'explore/tags/' + encodeURIComponent(itag()) + '/' : '');
+    if (brand && brand.value !== ib.value) { brand.value = ib.value; paint(); } /* 네이버 탭에도 같은 이름 */
   }
   function iset(key, on) {
     document.querySelector('.is-c[data-s="' + key + '"]').classList.toggle('on', on);
@@ -693,8 +694,13 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
   }
   function iall(on) { isws.forEach(function (b) { iset(b.dataset.c, on); }); }
   ib.addEventListener('input', ipaint);
-  ib.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); setTimeout(function () { ipaint(); iall(true); ib.blur(); }, 0); } });
-  iegs.forEach(function (b) { b.addEventListener('click', function () { ib.value = b.textContent; ipaint(); iall(true); }); });
+  ib.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); setTimeout(function () { ipaint(); iall(true); show(); ib.blur(); }, 0); } });
+  iegs.forEach(function (b) { b.addEventListener('click', function () { ib.value = b.textContent; ipaint(); iall(true); show(); }); });
+  /* 네이버 탭에서 적거나 예시를 누르면 인스타 탭에도 넣는다. Enter·예시는 양쪽 칸을 모두 채운다 */
+  function from() { ib.value = brand.value; ipaint(); }
+  hear(brand, 'input', from);
+  hear(brand, 'keydown', function (e) { if (e.key === 'Enter' || e.keyCode === 13) setTimeout(function () { from(); iall(true); }, 0); });
+  egs.forEach(function (b) { b.addEventListener('click', function () { from(); iall(true); }); });
   isws.forEach(function (b) { b.addEventListener('click', function () { iset(b.dataset.c, b.getAttribute('aria-pressed') !== 'true'); }); });
   id('ire').addEventListener('click', function () { ib.value = ''; ipaint(); iall(false); });
   ireal.addEventListener('click', function (e) { if (!itag()) { e.preventDefault(); ib.focus(); say('브랜드명을 먼저 적어주세요.'); } });
