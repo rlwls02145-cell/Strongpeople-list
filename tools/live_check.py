@@ -231,7 +231,7 @@ def check_render(base):
                         mk.locator('[role=tab]:has-text("진행 후"), button:has-text("진행 후")').first.click(timeout=4000)
                         pg.wait_for_timeout(500)
                         links = mk.evaluate("e => [...e.querySelectorAll('a[href]')].map(a => a.getAttribute('href'))")
-                        bad_l = [h for h in links if "references.html?tab=" not in h or "client=1" not in h]
+                        bad_l = [h for h in links if not re.search(r"references(\.html)?\?tab=", h) or "client=1" not in h]
                         if not links or bad_l:
                             fails.append(f"[{tag}] {p}: 가상 화면 링크 이상 ({len(links)}개, 잘못된 {bad_l[:1]})")
                 except Exception as e:  # noqa: BLE001
