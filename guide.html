@@ -1501,12 +1501,12 @@ const DANGGEUN = [["화성시 병점동", 948358], ["남양주시 호평동", 73
       line:function(x){return x.n;},id:function(x){return x.k||x.n;},label:function(x){return x.n;}}
   };
   CH['cafe-sns']=CH.cafe;
-  /* hotdeal-opus-v2.html 에서 넘어왔으면(back=v2) 그 화면으로 돌려보낸다. 기존 리스트에서 새로 들어오면 기록을 지운다 */
+  /* hotdeal-opus-v2·v3.html 에서 넘어왔으면(back=v2|v3) 그 화면으로 돌려보낸다. 기존 리스트에서 새로 들어오면 기록을 지운다 */
   try{
     var bq=new URLSearchParams(location.search);
-    if(bq.get('back')==='v2')sessionStorage.setItem('sp_hd_back','v2');
+    if(/^v[23]$/.test(bq.get('back')||''))sessionStorage.setItem('sp_hd_back',bq.get('back'));
     else if(bq.get('from')==='hotdeal')sessionStorage.removeItem('sp_hd_back');
-    if(sessionStorage.getItem('sp_hd_back')==='v2')CH.hotdeal.page='hotdeal-opus-v2.html';
+    var hb=sessionStorage.getItem('sp_hd_back');if(/^v[23]$/.test(hb||''))CH.hotdeal.page='hotdeal-opus-'+hb+'.html';
   }catch(e){}
   var CFG=CH[type];
   function readList(){
