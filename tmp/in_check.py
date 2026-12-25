@@ -12,6 +12,7 @@ with sync_playwright() as p:
     g = c.new_page(); er = []; g.set_default_timeout(6000)
     g.on('pageerror', lambda e: er.append(str(e)))
     g.on('console', lambda m: er.append(m.text) if m.type == 'error' else None)
+    g.on('requestfailed', lambda r: er.append('실패 '+r.url[:120]))
     g.on('response', lambda r: er.append(f'{r.status} {r.url}') if r.status >= 400 else None)
     print(w, g.goto(base + '/proposal-opus-insta.html', wait_until='load').status)
     vis = lambda s: g.is_visible(s)
