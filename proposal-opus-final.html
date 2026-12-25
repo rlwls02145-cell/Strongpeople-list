@@ -121,6 +121,45 @@ h1{font-size:clamp(34px,3.95vw,60px)}
 .all{margin-top:28px;min-height:64px;padding:0 36px;font-size:19px}
 .all+.ln{margin-top:18px}
 
+/* 업종 버튼을 누르면 그 업종 3건을 같은 크기 카드로 나란히 보여준다 */
+.ft{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(24px,3vw,38px)}.ft+.pf{margin-top:22px}
+.ft button{min-height:46px;padding:0 19px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;font-weight:700;white-space:nowrap}
+.ft button:hover{border-color:var(--ink)}.ft [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pf [hidden],.ln [hidden]{display:none}
+.f3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.f3 li.row{grid-column:auto;margin-top:0}
+.f3 a,.f3 .row a{display:flex;flex-direction:column;align-items:flex-start;gap:0;height:100%;padding:clamp(20px,2vw,28px);border:0;border-radius:22px;background:#FFF1E8}
+.f3 .cf,.f3 .row .cf{background:#E8F6EE}.f3 .row .td{background:#ECEFF7}.f3 .row a:hover{background:#FFE7D8}.f3 .row .cf:hover{background:#DBF0E4}.f3 .row .td:hover{background:#E0E5F2}
+.f3 .row .tag{align-self:flex-start}.f3 .n{order:0;text-align:left;margin:22px 0 16px}.f3 .tx{order:1}.f3 u,.f3 .row u{order:2;margin-top:auto;padding-top:18px;text-align:left}
+.f3 b,.f3 .big b,.f3 .big .th1 b{display:block;margin-top:22px;font-size:clamp(38px,3.8vw,54px);font-weight:850;letter-spacing:-.06em;line-height:1;color:var(--c)}.f3 .row b{margin-top:0}.f3 .big .th1 b{color:#fff}
+.f3 i,.f3 .row i{display:block;margin:8px 0 0;font-size:15.5px;font-weight:650;color:inherit}.f3 .big i{margin-bottom:16px}
+.f3 strong{font-size:19px}
+
+/* 우리 브랜드 검색 진단서 */
+.dx{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border:2px solid var(--ink);border-radius:24px;overflow:hidden}
+.dx-l{padding:clamp(22px,3vw,44px)}.dx-t{font-size:15px;font-weight:750;color:var(--blue)}
+.dx h2{margin-top:8px;font-size:clamp(27px,3vw,42px)}.dx .q{margin-top:24px}
+.dx .lead{margin-top:12px;font-size:15.5px}
+.dx ol{margin-top:20px;border-top:2px solid var(--ink)}
+.dx li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 18px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.dx li:last-child{border-bottom:0;padding-bottom:0}
+.dx li strong{font-size:17.5px;font-weight:750;letter-spacing:-.03em;line-height:1.4}
+.dx li a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;color:var(--blue);text-decoration:none;white-space:nowrap}.dx li a:hover{text-decoration:underline;text-underline-offset:4px}
+.yn{display:flex;gap:5px}.yn button{min-width:58px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font-size:15px;font-weight:700}
+.yn button:hover{border-color:var(--ink)}.yn [data-v="1"][aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}.yn [data-v="0"][aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.dx-r{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(22px,3vw,44px);background:var(--deep);color:#fff}
+.dx-r h3{overflow-wrap:anywhere}.dx-c{margin-top:14px;font-size:17px;font-weight:700;line-height:1.5}.dx-p{margin-top:8px;font-size:15.5px;line-height:1.55;color:#DCE1FA}.dx-p:empty{display:none}
+.dx-g{margin-top:auto;padding-top:28px;width:100%}.dx-g small{display:block;font-size:15px;font-weight:700;color:#C6CEF5}
+.dx-g b{display:block;margin-top:2px;font-size:clamp(25px,2.3vw,32px);font-weight:850;letter-spacing:-.045em;line-height:1.25}.dx-g em{font-style:normal;color:var(--free);white-space:nowrap}
+.dx-g p{margin:8px 0 20px;font-size:15px;line-height:1.55;color:#DCE1FA}.dx-g .b{background:#fff;color:var(--deep);width:100%}.dx-g .b:hover{background:#E9EDFF}
+.dx-r :focus-visible{outline-color:#fff}
+
+/* 고른 예산 바: 예산을 고르면 뜨고, 닫으면 다시 고를 때까지 숨는다. 모바일은 빠른 문의 바 자리를 대신 쓴다 */
+.qb{position:fixed;z-index:31;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--ink);box-shadow:0 -14px 34px -22px rgba(13,27,107,.5);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.qb[hidden]{display:none}.qb .w{display:flex;align-items:center;gap:10px}
+.qb p{display:flex;align-items:baseline;gap:10px;margin-right:auto;white-space:nowrap}.qb strong{font-size:21px;font-weight:850;letter-spacing:-.045em}.qb mark{padding:3px 10px;border-radius:8px;background:var(--free);color:var(--ink);font-size:16px;font-weight:750}.qb span{font-size:14.5px;color:var(--mid)}
+.qb .b{min-height:48px;padding:0 20px;font-size:16px;border-radius:12px}.qb button{flex:none;width:44px;height:44px;border:0;border-radius:11px;background:var(--wash);font-size:22px;line-height:1}.qb button:hover{background:#E6EAF4}
+.qb-on{scroll-padding-bottom:90px}.qb-on body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+
 /* 채널 단가: 비교표 1장 + 접힘 목록(.fd) */
 table{width:100%;border-collapse:collapse}
 .cmp{margin-top:clamp(28px,3.4vw,46px);border-bottom:2px solid var(--ink)}
@@ -281,7 +320,7 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
  .facts{grid-template-columns:minmax(0,1fr)}
  .cmp tbody th{width:132px}.cmp td:nth-child(2){width:150px}.cmp th,.cmp td{padding-right:14px}.capt{grid-template-columns:minmax(0,1fr)}
  .g3,.flow{grid-template-columns:repeat(2,minmax(0,1fr))}
- .pp,.fq,.end .w{grid-template-columns:minmax(0,1fr)}.pp{min-height:0}
+ .pp,.fq,.end .w,.dx{grid-template-columns:minmax(0,1fr)}.pp{min-height:0}
 }
 @media (max-width:700px){
  body{font-size:16.5px;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -330,6 +369,12 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
  .bar{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
  .bar .b{min-height:52px;padding:0;font-size:16.5px}.bar .t{background:var(--wash)}
  .more .mo{width:100%;justify-content:center}
+ .ft{gap:5px}.ft button{flex:1 1 auto;min-height:44px;padding:0 7px;font-size:14.5px;letter-spacing:-.03em}
+ .f3{grid-template-columns:minmax(0,1fr)}.f3 .row+.row{margin-top:0}.f3 .n{margin:16px 0 12px}
+ .dx li{grid-template-columns:minmax(0,1fr) auto}.dx li strong{grid-column:1/-1}.dx li a{justify-self:start}
+ .qb .w{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;padding:0 14px}.qb p{grid-column:1/-1;grid-row:1;margin-right:52px;min-height:40px;align-items:center}.qb span{display:none}
+ .qb .b{padding:0 6px}.qb button{position:absolute;right:14px;top:8px}
+ .qb-on .bar{display:none}.qb-on body{padding-bottom:calc(122px + env(safe-area-inset-bottom))}.qb-on{scroll-padding-bottom:130px}.qb-on .toast{bottom:134px}
 }
 
 /* 목차: 1420px 미만은 헤더 밑 한 줄(글자 표시), 이상은 왼쪽 여백의 세로 점 + 글자 */
@@ -363,7 +408,7 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
  .caps{margin-left:max(var(--pad),calc((100vw - 1320px)/2 + var(--pad)));padding-left:0}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.rdy{scroll-behavior:auto}}
-@media print{.top{position:static}.toc{display:none}.bar{display:none!important}.pp[hidden]{display:grid}details:not([open])::details-content{content-visibility:visible}}
+@media print{.top{position:static}.toc{display:none}.bar,.qb{display:none!important}.pp[hidden]{display:grid}details:not([open])::details-content{content-visibility:visible}}
 </style>
 </head>
 <body>
@@ -387,6 +432,15 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
 </div>
 </section>
 
+<section class="s" id="check" data-toc="first" aria-label="우리 브랜드 검색 진단서"><div class="w"><div class="dx">
+ <div class="dx-l"><p class="dx-t">우리 브랜드 검색 진단서</p><h2>우리 브랜드 이름, 네이버에 <br>직접 쳐보신 적 있으세요?</h2>
+  <div class="q"><input id="dxName" type="text" maxlength="16" autocomplete="off" enterkeyhint="done" placeholder="브랜드명을 넣어보세요" aria-label="진단할 브랜드명"><a data-q="all" href="https://search.naver.com/" target="_blank" rel="noopener">통합검색 ↗</a></div>
+  <p class="lead">버튼을 누르면 실제 네이버 검색 결과가 새 탭으로 열립니다. 보시고 있음, 없음만 눌러주세요.</p>
+  <ol><li><strong id="dq-cafe">카페에 후기 글이 있나요?</strong><a data-q="cafe" href="https://search.naver.com/" target="_blank" rel="noopener">카페 검색 ↗</a><div class="yn" role="group" aria-labelledby="dq-cafe"><button type="button" data-v="1" aria-pressed="false">있음</button><button type="button" data-v="0" aria-pressed="false">없음</button></div></li><li><strong id="dq-new">석 달 안에 올라온 글이 있나요?</strong><a data-q="new" href="https://search.naver.com/" target="_blank" rel="noopener">블로그 최신 글 ↗</a><div class="yn" role="group" aria-labelledby="dq-new"><button type="button" data-v="1" aria-pressed="false">있음</button><button type="button" data-v="0" aria-pressed="false">없음</button></div></li><li><strong id="dq-news">기사가 나오나요?</strong><a data-q="news" href="https://search.naver.com/" target="_blank" rel="noopener">뉴스 검색 ↗</a><div class="yn" role="group" aria-labelledby="dq-news"><button type="button" data-v="1" aria-pressed="false">있음</button><button type="button" data-v="0" aria-pressed="false">없음</button></div></li><li><strong id="dq-deal">핫딜에 올라온 적이 있나요?</strong><a data-q="deal" href="https://search.naver.com/" target="_blank" rel="noopener">핫딜 글 검색 ↗</a><div class="yn" role="group" aria-labelledby="dq-deal"><button type="button" data-v="1" aria-pressed="false">있음</button><button type="button" data-v="0" aria-pressed="false">없음</button></div></li></ol></div>
+ <div class="dx-r"><h3><span data-b></span> 검색 결과</h3><div role="status"><p class="dx-c" id="dxC"></p><p class="dx-p" id="dxP"></p></div>
+  <div class="dx-g"><small>추천 시작</small><b>150만 원 구성 <em>(160건)</em></b><p>카페 105건, 핫딜 20건, 블로그 10건, 스레드 25건입니다.<br>VAT 별도입니다.</p><a class="b" id="dxGo" href="#budget">150만 원 구성 보기</a></div></div>
+</div></div></section>
+
 <section class="bud" id="budget"><div class="w">
  <h2>예산만 정해 오시면 <br>건수는 짜뒀습니다.</h2>
  <div class="seg" role="tablist" aria-label="예산 고르기"><button type="button" role="tab" id="pt50" aria-controls="pp50" aria-selected="false" tabindex=-1>50만 원</button><button type="button" role="tab" id="pt150" aria-controls="pp150" aria-selected="true">150만 원<i>추천</i></button><button type="button" role="tab" id="pt200" aria-controls="pp200" aria-selected="false" tabindex=-1>200만 원</button><button type="button" role="tab" id="pt500" aria-controls="pp500" aria-selected="false" tabindex=-1>500만 원</button></div>
@@ -409,17 +463,23 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
 
 <section class="s" id="cases"><div class="w">
  <h2>저희가 직접 올린 글 중에 <br>몇 개 골라왔습니다.</h2>
+ <div class="ft" role="group" aria-label="업종별로 사례 보기"><button type="button" data-f="" aria-pressed="true">전체</button><button type="button" data-f="be" aria-pressed="false">뷰티</button><button type="button" data-f="fo" aria-pressed="false">식품·건기식</button><button type="button" data-f="li" aria-pressed="false">리빙·가전</button><button type="button" data-f="fa" aria-pressed="false">패션</button></div>
  <ul class="pf">
-  <li class="big"><a class="th1" href="https://www.threads.com/@hellohohogo/post/DgEI0k8k8Ju" target="_blank" rel="noopener"><span class="tag">스레드</span><b>53만</b><i>조회</i><span class="tx"><strong>대학 입학 시즌에 올린 패션 글</strong><em>첫 줄이 “이거 공감함?”</em></span><u>스레드 원문 ↗</u></a></li>
-  <li class="big"><a class="hd" href="https://www.fmkorea.com/9996435995" target="_blank" rel="noopener"><span class="tag">핫딜</span><b>19,869</b><i>조회 · 댓글 13</i><span class="tx"><strong>패션 브랜드 기획세트 특가</strong><em>제목에 판매처, 구성, 가격, 배송비까지 다 적었습니다</em></span><u>핫딜 원문 ↗</u></a></li>
-  <li class="row"><a class="td" href="https://www.threads.com/@hn__gim/post/DYUIh_smO88" target="_blank" rel="noopener"><span class="tag">스레드</span><span class="tx"><strong>속건조 때문에 고민이라고 물어본 뷰티 글</strong><em>첫 줄에 “화장 어떻게 해..?”</em></span><span class="n"><b>3.2만</b><i>조회</i></span><u>스레드 원문 ↗</u></a></li>
-  <li class="row"><a class="hd" href="https://www.fmkorea.com/9920696445" target="_blank" rel="noopener"><span class="tag">핫딜</span><span class="tx"><strong>건강식품 판매처 특가</strong><em>맛, 용량, 수량, 가격은 제목만 봐도 압니다</em></span><span class="n"><b>16,000</b><i>조회 · 댓글 19</i></span><u>핫딜 원문 ↗</u></a></li>
-  <li class="row"><a class="cf" href="https://cafe.naver.com/overseer/1398371" target="_blank" rel="noopener"><span class="tag">카페</span><span class="tx"><strong>택배박스 홀더 리빙 상품</strong><em>제목이 “신박하네요”로 시작합니다</em></span><span class="n"><b>4,186</b><i>조회 · 댓글 44</i></span><u>카페 원문 ↗</u></a></li>
-  <li class="row"><a class="hd" href="https://cafe.naver.com/skybluezw4rh/13558047" target="_blank" rel="noopener"><span class="tag">핫딜</span><span class="tx"><strong>맘이베베 핫딜 게시판 글</strong><em>스마트스토어 링크를 못 넣는 게시판</em></span><span class="n"><b>1,635</b><i>조회 · 댓글 12 · 좋아요 9</i></span><u>핫딜 원문 ↗</u></a></li>
-  <li class="row"><a class="cf" href="https://cafe.naver.com/campingfirst/3262164" target="_blank" rel="noopener"><span class="tag">카페</span><span class="tx"><strong>캠핑 카페에 올린 밀키트</strong><em>“아침으로 뭐 드시나요?” 하고 물어본 글</em></span><span class="n"><b>1,456</b><i>조회 · 댓글 37</i></span><u>카페 원문 ↗</u></a></li>
+  <li class="big" data-i="fa"><a class="th1" href="https://www.threads.com/@hellohohogo/post/DgEI0k8k8Ju" target="_blank" rel="noopener"><span class="tag">스레드</span><b>53만</b><i>조회</i><span class="tx"><strong>대학 입학 시즌에 올린 패션 글</strong><em>첫 줄이 “이거 공감함?”</em></span><u>스레드 원문 ↗</u></a></li>
+  <li class="big" data-i="fa"><a class="hd" href="https://www.fmkorea.com/9996435995" target="_blank" rel="noopener"><span class="tag">핫딜</span><b>19,869</b><i>조회 · 댓글 13</i><span class="tx"><strong>패션 브랜드 기획세트 특가</strong><em>제목에 판매처, 구성, 가격, 배송비까지 다 적었습니다</em></span><u>핫딜 원문 ↗</u></a></li>
+  <li class="row" data-i="be"><a class="td" href="https://www.threads.com/@hn__gim/post/DYUIh_smO88" target="_blank" rel="noopener"><span class="tag">스레드</span><span class="tx"><strong>속건조 때문에 고민이라고 물어본 뷰티 글</strong><em>첫 줄에 “화장 어떻게 해..?”</em></span><span class="n"><b>3.2만</b><i>조회</i></span><u>스레드 원문 ↗</u></a></li>
+  <li class="row" data-i="fo"><a class="hd" href="https://www.fmkorea.com/9920696445" target="_blank" rel="noopener"><span class="tag">핫딜</span><span class="tx"><strong>건강식품 판매처 특가</strong><em>맛, 용량, 수량, 가격은 제목만 봐도 압니다</em></span><span class="n"><b>16,000</b><i>조회 · 댓글 19</i></span><u>핫딜 원문 ↗</u></a></li>
+  <li class="row" data-i="li"><a class="cf" href="https://cafe.naver.com/overseer/1398371" target="_blank" rel="noopener"><span class="tag">카페</span><span class="tx"><strong>택배박스 홀더 리빙 상품</strong><em>제목이 “신박하네요”로 시작합니다</em></span><span class="n"><b>4,186</b><i>조회 · 댓글 44</i></span><u>카페 원문 ↗</u></a></li>
+  <li class="row" data-i="li"><a class="hd" href="https://cafe.naver.com/skybluezw4rh/13558047" target="_blank" rel="noopener"><span class="tag">핫딜</span><span class="tx"><strong>맘이베베 핫딜 게시판 글</strong><em>스마트스토어 링크를 못 넣는 게시판</em></span><span class="n"><b>1,635</b><i>조회 · 댓글 12 · 좋아요 9</i></span><u>핫딜 원문 ↗</u></a></li>
+  <li class="row" data-i="fo"><a class="cf" href="https://cafe.naver.com/campingfirst/3262164" target="_blank" rel="noopener"><span class="tag">카페</span><span class="tx"><strong>캠핑 카페에 올린 밀키트</strong><em>“아침으로 뭐 드시나요?” 하고 물어본 글</em></span><span class="n"><b>1,456</b><i>조회 · 댓글 37</i></span><u>카페 원문 ↗</u></a></li>
+  <li class="row" data-i="be"><a class="cf" href="https://cafe.naver.com/06rkddkwl/2361449" target="_blank" rel="noopener"><span class="tag">카페</span><span class="tx"><strong>새치샴푸 써 본 분을 찾는 글</strong><em>살까 말까 고민 중이라고 지역 맘카페에 물었습니다</em></span><span class="n"><b>3,883</b><i>조회 · 댓글 6</i></span><u>카페 원문 ↗</u></a></li>
+  <li class="row" data-i="be"><a class="hd" href="https://m.ppomppu.co.kr/new/bbs_view.php?id=ppomppu&amp;no=722143" target="_blank" rel="noopener"><span class="tag">핫딜</span><span class="tx"><strong>헤어팩 무료 체험딜</strong><em>제품은 0원, 배송비 3,000원이라고 제목에 적었습니다</em></span><span class="n"><b>4,273</b><i>조회 · 댓글 3</i></span><u>핫딜 원문 ↗</u></a></li>
+  <li class="row" data-i="fo"><a class="cf" href="https://cafe.naver.com/busanmam/680381" target="_blank" rel="noopener"><span class="tag">카페</span><span class="tx"><strong>소용량 식빵 먹어본 후기</strong><em>어디서 얼마에 샀는지부터 적은 지역 맘카페 글</em></span><span class="n"><b>5,289</b><i>조회 · 댓글 4</i></span><u>카페 원문 ↗</u></a></li>
+  <li class="row" data-i="li"><a class="hd" href="https://m.ppomppu.co.kr/new/bbs_view.php?id=ppomppu&amp;no=684177" target="_blank" rel="noopener"><span class="tag">핫딜</span><span class="tx"><strong>가정용 홈캠 특가</strong><em>판매처, 화소, 가격, 배송비가 제목에 다 있습니다</em></span><span class="n"><b>6,954</b><i>조회 · 댓글 8</i></span><u>핫딜 원문 ↗</u></a></li>
+  <li class="row" data-i="fa"><a class="cf" href="https://cafe.naver.com/smartbargain/1881439" target="_blank" rel="noopener"><span class="tag">카페</span><span class="tx"><strong>가방 리폼 이야기를 적은 글</strong><em>제목이 “리폼으로 미니백이 4개나 생겼어요!”</em></span><span class="n"><b>1.4만</b><i>조회 · 댓글 16</i></span><u>카페 원문 ↗</u></a></li>
  </ul>
  <a class="b b1 all" href="./references?client=1" target="_blank" rel="noopener">진행 사례 전체 보기 ↗</a>
- <p class="ln"><a href="https://cafe.naver.com/cosmania/38266134" target="_blank" rel="noopener">파우더룸 후기글 ↗</a><a href="https://cafe.naver.com/directwedding/7808352" target="_blank" rel="noopener">다이렉트결혼준비 후기글 ↗</a><a href="https://cafe.naver.com/imsanbu/75079725" target="_blank" rel="noopener">맘스홀릭베이비 핫딜 글 ↗</a><a href="https://www.threads.com/@ekgm16630/post/DaKfqFkCCc-" target="_blank" rel="noopener">스레드 글 1 ↗</a><a href="https://www.threads.com/@5959999__/post/Db2qPmjAraa" target="_blank" rel="noopener">스레드 글 2 ↗</a><a href="https://m.blog.naver.com/cr987d6z/223896784396" target="_blank" rel="noopener">리빙 블로그 ↗</a><a href="https://m.blog.naver.com/rwverlyc/223889557720" target="_blank" rel="noopener">홈트·다이어트 블로그 ↗</a><a href="https://m.blog.naver.com/z11v2fe6/223889418536" target="_blank" rel="noopener">생활가전 블로그 ↗</a><a href="https://www.sisunnews.co.kr/news/articleView.html?idxno=224797" target="_blank" rel="noopener">시선뉴스 기사 ↗</a></p>
+ <p class="ln" id="more"><a data-i="be" data-only hidden href="./references?client=1&amp;ind=뷰티" target="_blank" rel="noopener">뷰티 사례 더 보기 ↗</a><a data-i="fo" data-only hidden href="./references?client=1&amp;ind=식품" target="_blank" rel="noopener">식품 사례 더 보기 ↗</a><a data-i="fo" data-only hidden href="./references?client=1&amp;ind=건기식" target="_blank" rel="noopener">건기식 사례 더 보기 ↗</a><a data-i="li" data-only hidden href="./references?client=1&amp;ind=리빙" target="_blank" rel="noopener">리빙 사례 더 보기 ↗</a><a data-i="li" data-only hidden href="./references?client=1&amp;ind=가전" target="_blank" rel="noopener">가전 사례 더 보기 ↗</a><a data-i="fa" data-only hidden href="./references?client=1&amp;ind=패션" target="_blank" rel="noopener">패션 사례 더 보기 ↗</a><a data-i="be" href="https://cafe.naver.com/cosmania/38266134" target="_blank" rel="noopener">파우더룸 후기글 ↗</a><a data-i="li" href="https://cafe.naver.com/directwedding/7808352" target="_blank" rel="noopener">다이렉트결혼준비 후기글 ↗</a><a data-i="li" href="https://cafe.naver.com/imsanbu/75079725" target="_blank" rel="noopener">맘스홀릭베이비 핫딜 글 ↗</a><a href="https://www.threads.com/@ekgm16630/post/DaKfqFkCCc-" target="_blank" rel="noopener">스레드 글 1 ↗</a><a href="https://www.threads.com/@5959999__/post/Db2qPmjAraa" target="_blank" rel="noopener">스레드 글 2 ↗</a><a data-i="li" href="https://m.blog.naver.com/cr987d6z/223896784396" target="_blank" rel="noopener">리빙 블로그 ↗</a><a href="https://m.blog.naver.com/rwverlyc/223889557720" target="_blank" rel="noopener">홈트·다이어트 블로그 ↗</a><a data-i="li" href="https://m.blog.naver.com/z11v2fe6/223889418536" target="_blank" rel="noopener">생활가전 블로그 ↗</a><a href="https://www.sisunnews.co.kr/news/articleView.html?idxno=224797" target="_blank" rel="noopener">시선뉴스 기사 ↗</a></p>
  <p class="note">일부 카페 글은 가입 후에 보입니다.</p>
 </div></section>
 
@@ -491,6 +551,7 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
 </section>
 </main>
 <footer><div class="w">(주)강한사람들 · 그느드컴퍼니<br>서울 영등포구 당산로 49길 22 현대리버사이드 2층 (당산역 도보 3분)<br>대표번호 <a href="tel:18009014">1800-9014</a><br>표기 단가 VAT 별도</div></footer>
+<aside class="qb" id="qb" aria-label="고른 예산" hidden><div class="w"><p role="status"><strong id="qbA"></strong><mark id="qbN"></mark><span id="qbD"></span></p><a class="b b1" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">원고 1건 먼저 받기</a><a class="b b2" data-k="" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">이 구성 상담하기</a><button type="button" id="qbX" aria-label="고른 예산 바 닫기">×</button></div></aside>
 <nav class="bar" aria-label="빠른 문의"><a class="b t" href="tel:18009014">전화</a><a class="b b2" data-k href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a><a class="b b1" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">무료 샘플 받기</a></nav>
 <div class="toast" id="toast" role="status"></div>
 <script src="./assets/member.js?v=2"></script>
@@ -498,6 +559,8 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
 (function () {
   'use strict';
   var $ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var id = function (i) { return document.getElementById(i); };
+  var dxName = id('dxName'), dxOf = '';
   var brand = document.getElementById('brand'), real = document.getElementById('real');
   var re = document.getElementById('re'), egs = $('.eg button');
   var touched = false, halted = false, timers = [];
@@ -508,7 +571,25 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
     var n = name();
     $('[data-b]').forEach(function (e) { e.textContent = n || '우리 브랜드'; });
     egs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.textContent === n)); });
-    real.href = 'https://search.naver.com/' + (n ? 'search.naver?query=' + encodeURIComponent(n) : '');
+    real.href = naver('all', n);
+    if (dxName.value !== brand.value) dxName.value = brand.value;
+    $('[data-q]').forEach(function (a) { a.href = naver(a.dataset.q, n); });
+    /* 다른 브랜드로 바꾸면 앞 브랜드에 누른 답을 비운다 */
+    if (n !== dxOf) { dxOf = n; $('.yn button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); }
+    verdict();
+  }
+  /* 검색 결과를 이 화면이 읽어 오지는 못한다. 네이버 결과를 새 탭으로 열고 답은 고객이 누른다. so:dd,p:3m = 최신순, 3개월 */
+  function naver(k, n) {
+    if (!n) return 'https://search.naver.com/';
+    var q = encodeURIComponent(n);
+    return 'https://search.naver.com/search.naver?' + { all: 'query=' + q, cafe: 'ssc=tab.cafe.all&query=' + q, 'new': 'ssc=tab.blog.all&query=' + q + '&nso=so%3Add%2Cp%3A3m', news: 'ssc=tab.news.all&query=' + q, deal: 'ssc=tab.cafe.all&query=' + encodeURIComponent(n + ' 핫딜') }[k];
+  }
+  var LACK = ['카페 후기', '최근 석 달 글', '기사', '핫딜 글'];
+  function lacking() { return LACK.filter(function (x, i) { return $('.yn')[i].querySelector('[data-v="0"]').getAttribute('aria-pressed') === 'true'; }); }
+  function verdict() {
+    var done = $('.yn [aria-pressed=true]').length, no = lacking();
+    id('dxC').textContent = !done ? '아직 확인 전입니다.' : no.length ? '없는 것: ' + no.join(', ') : done < 4 ? '지금까지는 다 있습니다. ' + (4 - done) + '개 남았습니다.' : '네 가지가 다 있습니다.';
+    id('dxP').textContent = no.indexOf('기사') > -1 ? '기사는 150만 원 구성에 안 들어갑니다. 언론 PR은 74,000원부터이고 따로 더하시면 됩니다.' : done === 4 && !no.length ? '새 글이 끊기지 않게만 이어가시면 됩니다.' : '';
   }
   function set(key, on) {
     document.querySelector('.slot[data-s="' + key + '"]').classList.toggle('on', on);
@@ -551,6 +632,29 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
 
   real.addEventListener('click', function (e) { if (!name()) { e.preventDefault(); brand.focus(); say('브랜드명을 먼저 적어주시면 네이버 검색 결과로 넘어갑니다.'); } });
 
+  dxName.addEventListener('input', function () { brand.value = dxName.value; paint(); });
+  dxName.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) dxName.blur(); });
+  $('[data-q]').forEach(function (a) { a.addEventListener('click', function (e) { if (!name()) { e.preventDefault(); dxName.focus(); say('브랜드명을 먼저 적어주시면 네이버 검색 결과로 넘어갑니다.'); } }); });
+  $('.yn button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      $('button', b.parentNode).forEach(function (x) { x.setAttribute('aria-pressed', String(on && x === b)); });
+      verdict();
+    });
+  });
+  id('dxGo').addEventListener('click', function () { pick(id('pt150')); });
+
+  /* 사례 업종 버튼 */
+  var fts = $('.ft button');
+  fts.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.dataset.f;
+      fts.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      document.querySelector('.pf').classList.toggle('f3', !!f);
+      $('.pf li,#more a').forEach(function (e) { e.hidden = f ? e.dataset.i !== f : 'only' in e.dataset; });
+    });
+  });
+
   /* 예산 탭 */
   var tabs = $('.seg [role=tab]');
   function pick(t, focus) {
@@ -560,7 +664,18 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
       document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
     });
     if (focus) t.focus();
+    var p = id(t.getAttribute('aria-controls')), dd = $('dd', p), a = qb.querySelector('[data-k]');
+    id('qbA').textContent = t.firstChild.textContent; id('qbN').textContent = '총 ' + p.querySelector('em').textContent;
+    id('qbD').textContent = '신청 ' + dd[0].textContent + ' + 무료 ' + dd[1].textContent;
+    a.dataset.k = p.querySelector('[data-k]').dataset.k;
+    qb.hidden = false; document.documentElement.classList.add('qb-on');
   }
+  /* 고른 예산 바. 닫으면 예산을 다시 고를 때까지 나오지 않는다 */
+  var qb = id('qb');
+  id('qbX').addEventListener('click', function () {
+    qb.hidden = true; document.documentElement.classList.remove('qb-on');
+    document.querySelector('.seg [aria-selected=true]').focus({ preventScroll: true });
+  });
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { pick(t); });
     t.addEventListener('keydown', function (e) {
@@ -592,7 +707,7 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
     var box = a.closest('.btns,.ln,figcaption'), tip = null;
     if (me) {
       a.href = telA.href; a.removeAttribute('target');
-      a.textContent = a.textContent.replace('이 견적 보내기', '이 견적으로 전화 상담').replace('카톡', '전화').replace(' ↗', '');
+      a.textContent = a.textContent.replace('이 견적 보내기', '이 견적으로 전화 상담').replace('이 구성 상담하기', '이 구성 전화 상담').replace('카톡', '전화').replace(' ↗', '');
     }
     if (box) {
       tip = document.createElement('p'); tip.className = 'cp'; tip.setAttribute('role', 'status');
@@ -604,6 +719,7 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
       var m = ['통합 제안서 보고 문의드립니다.'];
       if (name()) m.push((egs.some(function (b) { return b.textContent === name(); }) ? '업종: ' : '브랜드: ') + name());
       if (on.length) m.push('관심 채널: ' + on.join(', '));
+      if (lacking().length) m.push('검색해 보니 없는 것: ' + lacking().join(', '));
       if (a.dataset.m) m.push('문의: ' + a.dataset.m);
       else if (a.dataset.k) m.push('예산: ' + a.dataset.k);
       if (me) m.push('담당: ' + me);
