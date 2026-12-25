@@ -110,6 +110,9 @@ h1{font-size:clamp(34px,3.95vw,60px)}
 .qb[hidden]{display:none}.qb .w{display:flex;align-items:center;gap:10px}
 .qb p{display:flex;align-items:baseline;gap:10px;margin-right:auto;white-space:nowrap}.qb strong{font-size:21px;font-weight:850;letter-spacing:-.045em}.qb mark{padding:3px 10px;border-radius:8px;background:var(--free);color:var(--ink);font-size:16px;font-weight:750}.qb span{font-size:14.5px;color:var(--mid)}
 .qb .b{min-height:48px;padding:0 20px;font-size:16px;border-radius:12px}.qb button{flex:none;width:44px;height:44px;border:0;border-radius:11px;background:var(--wash);font-size:22px;line-height:1}.qb button:hover{background:#E6EAF4}
+/* 합계 정가 칸이 하단 바 자리에 걸쳐 있는 동안에만 바를 숨긴다. 칸이 바 위로 다 올라오면 다시 나온다 */
+@supports (timeline-scope:--sum) and (animation-timeline:--sum){:root{timeline-scope:--sum;--qb-h:76px}.pp dl{view-timeline:--sum;view-timeline-inset:0 calc(var(--qb-h) + env(safe-area-inset-bottom))}#qb{animation:qbhide linear!important;animation-timeline:--sum!important;animation-range:entry calc(0% - 40px) entry 100%!important}}
+@keyframes qbhide{0%,100%{opacity:1;visibility:visible}4%,96%{opacity:0;visibility:hidden}}
 .qb-on{scroll-padding-bottom:90px}.qb-on body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 
 /* 채널 단가: 행을 누르면 그 자리에서 열리는 목록(.fd, 채널 행은 .ch) */
@@ -290,7 +293,7 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
  .ft{gap:5px}.ft button{flex:1 1 auto;min-height:44px;padding:0 7px;font-size:14.5px;letter-spacing:-.03em}
  .qb .w{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;padding:0 14px}.qb p{grid-column:1/-1;grid-row:1;margin-right:52px;min-height:40px;align-items:center}.qb span{display:none}
  .qb .b{padding:0 6px}.qb button{position:absolute;right:14px;top:8px}
- .qb-on .bar{display:none}.qb-on body{padding-bottom:calc(122px + env(safe-area-inset-bottom))}.qb-on{scroll-padding-bottom:130px}.qb-on .toast{bottom:134px}
+ :root{--qb-h:122px}.qb-on .bar{display:none}.qb-on body{padding-bottom:calc(122px + env(safe-area-inset-bottom))}.qb-on{scroll-padding-bottom:130px}.qb-on .toast{bottom:134px}
 }
 
 /* 목차: 1420px 미만은 헤더 밑 한 줄(글자 표시), 이상은 왼쪽 여백의 세로 점 + 글자 */

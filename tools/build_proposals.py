@@ -145,12 +145,14 @@ def cells(m):
 
 def build(src, common, v):
     main, sec = split_main(src)
-    if sorted(v["order"]) != sorted(SECTIONS):
+    extra = v.get("extra", {})  # 공통 원본에 없는 구역. 이름은 order 에도 적는다
+    if sorted(v["order"]) != sorted(SECTIONS + list(extra)):
         fail("order 에 빠지거나 겹친 구역이 있음")
+    sec.update((key, read(PARTS / name)) for key, name in extra.items())
     for key, name in v["sections"].items():
         sec[key] = read(PARTS / name)
     sec["budget"] = re.sub(r"\{\{cells (\d+) (\d+) (\d+)\}\}", cells, sec["budget"])
-    print("[검산] %s (1칸 = 정가 %d원)\n%s" % (v["out"], v["bar_won"], check_budget(sec["budget"], common, v["bar_first"], v["bar_won"])))
+    print("[검산] %s (1칸 = %s)\n%s" % (v["out"], "정가 %d원" % v["bar_won"] if v["bar_won"] else "1건", check_budget(sec["budget"], common, v["bar_first"], v["bar_won"])))
     old_hero = one(r"  <h1>.*?</h1>\n  <p class=\"lead\">.*?</p>\n", sec["first"], "첫 화면 제목")
     sec["first"] = swap(sec["first"], old_hero, read(PARTS / v["hero"]))
     sec["price"] = channel_first(sec["price"], v["channel_first"])

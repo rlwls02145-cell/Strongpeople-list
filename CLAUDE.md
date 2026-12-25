@@ -322,6 +322,8 @@
 
 ## 상품별 제안서 빌드 (2026-12-26 대표 지시)
 - 공통 원본은 `proposal-opus-final.html`(대표 확정본) 1개다. `proposal-opus-hotdeal.html`은 `python tools/build_proposals.py`가 만들며 **직접 고치지 않는다**. 다른 문구·순서·패키지는 `tools/proposal_variants/`(`variants.json`·`hotdeal_hero.html`·`hotdeal_budget.html`)에서 고친다.
+- 대행사용 `proposal-opus-agency.html`(2026-12-26 대표 지시)도 같은 빌드로 만든다(`agency_hero.html`·`agency_work.html`·`agency_faq.html`). 단가·예산 패키지는 공통 원본 그대로 쓰고, 이 파일에는 무료 샘플 버튼을 둔다(`proposal.html` type=4의 샘플 금지 규칙은 적용하지 않음). 공통 원본에 없는 구역은 `variants.json`의 `extra`에 적는다.
+- 하단 `고른 예산` 바는 합계 정가 칸이 바 자리에 걸쳐 있는 동안만 숨는다(공통 원본 CSS `qbhide`). 바 높이를 바꾸면 `--qb-h`도 같이 고친다. 검사: `tmp/ag_sticky.py`.
 - 공통 원본을 고치면 다시 빌드하고 `--check`로 최신인지 확인한다. 원문 불일치·폐지 문구(최저가 노출 조건·선입금·16~31%)·패키지 합계 오류가 있으면 빌드가 멈춘다.
 - 예산별 패키지(2026-12-26 대표 확정): 1+1 무료(노랑 칸)와 대량 보너스(노랑 테두리 칸)를 따로 적는다. 보너스는 150만 스레드 10 · 200만 카페 15+스레드 10 · 500만 카페 70+스레드 30, 전부 5단위. 혜택률은 소수 첫째 자리까지 실제 계산값만 쓴다. 막대는 통합이 1칸 = 1건(카페가 최장), 핫딜이 1칸 = 정가 2만 원(카페·커뮤니티 핫딜 합산이 최장)이다. 패키지 하단 안내 줄은 넣지 않는다. 빌드가 두 파일 모두 검산한다.
 

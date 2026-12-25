@@ -75,3 +75,4 @@
 - 2026-12-26 (대표) `일베` 단가 2건·`smartbargain/1881439` 글 삭제, 재유입은 `sync_sheets.py`·`sync_references.py`(`EXCLUDE_URLS`)에서 차단. 핫딜 화면 ↔ `guide.html` 왕복은 화면마다 `back=v1|v2|v3|v3-fresh|final`. 1+1 문구는 "동일·하위 등급 카페 핫딜 1건 무료 추가, 일반배포 제외"로 통일. 레퍼런스 `b` 필드는 그대로 둔다.
 - 2026-12-26 (대표) 핫딜 제안서 시범: `proposal-opus-hotdeal.html`을 공통 원본 `proposal-opus-final.html`에서 `tools/build_proposals.py`로 만든다(직접 수정 금지). 패키지는 `proposal.html` type 2의 핫딜 중심 4구성, 핫딜 조건은 확정본 기준(1건부터·온라인 판매 페이지).
 - 2026-12-26 (대표 확정, PR-FINAL-APPLY-1): 통합·핫딜 제안서 예산 패키지는 A안 1+1 + 대량 보너스 분리 표기, 하단 안내 2줄 삭제, 핫딜 첫 화면 "싸게 올렸는데 왜 안 팔릴까요?". 핫딜 막대는 건수로는 카페가 더 길어 정가 기준(1칸 2만 원)으로 그림.
+- 2026-12-26 (대표, PR-AGENCY-1): 대행사용 `proposal-opus-agency.html` 신설(공통 원본 빌드, 정본 단가 동일, 무료 샘플 버튼 포함). 하단 `고른 예산` 바는 합계 정가를 덮는 구간에서만 숨긴다(3개 제안서 공통 CSS).
