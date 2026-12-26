@@ -118,9 +118,8 @@ REF_TABS = ["cCafe", "cHot", "cThread", "cDang", "cInsta", "cBlog", "cPress"]
 
 
 # 인스타 탭 '인기 콘텐츠' 공개 JSON: 건수·필드·중복·금지어를 본다
-INSTA_PIS_N = 38
-INSTA_PIS_KEYS = {"channel", "category", "title", "url", "date", "badges"}
-INSTA_PIS_CATS = {"뷰티·헬스", "푸드·카페", "여행·일상", "게임·엔터", "연애·관계", "트렌드·꿀팁"}
+INSTA_PIS_N = 116
+INSTA_PIS_KEYS = {"channel", "title", "url", "date", "badges"}
 
 
 def check_insta_pis(base):
@@ -135,8 +134,6 @@ def check_insta_pis(base):
             fails.append(f"{name}: 공개 필드 밖의 키가 있거나 빠짐")
         if len({x["url"].rstrip("/") for x in items}) != len(items):
             fails.append(f"{name}: URL 중복")
-        if any(x["category"] not in INSTA_PIS_CATS for x in items):
-            fails.append(f"{name}: 6종 밖의 분류")
         if "생리통" in body or "PIS" in body:
             fails.append(f"{name}: 제외 대상 문구(생리통·PIS)가 남음")
         return fails
@@ -145,7 +142,7 @@ def check_insta_pis(base):
 
 
 def ref_expected(base):
-    """references.html 탭 건수의 기대값을 references_data.json 으로 계산한다(페이지의 묶음·인스타 규칙 포함)."""
+    """references.html 탭 건수의 기대값을 references_data.json 으로 계산한다(인스타는 insta_pis_public.json 건수)."""
     _, html = fetch(base + "references.html?client=1")
     _, dj = fetch(base + "references_data.json")
     data = json.loads(dj)
@@ -162,36 +159,8 @@ def ref_expected(base):
     exp = {"cCafe": tot("cafe"), "cHot": tot("hotdeal"), "cThread": tot("thread"), "cDang": tot("danggeun")}
     exp["cBlog"] = sum(len(g.get("rows", [])) for g in data.get("blog", []) if not is_press(g))
     exp["cPress"] = len(news) if news else sum(len(g.get("rows", [])) for g in data.get("blog", []) if is_press(g))
-    # 인스타: 페이지가 카드뉴스·릴스 묶음을 CARD·REEL 로 바꿔 끼우고, 직영 지면은 게시물 4건씩 센다
-    def pick(m):
-        out = []
-        for body in (re.findall(r"\{([^{}]*)\}", m.group(1)) if m else []):
-            n = re.search(r"n:'([^']*)'", body)
-            u = re.search(r"u:P\+'([^']*)'", body)
-            if n and u:
-                out.append({"n": n.group(1), "u": u.group(1)})
-        return out
-
-    card = pick(re.search(r"var CARD = \[(.*?)\];", html, re.S))
-    reel = pick(re.search(r"var REEL = \[(.*?)\];", html, re.S))
-    rows = []
-    for g in data.get("insta", []):
-        lab = g.get("label") or ""
-        if "카드뉴스" in lab and card:
-            rows += card
-        elif "릴스" in lab and reel:
-            rows += reel
-        else:
-            rows += g.get("rows", [])
-    try:
-        _, js = fetch(base + "assets/precision.js")
-        md = re.search(r"var D = \{(.*?)\n  \};", js, re.S)
-        handles = {h.lower() for h in re.findall(r"'([^']+)':\s*\[", md.group(1))} if md else set()
-    except Exception:  # noqa: BLE001
-        handles = set()
-    exp["cInsta"] = sum(4 if str(r.get("k", "")).replace("@", "").lower() in handles else 1 for r in rows)
     _, pis = fetch(base + "assets/insta_pis_public.json")
-    exp["cInsta"] += len(json.loads(pis)["items"])
+    exp["cInsta"] = len(json.loads(pis)["items"])
     return html, exp
 
 

@@ -495,6 +495,7 @@ html body #topchips[hidden],html body #typeTabs[hidden],html body #typeTabs:empt
 html body #topchips[hidden]+#typebar+#typeTabs{border-radius:10px}
 html body #typeTabs[hidden]~#pcgroups{padding-top:14px}
 html body #topchips::before{content:'업종';flex:none;width:52px;padding-top:11px;font-size:12px;font-weight:800;color:var(--ink-2)}
+html body #topchips[data-tab=insta]::before{content:'채널'}
 html body #typeTabs::before{content:'글 유형';flex:none;width:52px;font-size:12px;font-weight:800;color:var(--ink-2)}
 html body #topchips>.chiprow{min-width:0}
 html body #topchips{flex-wrap:wrap}
@@ -561,30 +562,24 @@ html body #list.v2 #cards{display:none}
   .ln-w{grid-column:1/-1;max-width:none;text-align:left}
   .v2-more{min-height:44px}
 }
+.ig-list .ln-r{grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.5fr) auto}
+.ig-list .ln-v{white-space:normal}
+.igdlg{width:min(440px,calc(100vw - 20px));max-height:calc(100dvh - 20px);margin:auto;padding:0;border:0;border-radius:12px;background:#fff;color:var(--ink);overflow:hidden}
+.igdlg::backdrop{background:rgba(10,18,32,.65)}
+.igdlg-in{display:flex;flex-direction:column;gap:8px;padding:12px}
+.igdlg-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.igdlg-h b{min-width:0;font-size:14px;overflow-wrap:anywhere}
+.igdlg-h button{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--paper-2);font-weight:800;cursor:pointer}
+.igdlg iframe{display:block;width:100%;height:min(640px,calc(100dvh - 140px));border:1px solid var(--line);border-radius:8px}
+.igdlg-in>a{align-self:flex-end;font-size:12.5px;font-weight:700;color:#1E6C78}
+@media (max-width:767px){.ig-list .ln-r{grid-template-columns:minmax(0,1fr) auto}}
 </style>
 <link rel="stylesheet" href="./assets/wide.css?v=8">
 <style>@media (max-width:700px){html body.sp-wide footer.foot{padding-right:52px!important}} /* 맨 아래 ↑ 버튼 자리 */</style>
 <script defer src="assets/track.js?v=3"></script>
 <style>
 /* 인스타 탭 · 인기 콘텐츠 */
-.igpop{margin:22px 0 0}
-.igpop[hidden]{display:none}
-.igpop-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 10px}
-.igpop-h h3{margin:0;font-size:16px;font-weight:800}
-.igpop-h span{font-size:12px;color:var(--ink-3)}
-.igpop-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}
-.igpop-l{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
-.igpop-r{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.2fr) minmax(0,1.4fr) auto;gap:4px 12px;align-items:center;padding:11px 14px;color:inherit;text-decoration:none}
-.igpop-r+.igpop-r{border-top:1px solid var(--line)}
-.igpop-r:hover{background:#F6F8F8}
-.igpop-t{font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
-.igpop-w{font-size:12px;color:var(--ink-3)}
-.igpop-b{display:flex;flex-wrap:wrap;gap:4px}
-.igpop-b em{font-style:normal;font-size:11.5px;font-weight:700;color:#1E6C78;border:1px solid var(--line);border-radius:4px;padding:2px 6px;white-space:nowrap}
-.igpop-go{font-size:12px;font-weight:700;color:#1E6C78;white-space:nowrap}
-.igpop-e{font-size:12.5px;color:var(--ink-3)}
-@media (max-width:767px){html body .igpop-chips .tc{min-height:32px;height:32px;padding:0 9px;font-size:12px}.igpop-chips .chiplabel{width:100%}.igpop-r{grid-template-columns:minmax(0,1fr) auto}.igpop-t,.igpop-w,.igpop-b{grid-column:1}.igpop-go{grid-column:2;grid-row:1}}
-</style>
+@media (max-width:767px){html body </style>
 </head>
 <body class="sp-wide">
 <a class="skip" href="#list">본문으로 바로가기</a>
@@ -652,7 +647,7 @@ html body #list.v2 #cards{display:none}
       <button class="tab" role="tab" data-tab="hotdeal" aria-selected="false">🔥 핫딜 <b id="cHot">389</b></button>
       <button class="tab" role="tab" data-tab="thread" aria-selected="false">🧵 스레드 <b id="cThread">63</b></button>
       <button class="tab" role="tab" data-tab="danggeun" aria-selected="false">🥕 당근마켓 <b id="cDang">25</b></button>
-      <button class="tab" role="tab" data-tab="insta" aria-selected="false">📸 인스타그램 <b id="cInsta">74</b></button>
+      <button class="tab" role="tab" data-tab="insta" aria-selected="false">📸 인스타그램 <b id="cInsta">116</b></button>
       <button class="tab" role="tab" data-tab="blog" aria-selected="false">✍️ 블로그 배포 <b id="cBlog">61</b></button>
       <button class="tab" role="tab" data-tab="press" aria-selected="false">📰 언론 기사 <b id="cPress">150</b></button>
     </div>
@@ -697,7 +692,6 @@ html body #list.v2 #cards{display:none}
     <p class="typebar" id="typebar" hidden><span id="typeText"></span><button type="button" id="typeAll">전체 글 보기</button></p>
     <div id="pcgroups"></div>
     <div class="cards" id="cards"></div>
-    <section id="igPop" class="igpop" aria-label="인기 콘텐츠" hidden></section>
     <div id="igIns"></div>
     <div id="empty"></div>
   </section>
@@ -711,6 +705,14 @@ html body #list.v2 #cards{display:none}
       <a class="g" id="endGuide" href="./guide?product=cafe&amp;client=1">작성 가이드 보기</a>
     </div>
   </section>
+
+  <dialog id="igDlg" class="igdlg" aria-labelledby="igDlgT">
+    <div class="igdlg-in">
+      <div class="igdlg-h"><b id="igDlgT"></b><button type="button" id="igDlgX">닫기</button></div>
+      <div id="igDlgB"></div>
+      <a id="igDlgGo" href="https://www.instagram.com/" target="_blank" rel="noopener">원문 열기 ↗</a>
+    </div>
+  </dialog>
 
   <footer class="foot">
     (주)강한사람들 · 그느드컴퍼니 | 서울 영등포구 당산로 49길 22 현대리버사이드 2층 | 대표번호 1800-9014 <br>
@@ -758,16 +760,11 @@ var HOT_RATE = res[1];
 var NEWS = (res[2] && res[2].rows) || [];
 var POP = (res[3] && res[3].items) || [];
 
-/* 인스타 탭: 직영 지면은 원래 개별 게시물 링크 그대로, 제작 예시는 확정된 대표 게시물 4건, 실측 인사이트 캡처 10장은 공통 토글 */
+/* 인스타 탭: ./assets/insta_pis_public.json 만 쓴다. 채널별로 묶어 다른 탭과 같은 칩·리스트를 탄다(i = 파일 순서) */
 (function () {
-  var P = 'https://www.instagram.com/';
-  var CARD = [{n:'스탠다드 카드뉴스', k:'제품 단독·정보 전달형', u:P+'p/DTSSmg4lbe_/'}, {n:'디럭스 카드뉴스', k:'소품·배경 연출·기획형', u:P+'menwgirl/p/DfT3tEaj16i/'}];
-  var REEL = [{n:'스탠다드 릴스', k:'제품 사용컷·핵심 리뷰형', u:P+'reel/DcSpRFqjlJ8/'}, {n:'프리미엄 릴스', k:'모델·인물 출연·스토리형', u:P+'travel_behappyhere/reel/DAQXxdEybHB/'}];
-  (DATA.insta || []).forEach(function (g) {
-    if (/카드뉴스/.test(g.label)) g.rows = CARD;
-    else if (/릴스/.test(g.label)) g.rows = REEL;
-    g.rows.forEach(function (r) { ['n', 'k', 'cname'].forEach(function (f) { if (r[f]) r[f] = String(r[f]).replace(/일상의 모든것/g, '일상의모든것'); }); });
-  });
+  const by = {};
+  POP.forEach((x, i) => (by[x.channel] = by[x.channel] || []).push({n: x.title, cname: x.channel, u: x.url, d: x.date, t: '', badges: x.badges, i}));
+  DATA.insta = Object.keys(by).sort((a, b) => by[b].length - by[a].length).map(k => ({label: k, rows: by[k]}));
 })();
 var INS = [['01','조회 계정 35.4만 · 좋아요 268 · 공유 25 (광고 포함)'],['02','조회 13.2만 · 공유 4천 · 저장 679'],['04','조회 4.5만 · 저장 691 · 공유 244'],['05','조회 3.9만 · 공유 1.3천 · 저장 1.8천'],['06','조회 계정 3.6만 · 공유 220 · 저장 231 (광고 포함)'],['07','조회 3.4만 · 저장 1천 · 공유 721'],['08','조회 2.1만 · 저장 438 · 공유 217'],['09','조회 계정 1.7만 · 좋아요 329 (광고 포함)'],['03','조회 5.2천 · 좋아요 933 · 반응 942'],['10','조회 4.9천 · 좋아요 270']];
 function insHTML() {
@@ -775,18 +772,6 @@ function insHTML() {
     var s = './assets/img/insights/insight-' + r[0] + '.png';
     return '<a href="' + s + '" target="_blank" rel="noopener"><img src="' + s + '" alt="인스타 게시물 인사이트 캡처 — ' + esc(r[1]) + '" loading="lazy"><span>' + esc(r[1]) + '</span></a>';
   }).join('') + '</div></details>';
-}
-
-/* 직영 채널 행마다 대표 게시물 4건 토글 — 링크·수치 라벨은 ./assets/precision.js 의 SP_IG_POSTS(sns-products 와 동일 출처) */
-function igPosts() {
-  const P = window.SP_IG_POSTS || {};
-  document.querySelectorAll('a[data-h]').forEach(a => {
-    const list = P[a.dataset.h]; if (!list || a.parentNode.classList.contains('rgw')) return;
-    const w = document.createElement('div'); w.className = 'rgw'; a.parentNode.insertBefore(w, a); w.appendChild(a);
-    const d = document.createElement('details'); d.className = 'rgp';
-    d.innerHTML = '<summary>대표 게시물 ' + list.length + '건</summary><div class="rgp-l">' + list.map(x => '<a href="https://www.instagram.com/' + esc(x[0]) + '" target="_blank" rel="noopener">' + esc(x[1]) + '</a>').join('') + '</div>';
-    w.appendChild(d);
-  });
 }
 
 /* 블로그 배포·언론 기사 행은 references_data.json 에 있다. 여기서는 업종별로 묶고 정렬만 한다 */
@@ -828,7 +813,7 @@ const SECTIONS = {
   hotdeal: {title:'핫딜 레퍼런스', unit:'건', indCol:'업종', nameCol:'브랜드 / 품목', note:'핫딜형은 특가·구매 전환 목적의 글입니다. 최소 10건부터 진행합니다.', type:true},
   thread:  {title:'스레드 레퍼런스', unit:'건', indCol:'구분', nameCol:'레퍼런스 예시', note:'스레드는 1단계 일반 배포 20,000/23,000원 · 2단계 팔로워 2,000+ 80,000원 · 3단계 파워 스레드 1만+ 150,000원(+일반 1건 무료)으로 진행합니다. 조회수·노출은 보장하지 않습니다.', type:false},
   danggeun:{title:'당근마켓 레퍼런스', unit:'건', indCol:'업종', nameCol:'동네생활 글', note:'당근 동네생활에 올라간 실제 글입니다.', type:false},
-  insta:   {title:'인스타그램 콘텐츠 레퍼런스', unit:'건', indCol:'형식', nameCol:'콘텐츠', note:'직영 지면 게시물과 직접 만든 카드뉴스·릴스입니다.', type:false},
+  insta:   {title:'인스타그램 콘텐츠 레퍼런스', unit:'건', indCol:'채널', nameCol:'콘텐츠', note:'직영 지면 게시물입니다.', type:false},
   blog:    {title:'블로그 배포 레퍼런스', unit:'건', indCol:'구분', nameCol:'레퍼런스', note:'실제 게시된 블로그 글입니다.', type:false},
   press:   {title:'언론 기사 레퍼런스', unit:'건', indCol:'분야', nameCol:'기사', note:'실제 송출된 기사입니다.', type:false}
 };
@@ -842,7 +827,7 @@ function mark(t, q) {
   return e.replace(re, '<mark>$1</mark>');
 }
 
-const state = {tab: 'cafe', ind: -1, q: '', type: '', k: '', indView: '', indCh: '', hotView: 'cat', popCh: '', popCat: '', popAll: false};
+const state = {tab: 'cafe', ind: -1, q: '', type: '', k: '', indView: '', indCh: '', hotView: 'cat'};
 /* ?tab=cafe|hotdeal|thread — 링크로 바로 해당 탭 열기 */
 const TAB_ALIASES = {cafe: 'cafe', hotdeal: 'hotdeal', hot: 'hotdeal', thread: 'thread', threads: 'thread', danggeun: 'danggeun', daangn: 'danggeun', carrot: 'danggeun', insta: 'insta', instagram: 'insta', blog: 'blog', press: 'press', news: 'press'};
 const START_TAB = TAB_ALIASES[(new URLSearchParams(location.search).get('tab') || '').toLowerCase()];
@@ -874,9 +859,7 @@ $('#cCafe').textContent = totals.cafe;
 $('#cHot').textContent = totals.hotdeal;
 $('#cThread').textContent = totals.thread;
 $('#cDang').textContent = totals.danggeun;
-const hOf = r => String(r.k || '').replace('@', '').toLowerCase();
-const igCnt = rows => rows.reduce((a, r) => a + ((window.SP_IG_POSTS || {})[hOf(r)] ? 4 : 1), 0);
-$('#cInsta').textContent = igCnt(DATA.insta.reduce((a, g) => a.concat(g.rows), [])) + POP.length;
+$('#cInsta').textContent = totals.insta;
 $('#cBlog').textContent = totals.blog;
 $('#cPress').textContent = totals.press;
 
@@ -951,10 +934,12 @@ function renderChips() {
   const bar = $('#topchips');
   const kbar = $('#kchips');
   bar.hidden = groups.length < 2;
+  bar.dataset.tab = state.tab;
+  $('#grpchips').setAttribute('aria-label', state.tab === 'insta' ? '채널 필터' : '업종 필터');
   if (groups.length < 2) { $('#grpchips').innerHTML = ''; kbar.hidden = true; return; }
-  const chips = [`<button type="button" class="tc ${state.ind === -1 ? 'on' : ''}" data-i="-1" aria-pressed="${state.ind === -1}">전체 <small>${state.tab === 'insta' ? `${rows.length}개 채널(${igCnt(rows)}건)` : rows.length}</small></button>`];
+  const chips = [`<button type="button" class="tc ${state.ind === -1 ? 'on' : ''}" data-i="-1" aria-pressed="${state.ind === -1}">전체 <small>${rows.length}</small></button>`];
   groups.forEach((g, i) => {
-    chips.push(`<button type="button" class="tc ${state.ind === i ? 'on' : ''}" data-i="${i}" aria-pressed="${state.ind === i}">${esc(noEmo(g.label))} <small>${state.tab === 'insta' && igCnt(g.rows) !== g.rows.length ? `${g.rows.length}개(${igCnt(g.rows)}건)` : g.rows.length}</small></button>`);
+    chips.push(`<button type="button" class="tc ${state.ind === i ? 'on' : ''}" data-i="${i}" aria-pressed="${state.ind === i}">${esc(noEmo(g.label))} <small>${g.rows.length}</small></button>`);
   });
   $('#grpchips').innerHTML = chips.join('');
   $('#grpchips').querySelectorAll('.tc').forEach(b => b.onclick = () => {
@@ -977,56 +962,6 @@ function renderChips() {
   }
 }
 
-/* 업종(그룹) → 유형(질문형·정보형·후기형·그 밖) 순으로 묶는다 */
-function sectionsOf(rows) {
-  const S = SECTIONS[state.tab];
-  const secs = [];
-  viewGroups().forEach((g, gi) => {
-    const rs = rows.filter(r => r.gi === gi);
-    if (!rs.length) return;
-    const items = [];
-    if (state.tab === 'cafe') {
-      [0, 1, 2, 3].forEach(bk => {
-        const part = rs.filter(r => r.bk === bk).sort((a, b) => viewsOf(b) - viewsOf(a));
-        if (part.length) items.push({bk, rows: part});
-      });
-      secs.push({gi, label: g.label, note: g.note, n: rs.length, items, showSub: state.tab !== 'cafe'});
-      return;
-    }
-    /* 조회·댓글 수치가 적힌 우수 사례는 업종 맨 위로 (별도 분류 없이 수치 큰 순) */
-    const mv = r => { const m = /조회\s*([\d.,]+)([천만]?)/.exec(r.m || ''); return m ? parseFloat(m[1].replace(/,/g, '')) * ({'': 1, '천': 1e3, '만': 1e4})[m[2]] : -1; };
-    const top = rs.filter(r => r.m).sort((a, b) => mv(b) - mv(a));
-    /* 한 업종 = 하나의 연속 그리드. 수치 사례가 맨 앞, 나머지는 유형 순서 */
-    const rest = [];
-    if (S.type) { [0, 1, 2, 3].forEach(bk => rs.filter(r => r.bk === bk && !r.m).forEach(r => rest.push(r))); }
-    else { rs.filter(r => !r.m).forEach(r => rest.push(r)); }
-    items.push({bk: -1, rows: top.concat(rest)});
-    /* 소제목은 질문형·정보형·후기형이 하나라도 있는 업종에만. 핫딜처럼 유형이 하나뿐이면 생략 */
-    const showSub = S.type && state.tab !== 'cafe' && items.some(it => it.bk >= 0 && it.bk < 3);
-    secs.push({gi, label: g.label, note: g.note, n: rs.length, items, showSub});
-  });
-  return secs;
-}
-/* '전체'에서는 업종별 대표 1줄(3~4건)만, '더 보기'는 그 업종을 고른다. 검색·업종 선택·세부 분류·인스타 탭은 전부 보인다(15차) */
-const WIDE = matchMedia('(min-width:1400px)');
-const lim = () => WIDE.matches ? 4 : 3;
-function foldSet(sc) {
-  const all = [];
-  sc.items.forEach(it => it.rows.forEach(r => all.push(r)));
-  return new Set(all.map((r, i) => [r, i]).sort((a, b) => viewsOf(b[0]) - viewsOf(a[0]) || a[1] - b[1]).slice(0, lim()).map(x => x[0]));
-}
-/* 인기 콘텐츠 묶음(sc.pop)은 인스타 탭에서도 접는다. 칩·검색을 쓰면 전부 보인다 */
-const POP_LIMIT = 10;
-const canFold = sc => sc.pop ? sc.n > POP_LIMIT && !state.q.trim() && !state.popCh && !state.popCat
-  : state.tab !== 'insta' && sc.n > lim() && !state.q.trim() && state.ind === -1 && !state.k && viewGroups().length > 1;
-function visItems(sc) {
-  if (!canFold(sc)) return sc.items;
-  const top = foldSet(sc);
-  return sc.items.map(it => Object.assign({}, it, {total: it.rows.length, rows: it.rows.filter(r => top.has(r))})).filter(it => it.rows.length);
-}
-function expBtn(sc) {
-  return canFold(sc) ? `<button type="button" class="sec-exp" data-exp="${sc.gi}">더 보기 (${sc.n}건) →</button>` : '';
-}
 function subLabel(it) {
   if (it.bk < 3) return TYPE_ORDER[it.bk];
   return '그 밖의 유형';
@@ -1278,9 +1213,9 @@ function qbarHTML(n, word) {
 function render() {
   syncKakao();
   renderEndCard();
-  /* 핫딜·스레드·당근·블로그·언론은 TOP 3 카드가 대표 사례를 겸한다(인스타는 기존 화면 그대로) */
-  const listTab = state.tab !== 'cafe' && state.tab !== 'insta';
-  $('#list').classList.toggle('v2', state.tab !== 'insta');
+  /* 카페 밖의 탭은 TOP 3 카드가 대표 사례를 겸한다 */
+  const listTab = state.tab !== 'cafe';
+  $('#list').classList.add('v2');
   const hasBest = !listTab && !state.q.trim() && state.ind === -1 && !state.k && !state.type && renderBest();
   $('#best').hidden = !hasBest;
   const S = SECTIONS[state.tab];
@@ -1296,16 +1231,14 @@ function render() {
 
   const ng = viewGroups().length;
   $('#listTitle').textContent = S.title;
-  const ngWord = state.tab === 'press' ? '분야' : state.tab === 'thread' ? '구분' : state.tab === 'insta' ? '형식' : (state.tab === 'hotdeal' && state.hotView === 'tier') ? '채널' : '업종';
-  $('#listSub').textContent = (ng > 1 ? `${ng}개 ${ngWord} · ` : '') + (state.tab === 'insta' ? `${all.length}개 채널(${igCnt(all)}건)` : `${all.length}건`)
+  const ngWord = state.tab === 'press' ? '분야' : state.tab === 'thread' ? '구분' : state.tab === 'insta' ? '채널' : (state.tab === 'hotdeal' && state.hotView === 'tier') ? '채널' : '업종';
+  $('#listSub').textContent = (ng > 1 ? `${ng}개 ${ngWord} · ` : '') + `${all.length}건`
     + (state.type ? ` · ${state.type} 발행 ${rows.length}건` : '')
     + (state.ind !== -1 || state.k || q ? ` · 지금 ${rows.length}건 표시` : '');
   $('#shown').textContent = rows.length;
   $('#typebar').hidden = !state.type || (SECTIONS[state.tab].type && new Set(all.map(r => r.core).filter(c => TYPE_ORDER.indexOf(c) >= 0)).size > 1);
   $('#typeText').textContent = state.type ? `${state.type} 글 ${rows.length}건만 보고 있습니다.` : '';
-  $('#unit').textContent = state.tab === 'insta'
-    ? (q || state.ind !== -1 || state.k ? `/ ${all.length}개 채널(${igCnt(all)}건)` : `개 채널(${igCnt(rows)}건)`)
-    : (q || state.ind !== -1 || state.k ? `/ ${all.length}건` : '건');
+  $('#unit').textContent = q || state.ind !== -1 || state.k ? `/ ${all.length}건` : '건';
 
   const word = state.q.trim();
   $('#qbanner').hidden = !(word && rows.length);
@@ -1313,34 +1246,10 @@ function render() {
   $('#list').removeAttribute('aria-busy');
 
   typeTabs();
-  const secs = state.tab === 'insta' ? sectionsOf(rows) : [];
-  $('#pcgroups').innerHTML = state.tab === 'cafe' ? boardHTML(rows, q) : listTab ? listHTML(rows, q) : pcHTML(secs, q);
-
-  /* 모바일 카드(인스타 탭) */
-  $('#cards').innerHTML = secs.map(sc => {
-    const head = `<div class="msec"><span>${esc(noEmo(sc.label))}</span><span class="n">${sc.n}건</span></div>`;
-    const body = visItems(sc).map(it => {
-      const sub = sc.showSub && it.bk >= 0 ? `<div class="msub ${subCls(it)}"><span>${subLabel(it)}</span><span class="n">${it.total || it.rows.length}건</span></div>` : '';
-      return sub + it.rows.map(r => {
-        const meta = [r.cname, r.k, r.pre].filter(Boolean).join(' · ');
-        return `<a class="row" href="${esc(r.u || '#')}" data-h="${esc(hOf(r))}" title="${esc(r.n)}" target="_blank" rel="noopener">
-      <span class="r-main">
-        <span class="r-name">${mark(r.n, q)}</span>
-        <span class="r-meta">${S.type && state.tab !== 'cafe' ? badge(r) : ''}${meta ? `<span>${esc(meta)}</span>` : ''}</span>
-        ${r.m ? `<span class="r-m">${esc(fmtM(r.m))}</span>` : ''}
-      </span>
-      <span class="r-go">보기 <i>↗</i></span>
-    </a>`;
-      }).join('');
-    }).join('');
-    return head + body + expBtn(sc) + (sc.note ? `<p class="pcmore">${esc(sc.note)}</p>` : '');
-  }).join('');
+  $('#pcgroups').innerHTML = state.tab === 'cafe' ? boardHTML(rows, q) : state.tab === 'insta' ? instaHTML(rows, q) : listHTML(rows, q);
 
   $('#igIns').innerHTML = state.tab === 'insta' ? insHTML() : '';
-  igPosts();
-  focusChannel();
-  const popN = renderPop();
-  $('#empty').innerHTML = rows.length || popN ? '' : (q ? noHitHTML(state.q.trim()) : '<div class="empty"><b>해당하는 레퍼런스가 없습니다.</b><span>업종 칩을 바꾸거나 “치과”, “후기형”처럼 짧게 검색하면 됩니다.</span></div>');
+  $('#empty').innerHTML = rows.length ? '' : (q ? noHitHTML(state.q.trim()) : '<div class="empty"><b>해당하는 레퍼런스가 없습니다.</b><span>업종 칩을 바꾸거나 “치과”, “후기형”처럼 짧게 검색하면 됩니다.</span></div>');
 }
 
 /* 카페 탭: 글 유형은 상단 한 줄 탭으로 고른다 */
@@ -1363,26 +1272,11 @@ function typeTabs() {
     '<button type="button" role="tab" data-ty="' + ty + '" aria-selected="' + (state.type === ty) + '">' + (ty || '전체') + ' <small>' + nOf(ty) + '</small></button>').join('');
 }
 
-/* ?tab=insta&channel=<계정핸들> — 해당 채널 카드로 이동하고 대표 게시물 4건을 펼친다(렌더마다 다시 펼치고, 로드 직후 4초 안에는 렌더마다 다시 이동) */
-const chT0 = Date.now();
-function focusChannel() {
-  if (state.tab !== 'insta') return;
-  const ch = (new URLSearchParams(location.search).get('channel') || '').replace('@', '').trim().toLowerCase();
-  if (!ch) return;
-  const els = [...document.querySelectorAll('a[data-h]')].filter(a => a.dataset.h === ch);
-  const el = els.find(a => a.offsetParent !== null) || els[0];
-  if (!el) return;
-  els.forEach(a => { const d = a.parentNode.querySelector('details.rgp'); if (d) d.open = true; (a.closest('.pccard,.row') || a).classList.add('ch-focus'); });
-  if (Date.now() - chT0 < 4000 && el.offsetParent !== null) {
-    el.style.scrollMarginTop = '110px'; setTimeout(() => el.scrollIntoView({block: 'start'}), 80);
-  }
-}
-
 function cardHTML(r, q, group) {
   const core = r.core !== undefined ? r.core : splitType(r.t).core;
   const tag = TYPE_ORDER.indexOf(core) >= 0 ? `<span class="tb ${TB_CLASS[core]}">${esc(core)}</span>` : `<span class="tb">${esc(noEmo(group))}</span>`;
   const who = [r.cname, r.k].filter(Boolean).join(' · ') || noEmo(group);
-  return `<a class="pccard spcard fx-lift" href="${esc(r.u || '#')}" data-h="${esc(hOf(r))}" title="${esc(r.n)}" target="_blank" rel="noopener">
+  return `<a class="pccard spcard fx-lift" href="${esc(r.u || '#')}" title="${esc(r.n)}" target="_blank" rel="noopener">
       <span class="pc-top">${tag}<span class="pc-go">원문 ↗</span></span>
       <span class="pc-name">${mark(r.n, q)}</span>
       <span class="pc-foot spfoot"><span class="pc-sub">${esc(who)}</span>${r.m ? `<span class="pc-m">${esc(fmtM(r.m))}</span>` : ''}</span>
@@ -1460,59 +1354,44 @@ document.addEventListener('click', e => {
   b.textContent = open ? '접기' : `더 보기 (+${b.dataset.n}건)`;
 });
 
-/* PC 와이드 뷰 — 업종별 섹션 헤더 → 유형 소제목 → 2~3열 카드 그리드 */
-function pcHTML(secs, q) {
-  const S = SECTIONS[state.tab];
-  const card = r => cardHTML(r, q, r.group);
-  return secs.map(sc => `<section class="pcsec">
-    <header class="pcsec-h"><span class="t">${esc(noEmo(sc.label))}</span><span class="n">${sc.n}건</span></header>
-    ${visItems(sc).map(it => (sc.showSub && it.bk >= 0 ? `<h3 class="pcsub ${subCls(it)}"><span>${subLabel(it)}</span><span class="n">${it.total || it.rows.length}건</span></h3>` : '')
-      + `<div class="pcgrid">${it.rows.map(card).join('')}</div>`).join('')}
-    ${expBtn(sc)}
-    ${sc.note ? `<p class="pcmore">${esc(sc.note)}</p>` : ''}
-  </section>`).join('');
+/* 인스타: 다른 탭과 같은 TOP 3 카드 + 1줄 리스트. TOP 은 공유 수 기준. 처음 12건(3+9), 검색·채널 칩을 고르면 전부 */
+const IG_LINES = 9;
+const shareOf = r => { const m = /^공유 ([\d.,]+)(만?)/.exec(r.badges.find(b => b.indexOf('공유 ') === 0) || ''); return m ? parseFloat(m[1].replace(/,/g, '')) * (m[2] ? 1e4 : 1) : 0; };
+function instaHTML(rows, q) {
+  if (!rows.length) return '';
+  const top = rows.filter(shareOf).sort((a, b) => shareOf(b) - shareOf(a)).slice(0, 3);
+  const rest = rows.filter(r => top.indexOf(r) < 0).sort((a, b) => a.i - b.i);
+  const cards = top.map((r, i) => `<a class="top-c ig-open" ${linkAttr(r)}>
+    <span class="top-no"><span>공유 TOP ${i + 1}</span></span>
+    <span class="top-t">${mark(r.n, q)}</span>
+    <span class="bd-f"><span>${esc(r.cname + ' · ' + r.d)}</span></span>
+    <span class="bd-f"><b>${esc(r.badges.join(' · '))}</b></span>
+    <span class="bd-f"><i>미리보기</i></span></a>`).join('');
+  const line = (r, hide) => `<a class="ln-r ig-open" ${linkAttr(r)}${hide ? ' hidden' : ''}>
+    <span class="ln-t">${mark(r.n, q)}</span><span class="ln-w">${esc(r.cname + ' · ' + r.d)}</span>
+    <span class="ln-v">${esc(r.badges.join(' · '))}</span><span class="ln-go">미리보기</span></a>`;
+  const f = foldHTML(rest, IG_LINES, line);
+  return (top.length ? `<div class="top3">${cards}</div>` : '') + `<section class="ln-g ig-list"><div class="ln-l">${f.rows}</div>${f.btn}</section>`;
 }
-
-/* 인스타 탭 · 인기 콘텐츠(./assets/insta_pis_public.json). 형식 칩을 고르면 숨긴다 */
-const POP_CATS = ['뷰티·헬스', '푸드·카페', '여행·일상', '게임·엔터', '연애·관계', '트렌드·꿀팁'];
-function popRows() {
-  const q = state.q.trim().toLowerCase();
-  return POP.filter(x => !q || [x.title, x.channel, x.category].join(' ').toLowerCase().includes(q));
-}
-function renderPop() {
-  const box = $('#igPop');
-  const base = state.tab === 'insta' && state.ind === -1 && !state.k ? popRows() : [];
-  box.hidden = !base.length;
-  if (!base.length) { box.innerHTML = ''; return 0; }
-  const list = base.filter(x => (!state.popCh || x.channel === state.popCh) && (!state.popCat || x.category === state.popCat));
-  const chips = (label, key, other, field, otherField, values) => `<div class="igpop-chips" role="group" aria-label="${label} 필터"><span class="chiplabel">${label}</span>`
-    + [''].concat(values).map(v => {
-      const n = base.filter(x => (!v || x[field] === v) && (!state[other] || x[otherField] === state[other])).length;
-      return `<button type="button" class="tc ${state[key] === v ? 'on' : ''}" data-pk="${key}" data-pv="${esc(v)}" aria-pressed="${state[key] === v}"${n || state[key] === v ? '' : ' disabled'}>${esc(v || '전체')} <small>${n}</small></button>`;
-    }).join('') + '</div>';
-  const sc = {pop: true, n: list.length};
-  const shown = canFold(sc) && !state.popAll ? list.slice(0, POP_LIMIT) : list;
-  const q = state.q.trim().toLowerCase();
-  box.innerHTML = `<div class="igpop-h"><h3>인기 콘텐츠 (${POP.length}건)</h3><span>도달은 10만 이상, 공유·좋아요·저장은 각각 3,000 이상일 때만 숫자를 붙였습니다.</span></div>`
-    + chips('채널', 'popCh', 'popCat', 'channel', 'category', [...new Set(POP.map(x => x.channel))])
-    + chips('분류', 'popCat', 'popCh', 'category', 'channel', POP_CATS)
-    + '<div class="igpop-l">' + shown.map(x => `<a class="igpop-r" href="${esc(x.url)}" target="_blank" rel="noopener">
-      <span class="igpop-t">${mark(x.title, q)}</span>
-      <span class="igpop-w">${esc(x.channel)} · ${esc(x.category)} · ${esc(x.date)}</span>
-      <span class="igpop-b">${x.badges.map(b => `<em>${esc(b)}</em>`).join('')}</span>
-      <span class="igpop-go">원문 ↗</span></a>`).join('') + '</div>'
-    + (list.length ? '' : '<p class="igpop-e">해당하는 콘텐츠가 없습니다.</p>')
-    + (canFold(sc) ? `<button type="button" class="sec-exp igpop-more" aria-expanded="${state.popAll}">${state.popAll ? '접기' : `더 보기 (+${list.length - POP_LIMIT}건)`}</button>` : '');
-  return list.length;
-}
-$('#igPop').addEventListener('click', e => {
-  const c = e.target.closest('button[data-pk]');
-  const m = e.target.closest('.igpop-more');
-  if (!c && !m) return;
-  if (c) state[c.dataset.pk] = c.dataset.pv;
-  else state.popAll = !state.popAll;
-  renderPop();
+/* 행을 누르면 로그인 없이 보는 인스타 embed 팝업. Ctrl·Shift 클릭은 원문 새 탭 그대로 */
+const igDlg = $('#igDlg');
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a.ig-open');
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const m = /\/(p|reel)\/([\w-]+)/.exec(a.href);
+  if (!m || !igDlg.showModal) return;
+  e.preventDefault();
+  $('#igDlgT').textContent = a.title;
+  $('#igDlgGo').href = a.href;
+  const f = document.createElement('iframe');
+  f.src = `https://www.instagram.com/${m[1]}/${m[2]}/embed/`;
+  f.title = a.title + ' 미리보기';
+  $('#igDlgB').replaceChildren(f);
+  igDlg.showModal();
 });
+$('#igDlgX').onclick = () => igDlg.close();
+igDlg.addEventListener('click', e => { if (e.target === igDlg) igDlg.close(); });
+igDlg.addEventListener('close', () => $('#igDlgB').replaceChildren());
 
 /* 탭 */
 function syncTabs() {
@@ -1589,16 +1468,7 @@ $('#clientLink') && ($('#clientLink').onclick = () => {
   }).catch(() => {});
 });
 
-document.addEventListener('click', e => {
-  const b = e.target.closest && e.target.closest('.sec-exp[data-exp]');
-  if (!b) return;
-  state.ind = +b.dataset.exp;
-  state.k = '';
-  renderChips();
-  render();
-  $('#list').scrollIntoView({block: 'start'});
-});
-WIDE.addEventListener('change', () => render());
+
 INDUSTRIES = buildIndustries();
 (function () {
   const raw = (new URLSearchParams(location.search).get('ind') || '').trim();
@@ -1613,16 +1483,6 @@ renderChips();
 renderIndChips();
 renderIndPanel();
 render();
-/* 직영 채널명 옆에 현재 팔로워 수 — ./followers.json 기준 */
-fetch('./followers.json', {cache:'no-cache'}).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-  if (!d || !d.accounts) return;
-  var man = function (n) { return (Math.round(n / 1000) / 10) + '만'; };
-  (DATA.insta || []).forEach(function (g) { g.rows.forEach(function (r) {
-    var a = d.accounts[String(r.k || '').replace('@', '').toLowerCase()];
-    if (a && a.followers && String(r.n).indexOf('팔로워') < 0) r.n = r.n + ' (팔로워 ' + man(a.followers) + ')';
-  }); });
-  render();
-}).catch(function () {});
 }).catch(function () { document.getElementById('empty').innerHTML = '<div class="empty"><b>레퍼런스를 불러오지 못했습니다.</b><span>새로고침하면 됩니다.</span></div>'; });
 </script>
 <script>
