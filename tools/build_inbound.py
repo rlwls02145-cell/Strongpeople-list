@@ -7,6 +7,7 @@
 proposal.html 의 스타일·섹션을 그대로 가져오고, 첫 화면·문구만 여기서 바꾼다.
 proposal.html 을 고쳤으면 다시 실행한다. 바꿀 원문이 사라졌거나 금지어가 있으면 파일을 만들지 않는다.
 """
+import json
 import io
 import os
 import re
@@ -250,70 +251,40 @@ def in3(src):
 
 
 # ───────────────────────────── 대행사 (2·4) ─────────────────────────────
-def agency_parts(src):
-    a = article(src, 4)
-    p = {k: section(a, k) for k in ["t4-std", "t4-flow", "t4-expand", "t4-insta", "t4-terms", "t4-go"]}
-    p["t4-std"] = swap_opt(p["t4-std"], "1개월 안에 삭제된 건은 1회 무상으로 다시 돌립니다.", "1개월 안에 삭제된 건은 1회 무상으로 다시 올립니다.")
-    p["t4-flow"] = swap(p["t4-flow"], "송출 후에는 환불이 되지 않습니다.", "송출 후에는 취소할 수 없습니다.")
-    p["t4-flow"] = swap(p["t4-flow"], ' data-tab="insta">인스타</button>', ' data-tab="insta">인스타·스레드</button>')
-    p["t4-expand"] = swap(p["t4-expand"], "클라이언트 항의가 오기 전에 <br>올리는 방식부터 나눠 둡니다.", "클라이언트 글은 <br>올리는 방식부터 나눠 둡니다.")
-    p["t4-std"] = swap(p["t4-std"], "책임 소재를 따지기 전에 재발행합니다.", "1회 다시 올립니다.")
-    p["t4-flow"] = swap_opt(p["t4-flow"], "+18,000원 · +50,000원", "+18,000원~ · +50,000원~")
-    # v2/ 사본 원본은 아직 옛 말투라 두 문구를 모두 받는다
-    p["t4-go"] = swap(p["t4-go"], "단가부터 비교하세요. " if OUT != ROOT else "단가부터 비교하면 됩니다. ", "")
-    t = swap(p["t4-terms"], "대량 별도 조건 · 발행 링크 납품 · 선결제", "대량 별도 조건 · 발행 링크 납품 · 세금계산서")
-    t = swap(t, "세금계산서 발행 · 선결제 기준", "세금계산서 발행")
-    p["t4-terms"] = swap(t, "테스트 물량은 소량으로 먼저 돌려 보고 판단할 수 있습니다.", "카페는 최소 30건, 스레드는 최소 10건부터입니다.")
-    p["t4-flow"] = swap_opt(p["t4-flow"], "VIP는 건당 +18,000원, VVIP는 +50,000원입니다.", "VIP는 건당 +18,000원부터, VVIP는 +50,000원부터입니다.")
-    return {k: no_ad_mark(v) for k, v in p.items()}
-
-
-def in2(src):
-    p = agency_parts(src)
-    top = hero(True, "(주)강한사람들 · 함께 일해 본 대행사 담당자께",
-               "수정 물었더니 '확인해 볼게요'? <br><em>또 넘긴 겁니다.</em>",
-               "카페·스레드·블로그·언론을 직접 실행합니다.\n보고서는 대행사 이름으로 넘깁니다.\n고정 물량 단가는 따로 맞춥니다.",
-               [("<span>3,000</span><small>곳+</small>", "네이버 카페"),
-                ("<span>13,000</span><small>원~</small>", "카페 1건 · 최소 30건"),
-                ("<span>20,000</span><small>원~</small>", "스레드 1건 · 최소 10건"),
-                ("<span data-count>221</span><small>만</small>", "대표 인스타 파워페이지 합산 팔로워")])
-    body = (jump([("in-why", "직접 실행"), ("t4-flow", "실행 단가표"), ("t4-expand", "확장 옵션"), ("t4-insta", "인스타"), ("t4-terms", "진행 조건")])
-            + why("in-why", "대행사 이름으로 나가는 일이라 <br>밖으로 한 번 더 넘기지 않습니다.", [
-                ("재대행 없는 직접 실행", '원고와 수정 요청을 <span class="fx-hl">실행 담당자가 직접 받습니다.</span> ' + CUTOFF),
-                ("화이트라벨 납품", "대행사 로고·양식에 맞춰 발행 링크와 삭제·재발행 내역을 회차별로 넘깁니다."),
-                ("네이버 카페 3,000곳 이상", "카페는 1건 13,000원(최소 30건)부터, 스레드는 1건 20,000원(최소 10건)부터입니다.")], True)
-            + compare(True)
-            + p["t4-flow"] + mock("클라이언트 브랜드가 이렇게 보이는 것을 목표로 합니다.")
-            + p["t4-std"] + p["t4-expand"] + p["t4-insta"] + p["t4-terms"] + p["t4-go"])
-    return dict(agency=True, top=top, body=body,
-                title="수정 물었더니 '확인해 볼게요'? 또 넘긴 겁니다 | 강한사람들",
-                desc="네이버 카페 3,000곳 이상·스레드·블로그·언론 직접 실행. 화이트라벨 보고서 납품. 실행 단가표를 그대로 적었습니다.",
-                cta=("PARTNER", "물량과 클라이언트 업종, <br>카톡 한 줄이면 됩니다.",
-                     "화이트라벨 제안서 원본과 파트너 전용 세컨드 단가표를 보냅니다."))
-
-
-def in4(src):
-    p = agency_parts(src)
-    top = hero(True, "(주)강한사람들 · 함께해 주신 대행사 담당자께",
-               "실행사가 답이 없으면, <br><em>욕은 대행사가 먹습니다.</em>",
-               "평일 16시 전 요청 건은 당일 처리합니다.\n대량·고정 물량은 대행사 전용 조건으로 잡습니다.\n클라이언트 가이드는 카톡으로 주시면 바로 맞춥니다.",
-               [("당일", "평일 16시 전 요청 건 처리"),
-                ("<span>3,000</span><small>곳+</small>", "네이버 카페"),
-                ("1<small>개월</small>", "안에 삭제되면 1회 재진행"),
-                ("30<small>건~</small>", "카페 최소 진행 수량")])
-    body = (jump([("in-why", "거래 조건"), ("t4-std", "대행사 기준"), ("t4-flow", "실행 단가표"), ("t4-insta", "인스타"), ("t4-terms", "진행 조건")])
-            + why("in-why", "물량이 고정이면 <br>조건도 따로 잡습니다.", [
-                ("담당자 직통 · 당일 수정 대응", '수정 요청은 <span class="fx-hl">실행 담당자가 직접 받습니다.</span> ' + CUTOFF),
-                ("대량·고정 거래 조건", "월 물량이 정해지면 대행사 전용 단가로 조율합니다. 카페는 50·100·200·300건 구간 총액이 건당가보다 낮습니다."),
-                ("삭제되면 1회 무상 재발행", "1개월 안에 삭제된 글은 다시 올리고, 처리 내역을 보고서에 남깁니다.")], True)
-            + compare(True)
-            + p["t4-std"] + p["t4-flow"] + mock("클라이언트 브랜드가 이렇게 보이는 것을 목표로 합니다.")
-            + p["t4-expand"] + p["t4-insta"] + p["t4-terms"] + p["t4-go"])
-    return dict(agency=True, top=top, body=body,
-                title="실행사가 답이 없으면, 욕은 대행사가 먹습니다 | 강한사람들",
-                desc="평일 16시 전 수정 요청 당일 처리, 대량·고정 물량은 대행사 전용 조건. 네이버 카페 3,000곳 이상·스레드·블로그·언론 직접 실행.",
-                cta=("PARTNER", "이번 달 물량, <br>카톡으로 보내면 됩니다.",
-                     "클라이언트 업종과 건수만 적으시면 됩니다.\n화이트라벨 제안서 원본과 파트너 전용 세컨드 단가표를 보냅니다."))
+# 2026-12-26 대표 확정: 옛 대행사 화면은 폐지. 이미 보낸 주소만 새 대행사 제안서(인바운드)로 넘긴다.
+# r 은 그대로 넘기고 source=inbound 를 붙인다. 이 화면에는 track.js 를 넣지 않는다(방문 중복 집계 방지).
+def agency_move(n):
+    meta = json.loads(read(os.path.join(ROOT, "tools", "proposal_variants", "variants.json")))["inbound"]["agency"]
+    title, desc = meta["title"] + " | 강한사람들", meta["desc"]
+    name = "proposal-in-%d.html" % n
+    to = "./proposal-inbound-agency.html"
+    fallback = to + "?client=1&source=inbound"
+    html = "\n".join([
+        "<!DOCTYPE html>",
+        "<!-- %s : tools/build_inbound.py 가 만든 파일. 직접 고치지 않는다. -->" % name,
+        '<html lang="ko">', "<head>", '<meta charset="UTF-8">',
+        "<script>",
+        "(function () {",
+        "  var q = new URLSearchParams(location.search), h = location.hash;",
+        "  q.set('source', 'inbound');",
+        "  if (!q.has('client')) q.set('client', '1');",
+        "  location.replace('" + to + "?' + q + h);",
+        "})();",
+        "</script>",
+        '<noscript><meta http-equiv="refresh" content="0; url=%s"></noscript>' % fallback,
+        '<meta name="robots" content="noindex,nofollow">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
+        "<title>%s</title>" % title,
+        '<meta name="description" content="%s">' % desc,
+        '<meta property="og:type" content="website">',
+        '<meta property="og:title" content="%s">' % title,
+        '<meta property="og:description" content="%s">' % desc,
+        '<meta property="og:image" content="https://proposal.strongpeople-ad.com/assets/og-mint.png">',
+        '<link rel="icon" href="./favicon.ico" sizes="any">',
+        "</head>", "<body>",
+        '<p><a href="%s">대행사용 채널·단가 보기</a></p>' % fallback,
+        "</body>", "</html>", ""])
+    return name, html
 
 
 # ───────────────────────────────── 조립 ─────────────────────────────────
@@ -409,7 +380,7 @@ def gate(name, html, agency):
 
 def main():
     src = read(SRC)
-    out = [build(src, n, f(src)) for n, f in enumerate([in1, in2, in3, in4], 1)]
+    out = [build(src, 1, in1(src)), agency_move(2), build(src, 3, in3(src)), agency_move(4)]
     for name, html in out:
         path = os.path.join(OUT, name)
         if "--check" in sys.argv:

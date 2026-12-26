@@ -210,7 +210,7 @@ def inbound(html, v):
         fail("인바운드 인사·제목에 숫자나 등급명: " + v["out"])
     new = html if HEAD in html else swap(html, "<!DOCTYPE html>\n", "<!DOCTYPE html>\n" + HEAD)
     base = new.split("\n")
-    new = swap(new, "GezMLZ?source=outbound", "GezMLZ?source=inbound", 9)
+    new = swap(new, "GezMLZ?source=outbound", "GezMLZ?source=inbound", v.get("apply", 9))
     for pat, text in ((r"<title>(.*?)</title>", v["title"] + " | 강한사람들"), (r'<meta property="og:title" content="(.*?)">', v["title"] + " | (주)강한사람들"),
                       (r'<meta property="og:description" content="(.*?)">', v["desc"]), (r'<meta name="description" content="(.*?)">', v["desc"])):
         old = one(pat, new, pat[:30])
@@ -226,7 +226,7 @@ def inbound(html, v):
     diff = [i for i, (a, b) in enumerate(zip(base, done)) if a != b and a != b.replace("?client=1&source=inbound", "?client=1").replace("source=inbound", "source=outbound")]
     if len(base) != len(done) or len(diff) != 7 or "source=outbound" in new:
         fail("인바운드에서 바뀌면 안 되는 줄이 바뀜: %s %s" % (v["out"], diff))
-    print("[복제] %s ← %s | 신청 링크 9 · 내부 링크 %d · 제목·설명 4줄 · 첫 인사 1줄 · 추적 2줄, 나머지 %d줄 동일" % (v["out"], v["from"], pages, len(base) - len([1 for a, b in zip(base, done) if a != b])))
+    print("[복제] %s ← %s | 신청 링크 %d · 내부 링크 %d · 제목·설명 4줄 · 첫 인사 1줄 · 추적 2줄, 나머지 %d줄 동일" % (v["out"], v["from"], v.get("apply", 9), pages, len(base) - len([1 for a, b in zip(base, done) if a != b])))
     return new
 
 

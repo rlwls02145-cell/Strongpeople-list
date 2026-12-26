@@ -80,3 +80,4 @@
 - 2026-12-26 (대표, PR-INSTA-1): 인스타용 `proposal-opus-insta.html` 신설(공통 원본 빌드, 인스타 8곳을 맨 앞에, 미리보기 `인스타그램`·`네이버` 탭). 대행사 제안서 문구는 `1개월 동안 무료 재발행`·`보고서·제안서까지 한 방에`로 교체(A/S 조건표의 1번 재발행은 그대로).
 - 2026-12-26 (대표, PR-WEB-BUNDLE): 인스타 미리보기 카드 문구 교체·두 탭 브랜드명 연동, `proposal.html` type 4와 `proposal-in-2·4` 단가를 카페 13,000원~·스레드 20,000원~로 통일(1+1·최소 수량·원고 조건은 그대로), 인바운드 제안서 `proposal-opus-inbound-*` 4종을 빌드 복제로 신설.
 - 2026-12-26 (대표 확정, WEB-1~5): 대외 정식 주소는 opus 없는 `proposal-{final,hotdeal,agency,insta}`·`proposal-inbound-*` 8개(기존 opus 주소 유지). 옛 대행사 화면(`proposal.html?type=4`·`proposal-4`)은 `proposal-agency.html`로 이동, 대행사도 무료 샘플 허용. 인바운드 제안서 내부 링크는 `source=inbound`를 이어받는다. 인스타 미리보기 `#내돈내산`은 `#사용후기`로 바꾸지 않는다.
+- 2026-12-26 (대표 확정, WC-1·2): `proposal-in-2·4`·`proposal-v2.html?type=4`도 새 대행사 제안서로 이동(in-2·4 본문 폐지). 대행사 제안서 4종 맨 아래(회사 정보 위)에 `무료 샘플 받기` 추가.

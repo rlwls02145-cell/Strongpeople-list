@@ -222,12 +222,14 @@ def check_render(base):
                 pg.close()
             # 옛 대행사 주소는 새 대행사 제안서로 넘어가고, 붙어 온 값이 남아야 한다
             for p, want in (("proposal.html?type=4", "proposal-agency"), ("proposal-4.html?client=1", "proposal-agency"),
-                            ("proposal.html?type=4&source=inbound", "proposal-inbound-agency")):
+                            ("proposal.html?type=4&source=inbound", "proposal-inbound-agency"),
+                            ("proposal-in-2.html", "proposal-inbound-agency"), ("proposal-in-4.html?client=1", "proposal-inbound-agency"),
+                            ("proposal-v2.html?type=4", "proposal-agency")):
                 pg = ctx.new_page()
                 try:
                     pg.goto(base + p, wait_until="commit", timeout=45000)
                     pg.wait_for_url(re.compile(r"/" + want + r"(\.html)?\?.*client=1"), timeout=15000)
-                    if "source=inbound" in p and "source=inbound" not in pg.url:
+                    if want == "proposal-inbound-agency" and "source=inbound" not in pg.url:
                         fails.append(f"[{tag}] {p}: source=inbound 가 끊김")
                 except Exception as e:  # noqa: BLE001
                     fails.append(f"[{tag}] {p}: 새 대행사 제안서로 이동하지 않음 ({str(e)[:60]})")

@@ -2,6 +2,18 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<script>
+/* 대행사(type=4)는 새 대행사 제안서로 넘긴다(2026-12-26). 붙어 온 값은 그대로 넘기고, 이 화면의 방문 기록은 남기지 않는다(중복 방지). */
+(function () {
+  var q = new URLSearchParams(location.search), h = location.hash;
+  if (q.get('type') !== '4') return;
+  q.delete('type'); q.delete('preview');
+  if (!q.has('client')) q.set('client', '1');
+  document.documentElement.style.visibility = 'hidden';
+  history.replaceState(null, '', location.pathname + '?type=4');
+  location.replace('./proposal-' + (q.get('source') === 'inbound' ? 'inbound-' : '') + 'agency.html?' + q + h);
+})();
+</script>
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>채널별 단가와 예산 구성 | 강한사람들</title>
