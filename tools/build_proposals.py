@@ -180,11 +180,11 @@ def insta_budget(html, packs):
             fail("인스타 묶음이 만 원 단위로 안 떨어짐: %s" % x)
         fans, save, best = "%.1f만" % sum(rows[a][0] for a in x), full - pay, n == 4
         tabs.append('<button type="button" role="tab" id="it%d" aria-controls="ip%d" aria-selected="%s"%s>%s 원<i>%s</i></button>' % (
-            n, n, "true" if best else "false", "" if best else " tabindex=-1", won(pay), "8곳 전부" if n == len(rows) else "%d곳%s" % (n, " 추천" if best else "")))
+            n, n, "true" if best else "false", "" if best else " tabindex=-1", won(pay), "%d곳 %d%%" % (n, off)))
         deal = "인스타 %d곳 %s 원(정가 %s 원, %d%% 할인) · %s · 스토리 %d회" % (n, won(pay), won(full), off, " + ".join(x), n)
         panels.append(
             ' <div class="pp ip" role="tabpanel" id="ip%d" data-s="인스타 %d곳" data-d="정가 %s 원 · %s 원 절감" aria-labelledby="it%d"%s><div class="pp-h"><h3>%s 원 · %d곳 업로드 + <em>스토리 %d회</em></h3>'
-            '<dl><div><dt>팔로워 합계</dt><dd>%s</dd></div><div><dt>묶음 할인</dt><dd>%d%%</dd></div></dl>'
+            '<dl><div><dt>팔로워 단순 합계</dt><dd>%s</dd></div><div><dt>묶음 할인</dt><dd>%d%%</dd></div></dl>'
             '<div class="btns"><a class="b b1" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">무료 기획·원고 1건 먼저 받기</a>'
             '<a class="b b2" data-k="%s" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">이 구성 상담하기</a></div></div>\n' % (
                 n, n, won(full), won(save), n, "" if best else " hidden", won(pay), n, n, fans, off, deal)
