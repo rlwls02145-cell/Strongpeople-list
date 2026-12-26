@@ -327,7 +327,8 @@ def build(src, n, spec):
         fail("대표 사례 마운트 없음")
     cases = case.group(0) + '\n<script defer src="./assets/cases.js?v=2"></script>\n'
 
-    html = "\n".join([head, top, art, cases, cta, tail])
+    # '본문으로 바로가기'·상단 로고(#main)가 갈 곳이 있도록 main 으로 감싼다(닫는 </main> 은 tail 에 있다)
+    html = "\n".join([head, top, '<main id="main">', art, cases, cta, tail])
     html = html.replace("GezMLZ?source=outbound", "GezMLZ?source=inbound")
     html = html.replace("<!DOCTYPE html>", "<!DOCTYPE html>\n<!-- %s : tools/build_inbound.py 가 만든 파일. 직접 고치지 않는다. -->" % name, 1)
     html = re.sub(r'<script>\n/\* 실제 진행 사례 미니 프리뷰.*?</script>\n', '', html, flags=re.S)  # proposal 전용 사례 스크립트는 인바운드에 불필요

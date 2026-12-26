@@ -631,8 +631,8 @@ html body #list.v2 #cards{display:none}
       <button class="tab on" role="tab" data-tab="cafe" aria-selected="true">☕ 카페 <b id="cCafe">610</b></button>
       <button class="tab" role="tab" data-tab="hotdeal" aria-selected="false">🔥 핫딜 <b id="cHot">389</b></button>
       <button class="tab" role="tab" data-tab="thread" aria-selected="false">🧵 스레드 <b id="cThread">63</b></button>
-      <button class="tab" role="tab" data-tab="danggeun" aria-selected="false">🥕 당근마켓 <b id="cDang">0</b></button>
-      <button class="tab" role="tab" data-tab="insta" aria-selected="false">📸 인스타그램 <b id="cInsta">8</b></button>
+      <button class="tab" role="tab" data-tab="danggeun" aria-selected="false">🥕 당근마켓 <b id="cDang">25</b></button>
+      <button class="tab" role="tab" data-tab="insta" aria-selected="false">📸 인스타그램 <b id="cInsta">36</b></button>
       <button class="tab" role="tab" data-tab="blog" aria-selected="false">✍️ 블로그 배포 <b id="cBlog">61</b></button>
       <button class="tab" role="tab" data-tab="press" aria-selected="false">📰 언론 기사 <b id="cPress">150</b></button>
     </div>
@@ -725,11 +725,6 @@ html body #list.v2 #cards{display:none}
 })();
 </script>
 <script>
-/* 블로그 배포·언론 기사 — 기존 ./references-extra.html 에서 링크가 열리는 것만 옮김(중복 제거). 이 두 탭은 ./references_data.json 이 아니라 여기서 관리한다. */
-/* voice:start: 실제 게시글 제목(원문 그대로) */
-const EXTRA = {"blog": [["[내돈내산] 헝그리볼로 간식 폭식 줄인 3주 사용 후기", "홈트·다이어트", "https://blog.naver.com/l8nhbttc/223850847173"], ["내돈내산 : 샐러드나 오트밀 담기 좋은 헝그리볼 후기", "홈트·다이어트", "https://blog.naver.com/e5sbq24l/223849887318"], ["통잠자고 싶으신분 추천 : 잠비에 리모드 매트리스 내돈내산 실사용 후기", "리빙", "https://blog.naver.com/w486svqa/223832408077"], ["6가지 모드로 변신하는 잠비에 리모드 매트리스 사용 후기 (내돈내산)", "리빙", "https://blog.naver.com/cr987d6z/223829677767"], ["[스피드 턴볼] 키친타월 안 써도 되는 주방 혁명템! 내돈내산 후기", "리빙", "https://blog.naver.com/xsuz8kd0/223829674386"], ["스트롱 제습서버, 집 안 여기저기 써보는 중!", "생활가전", "https://blog.naver.com/lady30792/223821052211"], ["스트롱 제습서버, 그냥 하나씩 놔봤는데 꽤 괜찮아요", "생활가전", "https://blog.naver.com/slow1437/223819531518"], ["다이어트 도시락통 내돈내산 리뷰 (글로리핏 커팅박스)", "홈트·다이어트", "https://blog.naver.com/y1svgh2n/223819545576"], ["글로리핏 커팅박스로 한달 -6kg 감량 후기 : 내돈내산", "홈트·다이어트", "https://m.blog.naver.com/oarpa8cw/223810311172"], ["닿자마자 시원한 미니멀룸 알래스카 쿨링 토퍼_ 내돈내산 찐후기", "리빙", "https://blog.naver.com/uhfxb6qe/223879314570"], ["잠비에 토퍼 리모드 매트리스 (내돈내산) ㅣ 장, 단점", "리빙", "https://blog.naver.com/53alrdku/223879496699"], ["잠비에 리모드 토퍼 매트리스 1달 실사용 후기 (내돈내산!)", "리빙", "https://blog.naver.com/ey6bm3so/223880464588"], ["여름 침구 추천_ 미니멀룸 알래스카 쿨링 토퍼 내돈내산 후기", "리빙", "https://blog.naver.com/iv0ucq1y/223881796742"], ["다 죽어가는 매트리스 환생시키는 잠비에 토퍼 내돈내산 ㅣ리모드 매트리스 리얼 사용 후기", "리빙", "https://blog.naver.com/rwverlyc/223882875364"], ["내 남자의 건강을 위한 전립선영양제로 관리하세요", "건기식", "https://blog.naver.com/fikg03gd/223879637179"], ["미니멀룸 : 여름 필수템 알래스카 쿨링 토퍼 (내돈내산)", "리빙", "https://blog.naver.com/xsuz8kd0/223882879244"], ["남친한테 차이고 -7kg 성공후기. 글로리핏 커팅박스 내돈내산", "홈트·다이어트", "https://blog.naver.com/iv0ucq1y/223882886937"], ["[내돈내산] 미니멀룸 알래스카 쿨링 토퍼 한달 사용 찐후기", "리빙", "https://blog.naver.com/rwverlyc/223889415193"], ["영구 사용 가능한 제습제 추천 : 스트롱 제습서버 v2 내돈내산", "생활가전", "https://blog.naver.com/ln836qso/223897848498"], ["[스트롱 제습서버 V2] (내돈내산)ㅣ습기 완벽 해결", "생활가전", "https://blog.naver.com/kyp04q4o/223896717064"], ["잠비에 토퍼 리모드 매트리스 (내돈내산) 1달 사용 후기", "리빙", "https://blog.naver.com/xsuz8kd0/223902405914"]], "press": [["어린이동아", "https://kids.donga.com/news/articleView.html?idxno=166025"], ["국민일보", "https://www.kmib.co.kr/article/view.asp?arcid=0028161131&code=61171811&cp=nv"], ["패션비즈", "https://fashionbiz.co.kr/article/216539"], ["전민일보", "https://www.jeonmin.co.kr/news/articleView.html?idxno=418415"], ["한경매거진", "https://magazine.hankyung.com/business/article/202505229385b"], ["한경매거진", "https://magazine.hankyung.com/business/article/202505229381b"], ["스타데일리뉴스", "https://www.stardailynews.co.kr/news/articleView.html?idxno=488094"], ["매일신문", "https://www.imaeil.com/page/view/2025052211245441422"], ["전민일보", "https://www.jeonmin.co.kr/news/articleView.html?idxno=418270"], ["경향신문", "https://www.khan.co.kr/article/202505221615018"], ["뉴스1", "https://www.news1.kr/industry/general-industry/5790972"], ["한국경제", "https://www.hankyung.com/article/202505217492O"], ["동아일보", "https://www.donga.com/news/Economy/article/all/20250521/131655107/1"], ["스타데일리뉴스", "https://www.stardailynews.co.kr/news/articleView.html?idxno=487953"], ["전민일보", "https://www.jeonmin.co.kr/news/articleView.html?idxno=418237"], ["새전북신문", "http://sjbnews.com/news/news.php?number=850603"], ["스타데일리뉴스", "https://www.stardailynews.co.kr/news/articleView.html?idxno=487935"], ["시선뉴스", "https://www.sisunnews.co.kr/news/articleView.html?idxno=224750"], ["경도신문", "http://www.kdpress.co.kr/news/articleView.html?idxno=137963"], ["IT비즈", "https://www.it-b.co.kr/news/articleView.html?idxno=81872"]]};
-/* voice:end */
-
 /* 레퍼런스 데이터는 ./references_data.json. 새 건은 tools/sync_references.py(주 1회)가 덧붙이고, tools/check_links.py(매일)가 확실히 사라진 글만 지운다. */
 Promise.all([
   fetch('./references_data.json', {cache:'no-cache'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
@@ -770,15 +765,14 @@ function igPosts() {
   });
 }
 
-/* 블로그 배포 = 기존 블로그 행 + 추가 배포 링크, 언론 기사 = 추가 기사 링크(기존 기사 1건 포함) */
+/* 블로그 배포·언론 기사 행은 references_data.json 에 있다. 여기서는 업종별로 묶고 정렬만 한다 */
 (function () {
   DATA.danggeun = DATA.danggeun || [];
   const isPress = g => /언론/.test(g.label || '');
   const oldBlog = DATA.blog.filter(g => !isPress(g)).reduce((a, g) => a.concat(g.rows), []);
   const oldPress = DATA.blog.filter(isPress).reduce((a, g) => a.concat(g.rows), []);
-  const blogRows = oldBlog.map(r => Object.assign({}, r, {k: r.k || '네이버 블로그'})).concat(EXTRA.blog.map(b => ({n: b[0], k: b[1], t: '', u: b[2]})));
-  const pressRows = oldPress.map(r => ({n: r.n, k: r.k || '언론 송출', t: '', u: r.u}))
-    .concat(EXTRA.press.map(p => ({n: p[0] + ' 기사', k: '언론 송출', t: '', u: p[1]})));
+  const blogRows = oldBlog.map(r => Object.assign({}, r, {k: r.k || '네이버 블로그'}));
+  const pressRows = oldPress.map(r => ({n: r.n, k: r.k || '언론 송출', t: '', u: r.u}));
   /* 업종별로 묶고, 같은 브랜드 글이 연달아 나오지 않게 번갈아 놓는다 */
   const BRAND = /라비업|쿼드세이|온풍기|파자마|잠옷|레떼|토퍼|매트리스|커팅박스|제습|헝그리볼/;
   const spread = rows => {

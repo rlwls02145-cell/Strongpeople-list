@@ -10,6 +10,7 @@
 끝나면 PASS/FAIL 한 줄과 종료 코드(0=통과, 1=실패)를 남긴다. 읽기 전용: 서버에 아무것도 쓰지 않는다.
 """
 import argparse
+import json
 import os
 import random
 import re
@@ -112,6 +113,75 @@ def check_http(base, samples):
     return fails
 
 
+# references.html 탭 건수 표식 — 화면에 보이는 건수가 references_data.json 과 같은지 본다
+REF_TABS = ["cCafe", "cHot", "cThread", "cDang", "cInsta", "cBlog", "cPress"]
+
+
+def ref_expected(base):
+    """references.html 탭 건수의 기대값을 references_data.json 으로 계산한다(페이지의 묶음·인스타 규칙 포함)."""
+    _, html = fetch(base + "references.html?client=1")
+    _, dj = fetch(base + "references_data.json")
+    data = json.loads(dj)
+    try:
+        _, pj = fetch(base + "press_articles.json")
+        news = (json.loads(pj) or {}).get("rows") or []
+    except Exception:  # noqa: BLE001
+        news = []
+
+    def tot(tab):
+        return sum(len(g.get("rows", [])) for g in data.get(tab, []))
+
+    is_press = lambda g: "언론" in (g.get("label") or "")  # noqa: E731
+    exp = {"cCafe": tot("cafe"), "cHot": tot("hotdeal"), "cThread": tot("thread"), "cDang": tot("danggeun")}
+    exp["cBlog"] = sum(len(g.get("rows", [])) for g in data.get("blog", []) if not is_press(g))
+    exp["cPress"] = len(news) if news else sum(len(g.get("rows", [])) for g in data.get("blog", []) if is_press(g))
+    # 인스타: 페이지가 카드뉴스·릴스 묶음을 CARD·REEL 로 바꿔 끼우고, 직영 지면은 게시물 4건씩 센다
+    def pick(m):
+        out = []
+        for body in (re.findall(r"\{([^{}]*)\}", m.group(1)) if m else []):
+            n = re.search(r"n:'([^']*)'", body)
+            u = re.search(r"u:P\+'([^']*)'", body)
+            if n and u:
+                out.append({"n": n.group(1), "u": u.group(1)})
+        return out
+
+    card = pick(re.search(r"var CARD = \[(.*?)\];", html, re.S))
+    reel = pick(re.search(r"var REEL = \[(.*?)\];", html, re.S))
+    rows = []
+    for g in data.get("insta", []):
+        lab = g.get("label") or ""
+        if "카드뉴스" in lab and card:
+            rows += card
+        elif "릴스" in lab and reel:
+            rows += reel
+        else:
+            rows += g.get("rows", [])
+    try:
+        _, js = fetch(base + "assets/precision.js")
+        md = re.search(r"var D = \{(.*?)\n  \};", js, re.S)
+        handles = {h.lower() for h in re.findall(r"'([^']+)':\s*\[", md.group(1))} if md else set()
+    except Exception:  # noqa: BLE001
+        handles = set()
+    exp["cInsta"] = sum(4 if str(r.get("k", "")).replace("@", "").lower() in handles else 1 for r in rows)
+    return html, exp
+
+
+def check_ref_counts(base):
+    """references.html 탭 건수(초기 HTML)가 references_data.json 과 맞는지 본다."""
+    fails = []
+    try:
+        html, exp = ref_expected(base)
+    except Exception as e:  # noqa: BLE001
+        return [f"references.html: 건수 기준 계산 실패 ({str(e)[:70]})"]
+    static = {k: int(v) for k, v in re.findall(r'id="(%s)">(\d+)<' % "|".join(REF_TABS), html)}
+    for k in REF_TABS:
+        if k not in static:
+            fails.append(f"references.html: #{k} 건수 표식 없음")
+        elif static[k] != exp[k]:
+            fails.append(f"references.html: 초기 #{k}={static[k]} ≠ 데이터 기준 {exp[k]}")
+    return fails
+
+
 # 뷰 전환 페이지: 사이드바를 하나씩 눌러 '1개만 보임 · 페이지·표 가로 넘침 0' 을 본다
 VIEW_PAGES = ["products.html?client=1", "sns-products.html?client=1"]
 VIEW_JS = """id => {
@@ -162,6 +232,11 @@ def check_render(base):
         print("  (playwright 가 없어 --render 점검은 건너뜀)")
         return []
     fails = []
+    try:
+        _, ref_exp = ref_expected(base)
+    except Exception as e:  # noqa: BLE001
+        fails.append(f"references.html: 건수 기준 계산 실패 ({str(e)[:70]})")
+        ref_exp = None
     with sync_playwright() as pw:
         br = pw.chromium.launch()
         for vw, vh, tag in ((1440, 900, "PC"), (820, 1180, "태블릿"), (390, 844, "모바일")):
@@ -184,6 +259,11 @@ def check_render(base):
                         fails.append(f"[{tag}] {p}: 스크립트 에러 {errs[0]}")
                     if bad:
                         fails.append(f"[{tag}] {p}: 요청 실패 {bad[0]}")
+                    if p.startswith("references.html") and ref_exp is not None:
+                        got = pg.evaluate("ids => Object.fromEntries(ids.map(id => [id, (document.getElementById(id) || {}).textContent || '']))", REF_TABS)
+                        for k in REF_TABS:
+                            if str(got.get(k, "")).strip() != str(ref_exp[k]):
+                                fails.append(f"[{tag}] {p}: 화면 #{k}={got.get(k)} ≠ 데이터 기준 {ref_exp[k]}")
                 except Exception as e:  # noqa: BLE001
                     fails.append(f"[{tag}] {p}: 열기 실패 ({str(e)[:70]})")
                 pg.close()
@@ -309,6 +389,8 @@ def main():
         if not fails:
             fails = check_yellow(base)
         if not fails:
+            fails = check_ref_counts(base)
+        if not fails:
             if a.render:
                 fails = check_render(base)
             break
@@ -323,7 +405,7 @@ def main():
         for f in fails[:40]:
             print(" -", f)
         sys.exit(1)
-    print(f"PASS · 페이지 {len(PAGES)}개 + 파일 {len(DATA_FILES)}개 {a.samples}회씩 200·0바이트 아님 · 노랑 잔여 0건" + (" · 렌더 점검 통과" if a.render else ""))
+    print(f"PASS · 페이지 {len(PAGES)}개 + 파일 {len(DATA_FILES)}개 {a.samples}회씩 200·0바이트 아님 · 노랑 잔여 0건 · 탭 건수 {len(REF_TABS)}개 데이터 일치" + (" · 렌더 점검 통과" if a.render else ""))
 
 
 if __name__ == "__main__":
