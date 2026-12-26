@@ -196,7 +196,7 @@ def build(src, common, v):
     for w in common["require"]:
         if w not in html:
             fail("있어야 할 연결 없음: " + w)
-    check_insta(html, 'id="simI"' in html)
+    check_insta(html, v["out"] == "proposal-opus-insta.html")
     ids = re.findall(r'\sid="([^"]+)"', html)
     dup = {i for i in ids if ids.count(i) > 1}
     if dup or "{{" in html:

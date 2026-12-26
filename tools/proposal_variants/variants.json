@@ -241,7 +241,10 @@
     "campingfirst/3262164"
    ],
    "swaps": [
-    ["<footer><div class=\"w\">", "<footer><div class=\"w\"><p style=\"margin-bottom:20px\"><a class=\"b b1\" id=\"footSample\" href=\"https://tally.so/r/GezMLZ?source=outbound\" target=\"_blank\" rel=\"noopener\">무료 샘플 받기</a></p>"],
+    [
+     "<footer><div class=\"w\">",
+     "<footer><div class=\"w\"><p style=\"margin-bottom:20px\"><a class=\"b b1\" id=\"footSample\" href=\"https://tally.so/r/GezMLZ?source=outbound\" target=\"_blank\" rel=\"noopener\">무료 샘플 받기</a></p>"
+    ],
     [
      "<title>광고 보고 검색했는데 후기가 없다면 | 강한사람들</title>",
      "<title>“올렸다던 글이 왜 안 보이죠?” 대행사용 채널·단가 | 강한사람들</title>"
@@ -262,11 +265,13 @@
     ],
     [
      "placeholder=\"브랜드명을 넣어보세요\"",
-     "placeholder=\"맡고 계신 브랜드명\""
+     "placeholder=\"맡고 계신 브랜드명\"",
+     2
     ],
     [
      "n || '우리 브랜드'",
-     "n || '○○ 브랜드'"
+     "n || '○○ 브랜드'",
+     2
     ],
     [
      "<h2>카페 글 한 건에 <br>13,000원부터입니다.</h2>",
@@ -364,18 +369,6 @@
      "{{file:insta_style.css}}</style>\n</head>"
     ],
     [
-     "<div class=\"sim\" id=\"sim\">\n",
-     "<div class=\"sim\" id=\"sim\">\n{{file:insta_sim.html}}"
-    ],
-    [
-     "id=\"re\">비우기</button></div>\n",
-     "id=\"re\">비우기</button></div>\n  </div>\n"
-    ],
-    [
-     "  /* 사례 업종 버튼 */\n",
-     "{{file:insta_tabs.js}}  /* 사례 업종 버튼 */\n"
-    ],
-    [
      "<a href=\"#price\"><span>상품·단가</span></a><a href=\"#budget\"><span>예산별 패키지</span></a><a href=\"#cases\"><span>진행 사례</span></a><a href=\"#terms\"><span>진행·FAQ</span></a>",
      "<a href=\"#insta\"><span>인스타 8곳</span></a><a href=\"#shoot\"><span>촬영·제작</span></a><a href=\"#price\"><span>카페·핫딜</span></a><a href=\"#budget\"><span>예산별 패키지</span></a><a href=\"#cases\"><span>진행 사례</span></a><a href=\"#faq\"><span>FAQ·진행</span></a>"
     ],
@@ -439,6 +432,18 @@
     [
      "'통합 제안서 보고 문의드립니다.'",
      "'인스타 제안서 보고 문의드립니다.'"
+    ],
+    [
+     "<button type=\"button\" role=\"tab\" id=\"stN\" aria-controls=\"simN\" aria-selected=\"true\">네이버</button><button type=\"button\" role=\"tab\" id=\"stI\" aria-controls=\"simI\" aria-selected=\"false\" tabindex=\"-1\">인스타그램</button>",
+     "<button type=\"button\" role=\"tab\" id=\"stI\" aria-controls=\"simI\" aria-selected=\"true\">인스타그램</button><button type=\"button\" role=\"tab\" id=\"stN\" aria-controls=\"simN\" aria-selected=\"false\" tabindex=\"-1\">네이버</button>"
+    ],
+    [
+     "aria-labelledby=\"stN\">",
+     "aria-labelledby=\"stN\" hidden>"
+    ],
+    [
+     "aria-labelledby=\"stI\" hidden>",
+     "aria-labelledby=\"stI\">"
     ]
    ]
   }
