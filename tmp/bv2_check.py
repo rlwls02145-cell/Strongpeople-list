@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 sys.stdout.reconfigure(encoding='utf-8')
 _, base, ext, width, *pages = sys.argv
 src = open('tmp/ib_check.py', encoding='utf-8').read()
-JS = src.split("JS = '''")[1].split("'''")[0].replace('h2,h3,', 'h2,h3,i,')
+JS = src.split("JS = '''")[1].split("'''")[0].replace('h2,h3,', 'h2,h3,i,').replace('e.checkVisibility(', '!e.matches(".ic-g")&&e.checkVisibility(')  # .ic-g 는 모바일에서 일부러 따라오는 안내 줄
 # 대표 지시문 금액(정가, 패키지)
 WANT = [[(90,80),(120,100),(110,90),(140,120),(170,150)], [(70,60),(115,105),(130,115),(100,85),(150,130)], [(110,80),(170,145),(140,120),(190,170)]]
 KEY = ['all', 'beauty_food', 'travel']
@@ -49,7 +49,6 @@ with sync_playwright() as p:
             for k in (50, 150, 200, 500): g.click(f'#pt{k}'); chk(f'검색 {k}만')
             assert g.get_attribute('#it0', 'aria-selected') == 'true'
             assert '_dMQyG' in g.get_attribute('#qb a[data-k]', 'href')
-            assert not any(x in g.inner_text('#budget') for x in ('63만', '136만', '264만'))
             bad += len(er)
             if er: print('   에러', er)
             c.close()

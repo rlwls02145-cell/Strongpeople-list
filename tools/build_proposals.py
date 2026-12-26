@@ -161,6 +161,33 @@ def check_insta(html, sim):
     print(text)
 
 
+def insta_calc(html, offs):
+    """인스타 8곳 묶음 계산기. 단가·팔로워는 #insta 표, 할인율은 공식 표에서 읽는다. 실시간 계산은 insta_calc.js."""
+    rows = re.findall(r'<strong>([^<]+) <em>\(팔로워 ([\d.]+)만\)</em></strong><small>([^<]+)</small></span><span class="ig-p">(\d+)0,000원', html)
+    if len(rows) != 8 or [n for n, _, _ in offs] != ["2개", "3개", "4개 이상"]:
+        fail("묶음 계산기 원본 확인: %d곳 %s" % (len(rows), offs))
+    rate = [0] + [int(r.rstrip("%")) for _, r, _ in offs]
+    first = [r for r in rows if r[0] in ("꽃분이", "먹을까")]  # 처음 보이는 조합
+    total, fans = sum(int(r[3]) for r in first), sum(round(float(r[1]) * 10) for r in first)
+    pay = total * (100 - rate[1]) / 100
+    if (total, pay, fans) != (70, 63, 229):
+        fail("묶음 계산기 첫 조합 불일치: %s %s %s" % (total, pay, fans))
+    print("  묶음 계산기 | %s | 할인 %s | %d만 → %d만" % (" · ".join("%s %s만 %s만원" % (n, f, p) for n, f, _, p in rows), rate, total, pay))
+    tiles = "\n".join('   <label><input type="checkbox" autocomplete="off" value="%s" data-p="%s" data-f="%d"%s><span class="ic-n"><strong>%s</strong><span>(팔로워 %s만) %s</span></span><span class="ic-m"><b>%s만 원</b><small></small></span></label>' % (
+        n, p, round(float(f) * 10), " checked" if (n, f, t, p) in first else "", n, f, t, p) for n, f, t, p in rows)
+    return """ <div class="ic" id="calc" data-off="%s"><div>
+  <div class="ic-t"><h3 id="calcT">페이지별로 골라 담기</h3><button type="button" data-all="1">모두 선택 (8곳 · 221만)</button><button type="button" data-all="0">비우기</button></div>
+  <p class="ic-g" data-c="g" aria-live="polite">1곳 더 담으면 %d%% 할인됩니다.</p>
+  <div class="ic-l" role="group" aria-labelledby="calcT">
+%s
+  </div></div>
+  <div class="ic-r"><h3 data-c="n">2곳 선택</h3><p class="ic-w"><s data-c="o">%d만 원</s><mark data-c="r">%d%% 할인</mark></p><p class="ic-p" data-c="p">%d만 원</p><div class="ic-b" aria-hidden="true"><i style="width:%d%%"></i></div>
+   <dl><div><dt>절감 금액</dt><dd class="y" data-c="v">%d만 원</dd></div><div><dt>팔로워 합계</dt><dd data-c="f">%s만</dd></div><div><dt>무료 스토리</dt><dd data-c="s">2회</dd></div></dl>
+   <a class="b b2" data-k="" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">이 조합으로 카톡 상담하기</a></div>
+  <p class="note">묶음 할인이 적용된 업로드비이며 VAT 별도입니다. <br>아래 업종별 패키지는 금액이 따로 정해져 있습니다.</p>
+ </div>""" % (",".join(map(str, rate)), rate[2], tiles, total, rate[1], pay, 100 - rate[1], total - pay, fans / 10)
+
+
 def insta_budget(html, tabs):
     """인스타 업종별 패키지. 금액·할인율·안내문은 모두 sns-products.html 의 공식 표에서 읽고 화면에 손으로 적지 않는다."""
     sns = read(ROOT / "sns-products.html")
@@ -202,6 +229,7 @@ def insta_budget(html, tabs):
             i, pick["n"], pick["p"], pick["o"], pick["v"], i, " hidden" if i else "", t["tab"], "\n".join(labels), note,
             pick["n"], pick["w"], pick["p"], pick["o"], pick["v"], pick["t"]))
     html = swap(html, "{{insta_off}}", off)
+    html = swap(html, "{{insta_calc}}", insta_calc(html, offs))
     return swap(html, "{{insta_packs}}", ' <div class="seg" role="tablist" aria-label="업종 고르기">%s</div>\n' % "".join(btns) + "\n".join(panels))
 
 

@@ -489,7 +489,7 @@
     ],
     [
      "  /* 고른 예산 바. 닫으면",
-     "  /* 인스타 패키지: 구성을 고르면 옆 금액, 하단 바, 카톡 문구를 같이 바꾼다 */\n  $('.ip input').forEach(function (r) {\n    r.addEventListener('click', function () {\n      var p = r.closest('.ip'), d = r.dataset;\n      $('[data-f]', p).forEach(function (e) { e.textContent = d[e.dataset.f]; });\n      p.dataset.s = d.n + ' ' + d.p; p.dataset.d = '정가 ' + d.o + ' · ' + d.v + ' 절감';\n      p.querySelector('[data-k][href]').dataset.k = d.t;\n      pick(id(p.getAttribute('aria-labelledby')));\n    });\n  });\n  /* 고른 예산 바. 닫으면"
+     "  /* 인스타 패키지: 구성을 고르면 옆 금액, 하단 바, 카톡 문구를 같이 바꾼다 */\n  $('.ip input').forEach(function (r) {\n    r.addEventListener('click', function () {\n      var p = r.closest('.ip'), d = r.dataset;\n      $('[data-f]', p).forEach(function (e) { e.textContent = d[e.dataset.f]; });\n      p.dataset.s = d.n + ' ' + d.p; p.dataset.d = '정가 ' + d.o + ' · ' + d.v + ' 절감';\n      p.querySelector('[data-k][href]').dataset.k = d.t;\n      pick(id(p.getAttribute('aria-labelledby')));\n    });\n  });\n{{file:insta_calc.js}}  /* 고른 예산 바. 닫으면"
     ]
    ],
    "insta_packs": [
