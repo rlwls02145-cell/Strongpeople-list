@@ -185,7 +185,7 @@ def insta_budget(html, tabs):
             name = name.replace("단순업로드", "단순 업로드").replace("뉴스 제작", "뉴스").replace("릴스 제작", "릴스")
             what += t.get("exception", {}).get(name, "")  # 아래 안내문의 예외 조건을 해당 줄에도 적는다
             d = {"n": name, "w": what, "o": "%d만 원" % old, "p": "%d만 원" % new, "v": "%d만 원" % (old - new)}
-            d["t"] = "인스타 %s 패키지 · %s(%s) · %s(정가 %s, 페이지 1개 기준, VAT 별도)" % (t["tab"], name, what, d["p"], d["o"])
+            d["t"] = "인스타 %s 패키지 · %s(%s) · %s(정가 %s, 2곳 묶음 기준, VAT 별도)" % (t["tab"], name, what, d["p"], d["o"])
             if j == 1:  # 카드뉴스 1 을 먼저 골라 둔다
                 pick = d
             labels.append('   <label><input type="radio" name="ig%d" autocomplete="off"%s %s><span class="ip-n"><strong>%s</strong><small>%s</small></span><s>%s</s><b>%s</b><span class="sv">%s 절감</span></label>' % (
