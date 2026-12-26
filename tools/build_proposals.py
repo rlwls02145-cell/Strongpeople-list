@@ -161,55 +161,48 @@ def check_insta(html, sim):
     print(text)
 
 
-def won(n):
-    return format(n / 10000, ",g") + "만"
-
-
-def insta_budget(html, packs):
-    """인스타 묶음 예산을 화면의 8곳 단가표·묶음 할인율로 계산해 만든다. 제작 패키지는 sns-products.html 의 공식 표를 읽는다."""
-    rows = {n: (float(f), int(p.replace(",", "")), k) for n, f, k, p in re.findall(
-        r'<strong>([^<]+) <em>\(팔로워 ([\d.]+)만\)</em></strong><small>([^<]+)</small></span><span class="ig-p">([\d,]+)원', html)}
-    offs = [int(x) for x in re.findall(r"<b>(\d+)%</b>", one(r'<ul class="cross".*?</ul>', html, "묶음 할인"))]
-    names = [list(rows) if x == "all" else x for x in packs]
-    tabs, panels = [], []
-    for x in names:
-        n, full = len(x), sum(rows[a][1] for a in x)
-        off = offs[min(n, 4) - 2]
-        pay = full * (100 - off) // 100
-        if pay * 100 != full * (100 - off) or pay % 10000 or off % 5:
-            fail("인스타 묶음이 만 원 단위로 안 떨어짐: %s" % x)
-        fans, save, best = "%.1f만" % sum(rows[a][0] for a in x), full - pay, n == 4
-        tabs.append('<button type="button" role="tab" id="it%d" aria-controls="ip%d" aria-selected="%s"%s>%s 원<i>%s</i></button>' % (
-            n, n, "true" if best else "false", "" if best else " tabindex=-1", won(pay), "%d곳 %d%%" % (n, off)))
-        deal = "인스타 %d곳 %s 원(정가 %s 원, %d%% 할인) · %s · 스토리 %d회" % (n, won(pay), won(full), off, " + ".join(x), n)
-        panels.append(
-            ' <div class="pp ip" role="tabpanel" id="ip%d" data-s="인스타 %d곳" data-d="정가 %s 원 · %s 원 절감" aria-labelledby="it%d"%s><div class="pp-h"><h3>%s 원 · %d곳 업로드 + <em>스토리 %d회</em></h3>'
-            '<dl><div><dt>팔로워 단순 합계</dt><dd>%s</dd></div><div><dt>묶음 할인</dt><dd>%d%%</dd></div></dl>'
-            '<div class="btns"><a class="b b1" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">무료 기획·원고 1건 먼저 받기</a>'
-            '<a class="b b2" data-k="%s" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">이 구성 상담하기</a></div></div>\n' % (
-                n, n, won(full), won(save), n, "" if best else " hidden", won(pay), n, n, fans, off, deal)
-            + '  <div><p class="br-r">정가 <s>%s 원</s></p><p class="br-c" aria-hidden="true">%s</p>' % (won(full), '<i class="o"></i>' * 20)
-            + '<p class="br-r">할인가 <b>%s 원</b><span class="sv">%s 원 절감</span></p><p class="br-c" aria-hidden="true">%s%s</p>' % (
-                won(pay), won(save), "<i></i>" * (20 - off // 5), "<i class=f></i>" * (off // 5))
-            + '<ul class="pp-r">%s</ul></div></div>' % "".join(
-                "<li><div><strong>%s<small>%s · 팔로워 %s만</small></strong><span>%s 원</span></div></li>" % (a, rows[a][2], rows[a][0], won(rows[a][1])) for a in x))
-        print("  인스타 %d곳 | 정가 %s → %d%% → %s | 절감 %s | 팔로워 %s | %s" % (n, won(full), off, won(pay), won(save), fans, ", ".join(x)))
-    seg = ' <div class="seg" role="tablist" aria-label="인스타 묶음 고르기">%s</div>\n' % "".join(tabs)
-    table = one(r"title:'전체 카테고리 패키지'.*?rows:\[(.*?)\], note", read(ROOT / "sns-products.html"), "제작 패키지 표")
-    make = []
-    for name, what, old, new in re.findall(r"\['([^']+)','([^']+)','(\d+)만원','(\d+)만원'\]", table):
-        if "기획" not in what:  # 업로드만·디자인만 하는 줄은 뺀다
-            continue
-        old, new = int(old), int(new)
-        if old % 10 or new % 10 or not 0 < new < old:
-            fail("제작 패키지 금액 확인: " + name)
-        make.append('   <li><strong>%s</strong><span>%s + 업로드</span><p><s>%d만 원</s><b>%d만 원</b><span class="sv">%d만 원 절감</span></p><p class="cells" aria-hidden="true">%s%s</p></li>' % (
-            name.split(" 제작")[0], what, old, new, old - new, "<i></i>" * (new // 10), "<i class=f></i>" * ((old - new) // 10)))
-        print("  제작 패키지 | %s(%s) %d만 → %d만" % (name, what, old, new))
-    if len(make) != 3:
-        fail("제작 패키지 %d줄(기대 3줄)" % len(make))
-    html = swap(html, "{{insta_packs}}", seg + "\n".join(panels))
-    return swap(html, "{{insta_make}}", "\n".join(make))
+def insta_budget(html, tabs):
+    """인스타 업종별 패키지. 금액·할인율·안내문은 모두 sns-products.html 의 공식 표에서 읽고 화면에 손으로 적지 않는다."""
+    sns = read(ROOT / "sns-products.html")
+    pack = one(r"id:'pack-cross'(.*?)\n  \}", sns, "카테고리 패키지")
+    offs = re.findall(r"\['([^']+) 묶으면','(\d+%)','([^']+)'\]", one(r"off:\[(.*?)\]\],", pack, "묶음 할인") + "]")
+    if [o[1] for o in offs] != re.findall(r"<b>(\d+%)</b>", one(r'<ul class="cross".*?</ul>', html, "묶음 할인")) or len(offs) != 3:
+        fail("묶음 할인율이 인스타 구역과 다름: %s" % offs)
+    off = "".join("<li><b>%s</b><strong>%s</strong><span>%s</span></li>" % (r, n.replace("개", "곳"), s) for n, r, s in offs)
+    btns, panels = [], []
+    for i, t in enumerate(tabs):
+        rows, note = one(r"\{title:'%s'.*?rows:\[(.*?)\n       \], note:'([^']+)'" % re.escape(t["title"]), pack, t["title"])
+        rows = [re.findall(r"'([^']+)'", r) for r in rows.strip().splitlines()]
+        if len(rows) != t["rows"]:
+            fail("%s %d줄(기대 %d줄)" % (t["title"], len(rows), t["rows"]))
+        labels = []
+        for j, r in enumerate(rows):
+            name, _, inside = r[0].partition(" (")
+            what = inside.rstrip(")") if inside else r[1] if len(r) == 4 else "업로드만 진행"
+            old, new = (int(one(r"^(\d+)만원$", x, r[0])) for x in r[-2:])
+            if not 0 < new < old:
+                fail("패키지 금액 확인: %s %s" % (t["title"], r[0]))
+            name = name.replace("단순업로드", "단순 업로드").replace("뉴스 제작", "뉴스").replace("릴스 제작", "릴스")
+            what += t.get("exception", {}).get(name, "")  # 아래 안내문의 예외 조건을 해당 줄에도 적는다
+            d = {"n": name, "w": what, "o": "%d만 원" % old, "p": "%d만 원" % new, "v": "%d만 원" % (old - new)}
+            d["t"] = "인스타 %s 패키지 · %s(%s) · %s(정가 %s, 페이지 1개 기준, VAT 별도)" % (t["tab"], name, what, d["p"], d["o"])
+            if j == 1:  # 카드뉴스 1 을 먼저 골라 둔다
+                pick = d
+            labels.append('   <label><input type="radio" name="ig%d" autocomplete="off"%s %s><span class="ip-n"><strong>%s</strong><small>%s</small></span><s>%s</s><b>%s</b><span class="sv">%s 절감</span></label>' % (
+                i, " checked" if j == 1 else "", " ".join('data-%s="%s"' % x for x in d.items()), name, what, d["o"], d["p"], d["v"]))
+            print("  %s | %s(%s) %d만 → %d만" % (t["tab"], name, what, old, new))
+        btns.append('<button type="button" role="tab" id="it%d" aria-controls="ip%d" aria-selected="%s"%s>%s<i>%s</i></button>' % (
+            i, i, "false" if i else "true", " tabindex=-1" if i else "", t["tab"], t["sub"]))
+        panels.append(''' <div class="pp ip" role="tabpanel" id="ip%d" data-s="%s %s" data-d="정가 %s · %s 절감" aria-labelledby="it%d"%s><div>
+  <div class="ip-l" role="radiogroup" aria-label="%s 패키지 구성 고르기">
+   <p class="ip-h" aria-hidden="true"><span>구성</span><span>정가</span><span>패키지</span></p>
+%s
+  </div><p class="note">%s</p></div>
+  <div class="ip-r"><h3 data-f="n">%s</h3><p data-f="w">%s</p><p class="ip-p" data-f="p">%s</p><dl><div><dt>정가</dt><dd><s data-f="o">%s</s></dd></div><div><dt>절감</dt><dd data-f="v">%s</dd></div></dl><div class="btns"><a class="b b2" data-k="%s" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">이 구성 상담하기</a><a class="b b1" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">무료 기획·원고 1건 먼저 받기</a></div></div></div>''' % (
+            i, pick["n"], pick["p"], pick["o"], pick["v"], i, " hidden" if i else "", t["tab"], "\n".join(labels), note,
+            pick["n"], pick["w"], pick["p"], pick["o"], pick["v"], pick["t"]))
+    html = swap(html, "{{insta_off}}", off)
+    return swap(html, "{{insta_packs}}", ' <div class="seg" role="tablist" aria-label="업종 고르기">%s</div>\n' % "".join(btns) + "\n".join(panels))
 
 
 def cells(m):

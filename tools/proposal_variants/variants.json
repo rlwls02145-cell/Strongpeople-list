@@ -461,7 +461,7 @@
     ],
     [
      "    tabs.forEach(function (x) {\n      var on = x === t;",
-     "    last = t;\n    tabs.forEach(function (x) {\n      if (x.parentNode !== t.parentNode) return; /* 인스타 묶음과 검색·핫딜 예산은 따로 고른다 */\n      var on = x === t;"
+     "    last = t;\n    tabs.forEach(function (x) {\n      if (x.parentNode !== t.parentNode) return; /* 인스타 업종과 검색·핫딜 예산은 따로 고른다 */\n      var on = x === t;"
     ],
     [
      "  var tabs = $('.seg [role=tab]');",
@@ -486,25 +486,16 @@
     [
      "pick(tabs[(i + d + tabs.length) % tabs.length], true);",
      "var g = tabs.filter(function (x) { return x.parentNode === t.parentNode; }); pick(g[(g.indexOf(t) + d + g.length) % g.length], true);"
+    ],
+    [
+     "  /* 고른 예산 바. 닫으면",
+     "  /* 인스타 패키지: 구성을 고르면 옆 금액, 하단 바, 카톡 문구를 같이 바꾼다 */\n  $('.ip input').forEach(function (r) {\n    r.addEventListener('click', function () {\n      var p = r.closest('.ip'), d = r.dataset;\n      $('[data-f]', p).forEach(function (e) { e.textContent = d[e.dataset.f]; });\n      p.dataset.s = d.n + ' ' + d.p; p.dataset.d = '정가 ' + d.o + ' · ' + d.v + ' 절감';\n      p.querySelector('[data-k][href]').dataset.k = d.t;\n      pick(id(p.getAttribute('aria-labelledby')));\n    });\n  });\n  /* 고른 예산 바. 닫으면"
     ]
    ],
    "insta_packs": [
-    [
-     "꽃분이",
-     "먹을까"
-    ],
-    [
-     "이슈포인트",
-     "꽃분이",
-     "먹을까"
-    ],
-    [
-     "일상의 모든것",
-     "남녀생활백서",
-     "일상기록",
-     "꽃분이"
-    ],
-    "all"
+    {"title": "전체 카테고리 패키지", "tab": "전체", "sub": "일상·꿀팁·MZ·유머", "rows": 5},
+    {"title": "뷰티 · 푸드 카테고리 패키지", "tab": "뷰티·푸드", "sub": "패션·제품·맛집", "rows": 5, "exception": {"카드뉴스 3": ", 푸드는 제작만"}},
+    {"title": "여행 카테고리 패키지", "tab": "여행", "sub": "핫플·숙소·카페", "rows": 4, "exception": {"카드뉴스 1": ", 방문\u00a0촬영\u00a0제외", "릴스": ", 방문\u00a0촬영\u00a0제외"}}
    ]
   }
  },
@@ -554,7 +545,7 @@
     "전에 함께해 주셔서 감사했습니다. 요즘 인스타 반응은 어떠신가요?"
    ],
    "ask": "인스타",
-   "apply": 13
+   "apply": 12
   }
  }
 }

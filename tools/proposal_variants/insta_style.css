@@ -1,22 +1,25 @@
 /* 인스타 제안서 전용: 인스타 사례 색, 박지현 팀장 명함 강조 */
 .pf .in{--c:#A3155A;--g:#FDEEF5}
-.bud h2+.note{margin:-14px 0 26px;font-size:16px}
 .bc{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}.bc-p img{border:3px solid var(--blue)}.bc-p figcaption>strong{display:block;margin:12px 0 2px;font-size:20px;font-weight:800;letter-spacing:-.035em;line-height:1.4;color:var(--ink)}
 @media (max-width:700px){.bc{grid-template-columns:minmax(0,1fr)}}
-/* 인스타 예산: 회색 = 정가, 파랑 = 내시는 금액, 노랑 = 절감 금액 */
-.br-r{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:16px;color:#DCE1FA}.br-r s{font-size:21px;font-weight:700;color:#B4BAD6;text-decoration-color:#B4BAD6}
-.br-r b{font-size:clamp(30px,3.2vw,42px);font-weight:850;letter-spacing:-.05em;line-height:1.2;color:#fff}.sv{margin-left:auto;padding:6px 14px;border-radius:10px;background:var(--free);color:var(--ink);font-size:clamp(17px,1.6vw,21px);font-weight:850;letter-spacing:-.04em;white-space:nowrap}
-.br-c{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;margin:8px 0 20px}.br-c i{height:30px;border-radius:4px;background:#6E8BFF}.br-c .o{height:16px;background:#7C84AB}.br-c .f{background:var(--free)}
-.ip .pp-r{margin-top:14px}.ip .pp-r li{padding:12px 0}.ip .pp-r small{display:inline-block;margin-left:8px;font-size:14.5px;font-weight:500;color:#C6CEF5}.ip .pp-r li div{flex-wrap:nowrap}.ip .pp-r span{flex:none}
-.mk-p{margin-top:clamp(44px,5vw,72px);padding-top:clamp(30px,3.4vw,44px);border-top:1px solid rgba(255,255,255,.28)}.mk-p h3{font-size:clamp(21px,2vw,27px);letter-spacing:-.045em;line-height:1.35}.mk-p .note{margin-top:8px}
-.mk-p ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,3.4vw,52px);margin-top:24px}.mk-p li>strong{display:block;font-size:17.5px;font-weight:750}.mk-p li>span{font-size:15px;color:#C6CEF5}
-.mk-p li p{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:8px}.mk-p s{color:#B4BAD6}.mk-p li p b{font-size:24px;font-weight:850;letter-spacing:-.045em}.mk-p .sv{padding:4px 10px;font-size:15.5px}.mk-p li .cells{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:3px;margin-top:10px}.mk-p .cells i{width:auto;height:20px}.mk-p .ln{margin-top:20px}.mk-p .ln a{color:#fff}
+/* 인스타 예산: 회색 취소선 = 정가, 흰 큰 글자 = 패키지, 노랑 = 절감 금액 */
+.off{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--free);border-bottom:1px solid rgba(255,255,255,.28)}.off li{padding:18px 0 20px clamp(12px,2.4vw,34px);border-left:1px solid rgba(255,255,255,.28)}.off li:first-child{padding-left:0;border:0}
+.off b{display:block;font-size:clamp(34px,4.4vw,58px);font-weight:850;letter-spacing:-.055em;line-height:1.1;color:var(--free)}.off strong{margin-right:10px;font-size:18px;font-weight:800;white-space:nowrap}.off span{font-size:16px;color:#DCE1FA;white-space:nowrap}.off+.note{margin-top:14px}
+.off-h{margin-top:clamp(44px,5vw,68px);font-size:clamp(23px,2.45vw,34px);letter-spacing:-.045em;line-height:1.25}.off-h+.note{margin:8px 0 20px}.off-l{margin-top:24px}.off-l a{color:#fff}
+.ip{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px clamp(28px,4vw,60px);margin-top:22px}.ip-l{display:grid}
+.ip-h,.ip-l label{display:grid;grid-template-columns:22px minmax(0,1fr) 84px 104px 112px;align-items:center;gap:0 14px;padding:0 14px}.ip-h{padding-bottom:8px;font-size:15px;color:#C6CEF5}.ip-h span:first-child{grid-column:1/3}.ip-h span+span{text-align:right}
+.ip-l label{min-height:68px;border-top:1px solid rgba(255,255,255,.2);cursor:pointer}.ip-l label:hover{background:rgba(255,255,255,.08)}.ip-l label:has(:checked){background:rgba(255,255,255,.15);border-radius:12px;border-color:transparent}.ip-l label:has(:checked)+label{border-color:transparent}.ip-l label:has(:focus-visible){outline:3px solid #fff;outline-offset:-3px;border-radius:12px}
+.ip-l input{appearance:none;width:22px;height:22px;margin:0;border:2px solid #B4BAD6;border-radius:50%;cursor:pointer}.ip-l input:checked{border:7px solid var(--free)}.ip-l input:focus-visible{outline:0}
+.ip-n strong{display:block;font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:1.35}.ip-n small{display:block;font-size:16px;font-weight:600;line-height:1.4;color:#fff}
+.ip-l s{text-align:right;font-size:16px;color:#B4BAD6;text-decoration-color:#B4BAD6;white-space:nowrap}.ip-l b{text-align:right;font-size:24px;font-weight:850;letter-spacing:-.045em;white-space:nowrap}.sv{justify-self:end;font-size:15.5px;font-weight:750;letter-spacing:-.03em;color:var(--free);white-space:nowrap}
+.ip .note{margin-top:14px;padding:0 14px}.ip-r{padding:24px clamp(18px,2vw,28px) 26px;border:1.5px solid rgba(255,255,255,.4);border-radius:16px}.ip-r h3{font-size:22px}.ip-r h3+p{font-size:16px;color:#DCE1FA}.ip-p{margin-top:14px;font-size:clamp(40px,4vw,54px);font-weight:850;letter-spacing:-.055em;line-height:1.15}
+.ip dl{gap:10px 34px;margin:14px 0 22px}.ip dl s{color:#B4BAD6;text-decoration-color:#B4BAD6}.ip dl div+div dd{color:var(--free)}.ip-r .btns .b{flex:1 1 100%}.bud .ip .b2{background:#FEE500;border-color:#FEE500;color:#191600}.bud .ip .b2:hover{background:#F2D900}.bud .ip .b1{background:none;border:2px solid rgba(255,255,255,.75);color:#fff}.bud .ip .b1:hover{background:rgba(255,255,255,.12)}
 .bf{margin-top:clamp(40px,4.6vw,64px);border:1.5px solid rgba(255,255,255,.4);border-radius:16px}.bf>summary{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;padding:20px 64px 20px 22px;position:relative;cursor:pointer;list-style:none}.bf>summary::-webkit-details-marker{display:none}
 .bf>summary strong{font-size:19px;font-weight:800;letter-spacing:-.035em}.bf>summary span{font-size:16px;color:#DCE1FA}.bf>summary::after{content:"";position:absolute;right:20px;top:calc(50% - 10px);width:20px;height:20px;background:var(--dn) center/18px no-repeat}.bf[open]>summary::after{transform:rotate(180deg)}
 .bf>summary:hover{background:rgba(255,255,255,.08);border-radius:14px}.bf>div{padding:6px 22px 34px}.bf>div>.note{margin-bottom:20px}
 .bf:not([open]) .pp dl,.bud:has(.bf[open]) .ip dl{view-timeline:none}
-@media (max-width:900px){.mk-p ul{grid-template-columns:minmax(0,1fr);gap:24px}}
-@media (max-width:700px){.br-c{gap:2px}.br-c i{height:24px;border-radius:3px}.br-c .o{height:12px}.bf>summary{padding:18px 50px 18px 16px}.bf>div{padding:4px 14px 26px}}
+@media (max-width:1000px){.ip{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.off li{padding:12px 0 14px 12px}.off strong,.off span{display:block;font-size:15px;letter-spacing:-.04em}.ip-h{display:none}.ip-l label{grid-template-columns:22px minmax(0,1fr) auto auto;gap:0 8px;padding:11px 8px}.ip-l input{grid-row:1/3}.ip-n{grid-row:1/3}.ip-n small{font-size:15px}.ip-l s{font-size:14px}.ip-l .sv{grid-column:3/5;font-size:14.5px}.ip-l b{font-size:21px;line-height:1.25}.ip .note{padding:0 8px}.bf>summary{padding:18px 50px 18px 16px}.bf>div{padding:4px 14px 26px}}
 /* 촬영·제작 표: 등급 | 설명 | 예시 링크 */
 .sht{width:100%;margin:14px 0 18px;border-collapse:collapse}.sht th,.sht td{padding:10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 .sht th{width:140px;font-weight:800}.sht td+td{width:1%;padding-left:20px;white-space:nowrap}.sht .ln{flex-wrap:nowrap;justify-content:flex-end}
