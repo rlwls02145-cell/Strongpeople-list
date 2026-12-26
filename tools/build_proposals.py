@@ -150,7 +150,7 @@ def check_insta(html, sim):
         fail("묶음 할인율 불일치")
     text = "  인스타 8곳 합계 %s만 | 할인 10/15/20%%" % total
     if sim:
-        a, x, c, y, s, r = one(r'id="mix">예\) (\S+) ([\d,]+)원 \+ (\S+) ([\d,]+)원 = ([\d,]+)원\. 2곳을 같이 올리시면 10% 빠져서 ([\d,]+)원', html, "묶음 예시")
+        a, x, c, y, s, r = one(r'id="mix">예\) (\S+) ([\d,]+)원 \+ (\S+) ([\d,]+)원 = ([\d,]+)원\. 2곳을 같이 올리시면 10% 할인되어 ([\d,]+)원', html, "묶음 예시")
         x, y, s, r = (int(t.replace(",", "")) for t in (x, y, s, r))
         if (rows[a][1], rows[c][1], x + y, s * 9 // 10) != (x, y, s, r):
             fail("묶음 할인 예시 계산 불일치")
