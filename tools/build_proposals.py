@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """업종·상품별 웹 제안서 생성기. 공통 원본 1개(proposal-opus-final.html)에서 만든다.
 
-    python tools/build_proposals.py          -> 제안서 생성
+    python tools/build_proposals.py          -> 제안서 생성(정식 주소 proposal-*.html 8개 + 기존 proposal-opus-*.html 7개)
     python tools/build_proposals.py --check  -> 저장된 파일이 최신인지만 확인(파일을 쓰지 않음)
 
 만들어진 HTML 은 직접 고치지 않는다. 공통 내용은 proposal-opus-final.html 에서,
@@ -218,12 +218,15 @@ def inbound(html, v):
         new = swap(new, tag % old, tag % text)
     new = swap(new, '<p class="lead">' + v["greet"][0], '<p class="lead">' + v["greet"][1])
     new = swap(new, "'%s 제안서 보고 문의드립니다.'" % v["ask"], "'%s 제안서 보고 다시 문의드립니다.'" % v["ask"])
-    new = swap(new, "./assets/apply.js?v=6", "./assets/apply.js?v=7")  # v7 부터 이 파일 이름을 inbound 로 센다
+    new = swap(new, "./assets/apply.js?v=6", "./assets/apply.js?v=8")  # v8 부터 정식 주소(proposal-inbound-*)도 inbound 로 센다
+    # 다른 페이지로 넘어가 신청해도 inbound 로 잡히게 내부 링크에 붙인다. 도착한 페이지에서는 assets/cta.js 가 이어받는다
+    pages = len(re.findall(r'href="\./(?!assets/|favicon)', new))
+    new = swap(new, "?client=1", "?client=1&source=inbound", pages)
     done = new.split("\n")
-    diff = [i for i, (a, b) in enumerate(zip(base, done)) if a != b and a != b.replace("source=inbound", "source=outbound")]
+    diff = [i for i, (a, b) in enumerate(zip(base, done)) if a != b and a != b.replace("?client=1&source=inbound", "?client=1").replace("source=inbound", "source=outbound")]
     if len(base) != len(done) or len(diff) != 7 or "source=outbound" in new:
         fail("인바운드에서 바뀌면 안 되는 줄이 바뀜: %s %s" % (v["out"], diff))
-    print("[복제] %s ← %s | 신청 링크 9 · 제목·설명 4줄 · 첫 인사 1줄 · 추적 2줄, 나머지 %d줄 동일" % (v["out"], v["from"], len(base) - len([1 for a, b in zip(base, done) if a != b])))
+    print("[복제] %s ← %s | 신청 링크 9 · 내부 링크 %d · 제목·설명 4줄 · 첫 인사 1줄 · 추적 2줄, 나머지 %d줄 동일" % (v["out"], v["from"], pages, len(base) - len([1 for a, b in zip(base, done) if a != b])))
     return new
 
 
@@ -239,6 +242,9 @@ def main():
     done = {v["out"]: build(src, conf["common"], v) for v in conf["variants"].values()}
     pool = dict(done, **{SRC.name: src})
     done.update((v["out"], inbound(pool[v["from"]], v)) for v in conf["inbound"].values())
+    # 고객에게 보내는 정식 주소(opus 없는 이름). 이미 보낸 opus 주소도 같은 내용으로 계속 열린다
+    done.update({name.replace("-opus", ""): html if HEAD in html else swap(html, "<!DOCTYPE html>\n", "<!DOCTYPE html>\n" + HEAD)
+                 for name, html in dict(done, **{SRC.name: src}).items()})
     if SRC.name in done:
         fail("공통 원본은 덮어쓸 수 없음")
     for name, html in done.items():

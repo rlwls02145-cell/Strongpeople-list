@@ -2,6 +2,18 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<script>
+/* 대행사(type=4)는 새 대행사 제안서로 넘긴다(2026-12-26). 붙어 온 값은 그대로 넘기고, 이 화면의 방문 기록은 남기지 않는다(중복 방지). */
+(function () {
+  var q = new URLSearchParams(location.search), h = location.hash;
+  if (q.get('type') !== '4') return;
+  q.delete('type'); q.delete('preview');
+  if (!q.has('client')) q.set('client', '1');
+  document.documentElement.style.visibility = 'hidden';
+  history.replaceState(null, '', location.pathname + '?type=4');
+  location.replace('./proposal-' + (q.get('source') === 'inbound' ? 'inbound-' : '') + 'agency.html?' + q + h);
+})();
+</script>
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>인스타 본 사람이 네이버에서 길을 잃습니다 | 강한사람들</title>
@@ -2404,7 +2416,7 @@ html body article.type .hero .hero-side span{display:block;font-size:12px;font-w
 
 <script>
 (function () {
-  const PAGE = /^(?:(?:\.{1,2}\/)?(?:index|instagram|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4])(?:\.html)?|\.\/)$/;
+  const PAGE = /^(?:(?:\.{1,2}\/)?(?:index|instagram|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4]|proposal-(?:inbound-)?(?:final|hotdeal|agency|insta))(?:\.html)?|\.\/)$/;
   if (new URLSearchParams(location.search).get('client') !== '1') return;
   document.documentElement.classList.add('client');
   function patch(a) {

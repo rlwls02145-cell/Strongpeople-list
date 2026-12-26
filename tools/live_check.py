@@ -25,7 +25,9 @@ except Exception:
 # 커스텀 도메인(CNAME)을 점검한다. 다른 주소는 환경변수 LIVE_BASE 나 --base 로 직접 지정한다(자동 대체 없음).
 BASE = os.environ.get("LIVE_BASE") or "https://proposal.strongpeople-ad.com/"
 PAGES = ["index", "instagram", "cafe", "press", "products", "sns-products", "references", "references-extra", "guide",
-         "package-hotdeal", "proposal", "proposal-1", "proposal-2", "proposal-3", "proposal-4", "proposal-5", "proposal-in-1", "proposal-in-2", "proposal-in-3", "proposal-in-4"]
+         "package-hotdeal", "proposal", "proposal-1", "proposal-2", "proposal-3", "proposal-4", "proposal-5", "proposal-in-1", "proposal-in-2", "proposal-in-3", "proposal-in-4",
+         "proposal-final", "proposal-hotdeal", "proposal-agency", "proposal-insta",
+         "proposal-inbound-final", "proposal-inbound-hotdeal", "proposal-inbound-agency", "proposal-inbound-insta"]
 DATA_FILES = ["cafe_data.json", "press_data.json", "references_data.json", "data.json", "assets/recommended.json",
               "assets/mock.js", "assets/space.css", "assets/kakao-ctx.js", "assets/nav.css", "assets/nav.js", "assets/unify.js", "assets/power-threads.js", "assets/quote-guide.js", "followers.json", "assets/mock.css", "assets/csvdl.js", "assets/precision.css", "assets/precision.js", "assets/mobile.css", "assets/system.css", "assets/fx.js", "assets/fx.css", "assets/cta.js",
               "assets/rail.css", "assets/views.js", "assets/pp8.js", "assets/pp8.css", "data/insta_posts.json", "press_articles.json",
@@ -193,8 +195,8 @@ def check_render(base):
             except Exception as e:  # noqa: BLE001
                 fails.append(f"[{tag}] v2/products.html: 루트로 이동하지 않음 ({str(e)[:60]})")
             pg.close()
-            # 세로 플로팅: 3개(대행사 2개)가 세로로, 화면 안에, 맨 위로 버튼과 겹치지 않게
-            for p, want in (("instagram.html?client=1", 3), ("products.html?client=1", 3), ("cafe.html?client=1", 3), ("proposal.html?type=4&client=1", 2)):
+            # 세로 플로팅: 3개가 세로로, 화면 안에, 맨 위로 버튼과 겹치지 않게
+            for p, want in (("instagram.html?client=1", 3), ("products.html?client=1", 3), ("cafe.html?client=1", 3)):
                 pg = ctx.new_page()
                 try:
                     pg.goto(base + p, wait_until="networkidle", timeout=45000)
@@ -217,6 +219,18 @@ def check_render(base):
                         fails.append(f"[{tag}] {p}: {bad_f}")
                 except Exception as e:  # noqa: BLE001
                     fails.append(f"[{tag}] {p}: 플로팅 점검 실패 ({str(e)[:60]})")
+                pg.close()
+            # 옛 대행사 주소는 새 대행사 제안서로 넘어가고, 붙어 온 값이 남아야 한다
+            for p, want in (("proposal.html?type=4", "proposal-agency"), ("proposal-4.html?client=1", "proposal-agency"),
+                            ("proposal.html?type=4&source=inbound", "proposal-inbound-agency")):
+                pg = ctx.new_page()
+                try:
+                    pg.goto(base + p, wait_until="commit", timeout=45000)
+                    pg.wait_for_url(re.compile(r"/" + want + r"(\.html)?\?.*client=1"), timeout=15000)
+                    if "source=inbound" in p and "source=inbound" not in pg.url:
+                        fails.append(f"[{tag}] {p}: source=inbound 가 끊김")
+                except Exception as e:  # noqa: BLE001
+                    fails.append(f"[{tag}] {p}: 새 대행사 제안서로 이동하지 않음 ({str(e)[:60]})")
                 pg.close()
             # 가상 검색화면: 보이고, '진행 후'로 바꾸면 references 탭 링크가 나오는지
             for p in MK_PAGES:

@@ -323,6 +323,9 @@ def build(src, n, spec):
     name = "proposal-in-%d.html" % n
 
     head = src[:src.index("\n<body")]
+    head, c = re.subn(r"<script>\s*/\* 대행사\(type=4\)는.*?</script>\r?\n", "", head, flags=re.S)  # type=4 이동은 proposal.html 전용
+    if c != 1:
+        fail("type=4 이동 스크립트 %d회" % c)
     head = re.sub(r'<style id="case-prev">.*?</style>\n?', "", head, flags=re.S)  # 제안서 전용 사례 프리뷰 CSS는 인바운드에 불필요
     for pat, val in [(r"(<title>).*?(</title>)", spec["title"]),
                      (r'(<meta property="og:title" content=")[^"]*(")', spec["title"]),

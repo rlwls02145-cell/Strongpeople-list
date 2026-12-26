@@ -11,7 +11,7 @@
 원본 구글시트·노션은 내부 관리용으로만 쓰고, **고객·아웃바운드에 보내는 링크는 이 저장소의 페이지만** 쓴다.
 
 - 배포: 커스텀 도메인 `https://proposal.strongpeople-ad.com/` (Cloudflare Pages, `Strongpeople-list` 저장소 연동). 기존 `https://rlwls02145-cell.github.io/Strongpeople-list/` 는 자동 301. 경로에 `/Strongpeople-list/` 를 하드코딩하지 말고 `./` 상대경로를 쓴다(og:image 만 절대 주소). `tools/live_check.py` 기본 점검 주소도 이 도메인이며, 미응답이면 대체 주소 없이 바로 실패한다. 이 도메인(`-ad.com`)은 대표 지시(2026-12-15)로 웹 호스팅에만 허용 — 메일 본문·서명·발송 계정은 계속 `@strongpeople.co.kr`.
-- 무료 샘플 신청: 모든 `tally.so/r/GezMLZ` 링크는 `assets/apply.js` 가 페이지 안 모달(Tally 임베드)로 연다. 고정 진입은 `?apply=1` 또는 `#sample-form`(1호기 메일 CTA용 · 예: `proposal.html?type=3&apply=1`). 안내 문구는 "신청 후 24시간 내 맞춤 원고·기획 샘플 1건 무료 · 계약 의무 없음"으로 통일(type 4 대행사 제외).
+- 무료 샘플 신청: 모든 `tally.so/r/GezMLZ` 링크는 `assets/apply.js` 가 페이지 안 모달(Tally 임베드)로 연다. 고정 진입은 `?apply=1` 또는 `#sample-form`(1호기 메일 CTA용 · 예: `proposal.html?type=3&apply=1`). 안내 문구는 "신청 후 24시간 내 맞춤 원고·기획 샘플 1건 무료 · 계약 의무 없음"으로 통일(대행사 제안서도 무료 샘플 허용, 2026-12-26).
 - 브랜치: `main` push → Cloudflare Pages 자동 배포
 
 ---
@@ -28,7 +28,7 @@
 3. **고객용 모드(`?client=1`)를 깨지 않는다**
    - `?client=1`이면 `html.client` 클래스가 붙고 배지가 보이며, 페이지 안의 내부 링크에 `client=1`이 자동 전파된다.
    - 각 페이지 하단 스크립트의 `PAGE` 정규식에 **모든 페이지 파일명**이 들어 있어야 한다.
-     현재: `index|instagram|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-1~5|proposal-in-1~4`
+     현재: `index|instagram|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-1~5|proposal-in-1~4|proposal-(inbound-)final·hotdeal·agency·insta`
    - 새 페이지를 만들면 이 정규식을 **모든 페이지에서** 같이 고친다.
 4. **`_unified_index.html`은 절대 건드리지 않는다** (과거 통합 시안 백업, 링크 연결 금지).
 5. **옛 구글시트·구글문서·노션 링크를 새로 넣지 않는다** (예외: `proposal.html` type=4 의 업종별 카페 레퍼런스 노션 `201da38a536580c39d0ecaaff02c2e03`, 2026-12-13 대표 지시)
@@ -92,7 +92,7 @@
 | `guide.html` | 상품별 작성 가이드 | 공통 가이드 폐지(2026-12-17 대표 지시). `guide.html?client=1` = 7개 상품(카페 바이럴·SNS확장형·스레드·블로그·언론·핫딜·당근) 선택 화면만. `?product=`(또는 `?type=`·`?item=`)`cafe\|cafe-sns\|thread\|blog\|press\|hotdeal\|danggeun` = 그 상품 단독 페이지(다른 상품 DOM 제거). 4단: ① 제목+작성 폼 한 장(예시·추가금 설명 토글, VIP/VVIP는 `cafe.html?tab=vip\|vvip` 연결) ② 채널 연동(`cafe.html`의 `[선택한 카페로 가이드 작성]` → `희망 카페` 자동 채움, 리스트 없는 상품은 생략) ③ 잘된 예시 ④ 레퍼런스 버튼 1개. 상담 중인 업체용이라 카카오 채널 버튼을 두지 않는다. **[작성 내용 복사]의 항목 이름·필드 id는 원고 자동화(1호기)가 읽으므로 바꾸지 않는다.** 검사: `tools/check_guide.py` |
 | `references-extra.html` | (폐지) `references.html?tab=press|blog` 로 넘기는 리디렉션 문서. 지식인·블로그 상위노출 캡처형은 통합하지 않음 | `?tab=` 은 무시하고 `press` 기본 |
 | `package-hotdeal.html` | 핫딜 패키지 안내 | 리뷰 작업 + 사전 배포, 서비스 조건, 진행 조건 |
-| `proposal.html` | 아웃바운드 맞춤 제안서 5종 | `?type=1` 통합 · `2` 핫딜 특가 · `3` 병의원 · `4` 대행사 · `5` 인스타·SNS(기본 `1`). 유형 전환은 `?preview=1`일 때만 **상단바 바로 아래 얇은 서브바**로 노출. 본문은 `<details>` 접이식 — 모바일(≤899px) 기본 접힘 / PC(≥900px) `data-pc-open`는 기본 펼침. 카드 안쪽 `.mini-tg`(자세히)는 PC·모바일 모두 기본 접힘. **사용자가 누른 토글 상태는 `localStorage`(`sp.proposal.toggles.v2`)에 유형별로 저장**해 새로고침·유형 이동 뒤에도 유지. 상단 점프 칩(`#t1-weapon` 등)은 접힌 토글을 열고 이동. 표지 바로 아래 `무료 샘플 1건 받기` 퀵 버튼(type=4는 대행사 테스트 물량 카톡) |
+| `proposal.html` | 아웃바운드 맞춤 제안서 5종 | `?type=1` 통합 · `2` 핫딜 특가 · `3` 병의원 · `4` 대행사(2026-12-26부터 `proposal-agency.html`로 자동 이동, `source=inbound`면 `proposal-inbound-agency.html`) · `5` 인스타·SNS(기본 `1`). 유형 전환은 `?preview=1`일 때만 **상단바 바로 아래 얇은 서브바**로 노출. 본문은 `<details>` 접이식 — 모바일(≤899px) 기본 접힘 / PC(≥900px) `data-pc-open`는 기본 펼침. 카드 안쪽 `.mini-tg`(자세히)는 PC·모바일 모두 기본 접힘. **사용자가 누른 토글 상태는 `localStorage`(`sp.proposal.toggles.v2`)에 유형별로 저장**해 새로고침·유형 이동 뒤에도 유지. 상단 점프 칩(`#t1-weapon` 등)은 접힌 토글을 열고 이동. 표지 바로 아래 `무료 샘플 1건 받기` 퀵 버튼(type=4는 대행사 테스트 물량 카톡) |
 | `proposal-1~5.html` | 카톡·메일 링크 미리보기 진입점 | 유형별 `title`·`og:title`·`og:description`만 갖는 얇은 페이지. 접속하면 `?client=1`·`?preview=1` 등 쿼리를 그대로 넘겨 `proposal.html?type=N`으로 즉시 이동(JS `location.replace` + meta refresh 폴백). 본문은 갖지 않는다 |
 | `proposal-in-1~4.html` | 과거 거래처 재컨택용 웹 제안서 4종(1 일반·오랜 공백 / 2 대행사·오랜 공백 / 3 일반·최근 / 4 대행사·최근) | **직접 고치지 않는다.** `python tools/build_inbound.py`가 `proposal.html`의 섹션·스타일을 가져와 만든다(`proposal.html`을 고치면 다시 빌드). 문구는 빌드 도구에서 고친다. 일반(1·3)은 탈리 `source=inbound`+카톡, 대행사(2·4)는 무료 샘플 없이 카톡+전화. 과거 종료 사유·내부 구분어는 빌드가 차단한다. 병의원 거래처에는 보내지 않고 `proposal-3.html`을 쓴다. 이 4종에 한해 2026-12-15 대표 지시가 우선한다: 예시 글 안에 광고 표시 꼬리표 없음, 카페 표기 "침투 가능한 네이버 카페 3,000곳 이상"(`DECISIONS.md`) |
 
@@ -252,12 +252,12 @@
 ### 구성 규칙
 - 섹션 설명 줄글은 1~2줄. 상세 설명·실제 게시물 링크·원고 예시는 해당 단계 토글 안에 둔다.
 - 하단 카탈로그 카드 블록을 만들지 않는다. 단가표 이동은 패키지·단가 섹션 안 보조 링크 1줄(`.sub-link`, 새 창).
-- 상단 헤더는 로고·`카톡 상담`·`무료 샘플 받기`(대행사 type=4 제외)만. 다른 페이지 메뉴를 넣지 않는다.
+- 상단 헤더는 로고·`카톡 상담`·`무료 샘플 받기`만. 다른 페이지 메뉴를 넣지 않는다.
 - 인스타 섹션은 [8개 지면 표 + 크로스 할인] 먼저, [인사이트 캡처] 다음.
 - 유형별 순서 1: 3문답→지키는 3가지→8단계 토글(네이버 카페→핫딜→스레드→네이버 블로그→언론 PR→촬영·제작·원고→인스타 파워페이지→개인 인플루언서, 2026-12-17)→카페 확장→패키지→인스타. 2: 3문답→핫딜 구조→확장→패키지→인스타→조건.
   3: 3문답→지키는 3가지→5단계 토글→패키지(인스타·221만 금지). 4: 3문답→이유 3가지→실행 채널 토글→2가지 방식→단가표→인스타 안내→캡처 4장→조건→문의.
   5: 3문답+13.2만 카드→4단계(기획·촬영→파워페이지→개인 인스타·스레드→네이버 카페·블로그·PR, 단계 사이 브릿지 문구)→지면 표·할인→캡처·게시물 링크→확장→강한사람들 핵심 4종 블록(`#t5-naver`)·진행 순서.
-- **제안서 공통(2026-12-14)**: 5종 모두 하단 명함 확대(`.spcards`/`.bc`), 우측 하단 세로 플로팅 `.spfloat`(전화·카톡·무료 샘플 — 대행사는 2개, 유형 5 카톡은 그느드 채널, `assets/cta.js`), 내부 링크는 정적으로 `?client=1` 부착, `proposal.html?type=N` 구버전 링크 금지(`proposal-N.html?client=1` 사용). `06 촬영·제작`·`08 개인 인플루언서` 단가는 숫자 없이 `견적 문의`. 유형 4 단가표는 `상품명 · 최소 수량/원고 포함 · 공급 단가(VAT 별도)` 3열.
+- **제안서 공통(2026-12-14)**: 5종 모두 하단 명함 확대(`.spcards`/`.bc`), 우측 하단 세로 플로팅 `.spfloat`(전화·카톡·무료 샘플, 유형 5 카톡은 그느드 채널, `assets/cta.js`), 내부 링크는 정적으로 `?client=1` 부착, `proposal.html?type=N` 구버전 링크 금지(`proposal-N.html?client=1` 사용). `06 촬영·제작`·`08 개인 인플루언서` 단가는 숫자 없이 `견적 문의`. 유형 4 단가표는 `상품명 · 최소 수량/원고 포함 · 공급 단가(VAT 별도)` 3열.
 - 실행 채널 단계 토글(`.tg.core`)은 진한 테두리 + `핵심 실행 · 사례·리스트 보기` 배지. 인플루언서 토글에는 붙이지 않는다. type=5 의 `01 기획·촬영·제작`은 핵심 실행으로 표시한다.
 - 8개 지면 표(`a.pg8c`)와 인스타 토글은 지면별 바로가기를 건다. 카페·핫딜 토글에는 `cafe.html`·`references.html` 버튼을 둔다(구글 시트는 걸지 않는다).
 - 2단계 시차 전환형·SNS 확산형 `자세히`는 실제 원고 예시로 쓴다. 수정·정보 글 예시에 광고 표시 꼬리표는 넣지 않고(2026-12-20 대표 지시), "제재 없음·규칙에 안 걸림" 같은 보장은 쓰지 않는다.
@@ -282,7 +282,7 @@
 - SNS 확산형: 리스트형 큐레이션 카드뉴스에 제품 1개를 넣어 인스타 지면과 카페 정보공유형에 함께 올린다.
 - 표시 제거·"대가성 없음" 문구와 그 단가 항목을 넣지 않는다. 확인하지 않은 조회·댓글 수치를 쓰지 않는다.
 - type=4 단가는 카페 13,000원~·스레드 20,000원~(2026-12-26 대표 지시, 구 10,000·18,000원 폐지). VIP 합계 31,000원·VVIP 합계 63,000원. 고치면 `build_inbound.py`도 다시 돌린다.
-- type=4(대행사)에는 무료 샘플 CTA 를 두지 않는다. 상·하단·떠 있는 버튼은 대행사 전용 카톡(문구 복사)과 전화. 단가표는 19종 2개.
+- 대행사 제안서에도 무료 샘플 버튼을 둔다(2026-12-26 대표 확정, 옛 type=4의 샘플 금지 폐지). `proposal.html?type=4`·`proposal-4.html`은 `proposal-agency.html`로 넘어가고, `proposal.html` 안의 type=4 본문은 `proposal-in-2·4` 빌드 원본으로만 남는다.
 - type=3 카페는 질문형·정보형만 쓴다(후기형 금지). 병의원 화면에 "광고 티 없이" 같은 표현을 쓰지 않는다.
 
 ## 뽐뿌·에펨코리아·퀘이사존, 묶음 복사 링크 (2026-12-16 대표 지시)
@@ -323,9 +323,10 @@
 
 ## 상품별 제안서 빌드 (2026-12-26 대표 지시)
 - 공통 원본은 `proposal-opus-final.html`(대표 확정본) 1개다. `proposal-opus-hotdeal.html`은 `python tools/build_proposals.py`가 만들며 **직접 고치지 않는다**. 다른 문구·순서·패키지는 `tools/proposal_variants/`(`variants.json`·`hotdeal_hero.html`·`hotdeal_budget.html`)에서 고친다.
-- 대행사용 `proposal-opus-agency.html`(2026-12-26 대표 지시)도 같은 빌드로 만든다(`agency_hero.html`·`agency_work.html`·`agency_faq.html`). 단가·예산 패키지는 공통 원본 그대로 쓰고, 이 파일에는 무료 샘플 버튼을 둔다(`proposal.html` type=4의 샘플 금지 규칙은 적용하지 않음). 공통 원본에 없는 구역은 `variants.json`의 `extra`에 적는다.
-- 인스타용 `proposal-opus-insta.html`(2026-12-26 대표 지시)도 같은 빌드로 만든다(`insta_*` 파일 6개). 첫 화면 미리보기는 `인스타그램`(기본)·`네이버` 탭이고 두 탭 모두 검색 시뮬레이션이다(인스타: 브랜드명·예시·칸 4종, 누르기 전 빈 칸, 조회·좋아요 숫자를 만들지 않음, 클래스는 `is-*`. 2026-12-26), 카톡 버튼은 그느드 채널(`_xezeMn`), 명함은 박지현 팀장이 먼저다. 빌드가 8곳 팔로워 합계 221.0만·묶음 할인 10/15/20%·예시 계산·최저 단가를 검산하므로 공통 원본의 지면 표를 고치면 묶음 예시도 같이 고친다.
-- 인바운드용 `proposal-opus-inbound-final|hotdeal|agency|insta.html`(2026-12-26 대표 지시)은 같은 빌드가 완성본 4종을 복제해 만든다. 바뀌는 곳은 신청 링크 `source=inbound`(9곳)·title/og/description·첫 인사 1줄·추적 구분(파일명, `apply.js?v=7`, 카톡 첫 줄 `다시 문의드립니다`)뿐이고 다른 줄이 달라지면 빌드가 멈춘다. 문구는 `variants.json`의 `inbound`에서 고치고 첫 인사에는 숫자·등급명을 쓰지 않는다.
+- 대행사용 `proposal-opus-agency.html`(2026-12-26 대표 지시)도 같은 빌드로 만든다(`agency_hero.html`·`agency_work.html`·`agency_faq.html`). 단가·예산 패키지는 공통 원본 그대로 쓰고, 무료 샘플 버튼을 둔다(대행사 무료 샘플 허용으로 통일, 2026-12-26). 공통 원본에 없는 구역은 `variants.json`의 `extra`에 적는다.
+- 인스타용 `proposal-opus-insta.html`(2026-12-26 대표 지시)도 같은 빌드로 만든다(`insta_*` 파일 6개). 첫 화면 미리보기는 `인스타그램`(기본)·`네이버` 탭이고 두 탭 모두 검색 시뮬레이션이다(인스타: 브랜드명·예시·칸 4종, 누르기 전 빈 칸, 조회·좋아요 숫자를 만들지 않음, 클래스는 `is-*`. 2026-12-26), 카톡 버튼은 그느드 채널(`_xezeMn`), 명함은 박지현 팀장이 먼저다. 직접·그느드 전용(아웃바운드 5번 기본 장지선·_dMQyG와 별도). `#내돈내산` 문구는 `#사용후기`로 바꾸지 않는다(2026-12-26 대표 확정). 빌드가 8곳 팔로워 합계 221.0만·묶음 할인 10/15/20%·예시 계산·최저 단가를 검산하므로 공통 원본의 지면 표를 고치면 묶음 예시도 같이 고친다.
+- 인바운드용 `proposal-opus-inbound-final|hotdeal|agency|insta.html`(2026-12-26 대표 지시)은 같은 빌드가 완성본 4종을 복제해 만든다. 바뀌는 곳은 신청 링크 `source=inbound`(9곳)·title/og/description·첫 인사 1줄·추적 구분(파일명, `apply.js?v=8`, 카톡 첫 줄 `다시 문의드립니다`)·내부 링크의 `source=inbound`(도착한 페이지에서는 `assets/cta.js`가 신청 링크까지 이어받는다)뿐이고 다른 줄이 달라지면 빌드가 멈춘다. 문구는 `variants.json`의 `inbound`에서 고치고 첫 인사에는 숫자·등급명을 쓰지 않는다.
+- **고객에게 보내는 정식 주소는 opus 없는 이름**이다(2026-12-26 대표 확정): `proposal-final|hotdeal|agency|insta.html`, `proposal-inbound-final|hotdeal|agency|insta.html`. 같은 빌드가 opus 파일과 같은 내용으로 만들며 직접 고치지 않는다. 이미 보낸 `proposal-opus-*` 주소도 지우거나 막지 않는다.
 - 인스타 제안서의 `인스타그램`·`네이버` 탭은 브랜드명을 양방향으로 맞춘다(`insta_tabs.js`). 예시·Enter 는 양쪽 칸을 모두 채우고, 입력만 하면 이름만 옮긴다.
 - 하단 `고른 예산` 바는 합계 정가 칸이 바 자리에 걸쳐 있는 동안만 숨는다(공통 원본 CSS `qbhide`). 바 높이를 바꾸면 `--qb-h`도 같이 고친다. 검사: `tmp/ag_sticky.py`.
 - 공통 원본을 고치면 다시 빌드하고 `--check`로 최신인지 확인한다. 원문 불일치·폐지 문구(최저가 노출 조건·선입금·16~31%)·패키지 합계 오류가 있으면 빌드가 멈춘다.

@@ -128,7 +128,7 @@
         if (!sel.size) { toast('가이드에 넣을 ' + cfg.noun + '을 먼저 체크하면 됩니다'); return; }
         save();
         var cl = new URLSearchParams(location.search).get('client') === '1' ? '&client=1' : '';
-        location.href = './guide?product=' + cfg.product + cl + '&from=' + cfg.from;
+        location.href = './guide?product=' + cfg.product + cl + (/[?&]source=inbound(&|$)/.test(location.search) ? '&source=inbound' : '') + '&from=' + cfg.from;
       };
       banner({ product: cfg.product, from: cfg.from, anchor: cfg.bannerAnchor, where: cfg.bannerWhere, getN: function () { return sel.size; }, save: save });
       /* guide.html 에서 돌아온 경우: 저장된 선택을 그대로 복원 (guide 에서 × 로 지운 것은 이미 저장소에서 빠져 있다) */

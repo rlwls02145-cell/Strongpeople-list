@@ -548,7 +548,7 @@
 <style>.hero{background:#0B0B0B}.hero::after{display:none}</style>
 <link rel="stylesheet" href="./assets/unify.css?v=9">
 <link rel="stylesheet" href="./assets/nav.css?v=8">
-<script src="./assets/guidepick.js?v=6"></script>
+<script src="./assets/guidepick.js?v=7"></script>
 <script src="./assets/unify.js?v=4" defer></script>
 <style>
 .hero{background:#0B0B0B}.hero::after{display:none}
@@ -927,7 +927,7 @@ fetch('./followers.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : nul
 <script>
 /* 고객용 링크(?client=1) 전파 — 상단 메뉴·레퍼런스 배너 전체 */
 (function () {
-  var PAGE = /^(?:(?:\.{1,2}\/)?(?:index|instagram|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4])(?:\.html)?|\.\/)$/;
+  var PAGE = /^(?:(?:\.{1,2}\/)?(?:index|instagram|press|cafe|products|sns-products|references|references-extra|guide|package-hotdeal|proposal|proposal-[1-5]|proposal-in-[1-4]|proposal-(?:inbound-)?(?:final|hotdeal|agency|insta))(?:\.html)?|\.\/)$/;
   if (new URLSearchParams(location.search).get('client') !== '1') return;
   document.documentElement.classList.add('client');
   function patch(a) {

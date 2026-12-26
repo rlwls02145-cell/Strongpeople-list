@@ -29,7 +29,7 @@
     try { sessionStorage.setItem(c.key, payload); } catch (e) {}
     try { localStorage.setItem(c.key, payload); } catch (e) {}
     var cl = new URLSearchParams(location.search).get('client') === '1' ? '&client=1' : '';
-    location.href = './guide?product=' + c.product + cl + '&from=' + c.from;
+    location.href = './guide?product=' + c.product + cl + (/[?&]source=inbound(&|$)/.test(location.search) ? '&source=inbound' : '') + '&from=' + c.from;
     return true;
   }
   window.SPQG = { go: go, has: function (pref) { return !!pick(pref); }, list: list };
