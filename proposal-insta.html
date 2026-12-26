@@ -424,33 +424,16 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
  .ig106{padding:22px 18px}.ig106 em{padding:0 8px;font-size:16px}
  .end .btns{flex-direction:column}.end .btns .b{flex:none;width:100%}
 }
-/* 인스타 제안서 전용: 인스타 사례 색, 박지현 팀장 명함 강조 */
-.pf .in{--c:#A3155A;--g:#FDEEF5}
-.bc{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}.bc-p img{border:3px solid var(--blue)}.bc-p figcaption>strong{display:block;margin:12px 0 2px;font-size:20px;font-weight:800;letter-spacing:-.035em;line-height:1.4;color:var(--ink)}
-@media (max-width:700px){.bc{grid-template-columns:minmax(0,1fr)}}
-/* 인스타 예산: 회색 취소선 = 정가, 흰 큰 글자 = 패키지, 노랑 = 절감 금액 */
+/* 접이식(.bf)·묶음 할인 배지(.off)·인스타 8곳 묶음 계산기(.ic): 제안서 4종 공통 */
 .off{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--free);border-bottom:1px solid rgba(255,255,255,.28)}.off li{padding:18px 0 20px clamp(12px,2.4vw,34px);border-left:1px solid rgba(255,255,255,.28)}.off li:first-child{padding-left:0;border:0}
 .off b{display:block;font-size:clamp(34px,4.4vw,58px);font-weight:850;letter-spacing:-.055em;line-height:1.1;color:var(--free)}.off strong{margin-right:10px;font-size:18px;font-weight:800;white-space:nowrap}.off span{font-size:16px;color:#DCE1FA;white-space:nowrap}.off+.note{margin-top:14px}
-.off-h{margin-top:clamp(44px,5vw,68px);font-size:clamp(23px,2.45vw,34px);letter-spacing:-.045em;line-height:1.25}.off-h+.note{margin:8px 0 20px}.off-l{margin-top:24px}.off-l a{color:#fff}
-.ip{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px clamp(28px,4vw,60px);margin-top:22px}.ip-l{display:grid}
-.ip-h,.ip-l label{display:grid;grid-template-columns:22px minmax(0,1fr) 84px 104px 112px;align-items:center;gap:0 14px;padding:0 14px}.ip-h{padding-bottom:8px;font-size:15px;color:#C6CEF5}.ip-h span:first-child{grid-column:1/3}.ip-h span+span{text-align:right}
-.ip-l label{min-height:68px;border-top:1px solid rgba(255,255,255,.2);cursor:pointer}.ip-l label:hover{background:rgba(255,255,255,.08)}.ip-l label:has(:checked){background:rgba(255,255,255,.15);border-radius:12px;border-color:transparent}.ip-l label:has(:checked)+label{border-color:transparent}.ip-l label:has(:focus-visible){outline:3px solid #fff;outline-offset:-3px;border-radius:12px}
-.ip-l input{appearance:none;width:22px;height:22px;margin:0;border:2px solid #B4BAD6;border-radius:50%;cursor:pointer}.ip-l input:checked{border:7px solid var(--free)}.ip-l input:focus-visible{outline:0}
-.ip-n strong{display:block;font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:1.35}.ip-n small{display:block;font-size:16px;font-weight:600;line-height:1.4;color:#fff}
-.ip-l s{text-align:right;font-size:16px;color:#B4BAD6;text-decoration-color:#B4BAD6;white-space:nowrap}.ip-l b{text-align:right;font-size:24px;font-weight:850;letter-spacing:-.045em;white-space:nowrap}.sv{justify-self:end;font-size:15.5px;font-weight:750;letter-spacing:-.03em;color:var(--free);white-space:nowrap}
-.ip .note{margin-top:14px;padding:0 14px}.ip-r{padding:24px clamp(18px,2vw,28px) 26px;border:1.5px solid rgba(255,255,255,.4);border-radius:16px}.ip-r h3{font-size:22px}.ip-r h3+p{font-size:16px;color:#DCE1FA}.ip-p{margin-top:14px;font-size:clamp(40px,4vw,54px);font-weight:850;letter-spacing:-.055em;line-height:1.15}
-.ip dl{gap:10px 34px;margin:14px 0 22px}.ip dl s{color:#B4BAD6;text-decoration-color:#B4BAD6}.ip dl div+div dd{color:var(--free)}.ip-r .btns .b{flex:1 1 100%}.bud .ip .b2{background:#FEE500;border-color:#FEE500;color:#191600}.bud .ip .b2:hover{background:#F2D900}.bud .ip .b1{background:none;border:2px solid rgba(255,255,255,.75);color:#fff}.bud .ip .b1:hover{background:rgba(255,255,255,.12)}
 .bf{margin-top:clamp(40px,4.6vw,64px);border:1.5px solid rgba(255,255,255,.4);border-radius:16px}.bf>summary{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;padding:20px 64px 20px 22px;position:relative;cursor:pointer;list-style:none}.bf>summary::-webkit-details-marker{display:none}
 .bf>summary strong{font-size:19px;font-weight:800;letter-spacing:-.035em}.bf>summary span{font-size:16px;color:#DCE1FA}.bf>summary::after{content:"";position:absolute;right:20px;top:calc(50% - 10px);width:20px;height:20px;background:var(--dn) center/18px no-repeat}.bf[open]>summary::after{transform:rotate(180deg)}
 .bf>summary:hover{background:rgba(255,255,255,.08);border-radius:14px}.bf>div{padding:6px 22px 34px}.bf>div>.note{margin-bottom:20px}
-.bf:not([open]) .pp dl,.bud:has(.bf[open]) .ip dl{view-timeline:none}
-@media (max-width:1000px){.ip{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:700px){.off li{padding:12px 0 14px 12px}.off strong,.off span{display:block;font-size:15px;letter-spacing:-.04em}.ip-h{display:none}.ip-l label{grid-template-columns:22px minmax(0,1fr) auto auto;gap:0 8px;padding:11px 8px}.ip-l input{grid-row:1/3}.ip-n{grid-row:1/3}.ip-n small{font-size:15px}.ip-l s{font-size:14px}.ip-l .sv{grid-column:3/5;font-size:14.5px}.ip-l b{font-size:21px;line-height:1.25}.ip .note{padding:0 8px}.bf>summary{padding:18px 50px 18px 16px}.bf>div{padding:4px 14px 26px}}
-/* 8곳 묶음 계산기 */
+.bf:not([open]) .pp dl,.bud:has(#budget-search[open]) .ip dl{view-timeline:none}.bf+.bf{margin-top:14px}
+@media (max-width:700px){.off li{padding:12px 0 14px 12px}.off strong,.off span{display:block;font-size:15px;letter-spacing:-.04em}.bf>summary{padding:18px 50px 18px 16px}.bf>div{padding:4px 14px 26px}}
 .off li.on{background:var(--free);border-radius:14px;border-color:transparent}.off li.on *{color:var(--ink)}.off li:first-child.on{padding-left:clamp(12px,1.6vw,22px)}.off li.on+li{border-color:transparent}
 .ic{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px clamp(24px,3vw,44px);margin-top:clamp(28px,3vw,40px)}
-.ic-t{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}.ic-t h3{margin-right:auto;font-size:clamp(22px,2vw,28px);letter-spacing:-.045em}
-.ic-t button{min-height:44px;padding:0 16px;border:1.5px solid rgba(255,255,255,.6);border-radius:11px;background:none;color:#fff;font-size:15.5px;font-weight:750;white-space:nowrap}.ic-t button:hover{background:rgba(255,255,255,.12)}
 .ic-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .ic-l label{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:0 12px;min-height:86px;padding:12px 16px 12px 14px;border:1.5px solid rgba(255,255,255,.34);border-radius:14px;cursor:pointer;transition:background .18s,color .18s}@media (hover:hover){.ic-l label:hover{background:rgba(255,255,255,.09)}}
 .ic-l label:has(:checked){background:#fff;border-color:#fff;color:var(--ink)}.ic-l label:has(:focus-visible){outline:3px solid var(--free);outline-offset:2px}
@@ -466,7 +449,23 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
 .ic-g{margin-bottom:12px;padding:11px 16px;border-radius:11px;background:#2B3880;color:var(--free);font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.45}.bud .ic-r .b{margin-top:20px;width:100%;background:#FEE500;border-color:#FEE500;color:#191600}.bud .ic-r .b:hover{background:#F2D900}
 .ic>.note{grid-column:1/-1;margin:0}
 @media (max-width:1100px){.ic{grid-template-columns:minmax(0,1fr)}.ic-r{align-self:auto}}
-@media (max-width:700px){.off li:first-child.on{padding-left:10px}.ic-l{grid-template-columns:minmax(0,1fr);gap:8px}.ic-l label{min-height:70px;padding:9px 14px 9px 12px}.ic-g{position:sticky;top:110px;z-index:1;margin-bottom:10px;box-shadow:0 0 0 6px var(--deep)}.ic-t h3{width:100%}.ic-t button{flex:1}}
+@media (max-width:700px){.off li:first-child.on{padding-left:10px}.ic-l{grid-template-columns:minmax(0,1fr);gap:8px}.ic-l label{min-height:70px;padding:9px 14px 9px 12px}.ic-g{position:sticky;top:110px;z-index:1;margin-bottom:10px;box-shadow:0 0 0 6px var(--deep)}}
+/* 인스타 제안서 전용: 인스타 사례 색, 박지현 팀장 명함 강조 */
+.pf .in{--c:#A3155A;--g:#FDEEF5}
+.bc{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}.bc-p img{border:3px solid var(--blue)}.bc-p figcaption>strong{display:block;margin:12px 0 2px;font-size:20px;font-weight:800;letter-spacing:-.035em;line-height:1.4;color:var(--ink)}
+@media (max-width:700px){.bc{grid-template-columns:minmax(0,1fr)}}
+/* 인스타 예산: 회색 취소선 = 정가, 흰 큰 글자 = 패키지, 노랑 = 절감 금액 */
+.off-l{margin-top:24px}.off-l a{color:#fff}
+.ip{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px clamp(28px,4vw,60px);margin-top:22px}.ip-l{display:grid}
+.ip-h,.ip-l label{display:grid;grid-template-columns:22px minmax(0,1fr) 84px 104px 112px;align-items:center;gap:0 14px;padding:0 14px}.ip-h{padding-bottom:8px;font-size:15px;color:#C6CEF5}.ip-h span:first-child{grid-column:1/3}.ip-h span+span{text-align:right}
+.ip-l label{min-height:68px;border-top:1px solid rgba(255,255,255,.2);cursor:pointer}.ip-l label:hover{background:rgba(255,255,255,.08)}.ip-l label:has(:checked){background:rgba(255,255,255,.15);border-radius:12px;border-color:transparent}.ip-l label:has(:checked)+label{border-color:transparent}.ip-l label:has(:focus-visible){outline:3px solid #fff;outline-offset:-3px;border-radius:12px}
+.ip-l input{appearance:none;width:22px;height:22px;margin:0;border:2px solid #B4BAD6;border-radius:50%;cursor:pointer}.ip-l input:checked{border:7px solid var(--free)}.ip-l input:focus-visible{outline:0}
+.ip-n strong{display:block;font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:1.35}.ip-n small{display:block;font-size:16px;font-weight:600;line-height:1.4;color:#fff}
+.ip-l s{text-align:right;font-size:16px;color:#B4BAD6;text-decoration-color:#B4BAD6;white-space:nowrap}.ip-l b{text-align:right;font-size:24px;font-weight:850;letter-spacing:-.045em;white-space:nowrap}.sv{justify-self:end;font-size:15.5px;font-weight:750;letter-spacing:-.03em;color:var(--free);white-space:nowrap}
+.ip .note{margin-top:14px;padding:0 14px}.ip-r{padding:24px clamp(18px,2vw,28px) 26px;border:1.5px solid rgba(255,255,255,.4);border-radius:16px}.ip-r h3{font-size:22px}.ip-r h3+p{font-size:16px;color:#DCE1FA}.ip-p{margin-top:14px;font-size:clamp(40px,4vw,54px);font-weight:850;letter-spacing:-.055em;line-height:1.15}
+.ip dl{gap:10px 34px;margin:14px 0 22px}.ip dl s{color:#B4BAD6;text-decoration-color:#B4BAD6}.ip dl div+div dd{color:var(--free)}.ip-r .btns .b{flex:1 1 100%}.bud .ip .b2{background:#FEE500;border-color:#FEE500;color:#191600}.bud .ip .b2:hover{background:#F2D900}.bud .ip .b1{background:none;border:2px solid rgba(255,255,255,.75);color:#fff}.bud .ip .b1:hover{background:rgba(255,255,255,.12)}
+@media (max-width:1000px){.ip{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.ip-h{display:none}.ip-l label{grid-template-columns:22px minmax(0,1fr) auto auto;gap:0 8px;padding:11px 8px}.ip-l input{grid-row:1/3}.ip-n{grid-row:1/3}.ip-n small{font-size:15px}.ip-l s{font-size:14px}.ip-l .sv{grid-column:3/5;font-size:14.5px}.ip-l b{font-size:21px;line-height:1.25}.ip .note{padding:0 8px}}
 /* 촬영·제작 표: 등급 | 설명 | 예시 링크 */
 .sht{width:100%;margin:14px 0 18px;border-collapse:collapse}.sht th,.sht td{padding:10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 .sht th{width:140px;font-weight:800}.sht td+td{width:1%;padding-left:20px;white-space:nowrap}.sht .ln{flex-wrap:nowrap;justify-content:flex-end}
@@ -553,11 +552,9 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
 <section class="bud" id="budget"><div class="w">
  <h2>인스타 여러 곳에 같이 올리면 <br>최대 20% 할인됩니다.</h2>
  <ul class="off" aria-label="묶음 할인"><li><b>10%</b><strong>2곳</strong><span>스토리 2회</span></li><li><b>15%</b><strong>3곳</strong><span>스토리 3회</span></li><li><b>20%</b><strong>4곳 이상</strong><span>채널당 스토리 1회</span></li></ul>
- <p class="note">할인은 업로드비에만 적용되고, 스토리는 무료로 올립니다. 올리고 싶은 페이지를 눌러 보세요.</p>
  <div class="ic" id="calc" data-off="0,10,15,20"><div>
-  <div class="ic-t"><h3 id="calcT">페이지별로 골라 담기</h3><button type="button" data-all="1">모두 선택 (8곳 · 221만)</button><button type="button" data-all="0">비우기</button></div>
   <p class="ic-g" data-c="g" aria-live="polite">1곳 더 담으면 15% 할인됩니다.</p>
-  <div class="ic-l" role="group" aria-labelledby="calcT">
+  <div class="ic-l" role="group" aria-label="올릴 인스타 페이지 고르기">
    <label><input type="checkbox" autocomplete="off" value="일상의 모든것" data-p="50" data-f="646"><span class="ic-n"><strong>일상의 모든것</strong><span>(팔로워 64.6만) 정보·일상</span></span><span class="ic-m"><b>50만 원</b><small></small></span></label>
    <label><input type="checkbox" autocomplete="off" value="남녀생활백서" data-p="40" data-f="394"><span class="ic-n"><strong>남녀생활백서</strong><span>(팔로워 39.4만) 정보·공감</span></span><span class="ic-m"><b>40만 원</b><small></small></span></label>
    <label><input type="checkbox" autocomplete="off" value="여행, 여기서 행복할 것" data-p="60" data-f="332"><span class="ic-n"><strong>여행, 여기서 행복할 것</strong><span>(팔로워 33.2만) 여행·핫플</span></span><span class="ic-m"><b>60만 원</b><small></small></span></label>
@@ -572,7 +569,7 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
    <a class="b b2" data-k="" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">이 조합으로 카톡 상담하기</a></div>
   <p class="note">묶음 할인이 적용된 업로드비이며 VAT 별도입니다. <br>아래 업종별 패키지는 금액이 따로 정해져 있습니다.</p>
  </div>
- <h3 class="off-h">업종별 패키지 금액</h3>
+ <details class="bf" id="budget-pk"><summary><strong>업종별 패키지 금액</strong><span>전체 · 뷰티·푸드 · 여행</span></summary><div>
  <p class="note">2곳 묶음 기준, VAT 별도입니다.</p>
  <div class="seg" role="tablist" aria-label="업종 고르기"><button type="button" role="tab" id="it0" aria-controls="ip0" aria-selected="true">전체<i>일상·꿀팁·MZ·유머</i></button><button type="button" role="tab" id="it1" aria-controls="ip1" aria-selected="false" tabindex=-1>뷰티·푸드<i>패션·제품·맛집</i></button><button type="button" role="tab" id="it2" aria-controls="ip2" aria-selected="false" tabindex=-1>여행<i>핫플·숙소·카페</i></button></div>
  <div class="pp ip" role="tabpanel" id="ip0" data-s="카드뉴스 1 100만 원" data-d="정가 120만 원 · 20만 원 절감" aria-labelledby="it0"><div>
@@ -605,6 +602,7 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
   </div><p class="note">여행·핫플·축제·관광지·숙소·데이트·명소·카페. 방문 촬영은 진행하지 않습니다.</p></div>
   <div class="ip-r"><h3 data-f="n">카드뉴스 1</h3><p data-f="w">기획 + 제작 + 촬영, 방문 촬영 제외</p><p class="ip-p" data-f="p">145만 원</p><dl><div><dt>정가</dt><dd><s data-f="o">170만 원</s></dd></div><div><dt>절감</dt><dd data-f="v">25만 원</dd></div></dl><div class="btns"><a class="b b2" data-k="인스타 여행 패키지 · 카드뉴스 1(기획 + 제작 + 촬영, 방문 촬영 제외) · 145만 원(정가 170만 원, 2곳 묶음 기준, VAT 별도)" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">이 구성 상담하기</a><a class="b b1" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">무료 기획·원고 1건 먼저 받기</a></div></div></div>
  <p class="ln off-l"><a href="./sns-products?client=1#cat-pkg" target="_blank" rel="noopener">패키지 진행 순서·조건 보기 ↗</a></p>
+ </div></details>
  <details class="bf" id="budget-search"><summary><strong>검색 후기·핫딜까지 같이 묶을 때</strong><span>카페·핫딜·스레드 예산표, 50만~500만 원</span></summary><div>
  <p class="note">인스타 업로드비와 제작비는 포함되지 않은 금액이며, 별도로 계산됩니다.</p>
  <div class="seg" role="tablist" aria-label="예산 고르기"><button type="button" role="tab" id="pt50" aria-controls="pp50" aria-selected="false" tabindex=-1>50만 원</button><button type="button" role="tab" id="pt150" aria-controls="pp150" aria-selected="true">150만 원<i>추천</i></button><button type="button" role="tab" id="pt200" aria-controls="pp200" aria-selected="false" tabindex=-1>200만 원</button><button type="button" role="tab" id="pt500" aria-controls="pp500" aria-selected="false" tabindex=-1>500만 원</button></div>
@@ -860,17 +858,8 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
     a.dataset.k = k.dataset.k; a.href = k.href;
     qb.hidden = false; document.documentElement.classList.add('qb-on');
   }
-  /* 인스타 패키지: 구성을 고르면 옆 금액, 하단 바, 카톡 문구를 같이 바꾼다 */
-  $('.ip input').forEach(function (r) {
-    r.addEventListener('click', function () {
-      var p = r.closest('.ip'), d = r.dataset;
-      $('[data-f]', p).forEach(function (e) { e.textContent = d[e.dataset.f]; });
-      p.dataset.s = d.n + ' ' + d.p; p.dataset.d = '정가 ' + d.o + ' · ' + d.v + ' 절감';
-      p.querySelector('[data-k][href]').dataset.k = d.t;
-      pick(id(p.getAttribute('aria-labelledby')));
-    });
-  });
   /* 인스타 8곳 묶음 계산기: 할인율은 빌드가 data-off 에 넣은 공식 표(1·2·3·4곳 이상)만 쓴다 */
+  var last;
   (function () {
     var c = id('calc'); if (!c) return;
     var box = $('input', c), off = c.dataset.off.split(',').map(Number), steps = $('.off li'), k = c.querySelector('a[data-k]');
@@ -897,21 +886,25 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
       k.dataset.k = n ? '대표 인스타 ' + n + '곳(' + on.map(function (x) { return x.value; }).join(' / ') + ') · 팔로워 합계 ' + f + ' · ' + won(now) +
         '(정가 ' + won(sum) + (r ? ', ' + r + '% 할인, ' + cut + ' 절감' : '') + ', 업로드비 기준, VAT 별도) · 스토리 ' + n + '회 무료' : '';
       if (!from) return;
-      if (!n) { /* 업종 패키지를 고른 바는 그대로 두고, 이 계산기가 띄운 바만 닫는다 */
-        if (last && c.contains(last)) { qb.hidden = true; document.documentElement.classList.remove('qb-on'); }
-        return;
-      }
+      if (!n) { qb.hidden = true; document.documentElement.classList.remove('qb-on'); return; }
       last = from; id('qbA').textContent = '인스타 ' + n + '곳'; id('qbN').textContent = (r ? r + '% 할인 ' : '') + won(now);
       id('qbD').textContent = (r ? '정가 ' + won(sum) + ' · ' + cut + ' 절감 · ' : '') + '팔로워 ' + f;
       var a = qb.querySelector('[data-k]'); a.dataset.k = k.dataset.k; a.href = k.href;
       qb.hidden = false; document.documentElement.classList.add('qb-on');
     }
     box.forEach(function (x) { x.addEventListener('change', function () { draw(x); }); });
-    $('button[data-all]', c).forEach(function (b) {
-      b.addEventListener('click', function () { box.forEach(function (x) { x.checked = b.dataset.all === '1'; }); draw(b); });
-    });
     draw();
   })();
+  /* 인스타 패키지: 구성을 고르면 옆 금액, 하단 바, 카톡 문구를 같이 바꾼다 */
+  $('.ip input').forEach(function (r) {
+    r.addEventListener('click', function () {
+      var p = r.closest('.ip'), d = r.dataset;
+      $('[data-f]', p).forEach(function (e) { e.textContent = d[e.dataset.f]; });
+      p.dataset.s = d.n + ' ' + d.p; p.dataset.d = '정가 ' + d.o + ' · ' + d.v + ' 절감';
+      p.querySelector('[data-k][href]').dataset.k = d.t;
+      pick(id(p.getAttribute('aria-labelledby')));
+    });
+  });
   /* 고른 예산 바. 닫으면 예산을 다시 고를 때까지 나오지 않는다 */
   var qb = id('qb');
   hear(id('qbX'), 'click', function () {

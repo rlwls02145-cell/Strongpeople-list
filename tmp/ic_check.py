@@ -10,6 +10,10 @@ OFF = [0, 0, 10, 15, 20, 20, 20, 20, 20]
 bad = 0
 
 
+def clear(g):
+    g.evaluate("document.querySelectorAll('#calc input:checked').forEach(x=>x.click())")
+
+
 def f1(n): return ('%.1f' % n).removesuffix('.0')
 
 
@@ -30,6 +34,13 @@ with sync_playwright() as p:
             g = c.new_page(); g.set_default_timeout(6000); er = []
             g.on('pageerror', lambda e: er.append(str(e)))
             g.goto(f'{base}/{page}{ext}?client=1&preview=1'); g.wait_for_timeout(900)
+            insta = 'insta' in page; ch = '_xezeMn' if insta else '_dMQyG'
+            ck(g.locator('#calc [data-all]').count() == 0 and '페이지별로 골라' not in g.content(), '삭제 대상이 남음')
+            if insta:
+                ck(g.locator('#budget-pk').get_attribute('open') is None and g.locator('#ip0').is_hidden(), '패키지가 펼쳐져 있음')
+            else:
+                ck(g.locator('#budget-insta').get_attribute('open') is None and g.locator('#calc').is_hidden(), '계산기가 펼쳐져 있음')
+                g.click('#budget-insta>summary')
 
             def lay(t):
                 r = g.evaluate(JS); ck(r['sw'] <= 0 and not r['o'], page, w, t, r)
@@ -48,9 +59,9 @@ with sync_playwright() as p:
                     ck(ok, m, f, o, r, pr, v, s, gd, bn, k)
                 print(page, '조합', len(R), '개 대조')
             for n, sel in [(0, []), (1, [6]), (2, [6, 7]), (3, [6, 7, 4]), (4, [6, 7, 4, 0]), (8, None)]:
-                g.click('#calc [data-all="0"]')
-                if sel is None: g.click('#calc [data-all="1"]')
-                else: [g.locator('#calc label').nth(i).click() for i in sel]
+                clear(g)
+                sel = range(8) if sel is None else sel
+                [g.locator('#calc label').nth(i).click() for i in sel]
                 g.wait_for_timeout(350); lay(f'{n}곳')
                 if n: print('  ', w, n, '곳 바:', g.text_content('#qb p'), '|', T('g'))
                 if w == 390 and n == 3 and page == 'proposal-insta':
@@ -62,17 +73,24 @@ with sync_playwright() as p:
                         g.evaluate("qb.style.display='none';for(const s of ['.top','.toc'])document.querySelector(s).style.visibility='hidden'")
                         g.locator('#budget').screenshot(path='tmp/bundle_calc_390.png')
                         g.evaluate("qb.style.display='';for(const s of ['.top','.toc'])document.querySelector(s).style.visibility=''")
-            before = [T('p'), T('n')]  # 업종 탭과 공존
-            g.click('#it1'); g.locator('#ip1 label').first.click()
-            ck('60만 원' in g.text_content('#qbN') and [T('p'), T('n')] == before, '패키지가 계산기를 바꿈'); pk = g.text_content('#qb p')
-            g.click('#calc [data-all="0"]'); ck(g.text_content('#qb p') == pk and not g.evaluate('qb.hidden'), '비우기가 패키지 바를 닫음')
-            for i in (6, 7): g.locator('#calc label').nth(i).click()
-            ck(g.locator('#ip1 input').first.is_checked() and g.get_attribute('#it1', 'aria-selected') == 'true', '계산기가 패키지 선택을 바꿈')
+            if insta:  # 업종 탭과 공존
+                before = [T('p'), T('n')]
+                g.click('#budget-pk>summary'); g.click('#it1'); g.locator('#ip1 label').first.click()
+                ck('60만 원' in g.text_content('#qbN') and [T('p'), T('n')] == before, '패키지가 계산기를 바꿈'); pk = g.text_content('#qb p')
+                clear(g); ck(g.evaluate('qb.hidden'), '다 뺐는데 바가 남음')
+                for i in (6, 7): g.locator('#calc label').nth(i).click()
+                ck(g.locator('#ip1 input').first.is_checked() and g.get_attribute('#it1', 'aria-selected') == 'true', '계산기가 패키지 선택을 바꿈')
+            else:  # 예산 탭과 공존
+                g.click('#pt200'); bn = g.text_content('#qbN'); bt = g.text_content('#qb p'); ck(bn.startswith('총 '), '예산 바', bn)
+                clear(g); ck(g.evaluate('qb.hidden'), '다 뺐는데 바가 남음')
+                for i in (6, 7): g.locator('#calc label').nth(i).click()
+                ck(g.get_attribute('#pt200', 'aria-selected') == 'true', '계산기가 예산 선택을 바꿈')
             ck('63만 원' in g.text_content('#qbN'), '바 되돌림'); g.wait_for_timeout(300)
+            g.evaluate("document.documentElement.style.scrollBehavior='auto';document.querySelector('#calc').scrollIntoView()")
             for s in ('#calc a[data-k]', '#qb a[data-k]'):
                 with c.expect_page() as np: g.click(s)
                 np.value.close(); g.bring_to_front(); x = g.evaluate('navigator.clipboard.readText()')
-                ck('꽃분이 / 먹을까' in x and '63만 원' in x and '22.9만' in x, x); ck('_xezeMn' in g.get_attribute(s, 'href'), 'href')
+                ck('꽃분이 / 먹을까' in x and '63만 원' in x and '22.9만' in x, x); ck(ch in g.get_attribute(s, 'href'), 'href')
             if w == 1440: print('   복사:', x)
             g.click('#qbX'); ck(g.evaluate('qb.hidden'), '닫기'); g.focus('#calc input >> nth=0'); g.keyboard.press('Space'); ck(T('n') == '3곳 선택', '키보드')
             ck(not er, er); c.close()
