@@ -94,7 +94,7 @@ function feedCollectDay_(from, to, stats) {
     if (feedClean_(r[8])) { stats.del++; continue; }
     var url = feedUrl_(r[5]);
     if (!url) { stats.badurl++; continue; }
-    out.push({ date: date, source: 'cafe_day', brand: feedClean_(r[1]), cafe: feedClean_(r[3]),
+    out.push({ date: date, source: 'cafe_day', cafe: feedClean_(r[3]),
                title: feedClean_(r[4]), url: url, category_raw: feedClean_(r[7]) });
   }
   return out;
@@ -114,7 +114,7 @@ function feedCollectNight_(from, to, stats) {
       if (feedClean_(r[9])) { stats.del++; continue; }
       var url = feedUrl_(r[6]);
       if (!url) { stats.badurl++; continue; }
-      out.push({ date: date, source: 'cafe_night', brand: feedClean_(r[2]), cafe: feedClean_(r[4]),
+      out.push({ date: date, source: 'cafe_night', cafe: feedClean_(r[4]),
                  title: feedClean_(r[5]), url: url, category_raw: '' });
     }
   }
@@ -255,6 +255,7 @@ function feedMerge_(oldItems, fresh, windowEnd) {
   for (var i = 0; i < oldItems.length; i++) {
     var it = oldItems[i];
     if (!it || !it.url || !it.date) continue;
+    if ('brand' in it) delete it.brand;                          // 업체명 필드는 공개 피드에 넣지 않는다
     if (it.date >= fresh.from && it.date <= windowEnd) continue; // 창 안은 시트 값으로 대체
     if (it.date < cutoff) continue;                             // 보관 기간을 정했을 때만 뺀다
     if (seen[it.url]) continue;                                 // 두 파일에 겹친 URL 은 한 번만
