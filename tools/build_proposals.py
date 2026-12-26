@@ -189,6 +189,11 @@ def build(src, common, v):
     for s in common["script_swaps"] + v["swaps"]:
         s = [s[0], re.sub(r"\{\{file:([\w.]+)\}\}", lambda m: read(PARTS / m[1]), s[1])] + s[2:]
         html = swap(html, *s)
+    for what, after in v.get("move", []):  # 블록을 떼어 다른 블록 뒤로 옮긴다
+        block = one("(%s)" % what, html, "옮길 블록")
+        html = swap(html, "\n" + block, "")
+        dest = one("(%s)" % after, html, "옮길 자리")
+        html = swap(html, dest, dest + block + "\n")
     html = swap(html, "<!DOCTYPE html>\n", "<!DOCTYPE html>\n" + HEAD)
     for w in common["banned"] + common["banned_all"]:
         if w in html:
