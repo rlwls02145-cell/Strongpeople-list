@@ -890,6 +890,7 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
     a.addEventListener('click', function () {
       var on = touched ? $('.sw[aria-pressed=true]').map(function (b) { return b.textContent; }) : [];
       var m = ['대행사 제안서 보고 다시 문의드립니다.'];
+      if (window.SPIN) m[0] = m[0].replace('보고 문의', '보고 다시 문의');
       if (name()) m.push((egs.some(function (b) { return b.textContent === name(); }) ? '업종: ' : '브랜드: ') + name());
       if (on.length) m.push('관심 채널: ' + on.join(', '));
       if (a.dataset.m) m.push('문의: ' + a.dataset.m);
@@ -943,7 +944,8 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); ask();
 })();
 </script>
-<script src="./assets/apply.js?v=8" defer></script>
+<script src="./assets/inbound.js?v=1"></script>
+<script src="./assets/apply.js?v=10" defer></script>
 <script src="./assets/track.js?v=6" defer></script>
 </body>
 </html>

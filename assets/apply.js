@@ -5,9 +5,10 @@
 (function () {
   var FORM = 'GezMLZ', last = null, box = null;
   function srcOf(href) {
+    var q = new URLSearchParams(location.search).get('source');
+    if (q === 'inbound') return q;   // 예전 거래처 유입은 링크에 적힌 기본값(outbound)보다 먼저다
     var m = /[?&]source=([\w-]+)/.exec(href || '');
     if (m) return m[1];
-    var q = new URLSearchParams(location.search).get('source');
     if (/^[\w-]+$/.test(q || '')) return q;
     if (/proposal-(in|inbound|opus-inbound)-/.test(location.pathname)) return 'inbound';
     if (/proposal/.test(location.pathname)) return 'outbound';

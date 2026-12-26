@@ -18,7 +18,7 @@
   ],
   "require": [
    "./assets/track.js?v=6",
-   "./assets/apply.js?v=6",
+   "./assets/apply.js?v=9",
    "GezMLZ?source=outbound"
   ],
   "free_pair": {

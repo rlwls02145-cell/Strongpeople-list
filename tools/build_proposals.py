@@ -316,7 +316,7 @@ def inbound(html, v):
         new = swap(new, tag % old, tag % text)
     new = swap(new, '<p class="lead">' + v["greet"][0], '<p class="lead">' + v["greet"][1])
     new = swap(new, "'%s 제안서 보고 문의드립니다.'" % v["ask"], "'%s 제안서 보고 다시 문의드립니다.'" % v["ask"])
-    new = swap(new, "./assets/apply.js?v=6", "./assets/apply.js?v=8")  # v8 부터 정식 주소(proposal-inbound-*)도 inbound 로 센다
+    new = swap(new, "./assets/apply.js?v=9", "./assets/apply.js?v=10")  # v8 부터 정식 주소(proposal-inbound-*)도 inbound 로 센다
     # 다른 페이지로 넘어가 신청해도 inbound 로 잡히게 내부 링크에 붙인다. 도착한 페이지에서는 assets/cta.js 가 이어받는다
     pages = len(re.findall(r'href="\./(?!assets/|favicon)', new))
     new = swap(new, "?client=1", "?client=1&source=inbound", pages)
@@ -326,6 +326,31 @@ def inbound(html, v):
         fail("인바운드에서 바뀌면 안 되는 줄이 바뀜: %s %s" % (v["out"], diff))
     print("[복제] %s ← %s | 신청 링크 %d · 내부 링크 %d · 제목·설명 4줄 · 첫 인사 1줄 · 추적 2줄, 나머지 %d줄 동일" % (v["out"], v["from"], v.get("apply", 9), pages, len(base) - len([1 for a, b in zip(base, done) if a != b])))
     return new
+
+
+def inbound_js(conf):
+    """opus 없는 정식 주소를 포함해 ?source=inbound 로 연 제안서를 그 자리에서 재거래용으로 바꾸는 스크립트."""
+    data = {k: {"title": v["title"] + " | 강한사람들", "from": v["greet"][0], "to": v["greet"][1]} for k, v in conf.items()}
+    return INBOUND_JS.replace("__DATA__", json.dumps(data, ensure_ascii=False, indent=1))
+
+
+INBOUND_JS = """/* tools/build_proposals.py 가 variants.json 의 inbound 문구로 만든다. 직접 고치지 않는다. */
+(function () {
+  if (new URLSearchParams(location.search).get('source') !== 'inbound') return;
+  var m = /proposal(?:-opus)?-(final|hotdeal|agency|insta)(?:\\.html)?\\/?$/.exec(location.pathname);
+  if (!m) return;
+  var v = __DATA__[m[1]];
+  window.SPIN = true;   // 카톡 복사 첫 줄에 '다시' 를 넣는다
+  document.title = v.title;
+  var p = document.querySelector('p.lead');
+  if (p && p.firstChild && p.firstChild.nodeValue.indexOf(v.from) === 0) p.firstChild.nodeValue = p.firstChild.nodeValue.replace(v.from, v.to);
+  [].forEach.call(document.querySelectorAll('a[href]'), function (a) {
+    var h = a.getAttribute('href');
+    if (h.indexOf('tally.so/r/GezMLZ') > -1) a.setAttribute('href', h.replace('source=outbound', 'source=inbound'));
+    else if (h.indexOf('?client=1') > -1 && h.indexOf('source=') < 0) a.setAttribute('href', h.replace('?client=1', '?client=1&source=inbound'));
+  });
+})();
+"""
 
 
 def main():
@@ -346,6 +371,7 @@ def main():
     # 고객에게 보내는 정식 주소(opus 없는 이름). 이미 보낸 opus 주소도 같은 내용으로 계속 열린다
     done.update({name.replace("-opus", ""): html if HEAD in html else swap(html, "<!DOCTYPE html>\n", "<!DOCTYPE html>\n" + HEAD)
                  for name, html in dict(done, **{SRC.name: src}).items()})
+    done["assets/inbound.js"] = inbound_js(conf["inbound"])
     if SRC.name in done:
         fail("공통 원본은 덮어쓸 수 없음")
     for name, html in done.items():
