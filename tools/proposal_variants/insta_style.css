@@ -17,3 +17,7 @@
 .bf:not([open]) .pp dl,.bud:has(.bf[open]) .ip dl{view-timeline:none}
 @media (max-width:900px){.mk-p ul{grid-template-columns:minmax(0,1fr);gap:24px}}
 @media (max-width:700px){.br-c{gap:2px}.br-c i{height:24px;border-radius:3px}.br-c .o{height:12px}.bf>summary{padding:18px 50px 18px 16px}.bf>div{padding:4px 14px 26px}}
+/* 촬영·제작 표: 등급 | 설명 | 예시 링크 */
+.sht{width:100%;margin:14px 0 18px;border-collapse:collapse}.sht th,.sht td{padding:10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.sht th{width:140px;font-weight:800}.sht td+td{width:1%;padding-left:20px;white-space:nowrap}.sht .ln{flex-wrap:nowrap;justify-content:flex-end}
+@media (max-width:700px){.sht,.sht tbody{display:block}.sht tr{display:grid;grid-template-columns:92px minmax(0,1fr);padding:10px 0;border-bottom:1px solid var(--line)}.sht th,.sht td{padding:0;border:0}.sht th{grid-row:span 2;width:auto;align-self:start}.sht td+td{grid-column:2;width:auto;padding:0}.sht .ln{justify-content:flex-start}}
