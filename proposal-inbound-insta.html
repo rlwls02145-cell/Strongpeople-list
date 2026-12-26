@@ -32,7 +32,7 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
 body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.65 "Wanted Sans Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.012em;word-break:keep-all;overflow-wrap:break-word}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
 h1,h2{font-weight:800;letter-spacing:-.045em;line-height:1.16;text-wrap:balance}
-h2{font-size:clamp(31px,4.5vw,60px)}
+h2{font-size:clamp(31px,4.5vw,60px);line-height:1.24;padding-bottom:.04em}
 h3{font-size:clamp(23px,2.1vw,29px);font-weight:800;letter-spacing:-.035em;line-height:1.25}
 a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
@@ -426,9 +426,51 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
 }
 /* 인스타 제안서 전용: 인스타 사례 색, 박지현 팀장 명함 강조 */
 .pf .in{--c:#A3155A;--g:#FDEEF5}
-.bud h2+.note{margin:-14px 0 26px;font-size:16px}
 .bc{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}.bc-p img{border:3px solid var(--blue)}.bc-p figcaption>strong{display:block;margin:12px 0 2px;font-size:20px;font-weight:800;letter-spacing:-.035em;line-height:1.4;color:var(--ink)}
 @media (max-width:700px){.bc{grid-template-columns:minmax(0,1fr)}}
+/* 인스타 예산: 회색 취소선 = 정가, 흰 큰 글자 = 패키지, 노랑 = 절감 금액 */
+.off{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--free);border-bottom:1px solid rgba(255,255,255,.28)}.off li{padding:18px 0 20px clamp(12px,2.4vw,34px);border-left:1px solid rgba(255,255,255,.28)}.off li:first-child{padding-left:0;border:0}
+.off b{display:block;font-size:clamp(34px,4.4vw,58px);font-weight:850;letter-spacing:-.055em;line-height:1.1;color:var(--free)}.off strong{margin-right:10px;font-size:18px;font-weight:800;white-space:nowrap}.off span{font-size:16px;color:#DCE1FA;white-space:nowrap}.off+.note{margin-top:14px}
+.off-h{margin-top:clamp(44px,5vw,68px);font-size:clamp(23px,2.45vw,34px);letter-spacing:-.045em;line-height:1.25}.off-h+.note{margin:8px 0 20px}.off-l{margin-top:24px}.off-l a{color:#fff}
+.ip{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px clamp(28px,4vw,60px);margin-top:22px}.ip-l{display:grid}
+.ip-h,.ip-l label{display:grid;grid-template-columns:22px minmax(0,1fr) 84px 104px 112px;align-items:center;gap:0 14px;padding:0 14px}.ip-h{padding-bottom:8px;font-size:15px;color:#C6CEF5}.ip-h span:first-child{grid-column:1/3}.ip-h span+span{text-align:right}
+.ip-l label{min-height:68px;border-top:1px solid rgba(255,255,255,.2);cursor:pointer}.ip-l label:hover{background:rgba(255,255,255,.08)}.ip-l label:has(:checked){background:rgba(255,255,255,.15);border-radius:12px;border-color:transparent}.ip-l label:has(:checked)+label{border-color:transparent}.ip-l label:has(:focus-visible){outline:3px solid #fff;outline-offset:-3px;border-radius:12px}
+.ip-l input{appearance:none;width:22px;height:22px;margin:0;border:2px solid #B4BAD6;border-radius:50%;cursor:pointer}.ip-l input:checked{border:7px solid var(--free)}.ip-l input:focus-visible{outline:0}
+.ip-n strong{display:block;font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:1.35}.ip-n small{display:block;font-size:16px;font-weight:600;line-height:1.4;color:#fff}
+.ip-l s{text-align:right;font-size:16px;color:#B4BAD6;text-decoration-color:#B4BAD6;white-space:nowrap}.ip-l b{text-align:right;font-size:24px;font-weight:850;letter-spacing:-.045em;white-space:nowrap}.sv{justify-self:end;font-size:15.5px;font-weight:750;letter-spacing:-.03em;color:var(--free);white-space:nowrap}
+.ip .note{margin-top:14px;padding:0 14px}.ip-r{padding:24px clamp(18px,2vw,28px) 26px;border:1.5px solid rgba(255,255,255,.4);border-radius:16px}.ip-r h3{font-size:22px}.ip-r h3+p{font-size:16px;color:#DCE1FA}.ip-p{margin-top:14px;font-size:clamp(40px,4vw,54px);font-weight:850;letter-spacing:-.055em;line-height:1.15}
+.ip dl{gap:10px 34px;margin:14px 0 22px}.ip dl s{color:#B4BAD6;text-decoration-color:#B4BAD6}.ip dl div+div dd{color:var(--free)}.ip-r .btns .b{flex:1 1 100%}.bud .ip .b2{background:#FEE500;border-color:#FEE500;color:#191600}.bud .ip .b2:hover{background:#F2D900}.bud .ip .b1{background:none;border:2px solid rgba(255,255,255,.75);color:#fff}.bud .ip .b1:hover{background:rgba(255,255,255,.12)}
+.bf{margin-top:clamp(40px,4.6vw,64px);border:1.5px solid rgba(255,255,255,.4);border-radius:16px}.bf>summary{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;padding:20px 64px 20px 22px;position:relative;cursor:pointer;list-style:none}.bf>summary::-webkit-details-marker{display:none}
+.bf>summary strong{font-size:19px;font-weight:800;letter-spacing:-.035em}.bf>summary span{font-size:16px;color:#DCE1FA}.bf>summary::after{content:"";position:absolute;right:20px;top:calc(50% - 10px);width:20px;height:20px;background:var(--dn) center/18px no-repeat}.bf[open]>summary::after{transform:rotate(180deg)}
+.bf>summary:hover{background:rgba(255,255,255,.08);border-radius:14px}.bf>div{padding:6px 22px 34px}.bf>div>.note{margin-bottom:20px}
+.bf:not([open]) .pp dl,.bud:has(.bf[open]) .ip dl{view-timeline:none}
+@media (max-width:1000px){.ip{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.off li{padding:12px 0 14px 12px}.off strong,.off span{display:block;font-size:15px;letter-spacing:-.04em}.ip-h{display:none}.ip-l label{grid-template-columns:22px minmax(0,1fr) auto auto;gap:0 8px;padding:11px 8px}.ip-l input{grid-row:1/3}.ip-n{grid-row:1/3}.ip-n small{font-size:15px}.ip-l s{font-size:14px}.ip-l .sv{grid-column:3/5;font-size:14.5px}.ip-l b{font-size:21px;line-height:1.25}.ip .note{padding:0 8px}.bf>summary{padding:18px 50px 18px 16px}.bf>div{padding:4px 14px 26px}}
+/* 8곳 묶음 계산기 */
+.off li.on{background:var(--free);border-radius:14px;border-color:transparent}.off li.on *{color:var(--ink)}.off li:first-child.on{padding-left:clamp(12px,1.6vw,22px)}.off li.on+li{border-color:transparent}
+.ic{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px clamp(24px,3vw,44px);margin-top:clamp(28px,3vw,40px)}
+.ic-t{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}.ic-t h3{margin-right:auto;font-size:clamp(22px,2vw,28px);letter-spacing:-.045em}
+.ic-t button{min-height:44px;padding:0 16px;border:1.5px solid rgba(255,255,255,.6);border-radius:11px;background:none;color:#fff;font-size:15.5px;font-weight:750;white-space:nowrap}.ic-t button:hover{background:rgba(255,255,255,.12)}
+.ic-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ic-l label{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:0 12px;min-height:86px;padding:12px 16px 12px 14px;border:1.5px solid rgba(255,255,255,.34);border-radius:14px;cursor:pointer;transition:background .18s,color .18s}@media (hover:hover){.ic-l label:hover{background:rgba(255,255,255,.09)}}
+.ic-l label:has(:checked){background:#fff;border-color:#fff;color:var(--ink)}.ic-l label:has(:focus-visible){outline:3px solid var(--free);outline-offset:2px}
+.ic-l input{appearance:none;width:24px;height:24px;margin:0;border:2px solid #B4BAD6;border-radius:7px;cursor:pointer}.ic-l input:focus-visible{outline:0}
+.ic-l input:checked{border-color:var(--free);background:var(--free) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230D1226' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.5 3 3 6-7'/%3E%3C/svg%3E") center/18px no-repeat}
+.ic-n strong{display:block;font-size:17.5px;font-weight:800;letter-spacing:-.04em;line-height:1.3}.ic-n span{display:block;font-size:15px;letter-spacing:-.03em;line-height:1.4;color:#DCE1FA}.ic-l label:has(:checked) .ic-n span{color:var(--mid)}
+.ic-m{text-align:right;white-space:nowrap}.ic-m b{display:block;font-size:21px;font-weight:850;letter-spacing:-.045em;line-height:1.25}.ic-m small{display:block;min-height:21px;font-size:14.5px;font-weight:700;letter-spacing:-.03em;line-height:21px;color:var(--free)}.ic-l label:has(:checked) small{color:var(--dim)}
+.ic-r{align-self:start;padding:24px clamp(18px,2vw,28px) 26px;border:1.5px solid rgba(255,255,255,.4);border-radius:16px}
+.ic-r h3{font-size:22px}.ic-w{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:12px}.ic-w s{font-size:22px;font-weight:700;color:#B4BAD6}.ic-w mark{padding:3px 11px;border-radius:8px;background:var(--free);color:var(--ink);font-size:17px;font-weight:800}
+.ic-p{font-size:clamp(42px,4.2vw,58px);font-weight:850;letter-spacing:-.055em;line-height:1.15}
+.ic-b{height:14px;margin:12px 0 18px;border-radius:7px;overflow:hidden;background:var(--free)}.ic-b i{display:block;height:100%;background:#fff;transition:width .3s}
+.ic dl{display:grid;gap:8px;margin:0}.ic dl div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.ic dt{font-size:16px;color:#DCE1FA}.ic dd{margin:0;font-size:19px;font-weight:800;letter-spacing:-.04em}.ic dd.y{color:var(--free)}
+.ic-g{margin-bottom:12px;padding:11px 16px;border-radius:11px;background:#2B3880;color:var(--free);font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.45}.bud .ic-r .b{margin-top:20px;width:100%;background:#FEE500;border-color:#FEE500;color:#191600}.bud .ic-r .b:hover{background:#F2D900}
+.ic>.note{grid-column:1/-1;margin:0}
+@media (max-width:1100px){.ic{grid-template-columns:minmax(0,1fr)}.ic-r{align-self:auto}}
+@media (max-width:700px){.off li:first-child.on{padding-left:10px}.ic-l{grid-template-columns:minmax(0,1fr);gap:8px}.ic-l label{min-height:70px;padding:9px 14px 9px 12px}.ic-g{position:sticky;top:110px;z-index:1;margin-bottom:10px;box-shadow:0 0 0 6px var(--deep)}.ic-t h3{width:100%}.ic-t button{flex:1}}
+/* 촬영·제작 표: 등급 | 설명 | 예시 링크 */
+.sht{width:100%;margin:14px 0 18px;border-collapse:collapse}.sht th,.sht td{padding:10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.sht th{width:140px;font-weight:800}.sht td+td{width:1%;padding-left:20px;white-space:nowrap}.sht .ln{flex-wrap:nowrap;justify-content:flex-end}
+@media (max-width:700px){.sht,.sht tbody{display:block}.sht tr{display:grid;grid-template-columns:92px minmax(0,1fr);padding:10px 0;border-bottom:1px solid var(--line)}.sht th,.sht td{padding:0;border:0}.sht th{grid-row:span 2;width:auto;align-self:start}.sht td+td{grid-column:2;width:auto;padding:0}.sht .ln{justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -484,7 +526,7 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
 
 <section class="s" id="shoot"><div class="w">
  <h2>쓸 만한 사진이 없으면 <br>촬영부터 합니다.</h2>
- <div class="fds"><details class="fd" open><summary><strong>촬영·제작</strong><span>카드뉴스, 릴스</span><b>견적 문의</b></summary><div class="fd-b"><div><p>저희 스튜디오에서 기획, 촬영, 편집까지 합니다. 수정은 기획안 1회, 제작본 2회까지 됩니다.</p><table><tr><th>스탠다드</th><td>깔끔한 배경에 제품만<p class="ln"><a href="https://www.instagram.com/p/DTSSmg4lbe_/" target="_blank" rel="noopener">카드뉴스 ↗</a><a href="https://www.instagram.com/reel/DcSpRFqjlJ8/" target="_blank" rel="noopener">릴스 ↗</a></p></td></tr><tr><th>디럭스</th><td>기본 소품으로 연출<p class="ln"><a href="https://www.instagram.com/menwgirl/p/DfT3tEaj16i/" target="_blank" rel="noopener">카드뉴스 ↗</a></p></td></tr><tr><th>프리미엄</th><td>배경과 각도를 여러 개로<p class="ln"><a href="https://www.instagram.com/travel_behappyhere/reel/DAQXxdEybHB/" target="_blank" rel="noopener">릴스 ↗</a></p></td></tr></table><p>카드뉴스는 4일, 릴스는 4~5일 걸립니다. 방문 촬영은 1주쯤 예상하시면 됩니다.</p><p class="ln"><a data-m="촬영·제작 견적" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">촬영·제작 카톡 문의 ↗</a><a href="./sns-products?client=1&source=inbound#prod-content" target="_blank" rel="noopener">제작 등급·진행 단계 ↗</a></p></div></div></details>
+ <div class="fds"><details class="fd" open><summary><strong>촬영·제작</strong><span>카드뉴스, 릴스</span><b>견적 문의</b></summary><div class="fd-b"><div><p>저희 스튜디오에서 기획, 촬영, 편집까지 합니다. 수정은 기획안 1회, 제작본 2회까지 됩니다.</p><table class="sht"><tr><th>스탠다드</th><td>깔끔한 배경에 제품만</td><td><p class="ln"><a href="https://www.instagram.com/p/DTSSmg4lbe_/" target="_blank" rel="noopener">카드뉴스 ↗</a><a href="https://www.instagram.com/reel/DcSpRFqjlJ8/" target="_blank" rel="noopener">릴스 ↗</a></p></td></tr><tr><th>디럭스</th><td>기본 소품으로 연출</td><td><p class="ln"><a href="https://www.instagram.com/menwgirl/p/DfT3tEaj16i/" target="_blank" rel="noopener">카드뉴스 ↗</a></p></td></tr><tr><th>프리미엄</th><td>배경과 각도를 여러 개로</td><td><p class="ln"><a href="https://www.instagram.com/travel_behappyhere/reel/DAQXxdEybHB/" target="_blank" rel="noopener">릴스 ↗</a></p></td></tr></table><p>카드뉴스는 4일, 릴스는 4~5일 걸립니다. 방문 촬영은 1주쯤 예상하시면 됩니다.</p><p class="ln"><a data-m="촬영·제작 견적" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">촬영·제작 카톡 문의 ↗</a><a href="./sns-products?client=1&source=inbound#prod-content" target="_blank" rel="noopener">제작 등급·진행 단계 ↗</a></p></div></div></details>
 <details class="fd"><summary><strong>개인 인플루언서</strong><span>체험단, 기자단</span><b>견적 문의</b></summary><div class="fd-b"><div class="g3 g2 nb"><div><p>업종에 맞는 분은 저희가 찾습니다. 그분들이 써 보고 올린 글 링크를 모아 보냅니다.</p><p class="ln"><a href="./sns-products?client=1&source=inbound#prod-review" target="_blank" rel="noopener">체험단·기자단 상세 ↗</a><a data-m="인플루언서·체험단 견적" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">체험단 카톡 문의 ↗</a></p></div><div><table><tr><th>제품 배송형 체험단</th><td>제품을 받아 써 보고 작성</td></tr><tr><th>방문형 체험단</th><td>매장 방문, 원고료 별도</td></tr><tr><th>기자단</th><td>보내주신 사진·원고로 작성</td></tr></table></div></div></div></details></div>
 </div></section>
 
@@ -509,7 +551,61 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
 </div></section>
 
 <section class="bud" id="budget"><div class="w">
- <h2>카페·핫딜·스레드는 <br>예산별로 이렇게 넣습니다.</h2>
+ <h2>인스타 여러 곳에 같이 올리면 <br>최대 20% 할인됩니다.</h2>
+ <ul class="off" aria-label="묶음 할인"><li><b>10%</b><strong>2곳</strong><span>스토리 2회</span></li><li><b>15%</b><strong>3곳</strong><span>스토리 3회</span></li><li><b>20%</b><strong>4곳 이상</strong><span>채널당 스토리 1회</span></li></ul>
+ <p class="note">할인은 업로드비에만 적용되고, 스토리는 무료로 올립니다. 올리고 싶은 페이지를 눌러 보세요.</p>
+ <div class="ic" id="calc" data-off="0,10,15,20"><div>
+  <div class="ic-t"><h3 id="calcT">페이지별로 골라 담기</h3><button type="button" data-all="1">모두 선택 (8곳 · 221만)</button><button type="button" data-all="0">비우기</button></div>
+  <p class="ic-g" data-c="g" aria-live="polite">1곳 더 담으면 15% 할인됩니다.</p>
+  <div class="ic-l" role="group" aria-labelledby="calcT">
+   <label><input type="checkbox" autocomplete="off" value="일상의 모든것" data-p="50" data-f="646"><span class="ic-n"><strong>일상의 모든것</strong><span>(팔로워 64.6만) 정보·일상</span></span><span class="ic-m"><b>50만 원</b><small></small></span></label>
+   <label><input type="checkbox" autocomplete="off" value="남녀생활백서" data-p="40" data-f="394"><span class="ic-n"><strong>남녀생활백서</strong><span>(팔로워 39.4만) 정보·공감</span></span><span class="ic-m"><b>40만 원</b><small></small></span></label>
+   <label><input type="checkbox" autocomplete="off" value="여행, 여기서 행복할 것" data-p="60" data-f="332"><span class="ic-n"><strong>여행, 여기서 행복할 것</strong><span>(팔로워 33.2만) 여행·핫플</span></span><span class="ic-m"><b>60만 원</b><small></small></span></label>
+   <label><input type="checkbox" autocomplete="off" value="이슈포인트" data-p="30" data-f="253"><span class="ic-n"><strong>이슈포인트</strong><span>(팔로워 25.3만) 이슈·연예</span></span><span class="ic-m"><b>30만 원</b><small></small></span></label>
+   <label><input type="checkbox" autocomplete="off" value="오늘밥뭐먹을래" data-p="40" data-f="189"><span class="ic-n"><strong>오늘밥뭐먹을래</strong><span>(팔로워 18.9만) 푸드</span></span><span class="ic-m"><b>40만 원</b><small></small></span></label>
+   <label><input type="checkbox" autocomplete="off" value="일상기록" data-p="40" data-f="167"><span class="ic-n"><strong>일상기록</strong><span>(팔로워 16.7만) 감성·일상</span></span><span class="ic-m"><b>40만 원</b><small></small></span></label>
+   <label><input type="checkbox" autocomplete="off" value="꽃분이" data-p="40" data-f="137" checked><span class="ic-n"><strong>꽃분이</strong><span>(팔로워 13.7만) 뷰티</span></span><span class="ic-m"><b>40만 원</b><small></small></span></label>
+   <label><input type="checkbox" autocomplete="off" value="먹을까" data-p="30" data-f="92" checked><span class="ic-n"><strong>먹을까</strong><span>(팔로워 9.2만) 푸드</span></span><span class="ic-m"><b>30만 원</b><small></small></span></label>
+  </div></div>
+  <div class="ic-r"><h3 data-c="n">2곳 선택</h3><p class="ic-w"><s data-c="o">70만 원</s><mark data-c="r">10% 할인</mark></p><p class="ic-p" data-c="p">63만 원</p><div class="ic-b" aria-hidden="true"><i style="width:90%"></i></div>
+   <dl><div><dt>절감 금액</dt><dd class="y" data-c="v">7만 원</dd></div><div><dt>팔로워 합계</dt><dd data-c="f">22.9만</dd></div><div><dt>무료 스토리</dt><dd data-c="s">2회</dd></div></dl>
+   <a class="b b2" data-k="" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">이 조합으로 카톡 상담하기</a></div>
+  <p class="note">묶음 할인이 적용된 업로드비이며 VAT 별도입니다. <br>아래 업종별 패키지는 금액이 따로 정해져 있습니다.</p>
+ </div>
+ <h3 class="off-h">업종별 패키지 금액</h3>
+ <p class="note">2곳 묶음 기준, VAT 별도입니다.</p>
+ <div class="seg" role="tablist" aria-label="업종 고르기"><button type="button" role="tab" id="it0" aria-controls="ip0" aria-selected="true">전체<i>일상·꿀팁·MZ·유머</i></button><button type="button" role="tab" id="it1" aria-controls="ip1" aria-selected="false" tabindex=-1>뷰티·푸드<i>패션·제품·맛집</i></button><button type="button" role="tab" id="it2" aria-controls="ip2" aria-selected="false" tabindex=-1>여행<i>핫플·숙소·카페</i></button></div>
+ <div class="pp ip" role="tabpanel" id="ip0" data-s="카드뉴스 1 100만 원" data-d="정가 120만 원 · 20만 원 절감" aria-labelledby="it0"><div>
+  <div class="ip-l" role="radiogroup" aria-label="전체 패키지 구성 고르기">
+   <p class="ip-h" aria-hidden="true"><span>구성</span><span>정가</span><span>패키지</span></p>
+   <label><input type="radio" name="ig0" autocomplete="off" data-n="단순 업로드" data-w="업로드만 진행" data-o="90만 원" data-p="80만 원" data-v="10만 원" data-t="인스타 전체 패키지 · 단순 업로드(업로드만 진행) · 80만 원(정가 90만 원, 2곳 묶음 기준, VAT 별도)"><span class="ip-n"><strong>단순 업로드</strong><small>업로드만 진행</small></span><s>90만 원</s><b>80만 원</b><span class="sv">10만 원 절감</span></label>
+   <label><input type="radio" name="ig0" autocomplete="off" checked data-n="카드뉴스 1" data-w="기획 + 제작" data-o="120만 원" data-p="100만 원" data-v="20만 원" data-t="인스타 전체 패키지 · 카드뉴스 1(기획 + 제작) · 100만 원(정가 120만 원, 2곳 묶음 기준, VAT 별도)"><span class="ip-n"><strong>카드뉴스 1</strong><small>기획 + 제작</small></span><s>120만 원</s><b>100만 원</b><span class="sv">20만 원 절감</span></label>
+   <label><input type="radio" name="ig0" autocomplete="off" data-n="카드뉴스 2" data-w="디자인 제작만 진행" data-o="110만 원" data-p="90만 원" data-v="20만 원" data-t="인스타 전체 패키지 · 카드뉴스 2(디자인 제작만 진행) · 90만 원(정가 110만 원, 2곳 묶음 기준, VAT 별도)"><span class="ip-n"><strong>카드뉴스 2</strong><small>디자인 제작만 진행</small></span><s>110만 원</s><b>90만 원</b><span class="sv">20만 원 절감</span></label>
+   <label><input type="radio" name="ig0" autocomplete="off" data-n="카드뉴스 3" data-w="기획 + 제작 + 촬영" data-o="140만 원" data-p="120만 원" data-v="20만 원" data-t="인스타 전체 패키지 · 카드뉴스 3(기획 + 제작 + 촬영) · 120만 원(정가 140만 원, 2곳 묶음 기준, VAT 별도)"><span class="ip-n"><strong>카드뉴스 3</strong><small>기획 + 제작 + 촬영</small></span><s>140만 원</s><b>120만 원</b><span class="sv">20만 원 절감</span></label>
+   <label><input type="radio" name="ig0" autocomplete="off" data-n="릴스" data-w="기획 + 제작 + 촬영" data-o="170만 원" data-p="150만 원" data-v="20만 원" data-t="인스타 전체 패키지 · 릴스(기획 + 제작 + 촬영) · 150만 원(정가 170만 원, 2곳 묶음 기준, VAT 별도)"><span class="ip-n"><strong>릴스</strong><small>기획 + 제작 + 촬영</small></span><s>170만 원</s><b>150만 원</b><span class="sv">20만 원 절감</span></label>
+  </div><p class="note">일상 / 꿀팁 / MZ / 유머 / 소개 / 홍보 콘텐츠용입니다.</p></div>
+  <div class="ip-r"><h3 data-f="n">카드뉴스 1</h3><p data-f="w">기획 + 제작</p><p class="ip-p" data-f="p">100만 원</p><dl><div><dt>정가</dt><dd><s data-f="o">120만 원</s></dd></div><div><dt>절감</dt><dd data-f="v">20만 원</dd></div></dl><div class="btns"><a class="b b2" data-k="인스타 전체 패키지 · 카드뉴스 1(기획 + 제작) · 100만 원(정가 120만 원, 2곳 묶음 기준, VAT 별도)" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">이 구성 상담하기</a><a class="b b1" href="https://tally.so/r/GezMLZ?source=inbound" target="_blank" rel="noopener">무료 기획·원고 1건 먼저 받기</a></div></div></div>
+ <div class="pp ip" role="tabpanel" id="ip1" data-s="카드뉴스 1 105만 원" data-d="정가 115만 원 · 10만 원 절감" aria-labelledby="it1" hidden><div>
+  <div class="ip-l" role="radiogroup" aria-label="뷰티·푸드 패키지 구성 고르기">
+   <p class="ip-h" aria-hidden="true"><span>구성</span><span>정가</span><span>패키지</span></p>
+   <label><input type="radio" name="ig1" autocomplete="off" data-n="단순 업로드" data-w="업로드만 진행" data-o="70만 원" data-p="60만 원" data-v="10만 원" data-t="인스타 뷰티·푸드 패키지 · 단순 업로드(업로드만 진행) · 60만 원(정가 70만 원, 2곳 묶음 기준, VAT 별도)"><span class="ip-n"><strong>단순 업로드</strong><small>업로드만 진행</small></span><s>70만 원</s><b>60만 원</b><span class="sv">10만 원 절감</span></label>
+   <label><input type="radio" name="ig1" autocomplete="off" checked data-n="카드뉴스 1" data-w="단순 제품 촬영" data-o="115만 원" data-p="105만 원" data-v="10만 원" data-t="인스타 뷰티·푸드 패키지 · 카드뉴스 1(단순 제품 촬영) · 105만 원(정가 115만 원, 2곳 묶음 기준, VAT 별도)"><span class="ip-n"><strong>카드뉴스 1</strong><small>단순 제품 촬영</small></span><s>115만 원</s><b>105만 원</b><span class="sv">10만 원 절감</span></label>
+   <label><input type="radio" name="ig1" autocomplete="off" data-n="카드뉴스 2" data-w="인물 포함 촬영" data-o="130만 원" data-p="115만 원" data-v="15만 원" data-t="인스타 뷰티·푸드 패키지 · 카드뉴스 2(인물 포함 촬영) · 115만 원(정가 130만 원, 2곳 묶음 기준, VAT 별도)"><span class="ip-n"><strong>카드뉴스 2</strong><small>인물 포함 촬영</small></span><s>130만 원</s><b>115만 원</b><span class="sv">15만 원 절감</span></label>
+   <label><input type="radio" name="ig1" autocomplete="off" data-n="카드뉴스 3" data-w="기획 + 제작, 푸드는 제작만" data-o="100만 원" data-p="85만 원" data-v="15만 원" data-t="인스타 뷰티·푸드 패키지 · 카드뉴스 3(기획 + 제작, 푸드는 제작만) · 85만 원(정가 100만 원, 2곳 묶음 기준, VAT 별도)"><span class="ip-n"><strong>카드뉴스 3</strong><small>기획 + 제작, 푸드는 제작만</small></span><s>100만 원</s><b>85만 원</b><span class="sv">15만 원 절감</span></label>
+   <label><input type="radio" name="ig1" autocomplete="off" data-n="릴스" data-w="기획 + 제작 + 촬영" data-o="150만 원" data-p="130만 원" data-v="20만 원" data-t="인스타 뷰티·푸드 패키지 · 릴스(기획 + 제작 + 촬영) · 130만 원(정가 150만 원, 2곳 묶음 기준, VAT 별도)"><span class="ip-n"><strong>릴스</strong><small>기획 + 제작 + 촬영</small></span><s>150만 원</s><b>130만 원</b><span class="sv">20만 원 절감</span></label>
+  </div><p class="note">뷰티·패션·2030여성·제품소개 / 푸드·맛집·후기·신상 콘텐츠용입니다. 푸드 패키지 카드뉴스 3은 제작만 진행합니다.</p></div>
+  <div class="ip-r"><h3 data-f="n">카드뉴스 1</h3><p data-f="w">단순 제품 촬영</p><p class="ip-p" data-f="p">105만 원</p><dl><div><dt>정가</dt><dd><s data-f="o">115만 원</s></dd></div><div><dt>절감</dt><dd data-f="v">10만 원</dd></div></dl><div class="btns"><a class="b b2" data-k="인스타 뷰티·푸드 패키지 · 카드뉴스 1(단순 제품 촬영) · 105만 원(정가 115만 원, 2곳 묶음 기준, VAT 별도)" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">이 구성 상담하기</a><a class="b b1" href="https://tally.so/r/GezMLZ?source=inbound" target="_blank" rel="noopener">무료 기획·원고 1건 먼저 받기</a></div></div></div>
+ <div class="pp ip" role="tabpanel" id="ip2" data-s="카드뉴스 1 145만 원" data-d="정가 170만 원 · 25만 원 절감" aria-labelledby="it2" hidden><div>
+  <div class="ip-l" role="radiogroup" aria-label="여행 패키지 구성 고르기">
+   <p class="ip-h" aria-hidden="true"><span>구성</span><span>정가</span><span>패키지</span></p>
+   <label><input type="radio" name="ig2" autocomplete="off" data-n="단순 업로드" data-w="업로드만 진행" data-o="110만 원" data-p="80만 원" data-v="30만 원" data-t="인스타 여행 패키지 · 단순 업로드(업로드만 진행) · 80만 원(정가 110만 원, 2곳 묶음 기준, VAT 별도)"><span class="ip-n"><strong>단순 업로드</strong><small>업로드만 진행</small></span><s>110만 원</s><b>80만 원</b><span class="sv">30만 원 절감</span></label>
+   <label><input type="radio" name="ig2" autocomplete="off" checked data-n="카드뉴스 1" data-w="기획 + 제작 + 촬영, 방문 촬영 제외" data-o="170만 원" data-p="145만 원" data-v="25만 원" data-t="인스타 여행 패키지 · 카드뉴스 1(기획 + 제작 + 촬영, 방문 촬영 제외) · 145만 원(정가 170만 원, 2곳 묶음 기준, VAT 별도)"><span class="ip-n"><strong>카드뉴스 1</strong><small>기획 + 제작 + 촬영, 방문 촬영 제외</small></span><s>170만 원</s><b>145만 원</b><span class="sv">25만 원 절감</span></label>
+   <label><input type="radio" name="ig2" autocomplete="off" data-n="카드뉴스 2" data-w="기획 + 제작" data-o="140만 원" data-p="120만 원" data-v="20만 원" data-t="인스타 여행 패키지 · 카드뉴스 2(기획 + 제작) · 120만 원(정가 140만 원, 2곳 묶음 기준, VAT 별도)"><span class="ip-n"><strong>카드뉴스 2</strong><small>기획 + 제작</small></span><s>140만 원</s><b>120만 원</b><span class="sv">20만 원 절감</span></label>
+   <label><input type="radio" name="ig2" autocomplete="off" data-n="릴스" data-w="기획 + 제작 + 촬영, 방문 촬영 제외" data-o="190만 원" data-p="170만 원" data-v="20만 원" data-t="인스타 여행 패키지 · 릴스(기획 + 제작 + 촬영, 방문 촬영 제외) · 170만 원(정가 190만 원, 2곳 묶음 기준, VAT 별도)"><span class="ip-n"><strong>릴스</strong><small>기획 + 제작 + 촬영, 방문 촬영 제외</small></span><s>190만 원</s><b>170만 원</b><span class="sv">20만 원 절감</span></label>
+  </div><p class="note">여행·핫플·축제·관광지·숙소·데이트·명소·카페. 방문 촬영은 진행하지 않습니다.</p></div>
+  <div class="ip-r"><h3 data-f="n">카드뉴스 1</h3><p data-f="w">기획 + 제작 + 촬영, 방문 촬영 제외</p><p class="ip-p" data-f="p">145만 원</p><dl><div><dt>정가</dt><dd><s data-f="o">170만 원</s></dd></div><div><dt>절감</dt><dd data-f="v">25만 원</dd></div></dl><div class="btns"><a class="b b2" data-k="인스타 여행 패키지 · 카드뉴스 1(기획 + 제작 + 촬영, 방문 촬영 제외) · 145만 원(정가 170만 원, 2곳 묶음 기준, VAT 별도)" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">이 구성 상담하기</a><a class="b b1" href="https://tally.so/r/GezMLZ?source=inbound" target="_blank" rel="noopener">무료 기획·원고 1건 먼저 받기</a></div></div></div>
+ <p class="ln off-l"><a href="./sns-products?client=1&source=inbound#cat-pkg" target="_blank" rel="noopener">패키지 진행 순서·조건 보기 ↗</a></p>
+ <details class="bf" id="budget-search"><summary><strong>검색 후기·핫딜까지 같이 묶을 때</strong><span>카페·핫딜·스레드 예산표, 50만~500만 원</span></summary><div>
  <p class="note">인스타 업로드비와 제작비는 포함되지 않은 금액이며, 별도로 계산됩니다.</p>
  <div class="seg" role="tablist" aria-label="예산 고르기"><button type="button" role="tab" id="pt50" aria-controls="pp50" aria-selected="false" tabindex=-1>50만 원</button><button type="button" role="tab" id="pt150" aria-controls="pp150" aria-selected="true">150만 원<i>추천</i></button><button type="button" role="tab" id="pt200" aria-controls="pp200" aria-selected="false" tabindex=-1>200만 원</button><button type="button" role="tab" id="pt500" aria-controls="pp500" aria-selected="false" tabindex=-1>500만 원</button></div>
  <div class="pp" role="tabpanel" id="pp50" data-n="35건" aria-labelledby="pt50" hidden><div class="pp-h"><h3>50만 원 · 20건 + <em>무료 15건</em></h3><dl><div><dt>신청 건수</dt><dd><i class="k"></i>20건</dd></div><div><dt>1+1 무료</dt><dd><i class="k f"></i>15건</dd></div><div><dt>합계 정가</dt><dd><s>87.5만 원</s></dd></div><div><dt>혜택률</dt><dd>42.9%</dd></div></dl><div class="btns"><a class="b b1" href="https://tally.so/r/GezMLZ?source=inbound" target="_blank" rel="noopener">무료 기획·원고 1건 먼저 받기</a><a class="b b2" data-k="50만 원 구성 · 카페 바이럴 디럭스 10건(1+1 무료 카페 10건) · 카페 핫딜 디럭스 5건(1+1 무료 스탠다드 핫딜 5건) · 스레드 1단계 5건 · 총 35건" href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">이 구성 상담하기</a></div></div><ul class="pp-r">
@@ -536,6 +632,7 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
   <li><div><strong>블로그 2단계</strong><span>30건 <b>1+1 무료 · 스레드 30건</b></span></div><p class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i><i class=f></i></p></li>
   <li class="bn"><div><strong>대량 보너스</strong><span><b>카페 바이럴 디럭스 70건 + 스레드 1단계 30건</b> · 정가&nbsp;181만&nbsp;원</span></div><p class="cells" aria-hidden="true"><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i><i class=g></i></p></li>
  </ul></div>
+ </div></details>
 </div></section>
 
 <section class="s" id="cases"><div class="w">
@@ -745,9 +842,11 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
   });
 
   /* 예산 탭 */
-  var tabs = $('.seg [role=tab]');
+  var tabs = $('.seg [role=tab]'), last;
   function pick(t, focus) {
+    last = t;
     tabs.forEach(function (x) {
+      if (x.parentNode !== t.parentNode) return; /* 인스타 업종과 검색·핫딜 예산은 따로 고른다 */
       var on = x === t;
       x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
       var q = id(x.getAttribute('aria-controls'));
@@ -756,23 +855,75 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
     if (focus) t.focus();
     var p = id(t.getAttribute('aria-controls')), dd = p ? $('dd', p) : [], a = qb && qb.querySelector('[data-k]'), k = p && p.querySelector('[data-k]');
     if (!a || !k || dd.length < 2 || !id('qbA') || !id('qbN') || !id('qbD')) return;
-    id('qbA').textContent = t.firstChild.textContent; id('qbN').textContent = '총 ' + p.dataset.n;
-    id('qbD').textContent = '신청 ' + dd[0].textContent + ' + 1+1 무료 ' + dd[1].textContent + (dd.length > 4 ? ' + 보너스 ' + dd[2].textContent : '');
-    a.dataset.k = k.dataset.k;
+    id('qbA').textContent = t.firstChild.textContent; id('qbN').textContent = p.dataset.s || '총 ' + p.dataset.n;
+    id('qbD').textContent = p.dataset.d || '신청 ' + dd[0].textContent + ' + 1+1 무료 ' + dd[1].textContent + (dd.length > 4 ? ' + 보너스 ' + dd[2].textContent : '');
+    a.dataset.k = k.dataset.k; a.href = k.href;
     qb.hidden = false; document.documentElement.classList.add('qb-on');
   }
+  /* 인스타 패키지: 구성을 고르면 옆 금액, 하단 바, 카톡 문구를 같이 바꾼다 */
+  $('.ip input').forEach(function (r) {
+    r.addEventListener('click', function () {
+      var p = r.closest('.ip'), d = r.dataset;
+      $('[data-f]', p).forEach(function (e) { e.textContent = d[e.dataset.f]; });
+      p.dataset.s = d.n + ' ' + d.p; p.dataset.d = '정가 ' + d.o + ' · ' + d.v + ' 절감';
+      p.querySelector('[data-k][href]').dataset.k = d.t;
+      pick(id(p.getAttribute('aria-labelledby')));
+    });
+  });
+  /* 인스타 8곳 묶음 계산기: 할인율은 빌드가 data-off 에 넣은 공식 표(1·2·3·4곳 이상)만 쓴다 */
+  (function () {
+    var c = id('calc'); if (!c) return;
+    var box = $('input', c), off = c.dataset.off.split(',').map(Number), steps = $('.off li'), k = c.querySelector('a[data-k]');
+    function won(n) { return n ? Math.round(n * 10) / 10 + '만 원' : '0원'; }
+    function rate(n) { return n ? off[Math.min(n, off.length) - 1] : 0; }
+    function pay(sum, n) { return sum * (100 - rate(n)) / 100; }
+    function put(key, t) { c.querySelector('[data-c=' + key + ']').textContent = t; }
+    function draw(from) {
+      var on = box.filter(function (x) { return x.checked; }), n = on.length, r = rate(n), sum = 0, fans = 0;
+      on.forEach(function (x) { sum += +x.dataset.p; fans += +x.dataset.f; });
+      var now = pay(sum, n), cut = won(sum - now), f = fans / 10 + '만', next = off[n];
+      box.forEach(function (x) {
+        var p = +x.dataset.p, t = x.parentNode;
+        t.querySelector('b').textContent = won(x.checked ? p * (100 - r) / 100 : p);
+        t.querySelector('small').innerHTML = x.checked ? (r ? '<s>' + won(p) + '</s>' : '담았습니다') : n ? '담으면 +' + won(pay(sum + p, n + 1) - now) : '';
+      });
+      steps.forEach(function (e, j) { e.classList.toggle('on', j === Math.min(n, off.length) - 2); });
+      put('n', n ? n + '곳 선택' : '고른 페이지 없음'); put('f', f); put('p', won(now)); put('o', won(sum)); put('r', r + '% 할인'); put('v', cut);
+      c.querySelector('[data-c=o]').hidden = !r;
+      put('s', n + '회' + (n >= off.length ? ' (채널당 1회)' : ''));
+      put('g', !n ? '페이지를 눌러 담아 주세요. 2곳부터 ' + off[1] + '% 할인됩니다.' : next ? '1곳 더 담으면 ' + next + '% 할인됩니다.' :
+        n < box.length ? '최대 할인 ' + r + '%가 적용됐습니다.' : '8곳 모두 ' + r + '% 할인된 금액입니다.');
+      c.querySelector('.ic-b i').style.width = 100 - r + '%';
+      k.dataset.k = n ? '대표 인스타 ' + n + '곳(' + on.map(function (x) { return x.value; }).join(' / ') + ') · 팔로워 합계 ' + f + ' · ' + won(now) +
+        '(정가 ' + won(sum) + (r ? ', ' + r + '% 할인, ' + cut + ' 절감' : '') + ', 업로드비 기준, VAT 별도) · 스토리 ' + n + '회 무료' : '';
+      if (!from) return;
+      if (!n) { /* 업종 패키지를 고른 바는 그대로 두고, 이 계산기가 띄운 바만 닫는다 */
+        if (last && c.contains(last)) { qb.hidden = true; document.documentElement.classList.remove('qb-on'); }
+        return;
+      }
+      last = from; id('qbA').textContent = '인스타 ' + n + '곳'; id('qbN').textContent = (r ? r + '% 할인 ' : '') + won(now);
+      id('qbD').textContent = (r ? '정가 ' + won(sum) + ' · ' + cut + ' 절감 · ' : '') + '팔로워 ' + f;
+      var a = qb.querySelector('[data-k]'); a.dataset.k = k.dataset.k; a.href = k.href;
+      qb.hidden = false; document.documentElement.classList.add('qb-on');
+    }
+    box.forEach(function (x) { x.addEventListener('change', function () { draw(x); }); });
+    $('button[data-all]', c).forEach(function (b) {
+      b.addEventListener('click', function () { box.forEach(function (x) { x.checked = b.dataset.all === '1'; }); draw(b); });
+    });
+    draw();
+  })();
   /* 고른 예산 바. 닫으면 예산을 다시 고를 때까지 나오지 않는다 */
   var qb = id('qb');
   hear(id('qbX'), 'click', function () {
     qb.hidden = true; document.documentElement.classList.remove('qb-on');
-    var t = document.querySelector('.seg [aria-selected=true]');
+    var t = last;
     if (t) t.focus({ preventScroll: true });
   });
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { pick(t); });
     t.addEventListener('keydown', function (e) {
       var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+      if (d) { e.preventDefault(); var g = tabs.filter(function (x) { return x.parentNode === t.parentNode; }); pick(g[(g.indexOf(t) + d + g.length) % g.length], true); }
     });
   });
 

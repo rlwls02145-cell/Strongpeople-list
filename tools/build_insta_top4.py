@@ -53,7 +53,7 @@ def top4(posts):
 
 
 def ig8_html(accts):
-    out = ['<div class="ig8"><p class="live-k">대표 지면 · 누르면 대표 게시물 4건</p><div>']
+    out = ['<div class="ig8"><p class="live-k">대표 지면 · 대표 게시물 4건</p><div>']
     for a in accts:
         links = "".join('<a href="%s%s" target="_blank" rel="noopener">%s</a>' % (BASE, p["u"], label(p)) for p in top4(a["posts"]))
         out.append('<details class="ig8d"><summary><b>%s</b><span>%s <i>▾</i></span></summary><div class="ig8l">%s</div></details>' % (a["n"], a["f"], links))

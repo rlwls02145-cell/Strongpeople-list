@@ -233,7 +233,7 @@ def feed_candidates():
             continue
         title = it.get("title", "")
         out.append({"tab": "hotdeal" if is_hotdeal_title(title) else "cafe", "u": u, "date": it.get("date", ""), "src": "feed",
-                    "name": (it.get("brand") or "").strip() or title[:30],
+                    "name": (it.get("brand") or "").strip(),  # brand 가 없으면 비워 둔다(제목 앞 30자가 b 에 박히지 않게)
                     "cat_raw": (it.get("category_raw") or "") + " " + (it.get("brand") or "") + " " + title,
                     "title": title})
     return out

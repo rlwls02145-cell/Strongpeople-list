@@ -20,7 +20,6 @@ except Exception:
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 PATH = os.path.join(ROOT, 'followers.json')
-MIRROR = os.path.join(ROOT, 'v2', 'assets', 'followers.json')   # v2 사본(같은 내용)
 DELAY = float(os.environ.get('IG_DELAY') or 4)   # 요청 간 딜레이(초)
 MAX_MISS = 3                                     # 연속 실패 상한
 UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) '
@@ -133,10 +132,9 @@ def main(get=None, dry=False, limit=0):
         print('조회 성공 0 · 파일 미변경 (기존 숫자 유지)')
         return
     data['updated'] = today
-    for out in (PATH, MIRROR):
-        os.makedirs(os.path.dirname(out), exist_ok=True)
-        with open(out, 'w', encoding='utf-8', newline='\n') as f:
-            json.dump(data, f, ensure_ascii=False, indent=1)
+    os.makedirs(os.path.dirname(PATH), exist_ok=True)
+    with open(PATH, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
     print('조회 성공 %d · 변경 %d · 실패 %d' % (ok, changed, failed))
 
 
