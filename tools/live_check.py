@@ -32,7 +32,7 @@ PAGES = ["index", "instagram", "cafe", "press", "products", "sns-products", "ref
 DATA_FILES = ["cafe_data.json", "press_data.json", "references_data.json", "data.json", "assets/recommended.json",
               "assets/mock.js", "assets/space.css", "assets/kakao-ctx.js", "assets/nav.css", "assets/nav.js", "assets/unify.js", "assets/power-threads.js", "assets/quote-guide.js", "followers.json", "assets/mock.css", "assets/csvdl.js", "assets/precision.css", "assets/precision.js", "assets/mobile.css", "assets/system.css", "assets/fx.js", "assets/fx.css", "assets/cta.js",
               "assets/rail.css", "assets/views.js", "assets/pp8.js", "assets/pp8.css", "data/insta_posts.json", "press_articles.json",
-              "assets/og.png", "favicon.ico"]
+              "assets/og.png", "favicon.ico", "assets/insta_pis_public.json"]
 # v2/ 는 루트로 보내는 리다이렉트만 남았다
 V2_REDIRECTS = ["index", "products", "sns-products", "cafe", "press", "instagram", "references", "guide", "proposal",
                 "proposal-1", "proposal-2", "proposal-3", "proposal-4", "proposal-5",
@@ -117,6 +117,33 @@ def check_http(base, samples):
 REF_TABS = ["cCafe", "cHot", "cThread", "cDang", "cInsta", "cBlog", "cPress"]
 
 
+# 인스타 탭 '인기 콘텐츠' 공개 JSON: 건수·필드·중복·금지어를 본다
+INSTA_PIS_N = 38
+INSTA_PIS_KEYS = {"channel", "category", "title", "url", "date", "badges"}
+INSTA_PIS_CATS = {"뷰티·헬스", "푸드·카페", "여행·일상", "게임·엔터", "연애·관계", "트렌드·꿀팁"}
+
+
+def check_insta_pis(base):
+    name = "assets/insta_pis_public.json"
+    try:
+        _, body = fetch(base + name)
+        items = json.loads(body)["items"]
+        fails = []
+        if len(items) != INSTA_PIS_N:
+            fails.append(f"{name}: {len(items)}건 ≠ {INSTA_PIS_N}건")
+        if any(set(x) != INSTA_PIS_KEYS for x in items):
+            fails.append(f"{name}: 공개 필드 밖의 키가 있거나 빠짐")
+        if len({x["url"].rstrip("/") for x in items}) != len(items):
+            fails.append(f"{name}: URL 중복")
+        if any(x["category"] not in INSTA_PIS_CATS for x in items):
+            fails.append(f"{name}: 6종 밖의 분류")
+        if "생리통" in body or "PIS" in body:
+            fails.append(f"{name}: 제외 대상 문구(생리통·PIS)가 남음")
+        return fails
+    except Exception as e:  # noqa: BLE001
+        return [f"{name}: 읽기 실패 ({str(e)[:70]})"]
+
+
 def ref_expected(base):
     """references.html 탭 건수의 기대값을 references_data.json 으로 계산한다(페이지의 묶음·인스타 규칙 포함)."""
     _, html = fetch(base + "references.html?client=1")
@@ -163,6 +190,8 @@ def ref_expected(base):
     except Exception:  # noqa: BLE001
         handles = set()
     exp["cInsta"] = sum(4 if str(r.get("k", "")).replace("@", "").lower() in handles else 1 for r in rows)
+    _, pis = fetch(base + "assets/insta_pis_public.json")
+    exp["cInsta"] += len(json.loads(pis)["items"])
     return html, exp
 
 
@@ -388,6 +417,8 @@ def main():
         fails = check_http(base, a.samples)
         if not fails:
             fails = check_yellow(base)
+        if not fails:
+            fails = check_insta_pis(base)
         if not fails:
             fails = check_ref_counts(base)
         if not fails:
