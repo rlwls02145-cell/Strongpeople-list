@@ -340,7 +340,12 @@
     "post/DYUIh_smO88"
    ],
    "cards_first": "bc-p",
-   "move": [["<details class=\"fd\"><summary><strong>기타 상품 14종</strong>[^\n]*</details>", "<details class=\"fd\" id=\"cafe-plus\">[\\s\\S]*?</details>\n"]],
+   "move": [
+    [
+     "<details class=\"fd\"><summary><strong>기타 상품 14종</strong>[^\n]*</details>",
+     "<details class=\"fd\" id=\"cafe-plus\">[\\s\\S]*?</details>\n"
+    ]
+   ],
    "swaps": [
     [
      "<title>광고 보고 검색했는데 후기가 없다면 | 강한사람들</title>",
@@ -398,8 +403,8 @@
      "<h2>인스타 보고 검색했을 때 <br>나올 글도 올립니다.</h2>"
     ],
     [
-     "<h2>예산별로 <br>이렇게 넣습니다.</h2>",
-     "<h2>카페·핫딜·스레드는 <br>예산별로 이렇게 넣습니다.</h2>\n <p class=\"note\">인스타 업로드비와 제작비는 포함되지 않은 금액이며, 별도로 계산됩니다.</p>"
+     " <h2>예산별로 <br>이렇게 넣습니다.</h2>\n",
+     "{{file:insta_budget.html}}"
     ],
     [
      "href=\"./references?client=1\" target=\"_blank\" rel=\"noopener\">진행 사례 전체 보기 ↗",
@@ -449,7 +454,57 @@
     [
      "aria-labelledby=\"stI\" hidden>",
      "aria-labelledby=\"stI\">"
+    ],
+    [
+     "</ul></div>\n</div></section>\n\n<section class=\"s\" id=\"cases\"",
+     "</ul></div>\n </div></details>\n</div></section>\n\n<section class=\"s\" id=\"cases\""
+    ],
+    [
+     "    tabs.forEach(function (x) {\n      var on = x === t;",
+     "    last = t;\n    tabs.forEach(function (x) {\n      if (x.parentNode !== t.parentNode) return; /* 인스타 묶음과 검색·핫딜 예산은 따로 고른다 */\n      var on = x === t;"
+    ],
+    [
+     "  var tabs = $('.seg [role=tab]');",
+     "  var tabs = $('.seg [role=tab]'), last;"
+    ],
+    [
+     "id('qbN').textContent = '총 ' + p.dataset.n;",
+     "id('qbN').textContent = p.dataset.s || '총 ' + p.dataset.n;"
+    ],
+    [
+     "    id('qbD').textContent = '신청 '",
+     "    id('qbD').textContent = p.dataset.d || '신청 '"
+    ],
+    [
+     "    a.dataset.k = k.dataset.k;",
+     "    a.dataset.k = k.dataset.k; a.href = k.href;"
+    ],
+    [
+     "    var t = document.querySelector('.seg [aria-selected=true]');",
+     "    var t = last;"
+    ],
+    [
+     "pick(tabs[(i + d + tabs.length) % tabs.length], true);",
+     "var g = tabs.filter(function (x) { return x.parentNode === t.parentNode; }); pick(g[(g.indexOf(t) + d + g.length) % g.length], true);"
     ]
+   ],
+   "insta_packs": [
+    [
+     "꽃분이",
+     "먹을까"
+    ],
+    [
+     "이슈포인트",
+     "꽃분이",
+     "먹을까"
+    ],
+    [
+     "일상의 모든것",
+     "남녀생활백서",
+     "일상기록",
+     "꽃분이"
+    ],
+    "all"
    ]
   }
  },
@@ -498,7 +553,8 @@
     "팔로워가 적으면 잘 만든 카드뉴스도 몇 명 못 봅니다.",
     "전에 함께해 주셔서 감사했습니다. 요즘 인스타 반응은 어떠신가요?"
    ],
-   "ask": "인스타"
+   "ask": "인스타",
+   "apply": 13
   }
  }
 }

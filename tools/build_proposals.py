@@ -161,6 +161,57 @@ def check_insta(html, sim):
     print(text)
 
 
+def won(n):
+    return format(n / 10000, ",g") + "만"
+
+
+def insta_budget(html, packs):
+    """인스타 묶음 예산을 화면의 8곳 단가표·묶음 할인율로 계산해 만든다. 제작 패키지는 sns-products.html 의 공식 표를 읽는다."""
+    rows = {n: (float(f), int(p.replace(",", "")), k) for n, f, k, p in re.findall(
+        r'<strong>([^<]+) <em>\(팔로워 ([\d.]+)만\)</em></strong><small>([^<]+)</small></span><span class="ig-p">([\d,]+)원', html)}
+    offs = [int(x) for x in re.findall(r"<b>(\d+)%</b>", one(r'<ul class="cross".*?</ul>', html, "묶음 할인"))]
+    names = [list(rows) if x == "all" else x for x in packs]
+    tabs, panels = [], []
+    for x in names:
+        n, full = len(x), sum(rows[a][1] for a in x)
+        off = offs[min(n, 4) - 2]
+        pay = full * (100 - off) // 100
+        if pay * 100 != full * (100 - off) or pay % 10000 or off % 5:
+            fail("인스타 묶음이 만 원 단위로 안 떨어짐: %s" % x)
+        fans, save, best = "%.1f만" % sum(rows[a][0] for a in x), full - pay, n == 4
+        tabs.append('<button type="button" role="tab" id="it%d" aria-controls="ip%d" aria-selected="%s"%s>%s 원<i>%s</i></button>' % (
+            n, n, "true" if best else "false", "" if best else " tabindex=-1", won(pay), "8곳 전부" if n == len(rows) else "%d곳%s" % (n, " 추천" if best else "")))
+        deal = "인스타 %d곳 %s 원(정가 %s 원, %d%% 할인) · %s · 스토리 %d회" % (n, won(pay), won(full), off, " + ".join(x), n)
+        panels.append(
+            ' <div class="pp ip" role="tabpanel" id="ip%d" data-s="인스타 %d곳" data-d="정가 %s 원 · %s 원 절감" aria-labelledby="it%d"%s><div class="pp-h"><h3>%s 원 · %d곳 업로드 + <em>스토리 %d회</em></h3>'
+            '<dl><div><dt>팔로워 합계</dt><dd>%s</dd></div><div><dt>묶음 할인</dt><dd>%d%%</dd></div></dl>'
+            '<div class="btns"><a class="b b1" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">무료 기획·원고 1건 먼저 받기</a>'
+            '<a class="b b2" data-k="%s" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">이 구성 상담하기</a></div></div>\n' % (
+                n, n, won(full), won(save), n, "" if best else " hidden", won(pay), n, n, fans, off, deal)
+            + '  <div><p class="br-r">정가 <s>%s 원</s></p><p class="br-c" aria-hidden="true">%s</p>' % (won(full), '<i class="o"></i>' * 20)
+            + '<p class="br-r">할인가 <b>%s 원</b><span class="sv">%s 원 절감</span></p><p class="br-c" aria-hidden="true">%s%s</p>' % (
+                won(pay), won(save), "<i></i>" * (20 - off // 5), "<i class=f></i>" * (off // 5))
+            + '<ul class="pp-r">%s</ul></div></div>' % "".join(
+                "<li><div><strong>%s<small>%s · 팔로워 %s만</small></strong><span>%s 원</span></div></li>" % (a, rows[a][2], rows[a][0], won(rows[a][1])) for a in x))
+        print("  인스타 %d곳 | 정가 %s → %d%% → %s | 절감 %s | 팔로워 %s | %s" % (n, won(full), off, won(pay), won(save), fans, ", ".join(x)))
+    seg = ' <div class="seg" role="tablist" aria-label="인스타 묶음 고르기">%s</div>\n' % "".join(tabs)
+    table = one(r"title:'전체 카테고리 패키지'.*?rows:\[(.*?)\], note", read(ROOT / "sns-products.html"), "제작 패키지 표")
+    make = []
+    for name, what, old, new in re.findall(r"\['([^']+)','([^']+)','(\d+)만원','(\d+)만원'\]", table):
+        if "기획" not in what:  # 업로드만·디자인만 하는 줄은 뺀다
+            continue
+        old, new = int(old), int(new)
+        if old % 10 or new % 10 or not 0 < new < old:
+            fail("제작 패키지 금액 확인: " + name)
+        make.append('   <li><strong>%s</strong><span>%s + 업로드</span><p><s>%d만 원</s><b>%d만 원</b><span class="sv">%d만 원 절감</span></p><p class="cells" aria-hidden="true">%s%s</p></li>' % (
+            name.split(" 제작")[0], what, old, new, old - new, "<i></i>" * (new // 10), "<i class=f></i>" * ((old - new) // 10)))
+        print("  제작 패키지 | %s(%s) %d만 → %d만" % (name, what, old, new))
+    if len(make) != 3:
+        fail("제작 패키지 %d줄(기대 3줄)" % len(make))
+    html = swap(html, "{{insta_packs}}", seg + "\n".join(panels))
+    return swap(html, "{{insta_make}}", "\n".join(make))
+
+
 def cells(m):
     return '<p class="cells" aria-hidden="true">' + "<i></i>" * int(m[1]) + "<i class=f></i>" * int(m[2]) + "<i class=g></i>" * int(m[3]) + "</p>"
 
@@ -194,6 +245,8 @@ def build(src, common, v):
         html = swap(html, "\n" + block, "")
         dest = one("(%s)" % after, html, "옮길 자리")
         html = swap(html, dest, dest + block + "\n")
+    if "insta_packs" in v:
+        html = insta_budget(html, v["insta_packs"])
     html = swap(html, "<!DOCTYPE html>\n", "<!DOCTYPE html>\n" + HEAD)
     for w in common["banned"] + common["banned_all"]:
         if w in html:
