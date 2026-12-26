@@ -127,15 +127,14 @@ thead th{border-bottom:1px solid var(--ink);font-size:12.5px;color:var(--ink-3)}
 (function () {
   'use strict';
   var Q = new URLSearchParams(location.search);
-  var T = /^[1-5]$/.test(Q.get('type') || '') ? +Q.get('type') : 1;
+  var T = /^[1235]$/.test(Q.get('type') || '') ? +Q.get('type') : 1;
   var IN = Q.get('source') === 'inbound';
-  var AG = T === 4;
   var KAKAO = 'https://pf.kakao.com/' + (T === 5 ? '_xezeMn' : '_dMQyG');
   var TALLY = 'https://tally.so/r/GezMLZ?source=' + (IN ? 'inbound' : 'outbound');
   document.body.setAttribute('data-type', T);
   if (Q.get('client') === '1') document.documentElement.classList.add('client');
-  /* 대행사·병의원 안내에는 무료 샘플 창이 없다: ?apply=1 로 들어와도 열리지 않게 뗀다 */
-  if ((AG || T === 3) && (Q.get('apply') || location.hash === '#sample-form')) {
+  /* 병의원 안내에는 무료 샘플 창이 없다: ?apply=1 로 들어와도 열리지 않게 뗀다 */
+  if (T === 3 && (Q.get('apply') || location.hash === '#sample-form')) {
     Q.delete('apply');
     history.replaceState(null, '', location.pathname + (Q.toString() ? '?' + Q : '') + (location.hash === '#sample-form' ? '' : location.hash));
   }
@@ -145,22 +144,12 @@ thead th{border-bottom:1px solid var(--ink);font-size:12.5px;color:var(--ink-3)}
   var HEAD = {
     1: ['(주)강한사람들 × 그느드컴퍼니 제안', '검색했는데 후기가 없으면 <br>그대로 나갑니다.', '검색 결과를 채울 채널과 단가부터 적었습니다.'],
     2: ['(주)강한사람들 · 핫딜·특가 업체 제안', '최저가를 걸어도 <br>후기가 없으면 나갑니다.', '핫딜 단가와 뒤에 붙일 후기 단가를 같이 적었습니다.'],
-    4: ['(주)강한사람들 · 대행사·실행사 전용', '수정 답이 하루씩 밀리는 건 <br>중간 업체 때문입니다.', '재대행 없이 직접 실행합니다. 공급 단가입니다.'],
     5: ['그느드컴퍼니 × (주)강한사람들', '인스타에서 본 브랜드를 <br>네이버에서 다시 찾습니다.', '대표 인스타 파워페이지 합산 221만 팔로워, 지면 단가부터 적었습니다.']
   };
-  var CHANGED = AG
-    ? ['<b>카페 10,000원에도 1+1</b>이 붙습니다. 최소 30건입니다.', '<b>블로그 1건에 스레드 1건, 언론 1건에 블로그 1건</b>을 무료로 더합니다.', '<b>평일 16시 전 요청</b>은 당일 처리합니다.']
-    : ['<b>대표 인스타 파워페이지 합산 221만 팔로워</b>, 여기에 먼저 올립니다.', '<b>스레드</b>도 맡습니다. 1건 20,000원부터, 최소 10건입니다.', '<b>카페 2단계 전환형</b>은 댓글을 먼저 모으고 추천 글로 고칩니다. 10건 25만 원부터입니다.'];
+  var CHANGED = ['<b>대표 인스타 파워페이지 합산 221만 팔로워</b>, 여기에 먼저 올립니다.', '<b>스레드</b>도 맡습니다. 1건 20,000원부터, 최소 10건입니다.', '<b>카페 2단계 전환형</b>은 댓글을 먼저 모으고 추천 글로 고칩니다. 10건 25만 원부터입니다.'];
 
   /* 상품: [이름, 시작 금액, 1+1 한 줄, 이럴 때, 단가 줄, 조건, 링크] */
-  var P = AG ? {
-    cafe: { n: '네이버 카페', p: '10,000원', o: '1+1 · 최소 30건', rows: [['카페 바이럴 1건', '10,000원'], ['VIP 카페 추가', '+18,000원'], ['VVIP 카페 추가', '+50,000원']], t: '<b>1+1</b> 삭제율 낮은 별도 카페 1건 추가 · 최소 30건 · 원고는 제공하거나 저희가 씁니다.', l: [['cafe', '', '카페 리스트'], ['references', '&tab=cafe', '진행 사례']] },
-    thread: { n: '스레드', p: '18,000원', o: '1+1 · 최소 10건', rows: [['일반 스레드 1건', '18,000원'], ['파워 스레드 · 팔로워 1만+', '150,000원']], t: '<b>1+1</b> 1건 값으로 2건 발행 · 최소 10건 · 원고는 내부에서 씁니다.', l: [['references', '&tab=thread', '진행 사례']] },
-    hot: { n: '핫딜', p: '−15,000원', o: '리스트 단가에서 차감', rows: [['네이버 카페 핫딜', '리스트 −15,000원'], ['커뮤니티 핫딜', '리스트 −10,000원']], t: '<b>1+1</b> 전 등급, 하위·동일 등급 1건 추가 · 최소 10건 · 원고 내부 작성.', l: [['', '', '핫딜 167곳 단가표']] },
-    blog: { n: '블로그', p: '15,000원~', o: '스레드 1건 무료', rows: [['일반 배포', '15,000원~'], ['체험단', '35,000원~'], ['상위노출', '200,000원~']], t: '<b>1+1</b> 배포 1건마다 스레드 단순 배포 1건 무료.', l: [['products', '#v=blog_general', '블로그 상세']] },
-    press: { n: '언론 PR', p: '74,000원~', o: '블로그 1건 무료', rows: [['116개 매체 · 11개 업종', '74,000원~'], ['원고 작성', '+20,000원']], t: '<b>1+1</b> 1건마다 블로그 단순 배포 1건 무료.', l: [['press', '', '언론 단가표']] },
-    ig: { n: '인스타 파워페이지', p: '30만~60만 원', o: '묶음 최대 20% 할인', rows: [['지면별 1건', '30만~60만 원'], ['2개 · 3개 · 4개 이상 묶음', '10 · 15 · 20%']], t: '대표 지면 합산 221만 팔로워 · 보고서는 화이트라벨로 납품합니다.', l: [['sns-products', '', '지면별 단가']] }
-  } : {
+  var P = {
     cafe: { n: '네이버 카페', p: '13,000원~', o: '16,000원부터 1+1', w: '검색 결과에 후기를 채울 때', rows: [['스탠다드 · 원고 X · 댓글 1+대댓글 1', '13,000원'], ['디럭스 · 원고 O · 댓글 1+대댓글 1', '16,000원'], ['프리미엄 · 원고 O · 댓글 2+대댓글 2', '18,000원'], ['로얄 · 원고 O · 댓글 5+대댓글 5', '35,000원']], t: '<b>1+1</b> 디럭스부터 별도 카페 1건 추가. 스탠다드는 빠집니다 · 최소 10건.', l: [['cafe', '', '카페 3,000개+ 리스트'], ['references', '&tab=cafe', '진행 사례']] },
     hot: { n: '핫딜', p: '39,000원~', o: '전 등급 1+1', w: '특가 상품 주문을 받아야 할 때', rows: [['스탠다드', '39,000원'], ['디럭스', '49,000원'], ['골드', '59,000원'], ['로얄', '89,000원'], ['커뮤니티', '50,000원~']], t: '<b>1+1</b> 전 등급, 카페 핫딜 1건 추가 · 원고 포함 · 네이버 쇼핑 최저가 노출이 필요합니다.', l: [['', '', '핫딜 167곳 단가표'], ['references', '&tab=hotdeal', '진행 사례']] },
     thread: { n: '스레드', p: '20,000원~', o: '파워 스레드 1+1', w: '브랜드 이름을 처음 알릴 때', rows: [['일반 · 원고 제공 / 작성 포함', '20,000 / 23,000원'], ['팔로워 2,000명 이상 계정', '80,000원'], ['파워 스레드 · 팔로워 1만 명 이상', '150,000원']], t: '<b>1+1</b> 파워 스레드 1건에 일반 스레드 1건 무료 · 일반은 최소 10건.', l: [['references', '&tab=thread', '진행 사례']] },
@@ -177,9 +166,9 @@ thead th{border-bottom:1px solid var(--ink);font-size:12.5px;color:var(--ink-3)}
     ['꽃분이', '뷰티', '13.7만', '400,000원', 'https://www.instagram.com/p/DcNLBZhDdoE/'],
     ['먹을까', '푸드', '9.2만', '300,000원', 'https://www.instagram.com/meogeulkka/p/Df3fZAYGkPq/']
   ];
-  var ORDER = { 1: ['cafe', 'hot', 'thread', 'blog', 'press'], 2: ['hot', 'cafe', 'thread', 'blog', 'press'], 4: ['cafe', 'thread', 'hot', 'blog', 'press', 'ig'], 5: ['cafe', 'thread', 'blog', 'press'] }[T];
+  var ORDER = { 1: ['cafe', 'hot', 'thread', 'blog', 'press'], 2: ['hot', 'cafe', 'thread', 'blog', 'press'], 5: ['cafe', 'thread', 'blog', 'press'] }[T];
   /* 대표 사례: assets/cases.js 순번(카페 0·1, 핫딜 2·3, 스레드 4·5) */
-  var CASE = { 1: [0, 2, 4], 2: [2, 3, 0], 4: [0, 2, 4], 5: [4, 5, 0] }[T];
+  var CASE = { 1: [0, 2, 4], 2: [2, 3, 0], 5: [4, 5, 0] }[T];
   var CAP = [['02', '조회 13.2만 · 공유 4천 · 저장 679', 1364], ['04', '조회 4.5만 · 저장 691 · 공유 244', 1545], ['07', '조회 3.4만 · 저장 1천 · 공유 721', 1576], ['08', '조회 2.1만 · 저장 438 · 공유 217', 0]];
   var PACKS = {"1": [{"p": "50", "full": "95.5만 원", "off": "48% 혜택", "total": "35건", "rec": 0, "li": ["카페 바이럴 디럭스 5건 + 무료 추가 5건", "카페 핫딜 디럭스 5건 + 스탠다드 무료 추가 5건", "블로그 5건 + 스레드 무료 추가 5건", "스레드 5건"], "plan": "50만 원 구성|기본 카페 바이럴 디럭스 5건(+무료 추가 5건) · 카페 핫딜 디럭스 5건(+스탠다드 무료 추가 5건) · 블로그 5건(+스레드 무료 추가 5건) · 스레드 5건 · 무료 추가 15건 · 총 35건 · 정가 총 95.5만 원 → 50만 원(48% 혜택)"},
     {"p": "150", "full": "338.5만 원", "off": "56% 혜택", "total": "160건", "rec": 1, "li": ["카페 바이럴 디럭스 45건 + 무료 추가 60건", "카페 핫딜 디럭스 10건 + 스탠다드 무료 추가 10건", "블로그 10건 + 스레드 무료 추가 10건", "스레드 10건 + 무료 추가 5건"], "plan": "150만 원 구성|기본 카페 바이럴 디럭스 45건(+무료 추가 60건) · 카페 핫딜 디럭스 10건(+스탠다드 무료 추가 10건) · 블로그 10건(+스레드 무료 추가 10건) · 스레드 10건(+무료 추가 5건) · 무료 추가 85건 · 총 160건 · 정가 총 338.5만 원 → 150만 원(56% 혜택)"},
@@ -191,12 +180,12 @@ thead th{border-bottom:1px solid var(--ink);font-size:12.5px;color:var(--ink-3)}
 
   function sec(id, h, lede, body) { return '<section class="sec" id="' + id + '"><div class="w"><h2>' + h + '</h2>' + (lede ? '<p class="lede">' + lede + '</p>' : '') + body + '</div></section>'; }
   function buttons() {
-    return '<div class="btns">' + (AG ? a(KAKAO, '카톡으로 문의', 'btn p') + a('tel:18009014', '전화 1800-9014', 'btn') : a(TALLY, '무료 샘플 받기', 'btn p') + a(KAKAO, '카톡 상담', 'btn')) + '</div>';
+    return '<div class="btns">' + a(TALLY, '무료 샘플 받기', 'btn p') + a(KAKAO, '카톡 상담', 'btn') + '</div>';
   }
   function hero() {
     var h = HEAD[T], eb = h[0], h1 = h[1], sub = '<p class="sub">' + h[2] + '</p>';
     if (IN) {
-      eb = '(주)강한사람들 · ' + (AG ? '대행사 재거래 안내' : '재거래 안내');
+      eb = '(주)강한사람들 · ' + '재거래 안내';
       h1 = '예전에 함께한 담당자님, <br>그 사이 세 가지가 달라졌습니다.';
       sub = '<ul class="new">' + CHANGED.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
     }
@@ -204,7 +193,7 @@ thead th{border-bottom:1px solid var(--ink);font-size:12.5px;color:var(--ink-3)}
     if (T === 5) tiles.unshift(['page', '대표 인스타 파워페이지', '300,000원~', '2개부터 묶음 할인']);
     return '<section class="hero"><div class="w"><p class="eb">' + eb + '</p><h1>' + h1 + '</h1>' + sub
       + '<div class="tiles' + (tiles.length % 2 ? '' : ' even') + '" style="--n:' + tiles.length + '">' + tiles.map(function (t) { return '<a href="#m-' + t[0] + '"><span>' + t[1] + '</span><b>' + t[2] + '</b><em>' + t[3] + '</em></a>'; }).join('') + '</div>'
-      + buttons() + '<p class="tip">' + (AG ? '물량이 크면 단가를 따로 맞춥니다. VAT 별도입니다.' : '샘플은 신청 후 24시간 내 1건 무료, 계약 의무 없습니다. 단가는 VAT 별도입니다.') + '</p></div></section>';
+      + buttons() + '<p class="tip">' + '샘플은 신청 후 24시간 내 1건 무료, 계약 의무 없습니다. 단가는 VAT 별도입니다.' + '</p></div></section>';
   }
   function purpose() {
     return sec('why', '급한 것부터 고르면 됩니다.', '', '<div class="why">' + ORDER.map(function (k) { return '<a href="#m-' + k + '"><span>' + P[k].w + '</span><b>' + P[k].n + ' ' + P[k].p + '</b></a>'; }).join('') + '</div>');
@@ -227,7 +216,7 @@ thead th{border-bottom:1px solid var(--ink);font-size:12.5px;color:var(--ink-3)}
       + '<p class="note">단독 진행은 스토리 또는 하이라이트 중 1종을 지원합니다. 단순 업로드 기준이고 제작비에는 할인이 붙지 않습니다.</p>');
   }
   function menu() {
-    return sec('menu', AG ? '대행사 공급 단가' : T === 5 ? '인스타 다음에 붙일 네이버·스레드 단가' : '상품별 단가', '1건 기준, VAT 별도입니다.', '<div class="menu">' + ORDER.map(function (k) {
+    return sec('menu', T === 5 ? '인스타 다음에 붙일 네이버·스레드 단가' : '상품별 단가', '1건 기준, VAT 별도입니다.', '<div class="menu">' + ORDER.map(function (k) {
       var x = P[k];
       return '<article class="it" id="m-' + k + '"><header><h3>' + x.n + '</h3><b>' + x.p + '</b></header><dl>' + x.rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl><p>' + x.t.replace(/ · /g, '\u00a0· ') + '</p>'
         + x.l.map(function (l) { return a(link(l[0], l[1]), l[2] + ' ↗'); }).join('') + '</article>';
@@ -241,13 +230,13 @@ thead th{border-bottom:1px solid var(--ink);font-size:12.5px;color:var(--ink-3)}
   }
   function after() {
     var R = [
-      ['카페', AG ? '1개월(주말 제외 약 20영업일) 안에 삭제되면 지정 카페에 재발행' : '1개월 안에 삭제되면 1회 재발행', AG ? '1+1 추가분' : '1+1 추가분, 링크를 넣은 글'],
+      ['카페', '1개월 안에 삭제되면 1회 재발행', '1+1 추가분, 링크를 넣은 글'],
       ['핫딜', '2시간 안에 삭제되면 하위 등급으로 재진행', '댓글 작업, 일부 커뮤니티'],
       ['스레드', '발행이 안 된 건 재진행', '도달수·조회수 미달'],
       ['블로그', '발행 링크를 모아 보고서로 전달', '상위노출 보장'],
-      ['언론', AG ? '원고를 제공하면 작성비 무료' : '송출 전 원고 확인', '송출 후 환불']
+      ['언론', '송출 전 원고 확인', '송출 후 환불']
     ].filter(function (r) { return T !== 5 || r[0] !== '핫딜'; });
-    return sec('as', 'A/S, 되는 것과 안 되는 것', AG ? '수정 요청은 당일 답하고, 결과 보고서는 대행사 양식으로 넣습니다.' : '', '<table><thead><tr><th>상품</th><th>되는 것</th><th>안 되는 것</th></tr></thead><tbody>'
+    return sec('as', 'A/S, 되는 것과 안 되는 것', '', '<table><thead><tr><th>상품</th><th>되는 것</th><th>안 되는 것</th></tr></thead><tbody>'
       + R.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') + '</tbody></table>'
       + '<p class="note">선결제이며 전 상품 세금계산서를 발행합니다. 도박·성인·불법 대출은 받지 않습니다.</p>');
   }
@@ -256,23 +245,23 @@ thead th{border-bottom:1px solid var(--ink);font-size:12.5px;color:var(--ink-3)}
     return '<div class="sec"><div class="w"><div class="more">' + L.map(function (l) { return a(link(l[0]), l[1] + ' ↗'); }).join('') + '</div></div></div>';
   }
   function end() {
-    return '<section class="cta" id="cta"><div class="w"><h2>' + (AG ? '물량만 보내면 됩니다.' : '원고 샘플 1건부터 받아 보면 됩니다.') + '</h2><p class="sub">'
-      + (AG ? '테스트 물량을 소량으로 먼저 돌려 보고 판단할 수 있습니다.' : '상호와 연락처, 채널만 적으면 됩니다. 계약 얘기는 그다음입니다.') + '</p>' + buttons() + '</div></section>';
+    return '<section class="cta" id="cta"><div class="w"><h2>' + '원고 샘플 1건부터 받아 보면 됩니다.' + '</h2><p class="sub">'
+      + '상호와 연락처, 채널만 적으면 됩니다. 계약 얘기는 그다음입니다.' + '</p>' + buttons() + '</div></section>';
   }
 
   var main = document.getElementById('main'), html;
   if (T === 3) {
     html = '<section class="hero out"><div class="w"><p class="eb">병의원 전용</p><h1>병의원 제안서는 <br>따로 있습니다.</h1><p class="sub">심의 기준과 단가가 달라 전용 제안서로 안내합니다.</p><div class="btns"><a class="btn p" id="go3" href="#">병의원 제안서 보기</a></div></div></section>';
   } else {
-    var flow = AG ? [hero, after, cases, menu, more, end] : T === 5 ? [hero, pages, cases, menu, after, more, end] : [hero, purpose, cases, menu, packs, after, more, end];
+    var flow = T === 5 ? [hero, pages, cases, menu, after, more, end] : [hero, purpose, cases, menu, packs, after, more, end];
     html = flow.map(function (f) { return f(); }).join('');
   }
   main.innerHTML = html;
   if (T === 3) { Q.set('type', '3'); Q.set('client', '1'); document.getElementById('go3').href = './proposal?' + Q; }
   document.getElementById('topKakao').href = KAKAO;
-  if (!AG && T !== 3) document.getElementById('topSub').outerHTML = a(TALLY, '무료 샘플', 's');
+  if (T !== 3) document.getElementById('topSub').outerHTML = a(TALLY, '무료 샘플', 's');
   if (T === 5) { var m = document.getElementById('mail'); m.textContent = 'qkrwl6309@strongpeople.co.kr'; m.href = 'mailto:' + m.textContent; }
-  document.title = { 1: '채널별 단가와 예산 구성', 2: '핫딜 단가와 예산 구성', 3: '병의원 제안서 안내', 4: '대행사 공급 단가', 5: '인스타 파워페이지 단가' }[T] + ' | 강한사람들';
+  document.title = { 1: '채널별 단가와 예산 구성', 2: '핫딜 단가와 예산 구성', 3: '병의원 제안서 안내', 5: '인스타 파워페이지 단가' }[T] + ' | 강한사람들';
   if (location.hash.length > 1 && document.getElementById(location.hash.slice(1))) document.getElementById(location.hash.slice(1)).scrollIntoView();
 
   /* 예산 구성 카드: 카톡 창에 붙여넣을 문구 복사 */

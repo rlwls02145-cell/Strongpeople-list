@@ -25,7 +25,6 @@ KAKAO = "https://pf.kakao.com/_dMQyG"
 BANNED = ["미입금", "이탈", "트랙", "단가 이견", "단가 인상", "중단", "계약 해지", "환불", "불만", "클레임", "컴플레인", "항의",
           "눈치", "연체", "잔액", "종료", "선결제", "자체 카페", "자체 네이버 카페", "재가동", "책임 소재", "(광고 · ", "광고 표시 포함", "notion", "노션", "-ad.com", "김포", "source=outbound", "EqWQ7N",
           "진행 중이던", "최근까지", "계약이 끝나", "만료", "해드립니다", "하실 수 있", "약속드립니다", "귀사", "돌립니다", "드뭅니다", "뿐만 아니라", "시너지", "솔루션"]
-AGENCY_BANNED = ["tally.so", "무료 샘플", "30초 신청"]
 
 
 def fail(msg):
@@ -68,31 +67,22 @@ def nums(items):
 
 
 HOTDEAL = "진행 가능한 핫딜 167곳(네이버 카페 49 + 커뮤니티 118)"
-PERK = {False: ("재거래 전용", "경쟁사 비교 리포트 + 무료 기획안·맞춤 샘플 1건"),
-        True: ("재거래 파트너 전용", "화이트라벨 제안서 원본 + 파트너 전용 세컨드 단가표")}
-CUTOFF = "평일 16시 전 요청 건은 당일 처리합니다."
+PERK = ("재거래 전용", "경쟁사 비교 리포트 + 무료 기획안·맞춤 샘플 1건")
 
 
-def perk(agency):
-    return '      <p class="in-perk"><b>%s</b> %s<span>%s</span></p>\n' % (PERK[agency] + (HOTDEAL,))
+def perk():
+    return '      <p class="in-perk"><b>%s</b> %s<span>%s</span></p>\n' % (PERK + (HOTDEAL,))
 
 
-def hero(agency, eyebrow, h1, lede, items, extra=""):
-    if agency:
-        act = ('      <div class="hero-act">\n'
-               '        <a class="hero-cta" href="%s" target="_blank" rel="noopener">카톡으로 물량 보내기 <i aria-hidden="true">→</i></a>\n'
-               '        <a class="hero-alt" href="tel:18009014">전화 1800-9014</a>\n'
-               '        <p class="hero-sub">클라이언트 업종과 대략 물량만 적으면 됩니다.</p>\n'
-               '      </div>\n') % KAKAO
-    else:
-        act = ('      <div class="hero-act">\n'
-               '        <a class="hero-cta" href="%s" target="_blank" rel="noopener">무료 샘플 받기 <i aria-hidden="true">→</i></a>\n'
-               '        <a class="hero-alt" href="%s" target="_blank" rel="noopener">카톡으로 바로 묻기</a>\n'
-               '        <p class="hero-sub">칸 3개 + 채널 선택이면 끝납니다.</p>\n'
-               '      </div>\n') % (TALLY, KAKAO)
+def hero(eyebrow, h1, lede, items, extra=""):
+    act = ('      <div class="hero-act">\n'
+           '        <a class="hero-cta" href="%s" target="_blank" rel="noopener">무료 샘플 받기 <i aria-hidden="true">→</i></a>\n'
+           '        <a class="hero-alt" href="%s" target="_blank" rel="noopener">카톡으로 바로 묻기</a>\n'
+           '        <p class="hero-sub">칸 3개 + 채널 선택이면 끝납니다.</p>\n'
+           '      </div>\n') % (TALLY, KAKAO)
     return ('  <section class="hero">\n    <div class="hero-in">\n'
             '      <p class="eyebrow"><i></i>%s</p>\n      <h1>%s</h1>\n      <p class="hero-lede">%s</p>\n'
-            % (eyebrow, h1, lede)) + perk(agency) + extra + nums(items) + act + "    </div>\n  </section>\n"
+            % (eyebrow, h1, lede)) + perk() + extra + nums(items) + act + "    </div>\n  </section>\n"
 
 
 CMP_CSS = (".cmp1{margin-top:18px;border:1px solid #E0DCD4;border-radius:14px;overflow:hidden;background:#FBFAF7}"
@@ -105,14 +95,14 @@ CMP_CSS = (".cmp1{margin-top:18px;border:1px solid #E0DCD4;border-radius:14px;ov
            ".cmp1 .r:first-child>.k{display:none}.cmp1 .r>*{font-size:13.5px;padding:8px 14px 12px}.cmp1 .r:first-child>*{padding:10px 14px}}")
 
 
-def compare(agency):
+def compare():
     """인바운드 1초 비교표: 일반 실행사 vs 당사 4줄(고객이 다른 견적과 나란히 놓고 결정하도록)."""
     rows = [("채널 운영", "대행사 외주 재위탁", "직접 실행 · 대표 인스타 파워페이지 운영"),
             ("기본 혜택", "건당 단가만 청구",
              "카페·핫딜 <b>1+1</b>, 블로그→스레드·언론→블로그 <b>1+1</b> 무료 결합"),
             ("착수·소통", "영업일 2~3일 대기", "평일 16시 전 요청 당일 처리 · 담당자 직통"),
             ("원고·세팅", "추가 비용·별도 요청",
-             "대행사 양식에 맞춘 납품 · 가이드 링크로 작성" if agency else "업종 맞춤 기획 · 가이드 링크로 작성")]
+             "업종 맞춤 기획 · 가이드 링크로 작성")]
     body = "".join('      <div class="r" role="row"><b class="k">%s</b><span class="them">%s</span><span class="us">%s</span></div>\n' % r for r in rows)
     return ('\n    <section class="sec cmp1-sec" id="in-cmp">\n      <h2>다른 견적과 나란히 놓으면 차이가 보입니다.</h2>\n'
             '      <div class="cmp1" role="table" aria-label="일반 실행사와 강한사람들 비교">\n'
@@ -120,10 +110,8 @@ def compare(agency):
             + body + "      </div>\n    </section>\n")
 
 
-def why(sec_id, title, cards, agency):
-    cta = (('      <a class="why-cta" href="%s" target="_blank" rel="noopener">카톡으로 물량 보내기 <i aria-hidden="true">→</i></a>\n' % KAKAO)
-           if agency else
-           ('      <a class="why-cta" href="%s" target="_blank" rel="noopener">무료 샘플 받기 <i aria-hidden="true">→</i></a>\n' % TALLY))
+def why(sec_id, title, cards):
+    cta = '      <a class="why-cta" href="%s" target="_blank" rel="noopener">무료 샘플 받기 <i aria-hidden="true">→</i></a>\n' % TALLY
     body = "".join("        <article><h3>%s</h3><p>%s</p></article>\n" % c for c in cards)
     return ('\n    <section class="sec why-sec" id="%s">\n      <h2>%s</h2>\n      <div class="why">\n' % (sec_id, title)
             + body + "      </div>\n" + cta + "    </section>\n")
@@ -196,7 +184,7 @@ def merge_insta(p):
 
 def in1(src):
     p = merge_insta(general_parts(src))
-    top = hero(False, "(주)강한사람들 · 예전에 함께한 담당자께",
+    top = hero("(주)강한사람들 · 예전에 함께한 담당자께",
                "신상품 올렸는데 조용하면, <br><em>본 사람이 없는 겁니다.</em>",
                "인스타 221만에 먼저 띄우고, 스레드에서 말을 붙입니다.\n2단계 상품은 카페 글의 반응을 본 뒤 추천 글로 고칩니다.\n상품 링크 하나면 원고 샘플 1건부터 보냅니다.",
                [('<span data-count>221</span><small>만</small>', "대표 인스타 파워페이지 합산 팔로워"),
@@ -206,8 +194,8 @@ def in1(src):
     body = (why("in-new", "그 사이에 <br>세 가지가 늘었습니다.", [
                 ("대표 인스타 파워페이지 합산 221만 팔로워", '카페에 올리기 전에 <span class="fx-hl">먼저 눈에 띄게 만듭니다.</span> 일상의 모든것 64.6만부터 먹을까 9.2만까지 대표 파워페이지로 구성했습니다.'),
                 ("스레드 후킹 글", "첫 줄에서 손을 멈추게 하고 브랜드명은 마지막 타래에 꺼냅니다. 1건 20,000원부터, 최소 10건입니다."),
-                ("2단계 전환형", "일상 질문 글로 댓글을 먼저 모은 다음 추천 글로 고칩니다. 10건 25만 원부터입니다.")], False)
-            + compare(False)
+                ("2단계 전환형", "일상 질문 글로 댓글을 먼저 모은 다음 추천 글로 고칩니다. 10건 25만 원부터입니다.")])
+            + compare()
             + jump([("in-new", "새로 붙은 것"), ("t1-flow", "8단계"), ("t1-pkg", "패키지"), ("t1-insta", "인스타"), ("in-go", "시작하기")])
             + p["t1-flow"] + p["t1-expand"] + p["t1-pkg"] + p["t1-insta"]
             + mock("광고 본 사람이 검색창에 브랜드를 치면, 이렇게 보이는 것을 목표로 합니다.") + p["t1-weapon"]
@@ -215,7 +203,7 @@ def in1(src):
                 ("01", "상품 링크 보내기", "지금 팔고 있는 상품이나 이번에 밀고 싶은 것 하나만 알려 주면 됩니다."),
                 ("02", "비교 리포트와 맞춤 샘플 1건", "계약 얘기 전에 경쟁사 비교 리포트와 기획안·샘플부터 보냅니다. 비용은 없습니다."),
                 ("03", "30분 미팅", "서울 당산역 사무실·수도권 방문 또는 비대면 줌(Zoom)으로 합니다.")]))
-    return dict(agency=False, top=top, body=body,
+    return dict(top=top, body=body,
                 title="신상품 올렸는데 조용하면, 본 사람이 없는 겁니다 | 강한사람들",
                 desc="대표 인스타 파워페이지 합산 221만 팔로워, 스레드 후킹 글, 2단계 전환형까지. 상품 링크 하나면 원고 샘플 1건부터 보냅니다.",
                 cta=("FREE SAMPLE", "예전 그 상품, <br>지금 방식으로 1건 써 보겠습니다.",
@@ -224,7 +212,7 @@ def in1(src):
 
 def in3(src):
     p = merge_insta(general_parts(src))
-    top = hero(False, "(주)강한사람들 · 함께 작업한 담당자께",
+    top = hero("(주)강한사람들 · 함께 작업한 담당자께",
                "지금 브랜드 이름 쳐 보면 <br><em>첫 화면에 누구 글이 뜹니까?</em>",
                "원고 1건은 비용 없이 먼저 씁니다.\n업종 설명부터 다시 하실 필요 없이 링크 하나면 됩니다.\n동시에 맡는 곳은 100곳까지입니다.",
                [("1<small>건</small>", "무료 원고·기획 샘플"),
@@ -234,8 +222,8 @@ def in3(src):
     body = (why("in-now", "검색 첫 화면은 <br>매일 새 글로 바뀝니다.", [
                 ("경쟁 상품 글은 오늘도 올라옵니다", '브랜드 이름을 쳐 보면 <span class="fx-hl">누구 글이 먼저 보이는지</span> 바로 확인됩니다.'),
                 ("원고 방향부터 바로 잡습니다", "상품 링크와 이번에 밀 것 하나만 알려 주면 됩니다. 긴 설명 자료는 필요 없습니다."),
-                ("100곳까지만 맡습니다", "담당자 한 명한테 업체를 몰아주면 결국 원고가 다 복붙이 됩니다. 딱 감당할 수 있는 100곳만 받습니다. (도박·성인·불법 대출 제외)")], False)
-            + compare(False)
+                ("100곳까지만 맡습니다", "담당자 한 명한테 업체를 몰아주면 결국 원고가 다 복붙이 됩니다. 딱 감당할 수 있는 100곳만 받습니다. (도박·성인·불법 대출 제외)")])
+            + compare()
             + jump([("in-now", "이번에 할 것"), ("in-go", "진행 순서"), ("t1-flow", "8단계"), ("t1-pkg", "패키지"), ("t1-insta", "인스타")])
             + route("in-go", "Restart", "링크 받으면 이렇게 진행합니다.", [
                 ("01", "상품 링크 · 채널 확정", "1일차에 상담하고 채널을 정합니다."),
@@ -243,7 +231,7 @@ def in3(src):
                 ("03", "순차 발행 · 삭제 시 1회 재진행", "1개월 안에 삭제된 글은 기존 원고로 1회 무상 재진행합니다.")])
             + p["t1-flow"] + p["t1-expand"] + p["t1-pkg"] + p["t1-insta"]
             + mock("검색창에서 이렇게 보이는 것을 목표로 합니다.") + p["t1-weapon"])
-    return dict(agency=False, top=top, body=body,
+    return dict(top=top, body=body,
                 title="지금 브랜드 이름 쳐 보면 첫 화면에 누구 글이 뜹니까? | 강한사람들",
                 desc="원고 샘플 1건은 비용 없이 먼저 씁니다. 상품 링크 하나면 채널을 다시 잡습니다. 동시 관리 100곳 상한.",
                 cta=("FREE SAMPLE", "이번 주에 올릴 원고, <br>1건 먼저 써서 보냅니다.",
@@ -289,8 +277,6 @@ def agency_move(n):
 
 # ───────────────────────────────── 조립 ─────────────────────────────────
 def build(src, n, spec):
-    agency = spec["agency"]
-    kind = "4" if agency else "1"
     name = "proposal-in-%d.html" % n
 
     head = src[:src.index("\n<body")]
@@ -313,24 +299,14 @@ def build(src, n, spec):
     # 첫 줄이 길어 표지(3D 책) 아랫줄이 잘리지 않게 인바운드에서만 글자를 줄인다
     head = swap(head, "</head>", "<style>.bk .bk-t{font-size:.86em;line-height:1.4}.bk .bk-no{margin:.35em 0 .05em}.bk .bk-c li{line-height:1.3}@media (max-width:860px){.hero-in.has-bk>.bk{order:0}}.in-perk{margin:14px 0 4px;padding:12px 14px;border:1px solid #8FCBD2;color:#fff;font-weight:700;line-height:1.55;word-break:keep-all}.in-perk b{display:block;color:#8FCBD2;font-size:.82em}.in-perk span{display:block;margin-top:6px;font-weight:400;font-size:.86em;opacity:.85}" + CMP_CSS + "</style>\n</head>")
     top = src[src.index("<body"):src.index("\n<nav class=\"pv\"")]
-    top = swap(top, '<body data-type="1">', '<body data-type="%s">' % kind)
-    if agency:
-        top, c = re.subn(r'\r?\n[ \t]*<a class="spsample"[^\n]*?</a>', '', top)
-        if c != 1:
-            fail("대행사 상단 샘플 버튼 %d회" % c)
 
-    art = ('<article class="type" data-type="%s" data-cover="%d">\n%s\n  <div class="wrap">\n%s  </div>\n</article>\n'
-           % (kind, n, spec["top"], renumber(spec["body"])))
+    art = ('<article class="type" data-type="1" data-cover="%d">\n%s\n  <div class="wrap">\n%s  </div>\n</article>\n'
+           % (n, spec["top"], renumber(spec["body"])))
 
     k, h2, sub = spec["cta"]
-    if agency:
-        btns = ('      <a class="p" href="%s" target="_blank" rel="noopener">카카오 채널로 문의</a>\n'
-                '      <a href="tel:18009014">전화 1800-9014</a>\n') % KAKAO
-        note = "담당자 직통 <b>wkdwltjs26@strongpeople.co.kr</b>"
-    else:
-        btns = ('      <a class="p" href="%s" target="_blank" rel="noopener">무료 샘플 받기</a>\n'
-                '      <a href="%s" target="_blank" rel="noopener">카카오톡으로 문의</a>\n') % (TALLY, KAKAO)
-        note = "칸 3개 · 비용 없음 · 표기 금액은 <b>VAT 별도</b>"
+    btns = ('      <a class="p" href="%s" target="_blank" rel="noopener">무료 샘플 받기</a>\n'
+            '      <a href="%s" target="_blank" rel="noopener">카카오톡으로 문의</a>\n') % (TALLY, KAKAO)
+    note = "칸 3개 · 비용 없음 · 표기 금액은 <b>VAT 별도</b>"
     cta = ('<section class="cta" id="cta" aria-label="상담">\n  <div class="cta-in">\n    <div>\n'
            '      <p class="cta-k">%s</p>\n      <h2>%s</h2>\n      <p class="cta-s">%s</p>\n    </div>\n'
            '    <div class="cta-act">\n%s      <p class="cta-n">%s</p>\n    </div>\n  </div>\n</section>\n') % (k, h2, sub, btns, note)
@@ -355,7 +331,7 @@ def build(src, n, spec):
     html = html.replace("GezMLZ?source=outbound", "GezMLZ?source=inbound")
     html = html.replace("<!DOCTYPE html>", "<!DOCTYPE html>\n<!-- %s : tools/build_inbound.py 가 만든 파일. 직접 고치지 않는다. -->" % name, 1)
     html = re.sub(r'<script>\n/\* 실제 진행 사례 미니 프리뷰.*?</script>\n', '', html, flags=re.S)  # proposal 전용 사례 스크립트는 인바운드에 불필요
-    gate(name, html, agency)
+    gate(name, html)
     return name, html
 
 
@@ -365,14 +341,14 @@ def visible(html):
     return s
 
 
-def gate(name, html, agency):
+def gate(name, html):
     s = visible(html)
-    need = [PERK[agency][1], HOTDEAL, "네이버 카페"] + (["평일 16시 전 요청 건"] if agency else [])
+    need = [PERK[1], HOTDEAL, "네이버 카페"]
     miss = [w for w in need if w not in s]
     if miss:
         fail("%s 필수 문구 없음 %s" % (name, miss))
     s = s.replace("https://proposal.strongpeople-ad.com/", "")  # 웹 호스팅 도메인(og:image 절대주소)만 허용, 표기·메일은 계속 금지
-    bad = [w for w in BANNED + (AGENCY_BANNED if agency else []) if w.lower() in s.lower()]
+    bad = [w for w in BANNED if w.lower() in s.lower()]
     if bad:
         ctx = [s[max(0, s.lower().find(w.lower()) - 40): s.lower().find(w.lower()) + 30].replace("\n", " ") for w in bad[:4]]
         fail("%s 금지어 %s | %s" % (name, bad, ctx))
