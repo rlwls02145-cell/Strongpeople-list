@@ -161,7 +161,7 @@ def check_insta(html, sim):
     print(text)
 
 
-def insta_calc(html, offs):
+def insta_calc(html, offs, kakao, after=""):
     """인스타 8곳 묶음 계산기. 단가·팔로워는 #insta 표, 할인율은 공식 표에서 읽는다. 실시간 계산은 insta_calc.js."""
     rows = re.findall(r'<strong>([^<]+) <em>\(팔로워 ([\d.]+)만\)</em></strong><small>([^<]+)</small></span><span class="ig-p">(\d+)0,000원', html)
     if len(rows) != 8 or [n for n, _, _ in offs] != ["2개", "3개", "4개 이상"]:
@@ -176,26 +176,41 @@ def insta_calc(html, offs):
     tiles = "\n".join('   <label><input type="checkbox" autocomplete="off" value="%s" data-p="%s" data-f="%d"%s><span class="ic-n"><strong>%s</strong><span>(팔로워 %s만) %s</span></span><span class="ic-m"><b>%s만 원</b><small></small></span></label>' % (
         n, p, round(float(f) * 10), " checked" if (n, f, t, p) in first else "", n, f, t, p) for n, f, t, p in rows)
     return """ <div class="ic" id="calc" data-off="%s"><div>
-  <div class="ic-t"><h3 id="calcT">페이지별로 골라 담기</h3><button type="button" data-all="1">모두 선택 (8곳 · 221만)</button><button type="button" data-all="0">비우기</button></div>
   <p class="ic-g" data-c="g" aria-live="polite">1곳 더 담으면 %d%% 할인됩니다.</p>
-  <div class="ic-l" role="group" aria-labelledby="calcT">
+  <div class="ic-l" role="group" aria-label="올릴 인스타 페이지 고르기">
 %s
   </div></div>
   <div class="ic-r"><h3 data-c="n">2곳 선택</h3><p class="ic-w"><s data-c="o">%d만 원</s><mark data-c="r">%d%% 할인</mark></p><p class="ic-p" data-c="p">%d만 원</p><div class="ic-b" aria-hidden="true"><i style="width:%d%%"></i></div>
    <dl><div><dt>절감 금액</dt><dd class="y" data-c="v">%d만 원</dd></div><div><dt>팔로워 합계</dt><dd data-c="f">%s만</dd></div><div><dt>무료 스토리</dt><dd data-c="s">2회</dd></div></dl>
-   <a class="b b2" data-k="" href="https://pf.kakao.com/_xezeMn" target="_blank" rel="noopener">이 조합으로 카톡 상담하기</a></div>
-  <p class="note">묶음 할인이 적용된 업로드비이며 VAT 별도입니다. <br>아래 업종별 패키지는 금액이 따로 정해져 있습니다.</p>
- </div>""" % (",".join(map(str, rate)), rate[2], tiles, total, rate[1], pay, 100 - rate[1], total - pay, fans / 10)
+   <a class="b b2" data-k="" href="https://pf.kakao.com/%s" target="_blank" rel="noopener">이 조합으로 카톡 상담하기</a></div>
+  <p class="note">묶음 할인이 적용된 업로드비이며 VAT 별도입니다. %s</p>
+ </div>""" % (",".join(map(str, rate)), rate[2], tiles, total, rate[1], pay, 100 - rate[1], total - pay, fans / 10, kakao, after)
+
+
+def bundle_offs(html):
+    """2·3·4곳 이상 할인율. sns-products.html 의 공식 표를 읽고 #insta 구역과 같은지 본다."""
+    pack = one(r"id:'pack-cross'(.*?)\n  \}", read(ROOT / "sns-products.html"), "카테고리 패키지")
+    offs = re.findall(r"\['([^']+) 묶으면','(\d+%)','([^']+)'\]", one(r"off:\[(.*?)\]\],", pack, "묶음 할인") + "]")
+    if [o[1] for o in offs] != re.findall(r"<b>(\d+%)</b>", one(r'<ul class="cross".*?</ul>', html, "묶음 할인")) or len(offs) != 3:
+        fail("묶음 할인율이 인스타 구역과 다름: %s" % offs)
+    return pack, offs
+
+
+def off_list(offs):
+    return "".join("<li><b>%s</b><strong>%s</strong><span>%s</span></li>" % (r, n.replace("개", "곳"), s) for n, r, s in offs)
+
+
+def insta_fold(html):
+    """통합·핫딜·대행사 #budget 맨 아래의 접힌 계산기. 카톡은 본사 채널."""
+    offs = bundle_offs(html)[1]
+    return (' <details class="bf" id="budget-insta"><summary><strong>인스타 여러 곳에 같이 올릴 때</strong><span>최대 20%% 할인 · 팔로워 221만</span></summary><div>\n'
+            ' <ul class="off" aria-label="묶음 할인">%s</ul>\n%s\n </div></details>\n') % (off_list(offs), insta_calc(html, offs, "_dMQyG"))
 
 
 def insta_budget(html, tabs):
     """인스타 업종별 패키지. 금액·할인율·안내문은 모두 sns-products.html 의 공식 표에서 읽고 화면에 손으로 적지 않는다."""
-    sns = read(ROOT / "sns-products.html")
-    pack = one(r"id:'pack-cross'(.*?)\n  \}", sns, "카테고리 패키지")
-    offs = re.findall(r"\['([^']+) 묶으면','(\d+%)','([^']+)'\]", one(r"off:\[(.*?)\]\],", pack, "묶음 할인") + "]")
-    if [o[1] for o in offs] != re.findall(r"<b>(\d+%)</b>", one(r'<ul class="cross".*?</ul>', html, "묶음 할인")) or len(offs) != 3:
-        fail("묶음 할인율이 인스타 구역과 다름: %s" % offs)
-    off = "".join("<li><b>%s</b><strong>%s</strong><span>%s</span></li>" % (r, n.replace("개", "곳"), s) for n, r, s in offs)
+    pack, offs = bundle_offs(html)
+    off = off_list(offs)
     btns, panels = [], []
     for i, t in enumerate(tabs):
         rows, note = one(r"\{title:'%s'.*?rows:\[(.*?)\n       \], note:'([^']+)'" % re.escape(t["title"]), pack, t["title"])
@@ -229,7 +244,7 @@ def insta_budget(html, tabs):
             i, pick["n"], pick["p"], pick["o"], pick["v"], i, " hidden" if i else "", t["tab"], "\n".join(labels), note,
             pick["n"], pick["w"], pick["p"], pick["o"], pick["v"], pick["t"]))
     html = swap(html, "{{insta_off}}", off)
-    html = swap(html, "{{insta_calc}}", insta_calc(html, offs))
+    html = swap(html, "{{insta_calc}}", insta_calc(html, offs, "_xezeMn", "<br>아래 업종별 패키지는 금액이 따로 정해져 있습니다."))
     return swap(html, "{{insta_packs}}", ' <div class="seg" role="tablist" aria-label="업종 고르기">%s</div>\n' % "".join(btns) + "\n".join(panels))
 
 
@@ -247,6 +262,10 @@ def build(src, common, v):
         sec[key] = read(PARTS / name)
     sec["budget"] = re.sub(r"\{\{cells (\d+) (\d+) (\d+)\}\}", cells, sec["budget"])
     print("[검산] %s (1칸 = %s)\n%s" % (v["out"], "정가 %d원" % v["bar_won"] if v["bar_won"] else "1건", check_budget(sec["budget"], common, v["bar_first"], v["bar_won"])))
+    if "insta_packs" not in v and 'id="calc"' not in sec["budget"]:  # 예산 구역을 따로 쓰는 제안서에도 같은 계산기
+        sec["budget"] = swap(sec["budget"], "</div></section>", insta_fold(src) + "</div></section>")
+    if "insta_packs" in v:  # 인스타는 자기 계산기를 위에 펼쳐 두므로 공통 접이식은 뺀다
+        sec["budget"] = swap(sec["budget"], insta_fold(src), "")
     old_hero = one(r"  <h1>.*?</h1>\n  <p class=\"lead\">.*?</p>\n", sec["first"], "첫 화면 제목")
     sec["first"] = swap(sec["first"], old_hero, read(PARTS / v["hero"]))
     if v["channel_first"]:
@@ -318,6 +337,9 @@ def main():
     for w in conf["common"]["banned_all"]:
         if w in src:
             fail("공통 원본에 폐지 문구: " + w)
+    for what, part in (("계산기 블록", insta_fold(src)), ("계산기 스크립트", read(PARTS / "insta_calc.js")), ("계산기 스타일", read(PARTS / "calc.css"))):
+        if src.count(part) != 1:
+            fail("공통 원본의 %s 이 단가·할인율·calc 파일과 다름" % what)
     done = {v["out"]: build(src, conf["common"], v) for v in conf["variants"].values()}
     pool = dict(done, **{SRC.name: src})
     done.update((v["out"], inbound(pool[v["from"]], v)) for v in conf["inbound"].values())

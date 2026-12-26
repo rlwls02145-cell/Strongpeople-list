@@ -1,4 +1,5 @@
   /* 인스타 8곳 묶음 계산기: 할인율은 빌드가 data-off 에 넣은 공식 표(1·2·3·4곳 이상)만 쓴다 */
+  var last;
   (function () {
     var c = id('calc'); if (!c) return;
     var box = $('input', c), off = c.dataset.off.split(',').map(Number), steps = $('.off li'), k = c.querySelector('a[data-k]');
@@ -25,18 +26,12 @@
       k.dataset.k = n ? '대표 인스타 ' + n + '곳(' + on.map(function (x) { return x.value; }).join(' / ') + ') · 팔로워 합계 ' + f + ' · ' + won(now) +
         '(정가 ' + won(sum) + (r ? ', ' + r + '% 할인, ' + cut + ' 절감' : '') + ', 업로드비 기준, VAT 별도) · 스토리 ' + n + '회 무료' : '';
       if (!from) return;
-      if (!n) { /* 업종 패키지를 고른 바는 그대로 두고, 이 계산기가 띄운 바만 닫는다 */
-        if (last && c.contains(last)) { qb.hidden = true; document.documentElement.classList.remove('qb-on'); }
-        return;
-      }
+      if (!n) { qb.hidden = true; document.documentElement.classList.remove('qb-on'); return; }
       last = from; id('qbA').textContent = '인스타 ' + n + '곳'; id('qbN').textContent = (r ? r + '% 할인 ' : '') + won(now);
       id('qbD').textContent = (r ? '정가 ' + won(sum) + ' · ' + cut + ' 절감 · ' : '') + '팔로워 ' + f;
       var a = qb.querySelector('[data-k]'); a.dataset.k = k.dataset.k; a.href = k.href;
       qb.hidden = false; document.documentElement.classList.add('qb-on');
     }
     box.forEach(function (x) { x.addEventListener('change', function () { draw(x); }); });
-    $('button[data-all]', c).forEach(function (b) {
-      b.addEventListener('click', function () { box.forEach(function (x) { x.checked = b.dataset.all === '1'; }); draw(b); });
-    });
     draw();
   })();
