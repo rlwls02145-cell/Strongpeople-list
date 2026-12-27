@@ -497,11 +497,11 @@ def v2(html, kind):
 # 정식 주소 4종(proposal-final|hotdeal|agency|insta.html)만 따로 정리한다(2026-12-28 대표 확정). opus·인바운드·v2 는 그대로다.
 # 단가·패키지·계산기·사례는 공통 원본 것이 그대로 들어온다
 FINAL_AS = "1개월 안에 지워지면 무료로 다시 올려 드립니다"
-FINAL = {  # 첫 화면 큰 글씨 / 부제 / 큰 글씨 크기 / 회사 이름(창 제목, 공유 미리보기)
-    "final": ("1+1", "카페 · 핫딜 · 블로그 · 기사까지&nbsp;— 검색했을 때 보여야 팔립니다.", "clamp(72px,7.2vw,112px)", "강한사람들", "(주)강한사람들"),
-    "hotdeal": ("핫딜 1+1", "1건부터 바로, 특가 잡았을&nbsp;때 반응부터 당겨 드립니다.", "clamp(min(62px,16vw),6.4vw,100px)", "강한사람들", "(주)강한사람들"),
-    "agency": ("전부 1+1", "카페 · 핫딜 · 블로그 · 기사, 제안서에&nbsp;넣으실 물량이 2배 됩니다.", "clamp(min(62px,16vw),6.4vw,100px)", "강한사람들", "(주)강한사람들"),
-    "insta": ("221만 팔로워", "팔로워가 클수록 반응이 다릅니다. 스토리/하이라이트 1회 무료.", "clamp(min(50px,12.8vw),5.4vw,84px)", "그느드컴퍼니", "그느드컴퍼니"),
+FINAL = {  # 첫 화면 큰 글씨 / 부제 / 큰 글씨 크기(1060px 이하, 1061px 이상) / 회사 이름(창 제목, 공유 미리보기)
+    "final": ("1+1", "카페 · 핫딜 · 블로그 · 기사까지&nbsp;— 검색했을 때 보여야 팔립니다.", ("clamp(72px,24vw,112px)", "min(150px,24vw - 136px)"), "강한사람들", "(주)강한사람들"),
+    "hotdeal": ("핫딜 1+1", "1건부터 바로, 특가 잡았을&nbsp;때 반응부터 당겨 드립니다.", ("clamp(min(66px,17vw),9vw,100px)", "min(128px,22vw - 135px)"), "강한사람들", "(주)강한사람들"),
+    "agency": ("전부 1+1", "카페 · 핫딜 · 블로그 · 기사, 제안서에&nbsp;넣으실 물량이 2배 됩니다.", ("clamp(min(66px,17vw),9vw,100px)", "min(128px,22vw - 135px)"), "강한사람들", "(주)강한사람들"),
+    "insta": ("221만 팔로워", "팔로워가 클수록 반응이 다릅니다. 스토리/하이라이트 1회 무료.", ("clamp(min(60px,15.2vw),8vw,84px)", "min(106px,15.3vw - 92px)"), "그느드컴퍼니", "그느드컴퍼니"),
 }
 FINAL_NOAS = "1+1로 더 올린 무료 글과 링크를 따로 넣은 카페 바이럴 글은 A/S 대상에서 제외됩니다"
 FINAL_WHEN = {  # 단가를 누르기 전에도 보이는 글: 채널 규모 / 이럴 때 / 1+1 로 더 주는 것 / 조건(2026-12-28 대표 지시로 5칸 복원)
@@ -535,12 +535,67 @@ FINAL_LINES = {  # 단가를 눌렀을 때: (1+1 조건, 짧은 줄, 남길 링�
     "blog": ("블로그 1건마다 스레드 1건 더 (원고 포함)", ["사진 4장 · 300자 이상", "하루 5건부터 나눠 발행", "글 제목으로 검색되는 상품"], ["단가 상세", "진행 사례"]),
     "press": ("기사 1건마다 블로그 1건 더", ["수상 · 신제품 출시 · 이벤트 소식으로 진행", "원고 먼저 확인 후 송출", "송출 확인 후 정산"], ["116개 매체 단가표", "진행 사례"]),
 }
+# 인스타 8곳에 보일 게시물(2026-12-28 대표 지시: 잘 나온 것만 1~3개). 제목·수치는 레퍼런스 인스타 탭 파일에서 그대로 읽는다.
+# 고른 기준: 공유 5천 이상을 많은 순서로 3개까지. old = 레퍼런스 파일에 더 센 글이 없어 남긴 기존 글
+FINAL_IG = {
+    "일상의 모든것": ["DTSSmg4lbe_", "DJak_0ssaV8", "DIkqheopTwz"],
+    "남녀생활백서": ["DU0CAMtgRPO", "DU19jGHjOCt", "DUXYnueDMD2"],
+    "여행, 여기서 행복할 것": ["old:DAvHUUgyztI", "old:DAQXxdEybHB", "DJI-3o-NXUV"],
+    "이슈포인트": ["DUpFkv-DdhZ", "DUm1Y6YijvM", "DVAQu5VjfYC"],
+    "오늘밥뭐먹을래": ["DWQg4i_DZxi", "DIfg8AwvBDC"],
+    "일상기록": ["DTwwvJ0E4u7", "DTughB5kyEL", "DT2BIzclPgD"],
+    "꽃분이": ["DUmgx-SlD9s", "DTzw9EniKUt"],
+    "먹을까": ["old:Df3fZAYGkPq", "DJavOAjOK0W"],
+}
+
+IG_SHOW = ["조회", "공유", "저장", "좋아요", "댓글"]  # references 인스타 탭과 같은 기준: 이 순서로 있는 숫자 2개만
+
+
+def insta_picks(html):
+    """인스타 8곳 카드 안의 게시물 목록을 FINAL_IG 로 바꾼다. 파일에 없는 글이나 다른 계정 글이면 멈춘다."""
+    pool = {re.search(r"/(?:p|reel)/([\w-]+)", x["url"])[1]: x for x in json.loads(read(ROOT / "assets" / "insta_pis_public.json"))["items"]}
+    cards = re.findall(r'<details class="ig">.*?</details>', html, re.S)
+    if len(cards) != len(FINAL_IG):
+        fail("인스타 카드 %d개(기대 %d개)" % (len(cards), len(FINAL_IG)))
+    for card in cards:
+        name = one(r"<strong>(.*?) <em>", card, "인스타 카드 이름")
+        rows = []
+        for code in FINAL_IG[name]:
+            if code.startswith("old:"):
+                rows.append(one(r'<li><a href="[^"]*/%s/"(?:(?!</li>).)*</li>' % re.escape(code[4:]), card, name + " 기존 글"))
+                continue
+            x = pool.get(code)
+            if not x or x["channel"] != re.sub(r"[ ,]", "", name):
+                fail("인스타 레퍼런스에 없는 글: %s %s" % (name, code))
+            rows.append('<li><a href="%s" target="_blank" rel="noopener"><b>%s</b><span>%s</span><i aria-hidden="true">↗</i></a></li>' % (
+                x["url"].split("?")[0], x["title"].replace("&", "&amp;"), " · ".join([b for k in IG_SHOW for b in x["badges"] if b.startswith(k + " ")][:2])))
+        html = swap(html, card, re.sub(r'<ul class="ig-g">.*?</ul>', lambda m: '<ul class="ig-g pk">%s</ul>' % "".join(rows), card, flags=re.S))
+    return html
+
+
 FINAL_CSS = """/* 정식 제안서: 첫 화면 1+1, 업체 링크를 푸는 동안 가림, 채널 규모·명함 1장 */
 .hero h1 em{display:inline-block;padding:.06em .2em .1em;border-radius:.16em;background:var(--free);font-size:@SIZE@;font-style:normal;white-space:nowrap;font-weight:850;letter-spacing:-.06em;line-height:1}
 .hero h1 .n1{display:block;margin-bottom:.5em;font-size:clamp(25px,2.6vw,40px);line-height:1.25;overflow-wrap:anywhere}.hero h1 .n1 span{display:block}.hero .lead,.hero .meet{text-wrap:balance}
 .hero .lead{margin-top:26px;color:var(--ink);font-size:clamp(20px,1.8vw,27px);font-weight:700;letter-spacing:-.035em;line-height:1.45}
 .wait .hero .hg{visibility:hidden}.facts{grid-template-columns:minmax(0,1fr)}.bc{grid-template-columns:minmax(0,520px)}
-@media (max-width:700px){.bc{grid-template-columns:minmax(0,1fr)}.hero .lead{margin-top:20px}}
+/* 첫 화면: 글과 예시 화면을 같은 바탕에 올리고 큰 글씨 -> 부제 -> 버튼 -> 예시 화면 순서로 읽히게 한다 */
+.hero{background:radial-gradient(60% 90% at 82% 46%,#C9D5FF 0,rgba(201,213,255,0) 72%),linear-gradient(180deg,#EDF1FF,#F6F8FF)}
+.hero .hg{padding-bottom:clamp(28px,3vw,44px)}.hero .small{color:#3D4459}
+.hero .sim{border-color:#C3CEF7;box-shadow:0 34px 70px -30px rgba(13,27,107,.5)}
+@media (min-width:1061px){
+ .hero .hg{gap:clamp(40px,4.4vw,64px);padding-top:32px}.hero h1 em{font-size:@WIDE@}
+ .hero .lead{margin-top:28px;font-size:min(34px,2.36vw);font-weight:750;line-height:1.36}
+ .hero .btns{margin-top:30px}.hero .btns .b{min-height:62px;font-size:19px}.hero .btns+.small{margin-top:20px}
+ .hero .is-c{height:192px}
+}
+@media (max-width:700px){
+ .bc{grid-template-columns:minmax(0,1fr)}.hero .hg{padding-top:18px;gap:18px}.hero .lead{margin-top:14px;font-size:21px;line-height:1.38}
+ .hero .btns{margin-top:16px}.hero .btns+.small{margin-top:12px}.hero .small{font-size:13.5px;line-height:1.5;letter-spacing:-.03em}
+ .hero .sim{padding:11px}.hero .st{margin-bottom:9px;padding:4px}.hero .st button{min-height:44px}.hero .q{height:52px}.hero .eg,.hero .is-eg{margin-top:6px}.hero .sws,.hero .is-sws{margin:6px 0 8px}
+}
+/* 인스타 8곳 대표 게시물: 제목 + 반응 수치 */
+.ig-g.pk a{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 16px}.ig-g.pk b{grid-area:1/1;padding:0;background:none;color:var(--ink);font-size:16px;text-align:left}
+.ig-g.pk span{grid-area:2/1;color:var(--blue);font-size:15px}.ig-g.pk i{grid-area:1/2/3/3}
 </style>
 <script>if(/[?&]c=[\\w-]{22}(&|$)/.test(location.search)){document.documentElement.classList.add('wait');setTimeout(function(){document.documentElement.classList.remove('wait')},1500)}</script>
 """
@@ -587,7 +642,7 @@ def final(html, kind):
     html = sub(r"(?:  var slots = [^\n]*\n  if \(!slots\) halted = true;\n  else if|  if) \(still\) fill\(\);\n  else if [^\n]*\n  else new Inter[^\n]*\n", "  fill();\n", "네이버 미리보기")
     html = sub(r"  if \(still\) iall\(true\);\n  else if [^\n]*\n  else new Inter[^\n]*'\.is-g'\)\);\n", "  iall(true);\n", "인스타 미리보기")
     # 업체 이름으로 열기(?c=). 푸는 방식은 v2 와 같고 제목만 1+1 위에 얹는다
-    put("</style>\n</head>", (V2_TOC if kind in ("hotdeal", "insta") else "") + FINAL_CSS.replace("@SIZE@", size) + "</head>")
+    put("</style>\n</head>", (V2_TOC if kind in ("hotdeal", "insta") else "") + FINAL_CSS.replace("@SIZE@", size[0]).replace("@WIDE@", size[1]) + "</head>")
     put("  function name() {", V2_SLOT.lstrip("\n") + "\n  function name() {")
     put("    $('[data-b]').forEach", "    slotText(n);\n    $('[data-b]').forEach")
     js = sub(r"      h\.textContent = [^\n]*\n", """      var t = document.createElement('span'); t.className = 'n1'; t.textContent = @NAME@ + '@ONE@ ';
@@ -624,6 +679,8 @@ def final(html, kind):
     if agency:  # 1+1 조건은 각 상품을 눌렀을 때 나온다
         put("<span>카페 스탠다드와 스레드 1·2단계는 1+1이 없습니다.</span>", "")
 
+    html = insta_picks(html)
+
     # 카페 글 A/S 는 한 줄 + 제외 조건 한 줄
     put("플레이스 캡처·링크가 들어가고, 링크가 있어도 A/S 됩니다.", "플레이스 캡처·링크가 들어갑니다.")
     put("1개월 안에 삭제되면 1회 무료로 다시 올려 드립니다.", FINAL_AS + ".")
@@ -638,7 +695,7 @@ def final(html, kind):
     html = sub(r' <div class="fa r"><h2>크몽 거래 실적</h2>.*?</dl></div>\n', "", "크몽 실적")
     put('aria-label="거래 실적과 채널 규모"', 'aria-label="채널 규모"')
     html = sub(r' <figure class="bc-%s">.*?</figure>\n' % ("j" if insta else "p"), "", "다른 담당자 명함")
-    for w in ("크몽", "VIP", "장지선" if insta else "박지현", "양해", "후기가 없다면", "약속해 드리기", "A/S 제외", "1회 무료로 다시", "@NAME@", "@ONE@", "@SIZE@", "@FILL@"):
+    for w in ("크몽", "VIP", "장지선" if insta else "박지현", "양해", "후기가 없다면", "약속해 드리기", "A/S 제외", "1회 무료로 다시", "@NAME@", "@ONE@", "@SIZE@", "@WIDE@", "@FILL@"):
         if w in html:
             fail("정식 제안서: 남으면 안 되는 문구 " + w)
     if insta and "강한사람들" in re.sub(r"<!--.*?-->", "", html, flags=re.S):
