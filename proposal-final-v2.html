@@ -997,15 +997,22 @@ if(/[?&]c=[\w-]{22}(&|$)/.test(location.search)){document.documentElement.classL
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); ask();
 })();
 </script>
-<script>/* 주소에 source 가 있으면 신청 버튼에도 같은 값을 넣는다. 없으면 outbound 그대로. */
+<script>/* 주소에 source 가 있으면 신청 버튼과 안쪽 링크에도 같은 값을 넣는다. 없으면 outbound 그대로.
+   inbound 면 proposal-final 과 같은 재거래 첫 인사(assets/inbound.js 의 final)를 쓴다. */
 (function () {
   var s = new URLSearchParams(location.search).get('source');
   if (!/^[\w-]+$/.test(s || '')) return;
-  [].forEach.call(document.querySelectorAll('a[href*="tally.so/r/GezMLZ"]'), function (a) {
-    a.setAttribute('href', a.getAttribute('href').replace(/([?&]source=)[\w-]+/, '$1' + s));
+  [].forEach.call(document.querySelectorAll('a[href]'), function (a) {
+    var h = a.getAttribute('href');
+    if (h.indexOf('tally.so/r/GezMLZ') > -1) a.setAttribute('href', h.replace(/([?&]source=)[\w-]+/, '$1' + s));
+    else if (/^\.\/[\w-]*\?/.test(h) && h.indexOf('source=') < 0) a.setAttribute('href', h.replace(/(#|$)/, '&source=' + s + '$1'));
   });
+  if (s !== 'inbound') return;
+  window.SPIN = true;   // 카톡 복사 첫 줄에 '다시' 를 넣는다
+  document.title = '다시 인사드립니다. 검색하면 후기부터 나오게 | 강한사람들';
+  var p = document.querySelector('p.lead');
+  p.firstChild.nodeValue = p.firstChild.nodeValue.replace('검색까지 한 분을 놓치면 아깝습니다.', '다시 인사드립니다, 강한사람들입니다. 요즘도 이런 말 들으시나요?');
 })();</script>
-<script src="./assets/inbound.js?v=1"></script>
 <script src="./assets/apply.js?v=9" defer></script>
 <script src="./assets/track.js?v=6" defer></script>
 </body>

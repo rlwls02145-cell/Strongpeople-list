@@ -1,4 +1,5 @@
 # 결정 로그 (날짜 | 결정 | 이유)
+- 2026-12-27 (대표 지시): `proposal-final-v2`의 `?source=inbound` 첫 인사·안쪽 링크 source 이어받기는 이 파일 안에서 처리한다(공용 `inbound.js` 미사용). `variants.json`의 inbound final 문구를 고치면 같이 고친다.
 - 2026-12-27 (대표 지시): 통합 제안서 `proposal-final-v2` 게시(noindex, 연결 없음). 첫 화면만 핫딜 v2 방식(1+1 4칸·업체 링크 ?c=·예시 표시), 그 아래는 proposal-final과 동일(단가를 고치면 같이 고친다). 예시의 체험담 말투 문장(직접 써봤더니·내돈내산 등)은 이 파일만 안내문으로 교체.
 - 2026-12-27 (대표 지시): 핫딜 시안 `proposal-hotdeal-v2` 채택. 업체별 화면도 핫딜 칸을 맨 위에 채워 두고(제목 밑 상자 폐지), 빈칸은 "…를 더하면"(누르면 채움), 업체 예시 핫딜 글은 판매처·구성·가격·쿠폰만, og:image `assets/og-hotdeal-v2.png`. 기존 `proposal-hotdeal`은 유지.
 - 2026-12-27 (WEB-SOURCE-INBOUND-FIX-1227): 일반 제안서 주소의 `?source=inbound`는 재거래용 문구·source=inbound로 전환(`assets/inbound.js`는 빌드 생성). `apply.js`는 주소의 inbound를 링크 기본값보다 우선. 옛 inbound 주소는 유지.
