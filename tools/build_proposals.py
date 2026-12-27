@@ -541,10 +541,10 @@ FINAL_IG = {
     "일상의 모든것": ["DTSSmg4lbe_", "DJak_0ssaV8", "DIkqheopTwz"],
     "남녀생활백서": ["DU0CAMtgRPO", "DU19jGHjOCt", "DUXYnueDMD2"],
     "여행, 여기서 행복할 것": ["old:DAvHUUgyztI", "old:DAQXxdEybHB", "DJI-3o-NXUV"],
-    "이슈포인트": ["DUpFkv-DdhZ", "DUm1Y6YijvM", "DVAQu5VjfYC"],
+    "이슈포인트": ["DIV73IHttbP", "DUm1Y6YijvM", "DVAQu5VjfYC"],
     "오늘밥뭐먹을래": ["DWQg4i_DZxi", "DIfg8AwvBDC"],
     "일상기록": ["DTwwvJ0E4u7", "DTughB5kyEL", "DT2BIzclPgD"],
-    "꽃분이": ["DUmgx-SlD9s", "DTzw9EniKUt"],
+    "꽃분이": ["DIngirWKGu1"],
     "먹을까": ["old:Df3fZAYGkPq", "DJavOAjOK0W"],
 }
 
