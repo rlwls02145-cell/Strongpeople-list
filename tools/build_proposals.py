@@ -498,10 +498,29 @@ def v2(html, kind):
 # 단가·패키지·계산기·사례는 공통 원본 것이 그대로 들어온다
 FINAL_AS = "1개월 안에 지워지면 무료로 다시 올려 드립니다"
 FINAL = {  # 첫 화면 큰 글씨 / 부제 / 큰 글씨 크기 / 회사 이름(창 제목, 공유 미리보기)
-    "final": ("1+1", "카페 · 핫딜 · 블로그 · 기사까지&nbsp;— 검색했을 때 보여야 팔립니다.", "clamp(96px,11vw,172px)", "강한사람들", "(주)강한사람들"),
-    "hotdeal": ("핫딜 1+1", "1건부터 바로, 특가 잡았을 때 반응부터 당겨 드립니다.", "clamp(min(84px,21vw),10vw,150px)", "강한사람들", "(주)강한사람들"),
-    "agency": ("전부 1+1", "카페 · 핫딜 · 블로그 · 기사, 제안서에 넣으실 물량이 2배 됩니다.", "clamp(min(84px,21vw),10vw,150px)", "강한사람들", "(주)강한사람들"),
-    "insta": ("221만 팔로워", "팔로워가 클수록 반응이 다릅니다. 스토리/하이라이트 1회 무료.", "clamp(min(60px,15.4vw),7.2vw,110px)", "그느드컴퍼니", "그느드컴퍼니"),
+    "final": ("1+1", "카페 · 핫딜 · 블로그 · 기사까지&nbsp;— 검색했을 때 보여야 팔립니다.", "clamp(72px,7.2vw,112px)", "강한사람들", "(주)강한사람들"),
+    "hotdeal": ("핫딜 1+1", "1건부터 바로, 특가 잡았을&nbsp;때 반응부터 당겨 드립니다.", "clamp(min(62px,16vw),6.4vw,100px)", "강한사람들", "(주)강한사람들"),
+    "agency": ("전부 1+1", "카페 · 핫딜 · 블로그 · 기사, 제안서에&nbsp;넣으실 물량이 2배 됩니다.", "clamp(min(62px,16vw),6.4vw,100px)", "강한사람들", "(주)강한사람들"),
+    "insta": ("221만 팔로워", "팔로워가 클수록 반응이 다릅니다. 스토리/하이라이트 1회 무료.", "clamp(min(50px,12.8vw),5.4vw,84px)", "그느드컴퍼니", "그느드컴퍼니"),
+}
+FINAL_WHEN = {  # 단가를 누르기 전에도 보이는 글: 채널 규모 / 이럴 때(2026-12-28 대표 지시로 복원)
+    "cafe": ("네이버 카페 3,000개+", "검색해도 후기가 안 나올 때"),
+    "hotdeal": ("핫딜 채널 160개+", "특가 걸고 빨리 팔아야 할 때"),
+    "thread": ("1~3단계", "브랜드가 아직 덜 알려졌을 때"),
+    "blog": ("계정 등급 4종", "검색해도 블로그 글이 없을 때"),
+    "press": ("116개 매체", "회사 기사가 하나도 없을 때"),
+}
+FINAL_H2 = {  # 구역 큰 제목: 원래 제목 -> 짧은 이름(2026-12-28 대표 지시)
+    "all": [("팔로워 합쳐 221만, <br>인스타 8곳에 올립니다.", "인스타 8곳 · 팔로워&nbsp;221만")],
+    "final": [("카페 글 한 건에 <br>13,000원부터입니다.", "채널별 단가 · 1+1"), ("쓸 만한 사진이 없으면 <br>촬영부터 합니다.", "기획 · 촬영 · 제작"),
+              ("예산별로 <br>이렇게 넣습니다.", "예산별 추천 구성"), ("업종별로 <br>실제 올린 글입니다.", "실제 진행 사례")],
+    "hotdeal": [("핫딜은 1건부터 <br>바로 시작합니다.", "핫딜 단가 · 1건부터&nbsp;1+1"), ("쓸 만한 사진이 없으면 <br>촬영부터 합니다.", "기획 · 촬영 · 제작"),
+                ("핫딜 위주로, <br>예산별로 이렇게 넣습니다.", "핫딜 예산별 구성"), ("업종별로 <br>실제 올린 글입니다.", "실제 진행 사례")],
+    "agency": [("견적서에 바로 넣으실 <br>채널별 단가입니다.", "대행사 견적 단가 · 전부&nbsp;1+1"), ("글 삭제, 보고서, 원고 수정. <br>이렇게 처리합니다.", "A/S · 보고서 · 수정&nbsp;기준"),
+               ("고객사 사진이 없으면 <br>촬영부터 합니다.", "기획 · 촬영 · 제작"), ("맡고 계신 브랜드에 <br>예산별로 이렇게 넣습니다.", "예산별 추천 구성"),
+               ("맡고 계신 업종으로 <br>실제 올린 글입니다.", "실제 진행 사례")],
+    "insta": [("쓸 만한 사진이 없으면 <br>촬영부터 합니다.", "기획 · 촬영 · 제작"), ("인스타 보고 검색했을 때 <br>나올 글도 올립니다.", "검색 채널 단가 · 1+1"),
+              ("인스타 여러 곳에 같이 올리면 <br>최대 20% 할인됩니다.", "인스타 묶음 할인 · 최대&nbsp;20%"), ("업종별로 <br>실제 올린 글입니다.", "실제 진행 사례")],
 }
 FINAL_LINES = {  # 단가를 눌렀을 때: (1+1 조건, 짧은 줄, 남길 링크)
     "cafe": ("디럭스부터 1건마다 다른 카페에 1건 더",
@@ -518,8 +537,9 @@ FINAL_LINES = {  # 단가를 눌렀을 때: (1+1 조건, 짧은 줄, 남길 링�
 FINAL_CSS = """/* 정식 제안서: 첫 화면 1+1, 업체 링크를 푸는 동안 가림, 채널 규모·명함 1장 */
 .hero h1 em{display:inline-block;padding:.06em .2em .1em;border-radius:.16em;background:var(--free);font-size:@SIZE@;font-style:normal;white-space:nowrap;font-weight:850;letter-spacing:-.06em;line-height:1}
 .hero h1 .n1{display:block;margin-bottom:.5em;font-size:clamp(25px,2.6vw,40px);line-height:1.25;overflow-wrap:anywhere}.hero h1 .n1 span{display:block}.hero .lead,.hero .meet{text-wrap:balance}
+.hero .lead{margin-top:26px;color:var(--ink);font-size:clamp(20px,1.8vw,27px);font-weight:700;letter-spacing:-.035em;line-height:1.45}
 .wait .hero .hg{visibility:hidden}.facts{grid-template-columns:minmax(0,1fr)}.bc{grid-template-columns:minmax(0,520px)}
-@media (max-width:700px){.bc{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.bc{grid-template-columns:minmax(0,1fr)}.hero .lead{margin-top:20px}}
 </style>
 <script>if(/[?&]c=[\\w-]{22}(&|$)/.test(location.search)){document.documentElement.classList.add('wait');setTimeout(function(){document.documentElement.classList.remove('wait')},1500)}</script>
 """
@@ -578,12 +598,18 @@ def final(html, kind):
     # 신청 출처: 아웃바운드·인바운드가 같은 화면을 보고 source 만 신청서로 넘긴다
     put('<script src="./assets/inbound.js?v=1"></script>', V2_SOURCE)
 
-    # 단가 목록: 겉은 채널 이름·대표 단가·1+1, 안은 표와 짧은 줄
+    # 구역 큰 제목은 짧은 이름만. 인스타 윗줄 설명은 뺀다
+    for old, new in FINAL_H2["all"] + FINAL_H2[kind]:
+        put("<h2>%s</h2>" % old, "<h2>%s</h2>" % new)
+    put(' <p class="br">브랜드를 아직 모르는 분들은 인스타에서 먼저 만납니다.</p>\n', "")
+    put('위 제목의 "합쳐 221만"과 일치', '위 제목의 "팔로워 221만"과 일치')
+
+    # 단가 목록: 겉은 채널 이름·채널 규모·이럴 때·대표 단가·1+1, 안은 표와 짧은 줄
     html = sub(r' <div class="ch-h".*?</div>\n', "", "단가 머리글")
     for cid, (plus, lines, links) in FINAL_LINES.items():
         row = old = one(r'(<details(?: open)? class="fd ch" id="c-%s">.*?</details>)' % cid, html, cid)
         name, price = one(r"<summary><strong>([^<]+)<small>", row, cid + " 이름"), one(r'<span class="c-p"><b>([^<]+)</b>', row, cid + " 대표 단가")
-        row = sub(r"<summary>.*?</summary>", '<summary><strong>%s</strong><span class="c-p"><b>%s</b></span><span class="c-f"><mark><b>1+1</b></mark></span></summary>' % (name, price), cid + " 겉", row)
+        row = sub(r"<summary>.*?</summary>", '<summary><strong>%s<small>%s</small></strong><span class="c-w">%s</span><span class="c-p"><b>%s</b></span><span class="c-f"><mark><b>1+1</b></mark></span></summary>' % ((name,) + FINAL_WHEN[cid] + (price,)), cid + " 겉", row)
         row = re.sub(r"<caption>.*?</caption>", "", row).replace(" · 1+1 없음</small>", "</small>")
         row = sub(r'<div class="plus">.*?</div>', '<div class="plus"><b>1+1</b><span>%s</span></div>' % plus, cid + " 1+1", row)
         row = sub(r"<ul>.*?</ul>", "<ul>%s</ul>" % "".join("<li>%s</li>" % x for x in lines), cid + " 줄", row)
@@ -596,10 +622,10 @@ def final(html, kind):
         html = html.replace(old, row.replace("<details open ", "<details ", 1))  # 네 장 모두 접힌 채로 시작한다
     if agency:  # 1+1 조건은 각 상품을 눌렀을 때 나온다
         put("<span>카페 스탠다드와 스레드 1·2단계는 1+1이 없습니다.</span>", "")
-    put(".ch-h,.ch>summary{display:grid;grid-template-columns:142px minmax(0,.82fr) 176px 212px minmax(0,1.1fr) 112px;gap:18px}\n", ".ch>summary{grid-template-columns:minmax(0,1fr) 176px 132px 112px;gap:18px}\n")
+    put(".ch-h,.ch>summary{display:grid;grid-template-columns:142px minmax(0,.82fr) 176px 212px minmax(0,1.1fr) 112px;gap:18px}\n", ".ch>summary{grid-template-columns:206px minmax(0,1fr) 142px 118px 112px;gap:18px}\n")
     html = sub(r"\.ch-h\{margin-top:26px[^\n]*\n", ".lead+.chs{margin-top:22px}\n", "머리글 모양")
-    html = sub(r" \.ch-h\{display:none\}[^\n]*\n \.ch>summary\{grid[^\n]*\n \.ch>summary>strong\{order:1\}[^\n]*\n", "", "태블릿 단가 모양")
-    html = sub(r" \.c-f,\.ch \.c-w,\.ch \.c-c\{grid-column:1/-1\}[^\n]*\n", " .c-f{order:3;grid-column:1/-1}\n", "휴대폰 단가 모양")
+    html = sub(r" \.ch-h\{display:none\}[^\n]*\n \.ch>summary\{grid[^\n]*\n \.ch>summary>strong\{order:1\}[^\n]*\n", " .ch>summary{grid-template-columns:minmax(0,1fr) 142px 118px 112px}.ch>summary>.c-w{order:1;grid-column:1/-1}\n", "태블릿 단가 모양")
+    html = sub(r" \.c-f,\.ch \.c-w,\.ch \.c-c\{grid-column:1/-1\}[^\n]*\n", " .ch>summary>.c-w,.c-f{order:3;grid-column:1/-1}.ch>summary>.c-w{font-size:16px}\n", "휴대폰 단가 모양")
     put(".c-f mark{display:block;padding:9px 13px 10px;", ".c-f mark{display:block;padding:7px 13px 8px;text-align:center;")
     put(" .c-f mark{display:flex;align-items:center;gap:12px;font-size:17px}", " .c-f mark{font-size:17px}")
 
