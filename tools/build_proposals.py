@@ -353,6 +353,52 @@ INBOUND_JS = """/* tools/build_proposals.py 가 variants.json 의 inbound 문구
 """
 
 
+V2_HOTDEAL = "proposal-hotdeal-v2.html"
+PRICE = r"\d[\d,.]*만? ?원|\d+(?:\.\d+)?%|data-[pf]=\"\d+\"|팔로워 [\d.]+만"
+
+
+def block(html, start, what):
+    """start 정규식이 가리키는 details·section 한 덩어리의 (시작, 끝)."""
+    ms = list(re.finditer(start, html))
+    if len(ms) != 1:
+        fail("%s: 블록이 %d개" % (what, len(ms)))
+    at, tag, depth = ms[0].start(), re.match(r"<(\w+)", ms[0][0])[1], 0
+    for m in re.finditer(r"<(/?)%s\b[^>]*>" % tag, html[at:]):
+        depth += -1 if m[1] else 1
+        if depth == 0:
+            return at, at + m.end()
+    fail(what + ": 닫는 태그 없음")
+
+
+def hotdeal_v2(html, built):
+    """핫딜 v2 는 문구를 손으로 고치는 파일이라 단가·할인율·팔로워 숫자만 공통 원본(으로 만든 핫딜 제안서) 값으로 맞춘다."""
+    parts = [(r'<\w+[^>]* id="%s"[^>]*>' % i,) * 2 for i in ("c-hotdeal", "c-cafe", "c-thread", "c-blog", "c-press", "cafe-plus", "budget", "insta")]
+    parts.append((r"<details[^>]*><summary><strong>기타 상품",) * 2)
+    first = ""
+    for a, b in parts:
+        what = V2_HOTDEAL + " " + a
+        i, j = block(built, a, what)
+        src = re.sub(r'<p class="note pp-u">.*?</p>', "", built[i:j])  # v2 에서 뺀 막대 안내
+        i, j = block(html, b, what)
+        if 'id="insta"' in b:  # v2 는 접이식이라 제목 줄에 최저가가 하나 더 있다
+            i = html.index("</summary>", i)
+        new = iter(re.findall(PRICE, src))
+        old = re.findall(PRICE, html[i:j])
+        if len(old) != len(re.findall(PRICE, src)):
+            fail(what + ": 숫자 개수가 공통 원본과 다름. 줄을 더하거나 뺐으면 v2 도 같이 고친다")
+        html = html[:i] + re.sub(PRICE, lambda m: next(new), html[i:j]) + html[j:]
+        first = first or re.search(PRICE, src)[0]
+    i, j = block(html, r'<details[^>]* id="insta"[^>]*>', "insta")
+    j = html.index("</summary>", i)
+    low = min(re.findall(r'data-p="(\d+)"', html), key=int)
+    html = html[:i] + re.sub(r"\d[\d,]*원~", "{:,}원~".format(int(low) * 10000), html[i:j]) + html[j:]
+    # 첫 화면·공유 문구의 핫딜 시작가
+    html, n = re.subn(r"(핫딜 1건 )\d[\d,]*원(?=부터)", lambda m: m[1] + first, html)
+    if n != 3:
+        fail("%s: 핫딜 시작가 자리 %d곳(3곳이어야 함)" % (V2_HOTDEAL, n))
+    return html
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
@@ -372,6 +418,7 @@ def main():
     done.update({name.replace("-opus", ""): html if HEAD in html else swap(html, "<!DOCTYPE html>\n", "<!DOCTYPE html>\n" + HEAD)
                  for name, html in dict(done, **{SRC.name: src}).items()})
     done["assets/inbound.js"] = inbound_js(conf["inbound"])
+    done[V2_HOTDEAL] = hotdeal_v2(read(ROOT / V2_HOTDEAL), done["proposal-hotdeal.html"])
     if SRC.name in done:
         fail("공통 원본은 덮어쓸 수 없음")
     for name, html in done.items():
