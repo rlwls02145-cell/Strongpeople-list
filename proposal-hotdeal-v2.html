@@ -12,6 +12,10 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="싸게 올렸는데 왜 안 팔릴까요? | (주)강한사람들">
 <meta property="og:description" content="특가 찾는 분들이 모인 카페와 커뮤니티가 160곳 넘게 있습니다. 핫딜 1건 39,000원부터, 원고는 저희가 씁니다.">
+<meta property="og:image" content="https://proposal.strongpeople-ad.com/assets/og-hotdeal-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://proposal.strongpeople-ad.com/assets/og-hotdeal-v2.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
@@ -80,7 +84,7 @@ h1{font-size:clamp(34px,3.95vw,60px)}
 .hit small{font-size:12.5px;font-weight:700;color:var(--blue);line-height:1.4}
 .hit strong{font-size:16.5px;font-weight:750;letter-spacing:-.03em;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hit>span{font-size:13.5px;color:var(--mid);line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.slot.on .none{opacity:0}.slot.on .hit{opacity:1;transform:none;visibility:visible}
+.none{cursor:pointer}.slot.on .none{opacity:0;pointer-events:none}.slot.on .hit{opacity:1;transform:none;visibility:visible}
 .sim-e{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px}
 .sim-f{font-size:13.5px;line-height:1.5;color:var(--dim)}
 .re{flex:none;width:92px;padding:0}
@@ -113,7 +117,7 @@ h1{font-size:clamp(34px,3.95vw,60px)}
 .is-c .hit strong{display:block;padding:5px 10px 0;font-size:14.5px;line-height:1.35;white-space:normal;word-break:keep-all}
 .is-c .hit strong b{display:inline-block;max-width:calc(100% - 1.3em);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
 .is-c .hit>span{display:block;padding:2px 10px 0;font-size:12.5px;line-height:1.4;white-space:normal;word-break:keep-all}
-.is-c.on .none{opacity:0}.is-c.on .hit{opacity:1;transform:none;visibility:visible}
+.is-c.on .none{opacity:0;pointer-events:none}.is-c.on .hit{opacity:1;transform:none;visibility:visible}
 
 /* 원문 */
 .all{margin-top:28px;min-height:64px;padding:0 36px;font-size:19px}
@@ -454,8 +458,6 @@ footer{padding:38px 0 56px;font-size:14.5px;line-height:1.75;color:var(--mid)}
 .ext{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:14px;line-height:1.45;color:var(--mid)}.ext b{flex:none;padding:3px 9px;border-radius:7px;background:var(--ink);color:#fff;font-size:13.5px}
 .slot[data-s=hotdeal]{height:112px}.slot[data-s=hotdeal] .hit{background:#FFF1E6}.slot[data-s=hotdeal] .hit small{color:#A63F00}.slot[data-s=hotdeal] .hit strong{font-size:17.5px}.slot[data-s=hotdeal] .hit>span{white-space:pre-line}
 .named #simN:not([hidden]){display:flex;flex-direction:column}.named .slots{order:-1;margin-bottom:12px}.named .eg,.named .is-eg{display:none}.named .sws{margin:12px 0 0}
-.pv{display:none;margin-top:14px;padding:12px 14px;border-radius:14px;background:#FFF1E6}.pv small{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#8A3500}.pv small b{padding:2px 8px;border-radius:6px;background:var(--ink);color:#fff}.pv strong{display:block;margin-top:6px;font-size:17px;font-weight:750;letter-spacing:-.03em;line-height:1.4}.pv>span{display:block;margin-top:2px;white-space:pre-line;font-size:14px;line-height:1.5;color:var(--mid)}
-@media (max-width:1060px){.pv:not([hidden]){display:block}.pvon .slot[data-s=hotdeal],.pvon .sw[data-c=hotdeal]{display:none}}
 .wait .hero .hg{visibility:hidden}
 tr.pk>*{background:#FFF9C9}.pk th::before{content:"먼저 보실 상품";display:block;width:max-content;margin-bottom:3px;padding:2px 8px;border-radius:6px;background:var(--ink);color:#fff;font-size:12.5px}
 #insta>.fd-b h2{font-size:clamp(23px,2.4vw,32px)}#insta .caps{margin-left:0;margin-right:0;padding-left:0;padding-right:0}#insta .more>summary{padding-left:0;padding-right:0}
@@ -473,7 +475,6 @@ if(/[?&]c=[\w-]{22}(&|$)/.test(location.search)){document.documentElement.classL
  <div>
   <p class="me" id="meT" hidden></p>
   <h1 id="h1">싸게 올렸는데 <br>왜 안 팔릴까요?</h1>
-  <div class="pv" id="pv" hidden><small><b>예시</b>핫딜 게시판 · 실제로 올린 글이 아닙니다</small><strong></strong><span></span></div>
   <p class="lead">싸게 파는 걸 몰라서 못 산 분들이 있습니다. 특가 찾는 분들이 모인 카페와 커뮤니티가 160곳 넘게 있으니, 맞는 곳을 같이 골라 거기에 올리겠습니다.</p>
   <p class="of"><b><em>1+1</em>핫딜 1건 39,000원부터</b><span>원고는 저희가 쓰고, 1건 맡기시면 카페 핫딜 1건을 더 올립니다.</span></p>
   <div class="btns"><a class="b b1" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">무료 원고 1건 받기</a></div>
@@ -488,15 +489,15 @@ if(/[?&]c=[\w-]{22}(&|$)/.test(location.search)){document.documentElement.classL
   <div class="q"><input id="brand" type="text" maxlength="16" autocomplete="off" enterkeyhint="done" placeholder="브랜드명을 넣어보세요" aria-label="브랜드명"><a id="real" href="https://search.naver.com/" target="_blank" rel="noopener">실제 검색 ↗</a></div>
   <div class="eg" role="group" aria-label="예시로 넣어보기"><span>예시</span><button type="button" aria-pressed="false">화장품</button><button type="button" aria-pressed="false">밀키트</button><button type="button" aria-pressed="false">침구</button></div>
   <div class="sws" role="group" aria-label="채울 채널 고르기"><button type="button" class="sw" data-c="hotdeal" aria-pressed="false">핫딜</button><button type="button" class="sw" data-c="cafe" aria-pressed="false">카페 후기</button><button type="button" class="sw" data-c="blog" aria-pressed="false">블로그</button><button type="button" class="sw" data-c="press" aria-pressed="false">언론 기사</button><button type="button" class="sw" data-c="thread" aria-pressed="false">스레드</button></div>
-  <ul class="slots"><li class="slot" data-s="hotdeal"><span class="none">핫딜 없음</span><a class="hit" href="./references?client=1&tab=hotdeal" target="_blank" rel="noopener"><small>핫딜 게시판 · 예시</small><strong>[핫딜] <b data-b></b> ○○,○○○원 / 무료배송</strong><span>파는 곳: ○○몰 / 구성: ○○ 1세트
-쿠폰은 상품 페이지에 있어요.</span></a></li><li class="slot" data-s="cafe"><span class="none">카페 후기 없음</span><a class="hit" href="./references?client=1&tab=cafe" target="_blank" rel="noopener"><small>네이버 카페 · 예시</small><strong><b data-b></b> 써 보신 분 계세요?</strong><span>살까 말까 며칠째 고민 중이에요.</span></a></li><li class="slot" data-s="blog"><span class="none">블로그 없음</span><a class="hit" href="./references?client=1&tab=blog" target="_blank" rel="noopener"><small>네이버 블로그 · 예시</small><strong><b data-b></b> 구성이랑 사용법 정리</strong><span>구성품 하나씩 찍어봤어요. 파는 곳은 맨 아래에 있어요.</span></a></li><li class="slot" data-s="press"><span class="none">언론 기사 없음</span><a class="hit" href="./references?client=1&tab=press" target="_blank" rel="noopener"><small>뉴스 · 예시</small><strong><b data-b></b>, 브랜드 소개 기사</strong><span>회사 소개랑 파는 제품을 기사로 냅니다.</span></a></li><li class="slot" data-s="thread"><span class="none">스레드 없음</span><a class="hit" href="./references?client=1&tab=thread" target="_blank" rel="noopener"><small>스레드 · 예시</small><strong><b data-b></b> 사기 전에 이거 하나만 보세요</strong><span>가격보다 먼저 볼 게 하나 있어요.</span></a></li></ul>
+  <ul class="slots"><li class="slot" data-s="hotdeal"><span class="none">핫딜을 더하면</span><a class="hit" href="./references?client=1&tab=hotdeal" target="_blank" rel="noopener"><small>핫딜 게시판 · 예시</small><strong>[핫딜] <b data-b></b> ○○,○○○원 / 무료배송</strong><span>파는 곳: ○○몰 / 구성: ○○ 1세트
+쿠폰은 상품 페이지에 있어요.</span></a></li><li class="slot" data-s="cafe"><span class="none">카페 후기를 더하면</span><a class="hit" href="./references?client=1&tab=cafe" target="_blank" rel="noopener"><small>네이버 카페 · 예시</small><strong><b data-b></b> 써 보신 분 계세요?</strong><span>살까 말까 며칠째 고민 중이에요.</span></a></li><li class="slot" data-s="blog"><span class="none">블로그를 더하면</span><a class="hit" href="./references?client=1&tab=blog" target="_blank" rel="noopener"><small>네이버 블로그 · 예시</small><strong><b data-b></b> 구성이랑 사용법 정리</strong><span>구성품 하나씩 찍어봤어요. 파는 곳은 맨 아래에 있어요.</span></a></li><li class="slot" data-s="press"><span class="none">언론 기사를 더하면</span><a class="hit" href="./references?client=1&tab=press" target="_blank" rel="noopener"><small>뉴스 · 예시</small><strong><b data-b></b>, 브랜드 소개 기사</strong><span>회사 소개랑 파는 제품을 기사로 냅니다.</span></a></li><li class="slot" data-s="thread"><span class="none">스레드를 더하면</span><a class="hit" href="./references?client=1&tab=thread" target="_blank" rel="noopener"><small>스레드 · 예시</small><strong><b data-b></b> 사기 전에 이거 하나만 보세요</strong><span>가격보다 먼저 볼 게 하나 있어요.</span></a></li></ul>
   <div class="sim-e"><p class="sim-f">칸을 누르시면 저희가 실제로 올린 다른 글을 보실 수 있습니다</p><button type="button" class="re" id="re">비우기</button></div>
   </div>
   <div id="simI" role="tabpanel" aria-labelledby="stI" hidden>
    <div class="q"><input id="ib" type="text" maxlength="16" autocomplete="off" enterkeyhint="done" placeholder="브랜드명을 넣어보세요" aria-label="인스타에서 찾을 브랜드명"><a id="ireal" href="https://www.instagram.com/" target="_blank" rel="noopener">인스타 검색 ↗</a></div>
    <div class="is-eg" role="group" aria-label="예시로 넣어보기"><span>예시</span><button type="button" aria-pressed="false">화장품</button><button type="button" aria-pressed="false">밀키트</button><button type="button" aria-pressed="false">침구</button></div>
    <div class="is-sws" role="group" aria-label="채울 칸 고르기"><button type="button" class="is-sw" data-c="mag" aria-pressed="false">매거진 피드</button><button type="button" class="is-sw" data-c="news" aria-pressed="false">카드뉴스</button><button type="button" class="is-sw" data-c="reel" aria-pressed="false">릴스</button><button type="button" class="is-sw" data-c="tag" aria-pressed="false">해시태그 후기</button></div>
-   <ul class="is-g"><li class="is-c" data-s="mag"><span class="none">매거진 피드 없음</span><a class="hit" href="./references?client=1&tab=insta" target="_blank" rel="noopener"><small>매거진 피드 · 예시</small><i aria-hidden="true"><b data-ib></b></i><strong>요즘 인스타에서 많이 보이는 <b data-ib></b></strong><span>써 본 사람들 후기 모아봤어요</span></a></li><li class="is-c" data-s="news"><span class="none">카드뉴스 없음</span><a class="hit" href="./references?client=1&tab=insta" target="_blank" rel="noopener"><small>카드뉴스 1/6 · 예시</small><i aria-hidden="true"><b data-ib></b></i><strong><b data-ib></b> 고르기 전 1분 정리</strong><span>구성·가격 한 번에 비교</span></a></li><li class="is-c" data-s="reel"><span class="none">릴스 없음</span><a class="hit" href="./references?client=1&tab=insta" target="_blank" rel="noopener"><small>릴스 · 예시</small><i aria-hidden="true"><b data-ib></b></i><strong>▶ <b data-ib></b> 직접 써봤더니</strong><span>언박싱부터 실사용까지 30초</span></a></li><li class="is-c" data-s="tag"><span class="none">해시태그 후기 없음</span><a class="hit" href="./references?client=1&tab=insta" target="_blank" rel="noopener"><small>해시태그 후기 · 예시</small><i aria-hidden="true"><b data-ib></b></i><strong>#<b data-it></b> #&#8288;내돈내산 #&#8288;리뷰</strong><span>실제 구매자 피드 모아보기</span></a></li></ul>
+   <ul class="is-g"><li class="is-c" data-s="mag"><span class="none">매거진 피드를 더하면</span><a class="hit" href="./references?client=1&tab=insta" target="_blank" rel="noopener"><small>매거진 피드 · 예시</small><i aria-hidden="true"><b data-ib></b></i><strong>요즘 인스타에서 많이 보이는 <b data-ib></b></strong><span>써 본 사람들 후기 모아봤어요</span></a></li><li class="is-c" data-s="news"><span class="none">카드뉴스를 더하면</span><a class="hit" href="./references?client=1&tab=insta" target="_blank" rel="noopener"><small>카드뉴스 1/6 · 예시</small><i aria-hidden="true"><b data-ib></b></i><strong><b data-ib></b> 고르기 전 1분 정리</strong><span>구성·가격 한 번에 비교</span></a></li><li class="is-c" data-s="reel"><span class="none">릴스를 더하면</span><a class="hit" href="./references?client=1&tab=insta" target="_blank" rel="noopener"><small>릴스 · 예시</small><i aria-hidden="true"><b data-ib></b></i><strong>▶ <b data-ib></b> 직접 써봤더니</strong><span>언박싱부터 실사용까지 30초</span></a></li><li class="is-c" data-s="tag"><span class="none">해시태그 후기를 더하면</span><a class="hit" href="./references?client=1&tab=insta" target="_blank" rel="noopener"><small>해시태그 후기 · 예시</small><i aria-hidden="true"><b data-ib></b></i><strong>#<b data-it></b> #&#8288;내돈내산 #&#8288;리뷰</strong><span>실제 구매자 피드 모아보기</span></a></li></ul>
    <div class="sim-e"><p class="sim-f">칸을 누르시면 저희가 실제로 진행한 사례를 보실 수 있습니다</p><button type="button" class="re" id="ire">비우기</button></div>
   </div>
  </div>
@@ -681,7 +682,7 @@ if(/[?&]c=[\w-]{22}(&|$)/.test(location.search)){document.documentElement.classL
     $('.slot').forEach(function (l) {
       var k = l.dataset.s, x = n === mine.n && mine.x && mine.x[k], a = l.querySelector('.hit strong'), b = l.querySelector('.hit>span');
       if (x) { a.textContent = x[0]; b.textContent = x[1]; }
-      else { a.innerHTML = base[k][0]; b.textContent = base[k][1]; $('[data-b]', a).forEach(function (e) { e.textContent = n || '우리 브랜드'; }); }
+      else { a.innerHTML = base[k][0]; b.textContent = base[k][1]; $('[data-b]', a).forEach(function (e) { e.textContent = (n || '우리 브랜드') + (k === 'hotdeal' && n === mine.n && mine.i ? ' ' + mine.i : ''); }); }
     });
   }
   function name() { return brand ? brand.value.trim() : ''; }
@@ -715,11 +716,13 @@ if(/[?&]c=[\w-]{22}(&|$)/.test(location.search)){document.documentElement.classL
   $('.sw').forEach(function (b) {
     b.addEventListener('click', function () {
       /* 자동으로 채운 칸은 고객이 고른 게 아니다. 첫 클릭 때 비우고 누른 것만 켠다 */
-      if (!touched) $('.sw').forEach(function (x) { set(x.dataset.c, x === b); });
+      if (!touched) $('.sw').forEach(function (x) { set(x.dataset.c, x === b || (!!mine && x.dataset.c === 'hotdeal')); });
       else set(b.dataset.c, b.getAttribute('aria-pressed') !== 'true');
       touched = true; stop();
     });
   });
+  $('.slot .none').forEach(function (e) { e.addEventListener('click', function () { set(e.parentNode.dataset.s, true); touched = true; stop(); }); });
+  $('.is-c .none').forEach(function (e) { e.addEventListener('click', function () { iset(e.parentNode.dataset.s, true); itouched = true; istop(); }); });
   hear(re, 'click', function () {
     var clear = re.textContent === '비우기';
     stop(); touched = false;
@@ -967,9 +970,7 @@ if(/[?&]c=[\w-]{22}(&|$)/.test(location.search)){document.documentElement.classL
       var h = id('h1'); h.textContent = p.n + (p.i ? ' ' + p.i : '') + ' '; h.appendChild(document.createElement('br')); h.appendChild(document.createTextNode('핫딜 글, 이렇게 씁니다.'));
       if (p.t) { var m = id('meT'), sm = document.createElement('small'); sm.textContent = '메일에서 말씀드린 내용입니다'; m.appendChild(sm); m.appendChild(document.createTextNode(p.t)); m.hidden = false; }
       var e = id('endH'); e.textContent = p.n + ' 원고 1건 먼저 받아보시고 '; e.appendChild(document.createElement('br')); e.appendChild(document.createTextNode('그다음에 정하세요.'));
-      /* 휴대폰에서는 예시 글을 제목 바로 밑에 보인다 */
-      if (p.x && p.x.hotdeal) { var v = id('pv'); v.querySelector('strong').textContent = p.x.hotdeal[0]; v.querySelector('span').textContent = p.x.hotdeal[1]; v.hidden = false; root.classList.add('pvon'); }
-      brand.value = p.n; paint(); from();
+      brand.value = p.n; paint(); from(); set('hotdeal', true); label();
       var tr = p.f && document.querySelector('tr[data-g="' + p.f + '"]'), row = p.f && id(p.f === 'insta' ? 'insta' : 'c-' + p.f), box = id('fst'), a = document.createElement('a');
       if (tr) { tr.classList.add('pk'); a.href = '#c-hotdeal'; a.textContent = '핫딜은 ' + tr.querySelector('th').firstChild.textContent + ' 등급(1건 ' + tr.querySelector('td').textContent.replace('~', '부터') + ')을 권해 드립니다 ↓'; }
       else if (row) { row.open = true; a.href = '#' + row.id; a.textContent = '먼저 보실 상품은 ' + row.querySelector('summary strong').firstChild.textContent + ' ' + row.querySelector(p.f === 'insta' ? 'summary>b' : '.c-p b').textContent.replace('~', '부터') + '입니다 ↓'; }
