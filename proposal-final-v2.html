@@ -477,7 +477,7 @@ if(/[?&]c=[\w-]{22}(&|$)/.test(location.search)){document.documentElement.classL
  <div>
   <p class="me" id="meT" hidden></p>
   <h1 id="h1">“광고 보고 검색해 봤는데 <br>후기가 하나도 없네요.”</h1>
-  <p class="lead">검색까지 한 분을 놓치면 아깝습니다. 카페 글, 블로그, 기사는 저희가 쓰고 올립니다.</p>
+  <p class="lead">검색까지 한 분을 놓치면 아깝습니다. 카페 글, 핫딜, 블로그, 기사는 저희가 쓰고 올립니다.</p>
   <div class="of"><b><em>1+1</em>원고까지 맡기시면 1건 더</b><ul><li><span>네이버 카페</span><strong>다른 카페에 1건</strong><small>디럭스부터 · 무료 글은 A/S 제외</small></li><li><span>핫딜</span><strong>카페 핫딜 1건</strong><small>모든 등급</small></li><li><span>네이버 블로그</span><strong>스레드 1건</strong><small>모든 단계</small></li><li><span>언론 PR</span><strong>블로그 1건</strong><small>기사 1건마다</small></li></ul></div>
   <div class="btns"><a class="b b1" href="https://tally.so/r/GezMLZ?source=outbound" target="_blank" rel="noopener">우리 브랜드 원고 1건 먼저 받기</a><a class="b b2" data-k href="https://pf.kakao.com/_dMQyG" target="_blank" rel="noopener">카톡 상담</a></div>
   <p class="small meet">필요하면 직접 만나서 채널·예산을 같이 잡습니다. <span>(수도권 대면 · 지방 화상 가능)</span></p>
@@ -997,6 +997,14 @@ if(/[?&]c=[\w-]{22}(&|$)/.test(location.search)){document.documentElement.classL
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); ask();
 })();
 </script>
+<script>/* 주소에 source 가 있으면 신청 버튼에도 같은 값을 넣는다. 없으면 outbound 그대로. */
+(function () {
+  var s = new URLSearchParams(location.search).get('source');
+  if (!/^[\w-]+$/.test(s || '')) return;
+  [].forEach.call(document.querySelectorAll('a[href*="tally.so/r/GezMLZ"]'), function (a) {
+    a.setAttribute('href', a.getAttribute('href').replace(/([?&]source=)[\w-]+/, '$1' + s));
+  });
+})();</script>
 <script src="./assets/inbound.js?v=1"></script>
 <script src="./assets/apply.js?v=9" defer></script>
 <script src="./assets/track.js?v=6" defer></script>
