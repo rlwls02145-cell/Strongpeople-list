@@ -1357,6 +1357,9 @@ document.addEventListener('click', e => {
 /* 인스타: 다른 탭과 같은 TOP 3 카드 + 1줄 리스트. TOP 은 공유 수 기준. 처음 12건(3+9), 검색·채널 칩을 고르면 전부 */
 const IG_LINES = 9;
 const shareOf = r => { const m = /^공유 ([\d.,]+)(만?)/.exec(r.badges.find(b => b.indexOf('공유 ') === 0) || ''); return m ? parseFloat(m[1].replace(/,/g, '')) * (m[2] ? 1e4 : 1) : 0; };
+/* 바깥에는 조회→공유→저장→좋아요→댓글 순으로 값이 있는 2개만. 날짜는 정렬용으로만 두고 내보이지 않는다 */
+const IG_SHOW = ['조회', '공유', '저장', '좋아요', '댓글'];
+const igNums = r => IG_SHOW.map(k => r.badges.find(b => b.indexOf(k + ' ') === 0 && parseFloat(b.slice(k.length + 1)) > 0)).filter(Boolean).slice(0, 2).join(' · ');
 function instaHTML(rows, q) {
   if (!rows.length) return '';
   const top = rows.filter(shareOf).sort((a, b) => shareOf(b) - shareOf(a)).slice(0, 3);
@@ -1364,12 +1367,12 @@ function instaHTML(rows, q) {
   const cards = top.map((r, i) => `<a class="top-c ig-open" ${linkAttr(r)}>
     <span class="top-no"><span>공유 TOP ${i + 1}</span></span>
     <span class="top-t">${mark(r.n, q)}</span>
-    <span class="bd-f"><span>${esc(r.cname + ' · ' + r.d)}</span></span>
-    <span class="bd-f"><b>${esc(r.badges.join(' · '))}</b></span>
+    <span class="bd-f"><span>${esc(r.cname)}</span></span>
+    <span class="bd-f"><b>${esc(igNums(r))}</b></span>
     <span class="bd-f"><i>미리보기</i></span></a>`).join('');
   const line = (r, hide) => `<a class="ln-r ig-open" ${linkAttr(r)}${hide ? ' hidden' : ''}>
-    <span class="ln-t">${mark(r.n, q)}</span><span class="ln-w">${esc(r.cname + ' · ' + r.d)}</span>
-    <span class="ln-v">${esc(r.badges.join(' · '))}</span><span class="ln-go">미리보기</span></a>`;
+    <span class="ln-t">${mark(r.n, q)}</span><span class="ln-w">${esc(r.cname)}</span>
+    <span class="ln-v">${esc(igNums(r))}</span><span class="ln-go">미리보기</span></a>`;
   const f = foldHTML(rest, IG_LINES, line);
   return (top.length ? `<div class="top3">${cards}</div>` : '') + `<section class="ln-g ig-list"><div class="ln-l">${f.rows}</div>${f.btn}</section>`;
 }
