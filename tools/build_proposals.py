@@ -353,49 +353,144 @@ INBOUND_JS = """/* tools/build_proposals.py 가 variants.json 의 inbound 문구
 """
 
 
-V2_HOTDEAL = "proposal-hotdeal-v2.html"
-PRICE = r"\d[\d,.]*만? ?원|\d+(?:\.\d+)?%|data-[pf]=\"\d+\"|팔로워 [\d.]+만"
+# 제안서 v2 4종: 예전 제안서에 5가지(첫 화면 1+1 한 줄, ?c= 업체 이름, 카페 무료 재발행, 담당자·회사, 재거래도 같은 글)만 바꾼다.
+# 단가·할인율·구성은 예전 제안서 것이 그대로 들어온다. v2 파일을 직접 고치지 않는다
+V2_HEAD = "<!-- 자동 생성 파일. 직접 고치지 않는다. %s 에서 tools/build_proposals.py 의 v2() 가 만든다 -->\n"
+V2_ONE = "원고까지 맡기시면 카페, 핫딜, 블로그, 언론 PR은 전부 <em>1+1입니다.</em>"
+V2 = {  # 첫 화면 한 줄 / ?c= 로 열 때 제목 두 줄(%s = 업체 이름) / 창 제목
+    "final": (V2_ONE, "%s 글은", "이런 식으로 올라갑니다.", "마케팅 제안 | 강한사람들"),
+    "agency": (V2_ONE, "%s 고객사 글은", "이런 식으로 올라갑니다.", "고객사용 채널·단가 | 강한사람들"),
+    "hotdeal": ("핫딜 1건 맡기시면 카페 핫딜 1건을 더 올려 드립니다.", "%s 핫딜 글은", "이런 식으로 올라갑니다.", "핫딜 제안 | 강한사람들"),
+    "insta": ("한 곳만 하셔도 스토리나 하이라이트 중 하나를 더 드립니다.", "%s 게시물은", "이런 식으로 올라갑니다.", "인스타 제안 | 그느드컴퍼니"),
+}
+V2_CSS = """/* v2: 첫 화면 한 줄, 업체 링크를 푸는 동안 가림, 실적 칸·명함 1장 */
+.o1{margin-top:16px;font-size:clamp(16px,1.45vw,20.5px);font-weight:800;letter-spacing:-.03em;line-height:1.4}.o1 em{margin-right:4px;padding:1px 8px;border-radius:6px;background:var(--free);font-style:normal}.o1 small{font-size:.8em;font-weight:600;color:var(--mid);white-space:nowrap}
+.wait .hero .hg{visibility:hidden}.facts{grid-template-columns:minmax(0,1fr)}.bc{grid-template-columns:minmax(0,520px)}
+@media (max-width:700px){.o1{margin-top:12px}.bc{grid-template-columns:minmax(0,1fr)}.ic-l label{gap:0 9px;padding:9px 11px 9px 10px}.ic-n strong,.ic-n span{text-wrap:balance}}
+</style>
+<script>if(/[?&]c=[\\w-]{22}(&|$)/.test(location.search)){document.documentElement.classList.add('wait');setTimeout(function(){document.documentElement.classList.remove('wait')},1500)}</script>
+"""
+# 목차 칸이 6~7개인 핫딜·인스타는 휴대폰에서 끝 칸이 잘리지 않게 한 화면에 다 넣는다
+V2_TOC = """@media (max-width:700px){.toc{padding:0 9px}.toc a{flex:auto;justify-content:center;padding:0 1px;font-size:min(14px,3.35vw);letter-spacing:-.05em;word-spacing:-.08em}.toc a+a{background:linear-gradient(var(--line),var(--line)) 0 50%/1px 12px no-repeat}}
+"""
+V2_SLOT = """
+  /* 업체별 링크: 이름이 그 업체일 때만 준비한 예시를 보여 주고, 다른 이름을 적으면 기본 예시로 돌아간다 */
+  var mine = null, base = {};
+  $('.slot').forEach(function (l) { base[l.dataset.s] = [l.querySelector('.hit strong').innerHTML, l.querySelector('.hit>span').textContent]; });
+  function slotText(n) {
+    if (!mine) return;
+    $('.slot').forEach(function (l) {
+      var k = l.dataset.s, x = n === mine.n && mine.x && mine.x[k], a = l.querySelector('.hit strong'), b = l.querySelector('.hit>span');
+      if (x) { a.textContent = x[0]; b.textContent = x[1]; }
+      else { a.innerHTML = base[k][0]; b.textContent = base[k][1]; }
+    });
+  }
+"""
+V2_NAMED = """  /* 업체별 링크(?c=무작위 코드): 코드로 파일 이름과 열쇠를 만들어 푼다. 없거나 틀리면 기본 화면 그대로다.
+     업체 이름(n)·상품(i)·예시 글(x), 대행사는 고객사 브랜드(b)까지만 쓴다 */
+  (function () {
+    var root = document.documentElement, c = new URLSearchParams(location.search).get('c') || '';
+    function done() { root.classList.remove('wait'); }
+    if (!/^[\\w-]{22}$/.test(c) || !window.crypto || !crypto.subtle || !window.fetch) return done();
+    function sha(t) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); }
+    function raw(b) { return Uint8Array.from(atob(b), function (x) { return x.charCodeAt(0); }); }
+    Promise.all([sha('id:' + c), sha('key:' + c)]).then(function (h) {
+      var f = [].map.call(new Uint8Array(h[0]).slice(0, 16), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+      return Promise.all([fetch('./assets/for/' + f + '.txt').then(function (r) { if (!r.ok) throw 0; return r.text(); }), crypto.subtle.importKey('raw', h[1], 'AES-GCM', false, ['decrypt'])]);
+    }).then(function (v) {
+      var d = raw(v[0].trim());
+      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, v[1], d.slice(12));
+    }).then(function (b) {
+      var p = JSON.parse(new TextDecoder().decode(b)), h = document.querySelector('.hero h1');
+      if (!p.n) return;
+      document.title = p.n + ' @TITLE@';
+      h.textContent = '@ONE@'.replace('%s', function () { return @NAME@; }) + ' '; h.appendChild(document.createElement('br')); h.appendChild(document.createTextNode('@TWO@'));
+@FILL@
+    }).catch(function () {}).then(done);
+  })();
+
+"""
+V2_FILL = """      mine = p; brand.value = p.n; paint(); from(); stop(); fill(); iall(true);"""
+V2_FILL_HOTDEAL = "      document.querySelector('.hero .lead').remove();\n" + V2_FILL  # 업체 이름으로 열 때는 첫 줄을 뺀다
+V2_FILL_AGENCY = """      if (p.b) { mine = { n: p.b, x: p.x }; brand.value = p.b; paint(); from(); stop(); fill(); iall(true); }"""
+V2_SOURCE = """<script>/* 주소의 source 를 신청 버튼과 안쪽 링크에 넣는다. 화면 글과 창 제목은 바꾸지 않는다 */
+(function () {
+  var s = new URLSearchParams(location.search).get('source');
+  if (!/^[\\w-]+$/.test(s || '')) return;
+  [].forEach.call(document.querySelectorAll('a[href]'), function (a) {
+    var h = a.getAttribute('href');
+    if (h.indexOf('tally.so/r/GezMLZ') > -1) a.setAttribute('href', h.replace(/([?&]source=)[\\w-]+/, '$1' + s));
+    else if (/^\\.\\/[\\w-]*\\?/.test(h) && h.indexOf('source=') < 0) a.setAttribute('href', h.replace(/(#|$)/, '&source=' + s + '$1'));
+  });
+})();</script>"""
 
 
-def block(html, start, what):
-    """start 정규식이 가리키는 details·section 한 덩어리의 (시작, 끝)."""
-    ms = list(re.finditer(start, html))
-    if len(ms) != 1:
-        fail("%s: 블록이 %d개" % (what, len(ms)))
-    at, tag, depth = ms[0].start(), re.match(r"<(\w+)", ms[0][0])[1], 0
-    for m in re.finditer(r"<(/?)%s\b[^>]*>" % tag, html[at:]):
-        depth += -1 if m[1] else 1
-        if depth == 0:
-            return at, at + m.end()
-    fail(what + ": 닫는 태그 없음")
+def v2(html, kind):
+    one_line, one_h, two_h, title = V2[kind]
+    insta, agency = kind == "insta", kind == "agency"
 
+    def cut(pattern, what):  # 한 곳만 있어야 지운다
+        nonlocal html
+        html, n = re.subn(pattern, "", html, flags=re.S)
+        if n != 1:
+            fail("v2 %s: %s %d곳(1곳이어야 함)" % (kind, what, n))
 
-def hotdeal_v2(html, built):
-    """핫딜 v2 는 문구를 손으로 고치는 파일이라 단가·할인율·팔로워 숫자만 공통 원본(으로 만든 핫딜 제안서) 값으로 맞춘다."""
-    parts = [(r'<\w+[^>]* id="%s"[^>]*>' % i,) * 2 for i in ("c-hotdeal", "c-cafe", "c-thread", "c-blog", "c-press", "cafe-plus", "budget", "insta")]
-    parts.append((r"<details[^>]*><summary><strong>기타 상품",) * 2)
-    first = ""
-    for a, b in parts:
-        what = V2_HOTDEAL + " " + a
-        i, j = block(built, a, what)
-        src = re.sub(r'<p class="note pp-u">.*?</p>', "", built[i:j])  # v2 에서 뺀 막대 안내
-        i, j = block(html, b, what)
-        if 'id="insta"' in b:  # v2 는 접이식이라 제목 줄에 최저가가 하나 더 있다
-            i = html.index("</summary>", i)
-        new = iter(re.findall(PRICE, src))
-        old = re.findall(PRICE, html[i:j])
-        if len(old) != len(re.findall(PRICE, src)):
-            fail(what + ": 숫자 개수가 공통 원본과 다름. 줄을 더하거나 뺐으면 v2 도 같이 고친다")
-        html = html[:i] + re.sub(PRICE, lambda m: next(new), html[i:j]) + html[j:]
-        first = first or re.search(PRICE, src)[0]
-    i, j = block(html, r'<details[^>]* id="insta"[^>]*>', "insta")
-    j = html.index("</summary>", i)
-    low = min(re.findall(r'data-p="(\d+)"', html), key=int)
-    html = html[:i] + re.sub(r"\d[\d,]*원~", "{:,}원~".format(int(low) * 10000), html[i:j]) + html[j:]
-    # 첫 화면·공유 문구의 핫딜 시작가
-    html, n = re.subn(r"(핫딜 1건 )\d[\d,]*원(?=부터)", lambda m: m[1] + first, html)
-    if n != 3:
-        fail("%s: 핫딜 시작가 자리 %d곳(3곳이어야 함)" % (V2_HOTDEAL, n))
+    def put(old, new):
+        nonlocal html
+        html = swap(html, old, new)
+
+    put(HEAD, V2_HEAD % ("proposal-%s.html" % kind))
+    put("</style>\n</head>", (V2_TOC + V2_CSS if kind in ("hotdeal", "insta") else V2_CSS) + "</head>")
+    # 1. 첫 화면 한 줄
+    head, rest = html.split('<section class="hero"', 1)
+    html = head + '<section class="hero"' + rest.replace('  <div class="btns">', '  <p class="o1">%s</p>\n  <div class="btns">' % one_line, 1)
+    # 2. 업체 이름으로 열기
+    put("  function name() {", V2_SLOT.lstrip("\n") + "\n  function name() {")
+    put("    $('[data-b]').forEach", "    slotText(n);\n    $('[data-b]').forEach")
+    js = V2_NAMED.replace("@TITLE@", title).replace("@ONE@", one_h).replace("@TWO@", two_h)
+    js = js.replace("@NAME@", "p.n" if agency else "p.n + (p.i ? ' ' + p.i : '')").replace("@FILL@", V2_FILL_AGENCY if agency else (V2_FILL_HOTDEAL if kind == "hotdeal" else V2_FILL))
+    put("  /* 목차: 화면 위에서 35%", js + "  /* 목차: 화면 위에서 35%")
+    # 3. A/S 는 카페 '1개월 안 무료 재발행'만. 조건은 상담에서 안내한다
+    put("<small>디럭스부터 · 무료 글은 A/S 제외</small>", "<small>디럭스부터</small>")
+    put(" 무료로 올린 글은 A/S 대상에서 제외됩니다", "")
+    put("플레이스 캡처·링크가 들어가고, 링크가 있어도 A/S 됩니다.", "플레이스 캡처·링크가 들어갑니다.")
+    put("1개월 안에 삭제되면 1회 무료로 다시 올려 드립니다.", "삭제된 글은 1개월 안 무료 재발행입니다.")
+    if "카페 글은 1개월 안에 지워지면 1번 다시 올립니다." in html:
+        put("카페 글은 1개월 안에 지워지면 1번 다시 올립니다.", "카페 글은 1개월 안 무료 재발행입니다.")
+    elif not insta:
+        fail("v2 %s: 진행 순서의 A/S 문장 없음" % kind)
+    put("<p>1개월 안에 삭제된 글은 같은 원고로 1회 무료로 다시 올려 드립니다.</p>", "<p>네. 1개월 안 무료 재발행입니다. 조건은 상담에서 안내합니다.</p>")
+    cut(r"<p>1\+1로 더 올린 글과 링크를 따로 넣은 카페 바이럴 글은 A/S 대상에서.*?</p>", "카페 A/S 조건")
+    cut(r"<details><summary>핫딜 글이 삭제되면요\?</summary>.*?</details>", "핫딜 A/S 문답")
+    cut(r"<details><summary>커뮤니티 일반 배포, 스레드, 블로그도 A/S가 되나요\?</summary>.*?</details>", "일반 배포 A/S 문답")
+    if insta:
+        cut(r"<details><summary>올린 게시물이 삭제되면요\?</summary>.*?</details>", "인스타 재게시 문답")
+    if agency:
+        html = swap(html, "카페 글은 1개월 안에 지워지면 1번 무료로 다시 올립니다.", "카페 글은 1개월 안 무료 재발행입니다.", 2)
+        put("지워진 카페 글은 1개월 동안 무료 재발행.", "지워진 카페 글은 1개월 안 무료 재발행.")
+        put('<p class="pr">1개월 동안 무료 재발행</p>', '<p class="pr">1개월 안 무료 재발행</p>')
+        put(" 1+1로 더 올린 글과 링크를 따로 넣은 글은 제외됩니다.</p>", " 조건은 상담에서 안내합니다.</p>")
+        cut(r'<p class="ln"><a href="#as-table">상품별 A/S 조건 ↓</a></p>', "A/S 조건 링크")
+    # 4. 크몽 실적 없이, 담당자 1명과 회사 이름
+    cut(r' <div class="fa r"><h2>크몽 거래 실적</h2>.*?</dl></div>\n', "크몽 실적")
+    put('aria-label="거래 실적과 채널 규모"', 'aria-label="채널 규모"')
+    cut(r' <figure class="bc-%s">.*?</figure>\n' % ("j" if insta else "p"), "다른 담당자 명함")
+    put("(주)강한사람들 · 그느드컴퍼니<br>", "그느드컴퍼니<br>" if insta else "(주)강한사람들<br>")
+    if insta:
+        put('<div class="w"><strong>강한사람들</strong>', '<div class="w"><strong>그느드컴퍼니</strong>')
+        put("| 강한사람들</title>", "| 그느드컴퍼니</title>")
+        put('og:site_name" content="(주)강한사람들"', 'og:site_name" content="그느드컴퍼니"')
+        put('| (주)강한사람들">', '| 그느드컴퍼니">')
+    put("assets/og-mint.png", "assets/og-%s-v2.png" % kind)  # og-mint 에는 두 회사 이름이 같이 있다
+    # 5. inbound·outbound 는 같은 글, source 는 신청 출처로만
+    put('<script src="./assets/inbound.js?v=1"></script>', V2_SOURCE)
+    # 6. 말투 확정표: 번호(n)마다 지금 문장 -> 바꿀 문장. 개수가 다르면 멈춘다
+    for t in json.loads(read(PARTS / "v2_copy.json")):
+        if kind in t["count"]:
+            html = swap(html, t["old"], t["new"], t["count"][kind])
+    for w in ("크몽", "1회 무료로 다시", "A/S 대상", "A/S 제외", "SPIN = true"):
+        if w in html:
+            fail("v2 %s: 남으면 안 되는 문구 %s" % (kind, w))
     return html
 
 
@@ -418,7 +513,7 @@ def main():
     done.update({name.replace("-opus", ""): html if HEAD in html else swap(html, "<!DOCTYPE html>\n", "<!DOCTYPE html>\n" + HEAD)
                  for name, html in dict(done, **{SRC.name: src}).items()})
     done["assets/inbound.js"] = inbound_js(conf["inbound"])
-    done[V2_HOTDEAL] = hotdeal_v2(read(ROOT / V2_HOTDEAL), done["proposal-hotdeal.html"])
+    done.update({"proposal-%s-v2.html" % k: v2(done["proposal-%s.html" % k], k) for k in V2})
     if SRC.name in done:
         fail("공통 원본은 덮어쓸 수 없음")
     for name, html in done.items():
