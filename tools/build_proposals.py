@@ -503,12 +503,13 @@ FINAL = {  # 첫 화면 큰 글씨 / 부제 / 큰 글씨 크기 / 회사 이름(
     "agency": ("전부 1+1", "카페 · 핫딜 · 블로그 · 기사, 제안서에&nbsp;넣으실 물량이 2배 됩니다.", "clamp(min(62px,16vw),6.4vw,100px)", "강한사람들", "(주)강한사람들"),
     "insta": ("221만 팔로워", "팔로워가 클수록 반응이 다릅니다. 스토리/하이라이트 1회 무료.", "clamp(min(50px,12.8vw),5.4vw,84px)", "그느드컴퍼니", "그느드컴퍼니"),
 }
-FINAL_WHEN = {  # 단가를 누르기 전에도 보이는 글: 채널 규모 / 이럴 때(2026-12-28 대표 지시로 복원)
-    "cafe": ("네이버 카페 3,000개+", "검색해도 후기가 안 나올 때"),
-    "hotdeal": ("핫딜 채널 160개+", "특가 걸고 빨리 팔아야 할 때"),
-    "thread": ("1~3단계", "브랜드가 아직 덜 알려졌을 때"),
-    "blog": ("계정 등급 4종", "검색해도 블로그 글이 없을 때"),
-    "press": ("116개 매체", "회사 기사가 하나도 없을 때"),
+FINAL_NOAS = "1+1로 더 올린 무료 글과 링크를 따로 넣은 카페 바이럴 글은 A/S 대상에서 제외됩니다"
+FINAL_WHEN = {  # 단가를 누르기 전에도 보이는 글: 채널 규모 / 이럴 때 / 1+1 로 더 주는 것 / 조건(2026-12-28 대표 지시로 5칸 복원)
+    "cafe": ("네이버 카페 3,000개+", "검색해도 후기가 안 나올 때", "다른 카페에 1건 더", "질문·후기·정보형"),
+    "hotdeal": ("핫딜 채널 160개+", "특가 걸고 빨리 팔아야 할 때", "카페 핫딜 1건 더", "1건부터 가능 · 온라인 판매 페이지 필요"),
+    "thread": ("1~3단계", "브랜드가 아직 덜 알려졌을 때", "일반 스레드 1건 더", "1단계 일반 · 3단계 파워"),
+    "blog": ("계정 등급 4종", "검색해도 블로그 글이 없을 때", "스레드 1건 더", "글 제목으로 검색되는 상품 · 키워드 상위노출은 별도"),
+    "press": ("116개 매체", "회사 기사가 하나도 없을 때", "블로그 1건 더", "기사로 낼 소식 필요 · 송출 확인 후 정산"),
 }
 FINAL_H2 = {  # 구역 큰 제목: 원래 제목 -> 짧은 이름(2026-12-28 대표 지시)
     "all": [("팔로워 합쳐 221만, <br>인스타 8곳에 올립니다.", "인스타 8곳 · 팔로워&nbsp;221만")],
@@ -525,7 +526,7 @@ FINAL_H2 = {  # 구역 큰 제목: 원래 제목 -> 짧은 이름(2026-12-28 대
 FINAL_LINES = {  # 단가를 눌렀을 때: (1+1 조건, 짧은 줄, 남길 링크)
     "cafe": ("디럭스부터 1건마다 다른 카페에 1건 더",
              ["최소 10건", "50건 10% · 100건 15% · 200건 20% 할인", "질문형 · 후기형 · 정보형 진행", "원고 수정 2회까지 무료",
-              "24시간 내 댓글 · 쪽지 답장 가능", "금융·보험·법률·창업·주식·코인·병의원은 단가가 따로 있습니다."],
+              "24시간 내 댓글 · 쪽지 답장 가능", "금융·법률·병의원 등은 30,000원부터", FINAL_NOAS],
              ["카페 3,000개+ 리스트", "진행 사례"]),
     "hotdeal": ("1건마다 카페 핫딜 1건 더", ["1건부터 가능", "원고 포함", "카페 · 커뮤니티 160곳+ 중 선택", "온라인 판매 페이지만 있으면 진행"],
                 ["핫딜 160곳+ 단가표", "진행 사례"]),
@@ -604,12 +605,11 @@ def final(html, kind):
     put(' <p class="br">브랜드를 아직 모르는 분들은 인스타에서 먼저 만납니다.</p>\n', "")
     put('위 제목의 "합쳐 221만"과 일치', '위 제목의 "팔로워 221만"과 일치')
 
-    # 단가 목록: 겉은 채널 이름·채널 규모·이럴 때·대표 단가·1+1, 안은 표와 짧은 줄
-    html = sub(r' <div class="ch-h".*?</div>\n', "", "단가 머리글")
+    # 단가 목록: 겉은 채널(규모)·이럴 때·대표 단가·1+1 무료 추가·조건 5칸, 안은 표와 짧은 줄
     for cid, (plus, lines, links) in FINAL_LINES.items():
         row = old = one(r'(<details(?: open)? class="fd ch" id="c-%s">.*?</details>)' % cid, html, cid)
         name, price = one(r"<summary><strong>([^<]+)<small>", row, cid + " 이름"), one(r'<span class="c-p"><b>([^<]+)</b>', row, cid + " 대표 단가")
-        row = sub(r"<summary>.*?</summary>", '<summary><strong>%s<small>%s</small></strong><span class="c-w">%s</span><span class="c-p"><b>%s</b></span><span class="c-f"><mark><b>1+1</b></mark></span></summary>' % ((name,) + FINAL_WHEN[cid] + (price,)), cid + " 겉", row)
+        row = sub(r"<summary>.*?</summary>", '<summary><strong>%s<small>%s</small></strong><span class="c-w" data-l="이럴 때">%s</span><span class="c-p"><b>%s</b></span><span class="c-f"><mark><b>1+1</b>%s</mark></span><span class="c-c" data-l="조건"><i>%s</i></span></summary>' % ((name,) + FINAL_WHEN[cid][:2] + (price,) + FINAL_WHEN[cid][2:]), cid + " 겉", row)
         row = re.sub(r"<caption>.*?</caption>", "", row).replace(" · 1+1 없음</small>", "</small>")
         row = sub(r'<div class="plus">.*?</div>', '<div class="plus"><b>1+1</b><span>%s</span></div>' % plus, cid + " 1+1", row)
         row = sub(r"<ul>.*?</ul>", "<ul>%s</ul>" % "".join("<li>%s</li>" % x for x in lines), cid + " 줄", row)
@@ -619,17 +619,12 @@ def final(html, kind):
             fail("정식 제안서: %s 링크 %d개" % (cid, len(keep)))
         row = sub(r'<p class="ln">.*?</p>', '<p class="ln">%s</p>' % "".join(keep), cid + " 링크", row)
         row = re.sub(r'<div class="cx">.*?</ol></div>', "", row, flags=re.S)
-        html = html.replace(old, row.replace("<details open ", "<details ", 1))  # 네 장 모두 접힌 채로 시작한다
+        html = html.replace(old, row.replace("<details open ", "<details ", 1))
+    html = sub(r'<div class="fds chs"><details class="fd ch"', '<div class="fds chs"><details open class="fd ch"', "첫 상품 열기")  # 맨 앞 상품 하나만 열린 채로 시작한다
     if agency:  # 1+1 조건은 각 상품을 눌렀을 때 나온다
         put("<span>카페 스탠다드와 스레드 1·2단계는 1+1이 없습니다.</span>", "")
-    put(".ch-h,.ch>summary{display:grid;grid-template-columns:142px minmax(0,.82fr) 176px 212px minmax(0,1.1fr) 112px;gap:18px}\n", ".ch>summary{grid-template-columns:206px minmax(0,1fr) 142px 118px 112px;gap:18px}\n")
-    html = sub(r"\.ch-h\{margin-top:26px[^\n]*\n", ".lead+.chs{margin-top:22px}\n", "머리글 모양")
-    html = sub(r" \.ch-h\{display:none\}[^\n]*\n \.ch>summary\{grid[^\n]*\n \.ch>summary>strong\{order:1\}[^\n]*\n", " .ch>summary{grid-template-columns:minmax(0,1fr) 142px 118px 112px}.ch>summary>.c-w{order:1;grid-column:1/-1}\n", "태블릿 단가 모양")
-    html = sub(r" \.c-f,\.ch \.c-w,\.ch \.c-c\{grid-column:1/-1\}[^\n]*\n", " .ch>summary>.c-w,.c-f{order:3;grid-column:1/-1}.ch>summary>.c-w{font-size:16px}\n", "휴대폰 단가 모양")
-    put(".c-f mark{display:block;padding:9px 13px 10px;", ".c-f mark{display:block;padding:7px 13px 8px;text-align:center;")
-    put(" .c-f mark{display:flex;align-items:center;gap:12px;font-size:17px}", " .c-f mark{font-size:17px}")
 
-    # 카페 글 A/S 는 한 줄
+    # 카페 글 A/S 는 한 줄 + 제외 조건 한 줄
     put("플레이스 캡처·링크가 들어가고, 링크가 있어도 A/S 됩니다.", "플레이스 캡처·링크가 들어갑니다.")
     put("1개월 안에 삭제되면 1회 무료로 다시 올려 드립니다.", FINAL_AS + ".")
     put(" 2단계 전환형은 글을 수정한 뒤 카페에서 삭제되는 경우도 있습니다.", "")
@@ -637,8 +632,8 @@ def final(html, kind):
         put("카페 글은 1개월 안에 지워지면 1번 다시 올립니다.", "카페 글은 " + FINAL_AS + ".")
     if agency:
         put('<p class="pr">1개월 동안 무료 재발행</p><p>카페 글이 지워지면 같은 원고로 다시 올립니다. 1+1로 더 올린 글과 링크를 따로 넣은 글은 제외됩니다.</p>',
-            '<p class="pr">1개월 안에는 무료</p><p>카페 글은 %s.</p>' % FINAL_AS)
-    html = sub(r"<p>1개월 안에 삭제된 글은 같은 원고로 1회 무료로 다시 올려 드립니다\.</p><p>1\+1로 더 올린 글과.*?</p>", "<p>%s.</p>" % FINAL_AS, "카페 A/S 문답")
+            '<p class="pr">1개월 안에는 무료</p><p>카페 글은 %s. %s.</p>' % (FINAL_AS, FINAL_NOAS))
+    html = sub(r"<p>1개월 안에 삭제된 글은 같은 원고로 1회 무료로 다시 올려 드립니다\.</p><p>1\+1로 더 올린 글과.*?</p>", "<p>%s.</p><p>%s.</p>" % (FINAL_AS, FINAL_NOAS), "카페 A/S 문답")
     # 크몽 실적과 다른 담당자 명함(인스타는 박지현, 나머지는 장지선 1장)
     html = sub(r' <div class="fa r"><h2>크몽 거래 실적</h2>.*?</dl></div>\n', "", "크몽 실적")
     put('aria-label="거래 실적과 채널 규모"', 'aria-label="채널 규모"')
