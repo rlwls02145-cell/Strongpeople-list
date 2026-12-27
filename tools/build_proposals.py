@@ -494,6 +494,104 @@ def v2(html, kind):
     return html
 
 
+# 통합 제안서 정식 주소(proposal-final.html)만 따로 정리한다(2026-12-28 대표 확정). opus·인바운드·다른 제안서는 그대로다.
+# 단가·패키지·계산기·사례는 공통 원본 것이 그대로 들어온다
+FINAL_AS = "1개월 안에 지워지면 무료로 다시 올려 드립니다"
+FINAL_LINES = {  # 단가를 눌렀을 때: (1+1 조건, 짧은 줄, 남길 링크)
+    "cafe": ("디럭스부터 1건마다 다른 카페에 1건 더",
+             ["최소 10건", "50건 10% · 100건 15% · 200건 20% 할인", "질문형 · 후기형 · 정보형 진행", "원고 수정 2회까지 무료",
+              "24시간 내 댓글 · 쪽지 답장 가능", "금융·보험·법률·창업·주식·코인·병의원은 단가가 따로 있습니다."],
+             ["카페 3,000개+ 리스트", "진행 사례"]),
+    "hotdeal": ("1건마다 카페 핫딜 1건 더", ["1건부터 가능", "원고 포함", "카페 · 커뮤니티 160곳+ 중 선택", "온라인 판매 페이지만 있으면 진행"],
+                ["핫딜 160곳+ 단가표", "진행 사례"]),
+    "thread": ("파워 스레드 1건마다 일반 스레드 1건 더", ["1단계 최소 10건", "1단계 30건 10% · 50건 15% · 100건 20% 할인", "주말 · 야간 발행 건당 +10,000원", "원고는 발행 3일 전까지 전달"],
+               ["단가·옵션", "진행 사례"]),
+    "blog": ("블로그 1건마다 스레드 1건 더 (원고 포함)", ["사진 4장 · 300자 이상", "하루 5건부터 나눠 발행", "글 제목으로 검색되는 상품"], ["단가 상세", "진행 사례"]),
+    "press": ("기사 1건마다 블로그 1건 더", ["수상 · 신제품 출시 · 이벤트 소식으로 진행", "원고 먼저 확인 후 송출", "송출 확인 후 정산"], ["116개 매체 단가표", "진행 사례"]),
+}
+FINAL_CSS = """/* 정식 통합 제안서: 첫 화면 1+1, 업체 링크를 푸는 동안 가림, 채널 규모·명함 1장 */
+.hero h1 em{display:inline-block;padding:.06em .2em .1em;border-radius:.16em;background:var(--free);font-size:clamp(96px,11vw,172px);font-style:normal;font-weight:850;letter-spacing:-.06em;line-height:1}
+.hero h1 .n1{display:block;margin-bottom:.5em;font-size:clamp(25px,2.6vw,40px);line-height:1.25;overflow-wrap:anywhere}.hero h1 .n1 span{display:block}.hero .lead,.hero .meet{text-wrap:balance}
+.wait .hero .hg{visibility:hidden}.facts{grid-template-columns:minmax(0,1fr)}.bc{grid-template-columns:minmax(0,520px)}
+@media (max-width:700px){.bc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>if(/[?&]c=[\\w-]{22}(&|$)/.test(location.search)){document.documentElement.classList.add('wait');setTimeout(function(){document.documentElement.classList.remove('wait')},1500)}</script>
+"""
+
+
+def final(html):
+    def put(old, new, count=1):
+        nonlocal html
+        html = swap(html, old, new, count)
+
+    def sub(pattern, new, what, text=None):
+        got, n = re.subn(pattern, lambda m: new, html if text is None else text, flags=re.S)
+        if n != 1:
+            fail("정식 통합: %s %d곳(1곳이어야 함)" % (what, n))
+        return got
+
+    # 첫 화면
+    html = sub(r'  <h1>.*?</h1>\n  <p class="lead">.*?</p>', '  <h1><em>1+1</em></h1>\n  <p class="lead">카페 · 핫딜 · 블로그 · 기사까지&nbsp;— 검색했을 때 보여야 팔립니다.</p>', "첫 화면 제목")
+    html = sub(r'<p class="small meet">.*?</p>', '<p class="small meet">직접 만나 뵙고, 실제 사례와 채널·예산을 한&nbsp;번에 정리해 드립니다. <span>(수도권 대면 · 지방 화상)</span></p>', "버튼 아래 문구")
+    # 미리보기는 처음부터 채워 둔다
+    html = sub(r"  if \(still\) fill\(\);\n  else if [^\n]*\n  else new Inter[^\n]*'\.slots'\)\);\n", "  fill();\n", "네이버 미리보기")
+    html = sub(r"  if \(still\) iall\(true\);\n  else if [^\n]*\n  else new Inter[^\n]*'\.is-g'\)\);\n", "  iall(true);\n", "인스타 미리보기")
+    # 업체 이름으로 열기(?c=). 푸는 방식은 v2 와 같고 제목만 1+1 위에 얹는다
+    put("</style>\n</head>", FINAL_CSS + "</head>")
+    put("  function name() {", V2_SLOT.lstrip("\n") + "\n  function name() {")
+    put("    $('[data-b]').forEach", "    slotText(n);\n    $('[data-b]').forEach")
+    js = sub(r"      h\.textContent = [^\n]*\n", """      var t = document.createElement('span'); t.className = 'n1'; t.textContent = p.n + (p.i ? ' ' + p.i : '') + ' 글은 ';
+      var u = document.createElement('span'); u.textContent = '이런 식으로 올라갑니다.'; t.appendChild(u); h.insertBefore(t, h.firstChild);
+""", "업체 이름 제목", V2_NAMED)
+    put("  /* 목차: 화면 위에서 35%", js.replace("@TITLE@", V2["final"][3]).replace("@FILL@", V2_FILL) + "  /* 목차: 화면 위에서 35%")
+    # 신청 출처: 아웃바운드·인바운드가 같은 화면을 보고 source 만 신청서로 넘긴다
+    put('<script src="./assets/inbound.js?v=1"></script>', V2_SOURCE)
+
+    # 단가 목록: 겉은 채널 이름·대표 단가·1+1, 안은 표와 짧은 줄
+    html = sub(r' <div class="ch-h".*?</div>\n', "", "단가 머리글")
+    for cid, (plus, lines, links) in FINAL_LINES.items():
+        row = old = one(r'(<details class="fd ch" id="c-%s">.*?</details>)' % cid, html, cid)
+        name, price = one(r"<summary><strong>([^<]+)<small>", row, cid + " 이름"), one(r'<span class="c-p"><b>([^<]+)</b>', row, cid + " 대표 단가")
+        row = sub(r"<summary>.*?</summary>", '<summary><strong>%s</strong><span class="c-p"><b>%s</b></span><span class="c-f"><mark><b>1+1</b></mark></span></summary>' % (name, price), cid + " 겉", row)
+        row = re.sub(r"<caption>.*?</caption>", "", row).replace(" · 1+1 없음</small>", "</small>")
+        row = sub(r'<div class="plus">.*?</div>', '<div class="plus"><b>1+1</b><span>%s</span></div>' % plus, cid + " 1+1", row)
+        row = sub(r"<ul>.*?</ul>", "<ul>%s</ul>" % "".join("<li>%s</li>" % x for x in lines), cid + " 줄", row)
+        got = re.findall(r'<a [^>]*>[^<]*</a>', one(r'<p class="ln">(.*?)</p>', row, cid + " 링크"))
+        keep = [a for a in got if re.sub(r"<[^>]+>| ↗", "", a) in links]
+        if len(keep) != len(links):
+            fail("정식 통합: %s 링크 %d개" % (cid, len(keep)))
+        row = sub(r'<p class="ln">.*?</p>', '<p class="ln">%s</p>' % "".join(keep), cid + " 링크", row)
+        row = re.sub(r'<div class="cx">.*?</ol></div>', "", row, flags=re.S)
+        html = html.replace(old, row)
+    put(".ch-h,.ch>summary{display:grid;grid-template-columns:142px minmax(0,.82fr) 176px 212px minmax(0,1.1fr) 112px;gap:18px}\n", ".ch>summary{grid-template-columns:minmax(0,1fr) 176px 132px 112px;gap:18px}\n")
+    html = sub(r"\.ch-h\{margin-top:26px[^\n]*\n", ".lead+.chs{margin-top:22px}\n", "머리글 모양")
+    html = sub(r" \.ch-h\{display:none\}[^\n]*\n \.ch>summary\{grid[^\n]*\n \.ch>summary>strong\{order:1\}[^\n]*\n", "", "태블릿 단가 모양")
+    html = sub(r" \.c-f,\.ch \.c-w,\.ch \.c-c\{grid-column:1/-1\}[^\n]*\n", " .c-f{order:3;grid-column:1/-1}\n", "휴대폰 단가 모양")
+    put(".c-f mark{display:block;padding:9px 13px 10px;", ".c-f mark{display:block;padding:7px 13px 8px;text-align:center;")
+    put(" .c-f mark{display:flex;align-items:center;gap:12px;font-size:17px}", " .c-f mark{font-size:17px}")
+
+    # 카페 글 A/S 는 한 줄
+    put("플레이스 캡처·링크가 들어가고, 링크가 있어도 A/S 됩니다.", "플레이스 캡처·링크가 들어갑니다.")
+    put("1개월 안에 삭제되면 1회 무료로 다시 올려 드립니다.", FINAL_AS + ".")
+    put(" 2단계 전환형은 글을 수정한 뒤 카페에서 삭제되는 경우도 있습니다.", "")
+    put("카페 글은 1개월 안에 지워지면 1번 다시 올립니다.", "카페 글은 " + FINAL_AS + ".")
+    html = sub(r"<p>1개월 안에 삭제된 글은 같은 원고로 1회 무료로 다시 올려 드립니다\.</p><p>1\+1로 더 올린 글과.*?</p>", "<p>%s.</p>" % FINAL_AS, "카페 A/S 문답")
+    # 크몽 실적과 박지현 팀장 명함
+    html = sub(r' <div class="fa r"><h2>크몽 거래 실적</h2>.*?</dl></div>\n', "", "크몽 실적")
+    put('aria-label="거래 실적과 채널 규모"', 'aria-label="채널 규모"')
+    html = sub(r' <figure class="bc-p">.*?</figure>\n', "", "박지현 명함")
+    for w in ("크몽", "VIP", "박지현", "양해", "약속해 드리기", "A/S 제외", "@NAME@", "@FILL@"):
+        if w in html:
+            fail("정식 통합: 남으면 안 되는 문구 " + w)
+    if "#&#8288;내돈내산" not in html:
+        fail("정식 통합: #내돈내산 이 없음")
+    return html
+
+
+def final_insta(html):  # 메일을 보내는 회사 이름과 맞춘다. 나머지는 그대로
+    return swap(html, '<header class="top"><div class="w"><strong>강한사람들</strong>', '<header class="top"><div class="w"><strong>그느드컴퍼니</strong>')
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
@@ -514,6 +612,9 @@ def main():
                  for name, html in dict(done, **{SRC.name: src}).items()})
     done["assets/inbound.js"] = inbound_js(conf["inbound"])
     done.update({"proposal-%s-v2.html" % k: v2(done["proposal-%s.html" % k], k) for k in V2})
+    # v2 는 정리 전 화면에서 만들기 때문에 정식 통합·인스타는 맨 끝에 정리한다
+    done["proposal-final.html"] = final(done["proposal-final.html"])
+    done["proposal-insta.html"] = final_insta(done["proposal-insta.html"])
     if SRC.name in done:
         fail("공통 원본은 덮어쓸 수 없음")
     for name, html in done.items():
