@@ -543,10 +543,10 @@ def final(html, kind):
     html = sub(r'  <h1>.*?</h1>\n  <p class="lead">.*?</p>', '  <h1><em>%s</em></h1>\n  <p class="lead">%s</p>' % (big, lead), "첫 화면 제목")
     html = sub(r"<title>[^<]*</title>", "<title>%s | %s</title>" % (big, firm), "창 제목")
     html = sub(r'og:title" content="[^"]*"', 'og:title" content="%s | %s"' % (big, corp), "공유 제목")
-    if kind != "final":  # 통합의 설명 글은 그대로 둔다
-        note = lead + (" 기획·원고 샘플 1건은 무료입니다." if insta else " 원고 샘플 1건은 무료입니다.")
-        html = sub(r'name="description" content="[^"]*"', 'name="description" content="%s"' % note, "설명")
-        html = sub(r'og:description" content="[^"]*"', 'og:description" content="%s"' % note, "공유 설명")
+    # 설명 글은 첫 화면 부제와 같다. 통합은 부제만 쓴다(2026-12-28 대표 승인)
+    note = lead.replace("&nbsp;", " ") + {"final": "", "insta": " 기획·원고 샘플 1건은 무료입니다."}.get(kind, " 원고 샘플 1건은 무료입니다.")
+    html = sub(r'name="description" content="[^"]*"', 'name="description" content="%s"' % note, "설명")
+    html = sub(r'og:description" content="[^"]*"', 'og:description" content="%s"' % note, "공유 설명")
     if kind == "hotdeal":  # 다른 제안서와 같은 순서: 상품 단가 -> 인스타·촬영 -> 예산별 패키지 -> 진행 사례
         move = one(r'(<section class="s" id="insta">.*?</section>\n\n<section class="s" data-toc="insta">.*?</section>\n\n)', html, "핫딜 인스타·촬영")
         put(move, "")
@@ -559,7 +559,7 @@ def final(html, kind):
         put('<div class="w"><strong>강한사람들</strong>', '<div class="w"><strong>그느드컴퍼니</strong>')
         put('og:site_name" content="(주)강한사람들"', 'og:site_name" content="그느드컴퍼니"')
         put("(주)강한사람들 · 그느드컴퍼니<br>", "그느드컴퍼니<br>")
-        # 공유 이미지(og-mint)에는 아직 강한사람들이 있다. 커밋 훅 예외 승인 뒤 og-insta-v2.png 로 바꾼다
+        put("assets/og-mint.png", "assets/og-insta-v2.png")  # 그느드컴퍼니 이름만 있는 공유 이미지(2026-12-28 대표 승인)
     html = sub(r'<p class="small meet">.*?</p>', '<p class="small meet">직접 만나 뵙고, 실제 사례와 채널·예산을 한&nbsp;번에 정리해 드립니다. <span>(수도권 대면 · 지방 화상)</span></p>', "버튼 아래 문구")
     put(" · 계약 의무 없음</p>", " · 계약&nbsp;의무&nbsp;없음</p>")  # 휴대폰에서 끝 단어만 떨어지지 않게
     # 미리보기는 처음부터 채워 둔다
