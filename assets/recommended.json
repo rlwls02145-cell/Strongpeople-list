@@ -176,7 +176,8 @@
     "부산여우야",
     "광주맘수다방",
     "대동맘",
-    "종로서대문맘스힐링"
+    "종로서대문맘스힐링",
+    "뷰티포럼"
   ],
   "cafe": [
     "강남엄마목동엄마",
@@ -228,18 +229,18 @@
     "디미토리"
   ],
   "updated_at": "2026-12-29",
-  "generated_at": "2026-12-29 10:04",
+  "generated_at": "2026-12-29 18:01",
   "source": "appsscript",
   "threshold": {
     "cafe": 20,
     "hotdeal": 20
   },
   "counts": {
-    "cafeList": 177,
+    "cafeList": 178,
     "cafe": 21,
     "commHotdeal": 13,
     "commGeneral": 9,
-    "sheet_cafe": 176,
+    "sheet_cafe": 177,
     "sheet_hotdeal": 27
   },
   "unmatched": {
