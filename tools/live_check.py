@@ -130,6 +130,8 @@ def check_insta_pis(base):
         count = json.loads(body)["meta"]["count"]
         if len(items) != count:
             fails.append(f"{name}: {len(items)}건 ≠ {count}건")
+        if len(items) < 146:
+            fails.append(f"{name}: {len(items)}건 < 하한 146건")
         if any(set(x) - {"views", "reach"} != INSTA_PIS_KEYS for x in items):
             fails.append(f"{name}: 공개 필드 밖의 키가 있거나 빠짐")
         if len({x["url"].rstrip("/") for x in items}) != len(items):
