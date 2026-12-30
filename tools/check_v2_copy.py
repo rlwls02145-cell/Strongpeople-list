@@ -79,7 +79,6 @@ V2 = {f'proposal-{k}-v2.html' for k in _KINDS}
 EXEMPT = {
     '~요체': PROPOSALS | V2 | {'proposal-in-2.html', 'proposal-in-4.html', 'inbound.js'},
     '24시간 A/S': PROPOSALS,
-    '직영 계정 수': V2,  # 비노출 원칙과 어긋남 · 대표 확인 대기
 }
 
 
