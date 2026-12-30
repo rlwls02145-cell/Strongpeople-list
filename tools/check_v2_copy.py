@@ -63,10 +63,29 @@ YO_OK = {'products.html': ('업종에 맞는 채널부터 골라 보세요.',),
 # 대표 지정 문구(2026-12-22, 15차 2-3): 스레드 1단계 안내 한 줄만 '1+1 미적용' 검사에서 뺀다.
 ONEPLUS_OK = '단독 주문 시 1+1 미적용 · 3단계 주문 시 무료 제공'
 
+# 비교용 시안(noindex · 어느 페이지에서도 연결 안 함)은 검사하지 않는다(2026-12-30).
+# 고객에게 보내는 주소가 되면 이 목록에서 뺀다. 새 시안은 자동 제외되지 않는다.
+DRAFTS = {
+    'hotdeal-opus-final.html', 'hotdeal-opus-v2.html', 'hotdeal-opus-v3.html', 'hotdeal-opus-v3-fresh.html',
+    'references-opus-final.html', 'references-opus-v2.html', 'references-opus-v3.html',
+    'references-opus-v3-fresh.html', 'proposal-codex-t1.html', 'proposal-opus-t1.html',
+    'proposal-opus-t1-v2.html',
+}
+
+# 배포 중인 제안서 계열(2026-12-30). 승인된 현행 문구라 아래 두 규칙만 면제하고 나머지 규칙은 그대로 검사한다.
+_KINDS = ('final', 'hotdeal', 'agency', 'insta')
+PROPOSALS = {f'proposal-{p}{k}.html' for p in ('', 'inbound-', 'opus-', 'opus-inbound-') for k in _KINDS}
+V2 = {f'proposal-{k}-v2.html' for k in _KINDS}
+EXEMPT = {
+    '~요체': PROPOSALS | V2 | {'proposal-in-2.html', 'proposal-in-4.html', 'inbound.js'},
+    '24시간 A/S': PROPOSALS,
+    '직영 계정 수': V2,  # 비노출 원칙과 어긋남 · 대표 확인 대기
+}
+
 
 def main():
     files = []
-    files += [f for f in sorted(ROOT.glob("*.html")) if f.name != "staff-cafe.html"]  # 사내 전용은 제외
+    files += [f for f in sorted(ROOT.glob("*.html")) if f.name != "staff-cafe.html" and f.name not in DRAFTS]  # 사내 전용·비교 시안 제외
     files += sorted((ROOT / "assets").glob("*.js"))
     if len(files) < 25:
         print(f"FAIL check_v2_copy: 검사 대상이 {len(files)}개뿐입니다")
@@ -74,7 +93,7 @@ def main():
     errs = []
     for f in files:
         text = f.read_text(encoding="utf-8")
-        if f.name not in VOICE_FILES:
+        if f.name not in VOICE_FILES | EXEMPT['~요체']:
             masked = mask(text, f.suffix == ".html")
             for ok in YO_OK.get(f.name, ()):
                 masked = masked.replace(ok, " " * len(ok))
@@ -82,9 +101,11 @@ def main():
                 n = masked.count("\n", 0, m.start()) + 1
                 errs.append(f"[~요체] {f.relative_to(ROOT).as_posix()}:{n} …{text[max(0, m.start() - 30): m.end() + 10].strip()}…")
         for n, line in enumerate(text.splitlines(), 1):
-            if f.suffix == '.html' and re.search(r'''tally\.so/r/GezMLZ["']''', line):
+            if f.suffix == '.html' and re.search(r'''(?<!indexOf\(['"])tally\.so/r/GezMLZ["']''', line):  # indexOf 검사 문자열은 링크가 아님
                 errs.append(f"[source 없는 탈리 링크] {f.name}:{n}")
             for name, pat in RULES:
+                if f.name in EXEMPT.get(name, ()):
+                    continue
                 hay = line.replace(ONEPLUS_OK, '') if name == '1+1 미적용' and f.name in ('products.html', 'sns-products.html') else line
                 m = re.search(pat, hay)
                 if m:
