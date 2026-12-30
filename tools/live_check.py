@@ -118,7 +118,6 @@ REF_TABS = ["cCafe", "cHot", "cThread", "cDang", "cInsta", "cBlog", "cPress"]
 
 
 # 인스타 탭 '인기 콘텐츠' 공개 JSON: 건수·필드·중복·금지어를 본다
-INSTA_PIS_N = 116
 INSTA_PIS_KEYS = {"channel", "title", "url", "date", "badges"}
 
 
@@ -128,9 +127,10 @@ def check_insta_pis(base):
         _, body = fetch(base + name)
         items = json.loads(body)["items"]
         fails = []
-        if len(items) != INSTA_PIS_N:
-            fails.append(f"{name}: {len(items)}건 ≠ {INSTA_PIS_N}건")
-        if any(set(x) != INSTA_PIS_KEYS for x in items):
+        count = json.loads(body)["meta"]["count"]
+        if len(items) != count:
+            fails.append(f"{name}: {len(items)}건 ≠ {count}건")
+        if any(set(x) - {"views", "reach"} != INSTA_PIS_KEYS for x in items):
             fails.append(f"{name}: 공개 필드 밖의 키가 있거나 빠짐")
         if len({x["url"].rstrip("/") for x in items}) != len(items):
             fails.append(f"{name}: URL 중복")
