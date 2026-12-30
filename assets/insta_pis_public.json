@@ -1,7 +1,7 @@
 {
  "meta": {
   "rule": "like>=1000 OR comment>=20 OR share>=2000 OR save>=1000",
-  "count": 116
+  "count": 146
  },
  "items": [
   {
@@ -1203,6 +1203,412 @@
    "badges": [
     "댓글 24+"
    ]
+  },
+  {
+   "channel": "일상의모든것",
+   "title": "체리 러버들 주목!!",
+   "url": "https://www.instagram.com/p/DgMTd-3AtEg/",
+   "date": "2026-11",
+   "badges": [
+    "조회 2.8만",
+    "도달 2.7만",
+    "댓글 25+"
+   ],
+   "views": 28473,
+   "reach": 27250
+  },
+  {
+   "channel": "일상의모든것",
+   "title": "일본 가면 이거 안 사고 못 배기겠는데?!",
+   "url": "https://www.instagram.com/p/DgCU9OZmC16/",
+   "date": "2026-11",
+   "badges": [
+    "조회 7.7만",
+    "도달 6.7만",
+    "공유 3,415+",
+    "좋아요 1,378+",
+    "저장 1,563+"
+   ],
+   "views": 77450,
+   "reach": 67969
+  },
+  {
+   "channel": "일상의모든것",
+   "title": "요즘 네컷 왜 이렇게 예뻐?",
+   "url": "https://www.instagram.com/p/Df3z9RbjRNE/",
+   "date": "2026-11",
+   "badges": [
+    "조회 1.8만",
+    "도달 2.0만",
+    "저장 1,082+"
+   ],
+   "views": 18367,
+   "reach": 20557
+  },
+  {
+   "channel": "일상의모든것",
+   "title": "저장 역대급이라는 다이소 11월 신상템.zip",
+   "url": "https://www.instagram.com/p/DfrQpCTidqu/",
+   "date": "2026-11",
+   "badges": [
+    "조회 10.3만",
+    "도달 11.3만",
+    "좋아요 1,123+",
+    "저장 1,402+"
+   ],
+   "views": 103642,
+   "reach": 113532
+  },
+  {
+   "channel": "일상의모든것",
+   "title": "같이 국보 쏘니 광고 보러 갈 사람",
+   "url": "https://www.instagram.com/p/DfUFfbflGUX/",
+   "date": "2026-11",
+   "badges": [
+    "조회 2.2만",
+    "도달 1.2만",
+    "좋아요 1,256+",
+    "댓글 45+"
+   ],
+   "views": 22154,
+   "reach": 12595
+  },
+  {
+   "channel": "남녀생활백서",
+   "title": "야구팬들 주목!! 이제 마크에서도 야구 한 판…",
+   "url": "https://www.instagram.com/p/Df6foqoNNdd/",
+   "date": "2026-11",
+   "badges": [
+    "조회 6.1만",
+    "도달 3.1만",
+    "공유 2,544+"
+   ],
+   "views": 61875,
+   "reach": 31478
+  },
+  {
+   "channel": "남녀생활백서",
+   "title": "소중한 사람에게 조용히 보내주고 싶은 글",
+   "url": "https://www.instagram.com/p/Dfok7WRH1Jn/",
+   "date": "2026-11",
+   "badges": [
+    "조회 5.8만",
+    "도달 2.9만",
+    "좋아요 1,204+"
+   ],
+   "views": 58920,
+   "reach": 29836
+  },
+  {
+   "channel": "남녀생활백서",
+   "title": "몸에서 달달한 초콜릿 냄새가 난다고?!",
+   "url": "https://www.instagram.com/p/Dfi6I5HHCxo/",
+   "date": "2026-11",
+   "badges": [
+    "조회 2.9만",
+    "도달 1.8만",
+    "좋아요 1,017+",
+    "저장 1,537+"
+   ],
+   "views": 29531,
+   "reach": 18971
+  },
+  {
+   "channel": "남녀생활백서",
+   "title": "역대 흥행 1위 찍은 짱구가 온다!",
+   "url": "https://www.instagram.com/p/DfT3tEaj16i/",
+   "date": "2026-11",
+   "badges": [
+    "조회 11.4만",
+    "도달 5.5만",
+    "공유 4,273+",
+    "좋아요 1,731+"
+   ],
+   "views": 114103,
+   "reach": 55466
+  },
+  {
+   "channel": "꽃분이",
+   "title": "예쁜 텀블러 하나 있으면 괜히 기분 좋아지잖아요..",
+   "url": "https://www.instagram.com/p/DgMFtvcP8o_/",
+   "date": "2026-11",
+   "badges": [
+    "조회 12.1만",
+    "도달 19.5만",
+    "공유 3,986+",
+    "좋아요 3,817+",
+    "저장 7,919+"
+   ],
+   "views": 121327,
+   "reach": 195085
+  },
+  {
+   "channel": "꽃분이",
+   "title": "향친자들 환장할 도브 바디스크럽 모음.zip",
+   "url": "https://www.instagram.com/p/DgG8IAWPHZJ/",
+   "date": "2026-11",
+   "badges": [
+    "조회 4.0만",
+    "도달 9.0만",
+    "좋아요 2,299+",
+    "저장 2,300+"
+   ],
+   "views": 40226,
+   "reach": 90524
+  },
+  {
+   "channel": "꽃분이",
+   "title": "뒤돌아볼 수밖에 없는 겨울 향수 추천.zip",
+   "url": "https://www.instagram.com/p/DgByidKI0PK/",
+   "date": "2026-11",
+   "badges": [
+    "조회 5.2만",
+    "도달 3.9만",
+    "저장 1,262+"
+   ],
+   "views": 52619,
+   "reach": 39454
+  },
+  {
+   "channel": "꽃분이",
+   "title": "소녀들아, 다이소 갈 때 이거 꼬옥 챙겨가!",
+   "url": "https://www.instagram.com/p/Df4PaxuFw6e/",
+   "date": "2026-11",
+   "badges": [
+    "조회 6.5만",
+    "도달 4.8만",
+    "저장 1,070+"
+   ],
+   "views": 65758,
+   "reach": 48983
+  },
+  {
+   "channel": "꽃분이",
+   "title": "인간 바닐라 되고 싶은 사람 모여라",
+   "url": "https://www.instagram.com/p/Df1PKgYB6yV/",
+   "date": "2026-11",
+   "badges": [
+    "조회 3.9만",
+    "도달 2.5만",
+    "저장 1,450+"
+   ],
+   "views": 39382,
+   "reach": 25076
+  },
+  {
+   "channel": "꽃분이",
+   "title": "다이소가 드디어 스팟패치까지 예쁘게 뽑아버림..?!",
+   "url": "https://www.instagram.com/reel/Dfq8DtHDwQ1/",
+   "date": "2026-11",
+   "badges": [
+    "조회 14.3만",
+    "도달 9.5만",
+    "좋아요 1,261+"
+   ],
+   "views": 143503,
+   "reach": 95745
+  },
+  {
+   "channel": "꽃분이",
+   "title": "인간 바닐라 디저트 되는 향수 모음.zip",
+   "url": "https://www.instagram.com/p/DfeEBkfjJG6/",
+   "date": "2026-11",
+   "badges": [
+    "조회 4.1만",
+    "도달 2.9만",
+    "저장 1,859+"
+   ],
+   "views": 41763,
+   "reach": 29319
+  },
+  {
+   "channel": "꽃분이",
+   "title": "이쁘면서도 따수운 겨울 신발 모음",
+   "url": "https://www.instagram.com/p/DfZIKhXDPar/",
+   "date": "2026-11",
+   "badges": [
+    "조회 3.9만",
+    "도달 8.4만",
+    "저장 1,786+"
+   ],
+   "views": 39676,
+   "reach": 84756
+  },
+  {
+   "channel": "여행여기서행복할것",
+   "title": "연말 약속 아직 안잡았다면?",
+   "url": "https://www.instagram.com/p/DgMFugIiN6T/",
+   "date": "2026-11",
+   "badges": [
+    "조회 8.1만",
+    "도달 4.1만",
+    "저장 1,365+"
+   ],
+   "views": 81269,
+   "reach": 41991
+  },
+  {
+   "channel": "이슈포인트",
+   "title": "우체부 가나디가 여러분을 초대합니다",
+   "url": "https://www.instagram.com/p/Df4IjrtFkj4/",
+   "date": "2026-11",
+   "badges": [
+    "조회 12.5만",
+    "도달 7.0만",
+    "공유 3,603+",
+    "좋아요 2,614+"
+   ],
+   "views": 125308,
+   "reach": 70016
+  },
+  {
+   "channel": "이슈포인트",
+   "title": "화장실 자주 찾는 친구들 당장 소환해야 하는 키링…",
+   "url": "https://www.instagram.com/p/DfYl1VcDPmj/",
+   "date": "2026-11",
+   "badges": [
+    "조회 1.6만",
+    "도달 8,917+",
+    "댓글 26+"
+   ],
+   "views": 16608,
+   "reach": 8917
+  },
+  {
+   "channel": "일상기록",
+   "title": "청소도 장비빨이다...",
+   "url": "https://www.instagram.com/p/DfO1CWtFCqy/",
+   "date": "2026-11",
+   "badges": [
+    "조회 10.0만",
+    "도달 6.1만",
+    "저장 1,456+"
+   ],
+   "views": 100552,
+   "reach": 61938
+  },
+  {
+   "channel": "먹을까",
+   "title": "올해 유행 음식 안 먹어본 사람 없지?!",
+   "url": "https://www.instagram.com/p/DgRPSitGhnW/",
+   "date": "2026-11",
+   "badges": [
+    "조회 18.5만",
+    "도달 9.1만",
+    "공유 3,116+"
+   ],
+   "views": 185074,
+   "reach": 91022
+  },
+  {
+   "channel": "먹을까",
+   "title": "야르렁~ 맛도리 조합 왔다!!",
+   "url": "https://www.instagram.com/p/Df3fZAYGkPq/",
+   "date": "2026-11",
+   "badges": [
+    "조회 31.0만",
+    "도달 18.6만",
+    "공유 1.1만",
+    "좋아요 2,677+",
+    "저장 4,192+"
+   ],
+   "views": 310985,
+   "reach": 186387
+  },
+  {
+   "channel": "먹을까",
+   "title": "뚜레쥬르는 유명한 초코 맛집임",
+   "url": "https://www.instagram.com/p/Df1miAoD5gw/",
+   "date": "2026-11",
+   "badges": [
+    "조회 17.4만",
+    "도달 13.0만",
+    "공유 2,784+"
+   ],
+   "views": 174843,
+   "reach": 130617
+  },
+  {
+   "channel": "먹을까",
+   "title": "한정선 고디바 좋아하는 사람들 주목",
+   "url": "https://www.instagram.com/p/DfbfOQLCISx/",
+   "date": "2026-11",
+   "badges": [
+    "조회 23.2만",
+    "도달 17.7만",
+    "공유 1.4만",
+    "좋아요 2,749+",
+    "저장 3,452+"
+   ],
+   "views": 232459,
+   "reach": 177402
+  },
+  {
+   "channel": "먹을까",
+   "title": "아니 라떼 위에 티라미수를 통째로 올렸다고? ㄷㄷ",
+   "url": "https://www.instagram.com/p/DfZPA9Bjurw/",
+   "date": "2026-11",
+   "badges": [
+    "조회 4.5만",
+    "도달 4.3만",
+    "댓글 42+"
+   ],
+   "views": 45728,
+   "reach": 43168
+  },
+  {
+   "channel": "일상의모든것",
+   "title": "아니… 신작 드라마 라인업 무슨 일이야?",
+   "url": "https://www.instagram.com/p/DhJ43SymHB1/",
+   "date": "2026-12",
+   "badges": [
+    "조회 16.6만",
+    "도달 9.2만",
+    "공유 2,533+",
+    "좋아요 2,013+",
+    "댓글 27+"
+   ],
+   "views": 166759,
+   "reach": 92157
+  },
+  {
+   "channel": "일상의모든것",
+   "title": "12월은 영화관에서 살자ㅋㅋ",
+   "url": "https://www.instagram.com/p/DgeHSTwgQQa/",
+   "date": "2026-12",
+   "badges": [
+    "조회 8.9만",
+    "도달 4.8만",
+    "공유 3,783+"
+   ],
+   "views": 89100,
+   "reach": 48079
+  },
+  {
+   "channel": "남녀생활백서",
+   "title": "얼굴합부터 설레는 드라마 주연 조합들…",
+   "url": "https://www.instagram.com/p/DhHUAHntcr6/",
+   "date": "2026-12",
+   "badges": [
+    "조회 5.6만",
+    "도달 2.1만",
+    "댓글 25+"
+   ],
+   "views": 56893,
+   "reach": 21538
+  },
+  {
+   "channel": "남녀생활백서",
+   "title": "아삭한 딸기 샤베트가 가득한 배라 케이크로 크리스마스…",
+   "url": "https://www.instagram.com/p/Dgo8zEuB4a2/",
+   "date": "2026-12",
+   "badges": [
+    "조회 2.2만",
+    "도달 1.4만",
+    "좋아요 1,138+"
+   ],
+   "views": 22480,
+   "reach": 14008
   }
  ]
 }
