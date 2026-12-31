@@ -178,7 +178,8 @@
     "대동맘",
     "종로서대문맘스힐링",
     "뷰티포럼",
-    "냥이네"
+    "냥이네",
+    "나눔카페[구]광명맘대디"
   ],
   "cafe": [
     "강남엄마목동엄마",
@@ -229,19 +230,19 @@
     "디시인사이드",
     "디미토리"
   ],
-  "updated_at": "2026-12-30",
-  "generated_at": "2026-12-30 10:28",
+  "updated_at": "2026-12-31",
+  "generated_at": "2026-12-31 10:54",
   "source": "appsscript",
   "threshold": {
     "cafe": 20,
     "hotdeal": 20
   },
   "counts": {
-    "cafeList": 179,
+    "cafeList": 180,
     "cafe": 21,
     "commHotdeal": 13,
     "commGeneral": 9,
-    "sheet_cafe": 178,
+    "sheet_cafe": 179,
     "sheet_hotdeal": 27
   },
   "unmatched": {
