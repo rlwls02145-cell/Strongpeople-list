@@ -28,13 +28,14 @@ with sync_playwright() as p:
         inner=pg.eval_on_selector_all('a[href*="client=1"]','a=>[a.length,a.filter(x=>x.getAttribute("href").includes("source=inbound")).length]')
         c.close()
         return dict(status=r.status,lead=lead[:45],n=len(hrefs),href=srcs,apply=ap,kakao=kk,title=None,inner=inner,overflow=ov,err=err)
+    # 12-28 확정: 정식 4종(proposal-*)은 ?source=inbound 여도 글·카톡 첫 줄은 그대로, 신청 출처만 바뀐다
     for pre in ('proposal-opus-','proposal-'):
         for k in ('final','hotdeal','agency','insta'):
             for s in ('inbound','outbound',''):
                 for w in (390,1440):
                     n=pre+k;d=run(n,f'?client=1&source={s}' if s else '?client=1',w)
                     want='inbound' if s=='inbound' else 'outbound'
-                    ok=d['status']==200 and d['href']==[want] and d['apply']==want and (('다시' in d['kakao'])==(s=='inbound')) and d['overflow']<=0 and not d['err']
+                    ok=d['status']==200 and d['href']==[want] and d['apply']==want and (('다시' in d['kakao'])==(s=='inbound' and pre=='proposal-opus-')) and d['overflow']<=0 and not d['err']
                     if not ok: bad.append((n,s,w,d))
                     if w==390: print(f"| {n} | {s or '(없음)'} | {d['n']}개 {','.join(d['href'])} | {d['apply']} | {d['lead']} | {d['kakao']} | {'PASS' if ok else 'FAIL'} |")
     for pre in ('proposal-opus-inbound-','proposal-inbound-'):

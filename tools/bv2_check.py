@@ -29,6 +29,7 @@ with sync_playwright() as p:
                 r = g.evaluate(JS); n += 1
                 if r['sw'] > 0 or r['o']: bad += 1; print('  FAIL', page, w, t, r)
             chk('기본')
+            g.click('#budget-pk>summary')
             for i, rows in enumerate(WANT):
                 g.click(f'#it{i}')
                 assert g.locator('.ip:visible').count() == 1
