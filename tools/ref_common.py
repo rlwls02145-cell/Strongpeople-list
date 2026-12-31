@@ -225,7 +225,7 @@ def is_bot_block_host(u):
     return any(host == d or host.endswith("." + d) for d in BOT_BLOCK_HOSTS)
 
 
-RX_VIEWS = re.compile(r"조회(?:수)?[\s\xa0]*([\d,]+(?:\.\d+)?)\s*([만천]?)")
+RX_VIEWS = re.compile(r"조회(?:수)?[\s\xa0]*(?:[:：][\s\xa0]*)?([\d,]+(?:\.\d+)?)\s*([만천]?)")
 RX_COMM = re.compile(r"댓글[\s\xa0:]*([\d,]+)")
 RX_SITE_VIEWS = re.compile(r"조회(?:\s*수)?\s*:?\s*([\d,]+)")  # 뽐뿌 '조회 : 3008' · 펨코 '조회 수 8494' · 퀘이사존 '조회 2,375'
 

@@ -336,8 +336,6 @@ if(MB)$('ppl').innerHTML='<div><b>'+MB.name+' 담당</b><p>강한사람들</p><a
 var clinic=function(){return S.ind===MED},noV=function(l){return!l.some(function(o){return o.v})};
 /* 채널마다 다르게 적힌 업종 이름을 하나로 맞춘다. 항목은 빼지 않는다. */
 var IND={'F&B':'식품·외식','식품':'식품·외식','푸드':'식품·외식','푸드·유통':'식품·외식','병의원':'병의원·의료','의료·바이오·건강':'병의원·의료','뷰티·코스메틱':'뷰티','가전/전자제품':'가전·전자','생활가전':'가전·전자','청소/이사/인테리어':'이사·청소·인테리어','이벤트/공모전':'이벤트·공모전','주식/부동산/코인/어플':'금융·부동산·앱','라이프·교육·기타':'기타','커뮤니티 일반 배포':'기타','언론 PR':'기타','홈트·다이어트':'기타','언론 송출':'기타'};
-/* 원본 수집 오류: 원문 조회수는 1,682 (2026-12-25 원문 확인) */
-var FIX={'https://www.82cook.com/entiz/read.php?bn=15&num=4177406&page=0':[1858097,1682]};
 var hash=function(s){for(var h=2166136261,i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
 var clean=function(l){return String(l||'').replace(/^[^가-힣A-Za-z0-9]+/,'').trim()};
 var A=[],BY={},S={ind:'',ch:'',type:'',q:'',sort:'v'},open={},picks=[],got=[],shown=false,full=false,lastY=0;
@@ -345,8 +343,7 @@ function add(ch,o){o.ch=ch;o.id=hash(o.u);o.s=[o.n,o.where,o.topic,o.ind,o.sub,o
 function build(R,PR,F){
  CH.forEach(function(c){var ch=c[0];(R[ch]||[]).forEach(function(g){var L=clean(g.label);g.rows.forEach(function(r){
   var m=/조회 ([\d,.]+)(만|천)?/.exec(r.m||''),cm=/댓글 ([\d,]+)/.exec(r.m||'');
-  var v=m?parseFloat(m[1].replace(/,/g,''))*(m[2]==='만'?1e4:m[2]==='천'?1e3:1):(+r.v||0),fx=FIX[r.u];
-  if(fx&&v===fx[0])v=fx[1];
+  var v=m?parseFloat(m[1].replace(/,/g,''))*(m[2]==='만'?1e4:m[2]==='천'?1e3:1):(+r.v||0);
   var k=r.cat||(ch==='blog'?r.k:L),t=(r.t||'').split(' · '),type;
   if(ch==='cafe')type=t[t.length-1];
   else if(ch==='hotdeal')type=/일반 배포/.test(L)?'커뮤니티 일반 글':'핫딜 글';
