@@ -275,7 +275,7 @@
   - **sns-products**: 인스타 제작 예시·인사이트 캡처(대표 8 섹션)와 스레드 레퍼런스(스레드 섹션)는 기본 접힘 `<details class="rg-fold">`. 대표 파워페이지 8개는 펼침 고정.
   - **proposal**: 유형 1·2의 인스타 토글은 `open` 기본 펼침. 유형 5는 8채널을 한 그리드로 한 번에 보인다(업종 칩 폐지). 유형 3(병의원)은 푸터 표기도 `(주)강한사람들 · 장지선 팀장`이다. 인스타 가상 화면은 직영 페이지 피드로 그리고 `광고` 라벨을 붙이지 않는다. 해요체·응대체는 쓰지 않는다(`~합니다`·명사형 단문).
   - **products**: `레퍼런스 보기`는 references 탭으로, `작성 예시 보기`(`data-ex`)는 제안서와 같은 원문을 팝업으로 띄운다. 바깥 카드에는 `가이드 양식` 버튼을 두지 않고 상세 화면 안에만 둔다.
-  - **guide 제안서 섹션 폐지**: `guide.html#proposal`(PDF 3종)은 삭제했다. 제안서는 `proposal.html?type=1~5`만 쓴다.
+  - **guide 제안서 섹션 폐지**: `guide.html#proposal`(PDF 3종)은 삭제했다. 고객에게 보내는 제안서 정식 주소는 `proposal-final.html`(통합)·`proposal-hotdeal.html`(핫딜)·`proposal.html?type=3`(병의원)·`proposal-agency.html`(대행사)·`proposal-insta.html`(인스타)다(2026-12-26·28 대표 확정).
   - **공유 미리보기·파비콘**: 전 페이지 `og:title`·`og:description`·`og:image`(`assets/og-mint.png`)와 `favicon.ico`·`assets/favicon.svg`·`apple-touch-icon.png` 선언. 새 페이지를 추가하면 같이 넣는다.
   - CTA 빛 스침은 tally 링크 중 '무료 샘플/무료 기획안' 에만, 상단 2px 읽기 진행 바는 전 페이지 자동이다.
 - `products.html` 의 `작성 예시 보기 ↗` 버튼(`data-ex`)은 작성 예시 박스를 펼치고(박스에 '실제로 진행한 글이 아닙니다' 명시), `예시 보기 ↗` 버튼은 `references.html` 로 바로 보낸다(스레드는 `스레드 예시 보기 ↗`, 모달 안 링크도 `client=1`). 스레드는 `L.refThread`(`references.html?tab=thread`). 체험단·후기·전환 예시에도 광고 표시 문구는 쓰지 않는다(2026-12-20 대표 지시).
